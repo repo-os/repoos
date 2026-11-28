@@ -2,7 +2,7 @@
 id: "1297"
 title: "Hub tailnet search: show saved results at once, add each machine as it answers, give up fast on silent ones"
 type: feature
-status: active
+status: review
 priority: p1
 area: [mobile, server]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/hub-tailnet-search-show-saved-results-at
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T04:54:47Z"
+updated_at: "2026-11-28T05:43:56Z"
 ---
 ## Problem
 
@@ -51,3 +51,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T04:54:44Z · cli_override, model_override
 - 2026-11-28T04:54:46Z · status inbox→ready
 - 2026-11-28T04:54:47Z · status ready→active, branch
+- 2026-11-28T05:43:56Z · status active→review
