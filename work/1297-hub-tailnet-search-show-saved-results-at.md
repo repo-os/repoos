@@ -11,7 +11,7 @@ branch: feat/hub-tailnet-search-show-saved-results-at
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T05:17:29Z"
+updated_at: "2026-11-28T05:21:15Z"
 ---
 ## Problem
 
@@ -56,3 +56,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:15:54Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-11-28T05:17:21Z · body
 - 2026-11-28T05:17:29Z · CTO nudge: held — an undelivered message is already queued
+- 2026-11-28T05:21:15Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
