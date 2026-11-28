@@ -8,8 +8,10 @@ area: [cli, docs, web]
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T17:34:13Z"
+updated_at: "2026-11-28T17:34:14Z"
 ---
 ## Problem
 
@@ -57,3 +59,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T17:34:08Z · needs_input
 - 2026-11-28T17:34:12Z · body: Desired UX (added)
 - 2026-11-28T17:34:12Z · needs_input
+- 2026-11-28T17:34:14Z · cli_override, model_override
