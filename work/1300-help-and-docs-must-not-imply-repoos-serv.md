@@ -2,7 +2,7 @@
 id: "1300"
 title: Help and docs must not imply repoos serve always uses port 7171
 type: bug
-status: active
+status: review
 priority: p3
 area: [cli, docs, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T22:22:48Z"
+updated_at: "2026-11-28T22:22:49Z"
 last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 dev_error_count: 1
 ---
@@ -109,3 +109,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T22:17:08Z · body
 - 2026-11-28T22:21:01Z · CTO nudge: held — handoff gate is running
 - 2026-11-28T22:22:48Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
+- 2026-11-28T22:22:49Z · status active→review
