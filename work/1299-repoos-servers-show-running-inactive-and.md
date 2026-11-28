@@ -11,7 +11,7 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T17:43:16Z"
+updated_at: "2026-11-28T17:43:51Z"
 ---
 ## Problem
 
@@ -64,3 +64,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:43:16Z · status active→review
 - 2026-11-28T17:43:16Z · message_queued at 2026-11-28T17:43:16.404Z
 - 2026-11-28T17:43:16Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-11-28T17:43:51Z · note: review pass 1: needs some work
