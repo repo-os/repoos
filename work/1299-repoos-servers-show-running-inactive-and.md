@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-11-28T18:31:41Z"
+review_failed_report_retries: 2
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
@@ -11,10 +13,8 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T18:31:41Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-28T18:31:38.528Z: repoos check failed: ui-smoke — UI smoke test failed: Console errors (18): Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be o… (truncated)"
-review_failed_report_retries: 1
 review_rounds: 1
 review_passes: 1
 ---
@@ -84,3 +84,4 @@ Observed on 2026-11-28:
 - 2026-11-28T18:31:35Z · note: review pass 2: failed — no usable report
 - 2026-11-28T18:31:38Z · message_delivered: 1 message(s)
 - 2026-11-28T18:31:41Z · note: review pass 3: failed — no usable report
+
