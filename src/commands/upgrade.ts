@@ -31,7 +31,14 @@ export { launcherScript } from "../core/launcher-runtime.js";
 
 const REPO = "repo-os/repoos";
 /** Keep in sync with install.sh's PAYLOAD_NAMES. */
-export const INSTALL_PAYLOAD_NAMES = ["cli", "commands", "core", "server", "ui", ".build-info.json"];
+export const INSTALL_PAYLOAD_NAMES = [
+  "cli",
+  "commands",
+  "core",
+  "server",
+  "ui",
+  ".build-info.json",
+];
 
 export function isLegacyStateInstall(root: string, home = homedir()): boolean {
   return root === join(home, ".repoos");
@@ -40,7 +47,8 @@ export function isLegacyStateInstall(root: string, home = homedir()): boolean {
 /** Swap an extracted build while carrying every non-program entry forward. */
 export function swapInstall(root: string, staged: string): void {
   for (const name of readdirSync(root)) {
-    if (!INSTALL_PAYLOAD_NAMES.includes(name)) cpSync(join(root, name), join(staged, name), { recursive: true, errorOnExist: true });
+    if (!INSTALL_PAYLOAD_NAMES.includes(name))
+      cpSync(join(root, name), join(staged, name), { recursive: true, errorOnExist: true });
   }
   const displaced = `${root}.upgrade-old`;
   if (existsSync(displaced)) throw new Error(`Upgrade backup already exists: ${displaced}`);
@@ -403,7 +411,8 @@ export async function cmdUpgrade(args: string[]): Promise<void> {
       if (existsSync(root)) throw new Error(`Install destination already exists: ${root}`);
       mkdirSync(dirname(root), { recursive: true });
       renameSync(staged, root);
-      for (const name of INSTALL_PAYLOAD_NAMES) rmSync(join(installedRoot, name), { recursive: true, force: true });
+      for (const name of INSTALL_PAYLOAD_NAMES)
+        rmSync(join(installedRoot, name), { recursive: true, force: true });
     } else {
       swapInstall(root, staged);
     }
@@ -414,7 +423,10 @@ export async function cmdUpgrade(args: string[]): Promise<void> {
 
   regenerateLauncher(root);
 
-  if (legacy) console.log(c.green(`  Moved the legacy install to ${root}; kept machine state in ${installedRoot}.`));
+  if (legacy)
+    console.log(
+      c.green(`  Moved the legacy install to ${root}; kept machine state in ${installedRoot}.`),
+    );
 
   console.log(c.green(`  Upgraded to v${latest}.`));
   try {

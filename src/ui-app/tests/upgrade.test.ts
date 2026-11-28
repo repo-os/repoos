@@ -32,10 +32,14 @@ describe("upgrade install migration safety", () => {
       writeFileSync(join(legacy, "custom-data"), "keep");
       expect(isLegacyStateInstall(legacy, home)).toBe(true);
       expect(isLegacyStateInstall(join(home, "custom"), home)).toBe(false);
-      const installer = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../install.sh"), "utf8");
+      const installer = readFileSync(
+        join(dirname(fileURLToPath(import.meta.url)), "../../../install.sh"),
+        "utf8",
+      );
       const declared = installer.match(/^PAYLOAD_NAMES="([^"]+)"$/m)?.[1].split(" ");
       expect(declared).toEqual(INSTALL_PAYLOAD_NAMES);
-      for (const name of INSTALL_PAYLOAD_NAMES) rmSync(join(legacy, name), { recursive: true, force: true });
+      for (const name of INSTALL_PAYLOAD_NAMES)
+        rmSync(join(legacy, name), { recursive: true, force: true });
       expect(readFileSync(join(legacy, "services.json"), "utf8")).toBe("services");
       expect(readFileSync(join(legacy, "servers", "one.json"), "utf8")).toBe("server");
       expect(readFileSync(join(legacy, "custom-data"), "utf8")).toBe("keep");
