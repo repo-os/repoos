@@ -12,7 +12,7 @@ branch: feat/hub-tailnet-search-show-saved-results-at
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T06:30:05Z"
+updated_at: "2026-11-28T06:30:21Z"
 last_close_out_gate_ms: 416465
 last_close_out_gate_at: "2026-11-28T06:30:05.969Z"
 review_passes: 2
@@ -78,4 +78,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:57:31Z · note: review pass 2: good to go
 - 2026-11-28T06:05:46Z · close-out gate completed in 313s
 - 2026-11-28T06:30:05Z · close-out gate completed in 416s
-
+- 2026-11-28T06:30:21Z · status done→done, release:success
