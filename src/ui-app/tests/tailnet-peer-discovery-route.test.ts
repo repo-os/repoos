@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { RepoOSConfig } from "../../core/types.js";
-import { createTailnetPeerDiscoveryHandler } from "../../server/routes/servers.js";
+import {
+  createTailnetPeerDiscoveryHandler,
+  createTailnetServersHandler,
+} from "../../server/routes/servers.js";
 import type { RouteContext } from "../../server/routes/types.js";
 import {
   groupMembersFromServers,
@@ -183,5 +186,41 @@ describe("GET /api/servers/discovery", () => {
     });
     expect(commands).toHaveLength(1);
     expect(commands[0]).toMatch(/^cd '\/srv\/repoos\/api' && repoos allowlist group apply/);
+  });
+});
+
+describe("GET /api/servers/tailnet?stream=1", () => {
+  it("writes peer batches before the final done event", async () => {
+    const chunks: string[] = [];
+    let writableEnded = false;
+    const res = {
+      writableEnded,
+      writeHead: vi.fn(),
+      write(chunk: string) {
+        chunks.push(chunk);
+        return true;
+      },
+      end() {
+        writableEnded = true;
+        Object.assign(this, { writableEnded });
+      },
+    } as unknown as ServerResponse;
+    const handler = createTailnetServersHandler({
+      localRows: [],
+      tailscaleStatus: async () =>
+        JSON.stringify({ Peer: { bee: { HostName: "bee", Online: true } } }),
+      localServeStatus: async () => "{}",
+      httpDiscovery: async () =>
+        JSON.stringify({ discoveryVersion: 1, servers: [{ projectName: "api", port: 7171 }] }),
+    });
+    const req = { url: "/api/servers/tailnet?stream=1" } as IncomingMessage;
+
+    await handler(context(), req, res, {});
+
+    const output = chunks.join("");
+    expect(output.indexOf("event: peer")).toBeGreaterThanOrEqual(0);
+    expect(output.indexOf("event: peer")).toBeLessThan(output.indexOf("event: done"));
+    expect(output).toContain('"projectName":"api"');
+    expect(writableEnded).toBe(true);
   });
 });

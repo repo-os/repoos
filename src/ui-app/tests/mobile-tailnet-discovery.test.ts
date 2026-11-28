@@ -57,9 +57,81 @@ describe("mobile tailnet discovery", () => {
     );
     await fetchTailnetServers("https://bee.tail.ts.net/repoos", { fetchImpl });
     expect(fetchImpl).toHaveBeenCalledWith(
-      "https://bee.tail.ts.net/repoos/api/servers/tailnet",
+      "https://bee.tail.ts.net/repoos/api/servers/tailnet?stream=1",
       expect.any(Object),
     );
+  });
+
+  it("accepts the older server's single JSON response while requesting streaming", async () => {
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ ok: true, servers: rows })));
+    await expect(
+      fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl }),
+    ).resolves.toMatchObject({
+      kind: "ok",
+      servers: rows,
+    });
+  });
+
+  it("allows a legacy JSON server's longer buffered discovery pass", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchImpl = vi.fn(
+        async () =>
+          await new Promise<Response>((resolve) =>
+            setTimeout(
+              () => resolve(new Response(JSON.stringify({ ok: true, servers: rows }))),
+              20_000,
+            ),
+          ),
+      );
+      const pending = fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl });
+      await vi.advanceTimersByTimeAsync(20_000);
+      await expect(pending).resolves.toMatchObject({ kind: "ok", servers: rows });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("emits each streamed peer batch before the final event", async () => {
+    const encoder = new TextEncoder();
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          encoder.encode(`event: peer\ndata: ${JSON.stringify({ servers: [rows[0]] })}\n\n`),
+        );
+        controller.enqueue(
+          encoder.encode(`event: done\ndata: ${JSON.stringify({ ok: true, servers: rows })}\n\n`),
+        );
+        controller.close();
+      },
+    });
+    const fetchImpl = vi.fn(
+      async () => new Response(body, { headers: { "Content-Type": "text/event-stream" } }),
+    );
+    const onServers = vi.fn();
+    await fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl, onServers });
+    expect(onServers).toHaveBeenCalledWith([rows[0]]);
+  });
+
+  it("ignores malformed SSE data and reports a stream error after closing", async () => {
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("event: peer\ndata: {bad json}\n\n"));
+        controller.enqueue(
+          new TextEncoder().encode(
+            `event: error\ndata: ${JSON.stringify({ reason: "Discovery interrupted." })}\n\n`,
+          ),
+        );
+        controller.close();
+      },
+    });
+    const fetchImpl = vi.fn(
+      async () => new Response(body, { headers: { "Content-Type": "text/event-stream" } }),
+    );
+    await expect(fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl })).resolves.toEqual({
+      kind: "error",
+      message: "Discovery interrupted.",
+    });
   });
 
   it("de-duplicates by origin and merges results with the saved list", () => {
@@ -286,7 +358,7 @@ describe("mobile tailnet discovery", () => {
       expect(result.tailscaleUnavailable).toBe(false);
     }
     expect(fetchImpl).toHaveBeenCalledWith(
-      "https://bee.tailc0c173.ts.net:7499/api/servers/tailnet",
+      "https://bee.tailc0c173.ts.net:7499/api/servers/tailnet?stream=1",
       expect.objectContaining({
         credentials: "same-origin",
         headers: { Accept: "application/json" },

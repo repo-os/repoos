@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 416465
-last_close_out_gate_at: "2026-11-28T06:30:05.969Z"
 id: "1297"
 title: "Hub tailnet search: show saved results at once, add each machine as it answers, give up fast on silent ones"
 type: feature
-status: review
+status: done
 priority: p1
 area: [mobile, server]
+merged_commit: ab37f1cc897a4169d92448db5a9ee958f9a79ff8
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-tailnet-search-show-saved-results-at
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
 updated_at: "2026-11-28T06:30:05Z"
+last_close_out_gate_ms: 416465
+last_close_out_gate_at: "2026-11-28T06:30:05.969Z"
 review_passes: 2
 review_rounds: 1
 ---
