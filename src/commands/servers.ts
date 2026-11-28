@@ -109,7 +109,11 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
       if (!existsSync(service.root) || runningRoots.has(service.root)) continue;
       const live = await (deps.getServiceStatus ?? getServiceStatus)(service.root);
       if (!live || live.status !== "running") {
-        inactiveServices.push({ name: service.id.replace(/-[a-f0-9]{8}$/, ""), port: service.port, root: service.root });
+        inactiveServices.push({
+          name: service.id.replace(/-[a-f0-9]{8}$/, ""),
+          port: service.port,
+          root: service.root,
+        });
       }
     }
   }
@@ -177,10 +181,17 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
     console.log(c.bold("\n  Inactive:\n"));
     if (!inactiveServices.length) console.log(c.dim("  None."));
     for (const service of inactiveServices) {
-      console.log(`  ${c.cyan(String(service.port).padStart(5))}  ${c.dim("inactive")}  ${c.bold(service.name)}`);
+      console.log(
+        `  ${c.cyan(String(service.port).padStart(5))}  ${c.dim("inactive")}  ${c.bold(service.name)}`,
+      );
       console.log(`         ${c.dim(service.root)}`);
     }
-    if (staleCount) console.log(c.yellow(`\n  ${staleCount} stale registry entr${staleCount === 1 ? "y" : "ies"}; run repoos servers --prune to remove.`));
+    if (staleCount)
+      console.log(
+        c.yellow(
+          `\n  ${staleCount} stale registry entr${staleCount === 1 ? "y" : "ies"}; run repoos servers --prune to remove.`,
+        ),
+      );
     return;
   }
   console.log(c.bold(tailscale ? "  RepoOS servers by host:\n" : "  Registered RepoOS servers:\n"));
