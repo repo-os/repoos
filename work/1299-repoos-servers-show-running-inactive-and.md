@@ -6,6 +6,9 @@ status: review
 needs_input: true
 needs_input_reason: review-failed
 needs_input_detail: the cursor agent timed out after 15 minutes
+debug_tldr: "Cursor reviewer timed out twice at 15 minutes, so no report exists — retry the review, then switch reviewer model if it stalls again."
+debug_tldr_at: "2026-11-28T21:14:15Z"
+debug_tldr_key: review-failed|the cursor agent timed out after 15 minutes
 priority: p2
 area: core
 assigned_to: ai
@@ -14,7 +17,7 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T21:14:09Z"
+updated_at: "2026-11-28T21:14:15Z"
 review_timeout_retries: 1
 review_failed_report_retries: 2
 check_retry_count: 1
