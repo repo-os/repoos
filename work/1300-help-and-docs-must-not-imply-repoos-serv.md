@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 id: "1300"
 title: Help and docs must not imply repoos serve always uses port 7171
 type: bug
@@ -13,7 +11,9 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T18:26:14Z"
+updated_at: "2026-11-28T18:36:29Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 ---
 ## Problem
 
@@ -54,6 +54,23 @@ Known places (re-run the search; this list may be incomplete):
 ## Desired UX
 Someone reading `repoos help` or the docs in any project understands that `repoos serve` prints that project's own address, and does not expect port 7171. The tunnel form and status check use that port. Layout and controls stay as they are.
 
+## Shots
+```json
+[
+{
+  "label": "Tunnel form shows the project serve port",
+  "target": "default",
+  "route": "/settings",
+  "highlight": "input[placeholder=\"Project serve port\"]",
+  "steps": [
+    {
+      "click": "#setting-tunnelEnabled button"
+    }
+  ]
+}
+]
+```
+
 ## Activity
 
 - 2026-11-28T17:34:07Z · created · t@t
@@ -69,4 +86,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T18:26:11Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)
 - 2026-11-28T18:26:11Z · message_queued at 2026-11-28T18:26:11.464Z
 - 2026-11-28T18:26:14Z · message_delivered: 1 message(s)
-
+- 2026-11-28T18:36:29Z · body
