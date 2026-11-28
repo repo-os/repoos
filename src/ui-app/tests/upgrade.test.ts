@@ -5,13 +5,64 @@
  * going to look at GitHub themselves (#0371).
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   cmdUpgrade,
   parseChannel,
   packageManagerUpgrade,
   releaseNotesToPrint,
   upgradeRestartReminder,
+  INSTALL_PAYLOAD_NAMES,
+  isLegacyStateInstall,
+  swapInstall,
 } from "../../commands/upgrade";
+
+describe("upgrade install migration safety", () => {
+  it("keeps legacy state and unknown files and uses the install.sh payload list", () => {
+    const home = mkdtempSync(join(tmpdir(), "repoos-upgrade-"));
+    try {
+      const legacy = join(home, ".repoos");
+      mkdirSync(join(legacy, "cli"), { recursive: true });
+      mkdirSync(join(legacy, "servers"));
+      writeFileSync(join(legacy, "services.json"), "services");
+      writeFileSync(join(legacy, "servers", "one.json"), "server");
+      writeFileSync(join(legacy, "custom-data"), "keep");
+      expect(isLegacyStateInstall(legacy, home)).toBe(true);
+      expect(isLegacyStateInstall(join(home, "custom"), home)).toBe(false);
+      const installer = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../install.sh"), "utf8");
+      const declared = installer.match(/^PAYLOAD_NAMES="([^"]+)"$/m)?.[1].split(" ");
+      expect(declared).toEqual(INSTALL_PAYLOAD_NAMES);
+      for (const name of INSTALL_PAYLOAD_NAMES) rmSync(join(legacy, name), { recursive: true, force: true });
+      expect(readFileSync(join(legacy, "services.json"), "utf8")).toBe("services");
+      expect(readFileSync(join(legacy, "servers", "one.json"), "utf8")).toBe("server");
+      expect(readFileSync(join(legacy, "custom-data"), "utf8")).toBe("keep");
+    } finally {
+      rmSync(home, { recursive: true, force: true });
+    }
+  });
+
+  it("upgrades a standalone root while preserving non-program files", () => {
+    const base = mkdtempSync(join(tmpdir(), "repoos-swap-"));
+    try {
+      const root = join(base, "install");
+      const staged = join(base, "staged");
+      mkdirSync(join(root, "cli"), { recursive: true });
+      mkdirSync(join(root, "nested"), { recursive: true });
+      mkdirSync(join(staged, "cli"), { recursive: true });
+      writeFileSync(join(root, "nested", "keep.txt"), "keep");
+      writeFileSync(join(root, "cli", "old.js"), "old");
+      writeFileSync(join(staged, "cli", "index.js"), "new");
+      swapInstall(root, staged);
+      expect(readdirSync(join(root, "cli"))).toEqual(["index.js"]);
+      expect(readFileSync(join(root, "nested", "keep.txt"), "utf8")).toBe("keep");
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+});
 
 describe("repoos upgrade argument validation", () => {
   afterEach(() => {
