@@ -11,7 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T17:52:37Z"
+updated_at: "2026-11-28T18:25:22Z"
 ---
 ## Problem
 
@@ -63,3 +63,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T17:34:18Z · status ready→active, branch
 - 2026-11-28T17:44:08Z · body
 - 2026-11-28T17:52:37Z · body
+- 2026-11-28T18:25:22Z · CTO nudge: held — handoff gate is running
