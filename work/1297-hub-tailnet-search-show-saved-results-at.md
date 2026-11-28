@@ -1,0 +1,48 @@
+---
+id: "1297"
+title: "Hub tailnet search: show saved results at once, add each machine as it answers, give up fast on silent ones"
+type: feature
+status: inbox
+priority: p1
+area: [mobile, server]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-11-28T04:54:41Z"
+updated_at: "2026-11-28T04:54:41Z"
+---
+## Problem
+
+"Find servers on my tailnet" in the Hub app feels slow, and the human saw it time out (reported as "more than 15 seconds") while looking for a newly added project (jainotes on bee). Each machine keeps its own project list in `~/.repoos/servers/`; there is no central list. The phone asks one saved server (`GET /api/servers/tailnet`), which asks every online peer live and returns nothing until the slowest one has answered or been given up on.
+
+From reading the code (not reproduced): a peer that Tailscale lists as online but that does not answer can spend `HTTP_DISCOVERY_TIMEOUT_MS` (7s) and then fall back to SSH for `HOST_TIMEOUT_MS` (8s), 15s in total, inside a 25s whole-pass deadline (`src/core/tailnet-servers.ts`). The Hub client allows 30s (`mobile/src/tailnet.ts`). On 2026-11-28 a full pass from the Mac took about 5s; bee answered the discovery port in 0.4-1.2s; `mini` and `muse` did not answer it.
+
+## Desired UX
+
+- Opening the search shows the last known results immediately, clearly marked as being refreshed.
+- Each machine's projects appear or update as soon as that machine answers.
+- Silent machines are given up on quickly and shown as unreachable with the reason; they never hold back the others.
+- Selecting and adding an already shown server works while the refresh is still running, and a refresh never clears the user's selection.
+
+## Acceptance criteria
+
+- [ ] With one peer that never answers, results from the responsive peers are visible in the Hub in under 2 seconds (test with fake peers and a controlled clock, not wall-clock timing).
+- [ ] A silent peer is reported unreachable within about 5 seconds in total, including any SSH fallback.
+- [ ] A repeat search shows saved results before any network answer arrives, and replaces each machine's rows when its fresh answer lands. Projects that disappeared are removed once that machine answers.
+- [ ] A newly added project on a responsive machine appears on the next search without any manual cache clearing.
+- [ ] A new Hub against an older server (single JSON response), and an older Hub against a new server, both still work.
+- [ ] `repoos servers --tailscale` still works and benefits from the shorter limits.
+- [ ] Tests cover the above; user docs for Hub discovery are updated.
+
+## Notes for AI
+
+- Code: `src/core/tailnet-servers.ts` (`collectTailnetServers`), `src/server/routes/servers.ts`, `mobile/src/tailnet.ts`, `mobile/src/app-state.ts`, `mobile/src/components/TailnetDiscoveryView.vue`.
+- Keep the existing security boundary: authenticated route for the phone, tailnet-address check for the peer discovery listener, no credentials, tokens or project paths added to payloads, no network scanning.
+- Keep zero runtime dependencies.
+- Do not cut real peers off too eagerly: a cold first answer over Tailscale took over 1 second.
+- The only new UI is the refreshing and per-machine states described above.
+- Never edit `repoos.toml`. Do not use a real phone; the human installs and tests on their device.
+
+## Activity
+
+- 2026-11-28T04:54:41Z · created · t@t
