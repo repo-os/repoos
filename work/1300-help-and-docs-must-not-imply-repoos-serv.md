@@ -1,0 +1,56 @@
+---
+id: "1300"
+title: Help and docs must not imply repoos serve always uses port 7171
+type: bug
+status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Desired UX"
+priority: p3
+area: [cli, docs, web]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-11-28T17:34:07Z"
+updated_at: "2026-11-28T17:34:08Z"
+---
+## Problem
+
+`repoos help` shows `repoos serve  # live API + SSE at http://127.0.0.1:7171`. In another project (`pn`, v0.5.95) `repoos serve` listens on 7845.
+
+Actual behaviour (`resolveServePort` in `src/core/config.ts`): `--port` wins, then `servePort` in `repoos.toml`, else a port derived from the repo path, the same on every run, in 7200-7999. It is not random. Only the RepoOS repo itself pins 7171.
+
+## Wanted
+
+No user-facing help, doc or UI default presents 7171 as the port every project uses. Where it helps, say that each project gets its own stable port, which `repoos serve` prints at startup.
+
+Known places (re-run the search; this list may be incomplete):
+
+- `src/cli/help.ts` — the `repoos serve` example.
+- `README.md` — the `repoos serve` snippet and "The web UI" section.
+- `user-docs/configuration.md` — `servePort = 7171` in both examples reads like the default.
+- `user-docs/macos-hub.md` — `localhost:7171` examples; label them as examples.
+- `macos/README.md` and the `macos/RepoOSHub/ServerEditorSheet.swift` placeholder.
+- `src/ui-app/src/components/TunnelDrawer.vue` — hard-coded `"7171"` fallback and placeholder.
+- `src/ui-app/src/views/SettingsView.vue` — requests `/api/tunnel/readiness?port=7171`, which checks the wrong port in other projects.
+
+## Acceptance criteria
+
+- Every hit for `7171` in help text, `README.md`, `user-docs/` and UI source is either removed, replaced, or clearly an example or specific to the RepoOS repo.
+- Tunnel readiness and the tunnel form use the project's real serve port; no 7171 fallback in the web UI. A test covers this.
+- No change to how the port is chosen, and no new UI.
+
+## Out of scope
+
+- `justfile`, `vite.config.ts`, tests, historical reports and `repoos.toml`, which refer to this repo's own pinned port.
+
+## Notes for AI
+
+- Start with `git grep -n 7171 -- . ':!work' ':!inputs'`.
+- `GET /api/tunnel/readiness` already returns `serveDefaultPort`.
+- Do not change `repoos.toml`.
+
+## Activity
+
+- 2026-11-28T17:34:07Z · created · t@t
+- 2026-11-28T17:34:08Z · needs_input
