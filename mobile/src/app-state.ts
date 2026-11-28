@@ -215,9 +215,7 @@ export async function discoverTailnet(): Promise<void> {
         ...discovery.value,
         rows,
         results,
-        selected: discovery.value.selected.filter((key) =>
-          results.some((result) => result.key === key && result.selectable),
-        ),
+        selected: discovery.value.selected,
       };
     },
   });
