@@ -11,7 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T20:43:06Z"
+updated_at: "2026-11-28T20:43:08Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 dev_error_count: 1
@@ -102,3 +102,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T20:16:26Z · watchdog: restarting engineer because a queued message waited 48m with no live process
 - 2026-11-28T20:16:30Z · watchdog: active-without-engineer recovery failed — task is already running or finalizing
 - 2026-11-28T20:43:06Z · needs_input
+- 2026-11-28T20:43:08Z · message_overdue: still queued after 60m without being delivered
