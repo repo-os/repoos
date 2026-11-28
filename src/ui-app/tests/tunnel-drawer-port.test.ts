@@ -32,7 +32,16 @@ afterEach(() => {
 describe("TunnelDrawer project serve port", () => {
   it("loads readiness without a port override and pre-fills the project's serve port", async () => {
     setActivePinia(createPinia());
-    api.mockResolvedValue({ serveDefaultPort: 7345, localOrigin: { port: 7345 } });
+    api.mockResolvedValue({
+      serveDefaultPort: 7345,
+      localOrigin: { port: 7345, listening: true },
+      cloudflared: { installed: false, version: null },
+      originCertificate: { usable: false },
+      configured: {},
+      apiTokenStored: false,
+      running: false,
+      publishedHostnames: [],
+    });
     useUiStore().tunnelOpen = true;
 
     const wrapper = mount(TunnelDrawer, {
