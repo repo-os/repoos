@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-11-28T05:57:31Z"
+review_passes: 2
 id: "1297"
 title: "Hub tailnet search: show saved results at once, add each machine as it answers, give up fast on silent ones"
 type: feature
@@ -11,9 +13,7 @@ branch: feat/hub-tailnet-search-show-saved-results-at
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T05:57:31Z"
 review_rounds: 1
-review_passes: 1
 ---
 ## Problem
 
@@ -73,3 +73,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:56:39Z · message_queued at 2026-11-28T05:56:39.652Z
 - 2026-11-28T05:56:39Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-28T05:57:31Z · note: review pass 2: good to go
+
