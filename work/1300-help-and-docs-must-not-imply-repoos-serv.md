@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T17:34:08Z"
+updated_at: "2026-11-28T17:34:12Z"
 ---
 ## Problem
 
@@ -50,7 +50,12 @@ Known places (re-run the search; this list may be incomplete):
 - `GET /api/tunnel/readiness` already returns `serveDefaultPort`.
 - Do not change `repoos.toml`.
 
+## Desired UX
+Someone reading `repoos help` or the docs in any project understands that `repoos serve` prints that project's own address, and does not expect port 7171. The tunnel form and status check use that port. Layout and controls stay as they are.
+
+
 ## Activity
 
 - 2026-11-28T17:34:07Z · created · t@t
 - 2026-11-28T17:34:08Z · needs_input
+- 2026-11-28T17:34:12Z · body: Desired UX (added)
