@@ -11,7 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T18:26:11Z"
+updated_at: "2026-11-28T18:26:14Z"
 ---
 ## Problem
 
@@ -66,3 +66,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T18:25:22Z · CTO nudge: held — handoff gate is running
 - 2026-11-28T18:26:11Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)
 - 2026-11-28T18:26:11Z · message_queued at 2026-11-28T18:26:11.464Z
+- 2026-11-28T18:26:14Z · message_delivered: 1 message(s)
