@@ -105,3 +105,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T20:43:08Z · message_overdue: still queued after 60m without being delivered
 - 2026-11-28T20:48:18Z · watchdog: check wait escalated · waiting: CPU idle is 0% (below 5%) — holding new work until the machine has idle CPU; system load is high (4.6× per CPU, limit 3×) — waiting for headroom before starting more work; wait exceeds the handoff deadline for 32m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-11-28T21:45:54Z · needs_input
+- 2026-11-28T21:45:54Z · message_delivered: 1 message(s)
