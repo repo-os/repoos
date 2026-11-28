@@ -14,7 +14,10 @@ const DialogStub = {
 };
 const AttrPassThrough = {
   inheritAttrs: false,
-  setup(_props: unknown, { slots, attrs }: { slots: { default?: () => unknown }; attrs: Record<string, unknown> }) {
+  setup(
+    _props: unknown,
+    { slots, attrs }: { slots: { default?: () => unknown }; attrs: Record<string, unknown> },
+  ) {
     return () => h("div", attrs, slots.default?.() as never);
   },
 };
