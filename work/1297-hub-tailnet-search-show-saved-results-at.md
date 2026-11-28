@@ -62,3 +62,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:22:29Z · CTO nudge: held — handoff gate is running
 - 2026-11-28T05:43:56Z · status active→review
 - 2026-11-28T05:43:56Z · message_queued at 2026-11-28T05:43:56.359Z
+- 2026-11-28T05:43:56Z · note: shots: skipped — Docs site skipped: no docs shot declared
