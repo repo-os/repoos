@@ -346,7 +346,8 @@ export async function fetchTailnetServers(
           const data = /^data: (.+)$/m.exec(event)?.[1];
           if (!data) continue;
           const parsed = JSON.parse(data) as TailnetPayload;
-          if (type === "peer") options.onServers?.(Array.isArray(parsed.servers) ? parsed.servers : []);
+          if (type === "peer")
+            options.onServers?.(Array.isArray(parsed.servers) ? parsed.servers : []);
           if (type === "done") body = parsed;
         }
         if (done) break;

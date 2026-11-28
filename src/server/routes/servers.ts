@@ -137,7 +137,8 @@ export const getTailnetServers: RouteHandler = async (ctx, req, res) => {
   try {
     const payload = await buildTailnetDiscoveryPayload(ctx.config, {
       onPeerResult(rows) {
-        if (!res.writableEnded) res.write(`event: peer\ndata: ${JSON.stringify({ servers: rows })}\n\n`);
+        if (!res.writableEnded)
+          res.write(`event: peer\ndata: ${JSON.stringify({ servers: rows })}\n\n`);
       },
     });
     if (!res.writableEnded) {

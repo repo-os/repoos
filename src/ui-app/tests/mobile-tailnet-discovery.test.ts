@@ -64,7 +64,9 @@ describe("mobile tailnet discovery", () => {
 
   it("accepts the older server's single JSON response while requesting streaming", async () => {
     const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ ok: true, servers: rows })));
-    await expect(fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl })).resolves.toMatchObject({
+    await expect(
+      fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl }),
+    ).resolves.toMatchObject({
       kind: "ok",
       servers: rows,
     });
@@ -74,12 +76,18 @@ describe("mobile tailnet discovery", () => {
     const encoder = new TextEncoder();
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
-        controller.enqueue(encoder.encode(`event: peer\ndata: ${JSON.stringify({ servers: [rows[0]] })}\n\n`));
-        controller.enqueue(encoder.encode(`event: done\ndata: ${JSON.stringify({ ok: true, servers: rows })}\n\n`));
+        controller.enqueue(
+          encoder.encode(`event: peer\ndata: ${JSON.stringify({ servers: [rows[0]] })}\n\n`),
+        );
+        controller.enqueue(
+          encoder.encode(`event: done\ndata: ${JSON.stringify({ ok: true, servers: rows })}\n\n`),
+        );
         controller.close();
       },
     });
-    const fetchImpl = vi.fn(async () => new Response(body, { headers: { "Content-Type": "text/event-stream" } }));
+    const fetchImpl = vi.fn(
+      async () => new Response(body, { headers: { "Content-Type": "text/event-stream" } }),
+    );
     const onServers = vi.fn();
     await fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl, onServers });
     expect(onServers).toHaveBeenCalledWith([rows[0]]);
