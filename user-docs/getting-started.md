@@ -113,6 +113,10 @@ matching command when it can identify the source.
 available only for the curl install. Package-manager installs follow their
 package manager's stable release channel.
 
+If an older curl install lives directly in `~/.repoos`, `repoos upgrade`
+migrates the program to `~/.local/share/repoos`, keeps the machine state in
+`~/.repoos`, and refreshes the existing launcher path.
+
 When a newer release is available, the dashboard shows an update banner. Opening
 it shows the installed and available versions, a **How to upgrade** block with
 the exact command for *your* install (the same detection `repoos upgrade` uses,

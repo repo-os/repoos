@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-11-28T05:37:48Z"
-review_passes: 1
 id: "1298"
 title: repoos upgrade must not delete ~/.repoos state on a legacy install layout
 type: bug
@@ -13,6 +11,7 @@ branch: feat/repoos-upgrade-must-not-delete-repoos-st
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:59:44Z"
+updated_at: "2026-11-28T05:37:11Z"
 ---
 ## Problem
 
@@ -46,10 +45,4 @@ Found by reading the code on 2026-11-28, not reproduced. `thinkpad` had this lay
 - 2026-11-28T05:15:46Z · cli_override, model_override
 - 2026-11-28T05:15:49Z · status inbox→ready
 - 2026-11-28T05:15:50Z · status ready→active, branch
-- 2026-11-28T05:25:20Z · body
-- 2026-11-28T05:35:52Z · body
 - 2026-11-28T05:37:11Z · status active→review
-- 2026-11-28T05:37:11Z · message_queued at 2026-11-28T05:37:11.800Z
-- 2026-11-28T05:37:11Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-28T05:37:48Z · note: review pass 1: good to go
-

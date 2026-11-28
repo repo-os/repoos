@@ -9,7 +9,9 @@
 import { execFileSync } from "node:child_process";
 import {
   chmodSync,
+  cpSync,
   existsSync,
+  readdirSync,
   mkdirSync,
   readFileSync,
   renameSync,
@@ -28,6 +30,37 @@ import { locateRepoServer } from "../core/server-locate.js";
 export { launcherScript } from "../core/launcher-runtime.js";
 
 const REPO = "repo-os/repoos";
+/** Keep in sync with install.sh's PAYLOAD_NAMES. */
+export const INSTALL_PAYLOAD_NAMES = [
+  "cli",
+  "commands",
+  "core",
+  "server",
+  "ui",
+  ".build-info.json",
+];
+
+export function isLegacyStateInstall(root: string, home = homedir()): boolean {
+  return root === join(home, ".repoos");
+}
+
+/** Swap an extracted build while carrying every non-program entry forward. */
+export function swapInstall(root: string, staged: string): void {
+  for (const name of readdirSync(root)) {
+    if (!INSTALL_PAYLOAD_NAMES.includes(name))
+      cpSync(join(root, name), join(staged, name), { recursive: true, errorOnExist: true });
+  }
+  const displaced = `${root}.upgrade-old`;
+  if (existsSync(displaced)) throw new Error(`Upgrade backup already exists: ${displaced}`);
+  renameSync(root, displaced);
+  try {
+    renameSync(staged, root);
+  } catch (error) {
+    renameSync(displaced, root);
+    throw error;
+  }
+  rmSync(displaced, { recursive: true, force: true });
+}
 
 /** Upgrade completion note when the server is still serving an older build. */
 export function upgradeRestartReminder(
@@ -298,12 +331,14 @@ export async function cmdUpgrade(args: string[]): Promise<void> {
       return;
     }
   }
-  const root = installRoot();
+  const installedRoot = installRoot();
+  const legacy = isLegacyStateInstall(installedRoot);
+  const root = legacy ? join(homedir(), ".local", "share", "repoos") : installedRoot;
   const channel = parseChannel(args);
 
   const instruction = upgradeInstruction({
-    installRoot: root,
-    version: readInstallVersion(root),
+    installRoot: installedRoot,
+    version: readInstallVersion(installedRoot),
     channel,
   });
   if (instruction.installKind === "package-manager") {
@@ -323,7 +358,7 @@ export async function cmdUpgrade(args: string[]): Promise<void> {
     return;
   }
 
-  const current = readInstallVersion(root)!;
+  const current = readInstallVersion(installedRoot)!;
   console.log(c.dim(`  Current version: v${current}`));
   console.log(
     c.dim(channel ? `  Checking latest "${channel}" release…` : "  Checking latest release…"),
@@ -360,8 +395,7 @@ export async function cmdUpgrade(args: string[]): Promise<void> {
   // final swap is a plain rename.
   const work = `${root}.upgrade-download`;
   const staged = `${root}.upgrade-staged`;
-  const displaced = `${root}.upgrade-old`;
-  for (const dir of [work, staged, displaced]) {
+  for (const dir of [work, staged]) {
     if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
   }
   mkdirSync(work, { recursive: true });
@@ -373,20 +407,26 @@ export async function cmdUpgrade(args: string[]): Promise<void> {
     execFileSync("tar", ["-xzf", tmpTar, "-C", staged]);
     execFileSync("chmod", ["+x", join(staged, "cli", "index.js")]);
 
-    renameSync(root, displaced);
-    try {
+    if (legacy) {
+      if (existsSync(root)) throw new Error(`Install destination already exists: ${root}`);
+      mkdirSync(dirname(root), { recursive: true });
       renameSync(staged, root);
-    } catch (e) {
-      renameSync(displaced, root);
-      throw e;
+      for (const name of INSTALL_PAYLOAD_NAMES)
+        rmSync(join(installedRoot, name), { recursive: true, force: true });
+    } else {
+      swapInstall(root, staged);
     }
-    rmSync(displaced, { recursive: true, force: true });
   } finally {
     rmSync(work, { recursive: true, force: true });
     if (existsSync(staged)) rmSync(staged, { recursive: true, force: true });
   }
 
   regenerateLauncher(root);
+
+  if (legacy)
+    console.log(
+      c.green(`  Moved the legacy install to ${root}; kept machine state in ${installedRoot}.`),
+    );
 
   console.log(c.green(`  Upgraded to v${latest}.`));
   try {
