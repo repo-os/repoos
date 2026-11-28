@@ -3,6 +3,9 @@ id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-failed
+needs_input_detail: the cursor agent timed out after 15 minutes
 priority: p2
 area: core
 assigned_to: ai
@@ -91,3 +94,4 @@ Observed on 2026-11-28:
 - 2026-11-28T20:43:05Z · needs_input (review-failed) cleared for review again by hello@repoos.org
 - 2026-11-28T20:58:54Z · note: review pass 5: timed out after 15 minutes — no report (retrying once automatically)
 - 2026-11-28T21:14:09Z · note: review pass 6: timed out after 15 minutes — no report; human needed
+- 2026-11-28T21:14:09Z · needs_input
