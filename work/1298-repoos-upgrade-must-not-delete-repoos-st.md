@@ -1,0 +1,42 @@
+---
+id: "1298"
+title: repoos upgrade must not delete ~/.repoos state on a legacy install layout
+type: bug
+status: inbox
+priority: p1
+area: cli
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-11-28T04:59:44Z"
+updated_at: "2026-11-28T04:59:44Z"
+---
+## Problem
+
+Older curl installs unpacked the program straight into `~/.repoos`, which is also the machine state directory (`servers/`, `services.json`, `local-check-slots/`, `agent-run-tmp/`). `repoos upgrade` swaps the whole install root: `cmdUpgrade` in `src/commands/upgrade.ts` renames `installRoot()` aside, renames the new build into its place and then removes the old directory recursively. On a legacy layout the install root is `~/.repoos`, so by this code path all machine state, and anything else stored there, would be deleted.
+
+Found by reading the code on 2026-11-28, not reproduced. `thinkpad` had this layout on 0.5.93; it was updated with `install.sh` instead, which removes only the old program files and keeps the state.
+
+## Desired UX
+
+`repoos upgrade` on a legacy install moves the program to the current location (`~/.local/share/repoos`), as `install.sh` does, keeps every state file, rewrites the launcher, and says what it did.
+
+## Acceptance criteria
+
+- [ ] A test reproduces the legacy layout in a temporary HOME and shows state files and unknown files in `~/.repoos` survive an upgrade.
+- [ ] After the upgrade the launcher points at the new install location, and running servers are told to restart.
+- [ ] A normal standalone install upgrades as before.
+- [ ] A custom install directory that also holds non-program files never has those files removed.
+- [ ] A failed download or swap leaves the previous install working.
+- [ ] User docs mention the migration if they describe upgrading.
+
+## Notes for AI
+
+- `install.sh` already handles this (`PAYLOAD_NAMES`, legacy move out of the state directory); keep the two consistent, with a test comparing the lists.
+- Tests must never touch the real home directory or download from the network.
+- Running service units may call the launcher path; keep it stable.
+- Keep zero runtime dependencies. Never edit `repoos.toml`.
+
+## Activity
+
+- 2026-11-28T04:59:44Z · created · t@t
