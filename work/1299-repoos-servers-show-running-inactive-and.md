@@ -12,7 +12,7 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T22:31:26Z"
+updated_at: "2026-11-28T22:31:44Z"
 last_close_out_gate_ms: 1195112
 last_close_out_gate_at: "2026-11-28T22:31:26.961Z"
 review_passes: 2
@@ -98,4 +98,4 @@ Observed on 2026-11-28:
 - 2026-11-28T22:02:31Z · needs_input (review-failed) cleared for review again by hello@repoos.org
 - 2026-11-28T22:03:17Z · note: review pass 7: good to go
 - 2026-11-28T22:31:26Z · close-out gate completed in 1195s
-
+- 2026-11-28T22:31:44Z · status done→done, release:success
