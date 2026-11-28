@@ -11,7 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T19:27:55Z"
+updated_at: "2026-11-28T19:43:31Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 ---
@@ -94,3 +94,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T19:11:16Z · message_delivered: 1 message(s)
 - 2026-11-28T19:27:55Z · message_queued at 2026-11-28T19:27:55.353Z
 - 2026-11-28T19:27:55Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-11-28T19:43:31Z · CTO nudge: held — an undelivered message is already queued
