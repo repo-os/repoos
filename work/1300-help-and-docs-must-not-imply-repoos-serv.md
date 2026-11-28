@@ -110,3 +110,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T22:21:01Z · CTO nudge: held — handoff gate is running
 - 2026-11-28T22:22:48Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
 - 2026-11-28T22:22:49Z · status active→review
+- 2026-11-28T22:22:49Z · message_queued at 2026-11-28T22:22:49.601Z
