@@ -60,21 +60,21 @@ describe("Cloudflare publishing assistant", () => {
     fixtureRoot = mkdtempSync(join(tmpdir(), "repoos-tunnel-readiness-"));
     writeFileSync(
       join(fixtureRoot, "repoos.toml"),
-      `[tunnel]\nname = "repoos-local"\ndomain = "repoos.org"\ntunnel_id = "tunnel-123"\n`,
+      `servePort = 7345\n[tunnel]\nname = "repoos-local"\ndomain = "repoos.org"\ntunnel_id = "tunnel-123"\n`,
     );
     server = await startServer({ root: fixtureRoot, host: "127.0.0.1", port: 0 });
 
-    const response = await fetch(`${server.url}/api/tunnel/readiness?port=7171`);
+    const response = await fetch(`${server.url}/api/tunnel/readiness`);
     expect(response.status).toBe(200);
     const body = (await response.json()) as Record<string, any>;
     expect(body).toMatchObject({
       configured: { tunnelName: "repoos-local", tunnelId: "tunnel-123", baseDomain: "repoos.org" },
-      localOrigin: { port: 7171 },
+      localOrigin: { port: 7345 },
     });
     // The drawer pre-fills its port field from this — the port `repoos serve`
     // actually uses for the repo, not a hardcoded 7171.
     expect(typeof body.serveDefaultPort).toBe("number");
-    expect(body.serveDefaultPort).toBeGreaterThan(0);
+    expect(body.serveDefaultPort).toBe(7345);
     expect(body).toHaveProperty("cloudflared.installed");
     expect(body).toHaveProperty("originCertificate.usable");
     expect(body).toHaveProperty("apiTokenStored");

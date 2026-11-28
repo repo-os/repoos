@@ -714,8 +714,9 @@ async function tunnelReadiness(root: string, port?: number) {
     present: existsSync(certPath),
     usable: usableOriginCertificate(certPath),
   };
-  const originListening =
-    typeof port === "number" && Number.isInteger(port) ? await portListening(port) : null;
+  const serveDefaultPort = resolveServePort(root, loadConfig(root));
+  const originPort = port ?? serveDefaultPort;
+  const originListening = await portListening(originPort);
   return {
     cloudflared: { installed: !!bin, version },
     originCertificate,
@@ -725,8 +726,8 @@ async function tunnelReadiness(root: string, port?: number) {
       tunnelId: tunnel.tunnelId || null,
       baseDomain: tunnel.domain || null,
     },
-    localOrigin: { port: port ?? null, listening: originListening },
-    serveDefaultPort: resolveServePort(root, loadConfig(root)),
+    localOrigin: { port: originPort, listening: originListening },
+    serveDefaultPort,
     running: (await tunnelProcessRunning()) || (await serviceRunning()),
     publishedHostnames: Object.values(allApps)
       .map((app) => app.hostname)

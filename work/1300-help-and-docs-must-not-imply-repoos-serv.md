@@ -1,6 +1,4 @@
 ---
-last_close_out_gate_ms: 97441
-last_close_out_gate_at: "2026-11-28T22:31:41.766Z"
 id: "1300"
 title: Help and docs must not imply repoos serve always uses port 7171
 type: bug
@@ -13,10 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T22:31:41Z"
-review_passes: 1
-last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
-dev_error_count: 1
+updated_at: "2026-11-28T22:22:49Z"
 ---
 ## Problem
 
@@ -57,22 +52,6 @@ Known places (re-run the search; this list may be incomplete):
 ## Desired UX
 Someone reading `repoos help` or the docs in any project understands that `repoos serve` prints that project's own address, and does not expect port 7171. The tunnel form and status check use that port. Layout and controls stay as they are.
 
-## Shots
-```json
-[
-{
-"label": "Tunnel form shows the project serve port",
-"target": "default",
-"route": "/settings",
-"highlight": "input[placeholder=\"Project serve port\"]",
-"steps": [
-{
-"click": "#setting-tunnelEnabled button"
-}
-]
-}
-]
-```
 
 ## Activity
 
@@ -83,37 +62,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T17:34:14Z · cli_override, model_override
 - 2026-11-28T17:34:16Z · status inbox→ready
 - 2026-11-28T17:34:18Z · status ready→active, branch
-- 2026-11-28T17:44:08Z · body
-- 2026-11-28T17:52:37Z · body
-- 2026-11-28T18:25:22Z · CTO nudge: held — handoff gate is running
-- 2026-11-28T18:26:11Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)
-- 2026-11-28T18:26:11Z · message_queued at 2026-11-28T18:26:11.464Z
-- 2026-11-28T18:26:14Z · message_delivered: 1 message(s)
-- 2026-11-28T18:36:29Z · body
-- 2026-11-28T18:53:30Z · message_queued at 2026-11-28T18:53:30.866Z
-- 2026-11-28T18:53:31Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-11-28T19:11:14Z · queued message undelivered for 18m and the engineer produced no output — ending the turn so it is delivered
-- 2026-11-28T19:11:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The rerun remains green so far; the added shot declaration only changes task capture metadata, while the code tree is unchanged from the prior successful scoped run. The remote validator is continuing through its test suite. · stderr: 2026-11-28T18:30:48.253801Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request 2026-11-28T18:31:38.178604Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: failed to lookup address information: nodename nor servname…
-- 2026-11-28T19:11:16Z · message_delivered: 1 message(s)
-- 2026-11-28T19:27:55Z · message_queued at 2026-11-28T19:27:55.353Z
-- 2026-11-28T19:27:55Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-11-28T19:43:31Z · CTO nudge: held — an undelivered message is already queued
-- 2026-11-28T19:59:52Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-11-28T19:27:58.983630Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
-- 2026-11-28T19:59:52Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-11-28T19:27:58.983630Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
-- 2026-11-28T20:16:26Z · watchdog: restarting engineer because a queued message waited 48m with no live process
-- 2026-11-28T20:16:30Z · watchdog: active-without-engineer recovery failed — task is already running or finalizing
-- 2026-11-28T20:43:06Z · needs_input
-- 2026-11-28T20:43:08Z · message_overdue: still queued after 60m without being delivered
-- 2026-11-28T20:48:18Z · watchdog: check wait escalated · waiting: CPU idle is 0% (below 5%) — holding new work until the machine has idle CPU; system load is high (4.6× per CPU, limit 3×) — waiting for headroom before starting more work; wait exceeds the handoff deadline for 32m · next step: investigate the abnormal wait; the flag clears when the check starts
-- 2026-11-28T21:45:54Z · needs_input
-- 2026-11-28T21:45:54Z · message_delivered: 1 message(s)
-- 2026-11-28T21:47:22Z · body
-- 2026-11-28T22:09:07Z · body
-- 2026-11-28T22:17:08Z · body
-- 2026-11-28T22:21:01Z · CTO nudge: held — handoff gate is running
-- 2026-11-28T22:22:48Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
 - 2026-11-28T22:22:49Z · status active→review
-- 2026-11-28T22:22:49Z · message_queued at 2026-11-28T22:22:49.601Z
-- 2026-11-28T22:23:29Z · note: review pass 1: good to go
-- 2026-11-28T22:31:41Z · close-out gate completed in 97s
-

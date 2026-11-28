@@ -204,7 +204,7 @@ your task files, and serves a JSON API plus a live event stream. It adds no new
 business logic — it's a transport layer over the same core the CLI uses.
 
 ```bash
-repoos serve                 # http://127.0.0.1:7171 (or your Tailscale IP, if detected)
+repoos serve                 # prints this project's address (or your Tailscale IP, if detected)
 repoos serve --port 8080     # custom port
 repoos serve --host 0.0.0.0  # listen on all interfaces
 repoos serve --quiet         # no terminal activity log
@@ -277,8 +277,8 @@ won't clobber a body edit an agent made a moment earlier.
 
 ## The web UI
 
-`repoos serve` also serves a web UI at the root URL — open `http://127.0.0.1:7171`
-in a browser. It's a live control plane: a dashboard, the work board, an Agents
+`repoos serve` also serves a web UI at the root URL. Open the address printed
+at startup in a browser; each project has its own stable port. It's a live control plane: a dashboard, the work board, an Agents
 page for configuring and running coding agents, a context-docs viewer with
 skills, and settings. All reading from the API and updating in real time via the
 SSE stream. Edit a task file in your editor (or let an agent edit it) and the

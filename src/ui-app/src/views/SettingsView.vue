@@ -436,7 +436,7 @@ onMounted(async () => {
   window.addEventListener("keydown", onSettingsSearchKey);
   notifications.refreshAvailability();
   try {
-    tunnelReadiness.value = await api("/api/tunnel/readiness?port=7171");
+    tunnelReadiness.value = await api("/api/tunnel/readiness");
   } catch {
     /* status remains safe default */
   }
