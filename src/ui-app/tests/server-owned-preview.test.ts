@@ -265,6 +265,11 @@ describe("server-owned previews (#0096 integration)", () => {
 
   it("rejects a preview for a task whose worktree is missing (validation before starting anything)", async () => {
     const fx = makeFixture();
+    // Even though this fixture requests port 0 (which must not register), keep
+    // every real startServer() in this test isolated from the user's registry.
+    const registryDir = mkdtempSync(join(tmpdir(), "repoos-sop-registry-"));
+    const priorRegistryDir = process.env.REPOOS_SERVERS_REGISTRY_DIR;
+    process.env.REPOOS_SERVERS_REGISTRY_DIR = registryDir;
     // A task with a branch that has NO worktree must not start anything.
     const ghost = `---
 id: "0009"
@@ -283,6 +288,9 @@ branch: feat/ghost
     } finally {
       await server.close();
       fx.clean();
+      if (priorRegistryDir === undefined) delete process.env.REPOOS_SERVERS_REGISTRY_DIR;
+      else process.env.REPOOS_SERVERS_REGISTRY_DIR = priorRegistryDir;
+      rmSync(registryDir, { recursive: true, force: true });
     }
   }, 60_000);
 });
