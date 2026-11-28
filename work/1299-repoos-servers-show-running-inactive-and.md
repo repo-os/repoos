@@ -63,3 +63,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:41:41Z · body
 - 2026-11-28T17:43:16Z · status active→review
 - 2026-11-28T17:43:16Z · message_queued at 2026-11-28T17:43:16.404Z
+- 2026-11-28T17:43:16Z · note: shots: skipped — Docs site skipped: no docs shot declared
