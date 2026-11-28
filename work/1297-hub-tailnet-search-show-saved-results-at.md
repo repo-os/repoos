@@ -2,7 +2,7 @@
 id: "1297"
 title: "Hub tailnet search: show saved results at once, add each machine as it answers, give up fast on silent ones"
 type: feature
-status: review
+status: active
 priority: p1
 area: [mobile, server]
 assigned_to: ai
@@ -12,6 +12,7 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
 updated_at: "2026-11-28T05:45:01Z"
+review_rounds: 1
 review_passes: 1
 ---
 ## Problem
@@ -66,3 +67,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:43:56Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-28T05:45:00Z · note: review pass 1: needs some work
 - 2026-11-28T05:45:01Z · message_delivered: 1 message(s)
+- 2026-11-28T05:45:01Z · status review→active
