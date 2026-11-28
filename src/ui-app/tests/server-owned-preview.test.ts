@@ -174,6 +174,9 @@ describe("server-owned previews (#0096 integration)", () => {
 
   it("serves each task's own worktree on distinct ports and keeps the main server healthy through a rebuild", async () => {
     const fx = makeFixture();
+    const registryDir = mkdtempSync(join(tmpdir(), "repoos-sop-registry-"));
+    const priorRegistryDir = process.env.REPOOS_SERVERS_REGISTRY_DIR;
+    process.env.REPOOS_SERVERS_REGISTRY_DIR = registryDir;
     const mainPort = await reservePort();
     const server = await startServer({ root: fx.root, host: "127.0.0.1", port: mainPort });
     const healthUrl = `http://127.0.0.1:${mainPort}/api/health`;
@@ -254,6 +257,9 @@ describe("server-owned previews (#0096 integration)", () => {
       clearInterval(poller);
       await server.close();
       fx.clean();
+      if (priorRegistryDir === undefined) delete process.env.REPOOS_SERVERS_REGISTRY_DIR;
+      else process.env.REPOOS_SERVERS_REGISTRY_DIR = priorRegistryDir;
+      rmSync(registryDir, { recursive: true, force: true });
     }
   }, 120_000);
 

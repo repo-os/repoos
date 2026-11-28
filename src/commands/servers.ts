@@ -7,6 +7,8 @@ import {
 } from "../core/server-registry.js";
 import { collectTailnetServers, type ListedServer } from "../core/tailnet-servers.js";
 import { c } from "../cli/colors.js";
+import { existsSync } from "node:fs";
+import { getServiceStatus, listServices } from "../core/service-manager.js";
 
 // Re-exported for callers (and tests) that used to import these from the CLI
 // command before tailnet discovery moved into `src/core/tailnet-servers.ts` so
@@ -80,6 +82,9 @@ export interface ServersCommandDeps {
   root?: string;
   /** Test seam: replace tailnet collection (the CLI path has no network seam). */
   collect?: typeof collectTailnetServers;
+  /** Test seams for installed service discovery and live status. */
+  listServices?: typeof listServices;
+  getServiceStatus?: typeof getServiceStatus;
 }
 
 export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}): Promise<void> {
@@ -94,6 +99,20 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
   let pruned: number | undefined;
   if (prune) pruned = await pruneStaleServerRegistryEntries();
   const localRows = await listValidatedServerRegistry();
+  const activeRows = localRows.filter((row) => row.valid);
+  const inactiveServices: { name: string; port: number; root: string }[] = [];
+  let staleCount = localRows.filter((row) => !row.valid).length;
+  if (!tailscale) {
+    const installed = (deps.listServices ?? listServices)().services;
+    const runningRoots = new Set(activeRows.map((row) => row.entry.root));
+    for (const service of installed) {
+      if (!existsSync(service.root) || runningRoots.has(service.root)) continue;
+      const live = await (deps.getServiceStatus ?? getServiceStatus)(service.root);
+      if (!live || live.status !== "running") {
+        inactiveServices.push({ name: service.id.replace(/-[a-f0-9]{8}$/, ""), port: service.port, root: service.root });
+      }
+    }
+  }
   const local: ListedServer[] = localRows.map((row) => ({
     host: "local",
     port: row.entry.port,
@@ -153,7 +172,15 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
       return;
     }
     console.log(c.bold("  Registered RepoOS servers:\n"));
-    for (const row of localRows) printLocalRow(row);
+    console.log(c.bold("  Running:\n"));
+    for (const row of activeRows) printLocalRow(row);
+    console.log(c.bold("\n  Inactive:\n"));
+    if (!inactiveServices.length) console.log(c.dim("  None."));
+    for (const service of inactiveServices) {
+      console.log(`  ${c.cyan(String(service.port).padStart(5))}  ${c.dim("inactive")}  ${c.bold(service.name)}`);
+      console.log(`         ${c.dim(service.root)}`);
+    }
+    if (staleCount) console.log(c.yellow(`\n  ${staleCount} stale registry entr${staleCount === 1 ? "y" : "ies"}; run repoos servers --prune to remove.`));
     return;
   }
   console.log(c.bold(tailscale ? "  RepoOS servers by host:\n" : "  Registered RepoOS servers:\n"));
