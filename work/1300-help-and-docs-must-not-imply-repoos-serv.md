@@ -15,7 +15,6 @@ updated_at: "2026-11-28T22:17:08Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 dev_error_count: 1
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-11-28T19:59:52.275Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -66,7 +65,7 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 "highlight": "input[placeholder=\"Project serve port\"]",
 "steps": [
 {
-  "click": "#setting-tunnelEnabled button"
+"click": "#setting-tunnelEnabled button"
 }
 ]
 }
