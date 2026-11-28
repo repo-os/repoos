@@ -2,7 +2,7 @@
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T18:24:54Z"
+updated_at: "2026-11-28T18:25:46Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -75,3 +75,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:53:19Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-11-28T17:53:20Z · message_delivered: 1 message(s)
 - 2026-11-28T18:24:54Z · body
+- 2026-11-28T18:25:46Z · status active→review
