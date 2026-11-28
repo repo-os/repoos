@@ -56,14 +56,12 @@ function isSelected(key: string): boolean {
         </div>
       </div>
 
-      <div v-if="busy" class="state-center discovery-state" data-testid="hub-discovery-busy">
+      <div v-if="busy" class="discovery-message" data-testid="hub-discovery-busy" role="status">
         <Radar class="discovery-spin" :size="34" aria-hidden="true" />
-        <p class="hero-sub">
-          {{ servers.length ? "Saving the servers you picked…" : "Looking for RepoOS servers…" }}
-        </p>
+        <span>{{ servers.length ? "Refreshing results…" : "Looking for RepoOS servers…" }}</span>
       </div>
 
-      <template v-else>
+      <template>
         <p v-if="message" class="discovery-message" data-testid="hub-discovery-message">
           {{ message }}
         </p>
@@ -81,7 +79,7 @@ function isSelected(key: string): boolean {
                 saved: server.saved,
                 'not-selectable': !server.selectable,
               }"
-              :disabled="!server.selectable || busy"
+              :disabled="!server.selectable"
               :aria-pressed="isSelected(server.key)"
               data-testid="hub-tailnet-result"
               @click="emit('toggle', server.key)"
@@ -142,7 +140,7 @@ function isSelected(key: string): boolean {
       </template>
     </div>
 
-    <div v-if="!busy" class="discovery-actions">
+    <div v-if="!busy || selected.length" class="discovery-actions">
       <button
         v-if="projectServers.length"
         type="button"

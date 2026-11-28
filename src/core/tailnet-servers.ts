@@ -17,13 +17,13 @@ import type { RemoteValidationConfig, RemoteValidationHost } from "./types.js";
 const execFileAsync = promisify(execFile);
 
 /** Per-command budget for one remote host. */
-export const HOST_TIMEOUT_MS = 8_000;
+export const HOST_TIMEOUT_MS = 3_500;
 /** Whole-request budget for one discovery pass; slow hosts become `unreachable`. */
-export const DISCOVERY_DEADLINE_MS = 25_000;
+export const DISCOVERY_DEADLINE_MS = 4_800;
 /** Machine-level HTTP endpoint bound directly to the Tailscale interface. */
 export const TAILNET_DISCOVERY_PORT = 41641;
 /** Leave time for the peer listener's local Tailscale URL enrichment. */
-const HTTP_DISCOVERY_TIMEOUT_MS = 7_000;
+const HTTP_DISCOVERY_TIMEOUT_MS = 1_800;
 /** `tailscale status --json` is local and cheap; never let it hold a request. */
 const TAILSCALE_STATUS_TIMEOUT_MS = 2_000;
 /** URL enrichment is a nicety; a slow `serve status` must not hide servers. */
@@ -535,6 +535,8 @@ export interface CollectTailnetOptions {
   annotateUrls?: boolean;
   /** Test seam for the deadline clock. */
   now?: () => number;
+  /** Called as each peer finishes; local rows are emitted first. */
+  onPeerResult?: (rows: ListedServer[]) => void;
 }
 
 export async function defaultHttpDiscovery(
@@ -649,6 +651,7 @@ export async function collectTailnetServers(
         }),
       }))
     : local;
+  options.onPeerResult?.(localRows);
 
   const remoteExec = options.remoteExec ?? defaultRemoteExec;
   const configuredByHost = new Map((options.remoteHosts ?? []).map((host) => [host.host, host]));
@@ -755,9 +758,11 @@ export async function collectTailnetServers(
           ];
         }
       };
-      return within(work(), deadlineAt - now(), () => [
+      const rows = await within(work(), deadlineAt - now(), () => [
         { host: peer.host, ...displayFields, unreachable: true, reason: "timed out" },
       ]);
+      options.onPeerResult?.(rows);
+      return rows;
     }),
   );
   return {

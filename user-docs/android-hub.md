@@ -141,7 +141,7 @@ search field.
 ## Find servers on my tailnet
 
 Once you have saved one server you trust, the picker offers **Find servers on my
-tailnet**. The phone makes one request to that saved server; the server runs
+tailnet**. The phone makes one request to that saved server and shows the last results while refreshing. Each machine's rows update as soon as that machine answers, so an unresponsive peer does not hide results from other machines. The server runs
 `tailscale status` on its own machine, probes each peer's small HTTP discovery
 endpoint on port 41641 over the encrypted Tailscale network, and falls back to SSH for older RepoOS versions. The discovery request is plain HTTP; Tailscale's WireGuard transport encrypts it. Project URLs returned by discovery use HTTPS Serve URLs. Your phone never scans the tailnet.
 Peers are
