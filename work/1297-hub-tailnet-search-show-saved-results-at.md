@@ -5,11 +5,13 @@ type: feature
 status: inbox
 priority: p1
 area: [mobile, server]
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T04:54:41Z"
+updated_at: "2026-11-28T04:54:44Z"
 ---
 ## Problem
 
@@ -46,3 +48,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 ## Activity
 
 - 2026-11-28T04:54:41Z · created · t@t
+- 2026-11-28T04:54:44Z · cli_override, model_override
