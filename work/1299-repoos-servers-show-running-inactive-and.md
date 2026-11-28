@@ -1,8 +1,4 @@
 ---
-updated_at: "2026-11-28T22:03:17Z"
-review_passes: 2
-review_failed_report_retries: 0
-review_timeout_retries: 0
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
@@ -15,10 +11,7 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-11-28T18:31:38.528Z: repoos check failed: ui-smoke — UI smoke test failed: Console errors (18): Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be o… (truncated)"
-review_rounds: 1
-dev_error_count: 1
+updated_at: "2026-11-28T17:43:16Z"
 ---
 ## Problem
 
@@ -56,6 +49,7 @@ Observed on 2026-11-28:
 - `repoos service list` already reports live process state; reuse that check rather than writing a second one.
 - Zero runtime dependencies. Do not change `repoos.toml`.
 
+
 ## Activity
 
 - 2026-11-28T17:31:37Z · created · t@t
@@ -65,35 +59,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:32:26Z · cli_override, model_override
 - 2026-11-28T17:32:28Z · status inbox→ready
 - 2026-11-28T17:32:29Z · status ready→active, branch
-- 2026-11-28T17:35:02Z · body
-- 2026-11-28T17:37:46Z · body
-- 2026-11-28T17:41:41Z · body
 - 2026-11-28T17:43:16Z · status active→review
-- 2026-11-28T17:43:16Z · message_queued at 2026-11-28T17:43:16.404Z
-- 2026-11-28T17:43:16Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-28T17:43:51Z · note: review pass 1: needs some work
-- 2026-11-28T17:43:52Z · message_delivered: 1 message(s)
-- 2026-11-28T17:43:52Z · status review→active
-- 2026-11-28T17:48:28Z · body
-- 2026-11-28T17:50:10Z · message_queued at 2026-11-28T17:50:10.081Z
-- 2026-11-28T17:50:22Z · CTO nudge: held — an undelivered message is already queued
-- 2026-11-28T17:53:19Z · watchdog: restarting engineer because a queued message waited 3m with no live process
-- 2026-11-28T17:53:20Z · message_delivered: 1 message(s)
-- 2026-11-28T18:24:54Z · body
-- 2026-11-28T18:25:46Z · status active→review
-- 2026-11-28T18:25:48Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-28T18:31:35Z · message_queued at 2026-11-28T18:31:35.374Z
-- 2026-11-28T18:31:35Z · note: review pass 2: failed — no usable report
-- 2026-11-28T18:31:38Z · message_delivered: 1 message(s)
-- 2026-11-28T18:31:41Z · note: review pass 3: failed — no usable report
-- 2026-11-28T18:31:46Z · note: review pass 4: failed — no usable report
-- 2026-11-28T18:31:47Z · needs_input
-- 2026-11-28T20:43:05Z · needs_input (review-failed) cleared for review again by hello@repoos.org
-- 2026-11-28T20:58:54Z · note: review pass 5: timed out after 15 minutes — no report (retrying once automatically)
-- 2026-11-28T21:14:09Z · note: review pass 6: timed out after 15 minutes — no report; human needed
-- 2026-11-28T21:14:09Z · needs_input
-- 2026-11-28T22:02:31Z · needs_input (review-failed) cleared for review again by hello@repoos.org
-- 2026-11-28T22:03:17Z · note: review pass 7: good to go
-
-
-
