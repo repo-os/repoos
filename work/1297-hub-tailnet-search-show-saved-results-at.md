@@ -11,7 +11,7 @@ branch: feat/hub-tailnet-search-show-saved-results-at
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T05:21:16Z"
+updated_at: "2026-11-28T05:22:29Z"
 ---
 ## Problem
 
@@ -59,3 +59,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:21:15Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
 - 2026-11-28T05:21:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: I preserved selection keys across peer refreshes, including when a selected result temporarily disappears from the refreshed rows, which matches the stated UX. I’m rerunning the complete gate against that final behavior before drafting the… · stderr: Reading additional input from stdin... 2026-11-28T04:56:44.120504Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-tailnet-search-show-saved-results-at/user-docs/android-hub.md: The phone makes one request to that …
 - 2026-11-28T05:21:16Z · message_delivered: 1 message(s)
+- 2026-11-28T05:22:29Z · CTO nudge: held — handoff gate is running
