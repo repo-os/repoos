@@ -309,7 +309,7 @@ describe("mobile tailnet discovery", () => {
       expect(result.tailscaleUnavailable).toBe(false);
     }
     expect(fetchImpl).toHaveBeenCalledWith(
-      "https://bee.tailc0c173.ts.net:7499/api/servers/tailnet",
+      "https://bee.tailc0c173.ts.net:7499/api/servers/tailnet?stream=1",
       expect.objectContaining({
         credentials: "same-origin",
         headers: { Accept: "application/json" },
