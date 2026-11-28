@@ -11,7 +11,7 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T17:43:52Z"
+updated_at: "2026-11-28T17:44:01Z"
 review_rounds: 1
 review_passes: 1
 ---
