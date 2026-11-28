@@ -2,7 +2,7 @@
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T17:32:26Z"
+updated_at: "2026-11-28T17:32:28Z"
 ---
 ## Problem
 
@@ -57,3 +57,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:31:44Z · body: Notes for AI (added)
 - 2026-11-28T17:31:44Z · needs_input
 - 2026-11-28T17:32:26Z · cli_override, model_override
+- 2026-11-28T17:32:28Z · status inbox→ready
