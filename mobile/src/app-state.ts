@@ -187,9 +187,9 @@ export async function discoverTailnet(): Promise<void> {
     trustedUrl: trusted.url,
     message: "",
     error: "",
-    rows: [],
-    results: [],
-    selected: [],
+    rows: discovery.value.rows,
+    results: discovery.value.results,
+    selected: discovery.value.selected,
   };
   if (readHubFixture() === "discover") {
     const rows = fixtureTailnetRows();
@@ -205,7 +205,20 @@ export async function discoverTailnet(): Promise<void> {
     };
     return;
   }
-  const outcome = await fetchTailnetServers(trusted.url, { serverName: trusted.name });
+  const outcome = await fetchTailnetServers(trusted.url, {
+    serverName: trusted.name,
+    onServers(freshRows) {
+      const hosts = new Set(freshRows.map((row) => row.host));
+      const rows = [...discovery.value.rows.filter((row) => !hosts.has(row.host)), ...freshRows];
+      const results = mergeTailnetResults(rows, servers.value);
+      discovery.value = {
+        ...discovery.value,
+        rows,
+        results,
+        selected: discovery.value.selected.filter((key) => results.some((result) => result.key === key && result.selectable)),
+      };
+    },
+  });
   if (outcome.kind !== "ok") {
     discovery.value = {
       ...discovery.value,
@@ -225,7 +238,7 @@ export async function discoverTailnet(): Promise<void> {
     error: "",
     rows: outcome.servers,
     results,
-    selected: [],
+    selected: discovery.value.selected,
   };
 }
 
@@ -246,7 +259,7 @@ export function toggleDiscovered(key: string): void {
  * purpose: `addServer` persists the whole list after each add.
  */
 export async function addSelectedDiscovered(): Promise<void> {
-  if (discovery.value.status === "loading") return;
+  if (discovery.value.status === "loading" && discovery.value.selected.length === 0) return;
   const picks = discovery.value.results.filter(
     (result) => result.selectable && discovery.value.selected.includes(result.key),
   );

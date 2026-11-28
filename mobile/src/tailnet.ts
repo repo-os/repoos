@@ -282,6 +282,7 @@ export interface FetchTailnetOptions {
   timeoutMs?: number;
   /** Display name of the trusted server, used in user-facing messages. */
   serverName?: string;
+  onServers?: (servers: TailnetServer[]) => void;
 }
 
 /**
@@ -300,9 +301,9 @@ export async function fetchTailnetServers(
   const fetchImpl = options.fetchImpl ?? fetch;
   const label = options.serverName?.trim() || serverBase.replace(/^https:\/\//, "");
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? 30_000);
+  const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? 8_000);
   try {
-    const res = await fetchImpl(`${serverBase}/api/servers/tailnet`, {
+    const res = await fetchImpl(`${serverBase}/api/servers/tailnet?stream=1`, {
       signal: controller.signal,
       // The endpoint is authenticated like every other /api route. `same-origin`
       // sends the platform cookie jar when Hub is served by the same origin
@@ -330,7 +331,29 @@ export async function fetchTailnetServers(
         message: `The server answered ${res.status}. Add a server manually, or try again later.`,
       };
     }
-    const body = (await res.json().catch(() => null)) as TailnetPayload | null;
+    let body: TailnetPayload | null = null;
+    if (res.headers.get("content-type")?.includes("text/event-stream") && res.body) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let pending = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        pending += decoder.decode(value, { stream: !done });
+        const events = pending.split("\n\n");
+        pending = events.pop() ?? "";
+        for (const event of events) {
+          const type = /^event: (.+)$/m.exec(event)?.[1];
+          const data = /^data: (.+)$/m.exec(event)?.[1];
+          if (!data) continue;
+          const parsed = JSON.parse(data) as TailnetPayload;
+          if (type === "peer") options.onServers?.(Array.isArray(parsed.servers) ? parsed.servers : []);
+          if (type === "done") body = parsed;
+        }
+        if (done) break;
+      }
+    } else {
+      body = (await res.json().catch(() => null)) as TailnetPayload | null;
+    }
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return { kind: "outdated", message: outdatedMessage(label) };
     }

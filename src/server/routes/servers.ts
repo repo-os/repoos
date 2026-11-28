@@ -60,6 +60,7 @@ export interface TailnetDiscoveryDeps {
   httpDiscovery?: CollectTailnetOptions["httpDiscovery"];
   deadlineMs?: number;
   now?: () => number;
+  onPeerResult?: (rows: ListedServer[]) => void;
 }
 
 /**
@@ -113,6 +114,7 @@ export async function buildTailnetDiscoveryPayload(
     ...(deps.remoteExec ? { remoteExec: deps.remoteExec } : {}),
     ...(deps.httpDiscovery ? { httpDiscovery: deps.httpDiscovery } : {}),
     ...(deps.now ? { now: deps.now } : {}),
+    ...(deps.onPeerResult ? { onPeerResult: deps.onPeerResult } : {}),
   });
 
   return {
@@ -123,8 +125,28 @@ export async function buildTailnetDiscoveryPayload(
   };
 }
 
-export const getTailnetServers: RouteHandler = async (ctx, _req, res) => {
-  return json(res, 200, await buildTailnetDiscoveryPayload(ctx.config));
+export const getTailnetServers: RouteHandler = async (ctx, req, res) => {
+  if (!new URL(req.url ?? "/", "http://localhost").searchParams.has("stream"))
+    return json(res, 200, await buildTailnetDiscoveryPayload(ctx.config));
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    Connection: "keep-alive",
+    "X-Accel-Buffering": "no",
+  });
+  try {
+    const payload = await buildTailnetDiscoveryPayload(ctx.config, {
+      onPeerResult(rows) {
+        if (!res.writableEnded) res.write(`event: peer\ndata: ${JSON.stringify({ servers: rows })}\n\n`);
+      },
+    });
+    if (!res.writableEnded) {
+      res.write(`event: done\ndata: ${JSON.stringify(payload)}\n\n`);
+      res.end();
+    }
+  } catch {
+    if (!res.writableEnded) res.end();
+  }
 };
 
 function normalizedAddress(value: string | undefined): string {
