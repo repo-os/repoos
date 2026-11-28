@@ -11,7 +11,7 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T17:50:22Z"
+updated_at: "2026-11-28T17:53:19Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -72,3 +72,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:48:28Z · body
 - 2026-11-28T17:50:10Z · message_queued at 2026-11-28T17:50:10.081Z
 - 2026-11-28T17:50:22Z · CTO nudge: held — an undelivered message is already queued
+- 2026-11-28T17:53:19Z · watchdog: restarting engineer because a queued message waited 3m with no live process
