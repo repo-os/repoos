@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 140804
-last_close_out_gate_at: "2026-11-28T22:34:14.027Z"
 id: "1300"
 title: Help and docs must not imply repoos serve always uses port 7171
 type: bug
-status: review
+status: done
 priority: p3
 area: [cli, docs, web]
+merged_commit: a98416b97761570550ba619fd3336cb9b9195b02
 assigned_to: ai
 created_by: t@t
 branch: feat/help-and-docs-must-not-imply-repoos-serv
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
 updated_at: "2026-11-28T22:34:14Z"
+last_close_out_gate_ms: 140804
+last_close_out_gate_at: "2026-11-28T22:34:14.027Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 dev_error_count: 1

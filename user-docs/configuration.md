@@ -96,7 +96,7 @@ skillSuggestions = false
 worktreeWarnThreshold = 20     # 0 disables the warning
 
 # ── Server and UI ────────────────────────────────────────────────────────
-servePort = 7171   # omit to derive a stable per-repo port (7200-7999)
+servePort = 7171   # example override; omit to derive a stable per-repo port (7200-7999)
 activityAnimationEnabled = true             # false = plain status dots, no motion
 activityAnimationStyle = "orbital-pixel"   # compact agent-activity indicator; see table below
 activityAnimationSize = "16"               # fixed pixels: 8, 12, 16, 20 or 24; see table below
@@ -477,6 +477,7 @@ labels are `Draft`, `Inbox`, `Ready`, `Active`, `Review`, `Done`.
 ## Server and UI
 
 ```toml
+# Example override; omit this setting to use the stable port derived for this repo.
 servePort = 7171
 strictBuild = false
 tailnetDiscovery = true

@@ -7,7 +7,8 @@ no third-party dependencies.
 
 The scaffold ships a native sidebar workspace with a **local server registry**
 (Application Support JSON). Adding or editing a server normalizes HTTPS origins
-(or HTTP for a loopback development server such as `localhost:7171`),
+(or HTTP for a loopback development server such as `localhost:7171` — an example
+port; use the address printed by `repoos serve`),
 calls `GET /api/health` with a 10-second timeout, and only then persists the
 entry. Adding takes only an address; the Hub derives the sidebar name from the
 server's reported repository name (falling back to its address), and the

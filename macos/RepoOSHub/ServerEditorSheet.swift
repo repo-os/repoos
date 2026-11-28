@@ -34,7 +34,7 @@ struct ServerEditorSheet: View {
 
             Form {
                 if addsServer {
-                    TextField("Server URL", text: $draft.originText, prompt: Text("localhost:7171 or repo.example.com"))
+                    TextField("Server URL", text: $draft.originText, prompt: Text("localhost:port or repo.example.com"))
                         .focused($focusedField, equals: .origin)
                 } else {
                     TextField("Display name", text: $draft.name)

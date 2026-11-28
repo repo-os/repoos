@@ -54,9 +54,6 @@ async function refreshReadiness(): Promise<void> {
   } catch {
     readiness.value = null;
   }
-  // Readiness unavailable (offline / not configured) — still give the form a
-  // sane default so the preview works.
-  if (!portTouched.value && !form.port) form.port = "7171";
 }
 
 function preview(): void {
@@ -143,7 +140,7 @@ onMounted(() => {
               type="number"
               min="1"
               max="65535"
-              placeholder="7171"
+              placeholder="Project serve port"
               @input="portTouched = true"
           /></label>
           <label v-if="!form.noAccess"
