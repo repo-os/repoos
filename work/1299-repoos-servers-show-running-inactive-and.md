@@ -3,9 +3,6 @@ id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: core
 assigned_to: ai
@@ -56,3 +53,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:31:37Z · created · t@t
 - 2026-11-28T17:31:38Z · needs_input
 - 2026-11-28T17:31:44Z · body: Notes for AI (added)
+- 2026-11-28T17:31:44Z · needs_input
