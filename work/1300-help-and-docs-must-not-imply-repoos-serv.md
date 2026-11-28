@@ -3,6 +3,9 @@ id: "1300"
 title: Help and docs must not imply repoos serve always uses port 7171
 type: bug
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Automatic recovery could not restart the engineer: task is already running or finalizing"
 priority: p3
 area: [cli, docs, web]
 assigned_to: ai
@@ -11,7 +14,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T20:16:26Z"
+updated_at: "2026-11-28T20:16:30Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 dev_error_count: 1
@@ -100,3 +103,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T19:59:52Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-11-28T19:27:58.983630Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
 - 2026-11-28T19:59:52Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-11-28T19:27:58.983630Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
 - 2026-11-28T20:16:26Z · watchdog: restarting engineer because a queued message waited 48m with no live process
+- 2026-11-28T20:16:30Z · watchdog: active-without-engineer recovery failed — task is already running or finalizing
