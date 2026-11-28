@@ -2,7 +2,7 @@
 id: "1300"
 title: Help and docs must not imply repoos serve always uses port 7171
 type: bug
-status: active
+status: review
 priority: p3
 area: [cli, docs, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T17:34:18Z"
+updated_at: "2026-11-28T22:22:49Z"
 ---
 ## Problem
 
@@ -62,3 +62,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T17:34:14Z · cli_override, model_override
 - 2026-11-28T17:34:16Z · status inbox→ready
 - 2026-11-28T17:34:18Z · status ready→active, branch
+- 2026-11-28T22:22:49Z · status active→review
