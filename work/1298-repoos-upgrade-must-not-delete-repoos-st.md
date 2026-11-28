@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1333562
-last_close_out_gate_at: "2026-11-28T06:22:44.960Z"
 id: "1298"
 title: repoos upgrade must not delete ~/.repoos state on a legacy install layout
 type: bug
-status: review
+status: done
 priority: p1
 area: cli
+merged_commit: e1002d912599f03c56c06188ba8dc08bf7d389df
 assigned_to: ai
 created_by: t@t
 branch: feat/repoos-upgrade-must-not-delete-repoos-st
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:59:44Z"
 updated_at: "2026-11-28T06:22:44Z"
+last_close_out_gate_ms: 1333562
+last_close_out_gate_at: "2026-11-28T06:22:44.960Z"
 review_passes: 1
 ---
 ## Problem
