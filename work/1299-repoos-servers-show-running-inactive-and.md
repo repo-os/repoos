@@ -1,0 +1,51 @@
+---
+id: "1299"
+title: "repoos servers: show running, inactive and stale servers as three groups"
+type: feature
+status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Notes for AI"
+priority: p2
+area: core
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-11-28T17:31:37Z"
+updated_at: "2026-11-28T17:31:38Z"
+---
+## Problem
+
+`repoos servers` only lists entries in `~/.repoos/servers/<port>.json`, written by servers when they start. Installed projects that are stopped don't appear, although `~/.repoos/services.json` (shown by `repoos service list`) knows about them. Dead entries left by test runs are printed with the same weight as real servers.
+
+Observed on 2026-11-28:
+
+- Running: repoos, divot.
+- Installed but stopped, not shown: pn, lightingai, squishy, opex, tuk-private. `services.json` still says `status: "running"` for pn although nothing listens on its port.
+- Stale: two `repoos-sop-*` entries rooted under `/private/tmp/repoos-vitest-*`.
+
+## Wanted
+
+`repoos servers` (command line, local machine) shows three groups:
+
+1. **Running** — as today.
+2. **Inactive** — installed services with no running server for that root. Show name, port and path. Decide this from a live check (registry validation / port probe), never from the saved `status` field.
+3. **Stale** — dead or invalid registry entries, folded into one summary line with the count and the `repoos servers --prune` hint.
+
+## Acceptance criteria
+
+- A project appears in one group only; match registry entries and services by root. A server started outside its service (e.g. by hand) counts as Running.
+- A service whose root no longer exists is not shown as a normal Inactive project.
+- `--json` stays backward compatible for existing consumers (tailnet discovery falls back to `repoos servers --json` over SSH, including older and newer versions on each side). Inactive projects must not be reported as running servers there.
+- Tests no longer write into the real `~/.repoos/servers/`; find the test path that leaks `repoos-sop-*` entries and isolate it.
+- Tests cover each group, and `user-docs/cli.md` is updated.
+
+## Out of scope
+
+- The phone app, web UI and `--tailscale` output.
+- Projects with a `repoos.toml` but no installed service (no filesystem scanning).
+
+## Activity
+
+- 2026-11-28T17:31:37Z · created · t@t
+- 2026-11-28T17:31:38Z · needs_input
