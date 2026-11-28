@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-11-28T18:31:38.528Z: repoos check failed: ui-smoke — UI smoke test failed: Console errors (18): Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be o… (truncated)"
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
@@ -81,3 +83,4 @@ Observed on 2026-11-28:
 - 2026-11-28T18:31:35Z · message_queued at 2026-11-28T18:31:35.374Z
 - 2026-11-28T18:31:35Z · note: review pass 2: failed — no usable report
 - 2026-11-28T18:31:38Z · message_delivered: 1 message(s)
+
