@@ -4,6 +4,7 @@ import { resolveRemoteHosts } from "../core/remote-hosts.js";
 import {
   listValidatedServerRegistry,
   pruneStaleServerRegistryEntries,
+  canonicalRegistryRoot,
 } from "../core/server-registry.js";
 import { collectTailnetServers, type ListedServer } from "../core/tailnet-servers.js";
 import { c } from "../cli/colors.js";
@@ -104,9 +105,10 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
   let staleCount = localRows.filter((row) => !row.valid).length;
   if (!tailscale) {
     const installed = (deps.listServices ?? listServices)().services;
-    const runningRoots = new Set(activeRows.map((row) => row.entry.root));
+    const runningRoots = new Set(activeRows.map((row) => canonicalRegistryRoot(row.entry.root)));
     for (const service of installed) {
-      if (!existsSync(service.root) || runningRoots.has(service.root)) continue;
+      if (!existsSync(service.root) || runningRoots.has(canonicalRegistryRoot(service.root)))
+        continue;
       const live = await (deps.getServiceStatus ?? getServiceStatus)(service.root);
       if (!live || live.status !== "running") {
         inactiveServices.push({

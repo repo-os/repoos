@@ -16,6 +16,94 @@ import {
 } from "../../commands/servers.js";
 import * as registry from "../../core/server-registry.js";
 
+describe("repoos servers local groups", () => {
+  it("groups running, inactive, and stale entries, deduplicates roots, and omits removed roots", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-servers-groups-"));
+    const inactiveRoot = join(root, "inactive");
+    const runningRoot = join(root, "running");
+    const vanishedRoot = join(root, "vanished");
+    mkdirSync(inactiveRoot);
+    mkdirSync(runningRoot);
+    const listed = vi.spyOn(registry, "listValidatedServerRegistry").mockResolvedValue([
+      {
+        entry: {
+          schema: 1,
+          port: 7311,
+          host: "127.0.0.1",
+          pid: process.pid,
+          root: runningRoot,
+          projectName: "running-project",
+          version: "test",
+          startedAt: new Date().toISOString(),
+          kind: "server",
+        },
+        valid: true,
+        staleReason: null,
+        uptimeSeconds: 12,
+        healthRoot: runningRoot,
+      },
+      {
+        entry: {
+          schema: 1,
+          port: 7312,
+          host: "127.0.0.1",
+          pid: -1,
+          root: join(root, "stale"),
+          projectName: "stale-project",
+          version: "test",
+          startedAt: new Date().toISOString(),
+          kind: "server",
+        },
+        valid: false,
+        staleReason: "dead-pid",
+        uptimeSeconds: null,
+        healthRoot: null,
+      },
+    ]);
+    const logs: string[] = [];
+    const log = vi.spyOn(console, "log").mockImplementation((...args) => {
+      logs.push(args.map(String).join(" "));
+    });
+    const listServices = () =>
+      ({
+        lingerEnabled: null,
+        services: [
+          { id: "inactive-project-abcd1234", root: inactiveRoot, port: 7313 },
+          { id: "running-project-abcd1234", root: runningRoot, port: 7311 },
+          { id: "vanished-project-abcd1234", root: vanishedRoot, port: 7314 },
+        ],
+      }) as ReturnType<typeof import("../../core/service-manager.js").listServices>;
+    const getServiceStatus = vi.fn(async () => ({ status: "stopped" }) as never);
+    try {
+      await cmdServers([], { listServices, getServiceStatus });
+      const text = logs.join("\n");
+      expect(text).toContain("Running:");
+      expect(text).toContain("running-project");
+      expect(text).toContain("Inactive:");
+      expect(text).toContain("inactive-project");
+      expect(text).toContain(inactiveRoot);
+      expect(text).not.toContain("vanished-project");
+      expect(text).toContain("1 stale registry entry");
+      expect(text).toContain("repoos servers --prune");
+      expect(getServiceStatus).toHaveBeenCalledTimes(1);
+      expect(getServiceStatus).toHaveBeenCalledWith(inactiveRoot);
+
+      logs.length = 0;
+      await cmdServers(["--json"], { listServices, getServiceStatus });
+      const json = JSON.parse(logs.join("\n")) as { servers: { projectName: string }[] };
+      expect(json.servers.map((server) => server.projectName)).toEqual([
+        "running-project",
+        "stale-project",
+      ]);
+      expect(JSON.stringify(json)).not.toContain("inactive-project");
+    } finally {
+      listed.mockRestore();
+      log.mockRestore();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("repoos servers --tailscale", () => {
   // Keep these SSH/fallback unit tests independent of whether this machine can
   // reach a real peer's HTTP discovery endpoint on the Tailscale network.
