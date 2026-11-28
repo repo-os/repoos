@@ -8,8 +8,10 @@ area: core
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T17:31:45Z"
+updated_at: "2026-11-28T17:32:26Z"
 ---
 ## Problem
 
@@ -54,3 +56,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:31:38Z · needs_input
 - 2026-11-28T17:31:44Z · body: Notes for AI (added)
 - 2026-11-28T17:31:44Z · needs_input
+- 2026-11-28T17:32:26Z · cli_override, model_override
