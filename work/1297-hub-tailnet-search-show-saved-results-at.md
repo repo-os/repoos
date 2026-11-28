@@ -70,3 +70,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:45:01Z · status review→active
 - 2026-11-28T05:54:32Z · body
 - 2026-11-28T05:56:39Z · status active→review
+- 2026-11-28T05:56:39Z · message_queued at 2026-11-28T05:56:39.652Z
