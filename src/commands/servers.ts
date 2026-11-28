@@ -166,7 +166,7 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
     console.log(c.yellow(tailnetFallbackNotice(remoteHosts.map((host) => host.host))));
   }
   if (!tailscale && !prune && pruned === undefined) {
-    if (localRows.length === 0) {
+    if (localRows.length === 0 && inactiveServices.length === 0) {
       console.log(c.dim("  No registered RepoOS servers."));
       console.log(
         c.dim("  Control-plane `repoos serve` processes register under ") +
