@@ -2,7 +2,7 @@
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -12,6 +12,7 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
 updated_at: "2026-11-28T17:43:52Z"
+review_rounds: 1
 review_passes: 1
 ---
 ## Problem
@@ -67,3 +68,4 @@ Observed on 2026-11-28:
 - 2026-11-28T17:43:16Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-28T17:43:51Z · note: review pass 1: needs some work
 - 2026-11-28T17:43:52Z · message_delivered: 1 message(s)
+- 2026-11-28T17:43:52Z · status review→active
