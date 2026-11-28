@@ -78,3 +78,4 @@ Observed on 2026-11-28:
 - 2026-11-28T18:25:46Z · status active→review
 - 2026-11-28T18:25:48Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-28T18:31:35Z · message_queued at 2026-11-28T18:31:35.374Z
+- 2026-11-28T18:31:35Z · note: review pass 2: failed — no usable report
