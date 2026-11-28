@@ -1,8 +1,6 @@
 ---
-updated_at: "2026-11-28T22:03:17Z"
-review_passes: 2
-review_failed_report_retries: 0
-review_timeout_retries: 0
+last_close_out_gate_ms: 1195112
+last_close_out_gate_at: "2026-11-28T22:31:26.961Z"
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
@@ -15,6 +13,10 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
+updated_at: "2026-11-28T22:31:26Z"
+review_passes: 2
+review_failed_report_retries: 0
+review_timeout_retries: 0
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-28T18:31:38.528Z: repoos check failed: ui-smoke — UI smoke test failed: Console errors (18): Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.; Failed to preconnect to https://fonts.gstatic.com/. Error: The Internet connection appears to be o… (truncated)"
 review_rounds: 1
@@ -94,6 +96,5 @@ Observed on 2026-11-28:
 - 2026-11-28T21:14:09Z · needs_input
 - 2026-11-28T22:02:31Z · needs_input (review-failed) cleared for review again by hello@repoos.org
 - 2026-11-28T22:03:17Z · note: review pass 7: good to go
-
-
+- 2026-11-28T22:31:26Z · close-out gate completed in 1195s
 
