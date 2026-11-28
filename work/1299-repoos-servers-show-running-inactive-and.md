@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-11-28T18:31:36Z"
+review_failed_report_retries: 1
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
@@ -11,7 +13,6 @@ branch: feat/repoos-servers-show-running-inactive-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T18:31:35Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -79,3 +80,4 @@ Observed on 2026-11-28:
 - 2026-11-28T18:25:48Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-28T18:31:35Z · message_queued at 2026-11-28T18:31:35.374Z
 - 2026-11-28T18:31:35Z · note: review pass 2: failed — no usable report
+
