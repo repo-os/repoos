@@ -11,7 +11,7 @@ branch: feat/hub-tailnet-search-show-saved-results-at
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T04:54:47Z"
+updated_at: "2026-11-28T05:10:12Z"
 ---
 ## Problem
 
@@ -51,3 +51,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T04:54:44Z · cli_override, model_override
 - 2026-11-28T04:54:46Z · status inbox→ready
 - 2026-11-28T04:54:47Z · status ready→active, branch
+- 2026-11-28T05:10:12Z · body
