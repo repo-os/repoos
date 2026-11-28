@@ -135,7 +135,7 @@ Your servers, pinned tasks, and preferences are stored locally in
 Click **Add server** at the bottom of the sidebar (or press **⌘⇧N**) and paste a
 server address:
 
-- `localhost:7171` for a local instance (loopback HTTP is fine),
+- for example, `localhost:7171` for a local instance (loopback HTTP is fine; use the port printed by `repoos serve`),
 - `repo.example.com` or `https://repo.example.com` for a remote server.
 
 The app saves an entry **only after a successful health check**: it calls
@@ -554,8 +554,9 @@ app relaunch depends on your macOS version:
 
 ### HTTPS expectations
 
-Remote servers must be served over **HTTPS**. Loopback HTTP (`http://localhost:7171`)
-is supported for local development only. If a server is served over plain HTTP
+Remote servers must be served over **HTTPS**. Loopback HTTP (for example,
+`http://localhost:7171`) is supported for local development only; use the port
+printed by `repoos serve`. If a server is served over plain HTTP
 on a non-loopback host, add it via an HTTPS reverse proxy first — the Hub has no
 "allow insecure" option, on purpose: weakening TLS would blur the boundary
 between who owns a session.

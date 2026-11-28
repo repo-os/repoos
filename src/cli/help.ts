@@ -497,7 +497,7 @@ const EXAMPLES: readonly Example[] = [
   { cmd: "repoos status", comment: "one-screen health snapshot" },
   { cmd: "repoos status --json", comment: "machine-readable, for agents/tools" },
   { cmd: "repoos index --json", comment: "machine-readable, for agents/tools" },
-  { cmd: "repoos serve", comment: "live API + SSE at http://127.0.0.1:7171" },
+  { cmd: "repoos serve", comment: "live API + SSE at the project-specific address printed at startup" },
 ];
 
 /** Command aliases accepted by the dispatcher (`src/cli/index.ts`). */
