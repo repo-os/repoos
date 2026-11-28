@@ -2,7 +2,7 @@
 id: "1298"
 title: repoos upgrade must not delete ~/.repoos state on a legacy install layout
 type: bug
-status: inbox
+status: ready
 priority: p1
 area: cli
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:59:44Z"
-updated_at: "2026-11-28T05:15:46Z"
+updated_at: "2026-11-28T05:15:49Z"
 ---
 ## Problem
 
@@ -43,3 +43,4 @@ Found by reading the code on 2026-11-28, not reproduced. `thinkpad` had this lay
 
 - 2026-11-28T04:59:44Z · created · t@t
 - 2026-11-28T05:15:46Z · cli_override, model_override
+- 2026-11-28T05:15:49Z · status inbox→ready
