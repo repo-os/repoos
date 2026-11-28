@@ -3,9 +3,6 @@ id: "1300"
 title: Help and docs must not imply repoos serve always uses port 7171
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Desired UX"
 priority: p3
 area: [cli, docs, web]
 assigned_to: ai
@@ -59,3 +56,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T17:34:07Z · created · t@t
 - 2026-11-28T17:34:08Z · needs_input
 - 2026-11-28T17:34:12Z · body: Desired UX (added)
+- 2026-11-28T17:34:12Z · needs_input
