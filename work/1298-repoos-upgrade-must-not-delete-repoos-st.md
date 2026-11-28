@@ -5,11 +5,13 @@ type: bug
 status: inbox
 priority: p1
 area: cli
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-28T04:59:44Z"
-updated_at: "2026-11-28T04:59:44Z"
+updated_at: "2026-11-28T05:15:46Z"
 ---
 ## Problem
 
@@ -40,3 +42,4 @@ Found by reading the code on 2026-11-28, not reproduced. `thinkpad` had this lay
 ## Activity
 
 - 2026-11-28T04:59:44Z · created · t@t
+- 2026-11-28T05:15:46Z · cli_override, model_override
