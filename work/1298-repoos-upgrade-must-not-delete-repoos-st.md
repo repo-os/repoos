@@ -12,7 +12,7 @@ branch: feat/repoos-upgrade-must-not-delete-repoos-st
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:59:44Z"
-updated_at: "2026-11-28T06:22:44Z"
+updated_at: "2026-11-28T06:23:00Z"
 last_close_out_gate_ms: 1333562
 last_close_out_gate_at: "2026-11-28T06:22:44.960Z"
 review_passes: 1
@@ -56,4 +56,4 @@ Found by reading the code on 2026-11-28, not reproduced. `thinkpad` had this lay
 - 2026-11-28T05:37:11Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-28T05:37:48Z · note: review pass 1: good to go
 - 2026-11-28T06:22:44Z · close-out gate completed in 1334s
-
+- 2026-11-28T06:23:00Z · status done→done, release:success
