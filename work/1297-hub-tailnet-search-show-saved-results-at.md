@@ -2,7 +2,7 @@
 id: "1297"
 title: "Hub tailnet search: show saved results at once, add each machine as it answers, give up fast on silent ones"
 type: feature
-status: active
+status: review
 priority: p1
 area: [mobile, server]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/hub-tailnet-search-show-saved-results-at
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T04:54:41Z"
-updated_at: "2026-11-28T05:54:32Z"
+updated_at: "2026-11-28T05:56:39Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -69,3 +69,4 @@ From reading the code (not reproduced): a peer that Tailscale lists as online bu
 - 2026-11-28T05:45:01Z · message_delivered: 1 message(s)
 - 2026-11-28T05:45:01Z · status review→active
 - 2026-11-28T05:54:32Z · body
+- 2026-11-28T05:56:39Z · status active→review
