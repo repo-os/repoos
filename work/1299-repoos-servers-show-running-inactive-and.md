@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-11-28T17:31:37Z"
-updated_at: "2026-11-28T17:31:38Z"
+updated_at: "2026-11-28T17:31:44Z"
 ---
 ## Problem
 
@@ -45,7 +45,14 @@ Observed on 2026-11-28:
 - The phone app, web UI and `--tailscale` output.
 - Projects with a `repoos.toml` but no installed service (no filesystem scanning).
 
+## Notes for AI
+- Start at `src/commands/servers.ts` (`cmdServers`, `printLocalRow`); registry logic is in `src/core/server-registry.ts`, installed services in `src/core/service-manager.ts` (`~/.repoos/services.json`), tailnet collection and the SSH fallback in `src/core/tailnet-servers.ts`.
+- `repoos service list` already reports live process state; reuse that check rather than writing a second one.
+- Zero runtime dependencies. Do not change `repoos.toml`.
+
+
 ## Activity
 
 - 2026-11-28T17:31:37Z · created · t@t
 - 2026-11-28T17:31:38Z · needs_input
+- 2026-11-28T17:31:44Z · body: Notes for AI (added)
