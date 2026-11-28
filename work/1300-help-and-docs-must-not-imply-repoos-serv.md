@@ -11,7 +11,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T18:53:31Z"
+updated_at: "2026-11-28T19:11:14Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-28T18:26:14.575Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:41933/work) (http://127.0.0.1:41933/work)"
 ---
@@ -64,7 +64,7 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 "highlight": "input[placeholder=\"Project serve port\"]",
 "steps": [
 {
-  "click": "#setting-tunnelEnabled button"
+"click": "#setting-tunnelEnabled button"
 }
 ]
 }
@@ -89,3 +89,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T18:36:29Z · body
 - 2026-11-28T18:53:30Z · message_queued at 2026-11-28T18:53:30.866Z
 - 2026-11-28T18:53:31Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-11-28T19:11:14Z · queued message undelivered for 18m and the engineer produced no output — ending the turn so it is delivered
