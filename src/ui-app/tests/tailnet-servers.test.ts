@@ -5,6 +5,7 @@ import {
   DISCOVERY_DISABLED_REASON,
 } from "../../server/routes/servers.js";
 import {
+  collectTailnetServers,
   defaultHttpDiscovery,
   parseTailnetInfo,
   tailnetPeerFailureReason,
@@ -30,6 +31,49 @@ const status = () =>
   });
 
 describe("GET /api/servers/tailnet", () => {
+  it("emits a responsive peer before a silent peer reaches the controlled deadline", async () => {
+    vi.useFakeTimers();
+    try {
+      const emitted: string[] = [];
+      const pending = collectTailnetServers([], {
+        tailscaleStatus: async () =>
+          JSON.stringify({
+            Peer: {
+              fast: { HostName: "bee", Online: true },
+              slow: { HostName: "silent", Online: true },
+            },
+          }),
+        httpDiscovery: async (peer, timeoutMs) => {
+          if (peer.host === "bee")
+            return JSON.stringify({ discoveryVersion: 1, servers: [{ projectName: "quick" }] });
+          await new Promise((resolve) => setTimeout(resolve, timeoutMs));
+          return null;
+        },
+        remoteExec: async () => {
+          await new Promise((resolve) => setTimeout(resolve, 3_500));
+          throw new Error("silent");
+        },
+        onPeerResult(rows) {
+          if (rows.some((row) => row.host === "bee" && row.projectName === "quick"))
+            emitted.push("fast");
+          if (rows.some((row) => row.host === "silent" && row.unreachable)) emitted.push("silent");
+        },
+      });
+
+      await vi.advanceTimersByTimeAsync(0);
+      expect(emitted).toEqual(["fast"]);
+      await vi.advanceTimersByTimeAsync(4_800);
+      const result = await pending;
+      expect(emitted).toEqual(["fast", "silent"]);
+      expect(result.servers.find((row) => row.host === "silent")).toMatchObject({
+        unreachable: true,
+        reason: "timed out",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("probes the machine discovery endpoint on the shared port and accepts only version 1", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")

@@ -125,30 +125,43 @@ export async function buildTailnetDiscoveryPayload(
   };
 }
 
-export const getTailnetServers: RouteHandler = async (ctx, req, res) => {
-  if (!new URL(req.url ?? "/", "http://localhost").searchParams.has("stream"))
-    return json(res, 200, await buildTailnetDiscoveryPayload(ctx.config));
-  res.writeHead(200, {
-    "Content-Type": "text/event-stream",
-    "Cache-Control": "no-cache",
-    Connection: "keep-alive",
-    "X-Accel-Buffering": "no",
-  });
-  try {
-    const payload = await buildTailnetDiscoveryPayload(ctx.config, {
-      onPeerResult(rows) {
-        if (!res.writableEnded)
-          res.write(`event: peer\ndata: ${JSON.stringify({ servers: rows })}\n\n`);
-      },
+export function createTailnetServersHandler(
+  discoveryDeps: TailnetDiscoveryDeps = {},
+): RouteHandler {
+  return async (ctx, req, res) => {
+    if (!new URL(req.url ?? "/", "http://localhost").searchParams.has("stream"))
+      return json(res, 200, await buildTailnetDiscoveryPayload(ctx.config, discoveryDeps));
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+      Connection: "keep-alive",
+      "X-Accel-Buffering": "no",
     });
-    if (!res.writableEnded) {
-      res.write(`event: done\ndata: ${JSON.stringify(payload)}\n\n`);
-      res.end();
+    try {
+      const payload = await buildTailnetDiscoveryPayload(ctx.config, {
+        ...discoveryDeps,
+        onPeerResult(rows) {
+          discoveryDeps.onPeerResult?.(rows);
+          if (!res.writableEnded)
+            res.write(`event: peer\ndata: ${JSON.stringify({ servers: rows })}\n\n`);
+        },
+      });
+      if (!res.writableEnded) {
+        res.write(`event: done\ndata: ${JSON.stringify(payload)}\n\n`);
+        res.end();
+      }
+    } catch {
+      if (!res.writableEnded) {
+        res.write(
+          `event: error\ndata: ${JSON.stringify({ reason: "Tailnet discovery stopped before it finished." })}\n\n`,
+        );
+        res.end();
+      }
     }
-  } catch {
-    if (!res.writableEnded) res.end();
-  }
-};
+  };
+}
+
+export const getTailnetServers = createTailnetServersHandler();
 
 function normalizedAddress(value: string | undefined): string {
   return (value ?? "")
