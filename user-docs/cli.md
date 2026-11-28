@@ -655,6 +655,10 @@ running server is deliberately excluded, `repoos status` says
 `not in the running-server registry (<reason>)` and points out that
 `repoos servers` and tailnet discovery will not list it.
 
+`repoos servers` groups live registered servers, installed services that are
+not live, and stale registry entries. Inactive services are determined from a
+live status check and omit projects whose root directory has been removed.
+Stale entries are summarized with the `repoos servers --prune` hint.
 `--prune` removes stale registry files (dead PID, or a live PID whose
 `/api/health` is unreachable or reports a different root), then lists the rest.
 `--json` prints the same data for scripts. The Hub uses the same registry to

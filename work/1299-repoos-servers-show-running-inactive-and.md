@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1195112
-last_close_out_gate_at: "2026-11-28T22:31:26.961Z"
 id: "1299"
 title: "repoos servers: show running, inactive and stale servers as three groups"
 type: feature
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: bb56c499d723eb8d0073fb01a7d3712e5565bc64
 assigned_to: ai
 created_by: t@t
 branch: feat/repoos-servers-show-running-inactive-and
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:31:37Z"
 updated_at: "2026-11-28T22:31:26Z"
+last_close_out_gate_ms: 1195112
+last_close_out_gate_at: "2026-11-28T22:31:26.961Z"
 review_passes: 2
 review_failed_report_retries: 0
 review_timeout_retries: 0
