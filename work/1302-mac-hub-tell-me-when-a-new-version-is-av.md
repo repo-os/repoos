@@ -12,7 +12,7 @@ branch: feat/mac-hub-tell-me-when-a-new-version-is-av
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
-updated_at: "2026-11-29T08:28:58Z"
+updated_at: "2026-11-29T08:33:27Z"
 ---
 ## Problem
 
@@ -45,3 +45,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:28:54Z · cli_override, model_override
 - 2026-11-29T08:28:56Z · status inbox→ready
 - 2026-11-29T08:28:58Z · status ready→active, branch
+- 2026-11-29T08:33:27Z · body
