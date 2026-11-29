@@ -10,13 +10,13 @@ assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-11-26T16:27:28Z"
-updated_at: "2026-11-26T16:27:28Z"
+updated_at: "2026-11-29T13:40:22Z"
 ---
 ## Problem
+The Mac Hub download is not signed with a Developer ID or notarized, so macOS blocks its first launch until the person uses **Open Anyway**. Since #1295 releases attach `RepoOSHub.dmg` without notarization while no notarization credential exists. #0576 wrote the setup instructions only; an authorized maintainer has to create the certificate and secrets.
 
-The macOS Hub release job fails at "Notarize, staple and verify DMG" because GitHub has no Apple credentials, so `RepoOSHub.dmg` is not attached to releases (seen on the v0.5.94 run). #0576 wrote the setup instructions only; the secrets still have to be created by an authorized maintainer.
+**Order matters.** Setting `APPLE_TEAM_ID` or any notarization secret switches notarization on in the release workflow. Before #0578 lands the app is not signed for it, so the release would fail and publish no Mac download.
 
-Secrets alone are not expected to produce a working DMG: the release workflow does not yet sign the app with a Developer ID certificate. That work is #0577 and #0578, and Apple normally rejects an unsigned app at notarization.
 
 ## Step-by-step guide
 
@@ -45,3 +45,4 @@ _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; th
 ## Activity
 
 - 2026-11-26T16:27:28Z · created · t@t
+- 2026-11-29T13:40:22Z · body: Problem (added 2, removed 2)
