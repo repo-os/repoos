@@ -2,6 +2,20 @@ import XCTest
 @testable import RepoOSHub
 
 final class HubUpdateCheckTests: XCTestCase {
+    func testAutomaticScheduleRunsImmediatelyAndAfterOneDay() {
+        let now = Date(timeIntervalSince1970: 2_000_000)
+        XCTAssertTrue(HubUpdateSchedule.isOverdue(lastCheck: nil, now: now))
+        XCTAssertFalse(HubUpdateSchedule.isOverdue(lastCheck: now, now: now.addingTimeInterval(HubUpdateSchedule.interval - 1)))
+        XCTAssertTrue(HubUpdateSchedule.isOverdue(lastCheck: now, now: now.addingTimeInterval(HubUpdateSchedule.interval)))
+    }
+
+    func testUpdateNotificationIsOncePerVersionAndAllowsNextVersion() {
+        XCTAssertTrue(HubUpdateNotificationPolicy.shouldNotify(version: "2.0.0", lastNotifiedVersion: nil))
+        XCTAssertFalse(HubUpdateNotificationPolicy.shouldNotify(version: "2.0.0", lastNotifiedVersion: "2.0.0"))
+        XCTAssertTrue(HubUpdateNotificationPolicy.shouldNotify(version: "2.1.0", lastNotifiedVersion: "2.0.0"))
+        XCTAssertFalse(HubUpdateNotificationPolicy.shouldNotify(version: "", lastNotifiedVersion: nil))
+    }
+
     func testVersionInfoMissingMetadataUsesUnknownAndFormatsBuildAge() {
         let bundle = Bundle(for: Self.self)
         let unknown = HubAppVersionInfo.current(bundle: bundle)

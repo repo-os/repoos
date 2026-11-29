@@ -88,12 +88,10 @@ struct HubAppVersionInfo {
 /// preferences: appearance, updates, global notifications, and about.
 struct HubSettingsView: View {
     @EnvironmentObject private var appState: HubAppState
-    @State private var updateResult: HubUpdateResult = .notChecked
     @State private var isChecking = false
     // @State (not a plain stored property): the checker — and its six-hour
     // cache — must survive SwiftUI rebuilding this view value on every
     // appearance change and keystroke elsewhere.
-    @State private var updateChecker = HubUpdateChecker()
     private static let versionInfo = HubAppVersionInfo.current()
 
     var body: some View {
@@ -130,27 +128,27 @@ struct HubSettingsView: View {
                 LabeledContent("Built", value: Self.versionInfo.buildDateText())
                 HStack {
                     Button(isChecking ? "Checking…" : "Check for Updates") {
-                        checkForUpdates()
+                        checkForUpdates(force: true)
                     }
                     .disabled(isChecking)
                     // The direct download is offered only when the latest
                     // release actually ships the DMG asset; otherwise the
                     // releases page is the honest destination.
-                    if let downloadURL = updateResult.downloadURL {
+                    if let downloadURL = appState.hubUpdateResult.downloadURL {
                         Button("Download update") {
                             NSWorkspace.shared.open(downloadURL)
                         }
                     }
-                    if case .available = updateResult {
+                    if case .available = appState.hubUpdateResult {
                         Button("View releases") {
                             NSWorkspace.shared.open(HubUpdateCheck.releasesURL)
                         }
                     }
                 }
-                Text(updateResult.statusText)
+                Text(appState.hubUpdateResult.statusText)
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                if case .available = updateResult {
+                if case .available = appState.hubUpdateResult {
                     Text("The Hub never installs updates itself. Download the DMG and replace the app by hand; your servers and preferences are preserved.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -176,17 +174,7 @@ struct HubSettingsView: View {
         .frame(width: 480)
         .preferredColorScheme(appState.hubGlobalPreferences.appearance.colorScheme)
         .onAppear {
-            // Show a fresh cached outcome immediately. If none is available,
-            // check quietly; failures are not cached and remain retryable.
-            Task { @MainActor in
-                if case .notChecked = updateResult {
-                    if let cached = await updateChecker.cachedResult() {
-                        updateResult = cached
-                    } else {
-                        checkForUpdates()
-                    }
-                }
-            }
+            if case .notChecked = appState.hubUpdateResult { checkForUpdates(force: false) }
         }
     }
 
@@ -218,14 +206,12 @@ struct HubSettingsView: View {
         )
     }
 
-    private func checkForUpdates() {
+    private func checkForUpdates(force: Bool) {
         guard !isChecking else { return }
         isChecking = true
-        updateResult = .checking
-        let current = Self.versionInfo.shortVersion == "Unknown" ? nil : Self.versionInfo.shortVersion
+        appState.setHubUpdateChecking()
         Task { @MainActor in
-            let result = await updateChecker.check(currentVersion: current, force: true)
-            updateResult = result
+            _ = await appState.checkHubUpdates(force: force)
             isChecking = false
         }
     }

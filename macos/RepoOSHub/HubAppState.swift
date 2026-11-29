@@ -17,12 +17,14 @@ final class HubAppState: ObservableObject {
     @Published private(set) var runtimeInfoByServerID: [UUID: ServerRuntimeInfo] = [:]
     @Published var attentionSettingsServerID: UUID?
     @Published private(set) var hubGlobalPreferences: HubGlobalPreferences = .default
+    @Published private(set) var hubUpdateResult: HubUpdateResult = .notChecked
     @Published var serviceActionMessage: String?
 
     private let store: ServerRegistryStore
     private let healthChecker: HealthChecking
     let attentionCoordinator: HubAttentionCoordinator
     let crossServerTaskSearch: HubCrossServerTaskSearchEngine
+    let hubUpdateChecker = HubUpdateChecker()
     private var document = ServerRegistryDocument()
     private var volatileHealthByServerID: [UUID: VolatileServerHealth] = [:]
     private(set) var workspaceResidencyLRU: [UUID] = []
@@ -72,6 +74,22 @@ final class HubAppState: ObservableObject {
         )
         Task { await refreshAllHealth() }
     }
+
+    func checkHubUpdates(force: Bool = false) async -> HubUpdateResult {
+        let version = HubAppVersionInfo.current().shortVersion
+        let result = await hubUpdateChecker.check(
+            currentVersion: version == "Unknown" ? nil : version,
+            force: force
+        )
+        if case .couldNotCheck = result {
+            // Keep a prior available result visible through transient failures.
+            if case .available = hubUpdateResult { return hubUpdateResult }
+        }
+        hubUpdateResult = result
+        return result
+    }
+
+    func setHubUpdateChecking() { hubUpdateResult = .checking }
 
     func attentionSnapshot(for serverID: UUID) -> ServerAttentionSnapshot? {
         attentionCoordinator.snapshots[serverID]
