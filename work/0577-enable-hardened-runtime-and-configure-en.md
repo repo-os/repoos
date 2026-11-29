@@ -12,7 +12,7 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:57:38Z"
+updated_at: "2026-11-29T13:58:09Z"
 handoff_signal_retry_count: 1
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
@@ -78,3 +78,4 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T13:57:37Z · status active→review
 - 2026-11-29T13:57:38Z · message_queued at 2026-11-29T13:57:38.018Z
 - 2026-11-29T13:57:38Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-11-29T13:58:09Z · note: review pass 1: needs some work
