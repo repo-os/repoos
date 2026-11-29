@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1065759
-last_close_out_gate_at: "2026-11-29T08:24:51.107Z"
 id: "1301"
 title: "Mac Hub: version card with build date and age, and a quick light/dark toggle"
 type: feature
-status: review
+status: done
 priority: p2
 area: macos
+merged_commit: 6cfde93b07e109ae921964eea1c49168b8a13d2d
 assigned_to: ai
 created_by: t@t
 branch: feat/mac-hub-version-card-with-build-date-and
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:53:04Z"
 updated_at: "2026-11-29T08:24:51Z"
+last_close_out_gate_ms: 1065759
+last_close_out_gate_at: "2026-11-29T08:24:51.107Z"
 review_passes: 1
 ---
 ## Problem

@@ -53,6 +53,13 @@ final class HubAppAppearanceTests: XCTestCase {
     XCTAssertNil(HubGlobalPreferences.default.appearance.colorScheme)
   }
 
+  func testAppearanceShortcutTogglesPersistedModeAndResolvesSystemMode() {
+    XCTAssertEqual(HubAppAppearance.light.toggled(systemIsDark: false), .dark)
+    XCTAssertEqual(HubAppAppearance.dark.toggled(systemIsDark: true), .light)
+    XCTAssertEqual(HubAppAppearance.system.toggled(systemIsDark: false), .dark)
+    XCTAssertEqual(HubAppAppearance.system.toggled(systemIsDark: true), .light)
+  }
+
   func testColorSchemeMapping() {
     XCTAssertNil(HubAppAppearance.system.colorScheme)
     XCTAssertEqual(HubAppAppearance.light.colorScheme, .light)

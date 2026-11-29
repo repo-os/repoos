@@ -91,20 +91,25 @@ The settings window holds four sections:
   and the ⌘K palette — with no relaunch, is remembered next launch, and moves
   the Dock icon with it. It never touches the embedded server pages: each
   server's web UI keeps whatever theme its own web settings use, and the Hub
-  injects no theme into any web view.
-- **Updates** — shows the installed version and build, with a **Check for
-  Updates** button (see [Updates](#updates)).
+  injects no theme into any web view. The sun/moon button beside Settings
+  switches directly between light and dark; in System mode it first switches
+  opposite the current macOS appearance. The same button is beside Settings in
+  the tab layout.
+- **Version** — shows the installed version/build, short source commit, commit
+  date/time and relative age, plus update status and actions. Builds without
+  source metadata show “Unknown.”
 - **Notifications** — the global **Native notifications** and **Dock badge
   total** toggles (both on by default). These used to live in the standard
   `Settings` scene; they moved here so the Hub has exactly one settings
   surface, with unchanged labels, behavior, and defaults.
-- **About** — the app version and build.
+- **About** — a brief description of RepoOS Hub.
 
 ## Updates
 
 Check from inside the app: open Hub settings (the sidebar gear, or `⌘,`) and
-use **Check for Updates** in the Updates section. It shows the installed
-version and build, queries the GitHub latest-release endpoint on demand, and
+use **Check for Updates** in the Version section. Opening Settings displays a
+fresh cached result or quietly checks if there is no current cached result. The
+button can retry any failed check. It queries the GitHub latest-release endpoint and
 reports one honest outcome: you're up to date, a specific newer version is
 available, or the check could not complete (offline, rate-limited, or an
 unexpected response — a failed check never claims an update is available).

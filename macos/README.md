@@ -54,11 +54,15 @@ for recents and pinned-context retention rules.
 From the repository root:
 
 ```sh
+REPOOS_BUILD_COMMIT="$(git rev-parse --short HEAD)"
+REPOOS_BUILD_COMMIT_DATE="$(git show -s --format=%cI HEAD)"
 xcodebuild -project macos/RepoOSHub.xcodeproj \
   -scheme RepoOSHub \
   -configuration Debug \
   -sdk macosx \
   -derivedDataPath "${REPOOS_MACOS_DERIVED_DATA:-$HOME/Library/Caches/RepoOS/macos-derived-data}" \
+  REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" \
+  REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
   CODE_SIGNING_ALLOWED=NO build
 
 xcodebuild -project macos/RepoOSHub.xcodeproj \
@@ -66,6 +70,8 @@ xcodebuild -project macos/RepoOSHub.xcodeproj \
   -destination 'platform=macOS' \
   -derivedDataPath "${REPOOS_MACOS_DERIVED_DATA:-$HOME/Library/Caches/RepoOS/macos-derived-data}" \
   -resultBundlePath "${REPOOS_MACOS_XCRESULT_DIR:-$HOME/Library/Caches/RepoOS/xcresults}/local.xcresult" \
+  REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" \
+  REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
   CODE_SIGNING_ALLOWED=NO test
 ```
 

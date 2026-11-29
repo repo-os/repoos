@@ -9,6 +9,13 @@ enum HubAppAppearance: String, Codable, Equatable, Sendable, CaseIterable {
   case light
   case dark
 
+  /// The next concrete theme for the sidebar shortcut. In System mode,
+  /// resolve the current macOS appearance so the first click visibly flips it.
+  func toggled(systemIsDark: Bool = HubSystemAppearance.isDark) -> HubAppAppearance {
+    let currentlyDark = self == .system ? systemIsDark : self == .dark
+    return currentlyDark ? .light : .dark
+  }
+
   var displayName: String {
     switch self {
     case .system: return "System"

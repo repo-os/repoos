@@ -20,6 +20,10 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>RepoOSBuildCommit</key>
+	<string>$(REPOOS_BUILD_COMMIT)</string>
+	<key>RepoOSBuildCommitDate</key>
+	<string>$(REPOOS_BUILD_COMMIT_DATE)</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>NSPrincipalClass</key>

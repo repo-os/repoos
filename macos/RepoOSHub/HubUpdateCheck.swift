@@ -1,6 +1,6 @@
 import Foundation
 
-/// On-demand Hub update check. Check-and-link only: it never downloads,
+/// Hub update check on settings open and on demand. Check-and-link only: it never downloads,
 /// installs, or replaces the app, and adds no third-party dependency.
 /// Queries the GitHub latest-release endpoint the same way the web update
 /// checker does, offers only stable releases, and caches the last result
@@ -151,8 +151,8 @@ struct HubURLSessionUpdateFetcher: HubUpdateFetching {
     }
 }
 
-/// On-demand checker with a six-hour in-memory cache. There is no launch,
-/// window-open, or timer fetch — the UI calls `check(force:)` explicitly.
+/// Checker with a six-hour in-memory cache. The settings window uses a fresh
+/// cached result and fetches only when none exists; the button can force a check.
 /// An actor: all access is serialized without locks.
 actor HubUpdateChecker {
     private var cached: (result: HubUpdateResult, at: Date)?
@@ -183,7 +183,7 @@ actor HubUpdateChecker {
     }
 
     /// The last fresh result without any network. Lets the settings window
-    /// show a recent outcome on open while staying on-demand only.
+    /// show a recent outcome on open without network access.
     func cachedResult() -> HubUpdateResult? {
         guard let cached, now().timeIntervalSince(cached.at) < HubUpdateCheck.cacheTTL else { return nil }
         return cached.result
