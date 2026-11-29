@@ -49,3 +49,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:36:34Z · body
 - 2026-11-29T08:38:53Z · status active→review
 - 2026-11-29T08:38:53Z · message_queued at 2026-11-29T08:38:53.491Z
+- 2026-11-29T08:38:53Z · note: shots: skipped — Docs site skipped: no docs shot declared
