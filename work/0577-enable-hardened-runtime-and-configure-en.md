@@ -12,7 +12,7 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:47:10Z"
+updated_at: "2026-11-29T13:47:16Z"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -68,3 +68,5 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T13:40:41Z · status ready→active, branch
 - 2026-11-29T13:45:02Z · body
 - 2026-11-29T13:47:10Z · body: Validation notes (added)
+- 2026-11-29T13:47:11Z · message_queued at 2026-11-29T13:47:11.057Z
+- 2026-11-29T13:47:16Z · CTO nudge: held — an undelivered message is already queued
