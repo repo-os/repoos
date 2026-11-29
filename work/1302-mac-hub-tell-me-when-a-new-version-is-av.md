@@ -13,7 +13,7 @@ branch: feat/mac-hub-tell-me-when-a-new-version-is-av
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
-updated_at: "2026-11-29T09:04:52Z"
+updated_at: "2026-11-29T13:34:20Z"
 last_close_out_gate_ms: 1070221
 last_close_out_gate_at: "2026-11-29T09:04:47.650Z"
 review_passes: 2
@@ -66,3 +66,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:45:30Z · note: review pass 2: good to go
 - 2026-11-29T09:04:47Z · close-out gate completed in 1070s
 - 2026-11-29T09:04:52Z · status done→done, release:success
+- 2026-11-29T13:34:20Z · message_dropped: 1 queued message(s) discarded — task is done
