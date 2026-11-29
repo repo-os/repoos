@@ -2,7 +2,7 @@
 id: "0577"
 title: Enable hardened runtime and configure entitlements for RepoOS Hub
 type: feature
-status: review
+status: active
 priority: p1
 area: macos
 story: MacOS Native App
@@ -13,6 +13,7 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
 updated_at: "2026-11-29T13:58:09Z"
+review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
 ---
@@ -81,3 +82,4 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T13:57:38Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-11-29T13:58:09Z · note: review pass 1: needs some work
 - 2026-11-29T13:58:09Z · message_delivered: 1 message(s)
+- 2026-11-29T13:58:09Z · status review→active
