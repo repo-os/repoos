@@ -3,9 +3,6 @@ id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -76,3 +73,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-29T13:40:28Z · body: Problem (added)
 - 2026-11-29T13:40:29Z · body: Acceptance criteria (added)
 - 2026-11-29T13:40:30Z · body: Notes for AI (added)
+- 2026-11-29T13:40:30Z · needs_input
