@@ -2,7 +2,7 @@
 id: "0577"
 title: Enable hardened runtime and configure entitlements for RepoOS Hub
 type: feature
-status: active
+status: review
 priority: p1
 area: macos
 story: MacOS Native App
@@ -12,7 +12,7 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T20:12:04Z"
+updated_at: "2026-11-29T20:18:57Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -107,3 +107,6 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T20:05:41Z · CTO nudge: held — machine under pressure (system load is high (5.5× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-11-29T20:12:01Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-11-29T20:10:52.325050Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
 - 2026-11-29T20:12:04Z · needs_input
+- 2026-11-29T20:12:10Z · watchdog: check wait escalated · waiting: system load is high (5.8× per CPU, limit 3×) — waiting for headroom before starting more work; additional signals: memory compressor use is high (33%, limit 35%); wait exceeds the handoff deadline for 5h 32m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-11-29T20:17:11Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-11-29T20:18:57Z · status active→review
