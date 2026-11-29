@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:40:24Z"
+updated_at: "2026-11-29T13:40:25Z"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -40,6 +40,12 @@ Notarization requires the app to opt into Apple's hardened runtime. Configure th
 ## Problem
 Apple notarization requires the hardened runtime, and the Mac Hub Release build does not enable it, so a downloaded app cannot be notarized and macOS blocks its first launch (see #1292).
 
+## Acceptance criteria
+- Release builds have the hardened runtime enabled and use a checked-in entitlements file that declares only what the app uses, with the reason for each.
+- A local Release build without any Apple certificate (ad-hoc signed) still succeeds, passes `codesign --verify --deep --strict`, and launches and loads a server page.
+- The existing release workflow still builds and publishes the DMG with no Apple secrets configured.
+- Tests and `repoos check` pass; `docs/macos-hub-release.md` is updated.
+
 
 ## Activity
 
@@ -47,3 +53,4 @@ Apple notarization requires the hardened runtime, and the Mac Hub Release build 
 - 2026-09-28T18:44:58Z · story
 - 2026-10-05T11:15:28Z · needs_input
 - 2026-11-29T13:40:24Z · body: Problem (added)
+- 2026-11-29T13:40:25Z · body: Acceptance criteria (added)
