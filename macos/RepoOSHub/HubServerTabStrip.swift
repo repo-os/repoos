@@ -165,11 +165,24 @@ struct HubServerTabStrip: View {
         .font(.system(size: 12, weight: .medium))
         .frame(width: 26, height: 26)
         .contentShape(Rectangle())
+        .overlay(alignment: .topTrailing) {
+          if case .available = appState.hubUpdateResult {
+            Circle().fill(Color.accentColor).frame(width: 7, height: 7).offset(x: -2, y: 2)
+              .accessibilityHidden(true)
+          }
+        }
     }
     .buttonStyle(.plain)
     .foregroundStyle(.secondary)
     .help("RepoOS Hub settings")
-    .accessibilityLabel("RepoOS Hub settings")
+    .accessibilityLabel(settingsAccessibilityLabel)
+  }
+
+  private var settingsAccessibilityLabel: String {
+    if case .available(_, let version, _) = appState.hubUpdateResult {
+      return "RepoOS Hub settings, update available, version \(version)"
+    }
+    return "RepoOS Hub settings"
   }
 
   private var appearanceButton: some View {

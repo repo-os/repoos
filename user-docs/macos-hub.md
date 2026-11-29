@@ -106,15 +106,25 @@ The settings window holds four sections:
 
 ## Updates
 
-Check from inside the app: open Hub settings (the sidebar gear, or `⌘,`) and
-use **Check for Updates** in the Version section. Opening Settings displays a
-fresh cached result or quietly checks if there is no current cached result. The
-button can retry any failed check. It queries the GitHub latest-release endpoint and
+The Hub checks shortly after launch, then about once a day while running. If
+the Mac sleeps through a due check, it checks after wake. These checks run in
+the background and do not delay launch. When a stable update is available, the
+Settings control gets a marker and, when **Native notifications** is enabled
+and macOS allows notifications, the Hub sends one notification for that
+version. The marker remains until the installed version is current. Clicking
+the notification or either Settings control opens the Version section, where
+the existing download action is available.
+
+You can also open Hub settings (the sidebar gear, or `⌘,`) and use **Check for
+Updates** in the Version section. Opening Settings displays a fresh cached
+result or quietly checks if there is no current cached result. The button can
+retry any failed check. The Hub queries the GitHub latest-release endpoint and
 reports one honest outcome: you're up to date, a specific newer version is
 available, or the check could not complete (offline, rate-limited, or an
 unexpected response — a failed check never claims an update is available).
 Only stable releases are offered; prereleases are never suggested. The result
-is cached for about six hours; pressing the button again re-checks.
+is cached for about six hours; scheduled checks reuse a fresh result and failed
+checks are retried at the next daily check.
 
 The check is advisory only: it never downloads or installs anything and adds
 no updater dependency. When an update exists, the window links out to the

@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-11-29T08:45:30Z"
-review_passes: 2
 id: "1302"
 title: "Mac Hub: tell me when a new version is available"
 type: feature
@@ -14,7 +12,7 @@ branch: feat/mac-hub-tell-me-when-a-new-version-is-av
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
-review_rounds: 1
+updated_at: "2026-11-29T08:38:53Z"
 ---
 ## Problem
 
@@ -47,18 +45,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:28:54Z · cli_override, model_override
 - 2026-11-29T08:28:56Z · status inbox→ready
 - 2026-11-29T08:28:58Z · status ready→active, branch
-- 2026-11-29T08:33:27Z · body
-- 2026-11-29T08:36:34Z · body
 - 2026-11-29T08:38:53Z · status active→review
-- 2026-11-29T08:38:53Z · message_queued at 2026-11-29T08:38:53.491Z
-- 2026-11-29T08:38:53Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-29T08:39:32Z · note: review pass 1: needs some work
-- 2026-11-29T08:39:32Z · message_delivered: 1 message(s)
-- 2026-11-29T08:39:32Z · status review→active
-- 2026-11-29T08:43:13Z · body
-- 2026-11-29T08:44:31Z · CTO nudge: held — handoff gate is running
-- 2026-11-29T08:44:48Z · status active→review
-- 2026-11-29T08:44:48Z · message_queued at 2026-11-29T08:44:48.867Z
-- 2026-11-29T08:44:48Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-29T08:45:30Z · note: review pass 2: good to go
-
