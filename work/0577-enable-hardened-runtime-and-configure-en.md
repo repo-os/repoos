@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 1
 id: "0577"
 title: Enable hardened runtime and configure entitlements for RepoOS Hub
 type: feature
@@ -13,7 +12,8 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:48:38Z"
+updated_at: "2026-11-29T13:56:40Z"
+handoff_signal_retry_count: 1
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -74,4 +74,4 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T13:47:35Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Implemented the Release hardened runtime and entitlements in this worktree. The ad-hoc Release build succeeded, `codesign --verify --deep --strict` passed, and the embedded signature includes the network entitlement. The scoped `repoos che… · stderr: Reading additional input from stdin...
 - 2026-11-29T13:47:47Z · message_delivered: 1 message(s)
 - 2026-11-29T13:48:38Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I reread #0577 from the RepoOS board. Its implementation and acceptance criteria are unchanged; the board now includes the validation note about the missing live server smoke test. The code and documentation changes are in the task worktre… · stderr: 2026-11-29T13:48:29.155236Z ERROR codex_core::tools::router: error=failed to parse function arguments: unknown field `question`, expected `title` or `options` at line 1 column 119
-
+- 2026-11-29T13:56:40Z · body
