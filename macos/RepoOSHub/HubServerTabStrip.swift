@@ -58,6 +58,7 @@ struct HubServerTabStrip: View {
       }
 
       addServerMenu
+      appearanceButton
       settingsButton
 
       Spacer(minLength: 8)
@@ -169,6 +170,21 @@ struct HubServerTabStrip: View {
     .foregroundStyle(.secondary)
     .help("RepoOS Hub settings")
     .accessibilityLabel("RepoOS Hub settings")
+  }
+
+  private var appearanceButton: some View {
+    Button {
+      appState.updateHubAppearance(appState.hubGlobalPreferences.appearance.toggled())
+    } label: {
+      Image(systemName: appState.hubGlobalPreferences.appearance.toggled() == .light ? "sun.max" : "moon")
+        .font(.system(size: 12, weight: .medium))
+        .frame(width: 26, height: 26)
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .foregroundStyle(.secondary)
+    .help("Switch Hub appearance")
+    .accessibilityLabel("Switch Hub appearance")
   }
 
   /// ⌘1–⌘9 select the first nine visible tabs. Control-Tab lives on the Go menu.

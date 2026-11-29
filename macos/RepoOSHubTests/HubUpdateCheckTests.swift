@@ -2,6 +2,20 @@ import XCTest
 @testable import RepoOSHub
 
 final class HubUpdateCheckTests: XCTestCase {
+    func testVersionInfoMissingMetadataUsesUnknownAndFormatsBuildAge() {
+        let bundle = Bundle(for: Self.self)
+        let unknown = HubAppVersionInfo.current(bundle: bundle)
+        XCTAssertEqual(unknown.commit, "Unknown")
+        XCTAssertEqual(unknown.buildDateText(), "Unknown")
+
+        let formatter = ISO8601DateFormatter()
+        let date = formatter.date(from: "2026-11-25T12:00:00Z")!
+        let info = HubAppVersionInfo(shortVersion: "1.2.3", build: "9", commit: "abcdef0", commitDate: date)
+        let formatted = info.buildDateText(now: formatter.date(from: "2026-11-28T12:00:00Z")!, locale: Locale(identifier: "en_US"), timeZone: TimeZone(secondsFromGMT: 0)!)
+        XCTAssertTrue(formatted.contains("Nov 25, 2026"))
+        XCTAssertTrue(formatted.contains("3 days ago"))
+    }
+
     func testNumericComparisonOrdersMultiDigitMinor() {
         XCTAssertEqual(HubUpdateCheck.compareVersions("1.10.0", "1.9.0"), 1)
         XCTAssertEqual(HubUpdateCheck.compareVersions("1.9.0", "1.10.0"), -1)

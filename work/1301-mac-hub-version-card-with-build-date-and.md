@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-11-29T08:02:58Z"
-review_passes: 1
 id: "1301"
 title: "Mac Hub: version card with build date and age, and a quick light/dark toggle"
 type: feature
@@ -13,6 +11,7 @@ branch: feat/mac-hub-version-card-with-build-date-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:53:04Z"
+updated_at: "2026-11-29T08:02:00Z"
 ---
 ## Problem
 
@@ -61,9 +60,4 @@ Opening Settings, a person can read at a glance which version they run, how old 
 - 2026-11-29T07:53:20Z · cli_override, model_override
 - 2026-11-29T07:53:22Z · status inbox→ready
 - 2026-11-29T07:53:24Z · status ready→active, branch
-- 2026-11-29T07:59:42Z · body
 - 2026-11-29T08:02:00Z · status active→review
-- 2026-11-29T08:02:01Z · message_queued at 2026-11-29T08:02:01.073Z
-- 2026-11-29T08:02:01Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-29T08:02:58Z · note: review pass 1: good to go
-
