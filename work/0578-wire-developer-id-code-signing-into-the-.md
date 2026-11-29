@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-29T13:40:28Z"
+updated_at: "2026-11-29T13:40:29Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
@@ -50,6 +50,17 @@ Add a signing step before the DMG packaging step:
 ## Problem
 The release workflow only ad-hoc signs the Mac Hub, so it cannot be notarized and macOS blocks the first launch of a download (see #1292).
 
+## Acceptance criteria
+These replace the "Verification" list above, which needs a real certificate and is checked in #1292.
+
+- With `MACOS_CERTIFICATE` and `MACOS_CERTIFICATE_PASSWORD` set, the workflow imports them into a temporary keychain, signs the app (hardened runtime, #0577 entitlements) and the DMG with the Developer ID Application identity, verifies the signature, and always removes the keychain.
+- With neither set, releases build and publish exactly as today.
+- With only the certificate secrets set (no `APPLE_TEAM_ID`, no notarization secrets), a release publishes a signed DMG that is clearly labelled not notarized. The team ID comes from the imported identity; if `APPLE_TEAM_ID` is set it must match.
+- A half-configured certificate pair, or notarization secrets without a certificate, fails with a clear message before submitting anything to Apple.
+- No secret value is printed or left on disk.
+- Tests cover these cases; local builds need no certificate.
+- `docs/macos-hub-release.md` is updated, including that `APPLE_TEAM_ID` and notarization secrets must not be added before this has shipped.
+
 
 ## Activity
 
@@ -57,3 +68,4 @@ The release workflow only ad-hoc signs the Mac Hub, so it cannot be notarized an
 - 2026-09-28T18:45:04Z · story
 - 2026-10-05T11:15:28Z · needs_input
 - 2026-11-29T13:40:28Z · body: Problem (added)
+- 2026-11-29T13:40:29Z · body: Acceptance criteria (added)
