@@ -3,9 +3,6 @@ id: "0577"
 title: Enable hardened runtime and configure entitlements for RepoOS Hub
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -61,3 +58,4 @@ Apple notarization requires the hardened runtime, and the Mac Hub Release build 
 - 2026-11-29T13:40:24Z · body: Problem (added)
 - 2026-11-29T13:40:25Z · body: Acceptance criteria (added)
 - 2026-11-29T13:40:26Z · body: Notes for AI (added)
+- 2026-11-29T13:40:26Z · needs_input
