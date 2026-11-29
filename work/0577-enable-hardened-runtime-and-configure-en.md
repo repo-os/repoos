@@ -77,3 +77,4 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T13:56:40Z · body
 - 2026-11-29T13:57:37Z · status active→review
 - 2026-11-29T13:57:38Z · message_queued at 2026-11-29T13:57:38.018Z
+- 2026-11-29T13:57:38Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
