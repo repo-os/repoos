@@ -63,3 +63,4 @@ Opening Settings, a person can read at a glance which version they run, how old 
 - 2026-11-29T07:59:42Z · body
 - 2026-11-29T08:02:00Z · status active→review
 - 2026-11-29T08:02:01Z · message_queued at 2026-11-29T08:02:01.073Z
+- 2026-11-29T08:02:01Z · note: shots: skipped — Docs site skipped: no docs shot declared
