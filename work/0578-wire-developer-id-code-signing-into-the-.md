@@ -11,7 +11,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-29T13:40:31Z"
+updated_at: "2026-11-29T13:40:34Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
