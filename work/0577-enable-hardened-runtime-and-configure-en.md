@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-10-05T22:38:16Z"
+updated_at: "2026-11-29T13:40:24Z"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -37,8 +37,13 @@ Notarization requires the app to opt into Apple's hardened runtime. Configure th
 - The hardened runtime restricts certain APIs by default. If a WKWebView feature breaks after enabling it, check Apple's entitlement list for the relevant exception (e.g. `com.apple.security.cs.disable-library-validation` is sometimes needed for plugins, but RepoOS Hub should not need it).
 - Document the entitlement rationale inline in the `.entitlements` file comments.
 
+## Problem
+Apple notarization requires the hardened runtime, and the Mac Hub Release build does not enable it, so a downloaded app cannot be notarized and macOS blocks its first launch (see #1292).
+
+
 ## Activity
 
 - 2026-09-28T18:43:15Z · created · unknown
 - 2026-09-28T18:44:58Z · story
 - 2026-10-05T11:15:28Z · needs_input
+- 2026-11-29T13:40:24Z · body: Problem (added)
