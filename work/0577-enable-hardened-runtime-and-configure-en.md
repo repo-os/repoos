@@ -12,7 +12,7 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T20:19:30Z"
+updated_at: "2026-11-29T20:19:31Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -110,3 +110,4 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T20:17:11Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-11-29T20:18:57Z · status active→review
 - 2026-11-29T20:18:59Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-11-29T20:19:31Z · message_queued at 2026-11-29T20:19:31.146Z
