@@ -2,7 +2,7 @@
 id: "1302"
 title: "Mac Hub: tell me when a new version is available"
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: macos
 depends_on: ["1301"]
@@ -12,7 +12,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
-updated_at: "2026-11-29T08:28:54Z"
+updated_at: "2026-11-29T08:28:56Z"
 ---
 ## Problem
 
@@ -43,3 +43,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 
 - 2026-11-29T07:55:53Z · created · t@t
 - 2026-11-29T08:28:54Z · cli_override, model_override
+- 2026-11-29T08:28:56Z · status inbox→ready
