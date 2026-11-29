@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-10-05T22:38:16Z"
+updated_at: "2026-11-29T13:40:28Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
@@ -47,8 +47,13 @@ Add a signing step before the DMG packaging step:
 - The temporary Keychain pattern avoids polluting the runner's login keychain: `security create-keychain -p "" build.keychain`, import, set as default, then `security delete-keychain build.keychain` on cleanup.
 - Update `docs/macos-hub-release.md` to describe the new signing step.
 
+## Problem
+The release workflow only ad-hoc signs the Mac Hub, so it cannot be notarized and macOS blocks the first launch of a download (see #1292).
+
+
 ## Activity
 
 - 2026-09-28T18:43:30Z · created · unknown
 - 2026-09-28T18:45:04Z · story
 - 2026-10-05T11:15:28Z · needs_input
+- 2026-11-29T13:40:28Z · body: Problem (added)
