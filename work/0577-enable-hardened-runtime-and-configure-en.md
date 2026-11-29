@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:40:25Z"
+updated_at: "2026-11-29T13:40:26Z"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -46,6 +46,12 @@ Apple notarization requires the hardened runtime, and the Mac Hub Release build 
 - The existing release workflow still builds and publishes the DMG with no Apple secrets configured.
 - Tests and `repoos check` pass; `docs/macos-hub-release.md` is updated.
 
+## Notes for AI
+- Files: `macos/` Xcode project and `RepoOSHub/`, `.github/workflows/macos-hub.yml`.
+- #0576 is done as documentation only: no certificate or secrets are available to you. Real-certificate verification belongs to the human task #1292.
+- The Hub reads local server state and controls local services; check those still work under the hardened runtime.
+- Do not trigger workflows or releases. Do not change `repoos.toml`.
+
 
 ## Activity
 
@@ -54,3 +60,4 @@ Apple notarization requires the hardened runtime, and the Mac Hub Release build 
 - 2026-10-05T11:15:28Z · needs_input
 - 2026-11-29T13:40:24Z · body: Problem (added)
 - 2026-11-29T13:40:25Z · body: Acceptance criteria (added)
+- 2026-11-29T13:40:26Z · body: Notes for AI (added)
