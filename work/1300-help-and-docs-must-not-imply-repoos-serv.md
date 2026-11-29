@@ -12,7 +12,7 @@ branch: feat/help-and-docs-must-not-imply-repoos-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-28T17:34:07Z"
-updated_at: "2026-11-28T22:34:30Z"
+updated_at: "2026-11-29T07:53:27Z"
 last_close_out_gate_ms: 140804
 last_close_out_gate_at: "2026-11-28T22:34:14.027Z"
 review_passes: 1
@@ -119,3 +119,4 @@ Someone reading `repoos help` or the docs in any project understands that `repoo
 - 2026-11-28T22:31:41Z · close-out gate completed in 97s
 - 2026-11-28T22:34:14Z · close-out gate completed in 141s
 - 2026-11-28T22:34:30Z · status done→done, release:success
+- 2026-11-29T07:53:27Z · message_dropped: 1 queued message(s) discarded — task is done
