@@ -2,7 +2,7 @@
 id: "0577"
 title: Enable hardened runtime and configure entitlements for RepoOS Hub
 type: feature
-status: inbox
+status: ready
 priority: p1
 area: macos
 story: MacOS Native App
@@ -12,7 +12,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:40:37Z"
+updated_at: "2026-11-29T13:40:39Z"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -62,3 +62,4 @@ Apple notarization requires the hardened runtime, and the Mac Hub Release build 
 - 2026-11-29T13:40:26Z · body: Notes for AI (added)
 - 2026-11-29T13:40:26Z · needs_input
 - 2026-11-29T13:40:37Z · cli_override, model_override
+- 2026-11-29T13:40:39Z · status inbox→ready
