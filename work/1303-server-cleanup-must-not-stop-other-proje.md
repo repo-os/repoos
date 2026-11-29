@@ -5,11 +5,13 @@ type: bug
 status: inbox
 priority: p1
 area: [server, core]
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-29T13:34:10Z"
-updated_at: "2026-11-29T13:34:10Z"
+updated_at: "2026-11-29T13:34:14Z"
 ---
 ## Problem
 
@@ -46,3 +48,4 @@ Starting or restarting another project's server leaves it running, whatever is i
 ## Activity
 
 - 2026-11-29T13:34:10Z · created · t@t
+- 2026-11-29T13:34:14Z · cli_override, model_override
