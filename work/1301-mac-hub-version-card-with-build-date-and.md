@@ -12,7 +12,7 @@ branch: feat/mac-hub-version-card-with-build-date-and
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:53:04Z"
-updated_at: "2026-11-29T08:24:51Z"
+updated_at: "2026-11-29T08:24:55Z"
 last_close_out_gate_ms: 1065759
 last_close_out_gate_at: "2026-11-29T08:24:51.107Z"
 review_passes: 1
@@ -70,4 +70,4 @@ Opening Settings, a person can read at a glance which version they run, how old 
 - 2026-11-29T08:02:01Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-29T08:02:58Z · note: review pass 1: good to go
 - 2026-11-29T08:24:51Z · close-out gate completed in 1066s
-
+- 2026-11-29T08:24:55Z · status done→done, release:success
