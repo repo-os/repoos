@@ -6,11 +6,13 @@ status: inbox
 priority: p2
 area: macos
 depends_on: ["1301"]
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
-updated_at: "2026-11-29T07:55:53Z"
+updated_at: "2026-11-29T08:28:54Z"
 ---
 ## Problem
 
@@ -40,3 +42,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 ## Activity
 
 - 2026-11-29T07:55:53Z · created · t@t
+- 2026-11-29T08:28:54Z · cli_override, model_override
