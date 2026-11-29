@@ -12,7 +12,7 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:45:02Z"
+updated_at: "2026-11-29T13:47:10Z"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -51,6 +51,9 @@ Apple notarization requires the hardened runtime, and the Mac Hub Release build 
 - The Hub reads local server state and controls local services; check those still work under the hardened runtime.
 - Do not trigger workflows or releases. Do not change `repoos.toml`.
 
+## Validation notes
+The local Release build and strict ad-hoc codesign verification passed. I could not verify the app loading a real RepoOS server page or local service controls: this session has no server endpoint to use, and the task instructions prohibit starting a RepoOS server directly. Please add this launch-and-load smoke check to a held human task (for example, #1292) and record the result before closing the acceptance criterion.
+
 ## Activity
 
 - 2026-09-28T18:43:15Z · created · unknown
@@ -64,3 +67,4 @@ Apple notarization requires the hardened runtime, and the Mac Hub Release build 
 - 2026-11-29T13:40:39Z · status inbox→ready
 - 2026-11-29T13:40:41Z · status ready→active, branch
 - 2026-11-29T13:45:02Z · body
+- 2026-11-29T13:47:10Z · body: Validation notes (added)
