@@ -35,6 +35,8 @@ jobs:
         run: |
           echo "REPOOS_MACOS_DERIVED_DATA=$RUNNER_TEMP/repoos-macos-derived-data" >> "$GITHUB_ENV"
           echo "REPOOS_MACOS_XCRESULT_DIR=$RUNNER_TEMP/repoos-xcresults" >> "$GITHUB_ENV"
+          echo "REPOOS_BUILD_COMMIT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          echo "REPOOS_BUILD_COMMIT_DATE=$(git show -s --format=%cI HEAD)" >> "$GITHUB_ENV"
 
       - name: Build without signing
         run: >-
@@ -43,6 +45,8 @@ jobs:
           -configuration Debug
           -sdk macosx
           -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA"
+          REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT"
+          REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE"
           CODE_SIGNING_ALLOWED=NO build
 
       - name: Run unit tests without signing
@@ -52,6 +56,8 @@ jobs:
           -destination 'platform=macOS'
           -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA"
           -resultBundlePath "$REPOOS_MACOS_XCRESULT_DIR/ci.xcresult"
+          REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT"
+          REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE"
           CODE_SIGNING_ALLOWED=NO test
 
   release:
@@ -66,7 +72,10 @@ jobs:
           ref: ${{ inputs.release_tag || github.ref }}
 
       - name: Set temporary build directory
-        run: echo "REPOOS_MACOS_DERIVED_DATA=$RUNNER_TEMP/repoos-macos-derived-data" >> "$GITHUB_ENV"
+        run: |
+          echo "REPOOS_MACOS_DERIVED_DATA=$RUNNER_TEMP/repoos-macos-derived-data" >> "$GITHUB_ENV"
+          echo "REPOOS_BUILD_COMMIT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          echo "REPOOS_BUILD_COMMIT_DATE=$(git show -s --format=%cI HEAD)" >> "$GITHUB_ENV"
 
       - name: Build release app (ad-hoc signed)
         run: |
@@ -79,6 +88,8 @@ jobs:
           -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA" \
           MARKETING_VERSION="$VERSION" \
           CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+          REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" \
+          REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
           CODE_SIGN_IDENTITY="-" \
           build
 

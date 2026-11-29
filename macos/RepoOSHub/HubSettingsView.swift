@@ -45,19 +45,42 @@ final class HubSettingsWindowController: NSWindowController {
 struct HubAppVersionInfo {
     var shortVersion: String
     var build: String
+    var commit: String
+    var commitDate: Date?
 
-    static func current(bundle: Bundle = .main) -> HubAppVersionInfo {
+    static func current(bundle: Bundle = .main, now: Date = Date()) -> HubAppVersionInfo {
         let version = (bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)?
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let build = (bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String)?
             .trimmingCharacters(in: .whitespacesAndNewlines)
+        let commit = (bundle.object(forInfoDictionaryKey: "RepoOSBuildCommit") as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let rawDate = (bundle.object(forInfoDictionaryKey: "RepoOSBuildCommitDate") as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let formatter = ISO8601DateFormatter()
+        let date = rawDate.flatMap { $0.isEmpty || $0 == "Unknown" ? nil : formatter.date(from: $0) }
         return HubAppVersionInfo(
             shortVersion: version.flatMap { $0.isEmpty ? nil : $0 } ?? "Unknown",
-            build: build.flatMap { $0.isEmpty ? nil : $0 } ?? "Unknown"
+            build: build.flatMap { $0.isEmpty ? nil : $0 } ?? "Unknown",
+            commit: commit.flatMap { $0.isEmpty ? nil : $0 } ?? "Unknown",
+            commitDate: date
         )
     }
 
     var displayText: String { "Version \(shortVersion) (\(build))" }
+
+    func buildDateText(now: Date = Date(), locale: Locale = .current, timeZone: TimeZone = .current) -> String {
+        guard let commitDate else { return "Unknown" }
+        let dateFormatter = DateFormatter()
+        dateFormatter.locale = locale
+        dateFormatter.timeZone = timeZone
+        dateFormatter.dateStyle = .medium
+        dateFormatter.timeStyle = .short
+        let relativeFormatter = RelativeDateTimeFormatter()
+        relativeFormatter.locale = locale
+        relativeFormatter.unitsStyle = .full
+        return "\(dateFormatter.string(from: commitDate)) · \(relativeFormatter.localizedString(for: commitDate, relativeTo: now))"
+    }
 }
 
 /// The Hub's one app-level settings surface. Per-server settings stay in the
@@ -101,11 +124,10 @@ struct HubSettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Section("Updates") {
-                Text(Self.versionInfo.displayText)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel("Installed Hub version \(Self.versionInfo.shortVersion), build \(Self.versionInfo.build)")
+            Section("Version") {
+                LabeledContent("Installed", value: Self.versionInfo.displayText)
+                LabeledContent("Commit", value: Self.versionInfo.commit)
+                LabeledContent("Built", value: Self.versionInfo.buildDateText())
                 HStack {
                     Button(isChecking ? "Checking…" : "Check for Updates") {
                         checkForUpdates()
@@ -128,11 +150,6 @@ struct HubSettingsView: View {
                 Text(updateResult.statusText)
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                if case .couldNotCheck(let reason) = updateResult {
-                    Text(reason)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
                 if case .available = updateResult {
                     Text("The Hub never installs updates itself. Download the DMG and replace the app by hand; your servers and preferences are preserved.")
                         .font(.caption)
@@ -149,9 +166,6 @@ struct HubSettingsView: View {
             }
 
             Section("About") {
-                Text(Self.versionInfo.displayText)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
                 Text("RepoOS Hub for Mac — one desktop place for your RepoOS servers.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -162,11 +176,15 @@ struct HubSettingsView: View {
         .frame(width: 480)
         .preferredColorScheme(appState.hubGlobalPreferences.appearance.colorScheme)
         .onAppear {
-            // Show a fresh cached outcome with no network. No cache means no
-            // fetch: the check stays strictly on demand via the button.
+            // Show a fresh cached outcome immediately. If none is available,
+            // check quietly; failures are not cached and remain retryable.
             Task { @MainActor in
-                if case .notChecked = updateResult, let cached = await updateChecker.cachedResult() {
-                    updateResult = cached
+                if case .notChecked = updateResult {
+                    if let cached = await updateChecker.cachedResult() {
+                        updateResult = cached
+                    } else {
+                        checkForUpdates()
+                    }
                 }
             }
         }

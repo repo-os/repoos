@@ -82,8 +82,12 @@ struct ServerSidebarView: View {
             .controlSize(.regular)
             .help("Add a RepoOS server to the local registry")
 
-            HubSidebarSettingsButton()
-                .environmentObject(appState)
+            HStack(spacing: 8) {
+                HubSidebarSettingsButton()
+                    .environmentObject(appState)
+                HubSidebarAppearanceButton()
+                    .environmentObject(appState)
+            }
         }
         .padding(12)
         .background(sidebarBackground)
@@ -125,6 +129,25 @@ private struct HubSidebarSettingsButton: View {
         .onHover { isHovering = $0 }
         .help("RepoOS Hub settings")
         .accessibilityLabel("RepoOS Hub settings")
+    }
+}
+
+private struct HubSidebarAppearanceButton: View {
+    @EnvironmentObject private var appState: HubAppState
+
+    var body: some View {
+        Button {
+            appState.updateHubAppearance(appState.hubGlobalPreferences.appearance.toggled())
+        } label: {
+            Image(systemName: appState.hubGlobalPreferences.appearance.toggled() == .light ? "sun.max" : "moon")
+                .font(.system(size: 12, weight: .medium))
+                .frame(width: 26, height: 26)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.secondary)
+        .help("Switch Hub appearance")
+        .accessibilityLabel("Switch Hub appearance")
     }
 }
 
