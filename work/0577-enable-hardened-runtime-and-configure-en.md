@@ -15,10 +15,12 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T20:05:41Z"
+updated_at: "2026-11-29T20:12:01Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-11-29T20:12:01.867Z\",\"kind\":\"dev-error\"}]"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
@@ -106,3 +108,4 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T19:33:10Z · CTO nudge: held — machine under pressure (system load is high (6.3× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-11-29T19:48:23Z · CTO nudge: held — machine under pressure (system load is high (5.7× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-11-29T20:05:41Z · CTO nudge: held — machine under pressure (system load is high (5.5× per CPU, limit 3×) — waiting for headroom before starting more work)
+- 2026-11-29T20:12:01Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-11-29T20:10:52.325050Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
