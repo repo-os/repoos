@@ -1,0 +1,42 @@
+---
+id: "1302"
+title: "Mac Hub: tell me when a new version is available"
+type: feature
+status: inbox
+priority: p2
+area: macos
+depends_on: ["1301"]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-11-29T07:55:53Z"
+updated_at: "2026-11-29T07:55:53Z"
+---
+## Problem
+
+The Mac Hub never checks for updates on its own. On 2026-11-28 Nick found the installed Hub was 0.5.55 while 0.5.95 was released, and nothing had said so. #1301 adds a check when Settings opens, which still needs the person to go looking.
+
+## Desired UX
+
+When a newer stable Hub is released, the person finds out without opening anything: one macOS notification, and a visible marker on the sidebar's Settings control (and the matching control in the tab-strip layout). Clicking either leads to the update in Settings, with the existing download action.
+
+## Acceptance criteria
+
+- The Hub checks shortly after launch and then about once a day while running, including after the Mac wakes from sleep when a check is overdue. Checks never delay launch.
+- One notification per new version, remembered across launches. It respects the Hub's "Native notifications" setting and macOS notification permission; the marker shows either way.
+- The marker stays until the installed version is current.
+- Failed checks (offline, rate limited, bad response) are silent, retried later, and never reported as an update. Only stable releases are offered; the existing result caching and `HubUpdateCheck` evaluation are reused.
+- The Hub does not download or install anything by itself.
+- The marker is announced to VoiceOver.
+- Tests cover scheduling, once-per-version notification and failure handling; `user-docs/macos-hub.md` and code comments that say checks are on demand only are updated.
+
+## Notes for AI
+
+- Files: `macos/RepoOSHub/HubUpdateCheck.swift`, `HubSettingsView.swift`, `ServerSidebarView.swift`, `HubServerTabStrip.swift`, `HubNotificationDelegate.swift`, `RepoOSHubApp.swift`.
+- Build on what #1301 added. macOS 13 compatible, no third-party dependencies.
+- Automatic installation (Sparkle, #0580) is out of scope.
+- Do not change `repoos.toml`.
+
+## Activity
+
+- 2026-11-29T07:55:53Z · created · t@t
