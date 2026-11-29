@@ -54,3 +54,4 @@ Starting or restarting another project's server leaves it running, whatever is i
 - 2026-11-29T13:45:10Z · body
 - 2026-11-29T13:47:14Z · status active→review
 - 2026-11-29T13:47:14Z · message_queued at 2026-11-29T13:47:14.818Z
+- 2026-11-29T13:47:14Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
