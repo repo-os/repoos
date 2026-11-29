@@ -17,7 +17,6 @@ review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
 dev_error_count: 1
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-11-29T20:12:01.867Z\",\"kind\":\"dev-error\"}]"
 ---
 Notarization requires the app to opt into Apple's hardened runtime. Configure the Xcode project and add an entitlements file that accurately declares what the app uses.
 
