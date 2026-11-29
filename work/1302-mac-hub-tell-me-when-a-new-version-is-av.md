@@ -58,3 +58,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:43:13Z · body
 - 2026-11-29T08:44:31Z · CTO nudge: held — handoff gate is running
 - 2026-11-29T08:44:48Z · status active→review
+- 2026-11-29T08:44:48Z · message_queued at 2026-11-29T08:44:48.867Z
