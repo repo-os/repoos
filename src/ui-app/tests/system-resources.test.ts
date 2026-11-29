@@ -354,6 +354,40 @@ describe("parseServeScan", () => {
     expect(scan.level).toBe("notice");
   });
 
+  it("uses each process cwd when linked projects share the same CLI script", () => {
+    const OTHER = "/Users/x/divot";
+    const script = "/Users/x/repoos/dist/cli/index.js";
+    const out = [
+      `100 1 repoos-main ${script} serve --port 7171`,
+      `400 1 repoos-divot ${script} serve --port 7405`,
+    ].join("\n");
+    const scan = parseServeScan(
+      out,
+      100,
+      new Set(),
+      (r) => r === REAL || r === OTHER,
+      REAL,
+      new Map([
+        [100, REAL],
+        [400, OTHER],
+      ]),
+      new Set([400]),
+    );
+    expect(scan.processes.map((p) => [p.root, p.kind])).toEqual([
+      [REAL, "control-plane"],
+      [OTHER, "foreign"],
+    ]);
+    expect(scan.strays).toBe(0);
+  });
+
+  it("preserves detached serves whose actual root cannot be determined", () => {
+    const out = `400 1 repoos-divot ${REAL}/dist/cli/index.js serve --port 7405`;
+    const scan = parseServeScan(out, 100, new Set(), exists, REAL, new Map([[400, ""]]));
+    expect(scan.processes[0].root).toBeNull();
+    expect(scan.processes[0].kind).toBe("foreign");
+    expect(scan.strays).toBe(0);
+  });
+
   it("still flags an orphan of the server's OWN root as a stray", () => {
     const out = [line(100, 1, REAL, 7171), line(400, 1, REAL, 5003)].join("\n");
     const scan = parseServeScan(out, 100, new Set(), exists, REAL);
