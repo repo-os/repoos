@@ -2,7 +2,7 @@
 id: "1303"
 title: Server cleanup must not stop other projects' servers that run from a linked dev checkout
 type: bug
-status: inbox
+status: ready
 priority: p1
 area: [server, core]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T13:34:10Z"
-updated_at: "2026-11-29T13:34:14Z"
+updated_at: "2026-11-29T13:34:16Z"
 ---
 ## Problem
 
@@ -49,3 +49,4 @@ Starting or restarting another project's server leaves it running, whatever is i
 
 - 2026-11-29T13:34:10Z · created · t@t
 - 2026-11-29T13:34:14Z · cli_override, model_override
+- 2026-11-29T13:34:16Z · status inbox→ready
