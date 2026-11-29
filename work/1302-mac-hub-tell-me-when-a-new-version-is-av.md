@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-11-29T08:45:30Z"
-review_passes: 2
+last_close_out_gate_ms: 1070221
+last_close_out_gate_at: "2026-11-29T09:04:47.650Z"
 id: "1302"
 title: "Mac Hub: tell me when a new version is available"
 type: feature
@@ -14,6 +14,8 @@ branch: feat/mac-hub-tell-me-when-a-new-version-is-av
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
+updated_at: "2026-11-29T09:04:47Z"
+review_passes: 2
 review_rounds: 1
 ---
 ## Problem
@@ -61,4 +63,5 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:44:48Z · message_queued at 2026-11-29T08:44:48.867Z
 - 2026-11-29T08:44:48Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-29T08:45:30Z · note: review pass 2: good to go
+- 2026-11-29T09:04:47Z · close-out gate completed in 1070s
 
