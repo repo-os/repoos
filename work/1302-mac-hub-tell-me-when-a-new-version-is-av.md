@@ -12,7 +12,7 @@ branch: feat/mac-hub-tell-me-when-a-new-version-is-av
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
-updated_at: "2026-11-29T08:39:32Z"
+updated_at: "2026-11-29T08:43:13Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -55,3 +55,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:39:32Z · note: review pass 1: needs some work
 - 2026-11-29T08:39:32Z · message_delivered: 1 message(s)
 - 2026-11-29T08:39:32Z · status review→active
+- 2026-11-29T08:43:13Z · body
