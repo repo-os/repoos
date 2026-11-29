@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-29T13:40:29Z"
+updated_at: "2026-11-29T13:40:30Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
@@ -61,6 +61,12 @@ These replace the "Verification" list above, which needs a real certificate and 
 - Tests cover these cases; local builds need no certificate.
 - `docs/macos-hub-release.md` is updated, including that `APPLE_TEAM_ID` and notarization secrets must not be added before this has shipped.
 
+## Notes for AI
+- Files: `.github/workflows/macos-hub.yml`, the Xcode project under `macos/`, `docs/macos-hub-release.md`, `user-docs/macos-hub.md`.
+- You have no certificate or secrets and must not need them. Do not trigger workflows, tags or releases.
+- Do not require Developer ID signing in the project's default build settings; pass it from CI only when the certificate exists. Prefer signing nested code inside-out over `codesign --deep`.
+- Do not change `repoos.toml`.
+
 
 ## Activity
 
@@ -69,3 +75,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-10-05T11:15:28Z · needs_input
 - 2026-11-29T13:40:28Z · body: Problem (added)
 - 2026-11-29T13:40:29Z · body: Acceptance criteria (added)
+- 2026-11-29T13:40:30Z · body: Notes for AI (added)
