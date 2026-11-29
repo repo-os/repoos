@@ -1,10 +1,11 @@
 ---
-updated_at: "2026-11-29T13:47:49Z"
-review_passes: 1
 id: "1303"
 title: Server cleanup must not stop other projects' servers that run from a linked dev checkout
 type: bug
 status: review
+needs_input: true
+needs_input_reason: check-wait
+needs_input_detail: "waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 2h 51m"
 priority: p1
 area: [server, core]
 assigned_to: ai
@@ -13,6 +14,8 @@ branch: feat/server-cleanup-must-not-stop-other-proje
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T13:34:10Z"
+updated_at: "2026-11-29T20:12:03Z"
+review_passes: 1
 ---
 ## Problem
 
@@ -57,4 +60,5 @@ Starting or restarting another project's server leaves it running, whatever is i
 - 2026-11-29T13:47:14Z · message_queued at 2026-11-29T13:47:14.818Z
 - 2026-11-29T13:47:14Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-11-29T13:47:49Z · note: review pass 1: good to go
-
+- 2026-11-29T17:04:57Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 2h 51m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-11-29T20:12:03Z · message_overdue: still queued after 60m without being delivered
