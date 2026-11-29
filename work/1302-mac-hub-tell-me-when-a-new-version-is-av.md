@@ -2,7 +2,7 @@
 id: "1302"
 title: "Mac Hub: tell me when a new version is available"
 type: feature
-status: review
+status: active
 priority: p2
 area: macos
 depends_on: ["1301"]
@@ -13,6 +13,7 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
 updated_at: "2026-11-29T08:39:32Z"
+review_rounds: 1
 review_passes: 1
 ---
 ## Problem
@@ -53,3 +54,4 @@ When a newer stable Hub is released, the person finds out without opening anythi
 - 2026-11-29T08:38:53Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-29T08:39:32Z · note: review pass 1: needs some work
 - 2026-11-29T08:39:32Z · message_delivered: 1 message(s)
+- 2026-11-29T08:39:32Z · status review→active
