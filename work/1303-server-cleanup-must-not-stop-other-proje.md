@@ -11,7 +11,7 @@ branch: feat/server-cleanup-must-not-stop-other-proje
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T13:34:10Z"
-updated_at: "2026-11-29T13:47:14Z"
+updated_at: "2026-11-29T13:47:49Z"
 ---
 ## Problem
 
@@ -55,3 +55,4 @@ Starting or restarting another project's server leaves it running, whatever is i
 - 2026-11-29T13:47:14Z · status active→review
 - 2026-11-29T13:47:14Z · message_queued at 2026-11-29T13:47:14.818Z
 - 2026-11-29T13:47:14Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-11-29T13:47:49Z · note: review pass 1: good to go
