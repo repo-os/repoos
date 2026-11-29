@@ -1,13 +1,12 @@
 ---
-last_close_out_gate_ms: 1070221
-last_close_out_gate_at: "2026-11-29T09:04:47.650Z"
 id: "1302"
 title: "Mac Hub: tell me when a new version is available"
 type: feature
-status: review
+status: done
 priority: p2
 area: macos
 depends_on: ["1301"]
+merged_commit: 8cbb695f08293706fa319f631a43a31c0babfb1e
 assigned_to: ai
 created_by: t@t
 branch: feat/mac-hub-tell-me-when-a-new-version-is-av
@@ -15,6 +14,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T07:55:53Z"
 updated_at: "2026-11-29T09:04:47Z"
+last_close_out_gate_ms: 1070221
+last_close_out_gate_at: "2026-11-29T09:04:47.650Z"
 review_passes: 2
 review_rounds: 1
 ---

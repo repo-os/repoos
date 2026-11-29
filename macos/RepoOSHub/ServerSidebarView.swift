@@ -114,6 +114,15 @@ private struct HubSidebarSettingsButton: View {
                     .frame(width: 16)
                 Text("Settings")
                     .font(.subheadline)
+                if case .available = appState.hubUpdateResult {
+                    Text("NEW")
+                        .font(.system(size: 9, weight: .bold))
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color.accentColor.opacity(0.16)))
+                        .foregroundStyle(Color.accentColor)
+                        .accessibilityHidden(true)
+                }
                 Spacer(minLength: 0)
             }
             .foregroundStyle(.secondary)
@@ -128,7 +137,14 @@ private struct HubSidebarSettingsButton: View {
         .buttonStyle(.plain)
         .onHover { isHovering = $0 }
         .help("RepoOS Hub settings")
-        .accessibilityLabel("RepoOS Hub settings")
+        .accessibilityLabel(settingsAccessibilityLabel)
+    }
+
+    private var settingsAccessibilityLabel: String {
+        if case .available(_, let version, _) = appState.hubUpdateResult {
+            return "RepoOS Hub settings, update available, version \(version)"
+        }
+        return "RepoOS Hub settings"
     }
 }
 

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Hub update check on settings open and on demand. Check-and-link only: it never downloads,
+/// Hub update check on launch, daily, on settings open, and on demand. Check-and-link only: it never downloads,
 /// installs, or replaces the app, and adds no third-party dependency.
 /// Queries the GitHub latest-release endpoint the same way the web update
 /// checker does, offers only stable releases, and caches the last result
@@ -64,12 +64,33 @@ enum HubUpdateCheck {
     }
 }
 
+enum HubUpdateSchedule {
+    static let interval: TimeInterval = 24 * 60 * 60
+    static let launchDelay: TimeInterval = 5
+
+    static func isOverdue(lastCheck: Date?, now: Date) -> Bool {
+        guard let lastCheck else { return true }
+        return now.timeIntervalSince(lastCheck) >= interval
+    }
+}
+
+enum HubUpdateNotificationPolicy {
+    static func shouldNotify(version: String, lastNotifiedVersion: String?) -> Bool {
+        !version.isEmpty && version != lastNotifiedVersion
+    }
+}
+
 enum HubUpdateResult: Equatable, Sendable {
     case notChecked
     case checking
     case upToDate(current: String, latest: String)
     case available(current: String, latest: String, downloadURL: URL?)
     case couldNotCheck(reason: String)
+
+    static func retainingConfirmedUpdate(previous: HubUpdateResult, next: HubUpdateResult) -> HubUpdateResult {
+        if case .available = previous, case .couldNotCheck = next { return previous }
+        return next
+    }
 
     var statusText: String {
         switch self {

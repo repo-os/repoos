@@ -38,6 +38,7 @@ struct RepoOSHubApp: App {
   @NSApplicationDelegateAdaptor(HubAppDelegate.self) private var appDelegate
   @StateObject private var appState = HubAppState()
   @State private var notificationDelegate = HubNotificationDelegate()
+  @State private var updateScheduler: HubUpdateScheduler?
   @State private var memoryPressureMonitor: HubMemoryPressureMonitor?
 
   var body: some Scene {
@@ -57,6 +58,14 @@ struct RepoOSHubApp: App {
           notificationDelegate.requestAuthorizationIfNeeded()
           notificationDelegate.onOpenNavigation = { serverID, path in
             appState.handleHubNotificationOpen(serverID: serverID, path: path)
+          }
+          notificationDelegate.onOpenUpdateSettings = {
+            HubSettingsOpener.open(appState: appState)
+          }
+          if updateScheduler == nil {
+            let scheduler = HubUpdateScheduler(appState: appState, notificationDelegate: notificationDelegate)
+            updateScheduler = scheduler
+            scheduler.start()
           }
           if memoryPressureMonitor == nil {
             memoryPressureMonitor = HubMemoryPressureMonitor { level in
