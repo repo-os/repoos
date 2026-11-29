@@ -16,6 +16,14 @@ final class HubUpdateCheckTests: XCTestCase {
         XCTAssertFalse(HubUpdateNotificationPolicy.shouldNotify(version: "", lastNotifiedVersion: nil))
     }
 
+    func testTransientCheckFailureRetainsConfirmedUpdateMarker() {
+        let available = HubUpdateResult.available(current: "1.0.0", latest: "2.0.0", downloadURL: nil)
+        let failure = HubUpdateResult.couldNotCheck(reason: "offline")
+
+        XCTAssertEqual(HubUpdateResult.retainingConfirmedUpdate(previous: available, next: failure), available)
+        XCTAssertEqual(HubUpdateResult.retainingConfirmedUpdate(previous: .upToDate(current: "2.0.0", latest: "2.0.0"), next: failure), failure)
+    }
+
     func testVersionInfoMissingMetadataUsesUnknownAndFormatsBuildAge() {
         let bundle = Bundle(for: Self.self)
         let unknown = HubAppVersionInfo.current(bundle: bundle)

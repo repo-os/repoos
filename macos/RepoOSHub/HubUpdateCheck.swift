@@ -87,6 +87,11 @@ enum HubUpdateResult: Equatable, Sendable {
     case available(current: String, latest: String, downloadURL: URL?)
     case couldNotCheck(reason: String)
 
+    static func retainingConfirmedUpdate(previous: HubUpdateResult, next: HubUpdateResult) -> HubUpdateResult {
+        if case .available = previous, case .couldNotCheck = next { return previous }
+        return next
+    }
+
     var statusText: String {
         switch self {
         case .notChecked:

@@ -209,7 +209,6 @@ struct HubSettingsView: View {
     private func checkForUpdates(force: Bool) {
         guard !isChecking else { return }
         isChecking = true
-        appState.setHubUpdateChecking()
         Task { @MainActor in
             _ = await appState.checkHubUpdates(force: force)
             isChecking = false

@@ -81,15 +81,10 @@ final class HubAppState: ObservableObject {
             currentVersion: version == "Unknown" ? nil : version,
             force: force
         )
-        if case .couldNotCheck = result {
-            // Keep a prior available result visible through transient failures.
-            if case .available = hubUpdateResult { return hubUpdateResult }
-        }
-        hubUpdateResult = result
-        return result
+        let visibleResult = HubUpdateResult.retainingConfirmedUpdate(previous: hubUpdateResult, next: result)
+        hubUpdateResult = visibleResult
+        return visibleResult
     }
-
-    func setHubUpdateChecking() { hubUpdateResult = .checking }
 
     func attentionSnapshot(for serverID: UUID) -> ServerAttentionSnapshot? {
         attentionCoordinator.snapshots[serverID]
