@@ -73,7 +73,7 @@ final class HubUpdateScheduler {
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in self?.checkIfOverdue() }
+            Task { @MainActor in await self?.checkIfOverdue() }
         }
         loop = Task { @MainActor [weak self] in
             guard let self else { return }
