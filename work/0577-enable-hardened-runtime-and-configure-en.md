@@ -12,7 +12,7 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
-updated_at: "2026-11-29T13:58:09Z"
+updated_at: "2026-11-29T14:23:42Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -83,3 +83,4 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T13:58:09Z · note: review pass 1: needs some work
 - 2026-11-29T13:58:09Z · message_delivered: 1 message(s)
 - 2026-11-29T13:58:09Z · status review→active
+- 2026-11-29T14:23:42Z · CTO nudge: held — machine under pressure (system load is high (5.5× per CPU, limit 3×) — waiting for headroom before starting more work)
