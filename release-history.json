@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "version": "0.5.96",
+      "tag": "v0.5.96",
+      "date": "2026-11-29",
+      "notes": "## Mac Hub\n- Tells you when a new version is available: checks after launch and daily, sends one notification per version and marks the Settings button.\n- Version card in Settings with commit, build date, age and update status.\n- One-click light/dark button in the sidebar and tab strip.\n\n## Hub on phones\n- Tailnet project search shows saved results at once, adds each machine as it answers and gives up quickly on silent ones.\n\n## Command line\n- `repoos servers` now groups running, inactive and stale servers.\n- `repoos upgrade` no longer deletes `~/.repoos` state on a legacy install layout.\n- Help, docs and the tunnel form no longer imply every project uses port 7171."
+    },
+    {
       "version": "0.5.95",
       "tag": "v0.5.95",
       "date": "2026-11-28",

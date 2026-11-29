@@ -5,6 +5,23 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.96] - 2026-11-29
+
+## Mac Hub
+- Tells you when a new version is available: checks after launch and daily, sends one notification per version and marks the Settings button.
+- Version card in Settings with commit, build date, age and update status.
+- One-click light/dark button in the sidebar and tab strip.
+
+## Hub on phones
+- Tailnet project search shows saved results at once, adds each machine as it answers and gives up quickly on silent ones.
+
+## Command line
+- `repoos servers` now groups running, inactive and stale servers.
+- `repoos upgrade` no longer deletes `~/.repoos` state on a legacy install layout.
+- Help, docs and the tunnel form no longer imply every project uses port 7171.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.96)
+
 ## [v0.5.95] - 2026-11-28
 
 ### Hub apps
