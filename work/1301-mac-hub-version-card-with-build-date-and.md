@@ -8,8 +8,10 @@ area: macos
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-29T07:53:04Z"
-updated_at: "2026-11-29T07:53:05Z"
+updated_at: "2026-11-29T07:53:20Z"
 ---
 ## Problem
 
@@ -55,3 +57,4 @@ Opening Settings, a person can read at a glance which version they run, how old 
 
 - 2026-11-29T07:53:04Z · created · t@t
 - 2026-11-29T07:53:05Z · screenshots
+- 2026-11-29T07:53:20Z · cli_override, model_override
