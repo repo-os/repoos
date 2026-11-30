@@ -77,21 +77,99 @@ jobs:
           echo "REPOOS_BUILD_COMMIT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
           echo "REPOOS_BUILD_COMMIT_DATE=$(git show -s --format=%cI HEAD)" >> "$GITHUB_ENV"
 
-      - name: Build release app (ad-hoc signed)
+      - name: Configure Developer ID signing keychain
+        id: signing
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          has_certificate=false
+          has_password=false
+          [[ -z "${MACOS_CERTIFICATE:-}" ]] || has_certificate=true
+          [[ -z "${MACOS_CERTIFICATE_PASSWORD:-}" ]] || has_password=true
+          if [[ "$has_certificate" != "$has_password" ]]; then
+            echo "::error::MACOS_CERTIFICATE and MACOS_CERTIFICATE_PASSWORD must be configured together." >&2
+            exit 1
+          fi
+          has_notary=false
+          [[ -z "${APPLE_TEAM_ID:-}${APPLE_ID:-}${APPLE_APP_SPECIFIC_PASSWORD:-}${APPLE_API_KEY:-}${APPLE_API_KEY_ID:-}${APPLE_API_ISSUER_ID:-}" ]] || has_notary=true
+          if [[ "$has_notary" == true && "$has_certificate" != true ]]; then
+            echo "::error::Apple notarization credentials require a configured Developer ID certificate pair; no Apple submission was made." >&2
+            exit 1
+          fi
+          if [[ "$has_certificate" != true ]]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          KEYCHAIN="$RUNNER_TEMP/repoos-build.keychain-db"
+          P12="$RUNNER_TEMP/repoos-developer-id.p12"
+          echo "REPOOS_SIGNING_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+          echo "REPOOS_SIGNING_P12=$P12" >> "$GITHUB_ENV"
+          printf '%s' "$MACOS_CERTIFICATE" | /usr/bin/base64 --decode > "$P12"
+          chmod 600 "$P12"
+          security create-keychain -p "" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "" "$KEYCHAIN"
+          security import "$P12" -k "$KEYCHAIN" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple: -s -k "" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN"
+          security default-keychain -d user -s "$KEYCHAIN"
+
+          IDENTITY_LINE="$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n '/Developer ID Application:/p' | head -1)"
+          IDENTITY="$(printf '%s' "$IDENTITY_LINE" | sed -E 's/.*"([^"]+)"/\1/')"
+          TEAM_FROM_IDENTITY="$(printf '%s' "$IDENTITY" | sed -E 's/.*\(([A-Z0-9]{10})\)$/\1/')"
+          if [[ -z "$TEAM_FROM_IDENTITY" || "$IDENTITY" == "$IDENTITY_LINE" ]]; then
+            echo "::error::The imported certificate does not contain a usable Developer ID Application identity." >&2
+            exit 1
+          fi
+          if [[ -n "${APPLE_TEAM_ID:-}" && "$APPLE_TEAM_ID" != "$TEAM_FROM_IDENTITY" ]]; then
+            echo "::error::APPLE_TEAM_ID does not match the imported Developer ID certificate team." >&2
+            exit 1
+          fi
+          echo "REPOOS_SIGNING_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+          echo "REPOOS_SIGNING_TEAM=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"
+          if [[ -z "${APPLE_TEAM_ID:-}" ]]; then
+            echo "APPLE_TEAM_ID=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"
+          fi
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build release app
+        env:
+          SIGNED: ${{ steps.signing.outputs.signed }}
         run: |
           RELEASE_TAG="${{ inputs.release_tag || github.ref_name }}"
           VERSION="${RELEASE_TAG#v}"
-          xcodebuild -project macos/RepoOSHub.xcodeproj \
-          -scheme RepoOSHub \
-          -configuration Release \
-          -sdk macosx \
-          -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA" \
-          MARKETING_VERSION="$VERSION" \
-          CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
-          REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" \
-          REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
-          CODE_SIGN_IDENTITY="-" \
-          build
+          if [[ "$SIGNED" == "true" ]]; then
+            xcodebuild -project macos/RepoOSHub.xcodeproj \
+              -scheme RepoOSHub -configuration Release -sdk macosx \
+              -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA" \
+              MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+              REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
+              CODE_SIGN_IDENTITY="$REPOOS_SIGNING_IDENTITY" CODE_SIGN_STYLE=Manual \
+              DEVELOPMENT_TEAM="$REPOOS_SIGNING_TEAM" build
+          else
+            xcodebuild -project macos/RepoOSHub.xcodeproj \
+              -scheme RepoOSHub -configuration Release -sdk macosx \
+              -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA" \
+              MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+              REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
+              CODE_SIGN_IDENTITY="-" build
+          fi
+
+      - name: Verify and sign release app
+        if: steps.signing.outputs.signed == 'true'
+        run: |
+          APP="$REPOOS_MACOS_DERIVED_DATA/Build/Products/Release/RepoOS Hub.app"
+          codesign --force --options runtime --entitlements macos/RepoOSHub/RepoOSHub.entitlements --sign "$REPOOS_SIGNING_IDENTITY" "$APP"
+          codesign --verify --deep --strict "$APP"
 
       - name: Verify release app bundle
         run: |
@@ -122,6 +200,12 @@ jobs:
           "$DMGBUILD_VENV/bin/python" -m pip install --disable-pip-version-check --no-cache-dir -r macos/requirements-dmg.txt
           "$DMGBUILD_VENV/bin/python" -m dmgbuild -s macos/dmg-settings.py -D "app=$APP" "RepoOS Hub" RepoOSHub.dmg
 
+      - name: Sign and verify DMG
+        if: steps.signing.outputs.signed == 'true'
+        run: |
+          codesign --force --sign "$REPOOS_SIGNING_IDENTITY" RepoOSHub.dmg
+          codesign --verify --strict --verbose=2 RepoOSHub.dmg
+
       - name: Verify DMG install experience
         run: |
           set -x
@@ -151,25 +235,18 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "${{ inputs.dry_run || 'false' }}" == "true" ]]; then
-            echo "::notice::Dry run: exercising notarization, stapling and verification; the GitHub Release upload will be skipped."
-          fi
-
           if [[ -z "${APPLE_TEAM_ID:-}${APPLE_ID:-}${APPLE_APP_SPECIFIC_PASSWORD:-}${APPLE_API_KEY:-}${APPLE_API_KEY_ID:-}${APPLE_API_ISSUER_ID:-}" ]]; then
             if [[ "${{ inputs.dry_run || 'false' }}" == "true" ]]; then
               echo "::error::Dry run did not exercise notarization because no Apple notarization credentials are configured." >&2
-              {
-                echo "### Notarization not exercised"
-                echo "- Dry run failed because no Apple notarization credentials are configured."
-              } >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
             echo "::warning::Apple notarization credentials are not configured; RepoOSHub.dmg will be uploaded without notarization."
-            {
-              echo "### Notarization skipped"
-              echo "- **Not notarized:** no Apple notarization credentials are configured. The DMG passed build, bundle and install checks and will be uploaded without a notarization ticket."
-            } >> "$GITHUB_STEP_SUMMARY"
+            { echo "### Notarization skipped"; echo "- **Notarized:** no. The DMG was signed with Developer ID when a certificate was available, but has no notarization ticket."; } >> "$GITHUB_STEP_SUMMARY"
             exit 0
+          fi
+
+          if [[ "${{ inputs.dry_run || 'false' }}" == "true" ]]; then
+            echo "::notice::Dry run: exercising notarization, stapling and verification; the GitHub Release upload will be skipped."
           fi
 
           if ! command -v jq >/dev/null 2>&1; then
@@ -283,3 +360,15 @@ jobs:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           prerelease: ${{ steps.meta.outputs.prerelease }}
           make_latest: false
+
+      - name: Remove temporary signing keychain and certificate
+        if: always()
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/repoos-build.keychain-db"
+          P12="$RUNNER_TEMP/repoos-developer-id.p12"
+          if [[ -n "${KEYCHAIN:-}" ]]; then
+            security delete-keychain "$KEYCHAIN" 2>/dev/null || true
+          fi
+          if [[ -n "${P12:-}" ]]; then
+            rm -f "$P12"
+          fi

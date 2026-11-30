@@ -49,9 +49,10 @@ Open Anyway step is no longer expected.
 
 ### Distribution status
 
-When Apple notarization credentials are not configured, the release pipeline
-produces an **ad-hoc signed, not-notarized** DMG. The job summary identifies
-this state. On first launch macOS shows a Gatekeeper warning:
+When Developer ID signing is not configured, the release pipeline produces an
+ad-hoc signed DMG. When signing is configured without notarization, it produces
+a Developer ID-signed, not-notarized DMG. The job summary identifies the
+notarization state. On first launch macOS may show a Gatekeeper warning:
 
 > "RepoOS Hub cannot be opened because it is from an unidentified developer."
 
@@ -132,7 +133,7 @@ no updater dependency. When an update exists, the window links out to the
 download button when that release actually ships the `RepoOSHub.dmg` asset
 — both open in your default browser. To install,
 download the latest `.dmg` and repeat the install steps below — the DMG is
-ad-hoc signed and not notarized (see
+not notarized (see
 [Distribution status](#distribution-status)), so an in-app replace would hit a
 Gatekeeper warning; the button links out instead.
 
