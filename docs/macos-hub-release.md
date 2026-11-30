@@ -35,6 +35,11 @@ installation copy.
   acceptance and successful ticket validation and Gatekeeper assessment. Adding
   complete credentials later enables these gates automatically. Developer ID
   signing itself remains a separate task (#0578).
+- The Xcode Release configuration enables the hardened runtime and signs with
+  `macos/RepoOSHub/RepoOSHub.entitlements`. Its sole entitlement is outbound
+  network access for WKWebView and the Hub's server clients. JIT and library
+  validation exceptions are omitted: WKWebView runs page JavaScript in its
+  system-managed content process, and the Hub loads no third-party plug-ins.
 - Tag pushes are not subject to a path filter: changes to the workflow can
   trigger on `main` by path, while every pushed `v*.*.*` tag starts release.
 
