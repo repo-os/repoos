@@ -60,9 +60,10 @@ describe("Hub GitHub Actions workflows", () => {
       "APPLE_TEAM_ID does not match the imported Developer ID certificate team.",
     );
     expect(workflow).toContain("RepoOSHub.dmg will be uploaded without notarization.");
+    const signingSummaryStart = workflow.indexOf('            if [[ "$SIGNED" == "true" ]]');
     const noNotarizationSummary = workflow.slice(
-      workflow.indexOf('if [[ "$SIGNED" == "true" ]]'),
-      workflow.indexOf("exit 0", workflow.indexOf('if [[ "$SIGNED" == "true" ]]')),
+      signingSummaryStart,
+      workflow.indexOf("            fi", signingSummaryStart),
     );
     const elseBranch = noNotarizationSummary.search(/^\s+else\s*$/m);
     for (const { signed, message } of [
