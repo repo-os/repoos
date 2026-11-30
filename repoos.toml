@@ -129,6 +129,7 @@ release.email.enabled = true
 release.email.to = ["nick@repoos.org"]
 release.email.includePrereleases = true
 budget.allowlistGroup = "main"
+board.emptyColumnText = "-"
 [[remoteValidation.tailscaleHosts]]
 host = "thinkpad"
 user = "nick"
