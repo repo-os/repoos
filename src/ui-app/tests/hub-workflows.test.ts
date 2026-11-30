@@ -64,7 +64,7 @@ describe("Hub GitHub Actions workflows", () => {
       workflow.indexOf('if [[ "$SIGNED" == "true" ]]'),
       workflow.indexOf("exit 0", workflow.indexOf('if [[ "$SIGNED" == "true" ]]')),
     );
-    const elseBranch = noNotarizationSummary.indexOf("else");
+    const elseBranch = noNotarizationSummary.search(/^\s+else\s*$/m);
     for (const { signed, message } of [
       {
         signed: true,
