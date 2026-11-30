@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-11-29T20:20:22Z"
-review_passes: 2
+last_close_out_gate_ms: 1102612
+last_close_out_gate_at: "2026-11-30T10:30:12.357Z"
 id: "0577"
 title: Enable hardened runtime and configure entitlements for RepoOS Hub
 type: feature
@@ -14,6 +14,8 @@ branch: feat/enable-hardened-runtime-and-configure-en
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
+updated_at: "2026-11-30T10:30:12Z"
+review_passes: 2
 review_rounds: 1
 handoff_signal_retry_count: 1
 dev_error_count: 1
@@ -112,4 +114,5 @@ The local Release build and strict ad-hoc codesign verification passed. I could 
 - 2026-11-29T20:18:59Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-11-29T20:19:31Z · message_queued at 2026-11-29T20:19:31.146Z
 - 2026-11-29T20:20:21Z · note: review pass 2: good to go
+- 2026-11-30T10:30:12Z · close-out gate completed in 1103s
 
