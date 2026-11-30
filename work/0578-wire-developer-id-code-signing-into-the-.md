@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
@@ -103,3 +105,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T11:38:41Z · message_queued at 2026-11-30T11:38:41.330Z
 - 2026-11-30T11:38:43Z · note: review pass 2: good to go
 - 2026-11-30T11:38:44Z · message_delivered: 1 message(s)
+
