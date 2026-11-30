@@ -3,9 +3,6 @@ id: "1304"
 title: "macOS Hub: show registered RepoOS projects on the tailnet, not only local running servers"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: macos
 story: MacOS Native App
@@ -63,3 +60,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T19:50:33Z · body: Desired UX (added)
 - 2026-11-30T19:50:37Z · body: Acceptance criteria (added)
 - 2026-11-30T19:50:41Z · body: Notes for AI (added)
+- 2026-11-30T19:50:41Z · needs_input
