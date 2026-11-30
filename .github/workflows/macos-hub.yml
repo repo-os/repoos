@@ -136,9 +136,9 @@ jobs:
           fi
           echo "REPOOS_SIGNING_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
           echo "REPOOS_SIGNING_TEAM=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"
-          if [[ -z "${APPLE_TEAM_ID:-}" ]]; then
-            echo "APPLE_TEAM_ID=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"
-          fi
+          # Propagate the validated team from the imported identity. This also
+          # gives later steps the team when the optional secret is configured.
+          echo "APPLE_TEAM_ID=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"
           echo "signed=true" >> "$GITHUB_OUTPUT"
 
       - name: Build release app

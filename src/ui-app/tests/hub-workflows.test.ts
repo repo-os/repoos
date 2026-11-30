@@ -59,6 +59,10 @@ describe("Hub GitHub Actions workflows", () => {
     expect(workflow).toContain(
       "APPLE_TEAM_ID does not match the imported Developer ID certificate team.",
     );
+    expect(workflow).toContain('echo "APPLE_TEAM_ID=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"');
+    expect(workflow).not.toMatch(
+      /- name: Notarize, staple and verify DMG\n        env:\n(?:          .*\n)*          APPLE_TEAM_ID:/,
+    );
     expect(workflow).toContain("RepoOSHub.dmg will be uploaded without notarization.");
     const signingSummaryStart = workflow.indexOf('            if [[ "$SIGNED" == "true" ]]');
     const noNotarizationSummary = workflow.slice(
