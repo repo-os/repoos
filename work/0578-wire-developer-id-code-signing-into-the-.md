@@ -16,7 +16,6 @@ created_at: "2026-09-28T18:43:30Z"
 updated_at: "2026-11-30T12:51:12Z"
 review_rounds: 2
 review_passes: 3
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
@@ -119,3 +118,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T12:21:47Z · status review→active
 - 2026-11-30T12:41:02Z · body
 - 2026-11-30T12:51:12Z · CTO nudge: held — handoff gate is running
+
