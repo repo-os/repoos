@@ -1,13 +1,12 @@
 ---
-last_close_out_gate_ms: 1102612
-last_close_out_gate_at: "2026-11-30T10:30:12.357Z"
 id: "0577"
 title: Enable hardened runtime and configure entitlements for RepoOS Hub
 type: feature
-status: review
+status: done
 priority: p1
 area: macos
 story: MacOS Native App
+merged_commit: f4b759d3d18cc81940e8ffe69c547516bf567203
 assigned_to: ai
 created_by: ""
 branch: feat/enable-hardened-runtime-and-configure-en
@@ -15,6 +14,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:15Z"
 updated_at: "2026-11-30T10:30:12Z"
+last_close_out_gate_ms: 1102612
+last_close_out_gate_at: "2026-11-30T10:30:12.357Z"
 review_passes: 2
 review_rounds: 1
 handoff_signal_retry_count: 1
