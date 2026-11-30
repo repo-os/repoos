@@ -357,6 +357,13 @@ final class TailnetResultsTests: XCTestCase {
         XCTAssertEqual(result.projects.first?.supported, false)
     }
 
+    func testUnsupportedHTTPSPathIsShownWithoutChangingItsAddress() throws {
+        let data = Data(#"{"servers":[{"host":"bee","projectName":"Project","url":"https://bee.ts.net/project"}]}"#.utf8)
+        let project = try XCTUnwrap(TailnetResults.parse(data, saved: []).projects.first)
+        XCTAssertEqual(project.url, "https://bee.ts.net/project")
+        XCTAssertFalse(project.supported)
+    }
+
     func testEmptyDisabledUnavailableAndMalformedResponses() throws {
         for (json, expected) in [
             (#"{"servers":[]}"#, "No RepoOS projects were found on this tailnet."),

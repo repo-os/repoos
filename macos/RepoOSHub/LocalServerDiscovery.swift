@@ -341,7 +341,7 @@ struct TailnetResults {
                 : "unavailable:\(row.host):\(row.port.map(String.init) ?? row.projectName ?? "")"
             guard seen.insert(key).inserted else { continue }
             results.projects.append(TailnetProject(id: key, name: row.projectName ?? row.host, host: row.host,
-                                                  url: isHTTPS ? key : "", running: row.valid != false,
+                                                  url: isHTTPS ? raw : "", running: row.valid != false,
                                                   saved: savedKeys.contains(key),
                                                   supported: isHTTPS && (try? ServerOriginNormalizer.normalizeOriginInput(raw)) != nil))
         }

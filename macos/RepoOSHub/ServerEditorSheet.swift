@@ -84,7 +84,7 @@ struct ServerEditorSheet: View {
                                         VStack(alignment: .leading) {
                                             Text(project.name).font(.callout)
                                             Text(project.url.isEmpty ? project.host : "\(project.host) · \(project.url)").font(.caption).foregroundStyle(.secondary)
-                                            Text(project.saved ? "Saved" : (project.running ? "Running" : "Not running"))
+                                            Text("\(project.running ? "Running" : "Not running")\(project.saved ? " · Saved" : "")")
                                                 .font(.caption).foregroundStyle(.secondary)
                                         }
                                         Spacer()
