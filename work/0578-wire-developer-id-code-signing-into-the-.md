@@ -2,7 +2,7 @@
 id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
-status: active
+status: review
 priority: p1
 area: macos
 story: MacOS Native App
@@ -13,7 +13,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T11:28:27Z"
+updated_at: "2026-11-30T11:33:32Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -98,3 +98,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T11:16:18Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-11-30T11:16:25Z · message_delivered: 1 message(s)
 - 2026-11-30T11:28:27Z · body
+- 2026-11-30T11:33:32Z · status active→review
