@@ -83,13 +83,13 @@ struct ServerEditorSheet: View {
                                     HStack {
                                         VStack(alignment: .leading) {
                                             Text(project.name).font(.callout)
-                                            Text("\(project.host) · \(project.url)").font(.caption).foregroundStyle(.secondary)
+                                            Text(project.url.isEmpty ? project.host : "\(project.host) · \(project.url)").font(.caption).foregroundStyle(.secondary)
                                             Text(project.saved ? "Saved" : (project.running ? "Running" : "Not running"))
                                                 .font(.caption).foregroundStyle(.secondary)
                                         }
                                         Spacer()
                                         if !project.supported {
-                                            Text("URL paths are not supported").font(.caption).foregroundStyle(.secondary)
+                                            Text(project.url.isEmpty ? "HTTPS address unavailable" : "URL paths are not supported").font(.caption).foregroundStyle(.secondary)
                                         } else if !project.saved {
                                             Button("Use") { draft.originText = project.url }
                                                 .help("Use this address, then add the server")

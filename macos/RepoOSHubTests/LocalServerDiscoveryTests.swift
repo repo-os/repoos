@@ -349,6 +349,14 @@ final class TailnetResultsTests: XCTestCase {
         XCTAssertEqual(result.failures, ["mini: timed out"])
     }
 
+    func testProjectWithoutHTTPSRemainsVisible() throws {
+        let data = Data(#"{"servers":[{"host":"bee","port":7171,"projectName":"Stopped","valid":false}]}"#.utf8)
+        let result = try TailnetResults.parse(data, saved: [])
+        XCTAssertEqual(result.projects.first?.name, "Stopped")
+        XCTAssertEqual(result.projects.first?.running, false)
+        XCTAssertEqual(result.projects.first?.supported, false)
+    }
+
     func testEmptyDisabledUnavailableAndMalformedResponses() throws {
         for (json, expected) in [
             (#"{"servers":[]}"#, "No RepoOS projects were found on this tailnet."),

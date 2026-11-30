@@ -291,6 +291,7 @@ actor DiscoveryResultCollector {
 struct TailnetPayload: Decodable {
     struct Server: Decodable {
         var host: String
+        var port: Int?
         var projectName: String?
         var url: String?
         var https: Bool?
@@ -305,7 +306,7 @@ struct TailnetPayload: Decodable {
 }
 
 struct TailnetProject: Identifiable {
-    var id: String { url }
+    let id: String
     let name: String
     let host: String
     let url: String
@@ -333,14 +334,16 @@ struct TailnetResults {
                 if !results.failures.contains(failure) { results.failures.append(failure) }
                 continue
             }
-            guard let raw = row.url, let url = URL(string: raw), url.scheme?.lowercased() == "https",
-                  url.host != nil, row.https != false else { continue }
-            let key = (try? ServerOriginNormalizer.normalizeOriginInput(raw).absoluteString) ?? url.absoluteString
+            let raw = row.url ?? ""
+            let url = URL(string: raw)
+            let isHTTPS = url?.scheme?.lowercased() == "https" && url?.host != nil && row.https != false
+            let key = isHTTPS ? ((try? ServerOriginNormalizer.normalizeOriginInput(raw).absoluteString) ?? raw)
+                : "unavailable:\(row.host):\(row.port.map(String.init) ?? row.projectName ?? "")"
             guard seen.insert(key).inserted else { continue }
-            results.projects.append(TailnetProject(name: row.projectName ?? row.host, host: row.host,
-                                                  url: key, running: row.valid != false,
+            results.projects.append(TailnetProject(id: key, name: row.projectName ?? row.host, host: row.host,
+                                                  url: isHTTPS ? key : "", running: row.valid != false,
                                                   saved: savedKeys.contains(key),
-                                                  supported: (try? ServerOriginNormalizer.normalizeOriginInput(raw)) != nil))
+                                                  supported: isHTTPS && (try? ServerOriginNormalizer.normalizeOriginInput(raw)) != nil))
         }
         if payload.tailscaleUnavailable == true {
             results.message = "Tailscale discovery is unavailable on this server."
@@ -369,7 +372,7 @@ enum TailnetDiscovery {
         let host = url.host?.lowercased() ?? ""
         let matching = cookies.filter { cookie in
             let domain = cookie.domain.trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
-            return (host == domain || host.hasSuffix("." + domain)) && url.path.hasPrefix(cookie.path)
+            return (host == domain || (cookie.domain.hasPrefix(".") && host.hasSuffix("." + domain))) && url.path.hasPrefix(cookie.path)
                 && (!cookie.isSecure || url.scheme == "https") && (cookie.expiresDate.map { $0 > Date() } ?? true)
         }
         var request = URLRequest(url: url)
