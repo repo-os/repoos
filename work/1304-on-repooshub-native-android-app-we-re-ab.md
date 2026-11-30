@@ -83,3 +83,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T21:27:36Z · body
 - 2026-11-30T21:35:30Z · CTO nudge: held — handoff gate is running
 - 2026-11-30T21:35:45Z · status active→review
+- 2026-11-30T21:35:45Z · message_queued at 2026-11-30T21:35:45.498Z
