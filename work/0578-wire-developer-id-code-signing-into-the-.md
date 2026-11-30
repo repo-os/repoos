@@ -14,7 +14,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T19:52:20Z"
+updated_at: "2026-11-30T20:10:19Z"
 last_close_out_gate_ms: 164380
 last_close_out_gate_at: "2026-11-30T13:13:19.624Z"
 review_passes: 4
@@ -128,3 +128,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T13:13:19Z · close-out gate completed in 164s
 - 2026-11-30T13:15:10Z · status done→done, release:success
 - 2026-11-30T19:52:20Z · message_dropped: 1 queued message(s) discarded — task is done
+- 2026-11-30T20:10:19Z · message_dropped: 1 queued message(s) discarded — task is done
