@@ -107,3 +107,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T11:38:44Z · message_delivered: 1 message(s)
 - 2026-11-30T11:39:30Z · status review→active
 - 2026-11-30T11:51:12Z · message_queued at 2026-11-30T11:51:12.016Z
+- 2026-11-30T11:51:12Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
