@@ -34,21 +34,31 @@ describe("Hub GitHub Actions workflows", () => {
     expect(pushTrigger).toContain('"v*.*.*"');
     expect(pushTrigger).not.toContain("paths:");
     expect(workflow).toContain('if [[ "$has_certificate" != "$has_password" ]]');
-    expect(workflow).toContain("MACOS_CERTIFICATE and MACOS_CERTIFICATE_PASSWORD must be configured together.");
+    expect(workflow).toContain(
+      "MACOS_CERTIFICATE and MACOS_CERTIFICATE_PASSWORD must be configured together.",
+    );
     expect(workflow).toContain('if [[ "$has_notary" == true && "$has_certificate" != true ]]');
-    expect(workflow).toContain("Apple notarization credentials require a configured Developer ID certificate pair");
+    expect(workflow).toContain(
+      "Apple notarization credentials require a configured Developer ID certificate pair",
+    );
     expect(workflow).toContain('echo "signed=false"');
     expect(workflow).toContain('echo "signed=true"');
     expect(workflow).toContain("security create-keychain");
     expect(workflow).toContain("security delete-keychain");
     expect(workflow).toContain("if: always()");
-    expect(workflow).toContain('CODE_SIGN_IDENTITY="$REPOOS_SIGNING_IDENTITY" CODE_SIGN_STYLE=Manual');
+    expect(workflow).toContain(
+      'CODE_SIGN_IDENTITY="$REPOOS_SIGNING_IDENTITY" CODE_SIGN_STYLE=Manual',
+    );
     expect(workflow).toContain('DEVELOPMENT_TEAM="$REPOOS_SIGNING_TEAM"');
-    expect(workflow).toContain('codesign --force --options runtime --entitlements macos/RepoOSHub/RepoOSHub.entitlements');
+    expect(workflow).toContain(
+      "codesign --force --options runtime --entitlements macos/RepoOSHub/RepoOSHub.entitlements",
+    );
     expect(workflow).toContain('codesign --verify --deep --strict "$APP"');
     expect(workflow).toContain('codesign --force --sign "$REPOOS_SIGNING_IDENTITY" RepoOSHub.dmg');
-    expect(workflow).toContain('codesign --verify --strict --verbose=2 RepoOSHub.dmg');
-    expect(workflow).toContain("APPLE_TEAM_ID does not match the imported Developer ID certificate team.");
+    expect(workflow).toContain("codesign --verify --strict --verbose=2 RepoOSHub.dmg");
+    expect(workflow).toContain(
+      "APPLE_TEAM_ID does not match the imported Developer ID certificate team.",
+    );
     expect(workflow).toContain("RepoOSHub.dmg will be uploaded without notarization.");
     expect(workflow).toContain(
       "**Notarized:** no. The DMG was signed with Developer ID when a certificate was available, but has no notarization ticket.",
