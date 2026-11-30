@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1304"
 title: "macOS Hub: show registered RepoOS projects on the tailnet, not only local running servers"
 type: feature
@@ -65,3 +66,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T19:51:58Z · status ready→active, branch
 - 2026-11-30T20:01:27Z · body
 - 2026-11-30T20:05:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The implementation is **not ready for handoff**. The Add server sheet now queries a saved server for tailnet results, marks saved and stale entries, and uses the existing reachability check when adding a server. The peer endpoint also incl… · stderr: Reading additional input from stdin...
+
