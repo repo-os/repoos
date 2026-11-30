@@ -21,6 +21,7 @@ import { resolveRemoteHosts } from "../../core/remote-hosts.js";
 import { listValidatedServerRegistry } from "../../core/server-registry.js";
 import {
   collectTailnetServers,
+  registeredServiceRows,
   DISCOVERY_DEADLINE_MS,
   localTailnetServeUrls,
   type CollectTailnetOptions,
@@ -103,19 +104,22 @@ export async function buildTailnetDiscoveryPayload(
       }));
 
   const remoteHosts = resolveRemoteHosts(config.remoteValidation);
-  const result = await collectTailnetServers(localRows, {
-    configuredHosts: remoteHosts.map((host) => host.host),
-    remoteHosts,
-    remoteValidation: config.remoteValidation,
-    annotateUrls: true,
-    deadlineMs: deps.deadlineMs ?? DISCOVERY_DEADLINE_MS,
-    ...(deps.tailscaleStatus ? { tailscaleStatus: deps.tailscaleStatus } : {}),
-    ...(deps.localServeStatus ? { localServeStatus: deps.localServeStatus } : {}),
-    ...(deps.remoteExec ? { remoteExec: deps.remoteExec } : {}),
-    ...(deps.httpDiscovery ? { httpDiscovery: deps.httpDiscovery } : {}),
-    ...(deps.now ? { now: deps.now } : {}),
-    ...(deps.onPeerResult ? { onPeerResult: deps.onPeerResult } : {}),
-  });
+  const result = await collectTailnetServers(
+    deps.localRows || deps.registryRows ? localRows : registeredServiceRows(localRows),
+    {
+      configuredHosts: remoteHosts.map((host) => host.host),
+      remoteHosts,
+      remoteValidation: config.remoteValidation,
+      annotateUrls: true,
+      deadlineMs: deps.deadlineMs ?? DISCOVERY_DEADLINE_MS,
+      ...(deps.tailscaleStatus ? { tailscaleStatus: deps.tailscaleStatus } : {}),
+      ...(deps.localServeStatus ? { localServeStatus: deps.localServeStatus } : {}),
+      ...(deps.remoteExec ? { remoteExec: deps.remoteExec } : {}),
+      ...(deps.httpDiscovery ? { httpDiscovery: deps.httpDiscovery } : {}),
+      ...(deps.now ? { now: deps.now } : {}),
+      ...(deps.onPeerResult ? { onPeerResult: deps.onPeerResult } : {}),
+    },
+  );
 
   return {
     ok: true,
@@ -191,6 +195,7 @@ export function isTailnetPeerDiscoveryRequest(req: IncomingMessage): boolean {
 export interface TailnetPeerDiscoveryHandlerDeps {
   listRows?: typeof listValidatedServerRegistry;
   serveUrls?: typeof localTailnetServeUrls;
+  serviceRows?: typeof registeredServiceRows;
 }
 
 /** Small, credential-free payload used only by a direct Tailnet peer request. */
@@ -217,10 +222,18 @@ export function createTailnetPeerDiscoveryHandler(
         staleReason: row.staleReason,
         ...(httpsByPort[row.entry.port] ? { url: httpsByPort[row.entry.port], https: true } : {}),
       }));
+    const allServers = (
+      deps.serviceRows ?? (deps.listRows ? (items) => items : registeredServiceRows)
+    )(servers).map((row) => ({
+      ...row,
+      ...(row.port && httpsByPort[row.port] ? { url: httpsByPort[row.port], https: true } : {}),
+    }));
     return json(res, 200, {
       ok: true,
       discoveryVersion: 1,
-      ...(servers.length ? { servers } : { disabled: true, reason: DISCOVERY_DISABLED_REASON }),
+      ...(allServers.length
+        ? { servers: allServers }
+        : { disabled: true, reason: DISCOVERY_DISABLED_REASON }),
     });
   };
 }

@@ -11,6 +11,10 @@
  */
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { existsSync } from "node:fs";
+import { loadConfig } from "./config.js";
+import { canonicalRegistryRoot } from "./server-registry.js";
+import { listServices, type ServiceListEntry } from "./service-manager.js";
 import { remoteHostUser } from "./remote-hosts.js";
 import type { RemoteValidationConfig, RemoteValidationHost } from "./types.js";
 
@@ -48,6 +52,37 @@ export interface ListedServer {
   /** Whether `url` is HTTPS. Hub only offers HTTPS URLs for saving. */
   https?: boolean;
   [key: string]: unknown;
+}
+
+/** Include installed services even after their process registration has disappeared. */
+export function registeredServiceRows(
+  rows: ListedServer[],
+  services: Pick<ServiceListEntry, "id" | "root" | "port">[] = listServices().services,
+  enabled: (root: string) => boolean = (root) =>
+    existsSync(root) && loadConfig(root).tailnetDiscovery !== false,
+): ListedServer[] {
+  const roots = new Set(rows.flatMap((row) => (row.root ? [canonicalRegistryRoot(row.root)] : [])));
+  const added: ListedServer[] = [];
+  for (const service of services) {
+    const root = canonicalRegistryRoot(service.root);
+    if (roots.has(root)) continue;
+    try {
+      if (!enabled(service.root)) continue;
+    } catch {
+      // Fail closed when the project's discovery setting cannot be read.
+      continue;
+    }
+    roots.add(root);
+    added.push({
+      host: "local",
+      root: service.root,
+      port: service.port,
+      projectName: service.id.replace(/-[a-f0-9]{8}$/, ""),
+      valid: false,
+      staleReason: "not-running",
+    });
+  }
+  return [...rows, ...added];
 }
 
 interface TailnetStatusPeer {

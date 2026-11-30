@@ -112,6 +112,19 @@ describe("GET /api/servers/discovery", () => {
     });
   });
 
+  it("enriches a stopped installed service with its HTTPS mapping", async () => {
+    const handler = createTailnetPeerDiscoveryHandler({
+      listRows: async () => [],
+      serviceRows: () => [{ host: "local", projectName: "stopped", port: 7171, valid: false }],
+      serveUrls: async () => ({ 7171: "https://bee.ts.net" }),
+    });
+    const { res, result } = response();
+    await handler(context(), request("100.100.10.2"), res, {});
+    expect(result.body).toMatchObject({
+      servers: [{ projectName: "stopped", valid: false, url: "https://bee.ts.net" }],
+    });
+  });
+
   it("returns project identity, group membership, and tailnet URLs for each project", async () => {
     const rows = [
       {
