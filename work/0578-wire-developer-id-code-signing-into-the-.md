@@ -2,7 +2,7 @@
 id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
-status: inbox
+status: ready
 priority: p1
 area: macos
 story: MacOS Native App
@@ -13,7 +13,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T10:32:07Z"
+updated_at: "2026-11-30T10:32:10Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
@@ -79,3 +79,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-29T13:40:30Z · needs_input
 - 2026-11-29T13:40:31Z · depends_on
 - 2026-11-30T10:32:07Z · cli_override, model_override
+- 2026-11-30T10:32:10Z · status inbox→ready
