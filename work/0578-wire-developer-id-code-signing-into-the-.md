@@ -13,7 +13,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T13:05:57Z"
+updated_at: "2026-11-30T13:05:58Z"
 review_rounds: 2
 review_passes: 3
 last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
@@ -120,3 +120,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T12:51:12Z · CTO nudge: held — handoff gate is running
 - 2026-11-30T13:05:57Z · status active→review
 - 2026-11-30T13:05:57Z · message_queued at 2026-11-30T13:05:57.633Z
+- 2026-11-30T13:05:58Z · note: shots: skipped — Docs site skipped: no docs shot declared
