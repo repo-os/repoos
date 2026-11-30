@@ -16,7 +16,7 @@ model_override: gpt-6.1-terra
 pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-11-30T19:50:33Z"
+updated_at: "2026-11-30T19:50:37Z"
 ---
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
@@ -27,6 +27,14 @@ The phone does not scan the network itself. After #1127 and #1153 it asks one se
 
 ## Desired UX
 In the macOS Hub Add server sheet, next to the existing local list, a Find servers on my tailnet action asks one already-saved server for the tailnet list. Results show project name, host, and URL, mark ones already saved, and distinguish running from registered-but-not-running. The user picks which to add; nothing is saved automatically. If Tailscale is off, discovery is disabled, or the trusted server cannot see peers, the sheet says so in one sentence and manual URL entry still works.
+
+## Acceptance criteria
+- The macOS Add server sheet still lists locally running RepoOS servers as it does today, and adds a tailnet section fed by `GET /api/servers/tailnet` on one saved server (the same endpoint Android uses). The app does not shell out to `tailscale` or SSH, and it does not scan the LAN.
+- Each row shows project name, host, and an HTTPS URL the WebView can open. Rows already in the Hub registry are marked saved and are not added twice. The user chooses which new rows to add; each add still goes through the existing reachability check.
+- Registered projects that are not currently listening still appear, marked not running, when the peer's server registry reports them. A peer that cannot be checked is grouped separately with the reason the shared discovery already returns (the #1153 shape), not as a fake project row. Phones and other non-server peers stay hidden.
+- If no saved server exists, Tailscale is unavailable, or the endpoint is disabled, the sheet shows a short explanation and leaves manual add working.
+- Unit tests in `macos/RepoOSHubTests` cover merge and de-dupe against the saved list, the not-running marker, and the empty and error cases, using a fake tailnet response. No live tailnet, device, or account is required for the gate.
+- User-facing Hub docs that describe macOS server add (the Hub architecture doc or the macOS Hub user doc that already mentions local discovery) mention the tailnet import and that the Mac asks a trusted server rather than scanning.
 
 ## Original prompt
 
@@ -50,3 +58,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T19:50:20Z · title, area, story, body: Problem (added)
 - 2026-11-30T19:50:21Z · needs_input
 - 2026-11-30T19:50:33Z · body: Desired UX (added)
+- 2026-11-30T19:50:37Z · body: Acceptance criteria (added)
