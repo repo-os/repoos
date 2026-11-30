@@ -5,11 +5,11 @@ type: feature
 status: draft
 priority: p2
 area: general
-assigned_to: ""
+assigned_to: ai
 created_by: hello@repoos.org
 branch: ""
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-11-30T19:38:14Z"
+updated_at: "2026-11-30T19:38:18Z"
 ---
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
@@ -17,6 +17,11 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
+## Screenshots
+
+![Screenshot-2026-12-01-at-04.34.54](/api/tasks/1304/attachments/att_6eaaef69-a71f-42e7-b8d6-0ae984ffb021.png)
+
 ## Activity
 
 - 2026-11-30T19:38:14Z · created · hello@repoos.org
+- 2026-11-30T19:38:18Z · screenshots
