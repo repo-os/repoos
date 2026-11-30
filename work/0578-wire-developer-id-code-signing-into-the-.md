@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-11-30T13:06:43Z"
-review_passes: 4
+last_close_out_gate_ms: 164380
+last_close_out_gate_at: "2026-11-30T13:13:19.624Z"
 id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
@@ -15,6 +15,8 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
+updated_at: "2026-11-30T13:13:19Z"
+review_passes: 4
 review_rounds: 2
 last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 ---
@@ -122,4 +124,5 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T13:05:57Z · message_queued at 2026-11-30T13:05:57.633Z
 - 2026-11-30T13:05:58Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-30T13:06:42Z · note: review pass 4: good to go
+- 2026-11-30T13:13:19Z · close-out gate completed in 164s
 
