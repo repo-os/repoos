@@ -60,8 +60,12 @@ describe("Hub GitHub Actions workflows", () => {
       "APPLE_TEAM_ID does not match the imported Developer ID certificate team.",
     );
     expect(workflow).toContain("RepoOSHub.dmg will be uploaded without notarization.");
+    expect(workflow).toContain("this DMG is Developer ID-signed, but has no notarization ticket.");
     expect(workflow).toContain(
-      "**Notarized:** no. The DMG was signed with Developer ID when a certificate was available, but has no notarization ticket.",
+      "no Developer ID certificate was configured; the DMG remains ad-hoc signed as before.",
+    );
+    expect(workflow).not.toContain(
+      "The DMG was signed with Developer ID when a certificate was available",
     );
     expect(workflow).toContain(
       "Dry run did not exercise notarization because no Apple notarization credentials are configured.",

@@ -226,6 +226,7 @@ jobs:
 
       - name: Notarize, staple and verify DMG
         env:
+          SIGNED: ${{ steps.signing.outputs.signed }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
@@ -240,7 +241,12 @@ jobs:
               exit 1
             fi
             echo "::warning::Apple notarization credentials are not configured; RepoOSHub.dmg will be uploaded without notarization."
-            { echo "### Notarization skipped"; echo "- **Notarized:** no. The DMG was signed with Developer ID when a certificate was available, but has no notarization ticket."; } >> "$GITHUB_STEP_SUMMARY"
+            echo "### Notarization skipped" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$SIGNED" == "true" ]]; then
+              echo "- **Not notarized:** this DMG is Developer ID-signed, but has no notarization ticket." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- **Not notarized:** no Developer ID certificate was configured; the DMG remains ad-hoc signed as before." >> "$GITHUB_STEP_SUMMARY"
+            fi
             exit 0
           fi
 
