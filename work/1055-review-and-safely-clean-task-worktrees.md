@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: schedule
 branch: feat/review-and-safely-clean-task-worktrees
 created_at: "2026-11-07T22:37:10Z"
-updated_at: "2026-11-30T10:32:24Z"
+updated_at: "2026-11-30T20:10:19Z"
 review_rounds: 1
 routing_switches: 1
 routing_escalations: 1
@@ -292,3 +292,4 @@ Context: `repoos gc` is the only sanctioned way to remove worktrees and branches
 - 2026-11-29T07:53:26Z · message_overdue: still queued after 60m without being delivered
 - 2026-11-29T13:34:20Z · message_overdue: still queued after 60m without being delivered
 - 2026-11-30T10:32:24Z · message_overdue: still queued after 60m without being delivered
+- 2026-11-30T20:10:19Z · message_overdue: still queued after 60m without being delivered
