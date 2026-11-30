@@ -2,7 +2,7 @@
 id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
-status: active
+status: review
 priority: p1
 area: macos
 story: MacOS Native App
@@ -13,7 +13,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T12:15:27Z"
+updated_at: "2026-11-30T12:20:19Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
@@ -111,3 +111,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T11:55:35Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
 - 2026-11-30T11:55:36Z · message_delivered: 1 message(s)
 - 2026-11-30T12:15:27Z · body
+- 2026-11-30T12:20:19Z · status active→review
