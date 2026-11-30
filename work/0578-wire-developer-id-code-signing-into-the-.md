@@ -13,7 +13,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T11:03:20Z"
+updated_at: "2026-11-30T11:04:02Z"
 review_rounds: 1
 review_passes: 1
 ---
