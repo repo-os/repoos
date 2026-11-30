@@ -119,3 +119,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T12:41:02Z · body
 - 2026-11-30T12:51:12Z · CTO nudge: held — handoff gate is running
 - 2026-11-30T13:05:57Z · status active→review
+- 2026-11-30T13:05:57Z · message_queued at 2026-11-30T13:05:57.633Z
