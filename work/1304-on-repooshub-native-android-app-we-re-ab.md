@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 2
 id: "1304"
 title: "macOS Hub: show registered RepoOS projects on the tailnet, not only local running servers"
 type: feature
@@ -14,7 +13,8 @@ model_override: gpt-6.1-terra
 pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-11-30T20:37:16Z"
+updated_at: "2026-11-30T20:42:45Z"
+handoff_signal_retry_count: 2
 ---
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
@@ -70,4 +70,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T20:23:46Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The revised implementation passes `RepoOSHubTests` and the scoped `repoos check`, but it is **not ready for handoff**. Projects without an HTTPS mapping now remain visible. Path-prefixed Tailscale Serve URLs still cannot be added: the Mac … · stderr: (empty)
 - 2026-11-30T20:34:29Z · body
 - 2026-11-30T20:37:16Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The Mac Hub now has a tailnet discovery section that asks a saved server for projects, marks saved and stopped entries, and shows peer failures separately. The macOS Hub test suite passed, and remote validation passed. The task remains **a… · stderr: Reading additional input from stdin...
-
+- 2026-11-30T20:42:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The worktree is clean and the latest scoped check passed, but the task is still incomplete, so I cannot request a clean handoff. Path-prefixed Tailscale Serve URLs remain unsupported by the Mac Hub, and the web app itself builds with `/` a… · stderr: Reading additional input from stdin...
