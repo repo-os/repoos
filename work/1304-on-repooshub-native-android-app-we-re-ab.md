@@ -2,7 +2,7 @@
 id: "1304"
 title: "macOS Hub: show registered RepoOS projects on the tailnet, not only local running servers"
 type: feature
-status: active
+status: review
 priority: p2
 area: macos
 story: MacOS Native App
@@ -13,7 +13,7 @@ model_override: gpt-6.1-terra
 pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-11-30T19:51:58Z"
+updated_at: "2026-11-30T21:35:44Z"
 ---
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
@@ -63,3 +63,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T19:50:41Z · needs_input
 - 2026-11-30T19:51:46Z · status inbox→ready
 - 2026-11-30T19:51:58Z · status ready→active, branch
+- 2026-11-30T21:35:44Z · status active→review
