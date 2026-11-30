@@ -13,7 +13,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T11:39:30Z"
+updated_at: "2026-11-30T11:51:12Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
@@ -106,3 +106,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T11:38:43Z · note: review pass 2: good to go
 - 2026-11-30T11:38:44Z · message_delivered: 1 message(s)
 - 2026-11-30T11:39:30Z · status review→active
+- 2026-11-30T11:51:12Z · message_queued at 2026-11-30T11:51:12.016Z
