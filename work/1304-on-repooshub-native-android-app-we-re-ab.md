@@ -16,7 +16,7 @@ model_override: gpt-6.1-terra
 pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-11-30T19:50:37Z"
+updated_at: "2026-11-30T19:50:41Z"
 ---
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
@@ -35,6 +35,9 @@ In the macOS Hub Add server sheet, next to the existing local list, a Find serve
 - If no saved server exists, Tailscale is unavailable, or the endpoint is disabled, the sheet shows a short explanation and leaves manual add working.
 - Unit tests in `macos/RepoOSHubTests` cover merge and de-dupe against the saved list, the not-running marker, and the empty and error cases, using a fake tailnet response. No live tailnet, device, or account is required for the gate.
 - User-facing Hub docs that describe macOS server add (the Hub architecture doc or the macOS Hub user doc that already mentions local discovery) mention the tailnet import and that the Mac asks a trusted server rather than scanning.
+
+## Notes for AI
+Start from `macos/RepoOSHub/ServerEditorSheet.swift` and `LocalServerDiscovery.swift`. Mirror the Android flow in `mobile/src/tailnet.ts` (call the trusted server, multi-select, skip duplicates) but keep the Swift UI and the existing local-discovery section. Reuse `GET /api/servers/tailnet` and `src/core/tailnet-servers.ts`; do not add a second discovery implementation. If that endpoint today only returns listeners that answered a probe, extend the shared collector so a peer's registered-but-stopped projects from `repoos servers --json` are included and flagged not running, and update the Android client only if its row model would otherwise drop them. #1127 and #1153 are done; this task does not depend on them. Build with the Hub scheme and run `RepoOSHubTests`. Do not claim a live tailnet session. Do not touch `repoos.toml`. Area is macos; story is MacOS Native App.
 
 ## Original prompt
 
@@ -59,3 +62,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T19:50:21Z · needs_input
 - 2026-11-30T19:50:33Z · body: Desired UX (added)
 - 2026-11-30T19:50:37Z · body: Acceptance criteria (added)
+- 2026-11-30T19:50:41Z · body: Notes for AI (added)
