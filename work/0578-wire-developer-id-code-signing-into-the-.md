@@ -13,7 +13,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-30T10:32:12Z"
+updated_at: "2026-11-30T10:40:02Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
@@ -67,7 +67,6 @@ These replace the "Verification" list above, which needs a real certificate and 
 - Do not require Developer ID signing in the project's default build settings; pass it from CI only when the certificate exists. Prefer signing nested code inside-out over `codesign --deep`.
 - Do not change `repoos.toml`.
 
-
 ## Activity
 
 - 2026-09-28T18:43:30Z · created · unknown
@@ -81,3 +80,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T10:32:07Z · cli_override, model_override
 - 2026-11-30T10:32:10Z · status inbox→ready
 - 2026-11-30T10:32:12Z · status ready→active, branch
+- 2026-11-30T10:40:02Z · body
