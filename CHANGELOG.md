@@ -5,6 +5,17 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.97] - 2026-11-30
+
+## Servers
+- A server running from a linked RepoOS checkout no longer stops other projects' background servers.
+
+## Mac Hub
+- Release builds use Apple's hardened runtime.
+- The release workflow can sign the app and DMG with a Developer ID certificate once one is configured. Without one, releases are built as before. This release is not Developer ID signed or notarized, so macOS may still ask you to choose Open Anyway.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.97)
+
 ## [v0.5.96] - 2026-11-29
 
 ## Mac Hub
