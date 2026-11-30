@@ -10,8 +10,10 @@ depends_on: ["0577"]
 assigned_to: ai
 created_by: ""
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-updated_at: "2026-11-29T13:40:34Z"
+updated_at: "2026-11-30T10:32:07Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
@@ -76,3 +78,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-29T13:40:30Z · body: Notes for AI (added)
 - 2026-11-29T13:40:30Z · needs_input
 - 2026-11-29T13:40:31Z · depends_on
+- 2026-11-30T10:32:07Z · cli_override, model_override
