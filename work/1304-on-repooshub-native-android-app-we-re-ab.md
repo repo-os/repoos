@@ -16,7 +16,7 @@ model_override: gpt-6.1-terra
 pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-11-30T19:50:21Z"
+updated_at: "2026-11-30T19:50:33Z"
 ---
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
@@ -24,6 +24,9 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 RepoOS Hub on Android can list RepoOS projects that live on other machines in the signed-in Tailscale tailnet. The macOS Hub cannot. Its Add server sheet only runs local discovery (`macos/RepoOSHub/LocalServerDiscovery.swift`, wired from `ServerEditorSheet.swift`) and shows servers listening on this Mac. A project registered on another tailnet machine (bee, thinkpad, mini, and so on) never appears, so each HTTPS MagicDNS URL has to be typed by hand.
 
 The phone does not scan the network itself. After #1127 and #1153 it asks one server it already trusts (`GET /api/servers/tailnet`, shared implementation in `src/core/tailnet-servers.ts`, same data as `repoos servers --tailscale`). That path is what the Mac app is missing. The request (task #1304, created 2026-11-30T19:38:14Z, screenshot `att_6eaaef69-a71f-42e7-b8d6-0ae984ffb021`) also asks for every registered project on those machines, including ones that are not actively serving, not only processes that answer a health check right now.
+
+## Desired UX
+In the macOS Hub Add server sheet, next to the existing local list, a Find servers on my tailnet action asks one already-saved server for the tailnet list. Results show project name, host, and URL, mark ones already saved, and distinguish running from registered-but-not-running. The user picks which to add; nothing is saved automatically. If Tailscale is off, discovery is disabled, or the trusted server cannot see peers, the sheet says so in one sentence and manual URL entry still works.
 
 ## Original prompt
 
@@ -46,3 +49,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T19:47:48Z · needs_input
 - 2026-11-30T19:50:20Z · title, area, story, body: Problem (added)
 - 2026-11-30T19:50:21Z · needs_input
+- 2026-11-30T19:50:33Z · body: Desired UX (added)
