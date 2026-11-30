@@ -12,7 +12,7 @@ branch: feat/server-cleanup-must-not-stop-other-proje
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T13:34:10Z"
-updated_at: "2026-11-30T10:11:31Z"
+updated_at: "2026-11-30T10:32:24Z"
 last_close_out_gate_ms: 1285221
 last_close_out_gate_at: "2026-11-30T10:10:36.958Z"
 review_passes: 1
@@ -65,3 +65,4 @@ Starting or restarting another project's server leaves it running, whatever is i
 - 2026-11-30T03:01:14Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-11-30T10:10:36Z · close-out gate completed in 1285s
 - 2026-11-30T10:11:31Z · status done→done, release:success
+- 2026-11-30T10:32:24Z · message_dropped: 1 queued message(s) discarded — task is done
