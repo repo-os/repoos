@@ -25,7 +25,7 @@ describe("Hub GitHub Actions workflows", () => {
     expect(macosWorkflow).not.toMatch(/^    env:\n(?:      .*\n)*?\s*\$\{\{\s*runner\./m);
   });
 
-  it("publishes an unnotarized DMG only when no notarization secrets exist", () => {
+  it("keeps Developer ID signing optional and validates signing configuration", () => {
     const workflow = readFileSync(join(REPO_ROOT, ".github/workflows/macos-hub.yml"), "utf8");
     const pushTrigger = workflow.match(/^  push:\n([\s\S]*?)(?=^  workflow_dispatch:)/m)?.[1];
 
@@ -33,12 +33,60 @@ describe("Hub GitHub Actions workflows", () => {
     expect(pushTrigger).toContain("tags:");
     expect(pushTrigger).toContain('"v*.*.*"');
     expect(pushTrigger).not.toContain("paths:");
+    expect(workflow).toContain('if [[ "$has_certificate" != "$has_password" ]]');
     expect(workflow).toContain(
-      'if [[ -z "${APPLE_TEAM_ID:-}${APPLE_ID:-}${APPLE_APP_SPECIFIC_PASSWORD:-}${APPLE_API_KEY:-}${APPLE_API_KEY_ID:-}${APPLE_API_ISSUER_ID:-}" ]]',
+      "MACOS_CERTIFICATE and MACOS_CERTIFICATE_PASSWORD must be configured together.",
+    );
+    expect(workflow).toContain('if [[ "$has_notary" == true && "$has_certificate" != true ]]');
+    expect(workflow).toContain(
+      "Apple notarization credentials require a configured Developer ID certificate pair",
+    );
+    expect(workflow).toContain('echo "signed=false"');
+    expect(workflow).toContain('echo "signed=true"');
+    expect(workflow).toContain("security create-keychain");
+    expect(workflow).toContain("security delete-keychain");
+    expect(workflow).toContain("if: always()");
+    expect(workflow).toContain(
+      'CODE_SIGN_IDENTITY="$REPOOS_SIGNING_IDENTITY" CODE_SIGN_STYLE=Manual',
+    );
+    expect(workflow).toContain('DEVELOPMENT_TEAM="$REPOOS_SIGNING_TEAM"');
+    expect(workflow).toContain(
+      "codesign --force --options runtime --entitlements macos/RepoOSHub/RepoOSHub.entitlements",
+    );
+    expect(workflow).toContain('codesign --verify --deep --strict "$APP"');
+    expect(workflow).toContain('codesign --force --sign "$REPOOS_SIGNING_IDENTITY" RepoOSHub.dmg');
+    expect(workflow).toContain("codesign --verify --strict --verbose=2 RepoOSHub.dmg");
+    expect(workflow).toContain(
+      "APPLE_TEAM_ID does not match the imported Developer ID certificate team.",
+    );
+    expect(workflow).toContain('echo "APPLE_TEAM_ID=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"');
+    expect(workflow).not.toMatch(
+      /- name: Notarize, staple and verify DMG\n        env:\n(?:          .*\n)*          APPLE_TEAM_ID:/,
     );
     expect(workflow).toContain("RepoOSHub.dmg will be uploaded without notarization.");
-    expect(workflow).toContain(
-      "**Not notarized:** no Apple notarization credentials are configured.",
+    const signingSummaryStart = workflow.indexOf('            if [[ "$SIGNED" == "true" ]]');
+    const noNotarizationSummary = workflow.slice(
+      signingSummaryStart,
+      workflow.indexOf("            fi", signingSummaryStart),
+    );
+    const elseBranch = noNotarizationSummary.search(/^\s+else\s*$/m);
+    for (const { signed, message } of [
+      {
+        signed: true,
+        message: "this DMG is Developer ID-signed, but has no notarization ticket.",
+      },
+      {
+        signed: false,
+        message:
+          "no Developer ID certificate was configured; the DMG remains ad-hoc signed as before.",
+      },
+    ]) {
+      const messagePosition = noNotarizationSummary.indexOf(message);
+      expect(messagePosition).toBeGreaterThanOrEqual(0);
+      expect(signed ? messagePosition < elseBranch : messagePosition > elseBranch).toBe(true);
+    }
+    expect(workflow).not.toContain(
+      "The DMG was signed with Developer ID when a certificate was available",
     );
     expect(workflow).toContain(
       "Dry run did not exercise notarization because no Apple notarization credentials are configured.",

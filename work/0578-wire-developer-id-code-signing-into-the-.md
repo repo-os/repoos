@@ -1,14 +1,13 @@
 ---
-last_close_out_gate_ms: 164380
-last_close_out_gate_at: "2026-11-30T13:13:19.624Z"
 id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
-status: review
+status: done
 priority: p1
 area: macos
 story: MacOS Native App
 depends_on: ["0577"]
+merged_commit: 44611a6a5b4bc86fa71a217fc1d156d2e378a048
 assigned_to: ai
 created_by: ""
 branch: feat/wire-developer-id-code-signing-into-the-
@@ -16,6 +15,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
 updated_at: "2026-11-30T13:13:19Z"
+last_close_out_gate_ms: 164380
+last_close_out_gate_at: "2026-11-30T13:13:19.624Z"
 review_passes: 4
 review_rounds: 2
 last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
