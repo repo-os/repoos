@@ -206,7 +206,7 @@ export function createTailnetPeerDiscoveryHandler(
     )().catch(() => ({}));
     const servers = rows
       // The listener is machine-wide; each project stores its own opt-out.
-      .filter((row) => row.valid && row.entry.tailnetDiscovery !== false)
+      .filter((row) => row.entry.tailnetDiscovery !== false)
       .map((row) => ({
         host: "local",
         projectName: row.entry.projectName,
@@ -214,6 +214,7 @@ export function createTailnetPeerDiscoveryHandler(
         root: row.entry.root,
         allowlistGroup: row.entry.allowlistGroup,
         valid: row.valid,
+        staleReason: row.staleReason,
         ...(httpsByPort[row.entry.port] ? { url: httpsByPort[row.entry.port], https: true } : {}),
       }));
     return json(res, 200, {

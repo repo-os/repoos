@@ -286,3 +286,107 @@ actor DiscoveryResultCollector {
         results.sorted { $0.port < $1.port }
     }
 }
+
+// The discovery endpoint is queried only on a server the user has saved.
+struct TailnetPayload: Decodable {
+    struct Server: Decodable {
+        var host: String
+        var projectName: String?
+        var url: String?
+        var https: Bool?
+        var valid: Bool?
+        var unreachable: Bool?
+        var reason: String?
+    }
+    var servers: [Server]?
+    var disabled: Bool?
+    var reason: String?
+    var tailscaleUnavailable: Bool?
+}
+
+struct TailnetProject: Identifiable {
+    var id: String { url }
+    let name: String
+    let host: String
+    let url: String
+    let running: Bool
+    let saved: Bool
+    let supported: Bool
+}
+
+struct TailnetResults {
+    var projects: [TailnetProject] = []
+    var failures: [String] = []
+    var message: String?
+
+    static func parse(_ data: Data, saved: [ServerEntry]) throws -> TailnetResults {
+        let payload = try JSONDecoder().decode(TailnetPayload.self, from: data)
+        if payload.disabled == true {
+            return TailnetResults(message: payload.reason ?? "Tailnet discovery is turned off on this server.")
+        }
+        let savedKeys = Set(saved.compactMap { try? ServerOriginNormalizer.normalizeOriginInput($0.originString).absoluteString })
+        var seen = Set<String>()
+        var results = TailnetResults()
+        for row in payload.servers ?? [] {
+            if row.unreachable == true {
+                let failure = "\(row.host): \(row.reason ?? "Could not check this peer")"
+                if !results.failures.contains(failure) { results.failures.append(failure) }
+                continue
+            }
+            guard let raw = row.url, let url = URL(string: raw), url.scheme?.lowercased() == "https",
+                  url.host != nil, row.https != false else { continue }
+            let key = (try? ServerOriginNormalizer.normalizeOriginInput(raw).absoluteString) ?? url.absoluteString
+            guard seen.insert(key).inserted else { continue }
+            results.projects.append(TailnetProject(name: row.projectName ?? row.host, host: row.host,
+                                                  url: key, running: row.valid != false,
+                                                  saved: savedKeys.contains(key),
+                                                  supported: (try? ServerOriginNormalizer.normalizeOriginInput(raw)) != nil))
+        }
+        if payload.tailscaleUnavailable == true {
+            results.message = "Tailscale discovery is unavailable on this server."
+        } else if results.projects.isEmpty && results.failures.isEmpty {
+            results.message = "No RepoOS projects were found on this tailnet."
+        }
+        return results
+    }
+}
+
+private final class TailnetRedirectGuard: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
+
+@MainActor
+enum TailnetDiscovery {
+    static func discover(server: ServerEntry, saved: [ServerEntry]) async -> TailnetResults {
+        guard let origin = server.originURL, let url = URL(string: "/api/servers/tailnet", relativeTo: origin) else {
+            return TailnetResults(message: "The saved server address is invalid.")
+        }
+        // Use only this server's isolated WebKit cookies, never the shared cookie jar.
+        let cookies = await ServerWebsiteDataStorePool.shared.dataStore(for: server.id).httpCookieStore.allCookies()
+        let host = url.host?.lowercased() ?? ""
+        let matching = cookies.filter { cookie in
+            let domain = cookie.domain.trimmingCharacters(in: CharacterSet(charactersIn: ".")).lowercased()
+            return (host == domain || host.hasSuffix("." + domain)) && url.path.hasPrefix(cookie.path)
+                && (!cookie.isSecure || url.scheme == "https") && (cookie.expiresDate.map { $0 > Date() } ?? true)
+        }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 30
+        request.allHTTPHeaderFields = HTTPCookie.requestHeaderFields(with: matching)
+        let config = URLSessionConfiguration.ephemeral
+        config.httpCookieStorage = nil
+        let session = URLSession(configuration: config, delegate: TailnetRedirectGuard(), delegateQueue: nil)
+        defer { session.invalidateAndCancel() }
+        do {
+            let (data, response) = try await session.data(for: request)
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+                return TailnetResults(message: "Could not load tailnet discovery; sign in to the saved server or add a URL manually.")
+            }
+            return try TailnetResults.parse(data, saved: saved)
+        } catch {
+            return TailnetResults(message: "Could not load tailnet discovery from the saved server; add a URL manually.")
+        }
+    }
+}

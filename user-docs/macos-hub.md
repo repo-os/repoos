@@ -148,6 +148,11 @@ Your servers, pinned tasks, and preferences are stored locally in
 
 ### Add a server
 
+In **Add server**, **Find servers on my tailnet** asks an already saved server
+for its tailnet projects; the Mac does not scan the network. Choose a result to
+fill its address, then add it through the normal reachability check. Stopped
+projects reported by a peer remain visible, but must be running to pass that check.
+
 Click **Add server** at the bottom of the sidebar (or press **⌘⇧N**) and paste a
 server address:
 
