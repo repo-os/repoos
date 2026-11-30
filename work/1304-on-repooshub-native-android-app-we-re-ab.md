@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 1
 id: "1304"
 title: "macOS Hub: show registered RepoOS projects on the tailnet, not only local running servers"
 type: feature
@@ -14,7 +13,8 @@ model_override: gpt-6.1-terra
 pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-11-30T20:05:15Z"
+updated_at: "2026-11-30T20:19:32Z"
+handoff_signal_retry_count: 1
 ---
 on repooshub native android app we're able to show all repoos projects on tailscale servers as well (when logged in to a tailscale network), so can we do the same on the macos native repoohub app too? currently we only have the ability in the mac app to show local repoos running projects I think. ideally we could show all registered repoos projects on all tailscale servers (actively running or not).
 
@@ -66,4 +66,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T19:51:58Z · status ready→active, branch
 - 2026-11-30T20:01:27Z · body
 - 2026-11-30T20:05:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The implementation is **not ready for handoff**. The Add server sheet now queries a saved server for tailnet results, marks saved and stale entries, and uses the existing reachability check when adding a server. The peer endpoint also incl… · stderr: Reading additional input from stdin...
-
+- 2026-11-30T20:19:32Z · body
