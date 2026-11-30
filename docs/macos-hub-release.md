@@ -366,8 +366,10 @@ were already synced to cloud storage.
 2. Merge to `main`, then cut a new patch tag; do not rewrite a failed release
    tag to repair a DMG upload.
 3. Read the job summary. If no notarization credentials are configured, confirm
-   it plainly says **Not notarized**; this is an allowed release and the user
-   must follow the first-launch **Open Anyway** steps in the Mac guide. If any
+   it plainly says **Not notarized** and identifies the signing state: a
+   Developer ID-signed DMG has no notarization ticket, while an ad-hoc DMG has
+   no Developer ID certificate. Both are allowed releases and the user must
+   follow the first-launch **Open Anyway** steps in the Mac guide. If any
    credentials are configured, confirm notarization was `Accepted`, stapling
    and both verification checks passed. A credentialed release that skipped or
    failed those gates must not upload. Use `dry_run` to validate credentials;
