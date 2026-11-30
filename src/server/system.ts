@@ -10,6 +10,7 @@ import { execFile } from "node:child_process";
 import {
   existsSync,
   readFileSync,
+  readlinkSync,
   realpathSync,
   statSync,
   writeFileSync,
@@ -27,6 +28,7 @@ import { registeredEngineerCount, type GlobalEngineerCount } from "../core/globa
 import type { RepoOSConfig } from "../core/types.js";
 import type { RunningAgentInfo } from "./agents.js";
 import { getGitWorker, gitWorkerInFlight, type GitWorkerJobInfo } from "./git-worker.js";
+import { listServerRegistryEntries } from "../core/server-registry.js";
 
 export interface MachineInfo {
   cpuCount: number;
@@ -517,6 +519,8 @@ export function parseServeScan(
   knownPids: Set<number>,
   rootExists: (root: string | null) => boolean,
   ownRoot?: string,
+  actualRoots: ReadonlyMap<number, string> = new Map(),
+  registeredPids: ReadonlySet<number> = new Set(),
 ): ServeScan {
   const rows: { pid: number; ppid: number; command: string }[] = [];
   const livePids = new Set<number>();
@@ -531,7 +535,7 @@ export function parseServeScan(
   const processes: ServeProcessInfo[] = [];
   for (const { pid, ppid, command } of rows) {
     if (!SERVE_CMD_RE.test(command)) continue;
-    const root = parseServeRoot(command);
+    const root = actualRoots.has(pid) ? actualRoots.get(pid) || null : parseServeRoot(command);
     const rootIsLive = rootExists(root);
     // A parent of 1 means the process was reparented after its spawner died.
     const supervised = ppid !== 1 && livePids.has(ppid);
@@ -540,14 +544,18 @@ export function parseServeScan(
         ? "control-plane"
         : knownPids.has(pid)
           ? "known-preview"
-          : supervised
-            ? "in-flight"
-            : // A detached serve for another repo whose root still exists is that
-              // repo's control plane (also ppid 1) — not ours to touch. Only an
-              // orphan of OUR root, or one whose root is gone, is a real stray.
-              ownRoot && root && rootIsLive && !sameRoot(root, ownRoot)
-              ? "foreign"
-              : "stray";
+          : registeredPids.has(pid)
+            ? "foreign"
+            : supervised
+              ? "in-flight"
+              : // A detached serve for another repo whose root still exists is that
+                // repo's control plane (also ppid 1) — not ours to touch. Only an
+                // orphan of OUR root, or one whose root is gone, is a real stray.
+                ownRoot && root && rootIsLive && !sameRoot(root, ownRoot)
+                ? "foreign"
+                : !root
+                  ? "foreign"
+                  : "stray";
     processes.push({
       pid,
       ppid,
@@ -589,12 +597,41 @@ export async function scanServeProcesses(
   if (serveScanCache && now - serveScanCache.at < SERVE_SCAN_TTL_MS) return serveScanCache.scan;
   const output = await safeExecFile("ps", ["ax", "-o", "pid=,ppid=,command="]);
   if (output === null) return serveScanCache?.scan ?? null;
+  const actualRoots = new Map<number, string>();
+  const registeredPids = new Set<number>();
+  for (const entry of listServerRegistryEntries()) {
+    if (entry.pid > 0) registeredPids.add(entry.pid);
+  }
+  const candidates = output.split("\n").flatMap((line) => {
+    const m = line.trim().match(/^(\d+)\s+\d+\s+(.*)$/);
+    return m && SERVE_CMD_RE.test(m[2]) ? [Number(m[1])] : [];
+  });
+  // The CLI path can be shared by every linked project. Resolve each serve's
+  // cwd (the project it serves) instead; unavailable cwd remains unknown and
+  // is conservatively preserved by parseServeScan.
+  for (const pid of candidates) {
+    actualRoots.set(pid, "");
+    try {
+      const cwd =
+        process.platform === "linux"
+          ? readlinkSync(`/proc/${pid}/cwd`).replace(/ \(deleted\)$/, "")
+          : (await safeExecFile("lsof", ["-a", "-p", String(pid), "-d", "cwd", "-Fn"]))
+              ?.split("\n")
+              .find((part) => part.startsWith("n"))
+              ?.slice(1);
+      if (cwd) actualRoots.set(pid, cwd);
+    } catch {
+      /* best effort */
+    }
+  }
   const scan = parseServeScan(
     output,
     serverPid,
     knownPids,
     (root) => root !== null && existsSync(root),
     ownRoot,
+    actualRoots,
+    registeredPids,
   );
   serveScanCache = { at: now, scan };
   return scan;
@@ -645,6 +682,9 @@ export async function reapStrayServeProcesses(
     if (p.kind !== "stray") continue;
     try {
       kill(p.pid, "SIGTERM");
+      console.warn(
+        `serve-reaper: stopping pid=${p.pid} port=${p.port ?? "?"} root=${p.root ?? "unknown"} reason=orphaned serve process`,
+      );
       reaped++;
     } catch {
       /* already gone */

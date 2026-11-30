@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1285221
-last_close_out_gate_at: "2026-11-30T10:10:36.958Z"
 id: "1303"
 title: Server cleanup must not stop other projects' servers that run from a linked dev checkout
 type: bug
-status: review
+status: done
 priority: p1
 area: [server, core]
+merged_commit: 147996cbea78ae63c7ddd4a4a81dd4bc6d842873
 assigned_to: ai
 created_by: t@t
 branch: feat/server-cleanup-must-not-stop-other-proje
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-11-29T13:34:10Z"
 updated_at: "2026-11-30T10:10:36Z"
+last_close_out_gate_ms: 1285221
+last_close_out_gate_at: "2026-11-30T10:10:36.958Z"
 review_passes: 1
 ---
 ## Problem
