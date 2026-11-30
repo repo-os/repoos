@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-11-30T13:06:43Z"
-review_passes: 4
 id: "0578"
 title: Wire Developer ID code-signing into the Xcode build and GitHub Actions CI
 type: feature
@@ -15,8 +13,7 @@ branch: feat/wire-developer-id-code-signing-into-the-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:43:30Z"
-review_rounds: 2
-last_check_failure: "repoos check at 2026-11-30T11:38:45.323Z: repoos check failed: reused check inputs changed during handoff — run the check again"
+updated_at: "2026-11-30T11:02:16Z"
 ---
 Replace the current ad-hoc signing in the RepoOS Hub Xcode project and release CI with Developer ID signing using the certificate provisioned in #0576.
 
@@ -70,6 +67,7 @@ These replace the "Verification" list above, which needs a real certificate and 
 - Do not require Developer ID signing in the project's default build settings; pass it from CI only when the certificate exists. Prefer signing nested code inside-out over `codesign --deep`.
 - Do not change `repoos.toml`.
 
+
 ## Activity
 
 - 2026-09-28T18:43:30Z · created · unknown
@@ -83,43 +81,4 @@ These replace the "Verification" list above, which needs a real certificate and 
 - 2026-11-30T10:32:07Z · cli_override, model_override
 - 2026-11-30T10:32:10Z · status inbox→ready
 - 2026-11-30T10:32:12Z · status ready→active, branch
-- 2026-11-30T10:40:02Z · body
-- 2026-11-30T10:45:07Z · body
-- 2026-11-30T10:55:08Z · body
-- 2026-11-30T11:01:11Z · CTO nudge: held — handoff gate is running
 - 2026-11-30T11:02:16Z · status active→review
-- 2026-11-30T11:02:17Z · message_queued at 2026-11-30T11:02:17.885Z
-- 2026-11-30T11:02:18Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-30T11:03:19Z · note: review pass 1: needs some work
-- 2026-11-30T11:03:20Z · message_delivered: 1 message(s)
-- 2026-11-30T11:03:20Z · status review→active
-- 2026-11-30T11:08:44Z · body
-- 2026-11-30T11:13:14Z · message_queued at 2026-11-30T11:13:14.741Z
-- 2026-11-30T11:16:11Z · CTO nudge: held — an undelivered message is already queued
-- 2026-11-30T11:16:18Z · watchdog: restarting engineer because a queued message waited 3m with no live process
-- 2026-11-30T11:16:25Z · message_delivered: 1 message(s)
-- 2026-11-30T11:28:27Z · body
-- 2026-11-30T11:33:32Z · status active→review
-- 2026-11-30T11:33:52Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-30T11:38:41Z · message_queued at 2026-11-30T11:38:41.330Z
-- 2026-11-30T11:38:43Z · note: review pass 2: good to go
-- 2026-11-30T11:38:44Z · message_delivered: 1 message(s)
-- 2026-11-30T11:39:30Z · status review→active
-- 2026-11-30T11:51:12Z · message_queued at 2026-11-30T11:51:12.016Z
-- 2026-11-30T11:51:12Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-11-30T11:55:35Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
-- 2026-11-30T11:55:36Z · message_delivered: 1 message(s)
-- 2026-11-30T12:15:27Z · body
-- 2026-11-30T12:20:19Z · status active→review
-- 2026-11-30T12:20:47Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-30T12:20:51Z · message_queued at 2026-11-30T12:20:51.322Z
-- 2026-11-30T12:21:45Z · note: review pass 3: needs some work
-- 2026-11-30T12:21:46Z · message_delivered: 1 message(s)
-- 2026-11-30T12:21:47Z · status review→active
-- 2026-11-30T12:41:02Z · body
-- 2026-11-30T12:51:12Z · CTO nudge: held — handoff gate is running
-- 2026-11-30T13:05:57Z · status active→review
-- 2026-11-30T13:05:57Z · message_queued at 2026-11-30T13:05:57.633Z
-- 2026-11-30T13:05:58Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-11-30T13:06:42Z · note: review pass 4: good to go
-

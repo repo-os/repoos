@@ -24,17 +24,18 @@ installation copy.
   directory) from `$RUNNER_TEMP` in each job through `$GITHUB_ENV`. Keep these
   paths in steps rather than job-level `env`, where GitHub Actions does not
   allow the `runner` context.
-- With no Apple notarization secrets configured, a stable `v*` tag still builds,
-  checks, and uploads `RepoOSHub.dmg` without notarization. The job emits a
-  warning and a job-summary line that says the artifact is not notarized. The
+- With no signing or notarization secrets configured, a stable `v*` tag still
+  builds, checks, and uploads `RepoOSHub.dmg` as before. With signing secrets
+  alone, it uploads a Developer ID-signed DMG labelled not notarized. The job
+  emits a warning and a job-summary line. The
   first launch then requires the user to choose **Open Anyway** in macOS Privacy
   & Security; see the [Mac installation guide](../user-docs/macos-hub.md).
-- If any notarization secret is configured, the workflow requires one complete
-  credential set and fails closed for partial credentials or any submission,
-  timeout, stapling, or verification failure. It uploads only after Apple's
-  acceptance and successful ticket validation and Gatekeeper assessment. Adding
-  complete credentials later enables these gates automatically. Developer ID
-  signing itself remains a separate task (#0578).
+- A complete certificate pair enables Developer ID signing. The workflow
+  imports it into a temporary keychain, signs and verifies the app and DMG, then
+  removes the keychain and decoded certificate. Without the pair, the existing
+  ad-hoc release path remains available. Notarization secrets require the
+  certificate pair and a complete authentication set; partial setup fails
+  before any Apple submission.
 - The Xcode Release configuration enables the hardened runtime and signs with
   `macos/RepoOSHub/RepoOSHub.entitlements`. Its sole entitlement is outbound
   network access for WKWebView and the Hub's server clients. JIT and library
@@ -46,13 +47,13 @@ installation copy.
 ## Signing and notarization credentials
 
 This section is the secret contract for the Developer ID signing and
-notarization work in #0577–#0579. It defines credential names, formats, and
+notarization work in #0576–#0579. It defines credential names, formats, and
 maintainer procedures only. **It does not mean the repository secrets exist**:
-provisioning is a human-only operation. With no notarization secret configured,
-a real release is deliberately published without notarization and clearly
-labelled that way. Once any secret is configured, an incomplete credential set
-fails before upload; partial configuration is never treated as permission to
-skip notarization.
+provisioning is a human-only operation. Do not add `APPLE_TEAM_ID` or any
+notarization secrets before this signed certificate workflow has shipped and a
+signed release has been verified. A certificate pair alone signs the release
+and labels it not notarized. A half-configured certificate pair fails;
+notarization credentials without a certificate fail before Apple is contacted.
 
 All values are **repository Actions secrets** (Settings → Secrets and variables
 → Actions → New repository secret), never repository variables or committed
@@ -141,10 +142,13 @@ signing identity you also use elsewhere.
    If you need to check that something was produced, use
    `base64 -i DeveloperID.p12 | tr -d '\n' | wc -c` — never print the blob.
 8. In GitHub, open **Settings → Secrets and variables → Actions** and add these
-   repository secrets with exactly these names:
+   repository secrets with exactly these names after the signing workflow has
+   shipped and its signed artifact has been verified:
    - `MACOS_CERTIFICATE` — paste the single-line Base64 value.
    - `MACOS_CERTIFICATE_PASSWORD` — paste the export password as plain text.
-   - `APPLE_TEAM_ID` — paste the 10-character Team ID.
+   Do not add `APPLE_TEAM_ID` yet. Once signing has shipped, it is optional for
+   signing (the workflow derives the team from the certificate) and must match
+   that identity when configured for notarization.
 9. Clear the clipboard (`pbcopy < /dev/null`) and follow
    [Secure cleanup](#secure-cleanup-of-temporary-files) for the `.p12`, `.cer`,
    and CSR.
@@ -197,8 +201,9 @@ Choose one path as described above. `APPLE_TEAM_ID` is shared by both.
 
 The signing workflow (#0578) decodes `MACOS_CERTIFICATE` into a temporary
 `.p12`, imports it with `MACOS_CERTIFICATE_PASSWORD` into a temporary keychain,
-and uses `APPLE_TEAM_ID` as the development team. It removes the temporary
-keychain and `.p12` in an `always()` cleanup step.
+and derives the development team from the imported identity. A configured
+`APPLE_TEAM_ID` must match that identity. It removes the temporary keychain and
+`.p12` in an `always()` cleanup step.
 
 The `release` job in `.github/workflows/macos-hub.yml` consumes the notarization
 secret set. It resolves exactly one authentication set — the API-key trio when
@@ -361,8 +366,10 @@ were already synced to cloud storage.
 2. Merge to `main`, then cut a new patch tag; do not rewrite a failed release
    tag to repair a DMG upload.
 3. Read the job summary. If no notarization credentials are configured, confirm
-   it plainly says **Not notarized**; this is an allowed release and the user
-   must follow the first-launch **Open Anyway** steps in the Mac guide. If any
+   it plainly says **Not notarized** and identifies the signing state: a
+   Developer ID-signed DMG has no notarization ticket, while an ad-hoc DMG has
+   no Developer ID certificate. Both are allowed releases and the user must
+   follow the first-launch **Open Anyway** steps in the Mac guide. If any
    credentials are configured, confirm notarization was `Accepted`, stapling
    and both verification checks passed. A credentialed release that skipped or
    failed those gates must not upload. Use `dry_run` to validate credentials;
@@ -418,8 +425,9 @@ were already synced to cloud storage.
   means the local file is not the one Apple accepted (for example it was rebuilt
   or re-signed after submission). Re-run the release job instead of uploading
   the earlier copy.
-- With no notarization secrets configured, a real tag release may upload the
-  checked DMG without notarization and must show the warning and summary entry.
+- With no certificate or notarization secrets configured, a real tag release
+  may upload the checked DMG through the existing unsigned/ad-hoc path. With
+  signing only, it uploads a signed DMG and must show the not-notarized summary.
   A `dry_run` with no credentials fails and states that notarization was not
   exercised. If any notarization secret is present, a partial set fails before
   upload with a message naming the required variables; complete the set from
