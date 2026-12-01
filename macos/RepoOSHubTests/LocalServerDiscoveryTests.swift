@@ -337,3 +337,41 @@ private final class FlakyTimeoutHealthChecker: HealthChecking, @unchecked Sendab
         attemptCounts.withLock { $0[port, default: 0] }
     }
 }
+
+final class TailnetResultsTests: XCTestCase {
+    func testMergeStoppedAndFailedPeers() throws {
+        let data = Data(#"{"servers":[{"host":"bee","projectName":"One","url":"https://bee.ts.net:443/","valid":false},{"host":"bee","projectName":"One","url":"https://bee.ts.net","valid":false},{"host":"mini","unreachable":true,"reason":"timed out"}]}"#.utf8)
+        let saved = ServerEntry(name: "One", origin: URL(string: "https://bee.ts.net")!)
+        let result = try TailnetResults.parse(data, saved: [saved])
+        XCTAssertEqual(result.projects.count, 1)
+        XCTAssertTrue(result.projects[0].saved)
+        XCTAssertFalse(result.projects[0].running)
+        XCTAssertEqual(result.failures, ["mini: timed out"])
+    }
+
+    func testProjectWithoutHTTPSRemainsVisible() throws {
+        let data = Data(#"{"servers":[{"host":"bee","port":7171,"projectName":"Stopped","valid":false}]}"#.utf8)
+        let result = try TailnetResults.parse(data, saved: [])
+        XCTAssertEqual(result.projects.first?.name, "Stopped")
+        XCTAssertEqual(result.projects.first?.running, false)
+        XCTAssertEqual(result.projects.first?.supported, false)
+    }
+
+    func testUnsupportedHTTPSPathIsShownWithoutChangingItsAddress() throws {
+        let data = Data(#"{"servers":[{"host":"bee","projectName":"Project","url":"https://bee.ts.net/project"}]}"#.utf8)
+        let project = try XCTUnwrap(TailnetResults.parse(data, saved: []).projects.first)
+        XCTAssertEqual(project.url, "https://bee.ts.net/project")
+        XCTAssertFalse(project.supported)
+    }
+
+    func testEmptyDisabledUnavailableAndMalformedResponses() throws {
+        for (json, expected) in [
+            (#"{"servers":[]}"#, "No RepoOS projects were found on this tailnet."),
+            (#"{"disabled":true}"#, "Tailnet discovery is turned off on this server."),
+            (#"{"tailscaleUnavailable":true}"#, "Tailscale discovery is unavailable on this server.")
+        ] {
+            XCTAssertEqual(try TailnetResults.parse(Data(json.utf8), saved: []).message, expected)
+        }
+        XCTAssertThrowsError(try TailnetResults.parse(Data("bad".utf8), saved: []))
+    }
+}

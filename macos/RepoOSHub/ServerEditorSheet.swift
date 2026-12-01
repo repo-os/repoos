@@ -10,6 +10,8 @@ struct ServerEditorSheet: View {
     @FocusState private var focusedField: Field?
     @State private var discoveredServers: [DiscoveredLocalServer] = []
     @State private var isDiscovering = false
+    @State private var tailnet: TailnetResults?
+    @State private var isFindingTailnet = false
 
     private enum Field: Hashable {
         case name, origin, group, icon, color
@@ -61,6 +63,49 @@ struct ServerEditorSheet: View {
                 )
             }
 
+            if addsServer {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text("Tailnet projects").font(.subheadline.weight(.semibold))
+                        Spacer()
+                        if isFindingTailnet { ProgressView().controlSize(.mini) }
+                        Button("Find servers on my tailnet") { Task { await findTailnet() } }
+                            .disabled(isFindingTailnet || appState.entries.isEmpty)
+                    }
+                    if appState.entries.isEmpty {
+                        Text("Save a server first to find projects on your tailnet.").font(.caption).foregroundStyle(.secondary)
+                    }
+                    if let tailnet {
+                        if let message = tailnet.message { Text(message).font(.caption).foregroundStyle(.secondary) }
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 6) {
+                                ForEach(tailnet.projects) { project in
+                                    HStack {
+                                        VStack(alignment: .leading) {
+                                            Text(project.name).font(.callout)
+                                            Text(project.url.isEmpty ? project.host : "\(project.host) · \(project.url)").font(.caption).foregroundStyle(.secondary)
+                                            Text("\(project.running ? "Running" : "Not running")\(project.saved ? " · Saved" : "")")
+                                                .font(.caption).foregroundStyle(.secondary)
+                                        }
+                                        Spacer()
+                                        if !project.supported {
+                                            Text(project.url.isEmpty ? "HTTPS address unavailable" : "URL paths are not supported").font(.caption).foregroundStyle(.secondary)
+                                        } else if !project.saved {
+                                            Button("Use") { draft.originText = project.url }
+                                                .help("Use this address, then add the server")
+                                        }
+                                    }
+                                }
+                                if !tailnet.failures.isEmpty {
+                                    Text("Peers that could not be checked").font(.caption.weight(.semibold))
+                                    ForEach(tailnet.failures, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
+                                }
+                            }
+                        }.frame(maxHeight: 150)
+                    }
+                }
+            }
+
             if let errorMessage {
                 Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.red)
@@ -108,6 +153,13 @@ struct ServerEditorSheet: View {
         if errorMessage == nil {
             dismiss()
         }
+    }
+
+    private func findTailnet() async {
+        guard let server = appState.entries.first else { return }
+        isFindingTailnet = true
+        tailnet = await TailnetDiscovery.discover(server: server, saved: appState.entries)
+        isFindingTailnet = false
     }
 
     private func runDiscovery(includePortScan: Bool = false) async {

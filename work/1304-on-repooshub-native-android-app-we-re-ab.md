@@ -1,13 +1,12 @@
 ---
-last_close_out_gate_ms: 1208510
-last_close_out_gate_at: "2026-12-01T00:25:16.746Z"
 id: "1304"
 title: "macOS Hub: show registered RepoOS projects on the tailnet, not only local running servers"
 type: feature
-status: review
+status: done
 priority: p2
 area: macos
 story: MacOS Native App
+merged_commit: eca774b6049e1acd11862297a1c22d2804f61f2e
 assigned_to: ai
 created_by: hello@repoos.org
 branch: feat/macos-hub-show-registered-repoos-project
@@ -16,6 +15,8 @@ pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
 updated_at: "2026-12-01T00:25:16Z"
+last_close_out_gate_ms: 1208510
+last_close_out_gate_at: "2026-12-01T00:25:16.746Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-11-30T20:47:51.451Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-11-30T20:54:21.525Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-11-30T21:19:24.158Z\",\"reason\":\"clean-exit-without-handoff\"}]"

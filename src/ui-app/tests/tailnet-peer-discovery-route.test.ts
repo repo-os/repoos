@@ -90,6 +90,41 @@ describe("GET /api/servers/discovery", () => {
     expect((result.body as { servers: unknown[] }).servers).toHaveLength(1);
   });
 
+  it("includes stopped registered projects and preserves their status", async () => {
+    const handler = createTailnetPeerDiscoveryHandler({
+      listRows: async () =>
+        [
+          { entry: { projectName: "stopped", port: 7171 }, valid: false, staleReason: "dead-pid" },
+        ] as never,
+      serveUrls: async () => ({ 7171: "https://bee.ts.net" }),
+    });
+    const { res, result } = response();
+    await handler(context(), request("100.100.10.2"), res, {});
+    expect(result.body).toMatchObject({
+      servers: [
+        {
+          projectName: "stopped",
+          valid: false,
+          staleReason: "dead-pid",
+          url: "https://bee.ts.net",
+        },
+      ],
+    });
+  });
+
+  it("enriches a stopped installed service with its HTTPS mapping", async () => {
+    const handler = createTailnetPeerDiscoveryHandler({
+      listRows: async () => [],
+      serviceRows: () => [{ host: "local", projectName: "stopped", port: 7171, valid: false }],
+      serveUrls: async () => ({ 7171: "https://bee.ts.net" }),
+    });
+    const { res, result } = response();
+    await handler(context(), request("100.100.10.2"), res, {});
+    expect(result.body).toMatchObject({
+      servers: [{ projectName: "stopped", valid: false, url: "https://bee.ts.net" }],
+    });
+  });
+
   it("returns project identity, group membership, and tailnet URLs for each project", async () => {
     const rows = [
       {
