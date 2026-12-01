@@ -6,7 +6,11 @@ import {
   pruneStaleServerRegistryEntries,
   canonicalRegistryRoot,
 } from "../core/server-registry.js";
-import { collectTailnetServers, type ListedServer } from "../core/tailnet-servers.js";
+import {
+  collectTailnetServers,
+  registeredServiceRows,
+  type ListedServer,
+} from "../core/tailnet-servers.js";
 import { c } from "../cli/colors.js";
 import { existsSync } from "node:fs";
 import { getServiceStatus, listServices } from "../core/service-manager.js";
@@ -149,7 +153,9 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
     console.log(
       JSON.stringify(
         {
-          servers: tailscale ? result.servers : localRows.map(localJsonRow),
+          servers: tailscale
+            ? result.servers
+            : registeredServiceRows(localRows.map(localJsonRow) as ListedServer[]),
           ...(pruned !== undefined ? { pruned } : {}),
           ...(result.tailscaleUnavailable ? { tailscaleUnavailable: true } : {}),
           ...(tailscale && result.source ? { discoverySource: result.source } : {}),

@@ -6,6 +6,7 @@ import {
 } from "../../server/routes/servers.js";
 import {
   collectTailnetServers,
+  registeredServiceRows,
   defaultHttpDiscovery,
   parseTailnetInfo,
   tailnetPeerFailureReason,
@@ -29,6 +30,28 @@ const status = () =>
       c: { HostName: "asleep", Online: false },
     },
   });
+
+describe("registered service discovery", () => {
+  it("includes stopped services once and respects project opt-outs", () => {
+    const rows = [{ host: "local", root: "/repo/running", projectName: "running", valid: true }];
+    const services = [
+      { id: "running-12345678", root: "/repo/running", port: 7000 },
+      { id: "stopped-abcdef12", root: "/repo/stopped", port: 7001 },
+      { id: "private-abcdef12", root: "/repo/private", port: 7002 },
+    ];
+    expect(registeredServiceRows(rows, services, (root) => root !== "/repo/private")).toEqual([
+      rows[0],
+      {
+        host: "local",
+        root: "/repo/stopped",
+        port: 7001,
+        projectName: "stopped",
+        valid: false,
+        staleReason: "not-running",
+      },
+    ]);
+  });
+});
 
 describe("GET /api/servers/tailnet", () => {
   it("emits a responsive peer before a silent peer reaches the controlled deadline", async () => {
