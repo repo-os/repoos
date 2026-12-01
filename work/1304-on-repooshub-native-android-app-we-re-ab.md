@@ -14,7 +14,7 @@ model_override: gpt-6.1-terra
 pm_cli_override: cursor
 pm_model_override: grok-4.7-low
 created_at: "2026-11-30T19:38:14Z"
-updated_at: "2026-12-01T00:25:16Z"
+updated_at: "2026-12-01T00:27:01Z"
 last_close_out_gate_ms: 1208510
 last_close_out_gate_at: "2026-12-01T00:25:16.746Z"
 review_passes: 1
@@ -91,4 +91,4 @@ on repooshub native android app we're able to show all repoos projects on tailsc
 - 2026-11-30T21:35:45Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-11-30T21:38:02Z · note: review pass 1: good to go
 - 2026-12-01T00:25:16Z · close-out gate completed in 1209s
-
+- 2026-12-01T00:27:01Z · status done→done, release:success
