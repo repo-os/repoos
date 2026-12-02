@@ -11,7 +11,7 @@ branch: feat/fix-just-macos-build-macos-run-and-macos
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-02T13:12:38Z"
-updated_at: "2026-12-02T13:46:01Z"
+updated_at: "2026-12-02T13:47:19Z"
 ---
 ## Problem
 
@@ -46,3 +46,4 @@ It was found when trying to test a local Mac Hub build; the build had to be run 
 - 2026-12-02T13:46:00Z · status active→review
 - 2026-12-02T13:46:01Z · message_queued at 2026-12-02T13:46:01.031Z
 - 2026-12-02T13:46:01Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-02T13:47:19Z · note: review pass 1: good to go
