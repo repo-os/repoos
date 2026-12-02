@@ -1,0 +1,37 @@
+---
+id: "1305"
+title: "Fix just macos-build, macos-run and macos-test (unbound variable)"
+type: bug
+status: inbox
+priority: p2
+area: general
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-02T13:12:38Z"
+updated_at: "2026-12-02T13:12:38Z"
+---
+## Problem
+
+`just macos-build` fails immediately on this Mac with `sh: derived: unbound variable` (exit 127), so `just macos-run` and `just macos-test` can't be used either. The recipes in `justfile` (around lines 498-520) have no `#!/usr/bin/env bash` shebang, so just runs each line in its own shell. `set -euo pipefail` and the `derived=...` assignment never reach the later lines, and the first use of `$derived` fails.
+
+It was found when trying to test a local Mac Hub build; the build had to be run with `xcodebuild` directly instead. These recipes were last changed in #1096 (moving DerivedData out of the repo).
+
+## Acceptance criteria
+
+- `just macos-build` builds the Hub on macOS and exits 0.
+- `just macos-run` builds and then opens `RepoOS Hub.app` from the derived-data folder.
+- `just macos-test` runs the unit tests with the same fix.
+- The build passes the current git commit and commit date (`REPOOS_BUILD_COMMIT`, `REPOOS_BUILD_COMMIT_DATE`) the way the macOS Hub CI workflow does, so the Hub's version card shows the build commit for local builds.
+- `REPOOS_MACOS_DERIVED_DATA` and `REPOOS_MACOS_XCRESULT_DIR` overrides still work.
+- A test or check catches a recipe that uses shell variables across lines without a shebang.
+
+## Notes for AI
+
+- Fix by giving each of the three recipes a `#!/usr/bin/env bash` shebang (as `user-docs-build` and `publish-hub-apk` already do), or put each recipe on one shell line.
+- Do not change `.github/workflows/macos-hub.yml` or `repoos.toml`.
+- This is a build-script fix only; do not add UI.
+
+## Activity
+
+- 2026-12-02T13:12:38Z · created · t@t
