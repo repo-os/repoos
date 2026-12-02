@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1161708
-last_close_out_gate_at: "2026-12-02T14:31:53.819Z"
 id: "1305"
 title: "Fix just macos-build, macos-run and macos-test (unbound variable)"
 type: bug
-status: review
+status: done
 priority: p2
 area: general
+merged_commit: eda4211e7bc002ff9f0e636c1e7771b2590bb9c1
 assigned_to: ai
 created_by: t@t
 branch: feat/fix-just-macos-build-macos-run-and-macos
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-02T13:12:38Z"
 updated_at: "2026-12-02T14:31:53Z"
+last_close_out_gate_ms: 1161708
+last_close_out_gate_at: "2026-12-02T14:31:53.819Z"
 review_passes: 1
 ---
 ## Problem
