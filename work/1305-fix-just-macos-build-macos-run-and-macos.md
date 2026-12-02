@@ -11,7 +11,7 @@ branch: feat/fix-just-macos-build-macos-run-and-macos
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-02T13:12:38Z"
-updated_at: "2026-12-02T13:46:00Z"
+updated_at: "2026-12-02T13:46:01Z"
 ---
 ## Problem
 
@@ -44,3 +44,4 @@ It was found when trying to test a local Mac Hub build; the build had to be run 
 - 2026-12-02T13:42:17Z · body
 - 2026-12-02T13:45:44Z · CTO nudge: held — handoff gate is running
 - 2026-12-02T13:46:00Z · status active→review
+- 2026-12-02T13:46:01Z · message_queued at 2026-12-02T13:46:01.031Z
