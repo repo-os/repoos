@@ -5,11 +5,13 @@ type: bug
 status: inbox
 priority: p2
 area: general
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-02T13:12:38Z"
-updated_at: "2026-12-02T13:12:38Z"
+updated_at: "2026-12-02T13:35:45Z"
 ---
 ## Problem
 
@@ -35,3 +37,4 @@ It was found when trying to test a local Mac Hub build; the build had to be run 
 ## Activity
 
 - 2026-12-02T13:12:38Z · created · t@t
+- 2026-12-02T13:35:45Z · cli_override, model_override
