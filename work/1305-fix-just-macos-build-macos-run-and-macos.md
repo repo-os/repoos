@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-02T13:47:19Z"
-review_passes: 1
+last_close_out_gate_ms: 1161708
+last_close_out_gate_at: "2026-12-02T14:31:53.819Z"
 id: "1305"
 title: "Fix just macos-build, macos-run and macos-test (unbound variable)"
 type: bug
@@ -13,6 +13,8 @@ branch: feat/fix-just-macos-build-macos-run-and-macos
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-02T13:12:38Z"
+updated_at: "2026-12-02T14:31:53Z"
+review_passes: 1
 ---
 ## Problem
 
@@ -48,4 +50,5 @@ It was found when trying to test a local Mac Hub build; the build had to be run 
 - 2026-12-02T13:46:01Z · message_queued at 2026-12-02T13:46:01.031Z
 - 2026-12-02T13:46:01Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-02T13:47:19Z · note: review pass 1: good to go
+- 2026-12-02T14:31:53Z · close-out gate completed in 1162s
 
