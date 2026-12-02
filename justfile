@@ -497,27 +497,35 @@ user-docs-build:
 # build the native macOS Hub without opening Xcode `just macos-build`
 [group('build')]
 macos-build:
-    # DerivedData lives outside the repo (#1096) — override with REPOOS_MACOS_DERIVED_DATA.
+    #!/usr/bin/env bash
     set -euo pipefail
+    # DerivedData lives outside the repo (#1096) — override with REPOOS_MACOS_DERIVED_DATA.
     derived="${REPOOS_MACOS_DERIVED_DATA:-$HOME/Library/Caches/RepoOS/macos-derived-data}"
+    build_commit="$(git rev-parse --short HEAD)"
+    build_commit_date="$(git show -s --format=%cI HEAD)"
     mkdir -p "$derived"
-    xcodebuild -project macos/RepoOSHub.xcodeproj -scheme RepoOSHub -configuration Debug -sdk macosx -derivedDataPath "$derived" CODE_SIGNING_ALLOWED=NO build
+    xcodebuild -project macos/RepoOSHub.xcodeproj -scheme RepoOSHub -configuration Debug -sdk macosx -derivedDataPath "$derived" REPOOS_BUILD_COMMIT="$build_commit" REPOOS_BUILD_COMMIT_DATE="$build_commit_date" CODE_SIGNING_ALLOWED=NO build
 
 # run the native macOS Hub from the command line `just macos-run`
 [group('dev')]
 macos-run: macos-build
+    #!/usr/bin/env bash
+    set -euo pipefail
     derived="${REPOOS_MACOS_DERIVED_DATA:-$HOME/Library/Caches/RepoOS/macos-derived-data}"
     open "$derived/Build/Products/Debug/RepoOS Hub.app"
 
 # run native macOS Hub unit tests without opening Xcode `just macos-test`
 [group('quality')]
 macos-test:
+    #!/usr/bin/env bash
     set -euo pipefail
     derived="${REPOOS_MACOS_DERIVED_DATA:-$HOME/Library/Caches/RepoOS/macos-derived-data}"
     result_root="${REPOOS_MACOS_XCRESULT_DIR:-$HOME/Library/Caches/RepoOS/xcresults}"
+    build_commit="$(git rev-parse --short HEAD)"
+    build_commit_date="$(git show -s --format=%cI HEAD)"
     mkdir -p "$derived" "$result_root"
     xcresult="$result_root/repoos-hub-$(date +%Y%m%d-%H%M%S).xcresult"
-    xcodebuild -project macos/RepoOSHub.xcodeproj -scheme RepoOSHub -destination 'platform=macOS' -derivedDataPath "$derived" -resultBundlePath "$xcresult" CODE_SIGNING_ALLOWED=NO test
+    xcodebuild -project macos/RepoOSHub.xcodeproj -scheme RepoOSHub -destination 'platform=macOS' -derivedDataPath "$derived" -resultBundlePath "$xcresult" REPOOS_BUILD_COMMIT="$build_commit" REPOOS_BUILD_COMMIT_DATE="$build_commit_date" CODE_SIGNING_ALLOWED=NO test
 
 # ── quality ──────────────────────────────────────────────────────────────
 
