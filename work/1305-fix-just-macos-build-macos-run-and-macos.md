@@ -2,16 +2,16 @@
 id: "1305"
 title: "Fix just macos-build, macos-run and macos-test (unbound variable)"
 type: bug
-status: ready
+status: active
 priority: p2
 area: general
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/fix-just-macos-build-macos-run-and-macos
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-02T13:12:38Z"
-updated_at: "2026-12-02T13:35:48Z"
+updated_at: "2026-12-02T13:35:50Z"
 ---
 ## Problem
 
@@ -39,3 +39,4 @@ It was found when trying to test a local Mac Hub build; the build had to be run 
 - 2026-12-02T13:12:38Z · created · t@t
 - 2026-12-02T13:35:45Z · cli_override, model_override
 - 2026-12-02T13:35:48Z · status inbox→ready
+- 2026-12-02T13:35:50Z · status ready→active, branch
