@@ -23,8 +23,8 @@ describe("macOS Hub just recipes", () => {
     "%s passes the current commit and commit date to Xcode",
     (name) => {
       const body = recipe(name);
-      expect(body).toContain('git rev-parse --short HEAD');
-      expect(body).toContain('git show -s --format=%cI HEAD');
+      expect(body).toContain("git rev-parse --short HEAD");
+      expect(body).toContain("git show -s --format=%cI HEAD");
       expect(body).toContain('REPOOS_BUILD_COMMIT="$build_commit"');
       expect(body).toContain('REPOOS_BUILD_COMMIT_DATE="$build_commit_date"');
     },
