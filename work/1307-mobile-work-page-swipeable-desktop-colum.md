@@ -2,16 +2,16 @@
 id: "1307"
 title: "Mobile Work page: swipeable desktop columns, filters behind a button, floating + for new task"
 type: feature
-status: ready
+status: active
 priority: p1
 area: web
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T11:00:30Z"
+updated_at: "2026-12-03T11:00:34Z"
 ---
 ## Problem
 
@@ -57,3 +57,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T09:38:25Z · needs_input
 - 2026-12-03T11:00:26Z · cli_override, model_override
 - 2026-12-03T11:00:30Z · status inbox→ready
+- 2026-12-03T11:00:34Z · status ready→active, branch
