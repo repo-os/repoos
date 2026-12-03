@@ -11,7 +11,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T12:03:40Z"
+updated_at: "2026-12-03T12:08:49Z"
 ---
 ## Problem
 
@@ -61,9 +61,9 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 "route": "/work",
 "highlight": "[data-testid=mobile-filter-sheet]",
 "steps": [
-  {
-    "click": "[data-testid=mobile-filter-button]"
-  }
+{
+  "click": "[data-testid=mobile-filter-button]"
+}
 ],
 "viewport": "phone",
 "viewportWidth": 390,
@@ -102,3 +102,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T11:52:41Z · body
 - 2026-12-03T12:01:15Z · body
 - 2026-12-03T12:03:40Z · CTO nudge: held — handoff gate is running
+- 2026-12-03T12:08:49Z · note: ui verification passed: 2 of 3 shots captured with clean console
