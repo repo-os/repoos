@@ -96,13 +96,6 @@ function mobileSlideCount(index: number): number {
   const column = mobileColumns.value[index];
   return column ? visibleByStatus(column.id).length : mobileParkedCount.value;
 }
-watch(
-  () => mobileColumns.value.length,
-  (length) => {
-    if (mobileColumnIndex.value > length) mobileColumnIndex.value = length;
-  },
-  { immediate: true },
-);
 function syncMobileColumn(): void {
   const el = mobileBoard.value;
   if (!el) return;
@@ -202,6 +195,13 @@ const mobileDetailVisible = computed(
 const columnLabels = computed(() => config.columnLabels);
 const DRAFT_COL = computed(() => draftColumnWithLabel(columnLabels.value));
 const labeledColumns = computed(() => columnsWithLabels(columnLabels.value));
+watch(
+  () => mobileColumns.value.length,
+  (length) => {
+    if (mobileColumnIndex.value > length) mobileColumnIndex.value = length;
+  },
+  { immediate: true },
+);
 
 const statusFilter = computed<string | null>(() => {
   const s = route.query.status;
