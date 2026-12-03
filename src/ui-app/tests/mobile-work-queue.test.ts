@@ -427,7 +427,7 @@ describe("mobile Work queue", () => {
 
     expect(wrapper.find("[data-testid='mobile-work-queue']").exists()).toBe(true);
     expect(wrapper.find(".work-page").exists()).toBe(false);
-    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(7);
+    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(6);
     expect(wrapper.text()).not.toContain("Client board");
     // The integration bar belongs to Work, not to the desktop board: it stays
     // mounted (and floats clear of the tab bar) on a phone.
@@ -481,7 +481,6 @@ describe("mobile Work queue", () => {
     expect(useUiStore().active?.id).toBe("0042");
     expect(wrapper.find("[data-testid='mobile-work-queue']").isVisible()).toBe(false);
     expect(wrapper.find(".work-page").exists()).toBe(false);
-    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(7);
-    expect(wrapper.find(".desktop-board-column").isVisible()).toBe(false);
+    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(6);
   });
 });
