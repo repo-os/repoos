@@ -1,9 +1,10 @@
 #!/usr/bin/env swift
 import AppKit
 
-let cyan = NSColor(hex: 0x39E0FF)
-let violet = NSColor(hex: 0x9D7BFF)
-let tile = NSColor(hex: 0x0B1020)
+// Match the packaged macOS Hub AppIcon (#1306), which uses its light palette.
+let cyan = NSColor(hex: 0x0678B3)
+let violet = NSColor(hex: 0x6B3FC0)
+let tile = NSColor(hex: 0xEEF0F6)
 
 extension NSColor {
   convenience init(hex: UInt32) {
