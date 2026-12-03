@@ -16,7 +16,6 @@ created_at: "2026-12-03T20:53:49Z"
 updated_at: "2026-12-03T23:55:01Z"
 handoff_signal_retry_count: 1
 dev_error_count: 3
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:24.586Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:57.050Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:38:24.785Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
