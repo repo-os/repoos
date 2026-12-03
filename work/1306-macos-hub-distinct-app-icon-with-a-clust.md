@@ -8,8 +8,10 @@ area: general
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
-updated_at: "2026-12-03T07:18:54Z"
+updated_at: "2026-12-03T07:20:04Z"
 ---
 ## Problem
 
@@ -39,3 +41,4 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 
 - 2026-12-03T07:18:53Z · created · t@t
 - 2026-12-03T07:18:54Z · screenshots
+- 2026-12-03T07:20:04Z · cli_override, model_override
