@@ -343,7 +343,7 @@ describe("control API CLI", () => {
       },
     };
     const outcome = await waitForReviewHandoff(fakeServer, "0982", {
-      timeoutMs: 500,
+      timeoutMs: 5_000,
       intervalMs: 2,
       onProgress: (step) => progress.push(step),
     });

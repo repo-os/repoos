@@ -348,6 +348,44 @@ export function scanBuffersForSecrets(
     }
   };
 
+  // PNG image data is already raw-scanned above. Its IDAT zlib stream expands
+  // to the full raster (over 4 MiB for a 1024px RGBA icon), so probing it as
+  // an arbitrary embedded archive would fail closed on ordinary image assets.
+  // Keep scanning every other zlib candidate, including ancillary PNG chunks.
+  const pngIdatRanges: Array<[number, number]> = [];
+  const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (buf.length >= 8 && buf.subarray(0, 8).equals(pngSignature)) {
+    let offset = 8;
+    while (offset + 12 <= buf.length) {
+      const length = buf.readUInt32BE(offset);
+      const dataStart = offset + 8;
+      const dataEnd = dataStart + length;
+      const chunkEnd = dataEnd + 4;
+      if (chunkEnd > buf.length) break;
+      if (buf.toString("ascii", offset + 4, offset + 8) === "IDAT") {
+        pngIdatRanges.push([dataStart, dataEnd]);
+      }
+      if (buf.toString("ascii", offset + 4, offset + 8) === "IEND") break;
+      offset = chunkEnd;
+    }
+  }
+  const isPngImageDataOffset = (offset: number) =>
+    pngIdatRanges.some(([start, end]) => offset >= start && offset < end);
+
+  if (pngIdatRanges.length > 0) {
+    const idat = Buffer.concat(pngIdatRanges.map(([start, end]) => buf.subarray(start, end)));
+    // A 1024×1024 RGBA raster is 4 MiB plus one PNG filter byte per row.
+    // Decode it under a small image-specific cap so pixels are scanned too.
+    const decoded = tryZlibInflate(idat, Math.max(maxDecompressBytes, 6 * 1024 * 1024));
+    if (decoded === "too_large") {
+      incomplete.push({ path, reason: "PNG image data expands past the 6 MiB scan limit" });
+    } else if (decoded) {
+      pushHits(decoded);
+    } else {
+      incomplete.push({ path, reason: "PNG image data could not be decoded — cannot scan it" });
+    }
+  }
+
   // Raw-scan the whole (caller-bounded) buffer: the decompression limit caps
   // inflation output only, never the plaintext scan.
   pushHits(buf);
@@ -376,6 +414,7 @@ export function scanBuffersForSecrets(
   }
   for (const start of zlibStarts.slice(0, MAX_ZLIB_CANDIDATES)) {
     if (secrets.length >= 20) break;
+    if (isPngImageDataOffset(start)) continue;
     if (start === 0) continue; // handled below with the other offset-0 probes
     const out = tryZlibInflate(buf.subarray(start), maxDecompressBytes);
     if (out === "too_large") {
@@ -385,7 +424,9 @@ export function scanBuffersForSecrets(
       });
     } else if (out) pushHits(out);
   }
-  const prioritized = [...new Set<number>([0, ...gzipHits, ...zstdHits])].sort((a, b) => a - b);
+  const prioritized = [...new Set<number>([0, ...gzipHits, ...zstdHits])]
+    .filter((start) => !isPngImageDataOffset(start))
+    .sort((a, b) => a - b);
   const sorted = prioritized.slice(0, maxOffsets);
   for (const start of sorted) {
     if (secrets.length >= 20) break;

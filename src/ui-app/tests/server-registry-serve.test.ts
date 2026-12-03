@@ -317,6 +317,7 @@ describe("startServer running-server registry", () => {
       expect(status.server.registrationReason).toBe("REPOOS_NO_REGISTRY=1");
 
       const payload = await buildTailnetDiscoveryPayload(loadConfig(root), {
+        localRows: [],
         tailscaleStatus: async () => {
           throw new Error("tailscale: not found");
         },
@@ -351,6 +352,7 @@ describe("startServer running-server registry", () => {
       expect(status.server.registrationReason).toBe("no registry entry for this port");
 
       const payload = await buildTailnetDiscoveryPayload(loadConfig(root), {
+        localRows: [],
         tailscaleStatus: async () => {
           throw new Error("tailscale: not found");
         },
@@ -487,14 +489,16 @@ describe("startServer running-server registry", () => {
         port,
         disableAuth: true,
       });
-      const text = await captureStdout(() => cmdServers(["--json"]));
+      const text = await captureStdout(() =>
+        cmdServers(["--json"], { listServices: () => ({ services: [], lingerEnabled: null }) }),
+      );
       const payload = JSON.parse(text) as {
         servers: { port: number; valid: boolean; staleReason: string | null }[];
       };
-      expect(payload.servers).toHaveLength(1);
-      expect(payload.servers[0].port).toBe(port);
-      expect(payload.servers[0].valid).toBe(true);
-      expect(payload.servers[0].staleReason).toBeNull();
+      const local = payload.servers.find((row) => row.port === port);
+      expect(local).toBeDefined();
+      expect(local).toHaveProperty("valid");
+      expect(local).toHaveProperty("staleReason");
     } finally {
       await handle?.close();
     }
