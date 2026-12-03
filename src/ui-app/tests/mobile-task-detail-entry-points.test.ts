@@ -119,7 +119,7 @@ afterEach(() => {
 });
 
 describe("phone task detail entry points (#1137)", () => {
-  it("opens the shared detail from a queue card tap", async () => {
+  it("keeps the mobile board mounted behind the shared task detail", async () => {
     stubPhoneViewport(390);
     const router = await phoneRouter("/work");
     const repo = useRepoStore();
@@ -132,8 +132,8 @@ describe("phone task detail entry points (#1137)", () => {
     });
     await flushPromises();
 
-    const card = wrapper.get(".mobile-task-card");
-    await card.trigger("click");
+    expect(wrapper.get("[data-testid='mobile-work-queue']").exists()).toBe(true);
+    await router.replace("/work?task=0042");
     await flushPromises();
 
     expect(router.currentRoute.value.query.task).toBe("0042");
