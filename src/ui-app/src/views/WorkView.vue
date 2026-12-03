@@ -1584,7 +1584,7 @@ function openHeld(task: Task): void {
   position: absolute;
   inset: 0;
   border: 0;
-  background: #0008;
+  background: var(--overlay-bg);
 }
 .mobile-filter-sheet {
   position: relative;
@@ -1597,7 +1597,7 @@ function openHeld(task: Task): void {
   padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
   border-radius: 18px 18px 0 0;
   background: var(--panel-solid, var(--panel));
-  box-shadow: 0 -12px 40px #0003;
+  box-shadow: var(--shadow-lg);
 }
 .mobile-filter-sheet header {
   display: flex;
