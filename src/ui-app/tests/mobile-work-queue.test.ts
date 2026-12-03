@@ -434,6 +434,31 @@ describe("mobile Work queue", () => {
     expect(wrapper.find(".integration-status-bar").exists()).toBe(true);
   });
 
+  it("keeps the parked slide in the mobile carousel bounds and indicators", async () => {
+    stubViewport(375, true);
+    const repo = useRepoStore();
+    repo.loading = false;
+    repo.tasks = [task("1307", "ready", null, { assignee: "human" })];
+    localStorage.removeItem("repoos.work.mobile-column");
+    const wrapper = mount(WorkView, { global: { stubs: workViewStubs() } });
+    await flushPromises();
+
+    const dots = wrapper.findAll(".mobile-column-position button");
+    expect(dots).toHaveLength(7);
+    expect(dots[0].attributes("aria-current")).toBe("step");
+    expect(dots[6].attributes("aria-label")).toBe("Parked, 1 tasks");
+
+    const track = wrapper.get("[data-testid='mobile-board-track']");
+    Object.defineProperty(track.element, "clientWidth", { configurable: true, value: 375 });
+    Object.defineProperty(track.element, "scrollLeft", { configurable: true, value: 6 * 375 });
+    await track.trigger("scroll");
+
+    expect(wrapper.get(".mobile-column-label").text()).toBe("Parked");
+    expect(wrapper.get(".mobile-column-count").text()).toBe("1");
+    expect(dots[6].attributes("aria-current")).toBe("step");
+    expect(wrapper.get(".mobile-column-nav").text()).toContain("7 / 7");
+  });
+
   it("keeps the board composition at the 768px tablet breakpoint", async () => {
     stubViewport(768, false);
     const repo = useRepoStore();

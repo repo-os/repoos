@@ -77,12 +77,38 @@ const mobileBoard = ref<HTMLElement | null>(null);
 const mobileFiltersOpen = ref(false);
 const mobileColumns = computed(() => [DRAFT_COL.value, ...labeledColumns.value]);
 const mobileActiveColumn = computed(() => mobileColumns.value[mobileColumnIndex.value]);
+const mobileSlideIndices = computed(() =>
+  Array.from({ length: mobileColumns.value.length + 1 }, (_, index) => index),
+);
+const mobileParkedCount = computed(
+  () => repo.humanTasks.length + repo.heldTasks.length + repo.archivedTasks.length,
+);
+const mobileActiveLabel = computed(() => mobileActiveColumn.value?.label ?? "Parked");
+const mobileActiveCount = computed(() =>
+  mobileActiveColumn.value
+    ? visibleByStatus(mobileActiveColumn.value.id).length
+    : mobileParkedCount.value,
+);
+function mobileSlideLabel(index: number): string {
+  return mobileColumns.value[index]?.label ?? "Parked";
+}
+function mobileSlideCount(index: number): number {
+  const column = mobileColumns.value[index];
+  return column ? visibleByStatus(column.id).length : mobileParkedCount.value;
+}
+watch(
+  () => mobileColumns.value.length,
+  (length) => {
+    if (mobileColumnIndex.value > length) mobileColumnIndex.value = length;
+  },
+  { immediate: true },
+);
 function syncMobileColumn(): void {
   const el = mobileBoard.value;
   if (!el) return;
   mobileColumnIndex.value = Math.max(
     0,
-    Math.min(mobileColumns.value.length - 1, Math.round(el.scrollLeft / el.clientWidth)),
+    Math.min(mobileColumns.value.length, Math.round(el.scrollLeft / el.clientWidth)),
   );
   try {
     localStorage.setItem(MOBILE_COLUMN_KEY, String(mobileColumnIndex.value));
@@ -93,7 +119,7 @@ function syncMobileColumn(): void {
 function moveMobileColumn(delta: number): void {
   const next = Math.max(
     0,
-    Math.min(mobileColumns.value.length - 1, mobileColumnIndex.value + delta),
+    Math.min(mobileColumns.value.length, mobileColumnIndex.value + delta),
   );
   mobileBoard.value?.scrollTo({
     left: next * (mobileBoard.value?.clientWidth ?? 0),
@@ -640,10 +666,8 @@ function openHeld(task: Task): void {
     <main v-show="!mobileDetailVisible" class="mobile-board-page" data-testid="mobile-work-queue">
       <header class="mobile-board-head">
         <div class="mobile-column-title">
-          <span class="mobile-column-label">{{ mobileActiveColumn?.label }}</span>
-          <span class="mobile-column-count">{{
-            mobileActiveColumn ? visibleByStatus(mobileActiveColumn.id).length : 0
-          }}</span>
+          <span class="mobile-column-label">{{ mobileActiveLabel }}</span>
+          <span class="mobile-column-count">{{ mobileActiveCount }}</span>
         </div>
         <div class="mobile-board-actions">
           <Button
@@ -669,10 +693,10 @@ function openHeld(task: Task): void {
       </header>
       <div class="mobile-column-position" aria-label="Board columns">
         <button
-          v-for="(col, index) in mobileColumns"
-          :key="col.id"
+          v-for="index in mobileSlideIndices"
+          :key="index"
           type="button"
-          :aria-label="`${col.label}, ${visibleByStatus(col.id).length} tasks`"
+          :aria-label="`${mobileSlideLabel(index)}, ${mobileSlideCount(index)} tasks`"
           :aria-current="index === mobileColumnIndex ? 'step' : undefined"
           :class="{ active: index === mobileColumnIndex }"
           @click="moveMobileColumn(index - mobileColumnIndex)"
@@ -742,7 +766,7 @@ function openHeld(task: Task): void {
         ><span>{{ mobileColumnIndex + 1 }} / {{ mobileColumns.length + 1 }}</span
         ><button
           type="button"
-          :disabled="mobileColumnIndex >= mobileColumns.length"
+          :disabled="mobileColumnIndex === mobileColumns.length"
           @click="moveMobileColumn(1)"
         >
           ›
