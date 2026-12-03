@@ -11,7 +11,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T11:06:58Z"
+updated_at: "2026-12-03T11:14:18Z"
 ---
 ## Problem
 
@@ -50,7 +50,10 @@ Open Work on a phone: the screen is almost entirely one board column of task car
   "label": "Swipeable board columns on mobile",
   "target": "default",
   "route": "/work",
-  "highlight": "[data-testid=mobile-board-track]"
+  "highlight": "[data-testid=mobile-board-track]",
+  "viewport": "phone",
+  "viewportWidth": 390,
+  "viewportHeight": 844
 },
 {
   "label": "Mobile filter sheet",
@@ -61,13 +64,19 @@ Open Work on a phone: the screen is almost entirely one board column of task car
     {
       "click": "[data-testid=mobile-filter-button]"
     }
-  ]
+  ],
+  "viewport": "phone",
+  "viewportWidth": 390,
+  "viewportHeight": 844
 },
 {
   "label": "Floating new task button",
   "target": "default",
   "route": "/work",
-  "highlight": "[data-testid=mobile-new-task]"
+  "highlight": "[data-testid=mobile-new-task]",
+  "viewport": "phone",
+  "viewportWidth": 390,
+  "viewportHeight": 844
 }
 ]
 ```
@@ -88,3 +97,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T11:00:34Z · status ready→active, branch
 - 2026-12-03T11:06:29Z · body
 - 2026-12-03T11:06:58Z · body
+- 2026-12-03T11:14:18Z · body
