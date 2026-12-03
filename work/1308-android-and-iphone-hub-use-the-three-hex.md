@@ -66,3 +66,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T23:55:01Z · body
 - 2026-12-03T23:59:25Z · CTO nudge: held — handoff gate is running
 - 2026-12-03T23:59:45Z · status active→review
+- 2026-12-03T23:59:45Z · message_queued at 2026-12-03T23:59:45.595Z
