@@ -10,8 +10,10 @@ area: general
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-03T20:54:03Z"
+updated_at: "2026-12-03T21:13:12Z"
 ---
 ## Problem
 
@@ -45,3 +47,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T20:53:49Z · screenshots
 - 2026-12-03T20:53:50Z · needs_input
 - 2026-12-03T20:54:03Z · needs_input
+- 2026-12-03T21:13:12Z · cli_override, model_override
