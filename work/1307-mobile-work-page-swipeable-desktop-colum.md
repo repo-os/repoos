@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-03T12:52:09Z"
+review_passes: 2
 id: "1307"
 title: "Mobile Work page: swipeable desktop columns, filters behind a button, floating + for new task"
 type: feature
@@ -11,9 +13,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T12:52:09Z"
 review_rounds: 1
-review_passes: 1
 ---
 ## Problem
 
@@ -118,3 +118,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T12:51:01Z · status active→review
 - 2026-12-03T12:51:01Z · message_queued at 2026-12-03T12:51:01.839Z
 - 2026-12-03T12:52:09Z · note: review pass 2: good to go
+
