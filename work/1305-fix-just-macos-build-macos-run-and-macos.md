@@ -12,7 +12,7 @@ branch: feat/fix-just-macos-build-macos-run-and-macos
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-02T13:12:38Z"
-updated_at: "2026-12-02T14:34:12Z"
+updated_at: "2026-12-03T07:20:22Z"
 last_close_out_gate_ms: 1161708
 last_close_out_gate_at: "2026-12-02T14:31:53.819Z"
 review_passes: 1
@@ -53,3 +53,4 @@ It was found when trying to test a local Mac Hub build; the build had to be run 
 - 2026-12-02T13:47:19Z · note: review pass 1: good to go
 - 2026-12-02T14:31:53Z · close-out gate completed in 1162s
 - 2026-12-02T14:34:12Z · status done→done, release:success
+- 2026-12-03T07:20:22Z · message_dropped: 1 queued message(s) discarded — task is done
