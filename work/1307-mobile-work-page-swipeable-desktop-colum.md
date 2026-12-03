@@ -116,3 +116,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T12:43:42Z · CTO nudge: held — handoff gate is running
 - 2026-12-03T12:50:53Z · note: ui verification passed: 2 of 3 shots captured with clean console
 - 2026-12-03T12:51:01Z · status active→review
+- 2026-12-03T12:51:01Z · message_queued at 2026-12-03T12:51:01.839Z
