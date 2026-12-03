@@ -11,7 +11,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T12:31:45Z"
+updated_at: "2026-12-03T12:43:42Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -113,3 +113,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T12:10:37Z · CTO nudge: held — remote validation is running
 - 2026-12-03T12:25:20Z · body
 - 2026-12-03T12:31:45Z · body
+- 2026-12-03T12:43:42Z · CTO nudge: held — handoff gate is running
