@@ -132,7 +132,7 @@ describe("phone task detail entry points (#1137)", () => {
     });
     await flushPromises();
 
-    expect(wrapper.get("[data-testid='mobile-work-queue']").exists()).toBe(true);
+    expect(wrapper.find("[data-testid='mobile-work-queue']").exists()).toBe(true);
     await router.replace("/work?task=0042");
     await flushPromises();
 

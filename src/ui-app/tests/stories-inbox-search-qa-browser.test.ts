@@ -705,7 +705,9 @@ describe.skipIf(!existsSync(webkit.executablePath()))(
         await expectFits(pageEmpty, "inbox phone empty state", 375);
         const emptyState = await pageEmpty.evaluate(() => ({
           draftColumn: document.querySelector('[data-mobile-column="draft"]') !== null,
-          newTask: document.querySelector('[data-testid="mobile-new-task"]')?.getAttribute("aria-label"),
+          newTask: document
+            .querySelector('[data-testid="mobile-new-task"]')
+            ?.getAttribute("aria-label"),
         }));
         expect(emptyState.draftColumn).toBe(true);
         expect(emptyState.newTask).toBe("New task");
