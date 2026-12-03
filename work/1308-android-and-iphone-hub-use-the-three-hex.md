@@ -3,16 +3,15 @@ id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: needs-human-step
-needs_input_detail: "Decision model unavailable; keyword result used. Acceptance criteria mention a real device, physical hardware, accounts, credentials, or third-party registration — split that verification into a separate human-only task. (matched: iphone, named mobile hardware — \"Android launcher icons (all densities, including adaptive and round icons, and the dev build) and the iPhone AppIcon use the three-hexagon cluster.\")"
+human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
+human_step_override_key: 25919d83
 priority: p2
 area: general
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-03T20:53:50Z"
+updated_at: "2026-12-03T20:54:03Z"
 ---
 ## Problem
 
@@ -45,3 +44,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T20:53:49Z · created · t@t
 - 2026-12-03T20:53:49Z · screenshots
 - 2026-12-03T20:53:50Z · needs_input
+- 2026-12-03T20:54:03Z · needs_input
