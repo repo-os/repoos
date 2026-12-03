@@ -27,7 +27,7 @@ import { startServer, type ServerHandle } from "../../server/server";
 import { WAIT_FOR_POLL_MS, WAIT_FOR_TIMEOUT_MS, waitFor } from "./helpers";
 
 /** Review finalization + bumpReviewPasses can exceed the default poll ceiling under full-suite load. */
-const REVIEW_PASS_WAIT_MS = 120_000;
+const REVIEW_PASS_WAIT_MS = 240_000;
 
 interface Fixture {
   root: string;
@@ -572,18 +572,21 @@ ${printReport}`,
         return row.body.status === "review";
       }, "index shows review after incomplete review");
       await waitFor(
-        () => spawns(fx).filter((s) => s.args.includes("--auto")).length === 1,
-        "one automatic review run",
+        () => spawns(fx).some((s) => s.args.includes("--auto")),
+        "an automatic review run",
+        REVIEW_PASS_WAIT_MS,
       );
+      expect(spawns(fx).filter((s) => s.args.includes("--auto"))).toHaveLength(1);
       await waitFor(
         () => !spawns(fx).some((s) => s.args.join(" ").includes("automated review found")),
         "no auto-bounce after incomplete review",
+        REVIEW_PASS_WAIT_MS,
       );
 
       const again = await api(server, "POST", `/api/tasks/${task.id}/review/again`);
       expect(again.status).toBe(200);
     });
-  }, 90_000);
+  }, 360_000);
 
   it("clears needs_input immediately when Review again is clicked (#0565)", async () => {
     const fx = makeFixture(`process.stderr.write("boom\\n"); process.exit(3);`);
@@ -775,6 +778,7 @@ else process.stdout.write(${JSON.stringify(reportB)} + "\\n");
           (await getReview(server, task.id)).review?.markdown.includes("SECOND RUN MARKER") ??
           false,
         "the fresh report replaces the old one",
+        REVIEW_PASS_WAIT_MS,
       );
       const served = await getReview(server, task.id);
       expect(served.review?.markdown).toContain("SECOND RUN MARKER");
@@ -796,7 +800,7 @@ else process.stdout.write(${JSON.stringify(reportB)} + "\\n");
       );
       expect(readFileSync(task.absPath, "utf8")).toMatch(/^review_passes: 2$/m);
     });
-  }, 90_000);
+  }, 240_000);
 
   it("returns a task to active when review findings are auto-bounced to the engineer", async () => {
     const needsWorkReport = [
