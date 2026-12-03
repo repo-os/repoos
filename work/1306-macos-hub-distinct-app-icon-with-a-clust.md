@@ -156,3 +156,4 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 - 2026-12-03T14:43:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-03T15:01:15Z · status active→review
 - 2026-12-03T15:01:16Z · message_queued at 2026-12-03T15:01:16.459Z
+- 2026-12-03T15:01:16Z · note: shots: skipped — the diff (14 changed paths) touches no capture target's globs — no UI change to capture
