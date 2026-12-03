@@ -3,13 +3,16 @@ id: "1307"
 title: "Mobile Work page: swipeable desktop columns, filters behind a button, floating + for new task"
 type: feature
 status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Desired UX"
 priority: p1
 area: web
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T09:38:16Z"
+updated_at: "2026-12-03T09:38:17Z"
 ---
 ## Problem
 
@@ -46,3 +49,4 @@ This replaces the single-column mobile queue design from #1113 and #1138.
 
 - 2026-12-03T09:38:16Z · created · t@t
 - 2026-12-03T09:38:16Z · screenshots
+- 2026-12-03T09:38:17Z · needs_input
