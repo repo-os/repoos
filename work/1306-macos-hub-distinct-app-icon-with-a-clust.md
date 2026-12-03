@@ -2,16 +2,16 @@
 id: "1306"
 title: "macOS Hub: distinct app icon with a cluster of three hexagons (light and dark)"
 type: feature
-status: ready
+status: active
 priority: p2
 area: general
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/macos-hub-distinct-app-icon-with-a-clust
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
-updated_at: "2026-12-03T07:20:08Z"
+updated_at: "2026-12-03T07:20:10Z"
 ---
 ## Problem
 
@@ -43,3 +43,4 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 - 2026-12-03T07:18:54Z · screenshots
 - 2026-12-03T07:20:04Z · cli_override, model_override
 - 2026-12-03T07:20:08Z · status inbox→ready
+- 2026-12-03T07:20:10Z · status ready→active, branch
