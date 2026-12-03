@@ -3,9 +3,6 @@ id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:45.098274Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)\"))))"
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 25919d83
 priority: p2
@@ -16,7 +13,7 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-03T23:37:57Z"
+updated_at: "2026-12-03T23:38:01Z"
 handoff_signal_retry_count: 1
 dev_error_count: 2
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:24.586Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:57.050Z\",\"kind\":\"dev-error\"}]"
@@ -63,3 +60,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T23:37:38Z · needs_input
 - 2026-12-03T23:37:56Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:45.098274Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
 - 2026-12-03T23:37:57Z · engineer crash recovery: resuming codex + gpt-6-luna (2/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:45.098274Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
+- 2026-12-03T23:38:01Z · needs_input
