@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
-import { Columns3, Eye, EyeOff, LoaderCircle, Route, User } from "lucide-vue-next";
+import { Columns3, Eye, EyeOff, Filter, LoaderCircle, Plus, Route, User, X } from "lucide-vue-next";
 import { api } from "../api";
 import {
   COLUMNS,
@@ -35,7 +35,6 @@ import SelectTrigger from "../components/ui/select/trigger.vue";
 import SelectValue from "../components/ui/select/value.vue";
 import SelectViewport from "../components/ui/select/viewport.vue";
 import IntegrationStatusBar from "../components/IntegrationStatusBar.vue";
-import MobileWorkQueue from "../components/MobileWorkQueue.vue";
 import BoardQueueFilters from "../components/BoardQueueFilters.vue";
 import BoardQueueSearch from "../components/BoardQueueSearch.vue";
 import {
@@ -66,6 +65,112 @@ const config = useConfigStore();
 const route = useRoute();
 const { workDir } = storeToRefs(repo);
 const { isNarrow } = useResponsiveLayout();
+const mobileColumnIndex = ref(0);
+const MOBILE_COLUMN_KEY = "repoos.work.mobile-column";
+try {
+  const saved = localStorage.getItem(MOBILE_COLUMN_KEY);
+  if (saved) mobileColumnIndex.value = Number(saved) || 0;
+} catch {
+  /* ignore storage failures */
+}
+const mobileBoard = ref<HTMLElement | null>(null);
+const mobileFiltersOpen = ref(false);
+const mobileColumns = computed(() => [DRAFT_COL.value, ...labeledColumns.value]);
+const mobileActiveColumn = computed(() => mobileColumns.value[mobileColumnIndex.value]);
+const mobileSlideIndices = computed(() =>
+  Array.from({ length: mobileColumns.value.length + 1 }, (_, index) => index),
+);
+const mobileParkedCount = computed(
+  () => repo.humanTasks.length + repo.heldTasks.length + repo.archivedTasks.length,
+);
+const mobileActiveLabel = computed(() => mobileActiveColumn.value?.label ?? "Parked");
+const mobileActiveCount = computed(() =>
+  mobileActiveColumn.value
+    ? visibleByStatus(mobileActiveColumn.value.id).length
+    : mobileParkedCount.value,
+);
+function mobileSlideLabel(index: number): string {
+  return mobileColumns.value[index]?.label ?? "Parked";
+}
+function mobileSlideCount(index: number): number {
+  const column = mobileColumns.value[index];
+  return column ? visibleByStatus(column.id).length : mobileParkedCount.value;
+}
+function syncMobileColumn(): void {
+  const el = mobileBoard.value;
+  if (!el) return;
+  mobileColumnIndex.value = Math.max(
+    0,
+    Math.min(mobileColumns.value.length, Math.round(el.scrollLeft / el.clientWidth)),
+  );
+  try {
+    localStorage.setItem(MOBILE_COLUMN_KEY, String(mobileColumnIndex.value));
+  } catch {
+    /* ignore storage failures */
+  }
+}
+function moveMobileColumn(delta: number): void {
+  const next = Math.max(0, Math.min(mobileColumns.value.length, mobileColumnIndex.value + delta));
+  mobileBoard.value?.scrollTo({
+    left: next * (mobileBoard.value?.clientWidth ?? 0),
+    behavior: "smooth",
+  });
+  mobileColumnIndex.value = next;
+}
+const mobileFiltersActive = computed(
+  () =>
+    queueFiltersActive.value || !!boardQueueSort.value || !humanVisible.value || !heldVisible.value,
+);
+const mobileAreas = computed(() =>
+  [
+    ...new Set(
+      repo.tasks.flatMap((task) =>
+        task.areas?.length ? task.areas : task.area ? [task.area] : [],
+      ),
+    ),
+  ].sort(),
+);
+const mobileStories = computed(() =>
+  [
+    ...new Set(repo.tasks.map((task) => task.story).filter((story): story is string => !!story)),
+  ].sort(),
+);
+function setMobileFilter(key: string, value: string | boolean): void {
+  const query = { ...route.query };
+  const stored =
+    key === "mine"
+      ? value
+        ? "1"
+        : undefined
+      : value === "any" || value === ""
+        ? undefined
+        : String(value);
+  if (stored === undefined) delete query[key];
+  else query[key] = stored;
+  void router.replace({ query });
+}
+watch([() => repo.loading, () => repo.tasks.length], ([loading]) => {
+  if (
+    loading ||
+    (() => {
+      try {
+        return localStorage.getItem(MOBILE_COLUMN_KEY) !== null;
+      } catch {
+        return false;
+      }
+    })()
+  )
+    return;
+  const needsUser = mobileColumns.value.findIndex((col) =>
+    visibleByStatus(col.id).some((task) => task.needsInput),
+  );
+  const active = mobileColumns.value.findIndex((col) => col.id === "active");
+  const preferred = needsUser >= 0 ? needsUser : Math.max(0, active);
+  mobileColumnIndex.value = preferred;
+  requestAnimationFrame(() =>
+    mobileBoard.value?.scrollTo({ left: preferred * (mobileBoard.value?.clientWidth ?? 0) }),
+  );
+});
 
 // #1137 review: the phone queue and the phone detail must be derived from the
 // same state, never from the URL alone. A `?task=` param that is still being
@@ -87,6 +192,13 @@ const mobileDetailVisible = computed(
 const columnLabels = computed(() => config.columnLabels);
 const DRAFT_COL = computed(() => draftColumnWithLabel(columnLabels.value));
 const labeledColumns = computed(() => columnsWithLabels(columnLabels.value));
+watch(
+  () => mobileColumns.value.length,
+  (length) => {
+    if (mobileColumnIndex.value > length) mobileColumnIndex.value = length;
+  },
+  { immediate: true },
+);
 
 const statusFilter = computed<string | null>(() => {
   const s = route.query.status;
@@ -548,7 +660,248 @@ function openHeld(task: Task): void {
        so every entry point renders the same component. WorkView only owns the
        queue here; the ?task= watcher still opens the drawer and applies ?tab=. -->
   <template v-if="isNarrow">
-    <MobileWorkQueue v-show="!mobileDetailVisible" />
+    <main v-show="!mobileDetailVisible" class="mobile-board-page" data-testid="mobile-work-queue">
+      <header class="mobile-board-head">
+        <div class="mobile-column-title">
+          <span class="mobile-column-label">{{ mobileActiveLabel }}</span>
+          <span class="mobile-column-count">{{ mobileActiveCount }}</span>
+        </div>
+        <div class="mobile-board-actions">
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Open filters"
+            :aria-pressed="mobileFiltersActive"
+            :class="{ 'mobile-filter-active': mobileFiltersActive }"
+            data-testid="mobile-filter-button"
+            @click="mobileFiltersOpen = true"
+            ><Filter
+          /></Button>
+          <Button
+            variant="accent"
+            size="icon"
+            class="mobile-add-task"
+            aria-label="New task"
+            data-testid="mobile-new-task"
+            @click="ui.openNewTask()"
+            ><Plus
+          /></Button>
+        </div>
+      </header>
+      <div class="mobile-column-position" aria-label="Board columns">
+        <button
+          v-for="index in mobileSlideIndices"
+          :key="index"
+          type="button"
+          :aria-label="`${mobileSlideLabel(index)}, ${mobileSlideCount(index)} tasks`"
+          :aria-current="index === mobileColumnIndex ? 'step' : undefined"
+          :class="{ active: index === mobileColumnIndex }"
+          @click="moveMobileColumn(index - mobileColumnIndex)"
+        ></button>
+      </div>
+      <div
+        ref="mobileBoard"
+        class="mobile-board-track"
+        data-testid="mobile-board-track"
+        @scroll.passive="syncMobileColumn"
+      >
+        <section
+          v-for="col in mobileColumns"
+          :key="col.id"
+          class="mobile-board-slide"
+          :data-mobile-column="col.id"
+        >
+          <BoardColumn
+            :col="col"
+            :bar-color="col.id === 'draft' ? DRAFT_BAR : ''"
+            :tasks="visibleByStatus(col.id)"
+            force-expand
+            :highlight-id="boardKey.highlightId.value"
+          />
+        </section>
+        <section class="mobile-board-slide mobile-parked-slide" aria-label="Held and human tasks">
+          <div class="parked-lists mobile-parked-lists">
+            <button
+              v-if="repo.humanTasks.length"
+              type="button"
+              class="human-toggle"
+              @click="toggleHuman"
+            >
+              Human ({{ repo.humanTasks.length }})
+            </button>
+            <button
+              v-if="repo.heldTasks.length"
+              type="button"
+              class="held-toggle"
+              @click="toggleHeld"
+            >
+              Held ({{ repo.heldTasks.length }})
+            </button>
+            <button
+              v-if="repo.archivedTasks.length"
+              type="button"
+              class="archived-toggle"
+              @click="toggleArchived"
+            >
+              Archived ({{ repo.archivedTasks.length }})
+            </button>
+            <button
+              v-for="task in [...repo.humanTasks, ...repo.heldTasks, ...repo.archivedTasks]"
+              :key="task.id"
+              type="button"
+              class="mobile-parked-task"
+              @click="ui.openTask(task)"
+            >
+              #{{ task.id }} · {{ task.title }} <span>{{ task.status }}</span>
+            </button>
+          </div>
+        </section>
+      </div>
+      <footer class="mobile-column-nav">
+        <button type="button" :disabled="mobileColumnIndex === 0" @click="moveMobileColumn(-1)">
+          ‹</button
+        ><span>{{ mobileColumnIndex + 1 }} / {{ mobileColumns.length + 1 }}</span
+        ><button
+          type="button"
+          :disabled="mobileColumnIndex === mobileColumns.length"
+          @click="moveMobileColumn(1)"
+        >
+          ›
+        </button>
+      </footer>
+    </main>
+    <Teleport to="body">
+      <div
+        v-if="mobileFiltersOpen"
+        class="mobile-work-filter-layer"
+        data-overlay-layer="floating"
+        data-testid="mobile-filter-sheet"
+      >
+        <button
+          class="mobile-filter-scrim"
+          aria-label="Close filters"
+          @click="mobileFiltersOpen = false"
+        ></button>
+        <section
+          class="mobile-filter-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search and filters"
+        >
+          <header>
+            <h2>Search and filters</h2>
+            <button type="button" aria-label="Close filters" @click="mobileFiltersOpen = false">
+              <X />
+            </button>
+          </header>
+          <BoardQueueSearch
+            :model-value="queueFilters.query"
+            @update:model-value="setQueueSearch"
+          />
+          <div class="mobile-quick-filters">
+            <span>Priority</span>
+            <div>
+              <button
+                v-for="priority in ['p0', 'p1', 'p2', 'p3']"
+                :key="priority"
+                type="button"
+                :aria-pressed="queueFilters.priority === priority"
+                @click="
+                  setMobileFilter('priority', queueFilters.priority === priority ? '' : priority)
+                "
+              >
+                {{ priority.toUpperCase() }}
+              </button>
+            </div>
+            <label
+              >Area
+              <Select
+                :model-value="queueFilters.area"
+                @update:model-value="(value) => setMobileFilter('area', String(value))"
+                ><SelectTrigger aria-label="Filter by area"><SelectValue /></SelectTrigger
+                ><SelectContent position="popper"
+                  ><SelectViewport
+                    ><SelectItem value="any">Any area</SelectItem
+                    ><SelectItem v-for="area in mobileAreas" :key="area" :value="area">{{
+                      area
+                    }}</SelectItem></SelectViewport
+                  ></SelectContent
+                ></Select
+              ></label
+            >
+            <label
+              >Story
+              <Select
+                :model-value="queueFilters.story"
+                @update:model-value="(value) => setMobileFilter('story', String(value))"
+                ><SelectTrigger aria-label="Filter by story"><SelectValue /></SelectTrigger
+                ><SelectContent position="popper"
+                  ><SelectViewport
+                    ><SelectItem value="any">Any story</SelectItem
+                    ><SelectItem v-for="story in mobileStories" :key="story" :value="story">{{
+                      story
+                    }}</SelectItem></SelectViewport
+                  ></SelectContent
+                ></Select
+              ></label
+            >
+            <button
+              type="button"
+              :aria-pressed="queueFilters.mine"
+              @click="setMobileFilter('mine', !queueFilters.mine)"
+            >
+              Assigned to you
+            </button>
+          </div>
+          <Select
+            :model-value="boardQueueSort ? null : repo.sortOrder"
+            @update:model-value="(v) => setBoardSortOrder(v as SortOrder)"
+            ><SelectTrigger aria-label="Sort tasks"
+              ><SelectValue
+                :placeholder="
+                  boardQueueSort ? workQueueSortLabel(boardQueueSort) : undefined
+                " /></SelectTrigger
+            ><SelectContent position="popper"
+              ><SelectViewport
+                ><SelectItem
+                  v-for="o in BOARD_SORT_ORDER_OPTIONS"
+                  :key="o.value"
+                  :value="o.value"
+                  >{{ o.label }}</SelectItem
+                ></SelectViewport
+              ></SelectContent
+            ></Select
+          >
+          <div class="mobile-filter-toggles">
+            <button type="button" :aria-pressed="humanVisible" @click="toggleHumanVisible">
+              {{ humanVisible ? "Hide" : "Show" }} human tasks</button
+            ><button type="button" :aria-pressed="heldVisible" @click="toggleHeldVisible">
+              {{ heldVisible ? "Hide" : "Show" }} held tasks
+            </button>
+          </div>
+          <BoardQueueFilters
+            v-if="queueBarVisible"
+            :filters="queueFilters"
+            :sort="boardQueueSort"
+            :ignored="ignoredQueueFilters"
+            @clear="clearQueueFilters"
+          />
+          <Button
+            variant="outline"
+            :disabled="!mobileFiltersActive"
+            @click="
+              clearQueueFilters();
+              humanVisible = true;
+              heldVisible = true;
+            "
+            >Reset filters</Button
+          >
+          <Button variant="accent" @click="mobileFiltersOpen = false"
+            >Show {{ repo.total }} tasks</Button
+          >
+        </section>
+      </div>
+    </Teleport>
     <!-- #1137 review: a `?task=` link can point at a task that is still being
          fetched or is gone. The shared drawer only exists once `ui.active`
          resolves, so keep the old phone loading/not-found surface here rather
@@ -1105,6 +1458,245 @@ function openHeld(task: Task): void {
   height: 20px;
   color: var(--cyan);
   animation: mobile-detail-spin 1s linear infinite;
+}
+.mobile-board-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.mobile-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 2px 0 8px;
+}
+.mobile-column-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.mobile-column-label {
+  color: var(--txt);
+  font-size: 19px;
+  font-weight: 650;
+}
+.mobile-column-count {
+  color: var(--txt-faint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mobile-board-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mobile-board-actions :deep(button) {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.mobile-board-actions .mobile-add-task {
+  position: fixed;
+  right: 18px;
+  bottom: calc(78px + var(--safe-bot));
+  z-index: 60;
+  width: 54px;
+  height: 54px;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.mobile-board-actions .mobile-filter-active {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.mobile-column-position {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  height: 13px;
+  flex: none;
+}
+.mobile-column-position button {
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--border-strong, var(--txt-faint));
+  opacity: 0.45;
+}
+.mobile-column-position button.active {
+  width: 18px;
+  background: var(--cyan);
+  opacity: 1;
+}
+.mobile-board-track {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.mobile-board-track::-webkit-scrollbar {
+  display: none;
+}
+.mobile-board-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  min-height: 0;
+  height: 100%;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.mobile-board-slide :deep(.board-col) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 12px;
+}
+.mobile-board-slide :deep(.col-head) {
+  flex: none;
+}
+.mobile-board-slide :deep(.col-body) {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  touch-action: pan-y;
+}
+.mobile-column-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 34px;
+  flex: none;
+  color: var(--txt-faint);
+  font-size: 11px;
+}
+.mobile-column-nav button {
+  width: 36px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--txt);
+  font-size: 24px;
+}
+.mobile-column-nav button:disabled {
+  opacity: 0.25;
+}
+.mobile-work-filter-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+.mobile-filter-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: var(--overlay-bg);
+}
+.mobile-filter-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 86dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  background: var(--panel-solid, var(--panel));
+  box-shadow: var(--shadow-lg);
+}
+.mobile-filter-sheet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mobile-filter-sheet h2 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--txt);
+}
+.mobile-filter-sheet header button {
+  border: 0;
+  background: none;
+  color: var(--txt-faint);
+}
+.mobile-filter-sheet :deep(.board-queue-search) {
+  width: 100%;
+  max-width: none;
+}
+.mobile-filter-sheet :deep(.filter-bar) {
+  margin: 0;
+}
+.mobile-filter-toggles,
+.mobile-quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.mobile-filter-toggles button,
+.mobile-quick-filters button {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--txt-muted);
+  font: inherit;
+  font-size: 12px;
+}
+.mobile-quick-filters > span,
+.mobile-quick-filters label {
+  color: var(--txt-faint);
+  font-size: 12px;
+}
+.mobile-quick-filters > div {
+  display: flex;
+  gap: 5px;
+}
+.mobile-quick-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mobile-quick-filters :deep([data-select-trigger]) {
+  min-width: 120px;
+}
+.mobile-parked-lists {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 12px;
+}
+.mobile-parked-task {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--txt);
+  text-align: left;
+}
+.mobile-parked-task span {
+  color: var(--txt-faint);
 }
 @keyframes mobile-detail-spin {
   to {

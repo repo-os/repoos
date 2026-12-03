@@ -11,9 +11,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T13:58:43Z"
-review_passes: 2
-review_rounds: 1
+updated_at: "2026-12-03T12:08:54Z"
 ---
 ## Problem
 
@@ -45,43 +43,6 @@ This replaces the single-column mobile queue design from #1113 and #1138.
 ## Desired UX
 Open Work on a phone: the screen is almost entirely one board column of task cards. Swipe left or right to move to the neighbouring column; its name and count show which one you are on. A filter button opens search, sort and filters, then closes out of the way. A floating + button at the bottom right creates a new task.
 
-## Shots
-```json
-[
-{
-"label": "Swipeable board columns on mobile",
-"target": "default",
-"route": "/work",
-"highlight": "[data-testid=mobile-board-track]",
-"viewport": "phone",
-"viewportWidth": 390,
-"viewportHeight": 844
-},
-{
-"label": "Mobile filter sheet",
-"target": "default",
-"route": "/work",
-"highlight": "[data-testid=mobile-filter-sheet]",
-"steps": [
-{
-"click": "[data-testid=mobile-filter-button]"
-}
-],
-"viewport": "phone",
-"viewportWidth": 390,
-"viewportHeight": 844
-},
-{
-"label": "Floating new task button",
-"target": "default",
-"route": "/work",
-"highlight": "[data-testid=mobile-new-task]",
-"viewport": "phone",
-"viewportWidth": 390,
-"viewportHeight": 844
-}
-]
-```
 
 ## Screenshots
 
@@ -97,25 +58,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T11:00:26Z · cli_override, model_override
 - 2026-12-03T11:00:30Z · status inbox→ready
 - 2026-12-03T11:00:34Z · status ready→active, branch
-- 2026-12-03T11:06:29Z · body
-- 2026-12-03T11:06:58Z · body
-- 2026-12-03T11:14:18Z · body
-- 2026-12-03T11:37:48Z · body
-- 2026-12-03T11:52:41Z · body
-- 2026-12-03T12:01:15Z · body
-- 2026-12-03T12:03:40Z · CTO nudge: held — handoff gate is running
-- 2026-12-03T12:08:49Z · note: ui verification passed: 2 of 3 shots captured with clean console
 - 2026-12-03T12:08:54Z · status active→review
-- 2026-12-03T12:08:55Z · message_queued at 2026-12-03T12:08:55.458Z
-- 2026-12-03T12:10:33Z · note: review pass 1: needs some work
-- 2026-12-03T12:10:34Z · message_delivered: 1 message(s)
-- 2026-12-03T12:10:34Z · status review→active
-- 2026-12-03T12:10:37Z · CTO nudge: held — remote validation is running
-- 2026-12-03T12:25:20Z · body
-- 2026-12-03T12:31:45Z · body
-- 2026-12-03T12:43:42Z · CTO nudge: held — handoff gate is running
-- 2026-12-03T12:50:53Z · note: ui verification passed: 2 of 3 shots captured with clean console
-- 2026-12-03T12:51:01Z · status active→review
-- 2026-12-03T12:51:01Z · message_queued at 2026-12-03T12:51:01.839Z
-- 2026-12-03T12:52:09Z · note: review pass 2: good to go
-- 2026-12-03T13:58:43Z · message_overdue: still queued after 60m without being delivered

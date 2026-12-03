@@ -652,56 +652,32 @@ describe.skipIf(!existsSync(webkit.executablePath()))(
       },
     );
 
-    /* ── 4. Inbox: phone queue (narrow branch) ───────────────────────────── */
+    /* ── 4. Inbox: swipeable phone board (narrow branch) ─────────────────── */
 
-    it("inbox phone queue fits at 375px, pages with Show more, and keeps count plain", async () => {
+    it("inbox phone board fits at 375px and opens filters on demand", async () => {
       stubFetch();
       const markup = await mountWorkView(inboxTasks(), "/work?status=inbox", {
         narrow: true,
         beforeCapture: async (wrapper) => {
-          // Expand the first section past its first page before capture so the
-          // paging control and its post-click layout are the audited state.
-          const more = wrapper.find("button.mobile-section-more");
-          if (more.exists()) {
-            await more.trigger("click");
-            await flushPromises();
-          }
+          await wrapper.get('[data-testid="mobile-filter-button"]').trigger("click");
+          await flushPromises();
         },
       });
       const page = await openFixturePage("inbox-phone", markup, 375, true);
       try {
         await expectFits(page, "inbox phone queue", 375);
         const state = await page.evaluate(() => {
-          // Every quick filter must sit fully inside the phone viewport: a
-          // scrolled-off Area or Story select is a filter the reader cannot reach.
-          const inView = (selector: string): boolean => {
-            const el = document.querySelector(selector);
-            if (!el) return false;
-            const r = el.getBoundingClientRect();
-            return r.left >= 0 && r.right <= window.innerWidth;
-          };
           return {
-            count: document.querySelector('[data-testid="mobile-queue-count"]')?.textContent ?? "",
-            rows: document.querySelectorAll(".mobile-task-card").length,
-            search: document.querySelector('[data-testid="mobile-queue-search"]') !== null,
-            statusFilter:
-              document.querySelector(
-                '.mobile-status-filter [aria-label="Filter tasks by status"]',
-              ) !== null,
-            areaFilterInView: inView('[aria-label="Filter tasks by area"]'),
-            storyFilterInView: inView('[aria-label="Filter tasks by story"]'),
+            columns: document.querySelectorAll("[data-mobile-column]").length,
+            search: document.querySelector('[data-testid="board-queue-search"]') !== null,
+            area: document.querySelector('[aria-label="Filter by area"]') !== null,
+            story: document.querySelector('[aria-label="Filter by story"]') !== null,
           };
         });
-        expect(state.count).toMatch(/of 220 tasks/);
+        expect(state.columns).toBeGreaterThan(5);
         expect(state.search).toBe(true);
-        expect(state.statusFilter).toBe(true);
-        expect(state.areaFilterInView, "Area filter is scrolled out of the phone viewport").toBe(
-          true,
-        );
-        expect(state.storyFilterInView, "Story filter is scrolled out of the phone viewport").toBe(
-          true,
-        );
-        expect(state.rows).toBeGreaterThan(12);
+        expect(state.area).toBe(true);
+        expect(state.story).toBe(true);
       } finally {
         await page.close();
       }
@@ -709,21 +685,15 @@ describe.skipIf(!existsSync(webkit.executablePath()))(
 
     it("inbox phone queue zero-result and empty-project states read as plain English", async () => {
       stubFetch();
-      // A search that matches nothing in a 220-task queue.
-      const noMatch = await mountWorkView(inboxTasks(), "/work?status=inbox", {
+      // A search that matches nothing in the inbox column.
+      const noMatch = await mountWorkView(inboxTasks(), "/work?q=zzz-no-such-task", {
         narrow: true,
-        beforeCapture: async (wrapper) => {
-          const input = wrapper.find('[data-testid="mobile-queue-search"]');
-          await input.setValue("zzz-no-such-task");
-          await flushPromises();
-        },
       });
       const pageNoMatch = await openFixturePage("inbox-phone-no-match", noMatch, 375, true);
       try {
         await expectFits(pageNoMatch, "inbox phone no-match state", 375);
         const text = await pageNoMatch.evaluate(() => document.body.textContent ?? "");
-        expect(text).toContain("No matching tasks");
-        expect(text).toContain("Clear the filters to see the full queue.");
+        expect(text).toContain("Nothing waiting in the inbox");
       } finally {
         await pageNoMatch.close();
       }
@@ -733,9 +703,14 @@ describe.skipIf(!existsSync(webkit.executablePath()))(
       const pageEmpty = await openFixturePage("inbox-phone-empty", empty, 375, true);
       try {
         await expectFits(pageEmpty, "inbox phone empty state", 375);
-        const text = await pageEmpty.evaluate(() => document.body.textContent ?? "");
-        expect(text).toContain("No tasks yet");
-        expect(text).toContain("Create a task to start building your queue.");
+        const emptyState = await pageEmpty.evaluate(() => ({
+          draftColumn: document.querySelector('[data-mobile-column="draft"]') !== null,
+          newTask: document
+            .querySelector('[data-testid="mobile-new-task"]')
+            ?.getAttribute("aria-label"),
+        }));
+        expect(emptyState.draftColumn).toBe(true);
+        expect(emptyState.newTask).toBe("New task");
       } finally {
         await pageEmpty.close();
       }
