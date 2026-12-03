@@ -3,9 +3,6 @@ id: "1306"
 title: "macOS Hub: distinct app icon with a cluster of three hexagons (light and dark)"
 type: feature
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "engineer keeps crashing (3 in 30m): a human-set task override (codex + gpt-6-luna) is pinned, so RepoOS did not replace it. Review the crash detail and either fix the environment, change the override, or resume manually. If the conversation itself is poisoned (it repeats the same failure), reset it with `repoos start 1306 --fresh`."
 priority: p2
 area: general
 assigned_to: ai
@@ -14,7 +11,7 @@ branch: feat/macos-hub-distinct-app-icon-with-a-clust
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
-updated_at: "2026-12-03T08:49:50Z"
+updated_at: "2026-12-03T08:59:58Z"
 handoff_signal_retry_count: 2
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T08:49:00.636Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T08:49:26.719Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T08:49:50.723Z\",\"kind\":\"dev-error\"}]"
@@ -92,3 +89,4 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 - 2026-12-03T08:49:31Z · needs_input
 - 2026-12-03T08:49:50Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:38.946356Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
 - 2026-12-03T08:49:50Z · engineer crash recovery: surfaced instead of switching — a human-set task override (codex + gpt-6-luna) is pinned, so RepoOS did not replace it (3/3 crashes in 30m)
+- 2026-12-03T08:59:58Z · watchdog: restarting engineer after 10m with no live process
