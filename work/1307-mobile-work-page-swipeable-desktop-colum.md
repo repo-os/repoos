@@ -12,7 +12,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T15:04:54Z"
+updated_at: "2026-12-03T15:07:21Z"
 last_close_out_gate_ms: 200241
 last_close_out_gate_at: "2026-12-03T15:04:54.072Z"
 review_passes: 2
@@ -123,4 +123,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T12:52:09Z · note: review pass 2: good to go
 - 2026-12-03T13:58:43Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-03T15:04:54Z · close-out gate completed in 200s
-
+- 2026-12-03T15:07:21Z · status done→done, release:success
