@@ -3,6 +3,9 @@ id: "1306"
 title: "macOS Hub: distinct app icon with a cluster of three hexagons (light and dark)"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:00.211992Z ERROR codex_core::util: Custom tool call output is missing for call id: call_6eba39fb4ad341509f5bf79c580a6f8a)"
 priority: p2
 area: general
 assigned_to: ai
@@ -11,8 +14,10 @@ branch: feat/macos-hub-distinct-app-icon-with-a-clust
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
-updated_at: "2026-12-03T08:48:42Z"
+updated_at: "2026-12-03T08:49:00Z"
 handoff_signal_retry_count: 2
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T08:49:00.636Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -79,3 +84,5 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 - 2026-12-03T08:48:41Z · queued message undelivered for 15m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-03T08:48:42Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The current tree’s check finished with one test failure: `agent-review.test.ts` timed out in “persists partial output as incomplete when no verdict is present”; the other check steps passed. I’m rerunning that case alone to determine wheth… · stderr: 2026-12-03T08:32:03.584440Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out 2026-12-03T08:32:06.075683Z ERROR codex_core::util: Custom tool call output is missing for call id: call_6eba39fb4ad341509f5bf79c580a6f8a 2026-12-03T08:32:16.639517Z ERROR codex_core::util: Custom too…
 - 2026-12-03T08:48:42Z · message_delivered: 1 message(s)
+- 2026-12-03T08:49:00Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:00.211992Z ERROR codex_core::util: Custom tool call output is missing for call id: call_6eba39fb4ad341509f5bf79c580a6f8a)
+- 2026-12-03T08:49:00Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:00.211992Z ERROR codex_core::util: Custom tool call output is missing for call id: call_6eba39fb4ad341509f5bf79c580a6f8a)
