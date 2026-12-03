@@ -415,10 +415,9 @@ describe("mobile Work queue", () => {
     expect(wrapper.find(".integration-status-bar").exists()).toBe(true);
   });
 
-  // #1130: the mobile queue and the desktop board used to be painted on top of
-  // each other because `v-else` was chained to MobileTaskDetail rather than to
-  // the narrow layout. These widths are the phone sizes from the report.
-  it.each([360, 375, 390, 412])("renders exactly one queue at %spx", async (width) => {
+  // The same BoardColumn implementation is used on narrow screens, inside a
+  // horizontally snapped mobile track, and the desktop board stays unmounted.
+  it.each([360, 375, 390, 412])("renders the mobile columns at %spx", async (width) => {
     stubViewport(width, true);
     const repo = useRepoStore();
     repo.loading = false;
@@ -428,11 +427,36 @@ describe("mobile Work queue", () => {
 
     expect(wrapper.find("[data-testid='mobile-work-queue']").exists()).toBe(true);
     expect(wrapper.find(".work-page").exists()).toBe(false);
-    expect(wrapper.find(".desktop-board-column").exists()).toBe(false);
+    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(6);
     expect(wrapper.text()).not.toContain("Client board");
     // The integration bar belongs to Work, not to the desktop board: it stays
     // mounted (and floats clear of the tab bar) on a phone.
     expect(wrapper.find(".integration-status-bar").exists()).toBe(true);
+  });
+
+  it("keeps the parked slide in the mobile carousel bounds and indicators", async () => {
+    stubViewport(375, true);
+    const repo = useRepoStore();
+    repo.loading = false;
+    repo.tasks = [task("1307", "ready", null, { assignee: "human" })];
+    localStorage.removeItem("repoos.work.mobile-column");
+    const wrapper = mount(WorkView, { global: { stubs: workViewStubs() } });
+    await flushPromises();
+
+    const dots = wrapper.findAll(".mobile-column-position button");
+    expect(dots).toHaveLength(7);
+    expect(dots[0].attributes("aria-current")).toBe("step");
+    expect(dots[6].attributes("aria-label")).toBe("Parked, 1 tasks");
+
+    const track = wrapper.get("[data-testid='mobile-board-track']");
+    Object.defineProperty(track.element, "clientWidth", { configurable: true, value: 375 });
+    Object.defineProperty(track.element, "scrollLeft", { configurable: true, value: 6 * 375 });
+    await track.trigger("scroll");
+
+    expect(wrapper.get(".mobile-column-label").text()).toBe("Parked");
+    expect(wrapper.get(".mobile-column-count").text()).toBe("1");
+    expect(dots[6].attributes("aria-current")).toBe("step");
+    expect(wrapper.get(".mobile-column-nav").text()).toContain("7 / 7");
   });
 
   it("keeps the board composition at the 768px tablet breakpoint", async () => {
@@ -482,6 +506,6 @@ describe("mobile Work queue", () => {
     expect(useUiStore().active?.id).toBe("0042");
     expect(wrapper.find("[data-testid='mobile-work-queue']").isVisible()).toBe(false);
     expect(wrapper.find(".work-page").exists()).toBe(false);
-    expect(wrapper.find(".desktop-board-column").exists()).toBe(false);
+    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(6);
   });
 });

@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 200241
-last_close_out_gate_at: "2026-12-03T15:04:54.072Z"
 id: "1307"
 title: "Mobile Work page: swipeable desktop columns, filters behind a button, floating + for new task"
 type: feature
-status: review
+status: done
 priority: p1
 area: web
+merged_commit: 9a85b414ca828052dbabaa9c236d5a8017bf3c6e
 assigned_to: ai
 created_by: t@t
 branch: feat/mobile-work-page-swipeable-desktop-colum
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
 updated_at: "2026-12-03T15:04:54Z"
+last_close_out_gate_ms: 200241
+last_close_out_gate_at: "2026-12-03T15:04:54.072Z"
 review_passes: 2
 review_rounds: 1
 ---
