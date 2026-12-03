@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 455147
-last_close_out_gate_at: "2026-12-03T15:38:28.224Z"
 id: "1306"
 title: "macOS Hub: distinct app icon with a cluster of three hexagons (light and dark)"
 type: feature
-status: review
+status: done
 priority: p2
 area: general
+merged_commit: 07402aa0a471d14aa38bc0da6d9c123facfe4e3c
 assigned_to: ai
 created_by: t@t
 branch: feat/macos-hub-distinct-app-icon-with-a-clust
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
 updated_at: "2026-12-03T15:38:28Z"
+last_close_out_gate_ms: 455147
+last_close_out_gate_at: "2026-12-03T15:38:28.224Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 3

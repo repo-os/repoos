@@ -39,7 +39,6 @@ func drawIcon(size: Int, theme: Theme, edgeToEdge: Bool = false) -> NSImage {
   let outerRadius = iconSize * 9 / 30
   let inset = iconSize * 3 / 30
   let innerRadius = iconSize * 6 / 30
-  let svgScale = iconSize * 14 / 30
 
   let image = NSImage(size: NSSize(width: s, height: s))
   image.lockFocus()
@@ -93,16 +92,29 @@ func drawIcon(size: Int, theme: Theme, edgeToEdge: Bool = false) -> NSImage {
   theme.bg2.setFill()
   innerPath.fill()
 
+  // The marks use the task's 100×100 tile geometry, expressed in the
+  // inner tile's 80×80 coordinate space. Each 24-unit mark is scaled to 36.
   let svgData = """
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="\(svgScale)" height="\(svgScale)">
-    <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" fill="none" stroke="#\(theme.cyan.hexRGB)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M12 7v10M8 9.5v5M16 9.5v5" fill="none" stroke="#\(theme.violet.hexRGB)" stroke-width="1.5" stroke-linecap="round"/>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="\(innerRect.width)" height="\(innerRect.height)">
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(22 8) scale(1.5)">
+        <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" stroke="#\(theme.cyan.hexRGB)" stroke-width="2.2"/>
+        <path d="M12 7v10M8 9.5v5M16 9.5v5" stroke="#\(theme.violet.hexRGB)" stroke-width="1.7"/>
+      </g>
+      <g transform="translate(8 33) scale(1.5)">
+        <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" stroke="#\(theme.cyan.hexRGB)" stroke-width="2.2"/>
+        <path d="M12 7v10M8 9.5v5M16 9.5v5" stroke="#\(theme.violet.hexRGB)" stroke-width="1.7"/>
+      </g>
+      <g transform="translate(36 33) scale(1.5)">
+        <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" stroke="#\(theme.cyan.hexRGB)" stroke-width="2.2"/>
+        <path d="M12 7v10M8 9.5v5M16 9.5v5" stroke="#\(theme.violet.hexRGB)" stroke-width="1.7"/>
+      </g>
+    </g>
   </svg>
   """.data(using: .utf8)!
 
   if let rep = NSImage(data: svgData) {
-    let origin = NSPoint(x: outerRect.midX - svgScale / 2, y: outerRect.midY - svgScale / 2)
-    rep.draw(in: NSRect(x: origin.x, y: origin.y, width: svgScale, height: svgScale))
+    rep.draw(in: innerRect)
   }
 
   return image

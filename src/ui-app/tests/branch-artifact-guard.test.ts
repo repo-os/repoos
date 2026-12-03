@@ -106,6 +106,48 @@ describe("secret scan", () => {
     expect(secrets.length).toBe(0);
   });
 
+  it("does not treat a PNG IDAT raster as an unscannable embedded archive", () => {
+    const chunk = (type: string, data: Buffer) => {
+      const header = Buffer.alloc(8);
+      header.writeUInt32BE(data.length, 0);
+      header.write(type, 4, "ascii");
+      return Buffer.concat([header, data, Buffer.alloc(4)]);
+    };
+    const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(1024, 0);
+    ihdr.writeUInt32BE(1024, 4);
+    const png = Buffer.concat([
+      signature,
+      chunk("IHDR", ihdr),
+      chunk("IDAT", deflateSync(Buffer.alloc(4_300_000, 0))),
+      chunk("IEND", Buffer.alloc(0)),
+    ]);
+    const { incomplete } = scanBuffersForSecrets(png, "icon.png", 4_194_304);
+    expect(incomplete).toEqual([]);
+  });
+
+  it("scans decoded PNG IDAT data for secrets", () => {
+    const chunk = (type: string, data: Buffer) => {
+      const header = Buffer.alloc(8);
+      header.writeUInt32BE(data.length, 0);
+      header.write(type, 4, "ascii");
+      return Buffer.concat([header, data, Buffer.alloc(4)]);
+    };
+    const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(1, 0);
+    ihdr.writeUInt32BE(1, 4);
+    const png = Buffer.concat([
+      signature,
+      chunk("IHDR", ihdr),
+      chunk("IDAT", deflateSync(Buffer.from(fakeStripeTestSecret()))),
+      chunk("IEND", Buffer.alloc(0)),
+    ]);
+    const { secrets } = scanBuffersForSecrets(png, "icon.png", 4_194_304);
+    expect(secrets.some((hit) => hit.type === "stripe_secret")).toBe(true);
+  });
+
   it.skipIf(typeof zstdCompressSync !== "function")(
     "finds a fake Stripe key inside zstd (Node zlib)",
     () => {
