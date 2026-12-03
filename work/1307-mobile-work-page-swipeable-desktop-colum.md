@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T09:38:17Z"
+updated_at: "2026-12-03T09:38:24Z"
 ---
 ## Problem
 
@@ -41,6 +41,10 @@ This replaces the single-column mobile queue design from #1113 and #1138.
 - Only the UI named above; no other new UI.
 - Declare mobile-width `## Shots` for the columns, the open filter sheet and the + button.
 
+## Desired UX
+Open Work on a phone: the screen is almost entirely one board column of task cards. Swipe left or right to move to the neighbouring column; its name and count show which one you are on. A filter button opens search, sort and filters, then closes out of the way. A floating + button at the bottom right creates a new task.
+
+
 ## Screenshots
 
 ![c1e7af12-image](/api/tasks/1307/attachments/att_03124c1c-dd28-4514-88f3-c40639e91ac0.png)
@@ -50,3 +54,4 @@ This replaces the single-column mobile queue design from #1113 and #1138.
 - 2026-12-03T09:38:16Z · created · t@t
 - 2026-12-03T09:38:16Z · screenshots
 - 2026-12-03T09:38:17Z · needs_input
+- 2026-12-03T09:38:24Z · body: Desired UX (added)
