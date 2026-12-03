@@ -11,7 +11,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T11:00:34Z"
+updated_at: "2026-12-03T11:06:29Z"
 ---
 ## Problem
 
@@ -43,6 +43,34 @@ This replaces the single-column mobile queue design from #1113 and #1138.
 ## Desired UX
 Open Work on a phone: the screen is almost entirely one board column of task cards. Swipe left or right to move to the neighbouring column; its name and count show which one you are on. A filter button opens search, sort and filters, then closes out of the way. A floating + button at the bottom right creates a new task.
 
+## Shots
+```json
+[
+{
+  "label": "Swipeable board columns on mobile",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-testid=mobile-board-track]"
+},
+{
+  "label": "Mobile filter sheet",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-testid=mobile-filter-sheet]",
+  "steps": [
+    {
+      "click": "[data-testid=mobile-filter-button]"
+    }
+  ]
+},
+{
+  "label": "Floating new task button",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-testid=mobile-new-task]"
+}
+]
+```
 
 ## Screenshots
 
@@ -58,3 +86,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T11:00:26Z · cli_override, model_override
 - 2026-12-03T11:00:30Z · status inbox→ready
 - 2026-12-03T11:00:34Z · status ready→active, branch
+- 2026-12-03T11:06:29Z · body
