@@ -8,8 +8,10 @@ area: web
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T09:38:26Z"
+updated_at: "2026-12-03T11:00:26Z"
 ---
 ## Problem
 
@@ -53,3 +55,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T09:38:17Z · needs_input
 - 2026-12-03T09:38:24Z · body: Desired UX (added)
 - 2026-12-03T09:38:25Z · needs_input
+- 2026-12-03T11:00:26Z · cli_override, model_override
