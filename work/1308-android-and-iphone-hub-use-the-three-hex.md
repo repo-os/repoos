@@ -3,6 +3,9 @@ id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "engineer keeps crashing (3 in 30m): a human-set task override (codex + gpt-6-luna) is pinned, so RepoOS did not replace it. Review the crash detail and either fix the environment, change the override, or resume manually. If the conversation itself is poisoned (it repeats the same failure), reset it with `repoos start 1308 --fresh`."
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 25919d83
 priority: p2
@@ -13,10 +16,10 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-03T23:38:01Z"
+updated_at: "2026-12-03T23:38:24Z"
 handoff_signal_retry_count: 1
-dev_error_count: 2
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:24.586Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:57.050Z\",\"kind\":\"dev-error\"}]"
+dev_error_count: 3
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:24.586Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:57.050Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:38:24.785Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -61,3 +64,5 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T23:37:56Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:45.098274Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
 - 2026-12-03T23:37:57Z · engineer crash recovery: resuming codex + gpt-6-luna (2/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:45.098274Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
 - 2026-12-03T23:38:01Z · needs_input
+- 2026-12-03T23:38:24Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:38:09.645029Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
+- 2026-12-03T23:38:24Z · engineer crash recovery: surfaced instead of switching — a human-set task override (codex + gpt-6-luna) is pinned, so RepoOS did not replace it (3/3 crashes in 30m)
