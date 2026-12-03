@@ -3,6 +3,9 @@ id: "1306"
 title: "macOS Hub: distinct app icon with a cluster of three hexagons (light and dark)"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:14.964951Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)\"))))"
 priority: p2
 area: general
 assigned_to: ai
@@ -11,10 +14,10 @@ branch: feat/macos-hub-distinct-app-icon-with-a-clust
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
-updated_at: "2026-12-03T08:49:07Z"
+updated_at: "2026-12-03T08:49:26Z"
 handoff_signal_retry_count: 2
-dev_error_count: 1
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T08:49:00.636Z\",\"kind\":\"dev-error\"}]"
+dev_error_count: 2
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T08:49:00.636Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T08:49:26.719Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -84,3 +87,5 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 - 2026-12-03T08:49:00Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:00.211992Z ERROR codex_core::util: Custom tool call output is missing for call id: call_6eba39fb4ad341509f5bf79c580a6f8a)
 - 2026-12-03T08:49:00Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:00.211992Z ERROR codex_core::util: Custom tool call output is missing for call id: call_6eba39fb4ad341509f5bf79c580a6f8a)
 - 2026-12-03T08:49:07Z · needs_input
+- 2026-12-03T08:49:26Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:14.964951Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
+- 2026-12-03T08:49:26Z · engineer crash recovery: resuming codex + gpt-6-luna (2/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T08:49:14.964951Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
