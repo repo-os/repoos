@@ -13,7 +13,7 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-03T23:55:01Z"
+updated_at: "2026-12-03T23:59:25Z"
 handoff_signal_retry_count: 1
 dev_error_count: 3
 ---
@@ -64,3 +64,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T23:38:24Z · engineer crash recovery: surfaced instead of switching — a human-set task override (codex + gpt-6-luna) is pinned, so RepoOS did not replace it (3/3 crashes in 30m)
 - 2026-12-03T23:48:34Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-03T23:55:01Z · body
+- 2026-12-03T23:59:25Z · CTO nudge: held — handoff gate is running
