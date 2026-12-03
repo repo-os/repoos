@@ -1,0 +1,48 @@
+---
+id: "1307"
+title: "Mobile Work page: swipeable desktop columns, filters behind a button, floating + for new task"
+type: feature
+status: inbox
+priority: p1
+area: web
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-03T09:38:16Z"
+updated_at: "2026-12-03T09:38:16Z"
+---
+## Problem
+
+On a phone the Work page is not usable. Search, Show, sort, priority, area, story and toggle filters plus a large New task button fill the top of the screen, so only about two task cards are visible below (see screenshot). It also shows a single "Needs attention" list instead of the board columns people know from desktop.
+
+This replaces the single-column mobile queue design from #1113 and #1138.
+
+## Acceptance criteria
+
+- On phone widths the Work page shows the same columns as the desktop board, in the same order, one column at a time; the user swipes left and right to move between columns.
+- The current column's name and task count stay visible, and it is clear that more columns exist on either side.
+- Each column scrolls vertically on its own and uses most of the screen height between the app header and the bottom tabs.
+- Search, sort and all current filters are hidden behind one filter button and take no vertical space when closed. The button shows when any filter is active, and Reset still works.
+- New task is a floating round + button at the bottom right, above the bottom tabs, like the one in the Tiao app. It never hides the last card permanently (the column has enough bottom clearance).
+- Nothing reachable today becomes unreachable on a phone, including held and human tasks and tasks that need the user.
+- Swiping between columns does not conflict with vertical scrolling or opening a task, and returning from a task keeps the same column and scroll position.
+- Desktop layout is unchanged.
+- Works at 375 px width in light and dark themes.
+
+## Notes for AI
+
+- Relevant code: `src/ui-app/src/views/WorkView.vue`, `src/ui-app/src/components/MobileWorkQueue.vue`, `BoardColumn.vue`, `BoardQueueFilters.vue`, `BoardQueueSearch.vue`. Prefer reusing the desktop column component over a second implementation.
+- Related: #0303 (ready) describes a touch-first mobile Work queue; check it for overlap and say in the handoff if it is now obsolete. Do not change its status.
+- Default column on open: the first column with something that needs the user, otherwise Active. Remember the last column the user chose.
+- Follow the overlay rules in AGENTS.md (Teleport to body, `data-overlay-layer`) for the filter sheet; no native selects.
+- Only the UI named above; no other new UI.
+- Declare mobile-width `## Shots` for the columns, the open filter sheet and the + button.
+
+## Screenshots
+
+![c1e7af12-image](/api/tasks/1307/attachments/att_03124c1c-dd28-4514-88f3-c40639e91ac0.png)
+
+## Activity
+
+- 2026-12-03T09:38:16Z · created · t@t
+- 2026-12-03T09:38:16Z · screenshots
