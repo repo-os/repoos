@@ -11,7 +11,7 @@ branch: feat/mobile-work-page-swipeable-desktop-colum
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T11:06:29Z"
+updated_at: "2026-12-03T11:06:58Z"
 ---
 ## Problem
 
@@ -87,3 +87,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T11:00:30Z · status inbox→ready
 - 2026-12-03T11:00:34Z · status ready→active, branch
 - 2026-12-03T11:06:29Z · body
+- 2026-12-03T11:06:58Z · body
