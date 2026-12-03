@@ -110,10 +110,7 @@ function syncMobileColumn(): void {
   }
 }
 function moveMobileColumn(delta: number): void {
-  const next = Math.max(
-    0,
-    Math.min(mobileColumns.value.length, mobileColumnIndex.value + delta),
-  );
+  const next = Math.max(0, Math.min(mobileColumns.value.length, mobileColumnIndex.value + delta));
   mobileBoard.value?.scrollTo({
     left: next * (mobileBoard.value?.clientWidth ?? 0),
     behavior: "smooth",
