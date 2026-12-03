@@ -415,10 +415,9 @@ describe("mobile Work queue", () => {
     expect(wrapper.find(".integration-status-bar").exists()).toBe(true);
   });
 
-  // #1130: the mobile queue and the desktop board used to be painted on top of
-  // each other because `v-else` was chained to MobileTaskDetail rather than to
-  // the narrow layout. These widths are the phone sizes from the report.
-  it.each([360, 375, 390, 412])("renders exactly one queue at %spx", async (width) => {
+  // The same BoardColumn implementation is used on narrow screens, inside a
+  // horizontally snapped mobile track, and the desktop board stays unmounted.
+  it.each([360, 375, 390, 412])("renders the mobile columns at %spx", async (width) => {
     stubViewport(width, true);
     const repo = useRepoStore();
     repo.loading = false;
@@ -428,7 +427,7 @@ describe("mobile Work queue", () => {
 
     expect(wrapper.find("[data-testid='mobile-work-queue']").exists()).toBe(true);
     expect(wrapper.find(".work-page").exists()).toBe(false);
-    expect(wrapper.find(".desktop-board-column").exists()).toBe(false);
+    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(7);
     expect(wrapper.text()).not.toContain("Client board");
     // The integration bar belongs to Work, not to the desktop board: it stays
     // mounted (and floats clear of the tab bar) on a phone.
@@ -482,6 +481,7 @@ describe("mobile Work queue", () => {
     expect(useUiStore().active?.id).toBe("0042");
     expect(wrapper.find("[data-testid='mobile-work-queue']").isVisible()).toBe(false);
     expect(wrapper.find(".work-page").exists()).toBe(false);
-    expect(wrapper.find(".desktop-board-column").exists()).toBe(false);
+    expect(wrapper.findAll(".desktop-board-column")).toHaveLength(7);
+    expect(wrapper.find(".desktop-board-column").isVisible()).toBe(false);
   });
 });
