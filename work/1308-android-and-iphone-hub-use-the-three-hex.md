@@ -1,9 +1,11 @@
 ---
-handoff_signal_retry_count: 1
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:12.877930Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)\"))))"
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 25919d83
 priority: p2
@@ -14,7 +16,10 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-03T23:31:56Z"
+updated_at: "2026-12-03T23:37:24Z"
+handoff_signal_retry_count: 1
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-03T23:37:24.586Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -53,4 +58,5 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T21:13:20Z · status ready→active, branch
 - 2026-12-03T23:29:07Z · body
 - 2026-12-03T23:31:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: Implemented the mobile icon generator in [generate-app-icons.swift](/Users/nick/code/nick/repoos-worktrees/feat/android-and-iphone-hub-use-the-three-hex/mobile/scripts/generate-app-icons.swift), regenerated Android and iPhone icons, and do… · stderr: Reading additional input from stdin... 2026-12-03T21:16:40.697212Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/android-and-iphone-hub-use-the-three-hex/mobile/README.md: ## Build Build the shell and sync it into th…
-
+- 2026-12-03T23:37:24Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:12.877930Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
+- 2026-12-03T23:37:24Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-03T23:37:12.877930Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
