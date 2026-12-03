@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
@@ -52,3 +53,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T21:13:20Z · status ready→active, branch
 - 2026-12-03T23:29:07Z · body
 - 2026-12-03T23:31:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: Implemented the mobile icon generator in [generate-app-icons.swift](/Users/nick/code/nick/repoos-worktrees/feat/android-and-iphone-hub-use-the-three-hex/mobile/scripts/generate-app-icons.swift), regenerated Android and iPhone icons, and do… · stderr: Reading additional input from stdin... 2026-12-03T21:16:40.697212Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/android-and-iphone-hub-use-the-three-hex/mobile/README.md: ## Build Build the shell and sync it into th…
+
