@@ -122,9 +122,13 @@ export async function measureFilters(
     await page.goto(`${FIXTURE_ORIGIN}/work`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(CARD_PAINTED, null, { timeout: 120_000, polling: "raf" });
     if (opts.width < 480) {
-      // Phone: the queue search filters the list as the user types.
+      // Phone: search lives in the filter sheet (#1307) and filters as the user types.
+      await page.click('[data-testid="mobile-filter-button"]');
+      await page.waitForSelector('[data-testid="mobile-filter-sheet"] input[type="search"]');
       const r = await timeInput(page, "phone search: type a title fragment", () => {
-        const input = document.querySelector<HTMLInputElement>('input[type="search"]')!;
+        const input = document.querySelector<HTMLInputElement>(
+          '[data-testid="mobile-filter-sheet"] input[type="search"]',
+        )!;
         const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
         setValue.call(input, "handoff");
         input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -151,79 +155,6 @@ export async function measureFilters(
     await context.close();
   }
   return out;
-}
-
-export interface PhoneDoneTiming {
-  width: number;
-  /** Done tasks in the fixture, for scale. */
-  doneTasks: number;
-  /** "Show more" presses needed to reach the end of the Done list. */
-  pages: number;
-  /** Median time from a "Show more" press to the next painted frame. */
-  medianPageMs: number;
-  /** Slowest "Show more" press to the next painted frame. */
-  maxPageMs: number;
-  /** Longest gap between animation frames while scrolling the list. */
-  maxFrameGapMs: number;
-  /** Cards mounted once the whole Done list has been paged in. */
-  mountedCards: number;
-}
-
-/** Phone: the Done list is behind `?status=done` and pages in 12 cards per
- *  "Show more" press. Measures each press and the frame gaps while scrolling. */
-export async function measurePhoneDone(
-  browser: Browser,
-  opts: MeasureOptions,
-): Promise<PhoneDoneTiming> {
-  const { context, page } = await newBoardPage(browser, opts.width, opts.board, opts.distDir);
-  try {
-    await page.goto(`${FIXTURE_ORIGIN}/work?status=done`, { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(CARD_PAINTED, null, { timeout: 120_000, polling: "raf" });
-    return await page
-      .evaluate(async () => {
-        const nextPaint = () =>
-          new Promise<void>((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-          );
-        const frame = () =>
-          new Promise<number>((resolve) => requestAnimationFrame((t) => resolve(t)));
-        const showMore = () =>
-          [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) =>
-            /^Show \d+ more$/.test(b.textContent?.trim() ?? ""),
-          );
-        const pageMs: number[] = [];
-        let last = await frame();
-        let maxGap = 0;
-        for (let i = 0; i < 200; i++) {
-          // Scroll a screen between presses so the frame-gap sample covers real scrolling.
-          for (let s = 0; s < 4; s++) {
-            window.scrollBy(0, 300);
-            const t = await frame();
-            maxGap = Math.max(maxGap, t - last);
-            last = t;
-          }
-          const button = showMore();
-          if (!button) break;
-          const t0 = performance.now();
-          button.click();
-          await nextPaint();
-          pageMs.push(performance.now() - t0);
-        }
-        const sorted = [...pageMs].sort((a, b) => a - b);
-        return {
-          width: window.innerWidth,
-          doneTasks: 0,
-          pages: pageMs.length,
-          medianPageMs: sorted[Math.floor(sorted.length / 2)] ?? 0,
-          maxPageMs: sorted[sorted.length - 1] ?? 0,
-          maxFrameGapMs: maxGap,
-          mountedCards: document.querySelectorAll("[data-task-id]").length,
-        };
-      })
-      .then((r) => ({ ...r, doneTasks: opts.board.counts.done }));
-  } finally {
-    await context.close();
-  }
 }
 
 export async function measureDoneScroll(
@@ -318,12 +249,10 @@ export async function measureDoneScroll(
 export async function measureWidth(browser: Browser, opts: MeasureOptions) {
   const open = await measureOpen(browser, opts);
   const filters = await measureFilters(browser, opts);
-  // Phone has the Done status list; tablet and desktop have the Done column.
-  const phone = opts.width < 480;
-  const phoneDone = phone ? await measurePhoneDone(browser, opts) : null;
-  const doneColumn = phone ? null : await measureDoneScroll(browser, opts);
+  // Every width renders the same windowed Done column; a phone swipes to it (#1307).
+  const doneColumn = await measureDoneScroll(browser, opts);
   const idle = await measureIdle(browser, { ...opts, seconds: 4 });
-  return { open, filters, phoneDone, doneColumn, idle };
+  return { open, filters, doneColumn, idle };
 }
 
 export interface IdleTiming {
