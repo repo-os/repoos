@@ -3,16 +3,13 @@ id: "1307"
 title: "Mobile Work page: swipeable desktop columns, filters behind a button, floating + for new task"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Desired UX"
 priority: p1
 area: web
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-03T09:38:16Z"
-updated_at: "2026-12-03T09:38:24Z"
+updated_at: "2026-12-03T09:38:25Z"
 ---
 ## Problem
 
@@ -55,3 +52,4 @@ Open Work on a phone: the screen is almost entirely one board column of task car
 - 2026-12-03T09:38:16Z · screenshots
 - 2026-12-03T09:38:17Z · needs_input
 - 2026-12-03T09:38:24Z · body: Desired UX (added)
+- 2026-12-03T09:38:25Z · needs_input
