@@ -2,7 +2,7 @@
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
-status: active
+status: review
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 25919d83
 priority: p2
@@ -13,7 +13,7 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-03T23:59:25Z"
+updated_at: "2026-12-03T23:59:45Z"
 handoff_signal_retry_count: 1
 dev_error_count: 3
 ---
@@ -65,3 +65,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-03T23:48:34Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-03T23:55:01Z · body
 - 2026-12-03T23:59:25Z · CTO nudge: held — handoff gate is running
+- 2026-12-03T23:59:45Z · status active→review
