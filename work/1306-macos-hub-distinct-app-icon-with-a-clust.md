@@ -11,7 +11,7 @@ branch: feat/macos-hub-distinct-app-icon-with-a-clust
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
-updated_at: "2026-12-03T07:20:10Z"
+updated_at: "2026-12-03T07:27:04Z"
 ---
 ## Problem
 
@@ -44,3 +44,4 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 - 2026-12-03T07:20:04Z · cli_override, model_override
 - 2026-12-03T07:20:08Z · status inbox→ready
 - 2026-12-03T07:20:10Z · status ready→active, branch
+- 2026-12-03T07:27:04Z · message_queued at 2026-12-03T07:27:04.549Z
