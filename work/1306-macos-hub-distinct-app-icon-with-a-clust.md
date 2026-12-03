@@ -11,7 +11,7 @@ branch: feat/macos-hub-distinct-app-icon-with-a-clust
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T07:18:53Z"
-updated_at: "2026-12-03T13:58:44Z"
+updated_at: "2026-12-03T14:01:47Z"
 handoff_signal_retry_count: 2
 dev_error_count: 3
 ---
@@ -143,3 +143,4 @@ Nick compared mockups and chose "cluster of three": three hexagon marks in a hon
 - 2026-12-03T13:55:30Z · message_delivered: 1 message(s)
 - 2026-12-03T13:58:44Z · message_queued at 2026-12-03T13:58:44.236Z
 - 2026-12-03T13:58:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-03T14:01:47Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
