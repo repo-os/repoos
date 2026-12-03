@@ -1,3 +1,14 @@
+---
+id: summary
+title: summary
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: ""
+---
 ## TL;DR
 
 The macOS RepoOS Hub can now import RepoOS projects registered on other machines in the signed-in Tailscale tailnet, not just servers listening on the local Mac. The Add server sheet asks one already-saved server for `GET /api/servers/tailnet` (the same endpoint Android uses), lists peer projects with name, host and URL, marks saved and stopped entries, groups unreachable peers separately, and adds only the rows the user picks through the existing reachability check. The shared collector was extended so cleanly stopped installed services still appear as registered-but-not-running. Review passed on the first recorded pass (`good to go`), and close-out released successfully as commit `eca774b6049e1acd11862297a1c22d2804f61f2e`. Known limitation: path-prefixed Tailscale Serve URLs are shown but cannot be added, because the Hub's server model is origin-only.
@@ -24,10 +35,10 @@ Final verdict: review pass 1 `good to go` (state `ok`), close-out gate completed
 - **Wall clock, created to done:** 2026-11-30T19:38:14Z → 2026-12-01T00:27:01Z = 4h 48m 47s.
 - **Close-out gate:** 1209s (completed 2026-12-01T00:25:16Z).
 - **Agents and models by role:**
-  - Engineer: `gpt-6.1-terra` (codex). Two engineer session rows are recorded with the same start (2026-11-30T19:52:21.014Z) but different elapsed times (1699s and 3235s); whether these are separate sessions or duplicate accounting is not recorded.
-  - Reviewer: `composer-2.5` (cursor), 129s.
-  - Routing: Model router (jev), model `unknown`, 0s.
-  - PM: `grok-4.7-low`, 193s, finished; and `opencode-go/deepseek-v4.1-flash`, 180s, errored (timed out after 180s).
+- Engineer: `gpt-6.1-terra` (codex). Two engineer session rows are recorded with the same start (2026-11-30T19:52:21.014Z) but different elapsed times (1699s and 3235s); whether these are separate sessions or duplicate accounting is not recorded.
+- Reviewer: `composer-2.5` (cursor), 129s.
+- Routing: Model router (jev), model `unknown`, 0s.
+- PM: `grok-4.7-low`, 193s, finished; and `opencode-go/deepseek-v4.1-flash`, 180s, errored (timed out after 180s).
 - **Restarts/swaps:** 3 watchdog auto-resumes (1/3, 2/3, 3/3), 1 CTO `restart-stalled-agent (fresh)`, 1 CTO nudge (held while the handoff gate ran), plus PM CLI and model overrides.
 - **Tokens:** 44,182,797 and 51,320,041 recorded on the two engineer session rows. A combined total is not recorded.
 - **Cost:** not recorded for any role.
