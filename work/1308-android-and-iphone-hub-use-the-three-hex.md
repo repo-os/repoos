@@ -13,7 +13,7 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-04T02:18:31Z"
+updated_at: "2026-12-04T02:18:32Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -74,3 +74,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-04T00:01:18Z · message_delivered: 1 message(s)
 - 2026-12-04T00:01:18Z · status review→active
 - 2026-12-04T02:18:31Z · status active→review
+- 2026-12-04T02:18:32Z · message_queued at 2026-12-04T02:18:32.004Z
