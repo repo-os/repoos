@@ -1,5 +1,6 @@
 #!/usr/bin/env swift
 import AppKit
+import ImageIO
 
 // Match the packaged macOS Hub AppIcon (#1306), which uses its light palette.
 let cyan = NSColor(hex: 0x0678B3)
@@ -99,18 +100,45 @@ func icon(size: Int, insetFraction: CGFloat = 0, opaque: Bool = false) -> NSImag
   return image
 }
 
-func writePNG(_ image: NSImage, size: Int, to url: URL) throws {
+func writePNG(_ image: NSImage, size: Int, opaque: Bool = false, to url: URL) throws {
   guard let rep = NSBitmapImageRep(
     bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size,
     bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
     colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
-  ), let context = NSGraphicsContext(bitmapImageRep: rep) else {
+  ) else {
     throw NSError(domain: "generate-mobile-icons", code: 1)
+  }
+  guard let context = NSGraphicsContext(bitmapImageRep: rep) else {
+    throw NSError(domain: "generate-mobile-icons", code: 2)
   }
   NSGraphicsContext.saveGraphicsState()
   NSGraphicsContext.current = context
   image.draw(in: NSRect(x: 0, y: 0, width: size, height: size))
   NSGraphicsContext.restoreGraphicsState()
+  if opaque {
+    guard let source = rep.cgImage,
+      let provider = source.dataProvider,
+      let rgbImage = CGImage(
+        width: source.width,
+        height: source.height,
+        bitsPerComponent: source.bitsPerComponent,
+        bitsPerPixel: source.bitsPerPixel,
+        bytesPerRow: source.bytesPerRow,
+        space: source.colorSpace ?? CGColorSpaceCreateDeviceRGB(),
+        bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+        provider: provider,
+        decode: nil,
+        shouldInterpolate: true,
+        intent: .defaultIntent
+      ), let destination = CGImageDestinationCreateWithURL(url as CFURL, "public.png" as CFString, 1, nil) else {
+      throw NSError(domain: "generate-mobile-icons", code: 3)
+    }
+    CGImageDestinationAddImage(destination, rgbImage, nil)
+    guard CGImageDestinationFinalize(destination) else {
+      throw NSError(domain: "generate-mobile-icons", code: 4)
+    }
+    return
+  }
   let data = rep.representation(using: .png, properties: [:])!
   try data.write(to: url)
 }
@@ -132,7 +160,7 @@ for (density, pixels, adaptivePixels) in [
 }
 
 let iosDir = root.appendingPathComponent("ios/App/App/Assets.xcassets/AppIcon.appiconset")
-try writePNG(icon(size: 1024, opaque: true), size: 1024, to: iosDir.appendingPathComponent("AppIcon-512@2x.png"))
+try writePNG(icon(size: 1024, opaque: true), size: 1024, opaque: true, to: iosDir.appendingPathComponent("AppIcon-512@2x.png"))
 let devIcon = root.appendingPathComponent("resources/icon.png")
-try writePNG(icon(size: 1024, opaque: true), size: 1024, to: devIcon)
+try writePNG(icon(size: 1024, opaque: true), size: 1024, opaque: true, to: devIcon)
 fputs("Generated Android launcher densities, iOS AppIcon, and mobile dev icon.\n", stderr)
