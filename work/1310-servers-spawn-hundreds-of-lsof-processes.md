@@ -11,7 +11,7 @@ branch: feat/servers-spawn-hundreds-of-lsof-processes
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:23Z"
-updated_at: "2026-12-06T14:58:51Z"
+updated_at: "2026-12-06T14:59:43Z"
 ---
 ## Problem
 
@@ -49,3 +49,4 @@ Idle servers cost almost nothing. Running seven servers on one Mac keeps the Mac
 - 2026-12-06T14:58:50Z · status active→review
 - 2026-12-06T14:58:50Z · message_queued at 2026-12-06T14:58:50.963Z
 - 2026-12-06T14:58:51Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-06T14:59:43Z · note: review pass 1: needs some work
