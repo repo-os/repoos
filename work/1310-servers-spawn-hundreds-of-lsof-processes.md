@@ -2,7 +2,7 @@
 id: "1310"
 title: Servers spawn hundreds of lsof processes and overload the Mac (load above 110)
 type: bug
-status: inbox
+status: ready
 priority: p0
 area: server
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:23Z"
-updated_at: "2026-12-06T14:42:27Z"
+updated_at: "2026-12-06T14:42:30Z"
 ---
 ## Problem
 
@@ -43,3 +43,4 @@ Idle servers cost almost nothing. Running seven servers on one Mac keeps the Mac
 
 - 2026-12-06T14:09:23Z · created · t@t
 - 2026-12-06T14:42:27Z · cli_override, model_override
+- 2026-12-06T14:42:30Z · status inbox→ready
