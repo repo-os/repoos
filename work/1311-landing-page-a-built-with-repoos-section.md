@@ -7,6 +7,9 @@ needs_input: true
 questions: ["\"For each app (divot", Tiao, neung, Laisen, JaiNotes), please provide or approve a one-line description and the public URL to link, if one exists. For any app without a public link, "confirm it should appear without a link. The RepoOS repo supports only that Divot is a macOS menu bar app; please confirm whether that wording is acceptable.\""]
 needs_input_reason: watchdog-stuck
 needs_input_detail: "3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1311 --fresh`."
+debug_tldr: "Engineer keeps ending turns without a handoff after 3 resumes — review the transcript, then reset with repoos start 1311 --fresh."
+debug_tldr_at: "2026-12-06T16:17:24Z"
+debug_tldr_key: "watchdog-stuck|3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1311 --fresh`."
 priority: p3
 area: landing
 assigned_to: ai
@@ -15,7 +18,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T16:17:15Z"
+updated_at: "2026-12-06T16:17:24Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
