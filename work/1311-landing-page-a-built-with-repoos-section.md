@@ -3,13 +3,7 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-needs_input: true
 questions: ["\"For each app (divot", Tiao, neung, Laisen, JaiNotes), please provide or approve a one-line description and the public URL to link, if one exists. For any app without a public link, "confirm it should appear without a link. The RepoOS repo supports only that Divot is a macOS menu bar app; please confirm whether that wording is acceptable.\""]
-needs_input_reason: watchdog-stuck
-needs_input_detail: "3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1311 --fresh`."
-debug_tldr: "Engineer keeps ending turns without a handoff after 3 resumes — review the transcript, then reset with repoos start 1311 --fresh."
-debug_tldr_at: "2026-12-06T16:17:24Z"
-debug_tldr_key: "watchdog-stuck|3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1311 --fresh`."
 priority: p3
 area: landing
 assigned_to: ai
@@ -18,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T16:17:24Z"
+updated_at: "2026-12-06T16:27:30Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -73,3 +67,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T16:11:30Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
 - 2026-12-06T16:12:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I can’t complete the section without source-approved descriptions and public-link decisions for all five apps. Please provide a one-line description and public URL—or “no public link”—for divot, Tiao, neung, Laisen, and JaiNotes. Alternati… · stderr: Reading additional input from stdin... 2026-12-06T16:12:01.065114Z ERROR codex_core::tools::router: error=failed to parse function arguments: unknown field `question`, expected `title` or `options` at line 1 column 158
 - 2026-12-06T16:17:15Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
+- 2026-12-06T16:27:30Z · watchdog: restarting engineer after 10m with no live process
