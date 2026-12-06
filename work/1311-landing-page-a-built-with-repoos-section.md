@@ -4,7 +4,7 @@ title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen
 type: feature
 status: active
 needs_input: true
-questions: ["Please provide or approve a one-line description for each project and its public URL, if any. For projects without a public link, confirm there should be no link. Projects: divot, Tiao, neung, Laisen, JaiNotes. Divot is documented here only as a macOS menu bar app; please confirm that wording and provide a public URL if one exists."]
+questions: ["\"Please provide or approve a one-line description for each project and its public URL", if any. For projects without a public link, "confirm there should be no link. Projects: divot", Tiao, neung, Laisen, "JaiNotes. Divot is documented here only as a macOS menu bar app; please confirm that wording and provide a public URL if one exists.\""]
 priority: p3
 area: landing
 assigned_to: ai
@@ -13,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T15:18:57Z"
+updated_at: "2026-12-06T15:19:07Z"
 ---
 ## Problem
 
@@ -51,3 +51,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T15:08:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is now marked **needs input**, with a request for source-approved descriptions and public-link decisions for all five apps. The only description supported by this repo is that divot is a macOS menu bar app; its public link is st… · stderr: Reading additional input from stdin... 2026-12-06T15:07:33.381223Z ERROR codex_core::tools::router: error=failed to parse function arguments: unknown field `question`, expected `title` or `options` at line 1 column 190
 - 2026-12-06T15:18:12Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T15:18:57Z · needs_input, questions
+- 2026-12-06T15:19:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: #1311 is marked **needs input**. I asked Nick to approve a one-line description for each app and provide its public link, if any. The available repo evidence supports only that Divot is a macOS menu bar app; I couldn’t verify approved desc… · stderr: Reading additional input from stdin...
