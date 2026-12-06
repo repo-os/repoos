@@ -3,7 +3,6 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-needs_input: true
 questions: ["\"For each of divot", Tiao, neung, Laisen, and JaiNotes, please provide or approve a one-line public description and the public URL, "or say ‘no public link’. This copy must come from the app’s own repo or from you.\""]
 priority: p3
 area: landing
@@ -13,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T20:19:10Z"
+updated_at: "2026-12-06T20:29:17Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -128,3 +127,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T20:18:02Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T20:19:03Z · needs_input, questions
 - 2026-12-06T20:19:10Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I couldn’t implement the section without inventing descriptions or links. I found no first-party details for the five apps in this worktree or in the related showcase task. I marked task #1311 as **needs input** and requested an approved o… · stderr: Reading additional input from stdin...
+- 2026-12-06T20:29:17Z · watchdog: restarting engineer after 10m with no live process
