@@ -3,7 +3,8 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-questions: ["\"Please provide or approve the source-backed one-line description and public URL (or confirm no public link) for each app: divot", Tiao, neung, Laisen, "and JaiNotes. The RepoOS repo only supports describing divot as a native macOS menu bar app; I could not verify the other details from the available sources.\""]
+needs_input: true
+questions: ["For each of divot, Tiao, neung, Laisen, and JaiNotes, please provide or approve a one-line description and a public URL, or explicitly say there is no public link. For divot, is ‘macOS menu bar app’ approved wording?"]
 priority: p3
 area: landing
 assigned_to: ai
@@ -12,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T20:48:02Z"
+updated_at: "2026-12-06T20:49:00Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -133,3 +134,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T20:37:49Z · needs_input, questions
 - 2026-12-06T20:37:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is marked **needs input**. I couldn’t verify source-approved descriptions and public-link choices for all five apps, so I didn’t add unsupported cards or change the landing page. I asked Nick to provide or approve a one-line des… · stderr: Reading additional input from stdin...
 - 2026-12-06T20:48:02Z · watchdog: restarting engineer after 10m with no live process
+- 2026-12-06T20:49:00Z · needs_input, questions
