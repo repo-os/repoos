@@ -5,11 +5,13 @@ type: bug
 status: inbox
 priority: p0
 area: server
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:23Z"
-updated_at: "2026-12-06T14:09:23Z"
+updated_at: "2026-12-06T14:42:27Z"
 ---
 ## Problem
 
@@ -40,3 +42,4 @@ Idle servers cost almost nothing. Running seven servers on one Mac keeps the Mac
 ## Activity
 
 - 2026-12-06T14:09:23Z · created · t@t
+- 2026-12-06T14:42:27Z · cli_override, model_override
