@@ -4,7 +4,7 @@ title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen
 type: feature
 status: active
 needs_input: true
-questions: ["Please provide the source-approved one-line description and public URL (or confirm no public link) for each of divot, Tiao, neung, Laisen, and JaiNotes. You may provide exact copy directly or point me to each app's own repository. The RepoOS repo supports describing divot as a macOS menu bar app, but does not establish a public link."]
+questions: ["\"Please provide the source-approved one-line description and public URL (or confirm no public link) for each of divot", Tiao, neung, Laisen, and JaiNotes. You may provide exact copy directly or point me to each app's own repository. The RepoOS repo supports describing divot as a macOS menu bar app, "but does not establish a public link.\""]
 priority: p3
 area: landing
 assigned_to: ai
@@ -13,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T15:07:58Z"
+updated_at: "2026-12-06T15:08:06Z"
 ---
 ## Problem
 
@@ -48,3 +48,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T14:56:42Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is marked **needs input**. I couldn’t find source-approved descriptions and links for the five apps; using similarly named search results would risk attributing unrelated products to Nick. No landing-page code was changed. The t… · stderr: Reading additional input from stdin...
 - 2026-12-06T15:06:42Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T15:07:58Z · needs_input, questions
+- 2026-12-06T15:08:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is now marked **needs input**, with a request for source-approved descriptions and public-link decisions for all five apps. The only description supported by this repo is that divot is a macOS menu bar app; its public link is st… · stderr: Reading additional input from stdin... 2026-12-06T15:07:33.381223Z ERROR codex_core::tools::router: error=failed to parse function arguments: unknown field `question`, expected `title` or `options` at line 1 column 190
