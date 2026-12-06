@@ -3,7 +3,8 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-questions: ["\"Please provide or approve one-line descriptions for divot", Tiao, neung, Laisen and JaiNotes, and give each public URL to link or say ‘no public link’. For divot, is ‘macOS menu bar app’ approved, "and what public link (if any) should it use?\""]
+needs_input: true
+questions: ["Please provide or approve one-line descriptions for divot, Tiao, neung, Laisen, and JaiNotes, plus each public URL or ‘no public link’. The current repo supports only describing divot as a macOS menu bar app; may I use that wording?"]
 priority: p3
 area: landing
 assigned_to: ai
@@ -12,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T18:57:11Z"
+updated_at: "2026-12-06T18:58:06Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -104,3 +105,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T18:47:12Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
 - 2026-12-06T18:48:11Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I’m blocked on the missing app copy and link decisions. The task requires those details to come from the apps’ own repos or from you; this worktree only supports describing Divot as a macOS menu bar app, and doesn’t establish its public li… · stderr: Reading additional input from stdin...
 - 2026-12-06T18:57:11Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
+- 2026-12-06T18:58:06Z · needs_input, questions
