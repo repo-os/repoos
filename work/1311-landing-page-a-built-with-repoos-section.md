@@ -3,7 +3,6 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-needs_input: true
 questions: ["\"For each app (divot", Tiao, neung, Laisen, JaiNotes), please provide or approve a one-line description and the public URL to link, if one exists. For any app without a public link, "confirm it should appear without a link. The RepoOS repo supports only that Divot is a macOS menu bar app; please confirm whether that wording is acceptable.\""]
 priority: p3
 area: landing
@@ -13,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T15:30:50Z"
+updated_at: "2026-12-06T15:41:02Z"
 ---
 ## Problem
 
@@ -55,3 +54,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T15:29:15Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T15:30:37Z · needs_input, questions
 - 2026-12-06T15:30:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is marked **needs input** with a request for Nick to provide or approve descriptions and public links for the five apps. The repo supports describing Divot as a macOS menu bar app, but the other app details and link decisions re… · stderr: Reading additional input from stdin...
+- 2026-12-06T15:41:02Z · watchdog: restarting engineer after 10m with no live process
