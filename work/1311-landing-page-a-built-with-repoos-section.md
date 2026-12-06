@@ -3,7 +3,8 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-questions: ["\"Please provide or approve a one-line description for each project and its public URL", if any. For projects without a public link, "confirm there should be no link. Projects: divot", Tiao, neung, Laisen, "JaiNotes. Divot is documented here only as a macOS menu bar app; please confirm that wording and provide a public URL if one exists.\""]
+needs_input: true
+questions: ["For each app (divot, Tiao, neung, Laisen, JaiNotes), please provide or approve a one-line description and the public URL to link, if one exists. For any app without a public link, confirm it should appear without a link. The RepoOS repo supports only that Divot is a macOS menu bar app; please confirm whether that wording is acceptable."]
 priority: p3
 area: landing
 assigned_to: ai
@@ -12,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T15:29:15Z"
+updated_at: "2026-12-06T15:30:37Z"
 ---
 ## Problem
 
@@ -52,3 +53,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T15:18:57Z · needs_input, questions
 - 2026-12-06T15:19:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: #1311 is marked **needs input**. I asked Nick to approve a one-line description for each app and provide its public link, if any. The available repo evidence supports only that Divot is a macOS menu bar app; I couldn’t verify approved desc… · stderr: Reading additional input from stdin...
 - 2026-12-06T15:29:15Z · watchdog: restarting engineer after 10m with no live process
+- 2026-12-06T15:30:37Z · needs_input, questions
