@@ -581,6 +581,7 @@ export function parseServeScan(
 }
 
 let serveScanCache: { at: number; scan: ServeScan } | null = null;
+let serveScanInFlight: Promise<ServeScan | null> | null = null;
 /** The census walks every process on the machine, so it runs far less often than the 5s sample. */
 const SERVE_SCAN_TTL_MS = 20_000;
 
@@ -593,53 +594,76 @@ export async function scanServeProcesses(
   knownPids: Set<number>,
   ownRoot?: string,
 ): Promise<ServeScan | null> {
+  if (serveScanInFlight) return await serveScanInFlight;
   const now = Date.now();
   if (serveScanCache && now - serveScanCache.at < SERVE_SCAN_TTL_MS) return serveScanCache.scan;
-  const output = await safeExecFile("ps", ["ax", "-o", "pid=,ppid=,command="]);
-  if (output === null) return serveScanCache?.scan ?? null;
-  const actualRoots = new Map<number, string>();
-  const registeredPids = new Set<number>();
-  for (const entry of listServerRegistryEntries()) {
-    if (entry.pid > 0) registeredPids.add(entry.pid);
-  }
-  const candidates = output.split("\n").flatMap((line) => {
-    const m = line.trim().match(/^(\d+)\s+\d+\s+(.*)$/);
-    return m && SERVE_CMD_RE.test(m[2]) ? [Number(m[1])] : [];
-  });
-  // The CLI path can be shared by every linked project. Resolve each serve's
-  // cwd (the project it serves) instead; unavailable cwd remains unknown and
-  // is conservatively preserved by parseServeScan.
-  for (const pid of candidates) {
-    actualRoots.set(pid, "");
-    try {
-      const cwd =
-        process.platform === "linux"
-          ? readlinkSync(`/proc/${pid}/cwd`).replace(/ \(deleted\)$/, "")
-          : (await safeExecFile("lsof", ["-a", "-p", String(pid), "-d", "cwd", "-Fn"]))
-              ?.split("\n")
-              .find((part) => part.startsWith("n"))
-              ?.slice(1);
-      if (cwd) actualRoots.set(pid, cwd);
-    } catch {
-      /* best effort */
+  serveScanInFlight = (async () => {
+    const output = await safeExecFile("ps", ["ax", "-o", "pid=,ppid=,command="]);
+    if (output === null) return serveScanCache?.scan ?? null;
+    const actualRoots = new Map<number, string>();
+    const registeredPids = new Set<number>();
+    for (const entry of listServerRegistryEntries()) {
+      if (entry.pid > 0) registeredPids.add(entry.pid);
     }
+    const candidates = output
+      .split("\n")
+      .flatMap((line) => {
+        const m = line.trim().match(/^(\d+)\s+\d+\s+(.*)$/);
+        return m && SERVE_CMD_RE.test(m[2]) ? [Number(m[1])] : [];
+      })
+      .slice(0, 128);
+    // The CLI path can be shared by every linked project. Resolve each serve's
+    // cwd (the project it serves) instead; unavailable cwd remains unknown and
+    // is conservatively preserved by parseServeScan.
+    for (const pid of candidates) actualRoots.set(pid, "");
+    if (process.platform === "linux") {
+      for (const pid of candidates) {
+        try {
+          actualRoots.set(pid, readlinkSync(`/proc/${pid}/cwd`).replace(/ \(deleted\)$/, ""));
+        } catch {
+          /* best effort */
+        }
+      }
+    } else if (candidates.length > 0) {
+      // One bounded batch for all serve processes, rather than one lsof child per PID.
+      const cwdOutput = await safeExecFile("lsof", [
+        "-a",
+        "-p",
+        candidates.join(","),
+        "-d",
+        "cwd",
+        "-Fn",
+      ]);
+      let currentPid: number | null = null;
+      for (const line of (cwdOutput ?? "").split("\n")) {
+        if (line.startsWith("p")) currentPid = Number(line.slice(1));
+        else if (line.startsWith("n") && currentPid !== null)
+          actualRoots.set(currentPid, line.slice(1));
+      }
+    }
+    const scan = parseServeScan(
+      output,
+      serverPid,
+      knownPids,
+      (root) => root !== null && existsSync(root),
+      ownRoot,
+      actualRoots,
+      registeredPids,
+    );
+    serveScanCache = { at: now, scan };
+    return scan;
+  })();
+  try {
+    return await serveScanInFlight;
+  } finally {
+    serveScanInFlight = null;
   }
-  const scan = parseServeScan(
-    output,
-    serverPid,
-    knownPids,
-    (root) => root !== null && existsSync(root),
-    ownRoot,
-    actualRoots,
-    registeredPids,
-  );
-  serveScanCache = { at: now, scan };
-  return scan;
 }
 
 /** Drop the cached census. Exported for tests. */
 export function resetServeScanCache(): void {
   serveScanCache = null;
+  // Do not clear an active scan: single-flight applies across cache resets too.
 }
 
 /**
