@@ -3,7 +3,6 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-needs_input: true
 questions: ["\"For the Built with RepoOS cards", please provide a one-line description and public URL (if any) for Tiao, neung, Laisen, and JaiNotes. For divot, the repo references identify it as a macOS menu bar app; please confirm its public URL (if any) and approve that description, or provide preferred wording. If any app has no public link, "say so.\""]
 priority: p3
 area: landing
@@ -13,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T14:45:03Z"
+updated_at: "2026-12-06T14:55:05Z"
 ---
 ## Problem
 
@@ -43,3 +42,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T14:43:14Z · status ready→active, branch
 - 2026-12-06T14:44:47Z · needs_input, questions
 - 2026-12-06T14:45:03Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I found one supported fact: the RepoOS repo describes divot as a macOS menu bar app. It doesn’t provide a public link, and I couldn’t verify descriptions or links for Tiao, neung, Laisen, or JaiNotes. I marked task #1311 as **needs input**… · stderr: Reading additional input from stdin... 2026-12-06T14:44:53.349778Z ERROR codex_core::tools::router: error=failed to parse function arguments: unknown field `question`, expected `title` or `options` at line 1 column 185
+- 2026-12-06T14:55:05Z · watchdog: restarting engineer after 10m with no live process
