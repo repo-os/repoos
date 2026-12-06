@@ -80,7 +80,13 @@
  * The SSE stream is the live heartbeat the Stage 3 UI subscribes to.
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { gitWorkerInFlight, getGitWorker, sweepAndWarnAsync } from "./git-worker.js";
+import {
+  closeGitWorker,
+  gitWorkerInFlight,
+  getGitWorker,
+  sweepAndWarnAsync,
+} from "./git-worker.js";
+import { pressureSnapshot } from "../core/pressure-guard.js";
 import {
   existsSync,
   mkdirSync,
@@ -2937,25 +2943,41 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   // or not anyone is watching the UI. `psAvailable()` gate matches the
   // sampler's own platform guard.
   const REAP_INTERVAL_MS = 30_000;
+  const REAP_PRESSURE_INTERVAL_MS = 5 * 60_000;
+  let reapInFlight = false;
+  let nextReapAt = Date.now() + (process.pid % REAP_INTERVAL_MS);
   const reapTimer = shouldReapStrayServeProcesses(opts)
     ? setInterval(() => {
         void (async () => {
-          if (!(await psAvailable())) return;
-          const reaped = await reapStrayServeProcesses(
-            process.pid,
-            new Set(previews.knownPids()),
-            undefined,
-            undefined,
-            config.root,
-          );
-          if (reaped > 0)
-            console.log(
-              `serve-reaper: reaped ${reaped} orphaned serve process${reaped === 1 ? "" : "es"}`,
+          if (reapInFlight) return;
+          if (Date.now() < nextReapAt) return;
+          reapInFlight = true;
+          try {
+            if (!(await psAvailable())) return;
+            const pressure = pressureSnapshot(config);
+            if (pressure.level !== "normal") {
+              nextReapAt = Date.now() + REAP_PRESSURE_INTERVAL_MS;
+              return;
+            }
+            nextReapAt = Date.now() + REAP_INTERVAL_MS;
+            const reaped = await reapStrayServeProcesses(
+              process.pid,
+              new Set(previews.knownPids()),
+              undefined,
+              undefined,
+              config.root,
             );
-          // The PPID-based pass above cannot see every deleted-root orphan;
-          // repeat the narrower root sweep so leaks created after boot do not
-          // wait until the next control-plane restart.
-          await reaper.cleanupOrphanedRoots();
+            if (reaped > 0)
+              console.log(
+                `serve-reaper: reaped ${reaped} orphaned serve process${reaped === 1 ? "" : "es"}`,
+              );
+            // The PPID-based pass above cannot see every deleted-root orphan;
+            // repeat the narrower root sweep so leaks created after boot do not
+            // wait until the next control-plane restart.
+            await reaper.cleanupOrphanedRoots();
+          } finally {
+            reapInFlight = false;
+          }
         })().catch(() => {
           /* reaping is best-effort — never crash the server over it */
         });
@@ -4990,6 +5012,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         }
         clearInterval(systemSampleTimer);
         if (reapTimer) clearInterval(reapTimer);
+        closeGitWorker(config.root);
         if (testHelperReapInitial) clearTimeout(testHelperReapInitial);
         if (testHelperReapTimer) clearInterval(testHelperReapTimer);
         if (runProcessReapInitial) clearTimeout(runProcessReapInitial);
@@ -5088,6 +5111,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           stopProviderUsageLimitProbes();
           if (engineerCountTimer) clearInterval(engineerCountTimer);
           if (reapTimer) clearInterval(reapTimer);
+          closeGitWorker(config.root);
           if (testHelperReapInitial) clearTimeout(testHelperReapInitial);
           if (testHelperReapTimer) clearInterval(testHelperReapTimer);
           if (runProcessReapInitial) clearTimeout(runProcessReapInitial);

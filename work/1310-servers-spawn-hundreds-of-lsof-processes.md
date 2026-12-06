@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1132957
-last_close_out_gate_at: "2026-12-06T15:41:23.414Z"
 id: "1310"
 title: Servers spawn hundreds of lsof processes and overload the Mac (load above 110)
 type: bug
-status: review
+status: done
 priority: p0
 area: server
+merged_commit: 4af8f299818ab66aef7cf5d833e6827d41b430dd
 assigned_to: ai
 created_by: t@t
 branch: feat/servers-spawn-hundreds-of-lsof-processes
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:23Z"
 updated_at: "2026-12-06T15:41:23Z"
+last_close_out_gate_ms: 1132957
+last_close_out_gate_at: "2026-12-06T15:41:23.414Z"
 review_rounds: 1
 review_passes: 1
 ---
