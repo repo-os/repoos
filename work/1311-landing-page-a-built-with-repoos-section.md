@@ -3,7 +3,6 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-needs_input: true
 questions: ["\"Please provide the approved one-line description and public URL (or confirm no public link) for each: Tiao", neung, Laisen, and JaiNotes. For divot, "confirm whether the repo's description as a macOS menu bar app is suitable and provide its public URL or confirm no public link.\""]
 priority: p3
 area: landing
@@ -13,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T14:56:42Z"
+updated_at: "2026-12-06T15:06:42Z"
 ---
 ## Problem
 
@@ -46,3 +45,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T14:55:05Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T14:56:36Z · needs_input, questions
 - 2026-12-06T14:56:42Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is marked **needs input**. I couldn’t find source-approved descriptions and links for the five apps; using similarly named search results would risk attributing unrelated products to Nick. No landing-page code was changed. The t… · stderr: Reading additional input from stdin...
+- 2026-12-06T15:06:42Z · watchdog: restarting engineer after 10m with no live process
