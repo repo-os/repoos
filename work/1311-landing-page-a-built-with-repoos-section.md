@@ -3,7 +3,8 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-questions: ["\"Provide or point to a first-party repo/source for each app", "plus an approved one-line description and public link (or ‘no public link’): divot", Tiao, neung, Laisen, "JaiNotes. Confirm whether the existing repo-supported description ‘Divot is a macOS menu bar app’ is approved and whether its public link should be omitted.\""]
+needs_input: true
+questions: ["Please provide or approve a one-line description for each of divot, Tiao, neung, Laisen, and JaiNotes, plus the public URL for each app (or confirm there is no public link). The existing worktree and related task #0848 do not contain approved copy or links; ambiguous public search results cannot be attributed safely."]
 priority: p3
 area: landing
 assigned_to: ai
@@ -12,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T22:57:10Z"
+updated_at: "2026-12-06T22:58:00Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -166,3 +167,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T22:50:04Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T22:50:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I’m blocked on the first step: the task requires source-backed descriptions and a public-link decision for each app, and the worktree doesn’t contain enough evidence to supply them without guessing. I’ve asked you for the five descriptions… · stderr: Reading additional input from stdin...
 - 2026-12-06T22:57:10Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
+- 2026-12-06T22:58:00Z · needs_input, questions
