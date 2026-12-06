@@ -11,7 +11,7 @@ branch: feat/servers-spawn-hundreds-of-lsof-processes
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:23Z"
-updated_at: "2026-12-06T14:59:44Z"
+updated_at: "2026-12-06T15:11:42Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -54,3 +54,4 @@ Idle servers cost almost nothing. Running seven servers on one Mac keeps the Mac
 - 2026-12-06T14:59:43Z · note: review pass 1: needs some work
 - 2026-12-06T14:59:43Z · message_delivered: 1 message(s)
 - 2026-12-06T14:59:44Z · status review→active
+- 2026-12-06T15:11:42Z · body
