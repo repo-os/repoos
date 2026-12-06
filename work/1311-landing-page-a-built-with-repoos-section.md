@@ -3,7 +3,8 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-questions: ["\"For each of divot", Tiao, neung, Laisen, and JaiNotes, please provide or approve a one-line description and a public URL, or explicitly say there is no public link. For divot, "is ‘macOS menu bar app’ approved wording?\""]
+needs_input: true
+questions: ["For each app, provide a one-line description and a public URL, or say no public link: divot, Tiao, neung, Laisen, JaiNotes. Alternatively, authorize specific wording based on your own knowledge."]
 priority: p3
 area: landing
 assigned_to: ai
@@ -12,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T21:07:10Z"
+updated_at: "2026-12-06T21:07:57Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -138,3 +139,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T20:59:17Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T21:00:17Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I’m blocked on the required source-approved descriptions and link decisions for the five apps. The repo history confirms that project copy must not be invented, and public searches returned ambiguous matches rather than sources I could rel… · stderr: Reading additional input from stdin...
 - 2026-12-06T21:07:10Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
+- 2026-12-06T21:07:57Z · needs_input, questions
