@@ -13,7 +13,7 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-06T14:43:01Z"
+updated_at: "2026-12-06T16:05:19Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -78,3 +78,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-04T02:18:32Z · note: shots: skipped — the diff (24 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-04T02:23:48Z · note: review pass 2: good to go
 - 2026-12-06T14:43:01Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-06T16:05:19Z · message_overdue: still queued after 60m without being delivered
