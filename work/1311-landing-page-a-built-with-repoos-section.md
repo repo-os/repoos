@@ -3,7 +3,8 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-questions: ["\"For each of divot", Tiao, neung, Laisen, and JaiNotes, what one-line description should appear (or where is its own repo with approved copy)? Which of these have a public link to include? Please provide the exact URL, "or confirm no public link for each.\""]
+needs_input: true
+questions: ["For each of divot, Tiao, neung, Laisen and JaiNotes, please provide an approved one-line description and its public URL, or confirm that no public link should be shown."]
 priority: p3
 area: landing
 assigned_to: ai
@@ -12,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T23:38:04Z"
+updated_at: "2026-12-06T23:39:16Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -176,3 +177,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T23:27:54Z · needs_input, questions
 - 2026-12-06T23:28:01Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is marked **needs input** with a request for Nick to provide approved one-line descriptions and exact public URLs—or confirm no link—for each of the five apps. The earlier attempts ended because the question tool call used an un… · stderr: Reading additional input from stdin...
 - 2026-12-06T23:38:04Z · watchdog: restarting engineer after 10m with no live process
+- 2026-12-06T23:39:16Z · needs_input, questions
