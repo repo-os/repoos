@@ -5,11 +5,13 @@ type: feature
 status: inbox
 priority: p3
 area: landing
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T14:09:27Z"
+updated_at: "2026-12-06T14:43:04Z"
 ---
 ## Problem
 
@@ -34,3 +36,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 ## Activity
 
 - 2026-12-06T14:09:27Z · created · t@t
+- 2026-12-06T14:43:04Z · cli_override, model_override
