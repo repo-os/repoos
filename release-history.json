@@ -3,8 +3,8 @@
     {
       "version": "0.5.98",
       "tag": "v0.5.98",
-      "date": "2026-12-03",
-      "notes": "- Web: phone Work page now has swipeable board columns, filters behind a button, and a floating + for new tasks.\n- Mac Hub: shows your registered RepoOS projects across the tailnet.\n- Mac Hub: new three-hexagon app icon.\n- Dev: fixed the just macos-build, macos-run and macos-test commands.\n- This Mac Hub build is not Developer ID signed or notarized, so Open Anyway may still be needed."
+      "date": "2026-12-06",
+      "notes": "- Web: phone Work page now has swipeable board columns, filters behind a button, and a floating + for new tasks.\n- Mac Hub: shows your registered RepoOS projects across the tailnet.\n- Mac Hub: new three-hexagon app icon.\n- Servers: fixed a bug where servers spawned hundreds of lsof processes and slowed the Mac.\n- Dev: fixed the just macos-build, macos-run and macos-test commands.\n- This Mac Hub build is not Developer ID signed or notarized, so Open Anyway may still be needed."
     },
     {
       "version": "0.5.97",

@@ -5,11 +5,12 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
-## [v0.5.98] - 2026-12-03
+## [v0.5.98] - 2026-12-06
 
 - Web: phone Work page now has swipeable board columns, filters behind a button, and a floating + for new tasks.
 - Mac Hub: shows your registered RepoOS projects across the tailnet.
 - Mac Hub: new three-hexagon app icon.
+- Servers: fixed a bug where servers spawned hundreds of lsof processes and slowed the Mac.
 - Dev: fixed the just macos-build, macos-run and macos-test commands.
 - This Mac Hub build is not Developer ID signed or notarized, so Open Anyway may still be needed.
 
