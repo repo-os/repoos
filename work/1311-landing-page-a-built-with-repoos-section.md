@@ -3,7 +3,6 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-needs_input: true
 questions: ["\"Please provide or approve a one-line description and public URL (or confirm no public link) for each of divot", Tiao, neung, Laisen, "and JaiNotes. Available source evidence here supports only that divot is a macOS menu bar app; no source-approved facts or public links are established for the other entries.\""]
 priority: p3
 area: landing
@@ -13,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T19:10:10Z"
+updated_at: "2026-12-06T19:20:16Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -110,3 +109,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T19:08:46Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T19:09:46Z · needs_input, questions
 - 2026-12-06T19:10:10Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is marked as needing input, with a request for Nick to provide or approve descriptions and public links (or confirm no link) for each app. The evidence available here supports only that Divot is a macOS menu bar app; it doesn’t … · stderr: Reading additional input from stdin...
+- 2026-12-06T19:20:16Z · watchdog: restarting engineer after 10m with no live process
