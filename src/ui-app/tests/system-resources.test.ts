@@ -14,6 +14,8 @@ import {
   sampleRepoStats,
   reapStrayServeProcesses,
   killTrackedProcess,
+  scanServeProcesses,
+  resetServeScanCache,
 } from "../../server/system";
 import type { RunningAgentInfo } from "../../server/agents";
 import { execFileSync } from "node:child_process";
@@ -21,6 +23,8 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startServer, type ServerHandle } from "../../server/server";
+import { closeAllGitWorkers, getGitWorker, gitWorkerChildCount } from "../../server/git-worker.js";
+import { waitFor } from "./helpers";
 
 describe("parsePsOutput", () => {
   it("parses a single ps line", () => {
@@ -409,6 +413,42 @@ describe("parseServeScan", () => {
   });
 });
 
+describe("scanServeProcesses single-flight", () => {
+  afterEach(() => resetServeScanCache());
+
+  it("keeps child process count bounded while a slow census is running", async () => {
+    resetServeScanCache();
+    let release!: () => void;
+    const slow = new Promise<void>((resolve) => (release = resolve));
+    const calls: string[] = [];
+    let active = 0;
+    let peakActive = 0;
+    const fakeExecFile = async (command: string): Promise<string> => {
+      calls.push(command);
+      active++;
+      peakActive = Math.max(peakActive, active);
+      await slow;
+      active--;
+      if (command === "ps")
+        return "101 1 /opt/bun /tmp/other/dist/cli/index.js serve --port 7171\n";
+      return "p101\nn/tmp/other\n";
+    };
+
+    const scans = Array.from({ length: 12 }, () =>
+      scanServeProcesses(999, new Set(), "/tmp/current", fakeExecFile),
+    );
+    await Promise.resolve();
+    expect(calls).toEqual(["ps"]);
+    release();
+    const results = await Promise.all(scans);
+
+    expect(results.every(Boolean)).toBe(true);
+    expect(calls.filter((command) => command === "ps")).toHaveLength(1);
+    expect(calls.filter((command) => command === "lsof").length).toBeLessThanOrEqual(1);
+    expect(peakActive).toBe(1);
+  });
+});
+
 /**
  * 0216 — the actual reap step, kill logic isolated from the real ps-based
  * scan (already covered by parseServeScan's own tests above) via injection,
@@ -643,6 +683,41 @@ describe("POST /api/system/kill-process", () => {
         body: JSON.stringify({ pid }),
       });
       expect(res.status).toBe(400);
+    }
+  });
+});
+
+describe.skipIf(process.platform === "win32")("server git-worker shutdown", () => {
+  it("reaps the worker on stop and again after a server restart", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-server-worker-restart-"));
+    execFileSync("git", ["init", "-q"], { cwd: root });
+    closeAllGitWorkers();
+    await waitFor(() => gitWorkerChildCount() === 0, "existing git-worker children to exit");
+    const baseline = gitWorkerChildCount();
+    let server: ServerHandle | undefined;
+    try {
+      server = await startServer({ root, host: "127.0.0.1", port: 0 });
+      await getGitWorker(root).gitOverview();
+      expect(gitWorkerChildCount()).toBeGreaterThan(baseline);
+      await server.close();
+      server = undefined;
+      await waitFor(
+        () => gitWorkerChildCount() === baseline,
+        "first server's git-worker child to exit",
+      );
+
+      server = await startServer({ root, host: "127.0.0.1", port: 0 });
+      await getGitWorker(root).gitOverview();
+      expect(gitWorkerChildCount()).toBeGreaterThan(baseline);
+      await server.close();
+      server = undefined;
+      await waitFor(
+        () => gitWorkerChildCount() === baseline,
+        "restarted server's git-worker child to exit",
+      );
+    } finally {
+      await server?.close();
+      rmSync(root, { recursive: true, force: true });
     }
   });
 });

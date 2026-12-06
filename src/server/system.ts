@@ -593,12 +593,13 @@ export async function scanServeProcesses(
   serverPid: number,
   knownPids: Set<number>,
   ownRoot?: string,
+  execFile = safeExecFile,
 ): Promise<ServeScan | null> {
   if (serveScanInFlight) return await serveScanInFlight;
   const now = Date.now();
   if (serveScanCache && now - serveScanCache.at < SERVE_SCAN_TTL_MS) return serveScanCache.scan;
   serveScanInFlight = (async () => {
-    const output = await safeExecFile("ps", ["ax", "-o", "pid=,ppid=,command="]);
+    const output = await execFile("ps", ["ax", "-o", "pid=,ppid=,command="]);
     if (output === null) return serveScanCache?.scan ?? null;
     const actualRoots = new Map<number, string>();
     const registeredPids = new Set<number>();
@@ -626,7 +627,7 @@ export async function scanServeProcesses(
       }
     } else if (candidates.length > 0) {
       // One bounded batch for all serve processes, rather than one lsof child per PID.
-      const cwdOutput = await safeExecFile("lsof", [
+      const cwdOutput = await execFile("lsof", [
         "-a",
         "-p",
         candidates.join(","),
