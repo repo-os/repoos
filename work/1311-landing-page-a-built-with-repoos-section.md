@@ -12,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T16:28:20Z"
+updated_at: "2026-12-06T16:37:11Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -69,3 +69,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T16:17:15Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
 - 2026-12-06T16:27:30Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-06T16:28:20Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I checked the task and its prior activity in the specified worktree. There’s no new app information there, and the earlier deferred showcase task (#0848) also says not to publish placeholders or invent descriptions. The task’s acceptance c… · stderr: Reading additional input from stdin...
+- 2026-12-06T16:37:11Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
