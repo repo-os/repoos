@@ -2,7 +2,7 @@
 id: "1310"
 title: Servers spawn hundreds of lsof processes and overload the Mac (load above 110)
 type: bug
-status: review
+status: active
 priority: p0
 area: server
 assigned_to: ai
@@ -11,7 +11,8 @@ branch: feat/servers-spawn-hundreds-of-lsof-processes
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:23Z"
-updated_at: "2026-12-06T14:59:43Z"
+updated_at: "2026-12-06T14:59:44Z"
+review_rounds: 1
 review_passes: 1
 ---
 ## Problem
@@ -52,3 +53,4 @@ Idle servers cost almost nothing. Running seven servers on one Mac keeps the Mac
 - 2026-12-06T14:58:51Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-06T14:59:43Z · note: review pass 1: needs some work
 - 2026-12-06T14:59:43Z · message_delivered: 1 message(s)
+- 2026-12-06T14:59:44Z · status review→active
