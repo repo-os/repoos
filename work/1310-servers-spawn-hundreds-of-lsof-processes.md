@@ -12,7 +12,7 @@ branch: feat/servers-spawn-hundreds-of-lsof-processes
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:23Z"
-updated_at: "2026-12-06T15:48:23Z"
+updated_at: "2026-12-06T16:05:20Z"
 last_close_out_gate_ms: 1132957
 last_close_out_gate_at: "2026-12-06T15:41:23.414Z"
 review_rounds: 1
@@ -65,3 +65,4 @@ Idle servers cost almost nothing. Running seven servers on one Mac keeps the Mac
 - 2026-12-06T15:41:23Z · close-out gate completed in 1133s
 - 2026-12-06T15:43:35Z · status done→done, release:success
 - 2026-12-06T15:48:23Z · message_dropped: 1 queued message(s) discarded — task is done
+- 2026-12-06T16:05:20Z · message_dropped: 1 queued message(s) discarded — task is done
