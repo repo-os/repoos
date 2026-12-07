@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 978813
+last_close_out_gate_at: "2026-12-07T10:22:24.405Z"
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
@@ -13,7 +15,7 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-07T09:49:16Z"
+updated_at: "2026-12-07T10:22:24Z"
 last_check_failure: "repoos check at 2026-12-07T09:38:51.562Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 close_out_repair_count: 1
@@ -105,3 +107,5 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-07T09:48:01Z · message_queued at 2026-12-07T09:48:01.566Z
 - 2026-12-07T09:48:01Z · note: shots: skipped — the diff (26 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-07T09:49:16Z · note: review pass 3: good to go
+- 2026-12-07T10:22:24Z · close-out gate completed in 979s
+
