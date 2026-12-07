@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-07T02:02:39.091Z: repoos check failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target \"default\"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)"
 id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
@@ -13,7 +11,9 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-07T02:02:38Z"
+updated_at: "2026-12-07T02:03:33Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-07T02:02:39.091Z: repoos check failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target \"default\"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 5
@@ -53,10 +53,10 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 ```json
 [
 {
-"label": "Built with RepoOS project cards",
-"target": "default",
-"route": "/",
-"highlight": "#built-with-repoos"
+  "label": "Built with RepoOS project cards",
+  "target": "Landing page",
+  "route": "/",
+  "highlight": "#built-with-repoos"
 }
 ]
 ```
@@ -241,4 +241,4 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 - 2026-12-07T02:02:35Z · note: ui verification failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target "default"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)
 - 2026-12-07T02:02:35Z · message_queued at 2026-12-07T02:02:35.734Z
 - 2026-12-07T02:02:38Z · message_delivered: 1 message(s)
-
+- 2026-12-07T02:03:33Z · body
