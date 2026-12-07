@@ -1,4 +1,5 @@
 ---
+close_out_repair_count: 1
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
@@ -84,3 +85,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-07T08:51:16Z · status review→active
 - 2026-12-07T08:51:16Z · note: close-out repair: gate-failure
 - 2026-12-07T08:51:17Z · message_delivered: 1 message(s)
+
