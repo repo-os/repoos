@@ -434,7 +434,7 @@ describe("mobile Work queue", () => {
     expect(wrapper.find(".integration-status-bar").exists()).toBe(true);
   });
 
-  it("keeps the parked slide in the mobile carousel bounds and indicators", async () => {
+  it("moves between mobile columns with pointer intent and keeps the parked indicator", async () => {
     stubViewport(375, true);
     const repo = useRepoStore();
     repo.loading = false;
@@ -449,14 +449,24 @@ describe("mobile Work queue", () => {
     expect(dots[6].attributes("aria-label")).toBe("Parked, 1 tasks");
 
     const track = wrapper.get("[data-testid='mobile-board-track']");
-    Object.defineProperty(track.element, "clientWidth", { configurable: true, value: 375 });
-    Object.defineProperty(track.element, "scrollLeft", { configurable: true, value: 6 * 375 });
-    await track.trigger("scroll");
+    const pointer = (type: string, values: Record<string, number | boolean>) => {
+      const event = new Event(type, { bubbles: true });
+      for (const [key, value] of Object.entries(values))
+        Object.defineProperty(event, key, { value });
+      track.element.dispatchEvent(event);
+    };
+    pointer("pointerdown", {
+      isPrimary: true,
+      button: 0,
+      pointerId: 1,
+      clientX: 260,
+      clientY: 300,
+    });
+    pointer("pointerup", { pointerId: 1, clientX: 230, clientY: 307 });
 
-    expect(wrapper.get(".mobile-column-label").text()).toBe("Parked");
-    expect(wrapper.get(".mobile-column-count").text()).toBe("1");
-    expect(dots[6].attributes("aria-current")).toBe("step");
-    expect(wrapper.get(".mobile-column-nav").text()).toContain("7 / 7");
+    expect(wrapper.get(".mobile-column-label").text()).toBe("Draft");
+    expect(wrapper.findAll(".mobile-column-position button[aria-current='step']")).toHaveLength(1);
+    expect(wrapper.find(".mobile-column-nav").exists()).toBe(false);
   });
 
   it("keeps the board composition at the 768px tablet breakpoint", async () => {

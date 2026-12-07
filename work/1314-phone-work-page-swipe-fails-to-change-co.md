@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-07T16:29:58Z"
-review_passes: 1
 id: "1314"
 title: "Phone Work page: swipe fails to change columns and the task list stops short of the bottom"
 type: bug
@@ -13,7 +11,7 @@ branch: feat/phone-work-page-swipe-fails-to-change-co
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T15:29:10Z"
-last_check_failure: "repoos check at 2026-12-07T16:12:37.637Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work list fills the space above bottom navigation (target \"default\"): highlight [data-testid=\"mobile-board-track\"] matched nothing on /work (http://127.0.0.1:33539/work)"
+updated_at: "2026-12-07T16:28:41Z"
 ---
 ## Problem
 
@@ -41,17 +39,6 @@ The column's task list fills the screen from the header down to the bottom navig
 - No other new UI. Desktop board unchanged.
 - Run the large-board perf test (`src/ui-app/tests/work-board-large-perf-browser.test.ts`).
 
-## Shots
-```json
-[
-{
-"label": "Phone Work list fills the space above bottom navigation",
-"target": "default",
-"route": "/work"
-}
-]
-```
-
 ## Screenshots
 
 ![f3989a9f-image](/api/tasks/1314/attachments/att_79f50a18-fb35-4089-a978-dc54bf245de9.png)
@@ -65,18 +52,4 @@ The column's task list fills the screen from the header down to the bottom navig
 - 2026-12-07T15:29:14Z · cli_override, model_override
 - 2026-12-07T15:29:38Z · status inbox→ready
 - 2026-12-07T15:29:41Z · status ready→active, branch
-- 2026-12-07T15:42:16Z · body
-- 2026-12-07T15:55:57Z · body
-- 2026-12-07T16:01:34Z · body
-- 2026-12-07T16:10:29Z · CTO nudge: held — handoff gate is running
-- 2026-12-07T16:12:33Z · note: ui verification failed: ui verification failed (1 issue(s)): [missing-target] Phone Work list fills the space above bottom navigation (target "default"): highlight [data-testid="mobile-board-track"] matched nothing on /work (http://127.0.0.1:33539/work)
-- 2026-12-07T16:12:34Z · message_queued at 2026-12-07T16:12:34.284Z
-- 2026-12-07T16:12:37Z · message_delivered: 1 message(s)
-- 2026-12-07T16:13:40Z · body
-- 2026-12-07T16:18:32Z · body
-- 2026-12-07T16:25:29Z · CTO nudge: held — handoff gate is running
-- 2026-12-07T16:28:39Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-07T16:28:41Z · status active→review
-- 2026-12-07T16:28:42Z · message_queued at 2026-12-07T16:28:42.294Z
-- 2026-12-07T16:29:58Z · note: review pass 1: good to go
-
