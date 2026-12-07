@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-07T01:26:56Z"
-updated_at: "2026-12-07T01:26:57Z"
+updated_at: "2026-12-07T01:27:01Z"
 ---
 ## Problem
 
@@ -30,7 +30,13 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - A question containing commas is stored and shown as one question.
 - Tests cover both.
 
+## Notes for AI
+- Evidence: the Activity section of work/1311-*.md.
+- Server-side change only; no new UI.
+
+
 ## Activity
 
 - 2026-12-07T01:26:56Z · created · t@t
 - 2026-12-07T01:26:57Z · needs_input
+- 2026-12-07T01:27:01Z · body: Notes for AI (added)
