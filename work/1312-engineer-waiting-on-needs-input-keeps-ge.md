@@ -3,9 +3,6 @@ id: "1312"
 title: Engineer waiting on needs-input keeps getting restarted by the watchdog and CTO monitor
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p1
 area: server
 assigned_to: ai
@@ -40,3 +37,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-07T01:26:56Z · created · t@t
 - 2026-12-07T01:26:57Z · needs_input
 - 2026-12-07T01:27:01Z · body: Notes for AI (added)
+- 2026-12-07T01:27:01Z · needs_input
