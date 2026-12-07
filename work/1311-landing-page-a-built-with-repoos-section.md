@@ -2,7 +2,7 @@
 id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
-status: active
+status: review
 priority: p3
 area: landing
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-06T14:43:14Z"
+updated_at: "2026-12-07T02:29:13Z"
 ---
 ## Problem
 
@@ -39,3 +39,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-06T14:43:04Z · cli_override, model_override
 - 2026-12-06T14:43:08Z · status inbox→ready
 - 2026-12-06T14:43:14Z · status ready→active, branch
+- 2026-12-07T02:29:13Z · status active→review
