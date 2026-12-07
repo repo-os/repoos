@@ -1,0 +1,49 @@
+---
+id: "1314"
+title: "Phone Work page: swipe fails to change columns and the task list stops short of the bottom"
+type: bug
+status: inbox
+priority: p1
+area: web
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-07T15:29:10Z"
+updated_at: "2026-12-07T15:29:11Z"
+---
+## Problem
+
+Follow-up to #1307, seen by Nick on an Android phone (RepoOS Hub app):
+
+- Swiping left or right often does nothing, so the arrow buttons are needed to change column.
+- The task list stops well above the bottom navigation. The arrow row and a large empty band below it waste the space.
+
+## Desired UX
+
+The column's task list fills the screen from the header down to the bottom navigation, and swiping left or right anywhere on the list reliably moves to the next or previous column.
+
+## Acceptance criteria
+
+- The task list reaches the bottom navigation at common phone heights, with no empty band. Cards can scroll clear of the floating + button.
+- The left/right arrow row below the list is removed; the position dots stay.
+- A horizontal swipe starting on a card, its action button or empty list space changes column, including a quick short flick and a slightly diagonal one.
+- Vertical scrolling of the list still works and does not change column; a swipe does not also open a card or press its button.
+- Tested in a headless browser with touch input at 360x800 and 412x915.
+
+## Notes for AI
+
+- Code: `src/ui-app/src/views/WorkView.vue` (phone swipe track) and `BoardColumn.vue`.
+- Find the real cause of the missed swipes (for example `touch-action`, nested scrollers or pointer cancel) in the Android WebView as well as desktop emulation.
+- No other new UI. Desktop board unchanged.
+- Run the large-board perf test (`src/ui-app/tests/work-board-large-perf-browser.test.ts`).
+
+## Screenshots
+
+![f3989a9f-image](/api/tasks/1314/attachments/att_79f50a18-fb35-4089-a978-dc54bf245de9.png)
+![8474b46b-image](/api/tasks/1314/attachments/att_345e2733-6785-4e5f-bec5-5453d85404fb.png)
+![da75df94-image](/api/tasks/1314/attachments/att_64429ce5-6aa9-4fad-b32e-c2abce5e4029.png)
+
+## Activity
+
+- 2026-12-07T15:29:10Z · created · t@t
+- 2026-12-07T15:29:11Z · screenshots
