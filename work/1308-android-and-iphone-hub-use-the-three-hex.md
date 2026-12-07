@@ -2,7 +2,7 @@
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
-status: active
+status: review
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 25919d83
 priority: p2
@@ -90,3 +90,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-07T09:00:26Z · message_queued at 2026-12-07T09:00:26.748Z
 - 2026-12-07T09:03:49Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-07T09:03:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The Android build reached Gradle but could not compile because this host has no configured Android SDK (`ANDROID_HOME`/`local.properties`). The scoped RepoOS check is running its remote validation now; I’ll let it finish and report that en… · stderr: Reading additional input from stdin...
+- 2026-12-07T09:03:50Z · status active→review
