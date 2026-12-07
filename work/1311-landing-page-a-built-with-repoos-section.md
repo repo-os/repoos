@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 768115
+last_close_out_gate_at: "2026-12-07T09:04:21.562Z"
 id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
@@ -11,7 +13,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-07T08:51:16Z"
+updated_at: "2026-12-07T09:04:21Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-07T02:02:39.091Z: repoos check failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target \"default\"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)"
 handoff_signal_retry_count: 2
@@ -249,3 +251,5 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 - 2026-12-07T02:29:14Z · message_queued at 2026-12-07T02:29:14.666Z
 - 2026-12-07T02:29:59Z · note: review pass 1: good to go
 - 2026-12-07T08:51:16Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-07T09:04:21Z · close-out gate completed in 768s
+
