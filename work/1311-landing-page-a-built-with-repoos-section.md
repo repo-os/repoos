@@ -11,7 +11,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-07T01:45:35Z"
+updated_at: "2026-12-07T01:47:10Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 5
@@ -47,6 +47,17 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 | Laisen | A Thai-first Android app for preparing, signing and tracking business documents. | https://laisen.jachowski.fyi |
 | JaiNotes | A native, local-first notes app that works offline. | none (no public link) |
 
+## Shots
+```json
+[
+{
+  "label": "Built with RepoOS project cards",
+  "target": "default",
+  "route": "/",
+  "highlight": "#built-with-repoos"
+}
+]
+```
 
 ## Activity
 
@@ -221,3 +232,4 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 - 2026-12-07T01:24:56Z · held, held-reason, held-at
 - 2026-12-07T01:45:29Z · body: Approved copy (added)
 - 2026-12-07T01:45:31Z · released
+- 2026-12-07T01:47:10Z · body
