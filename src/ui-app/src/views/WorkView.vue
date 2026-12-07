@@ -75,6 +75,8 @@ try {
 }
 const mobileBoard = ref<HTMLElement | null>(null);
 const mobileFiltersOpen = ref(false);
+let mobileSwipeStart: { x: number; y: number; at: number; pointerId: number } | null = null;
+let mobileSwipeClickUntil = 0;
 const mobileColumns = computed(() => [DRAFT_COL.value, ...labeledColumns.value]);
 const mobileActiveColumn = computed(() => mobileColumns.value[mobileColumnIndex.value]);
 const mobileSlideIndices = computed(() =>
@@ -96,26 +98,47 @@ function mobileSlideCount(index: number): number {
   const column = mobileColumns.value[index];
   return column ? visibleByStatus(column.id).length : mobileParkedCount.value;
 }
-function syncMobileColumn(): void {
-  const el = mobileBoard.value;
-  if (!el) return;
-  mobileColumnIndex.value = Math.max(
-    0,
-    Math.min(mobileColumns.value.length, Math.round(el.scrollLeft / el.clientWidth)),
-  );
+function moveMobileColumn(delta: number): void {
+  const next = Math.max(0, Math.min(mobileColumns.value.length, mobileColumnIndex.value + delta));
+  mobileColumnIndex.value = next;
   try {
-    localStorage.setItem(MOBILE_COLUMN_KEY, String(mobileColumnIndex.value));
+    localStorage.setItem(MOBILE_COLUMN_KEY, String(next));
   } catch {
     /* ignore storage failures */
   }
 }
-function moveMobileColumn(delta: number): void {
-  const next = Math.max(0, Math.min(mobileColumns.value.length, mobileColumnIndex.value + delta));
-  mobileBoard.value?.scrollTo({
-    left: next * (mobileBoard.value?.clientWidth ?? 0),
-    behavior: "smooth",
-  });
-  mobileColumnIndex.value = next;
+function onMobilePointerDown(event: PointerEvent): void {
+  if (!event.isPrimary || event.button !== 0) return;
+  mobileSwipeStart = {
+    x: event.clientX,
+    y: event.clientY,
+    at: performance.now(),
+    pointerId: event.pointerId,
+  };
+}
+function onMobilePointerUp(event: PointerEvent): void {
+  const start = mobileSwipeStart;
+  mobileSwipeStart = null;
+  if (!start || start.pointerId !== event.pointerId) return;
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  const elapsed = performance.now() - start.at;
+  const horizontal = Math.abs(dx);
+  const vertical = Math.abs(dy);
+  // A short, fast flick should count; otherwise require a clear horizontal
+  // intent so ordinary vertical list scrolling never changes columns.
+  if (horizontal < (elapsed < 220 ? 16 : 28) || horizontal < vertical * 1.08) return;
+  mobileSwipeClickUntil = Date.now() + 500;
+  moveMobileColumn(dx < 0 ? 1 : -1);
+}
+function onMobilePointerCancel(): void {
+  mobileSwipeStart = null;
+}
+function onMobileClickCapture(event: MouseEvent): void {
+  if (Date.now() > mobileSwipeClickUntil) return;
+  mobileSwipeClickUntil = 0;
+  event.preventDefault();
+  event.stopPropagation();
 }
 const mobileFiltersActive = computed(
   () =>
@@ -703,13 +726,18 @@ function openHeld(task: Task): void {
         ref="mobileBoard"
         class="mobile-board-track"
         data-testid="mobile-board-track"
-        @scroll.passive="syncMobileColumn"
+        @pointerdown="onMobilePointerDown"
+        @pointerup="onMobilePointerUp"
+        @pointercancel="onMobilePointerCancel"
+        @click.capture="onMobileClickCapture"
       >
         <section
-          v-for="col in mobileColumns"
+          v-for="(col, index) in mobileColumns"
           :key="col.id"
           class="mobile-board-slide"
           :data-mobile-column="col.id"
+          :aria-hidden="index !== mobileColumnIndex"
+          :style="{ transform: `translateX(${(index - mobileColumnIndex) * 100}%)` }"
         >
           <BoardColumn
             :col="col"
@@ -719,7 +747,12 @@ function openHeld(task: Task): void {
             :highlight-id="boardKey.highlightId.value"
           />
         </section>
-        <section class="mobile-board-slide mobile-parked-slide" aria-label="Held and human tasks">
+        <section
+          class="mobile-board-slide mobile-parked-slide"
+          aria-label="Held and human tasks"
+          :aria-hidden="mobileColumnIndex !== mobileColumns.length"
+          :style="{ transform: `translateX(${(mobileColumns.length - mobileColumnIndex) * 100}%)` }"
+        >
           <div class="parked-lists mobile-parked-lists">
             <button
               v-if="repo.humanTasks.length"
@@ -757,18 +790,6 @@ function openHeld(task: Task): void {
           </div>
         </section>
       </div>
-      <footer class="mobile-column-nav">
-        <button type="button" :disabled="mobileColumnIndex === 0" @click="moveMobileColumn(-1)">
-          ‹</button
-        ><span>{{ mobileColumnIndex + 1 }} / {{ mobileColumns.length + 1 }}</span
-        ><button
-          type="button"
-          :disabled="mobileColumnIndex === mobileColumns.length"
-          @click="moveMobileColumn(1)"
-        >
-          ›
-        </button>
-      </footer>
     </main>
     <Teleport to="body">
       <div
@@ -1535,27 +1556,32 @@ function openHeld(task: Task): void {
   opacity: 1;
 }
 .mobile-board-track {
-  display: flex;
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  overflow-x: auto;
+  overflow-x: hidden;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
   scrollbar-width: none;
-  touch-action: pan-x pan-y;
+  /* Keep vertical panning native. Horizontal intent is handled by pointer
+     events because a nested .col-body scroller otherwise cancels the track. */
+  touch-action: pan-y pinch-zoom;
 }
 .mobile-board-track::-webkit-scrollbar {
   display: none;
 }
 .mobile-board-slide {
-  flex: 0 0 100%;
+  position: absolute;
+  inset: 0;
+  transition: transform 220ms ease;
+  will-change: transform;
   width: 100%;
-  min-width: 100%;
   min-height: 0;
   height: 100%;
-  scroll-snap-align: start;
   overflow: hidden;
+}
+.mobile-board-slide[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
 }
 .mobile-board-slide :deep(.board-col) {
   width: 100%;
@@ -1572,27 +1598,6 @@ function openHeld(task: Task): void {
   overscroll-behavior: contain;
   padding-bottom: calc(104px + env(safe-area-inset-bottom));
   touch-action: pan-y;
-}
-.mobile-column-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  height: 34px;
-  flex: none;
-  color: var(--txt-faint);
-  font-size: 11px;
-}
-.mobile-column-nav button {
-  width: 36px;
-  height: 32px;
-  border: 0;
-  background: transparent;
-  color: var(--txt);
-  font-size: 24px;
-}
-.mobile-column-nav button:disabled {
-  opacity: 0.25;
 }
 .mobile-work-filter-layer {
   position: fixed;

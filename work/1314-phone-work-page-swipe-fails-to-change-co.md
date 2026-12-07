@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 114647
-last_close_out_gate_at: "2026-12-07T16:52:18.286Z"
 id: "1314"
 title: "Phone Work page: swipe fails to change columns and the task list stops short of the bottom"
 type: bug
-status: review
+status: done
 priority: p1
 area: web
+merged_commit: 92fd57f4ac027b569937de131454334f5008595b
 assigned_to: ai
 created_by: t@t
 branch: feat/phone-work-page-swipe-fails-to-change-co
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T15:29:10Z"
 updated_at: "2026-12-07T16:52:18Z"
+last_close_out_gate_ms: 114647
+last_close_out_gate_at: "2026-12-07T16:52:18.286Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-07T16:12:37.637Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work list fills the space above bottom navigation (target \"default\"): highlight [data-testid=\"mobile-board-track\"] matched nothing on /work (http://127.0.0.1:33539/work)"
 ---
