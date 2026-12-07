@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1315"
 title: Add a Built with RepoOS menu link on the landing page
 type: feature
@@ -71,3 +73,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T20:30:53Z · message_queued at 2026-12-07T20:30:53.621Z
 - 2026-12-07T20:30:54Z · note: review pass 2: good to go
 - 2026-12-07T20:30:56Z · message_delivered: 1 message(s)
+
