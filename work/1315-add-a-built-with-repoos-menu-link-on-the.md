@@ -1,0 +1,40 @@
+---
+id: "1315"
+title: Add a Built with RepoOS menu link on the landing page
+type: feature
+status: inbox
+priority: p2
+area: landing
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-07T19:58:36Z"
+updated_at: "2026-12-07T19:58:37Z"
+---
+## Problem
+
+The "Built with RepoOS" section (`#built-with-repoos` in `landing/src/App.vue`, added by #1311) sits about four phone screens down and nothing in the site menu links to it. Nick could not find it on repoos.org.
+
+## Desired UX
+
+The site menu has a "Built with RepoOS" item that jumps to the section, in both the desktop header and the phone menu. It comes before "The problem", matching page order.
+
+## Acceptance criteria
+
+- Desktop header and phone menu both show "Built with RepoOS" before "The problem", linking to `#built-with-repoos`.
+- Tapping it on a phone closes the menu and lands with the section heading visible below the sticky header, like the other section links.
+- The desktop header does not wrap or overflow at any width where it shows (check just above the phone-menu breakpoint, e.g. 800px and 1024px).
+- No other landing page change.
+
+## Notes for AI
+
+Follow how the existing nav links ("The problem", "How it works") are defined. If the added item makes the desktop header overflow at narrow widths, adjust only the nav spacing or breakpoint needed to fit it.
+
+## Screenshots
+
+![Phone menu on repoos.org has no link to the section](/api/tasks/1315/attachments/att_35debfb9-968a-4580-babf-40e8d6af6463.png)
+
+## Activity
+
+- 2026-12-07T19:58:36Z · created · t@t
+- 2026-12-07T19:58:37Z · screenshots
