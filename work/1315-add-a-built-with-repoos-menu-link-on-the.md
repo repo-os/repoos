@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-07T20:15:44Z"
-review_passes: 1
 id: "1315"
 title: Add a Built with RepoOS menu link on the landing page
 type: feature
-status: review
+status: active
 priority: p2
 area: landing
 assigned_to: ai
@@ -13,6 +11,8 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
+updated_at: "2026-12-07T20:16:26Z"
+review_passes: 1
 ---
 ## Problem
 
@@ -63,4 +63,5 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T20:13:59Z · status active→review
 - 2026-12-07T20:13:59Z · message_queued at 2026-12-07T20:13:59.718Z
 - 2026-12-07T20:15:44Z · note: review pass 1: good to go
-
+- 2026-12-07T20:16:26Z · status review→active
+- 2026-12-07T20:16:26Z · note: follow-up message — moved from review to active so work can be committed and re-handoffed
