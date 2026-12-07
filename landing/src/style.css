@@ -640,6 +640,7 @@ body {
   backdrop-filter: blur(12px);
 }
 .nav-link {
+  white-space: nowrap;
   font-size: 13.5px;
   color: var(--txt-dim);
   transition: color 0.15s ease;
@@ -805,7 +806,7 @@ body {
 }
 
 /*
- * mobile menu (below 768px — see DESKTOP_NAV in App.vue)
+ * mobile menu (below 1280px — see DESKTOP_NAV in App.vue)
  *
  * NOTE: no `display` here on purpose. This rule is unlayered, and unlayered
  * CSS beats anything in @layer — so setting display would silently defeat the

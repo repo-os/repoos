@@ -81,10 +81,10 @@ function onDocumentClick(e: MouseEvent): void {
   }
 }
 
-// Six inline links plus the existing theme/GitHub controls need desktop width.
-// Keep the shared mobile menu below lg (1024px) on both marketing pages.
+// Seven inline links plus the existing theme/GitHub controls need desktop width.
+// Keep the shared mobile menu below xl (1280px) on both marketing pages.
 const menuOpen = ref(false);
-const DESKTOP_NAV = "(min-width: 1024px)";
+const DESKTOP_NAV = "(min-width: 1280px)";
 
 function closeMenu(): void {
   menuOpen.value = false;
@@ -231,34 +231,34 @@ const year = new Date().getFullYear();
         <SiteLogo class="h-7 w-7" :size="28" />
         <span class="text-[15px] font-bold tracking-tight">RepoOS</span>
       </a>
-      <nav class="flex min-w-0 shrink items-center gap-3 lg:gap-6">
+      <nav class="flex min-w-0 shrink items-center gap-3 xl:gap-6">
         <a
           :href="isForClients ? siteLink('/#built-with-repoos') : '#built-with-repoos'"
-          class="nav-link hidden lg:block"
+          class="nav-link hidden xl:block"
           >Built with RepoOS</a
         >
-        <a :href="isForClients ? siteLink('/#why') : '#why'" class="nav-link hidden lg:block"
+        <a :href="isForClients ? siteLink('/#why') : '#why'" class="nav-link hidden xl:block"
           >The problem</a
         >
-        <a :href="isForClients ? siteLink('/#how') : '#how'" class="nav-link hidden lg:block"
+        <a :href="isForClients ? siteLink('/#how') : '#how'" class="nav-link hidden xl:block"
           >How it works</a
         >
-        <a :href="isForClients ? siteLink('/#team') : '#team'" class="nav-link hidden lg:block"
+        <a :href="isForClients ? siteLink('/#team') : '#team'" class="nav-link hidden xl:block"
           >The team</a
         >
         <a
           :href="isForClients ? siteLink('/#principles') : '#principles'"
-          class="nav-link hidden lg:block"
+          class="nav-link hidden xl:block"
           >Design</a
         >
-        <a :href="docsLink()" class="nav-link hidden lg:block">Docs</a>
+        <a :href="docsLink()" class="nav-link hidden xl:block">Docs</a>
         <a
           :href="siteLink('/for-clients')"
-          class="nav-link hidden lg:block"
+          class="nav-link hidden xl:block"
           :aria-current="isForClients ? 'page' : undefined"
           >For Clients</a
         >
-        <div class="theme-controls hidden lg:inline-flex">
+        <div class="theme-controls hidden xl:inline-flex">
           <div class="theme-picker">
             <button
               type="button"
@@ -353,7 +353,7 @@ const year = new Date().getFullYear();
         </a>
         <button
           type="button"
-          class="nav-burger inline-flex lg:hidden"
+          class="nav-burger inline-flex xl:hidden"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
@@ -379,7 +379,7 @@ const year = new Date().getFullYear();
       </nav>
     </div>
 
-    <div v-if="menuOpen" id="mobile-menu" class="nav-menu lg:hidden">
+    <div v-if="menuOpen" id="mobile-menu" class="nav-menu xl:hidden">
       <div class="wrap flex flex-col py-2">
         <a
           :href="isForClients ? siteLink('/#built-with-repoos') : '#built-with-repoos'"
