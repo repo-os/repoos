@@ -5,6 +5,15 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.99] - 2026-12-07
+
+- Web: on phones, swiping between Work page columns is reliable, the task list fills the screen, and the arrow buttons are gone.
+- Android and iPhone Hub: new three-hexagon app icon.
+- Landing page: new Built with RepoOS section.
+- This Mac Hub build is not Developer ID signed or notarized, so Open Anyway may still be needed.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.99)
+
 ## [v0.5.98] - 2026-12-06
 
 - Web: phone Work page now has swipeable board columns, filters behind a button, and a floating + for new tasks.
