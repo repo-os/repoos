@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-07T02:02:39.091Z: repoos check failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target \"default\"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)"
 id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
@@ -239,3 +241,4 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 - 2026-12-07T02:02:35Z · note: ui verification failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target "default"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)
 - 2026-12-07T02:02:35Z · message_queued at 2026-12-07T02:02:35.734Z
 - 2026-12-07T02:02:38Z · message_delivered: 1 message(s)
+
