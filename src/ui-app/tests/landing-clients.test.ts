@@ -77,6 +77,7 @@ describe("For Clients landing page", () => {
     expect(wrapper.find(".clients-page").exists()).toBe(true);
     const links = wrapper.findAll(".nav-link");
     expect(links.map((l) => l.text())).toEqual([
+      "Built with RepoOS",
       "The problem",
       "How it works",
       "The team",
@@ -85,8 +86,9 @@ describe("For Clients landing page", () => {
       "For Clients",
     ]);
     expect(links.at(-1)!.attributes("aria-current")).toBe("page");
-    expect(links[0]!.attributes("href")).toBe("/?theme=gruvbox&appearance=light#why");
-    expect(links[4]!.attributes("href")).toContain(
+    expect(links[0]!.attributes("href")).toBe("/?theme=gruvbox&appearance=light#built-with-repoos");
+    expect(links[1]!.attributes("href")).toBe("/?theme=gruvbox&appearance=light#why");
+    expect(links[5]!.attributes("href")).toContain(
       "docs.repoos.org/?theme=gruvbox&appearance=light",
     );
     await wrapper.get('[aria-controls="mobile-menu"]').trigger("click");
