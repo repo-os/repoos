@@ -1543,7 +1543,7 @@
 .main
   > :not(.spin):not(.page-scroll):not(.work-page):not(.agents-page):not(.ctx-page):not(
     .inputs-board-page
-  ):not(.page-fixed-layer) {
+  ):not(.page-fixed-layer):not(.mobile-board-page) {
   overflow-y: auto;
   padding-bottom: var(--page-bottom-inset);
 }
