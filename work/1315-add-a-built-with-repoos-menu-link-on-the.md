@@ -11,7 +11,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-07T19:59:42Z"
+updated_at: "2026-12-07T20:03:46Z"
 ---
 ## Problem
 
@@ -36,10 +36,10 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 ```json
 [
 {
-  "label": "Built with RepoOS in the landing navigation",
-  "target": "Landing page",
-  "route": "/",
-  "highlight": ".site-nav"
+"label": "Built with RepoOS in the landing navigation",
+"target": "Landing page",
+"route": "/",
+"highlight": ".site-nav"
 }
 ]
 ```
@@ -56,3 +56,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T19:58:43Z · status inbox→ready
 - 2026-12-07T19:58:45Z · status ready→active, branch
 - 2026-12-07T19:59:42Z · body
+- 2026-12-07T20:03:46Z · body
