@@ -12,7 +12,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-07T09:04:29Z"
+updated_at: "2026-12-07T09:38:48Z"
 last_close_out_gate_ms: 768115
 last_close_out_gate_at: "2026-12-07T09:04:21.562Z"
 review_passes: 1
@@ -254,3 +254,4 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 - 2026-12-07T08:51:16Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-07T09:04:21Z · close-out gate completed in 768s
 - 2026-12-07T09:04:29Z · status done→done, release:success
+- 2026-12-07T09:38:48Z · message_dropped: 1 queued message(s) discarded — task is done
