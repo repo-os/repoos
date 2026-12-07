@@ -12,7 +12,7 @@ branch: feat/phone-work-page-swipe-fails-to-change-co
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T15:29:10Z"
-updated_at: "2026-12-07T16:52:18Z"
+updated_at: "2026-12-07T19:58:55Z"
 last_close_out_gate_ms: 114647
 last_close_out_gate_at: "2026-12-07T16:52:18.286Z"
 review_passes: 1
@@ -83,4 +83,4 @@ The column's task list fills the screen from the header down to the bottom navig
 - 2026-12-07T16:28:42Z · message_queued at 2026-12-07T16:28:42.294Z
 - 2026-12-07T16:29:58Z · note: review pass 1: good to go
 - 2026-12-07T16:52:18Z · close-out gate completed in 115s
-
+- 2026-12-07T19:58:55Z · message_dropped: 1 queued message(s) discarded — task is done
