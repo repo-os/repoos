@@ -2,7 +2,7 @@
 id: "1314"
 title: "Phone Work page: swipe fails to change columns and the task list stops short of the bottom"
 type: bug
-status: active
+status: review
 priority: p1
 area: web
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/phone-work-page-swipe-fails-to-change-co
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T15:29:10Z"
-updated_at: "2026-12-07T15:29:41Z"
+updated_at: "2026-12-07T16:28:41Z"
 ---
 ## Problem
 
@@ -52,3 +52,4 @@ The column's task list fills the screen from the header down to the bottom navig
 - 2026-12-07T15:29:14Z · cli_override, model_override
 - 2026-12-07T15:29:38Z · status inbox→ready
 - 2026-12-07T15:29:41Z · status ready→active, branch
+- 2026-12-07T16:28:41Z · status active→review
