@@ -232,6 +232,11 @@ const year = new Date().getFullYear();
         <span class="text-[15px] font-bold tracking-tight">RepoOS</span>
       </a>
       <nav class="flex min-w-0 shrink items-center gap-3 lg:gap-6">
+        <a
+          :href="isForClients ? siteLink('/#built-with-repoos') : '#built-with-repoos'"
+          class="nav-link hidden lg:block"
+          >Built with RepoOS</a
+        >
         <a :href="isForClients ? siteLink('/#why') : '#why'" class="nav-link hidden lg:block"
           >The problem</a
         >
@@ -376,6 +381,12 @@ const year = new Date().getFullYear();
 
     <div v-if="menuOpen" id="mobile-menu" class="nav-menu lg:hidden">
       <div class="wrap flex flex-col py-2">
+        <a
+          :href="isForClients ? siteLink('/#built-with-repoos') : '#built-with-repoos'"
+          class="nav-menu-link"
+          @click="closeMenu"
+          >Built with RepoOS</a
+        >
         <a
           :href="isForClients ? siteLink('/#why') : '#why'"
           class="nav-menu-link"
