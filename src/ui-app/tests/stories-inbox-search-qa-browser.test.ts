@@ -96,6 +96,7 @@ function pageScopedCss(markup: string): string {
     scopedCss("StoriesView.vue", storiesSource, markup, "story-card"),
     scopedCss("StoriesView.vue", storiesSource, markup, "stories-notice"),
     scopedCss("WorkView.vue", workSource, markup, "work-page"),
+    scopedCss("WorkView.vue", workSource, markup, "mobile-board-page"),
     scopedCss("WorkView.vue", workSource, markup, "mobile-detail-state"),
     scopedCss("MobileWorkQueue.vue", queueSource, markup, "mobile-work"),
     scopedCss("BoardQueueSearch.vue", boardSearchSource, markup, "board-search-row"),

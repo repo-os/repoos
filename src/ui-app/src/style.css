@@ -1543,9 +1543,14 @@
 .main
   > :not(.spin):not(.page-scroll):not(.work-page):not(.agents-page):not(.ctx-page):not(
     .inputs-board-page
-  ):not(.page-fixed-layer):not(.mobile-board-page) {
+  ):not(.page-fixed-layer) {
   overflow-y: auto;
   padding-bottom: var(--page-bottom-inset);
+}
+.main > .mobile-board-page:not(.spin):not(.page-scroll):not(.work-page):not(.agents-page):not(
+  .ctx-page
+):not(.inputs-board-page):not(.page-fixed-layer) {
+  padding-bottom: 0;
 }
 /* Standard nav views span this pane's full width: do NOT add a page-level
    max-width (or centering margin) to a page shell — wide tables, step output

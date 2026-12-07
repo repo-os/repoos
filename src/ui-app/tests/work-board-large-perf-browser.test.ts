@@ -71,7 +71,9 @@ describe("Work board with 1200 tasks (WebKit, generated fixture)", () => {
       // the real rendered card; this exercises WorkView's bubbling handlers.
       const clickPrevented = await page.evaluate(({ dx, dy }) => {
         const track = document.querySelector<HTMLElement>("[data-testid='mobile-board-track']")!;
-        const card = track.querySelector<HTMLElement>("[data-task-id]")!;
+        const card = track.querySelector<HTMLElement>(
+          ".mobile-board-slide:not([aria-hidden='true']) [data-task-id]",
+        )!;
         const rect = card.getBoundingClientRect();
         const init = {
           pointerId: 9,

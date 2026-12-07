@@ -736,6 +736,7 @@ function openHeld(task: Task): void {
           :key="col.id"
           class="mobile-board-slide"
           :data-mobile-column="col.id"
+          :aria-hidden="index !== mobileColumnIndex"
           :style="{ transform: `translateX(${(index - mobileColumnIndex) * 100}%)` }"
         >
           <BoardColumn
@@ -749,6 +750,7 @@ function openHeld(task: Task): void {
         <section
           class="mobile-board-slide mobile-parked-slide"
           aria-label="Held and human tasks"
+          :aria-hidden="mobileColumnIndex !== mobileColumns.length"
           :style="{ transform: `translateX(${(mobileColumns.length - mobileColumnIndex) * 100}%)` }"
         >
           <div class="parked-lists mobile-parked-lists">
@@ -1576,6 +1578,10 @@ function openHeld(task: Task): void {
   min-height: 0;
   height: 100%;
   overflow: hidden;
+}
+.mobile-board-slide[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
 }
 .mobile-board-slide :deep(.board-col) {
   width: 100%;
