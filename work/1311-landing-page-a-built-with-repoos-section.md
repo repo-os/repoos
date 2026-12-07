@@ -3,7 +3,10 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
+needs_input: true
 questions: ["\"For each of divot", Tiao, neung, Laisen and JaiNotes, "please provide or approve a one-line description sourced from its own repo or from you.\"", "\"For each app", please provide its public URL if one should be linked, "or confirm there is no public link.\""]
+needs_input_reason: dev-error
+needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-07T00:13:49.487458Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)\"))))"
 priority: p3
 area: landing
 assigned_to: ai
@@ -12,9 +15,11 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-07T00:13:36Z"
+updated_at: "2026-12-07T00:14:01Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-07T00:14:01.502Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -185,3 +190,5 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-07T00:02:53Z · needs_input, questions
 - 2026-12-07T00:03:28Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1311 is marked **needs input**. RepoOS recorded these questions for Nick: - Please provide or approve a one-line description for divot, Tiao, neung, Laisen and JaiNotes. - For each app, provide its public URL or confirm there is no p… · stderr: Reading additional input from stdin...
 - 2026-12-07T00:13:36Z · watchdog: restarting engineer after 10m with no live process
+- 2026-12-07T00:14:01Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-07T00:13:49.487458Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
+- 2026-12-07T00:14:01Z · engineer crash recovery: resuming codex + gpt-6-luna (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-07T00:13:49.487458Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
