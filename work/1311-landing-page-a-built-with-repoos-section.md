@@ -3,9 +3,6 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-hold: true
-hold_reason: Waiting for Nick's app descriptions and links; stops the engineer restart loop
-hold_at: "2026-12-07T01:24:56.610Z"
 priority: p3
 area: landing
 assigned_to: ai
@@ -223,3 +220,4 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 - 2026-12-07T01:24:56Z · engineer stopped by request
 - 2026-12-07T01:24:56Z · held, held-reason, held-at
 - 2026-12-07T01:45:29Z · body: Approved copy (added)
+- 2026-12-07T01:45:31Z · released
