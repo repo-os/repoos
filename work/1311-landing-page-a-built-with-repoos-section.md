@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 768115
-last_close_out_gate_at: "2026-12-07T09:04:21.562Z"
 id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
-status: review
+status: done
 priority: p3
 area: landing
+merged_commit: 3dfad52bdee379e6a4785e3efab71b3c21991d6e
 assigned_to: ai
 created_by: t@t
 branch: feat/landing-page-a-built-with-repoos-section
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
 updated_at: "2026-12-07T09:04:21Z"
+last_close_out_gate_ms: 768115
+last_close_out_gate_at: "2026-12-07T09:04:21.562Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-07T02:02:39.091Z: repoos check failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target \"default\"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)"
 handoff_signal_retry_count: 2
