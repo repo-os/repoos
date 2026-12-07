@@ -193,8 +193,7 @@ const builtProjects = [
   },
   {
     name: "Laisen",
-    description:
-      "A Thai-first Android app for preparing, signing and tracking business documents.",
+    description: "A Thai-first Android app for preparing, signing and tracking business documents.",
     url: "https://laisen.jachowski.fyi",
   },
   {
@@ -704,7 +703,11 @@ const year = new Date().getFullYear();
         A few things we've built
       </h2>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article v-for="project in builtProjects" :key="project.name" class="panel flex flex-col p-6">
+        <article
+          v-for="project in builtProjects"
+          :key="project.name"
+          class="panel flex flex-col p-6"
+        >
           <h3 class="text-[17px] font-semibold">{{ project.name }}</h3>
           <p class="mt-3 flex-1 text-[14px] leading-relaxed text-[var(--txt-dim)]">
             {{ project.description }}
