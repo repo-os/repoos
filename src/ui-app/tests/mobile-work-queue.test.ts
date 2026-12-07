@@ -465,9 +465,7 @@ describe("mobile Work queue", () => {
     pointer("pointerup", { pointerId: 1, clientX: 230, clientY: 307 });
 
     expect(wrapper.get(".mobile-column-label").text()).toBe("Draft");
-    expect(
-      wrapper.findAll(".mobile-column-position button[aria-current='step']"),
-    ).toHaveLength(1);
+    expect(wrapper.findAll(".mobile-column-position button[aria-current='step']")).toHaveLength(1);
     expect(wrapper.find(".mobile-column-nav").exists()).toBe(false);
   });
 

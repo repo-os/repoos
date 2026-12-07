@@ -39,93 +39,99 @@ describe("Work board with 1200 tasks (WebKit, generated fixture)", () => {
   it.each([
     { width: 360, height: 800, dx: -18, dy: 4 },
     { width: 412, height: 915, dx: -34, dy: 11 },
-  ])("handles a touch flick and fills the phone height at $width×$height", async (size) => {
-    const context = await browser.newContext({
-      viewport: { width: size.width, height: size.height },
-      hasTouch: true,
-      isMobile: true,
-      serviceWorkers: "block",
-    });
-    const page = await context.newPage();
-    try {
-      await installLargeBoardRoutes(page, board, distDir);
-      await page.goto(`${FIXTURE_ORIGIN}/work`, { waitUntil: "domcontentloaded" });
-      await page.waitForSelector("[data-testid='mobile-board-track'] [data-task-id]");
-      const initial = await page.locator(".mobile-column-label").textContent();
-      const geometry = await page.evaluate(() => {
-        const track = document.querySelector<HTMLElement>("[data-testid='mobile-board-track']")!;
-        const main = document.querySelector<HTMLElement>(".main")!;
-        const page = document.querySelector<HTMLElement>(".mobile-board-page")!;
-        return {
-          trackBottom: track.getBoundingClientRect().bottom,
-          mainBottom: main.getBoundingClientRect().bottom,
-          pagePadding: getComputedStyle(page).paddingBottom,
-          action: document.querySelector<HTMLElement>(".mobile-add-task")!.getBoundingClientRect(),
-        };
+  ])(
+    "handles a touch flick and fills the phone height at $width×$height",
+    async (size) => {
+      const context = await browser.newContext({
+        viewport: { width: size.width, height: size.height },
+        hasTouch: true,
+        isMobile: true,
+        serviceWorkers: "block",
       });
-      expect(geometry.mainBottom - geometry.trackBottom).toBeLessThan(2);
-      expect(geometry.pagePadding).toBe("0px");
-      expect(geometry.action.bottom).toBeLessThan(size.height);
+      const page = await context.newPage();
+      try {
+        await installLargeBoardRoutes(page, board, distDir);
+        await page.goto(`${FIXTURE_ORIGIN}/work`, { waitUntil: "domcontentloaded" });
+        await page.waitForSelector("[data-testid='mobile-board-track'] [data-task-id]");
+        const initial = await page.locator(".mobile-column-label").textContent();
+        const geometry = await page.evaluate(() => {
+          const track = document.querySelector<HTMLElement>("[data-testid='mobile-board-track']")!;
+          const main = document.querySelector<HTMLElement>(".main")!;
+          const page = document.querySelector<HTMLElement>(".mobile-board-page")!;
+          return {
+            trackBottom: track.getBoundingClientRect().bottom,
+            mainBottom: main.getBoundingClientRect().bottom,
+            pagePadding: getComputedStyle(page).paddingBottom,
+            action: document
+              .querySelector<HTMLElement>(".mobile-add-task")!
+              .getBoundingClientRect(),
+          };
+        });
+        expect(geometry.mainBottom - geometry.trackBottom).toBeLessThan(2);
+        expect(geometry.pagePadding).toBe("0px");
+        expect(geometry.action.bottom).toBeLessThan(size.height);
 
-      // WebKit's headless touch context receives touch-typed PointerEvents at
-      // the real rendered card; this exercises WorkView's bubbling handlers.
-      const clickPrevented = await page.evaluate(({ dx, dy }) => {
-        const track = document.querySelector<HTMLElement>("[data-testid='mobile-board-track']")!;
-        const card = track.querySelector<HTMLElement>(
-          ".mobile-board-slide:not([aria-hidden='true']) [data-task-id]",
-        )!;
-        const rect = card.getBoundingClientRect();
-        const init = {
-          pointerId: 9,
-          pointerType: "touch",
-          isPrimary: true,
-          button: 0,
-          clientX: rect.left + rect.width / 2,
-          clientY: rect.top + Math.min(24, rect.height / 2),
-          bubbles: true,
-        };
-        card.dispatchEvent(new PointerEvent("pointerdown", init));
-        track.dispatchEvent(
-          new PointerEvent("pointerup", {
-            ...init,
-            clientX: init.clientX + dx,
-            clientY: init.clientY + dy,
-          }),
-        );
-        const click = new MouseEvent("click", { bubbles: true, cancelable: true });
-        card.dispatchEvent(click);
-        return click.defaultPrevented;
-      }, size);
-      expect(clickPrevented).toBe(true);
-      expect(await page.locator(".mobile-column-label").textContent()).not.toBe(initial);
+        // WebKit's headless touch context receives touch-typed PointerEvents at
+        // the real rendered card; this exercises WorkView's bubbling handlers.
+        const clickPrevented = await page.evaluate(({ dx, dy }) => {
+          const track = document.querySelector<HTMLElement>("[data-testid='mobile-board-track']")!;
+          const card = track.querySelector<HTMLElement>(
+            ".mobile-board-slide:not([aria-hidden='true']) [data-task-id]",
+          )!;
+          const rect = card.getBoundingClientRect();
+          const init = {
+            pointerId: 9,
+            pointerType: "touch",
+            isPrimary: true,
+            button: 0,
+            clientX: rect.left + rect.width / 2,
+            clientY: rect.top + Math.min(24, rect.height / 2),
+            bubbles: true,
+          };
+          card.dispatchEvent(new PointerEvent("pointerdown", init));
+          track.dispatchEvent(
+            new PointerEvent("pointerup", {
+              ...init,
+              clientX: init.clientX + dx,
+              clientY: init.clientY + dy,
+            }),
+          );
+          const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+          card.dispatchEvent(click);
+          return click.defaultPrevented;
+        }, size);
+        expect(clickPrevented).toBe(true);
+        expect(await page.locator(".mobile-column-label").textContent()).not.toBe(initial);
 
-      const afterHorizontal = await page.locator(".mobile-column-label").textContent();
-      await page.evaluate(() => {
-        const track = document.querySelector<HTMLElement>("[data-testid='mobile-board-track']")!;
-        const rect = track.getBoundingClientRect();
-        const init = {
-          pointerId: 10,
-          pointerType: "touch",
-          isPrimary: true,
-          button: 0,
-          clientX: rect.left + rect.width / 2,
-          clientY: rect.top + 20,
-          bubbles: true,
-        };
-        track.dispatchEvent(new PointerEvent("pointerdown", init));
-        track.dispatchEvent(
-          new PointerEvent("pointerup", {
-            ...init,
-            clientX: init.clientX + 4,
-            clientY: init.clientY + 50,
-          }),
-        );
-      });
-      expect(await page.locator(".mobile-column-label").textContent()).toBe(afterHorizontal);
-    } finally {
-      await context.close();
-    }
-  }, 120_000);
+        const afterHorizontal = await page.locator(".mobile-column-label").textContent();
+        await page.evaluate(() => {
+          const track = document.querySelector<HTMLElement>("[data-testid='mobile-board-track']")!;
+          const rect = track.getBoundingClientRect();
+          const init = {
+            pointerId: 10,
+            pointerType: "touch",
+            isPrimary: true,
+            button: 0,
+            clientX: rect.left + rect.width / 2,
+            clientY: rect.top + 20,
+            bubbles: true,
+          };
+          track.dispatchEvent(new PointerEvent("pointerdown", init));
+          track.dispatchEvent(
+            new PointerEvent("pointerup", {
+              ...init,
+              clientX: init.clientX + 4,
+              clientY: init.clientY + 50,
+            }),
+          );
+        });
+        expect(await page.locator(".mobile-column-label").textContent()).toBe(afterHorizontal);
+      } finally {
+        await context.close();
+      }
+    },
+    120_000,
+  );
 
   for (const width of WIDTHS) {
     it(`opens, filters, and scrolls at ${width}px within budget`, async () => {
