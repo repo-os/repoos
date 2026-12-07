@@ -1,14 +1,13 @@
 ---
-last_close_out_gate_ms: 978813
-last_close_out_gate_at: "2026-12-07T10:22:24.405Z"
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
-status: review
+status: done
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 25919d83
 priority: p2
 area: general
+merged_commit: 18077e11adc61b1f7d27c3c5516beaf7cacc2828
 assigned_to: ai
 created_by: t@t
 branch: feat/android-and-iphone-hub-use-the-three-hex
@@ -16,6 +15,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
 updated_at: "2026-12-07T10:22:24Z"
+last_close_out_gate_ms: 978813
+last_close_out_gate_at: "2026-12-07T10:22:24.405Z"
 last_check_failure: "repoos check at 2026-12-07T09:38:51.562Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 close_out_repair_count: 1

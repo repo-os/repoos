@@ -37,6 +37,18 @@ mobile/
 
 ## Build
 
+### App icons
+
+Regenerate the Android launcher icons, iOS AppIcon, and shared mobile dev icon
+from the Hub's three-hexagon artwork with:
+
+```bash
+swift scripts/generate-app-icons.swift
+```
+
+The Android adaptive foreground keeps the complete mark inside the circle and
+squircle safe area. The iOS output is opaque as required by App Store icons.
+
 The web shell (`www/`) and native projects are independent of the repo's main
 `src/` TypeScript build. From this directory:
 
