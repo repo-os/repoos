@@ -11,7 +11,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-07T19:58:45Z"
+updated_at: "2026-12-07T19:59:42Z"
 ---
 ## Problem
 
@@ -32,6 +32,18 @@ The site menu has a "Built with RepoOS" item that jumps to the section, in both 
 
 Follow how the existing nav links ("The problem", "How it works") are defined. If the added item makes the desktop header overflow at narrow widths, adjust only the nav spacing or breakpoint needed to fit it.
 
+## Shots
+```json
+[
+{
+  "label": "Built with RepoOS in the landing navigation",
+  "target": "Landing page",
+  "route": "/",
+  "highlight": ".site-nav"
+}
+]
+```
+
 ## Screenshots
 
 ![Phone menu on repoos.org has no link to the section](/api/tasks/1315/attachments/att_35debfb9-968a-4580-babf-40e8d6af6463.png)
@@ -43,3 +55,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T19:58:41Z · cli_override, model_override
 - 2026-12-07T19:58:43Z · status inbox→ready
 - 2026-12-07T19:58:45Z · status ready→active, branch
+- 2026-12-07T19:59:42Z · body
