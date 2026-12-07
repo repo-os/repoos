@@ -65,3 +65,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T20:15:44Z · note: review pass 1: good to go
 - 2026-12-07T20:16:26Z · status review→active
 - 2026-12-07T20:16:26Z · note: follow-up message — moved from review to active so work can be committed and re-handoffed
+- 2026-12-07T20:16:26Z · message_delivered: 1 message(s)
