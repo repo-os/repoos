@@ -1,0 +1,36 @@
+---
+id: "1312"
+title: Engineer waiting on needs-input keeps getting restarted by the watchdog and CTO monitor
+type: bug
+status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Notes for AI"
+priority: p1
+area: server
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-07T01:26:56Z"
+updated_at: "2026-12-07T01:26:57Z"
+---
+## Problem
+
+#1311's engineer correctly asked for missing facts and stopped. The watchdog ("restarting engineer after 10m with no live process") and the CTO monitor ("restart-stalled-agent") kept restarting it, about 20 times between 2026-12-06 14:44Z and 17:47Z and still running the next morning, even after "escalated to needs_input". Each restart spends model quota and changes nothing.
+
+Also seen on the same task: the stored `questions` value was split on commas, so one question about five apps became several fragments.
+
+## Desired UX
+
+A task waiting for the human's answer stays stopped, shows its question whole, and starts again only when the human replies or starts it.
+
+## Acceptance criteria
+
+- No automatic restart (watchdog, CTO monitor, crash or stall recovery) while a task is waiting on a human answer.
+- A question containing commas is stored and shown as one question.
+- Tests cover both.
+
+## Activity
+
+- 2026-12-07T01:26:56Z · created · t@t
+- 2026-12-07T01:26:57Z · needs_input
