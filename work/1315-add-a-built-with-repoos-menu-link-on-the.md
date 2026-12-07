@@ -8,8 +8,10 @@ area: landing
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-07T19:58:37Z"
+updated_at: "2026-12-07T19:58:41Z"
 ---
 ## Problem
 
@@ -38,3 +40,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 
 - 2026-12-07T19:58:36Z · created · t@t
 - 2026-12-07T19:58:37Z · screenshots
+- 2026-12-07T19:58:41Z · cli_override, model_override
