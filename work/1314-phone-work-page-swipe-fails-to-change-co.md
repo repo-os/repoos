@@ -11,7 +11,7 @@ branch: feat/phone-work-page-swipe-fails-to-change-co
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T15:29:10Z"
-updated_at: "2026-12-07T15:29:41Z"
+updated_at: "2026-12-07T15:42:16Z"
 ---
 ## Problem
 
@@ -39,6 +39,18 @@ The column's task list fills the screen from the header down to the bottom navig
 - No other new UI. Desktop board unchanged.
 - Run the large-board perf test (`src/ui-app/tests/work-board-large-perf-browser.test.ts`).
 
+## Shots
+```json
+[
+{
+  "label": "Phone Work list fills the space above bottom navigation",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-testid=\"mobile-board-track\"]"
+}
+]
+```
+
 ## Screenshots
 
 ![f3989a9f-image](/api/tasks/1314/attachments/att_79f50a18-fb35-4089-a978-dc54bf245de9.png)
@@ -52,3 +64,4 @@ The column's task list fills the screen from the header down to the bottom navig
 - 2026-12-07T15:29:14Z · cli_override, model_override
 - 2026-12-07T15:29:38Z · status inbox→ready
 - 2026-12-07T15:29:41Z · status ready→active, branch
+- 2026-12-07T15:42:16Z · body
