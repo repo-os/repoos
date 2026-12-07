@@ -103,3 +103,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-07T09:46:17Z · body
 - 2026-12-07T09:48:00Z · status active→review
 - 2026-12-07T09:48:01Z · message_queued at 2026-12-07T09:48:01.566Z
+- 2026-12-07T09:48:01Z · note: shots: skipped — the diff (26 changed paths) touches no capture target's globs — no UI change to capture
