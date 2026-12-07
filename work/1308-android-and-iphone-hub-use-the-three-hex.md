@@ -1,5 +1,4 @@
 ---
-close_out_repair_count: 1
 id: "1308"
 title: "Android and iPhone Hub: use the three-hexagon cluster app icon"
 type: feature
@@ -14,7 +13,8 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-07T08:51:17Z"
+updated_at: "2026-12-07T08:55:14Z"
+close_out_repair_count: 1
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -85,4 +85,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-07T08:51:16Z · status review→active
 - 2026-12-07T08:51:16Z · note: close-out repair: gate-failure
 - 2026-12-07T08:51:17Z · message_delivered: 1 message(s)
-
+- 2026-12-07T08:55:14Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I couldn’t safely merge `main` or run the requested check. The worktree is clean and #1308 is active, but direct merge failed because the shared Git index is locked. `repoos sync 1308` also refused while an agent turn is in progress. A sep… · stderr: 2026-12-07T08:51:20.896066Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request 2026-12-07T08:51:20.935385Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request 2026-12-07T08:51:21.187047Z ERROR r…
