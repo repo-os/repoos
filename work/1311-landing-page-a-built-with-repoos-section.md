@@ -4,6 +4,9 @@ title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen
 type: feature
 status: active
 questions: ["\"Please provide or approve a one-line description and exact public URL (or “no public link”) for divot", Tiao, neung, Laisen, "and JaiNotes. Reply with five lines: Name — description — URL/no link.\""]
+hold: true
+hold_reason: Waiting for Nick's app descriptions and links; stops the engineer restart loop
+hold_at: "2026-12-07T01:24:56.610Z"
 priority: p3
 area: landing
 assigned_to: ai
@@ -207,3 +210,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-07T01:16:08Z · note: stopped orphaned engineer pid 54151
 - 2026-12-07T01:24:34Z · note: adopted orphaned engineer pid 55198
 - 2026-12-07T01:24:56Z · engineer stopped by request
+- 2026-12-07T01:24:56Z · held, held-reason, held-at
