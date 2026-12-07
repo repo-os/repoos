@@ -173,6 +173,36 @@ const roles = [
   ["CTO", "Watches the board for stuck work, tech debt and decisions that need a human."],
 ];
 
+const builtProjects = [
+  {
+    name: "divot",
+    description: "An open-source Mac status bar designed around the camera notch.",
+    url: "https://github.com/divotbar/divot",
+  },
+  {
+    name: "Tiao",
+    description:
+      "An Android app for frequent travellers: currencies, time zones, sunrise and local info when you land.",
+    url: "https://tiao.jachowski.fyi",
+  },
+  {
+    name: "Neung",
+    description:
+      "One person, one button: a tiny, private Android app for calling the person you call most.",
+    url: "https://neung.jachowski.fyi",
+  },
+  {
+    name: "Laisen",
+    description:
+      "A Thai-first Android app for preparing, signing and tracking business documents.",
+    url: "https://laisen.jachowski.fyi",
+  },
+  {
+    name: "JaiNotes",
+    description: "A native, local-first notes app that works offline.",
+  },
+];
+
 const notList = [
   {
     title: "Not a hosted copy of your project",
@@ -664,6 +694,31 @@ const year = new Date().getFullYear();
             </div>
           </dl>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ BUILT WITH REPOOS ============ -->
+    <section id="built-with-repoos" class="wrap pb-20 sm:pb-24">
+      <p class="eyebrow mb-3">Built with RepoOS</p>
+      <h2 class="max-w-[26ch] text-[30px] font-bold leading-tight tracking-tight sm:text-[38px]">
+        A few things we've built
+      </h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article v-for="project in builtProjects" :key="project.name" class="panel flex flex-col p-6">
+          <h3 class="text-[17px] font-semibold">{{ project.name }}</h3>
+          <p class="mt-3 flex-1 text-[14px] leading-relaxed text-[var(--txt-dim)]">
+            {{ project.description }}
+          </p>
+          <a
+            v-if="project.url"
+            :href="project.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex w-fit items-center gap-1 text-[13px] font-medium text-[var(--cyan)] hover:underline focus-visible:underline"
+          >
+            Visit {{ project.name }} <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
       </div>
     </section>
 
