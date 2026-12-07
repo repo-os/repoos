@@ -11,7 +11,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-07T20:16:26Z"
+updated_at: "2026-12-07T20:16:48Z"
 review_passes: 1
 ---
 ## Problem
