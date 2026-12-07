@@ -564,7 +564,7 @@ describe("feature releases", () => {
     }
 
     // A newer version supersedes the remembered dismissal.
-    localStorage.setItem("repoos.releaseUpdate.dismissedVersion", "0.5.99");
+    localStorage.setItem("repoos.releaseUpdate.dismissedVersion", "0.5.45");
     const next = mount(ReleaseUpdateNotification, { attachTo: document.body });
     try {
       await flushPromises();
