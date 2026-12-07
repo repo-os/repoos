@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-07T16:12:37.637Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work list fills the space above bottom navigation (target \"default\"): highlight [data-testid=\"mobile-board-track\"] matched nothing on /work (http://127.0.0.1:33539/work)"
 id: "1314"
 title: "Phone Work page: swipe fails to change columns and the task list stops short of the bottom"
 type: bug
@@ -71,3 +73,4 @@ The column's task list fills the screen from the header down to the bottom navig
 - 2026-12-07T16:12:33Z · note: ui verification failed: ui verification failed (1 issue(s)): [missing-target] Phone Work list fills the space above bottom navigation (target "default"): highlight [data-testid="mobile-board-track"] matched nothing on /work (http://127.0.0.1:33539/work)
 - 2026-12-07T16:12:34Z · message_queued at 2026-12-07T16:12:34.284Z
 - 2026-12-07T16:12:37Z · message_delivered: 1 message(s)
+
