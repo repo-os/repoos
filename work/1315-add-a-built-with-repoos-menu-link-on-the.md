@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1315"
 title: Add a Built with RepoOS menu link on the landing page
 type: feature
@@ -13,7 +11,9 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-07T20:30:56Z"
+updated_at: "2026-12-07T20:33:52Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
 ---
 ## Problem
@@ -73,4 +73,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T20:30:53Z · message_queued at 2026-12-07T20:30:53.621Z
 - 2026-12-07T20:30:54Z · note: review pass 2: good to go
 - 2026-12-07T20:30:56Z · message_delivered: 1 message(s)
-
+- 2026-12-07T20:33:52Z · body
