@@ -3,9 +3,6 @@ id: "1311"
 title: "Landing page: a Built with RepoOS section for divot, Tiao, neung, Laisen and JaiNotes"
 type: feature
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-07T00:14:13.480541Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)\"))))"
 priority: p3
 area: landing
 assigned_to: ai
@@ -14,7 +11,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-07T00:14:26Z"
+updated_at: "2026-12-07T00:14:31Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 2
@@ -194,3 +191,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-07T00:14:06Z · needs_input
 - 2026-12-07T00:14:26Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-07T00:14:13.480541Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)"))))
 - 2026-12-07T00:14:26Z · engineer crash recovery: resuming codex + gpt-6-luna (2/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-07T00:14:13.480541Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: erro…
+- 2026-12-07T00:14:31Z · needs_input
