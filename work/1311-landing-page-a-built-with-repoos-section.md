@@ -237,3 +237,4 @@ Nick approved these descriptions and links on 2026-12-07. Use them as written; t
 - 2026-12-07T01:56:15Z · body
 - 2026-12-07T01:59:36Z · CTO nudge: held — handoff gate is running
 - 2026-12-07T02:02:35Z · note: ui verification failed: ui verification failed (2 issue(s)): [missing-target] Built with RepoOS project cards (target "default"): highlight #built-with-repoos matched nothing on / (http://127.0.0.1:35291/work); [route] Built with RepoOS project cards: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:35291/work) (http://127.0.0.1:35291/work)
+- 2026-12-07T02:02:35Z · message_queued at 2026-12-07T02:02:35.734Z
