@@ -15,7 +15,7 @@ branch: feat/landing-page-a-built-with-repoos-section
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-06T14:09:27Z"
-updated_at: "2026-12-07T01:24:56Z"
+updated_at: "2026-12-07T01:45:29Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-06T15:58:55.096Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:05:15.500Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-06T16:11:30.371Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 5
@@ -39,6 +39,18 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 
 - Landing site code is in `landing/`.
 - No other new UI.
+
+## Approved copy
+Nick approved these descriptions and links on 2026-12-07. Use them as written; this answers the open questions.
+
+| App | Description | Link |
+|---|---|---|
+| divot | An open-source Mac status bar designed around the camera notch. | https://github.com/divotbar/divot |
+| Tiao | An Android app for frequent travellers: currencies, time zones, sunrise and local info when you land. | https://tiao.jachowski.fyi |
+| Neung | One person, one button: a tiny, private Android app for calling the person you call most. | https://neung.jachowski.fyi |
+| Laisen | A Thai-first Android app for preparing, signing and tracking business documents. | https://laisen.jachowski.fyi |
+| JaiNotes | A native, local-first notes app that works offline. | none (no public link) |
+
 
 ## Activity
 
@@ -211,3 +223,4 @@ A "Built with RepoOS" section on the landing page with one card per app: name, a
 - 2026-12-07T01:24:34Z · note: adopted orphaned engineer pid 55198
 - 2026-12-07T01:24:56Z · engineer stopped by request
 - 2026-12-07T01:24:56Z · held, held-reason, held-at
+- 2026-12-07T01:45:29Z · body: Approved copy (added)
