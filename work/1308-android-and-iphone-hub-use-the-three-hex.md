@@ -13,7 +13,7 @@ branch: feat/android-and-iphone-hub-use-the-three-hex
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T20:53:49Z"
-updated_at: "2026-12-07T09:38:48Z"
+updated_at: "2026-12-07T09:38:51Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 375px within budget on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: a0dc639c3f7be66b86025c856161450cf7b44ad1
 handoff_signal_retry_count: 2
@@ -99,3 +99,4 @@ On an Android phone or iPhone, the RepoOS Hub icon on the home screen and in the
 - 2026-12-07T09:07:31Z · body
 - 2026-12-07T09:21:10Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 375px within budget on bee — fix it in the feature branch and re-run the gate
 - 2026-12-07T09:38:48Z · message_queued at 2026-12-07T09:38:48.552Z
+- 2026-12-07T09:38:51Z · message_delivered: 1 message(s)
