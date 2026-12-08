@@ -11,7 +11,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-08T03:43:53Z"
+updated_at: "2026-12-08T03:43:55Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
@@ -23,13 +23,12 @@ The "Built with RepoOS" section (`#built-with-repoos` in `landing/src/App.vue`, 
 ## Desired UX
 The site menu has a "Built with RepoOS" item that jumps to the section, in both the desktop header and the phone menu. It sits after "Design" and before "Docs" (Nick, 8 Dec): with the on-page section links, ahead of the links that leave the page.
 
-
 ## Acceptance criteria
-
-- Desktop header and phone menu both show "Built with RepoOS" before "The problem", linking to `#built-with-repoos`.
+- Desktop header and phone menu both show "Built with RepoOS" after "Design" and before "Docs", linking to `#built-with-repoos`.
 - Tapping it on a phone closes the menu and lands with the section heading visible below the sticky header, like the other section links.
-- The desktop header does not wrap or overflow at any width where it shows (check just above the phone-menu breakpoint, e.g. 800px and 1024px).
-- No other landing page change.
+- The desktop header does not wrap or overflow at any width where it shows (check at the breakpoint where it appears).
+- No other landing page change beyond what the header fit needs.
+
 
 ## Notes for AI
 
@@ -75,3 +74,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T20:30:56Z · message_delivered: 1 message(s)
 - 2026-12-07T20:33:52Z · body
 - 2026-12-08T03:43:53Z · body: Desired UX (added 1, removed 1)
+- 2026-12-08T03:43:55Z · body: Acceptance criteria (added 3, removed 3)
