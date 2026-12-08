@@ -101,3 +101,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T12:39:23Z · status active→review
 - 2026-12-08T12:39:24Z · message_delivered: 1 message(s)
 - 2026-12-08T12:43:24Z · message_queued at 2026-12-08T12:43:24.186Z
+- 2026-12-08T12:43:24Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
