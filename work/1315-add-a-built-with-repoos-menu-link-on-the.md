@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-08T13:12:12Z"
-review_passes: 3
+last_close_out_gate_ms: 148915
+last_close_out_gate_at: "2026-12-08T13:15:02.787Z"
 id: "1315"
 title: Add a Built with RepoOS menu link on the landing page
 type: feature
@@ -13,6 +13,8 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
+updated_at: "2026-12-08T13:15:02Z"
+review_passes: 3
 last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 dev_error_count: 1
 ---
@@ -109,4 +111,5 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T13:10:46Z · status active→review
 - 2026-12-08T13:10:47Z · message_queued at 2026-12-08T13:10:47.901Z
 - 2026-12-08T13:12:11Z · note: review pass 3: good to go
+- 2026-12-08T13:15:02Z · close-out gate completed in 149s
 
