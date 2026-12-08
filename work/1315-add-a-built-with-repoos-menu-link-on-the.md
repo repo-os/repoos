@@ -11,7 +11,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-07T20:33:52Z"
+updated_at: "2026-12-08T03:43:53Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
@@ -21,8 +21,8 @@ review_passes: 2
 The "Built with RepoOS" section (`#built-with-repoos` in `landing/src/App.vue`, added by #1311) sits about four phone screens down and nothing in the site menu links to it. Nick could not find it on repoos.org.
 
 ## Desired UX
+The site menu has a "Built with RepoOS" item that jumps to the section, in both the desktop header and the phone menu. It sits after "Design" and before "Docs" (Nick, 8 Dec): with the on-page section links, ahead of the links that leave the page.
 
-The site menu has a "Built with RepoOS" item that jumps to the section, in both the desktop header and the phone menu. It comes before "The problem", matching page order.
 
 ## Acceptance criteria
 
@@ -74,3 +74,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-07T20:30:54Z · note: review pass 2: good to go
 - 2026-12-07T20:30:56Z · message_delivered: 1 message(s)
 - 2026-12-07T20:33:52Z · body
+- 2026-12-08T03:43:53Z · body: Desired UX (added 1, removed 1)
