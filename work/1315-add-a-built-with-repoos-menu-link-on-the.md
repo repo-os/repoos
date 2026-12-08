@@ -2,7 +2,7 @@
 id: "1315"
 title: Add a Built with RepoOS menu link on the landing page
 type: feature
-status: active
+status: review
 priority: p2
 area: landing
 assigned_to: ai
@@ -98,3 +98,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T12:38:23Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-08T12:39:08Z · queued message undelivered for 311m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-08T12:39:23Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The failed gate points to the UI smoke browser being offline while the app tries to preconnect to Google Fonts. I’ll check how that smoke test detects console errors and whether the landing page is responsible, then make the narrowest dura… · stderr: 2026-12-08T07:12:27.582680Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out 2026-12-08T07:12:27.716296Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+- 2026-12-08T12:39:23Z · status active→review
