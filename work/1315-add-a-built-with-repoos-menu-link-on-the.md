@@ -2,7 +2,7 @@
 id: "1315"
 title: Add a Built with RepoOS menu link on the landing page
 type: feature
-status: review
+status: active
 priority: p2
 area: landing
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-08T03:57:40Z"
+updated_at: "2026-12-08T03:57:41Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
@@ -80,4 +80,3 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T03:48:44Z · body
 - 2026-12-08T03:53:22Z · body
 - 2026-12-08T03:57:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Moved “Built with RepoOS” to after “Design” and before “Docs” in both menus, updated the desktop and phone menu order assertions, and kept the header fit fix. The scoped check passed. ::repoos-handoff-ready:: · stderr: (empty)
-- 2026-12-08T03:57:40Z · status active→review
