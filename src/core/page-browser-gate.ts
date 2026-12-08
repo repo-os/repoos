@@ -62,6 +62,19 @@ export function isBenignFailedResourceUrl(url: string): boolean {
   }
 }
 
+/** Browser console variants for failed webfont preconnects and stylesheet loads. */
+export function isBenignFailedResourceConsoleError(text: string, url = ""): boolean {
+  if (text.startsWith("Failed to load resource")) {
+    const embeddedUrl = /\((https?:\/\/[^)]+)\)/.exec(text)?.[1] ?? "";
+    return isBenignFailedResourceUrl(url || embeddedUrl);
+  }
+  const preconnectUrl = /^Failed to preconnect to (\S+?)(?:\.?\s|$)/.exec(text)?.[1];
+  return Boolean(
+    preconnectUrl &&
+    (isBenignFailedResourceUrl(preconnectUrl) || isBenignFailedResourceUrl(`${preconnectUrl}/`)),
+  );
+}
+
 /**
  * Whether an HTTP response should count against the gate. Scoped to the preview
  * origin and excludes static assets; favicon-style paths are never failures.
@@ -97,8 +110,7 @@ export function createPageGateCollector(pageOrigin?: string): PageGateCollector 
         const text = msg.text();
         const url = msg.location().url;
         if (text.startsWith("Failed to load resource")) {
-          const failUrl = url || text;
-          if (isBenignFailedResourceUrl(failUrl)) return;
+          if (isBenignFailedResourceConsoleError(text, url)) return;
           issues.push({ kind: "request", message: text, url: url || undefined });
         } else {
           // WebKit reports a failed <link rel="preconnect"> as a console error
@@ -106,16 +118,7 @@ export function createPageGateCollector(pageOrigin?: string): PageGateCollector 
           // or sandboxed capture hosts hit this for the webfont CDNs, where the
           // app falls back to system fonts — the same cosmetic failure the
           // benign-URL list already covers (#1225).
-          const preconnectUrl = /^Failed to preconnect to (\S+?)\.?(?:\s|$)/.exec(text)?.[1];
-          if (
-            preconnectUrl &&
-            // WebKit usually keeps the host's trailing slash, but a bare-host
-            // form has no path for the benign pattern to anchor on.
-            (isBenignFailedResourceUrl(preconnectUrl) ||
-              isBenignFailedResourceUrl(`${preconnectUrl}/`))
-          ) {
-            return;
-          }
+          if (isBenignFailedResourceConsoleError(text, url)) return;
           issues.push({ kind: "console", message: text, url: url || undefined });
         }
       });
