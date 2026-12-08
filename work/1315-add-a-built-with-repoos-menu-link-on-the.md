@@ -104,3 +104,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T12:43:24Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-08T12:46:40Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-08T12:46:40Z · status active→review
+- 2026-12-08T12:46:40Z · message_delivered: 1 message(s)
