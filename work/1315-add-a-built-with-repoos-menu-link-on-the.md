@@ -2,7 +2,7 @@
 id: "1315"
 title: Add a Built with RepoOS menu link on the landing page
 type: feature
-status: active
+status: review
 priority: p2
 area: landing
 assigned_to: ai
@@ -108,4 +108,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T12:48:23Z · CTO nudge: held — handoff gate is running
 - 2026-12-08T13:02:52Z · body
 - 2026-12-08T13:10:43Z · note: ui verification passed: 1 of 1 shot captured with clean console
-- 2026-12-08T13:10:46Z · engineer stopped by request
+- 2026-12-08T13:10:46Z · status active→review
