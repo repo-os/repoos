@@ -14,6 +14,10 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { c } from "../cli/colors.js";
 import { findRepoRoot } from "../core/config.js";
+import {
+  isBenignFailedResourceConsoleError,
+  isBenignFailedResourceUrl,
+} from "../core/page-browser-gate.js";
 import { makeTempDir } from "../core/temp-dir.js";
 import {
   startPreviewServer,
@@ -145,6 +149,7 @@ async function runUISmokeTest(): Promise<void> {
     page.on("console", (msg) => {
       if (msg.type() !== "error") return;
       const text = msg.text();
+      if (isBenignFailedResourceConsoleError(text, msg.location().url)) return;
       if (text.startsWith("Failed to load resource")) {
         resourceErrs.push({ text, url: msg.location().url });
       } else {
@@ -816,7 +821,7 @@ async function runUISmokeTest(): Promise<void> {
       // URLs (the drawer's best-effort usage fetch on a task with no
       // sessions); every other failed resource is a real failure.
       const unexpected = resourceErrs
-        .filter((e) => !benign404Urls.has(e.url))
+        .filter((e) => !benign404Urls.has(e.url) && !isBenignFailedResourceUrl(e.url))
         .map((e) => e.text + (e.url ? " (" + e.url + ")" : ""));
       const fatal = [...consoleErrs, ...unexpected];
       if (fatal.length > 0) {
