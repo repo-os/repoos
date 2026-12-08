@@ -11,7 +11,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-08T13:10:46Z"
+updated_at: "2026-12-08T13:10:47Z"
 last_check_failure: "repoos check at 2026-12-07T20:30:56.963Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
 dev_error_count: 1
@@ -107,4 +107,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T13:02:52Z · body
 - 2026-12-08T13:10:43Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-08T13:10:46Z · status active→review
-
+- 2026-12-08T13:10:47Z · message_queued at 2026-12-08T13:10:47.901Z
