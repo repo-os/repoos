@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   checkHorizontalOverflowAtViewport,
   createPageGateCollector,
+  isBenignFailedResourceConsoleError,
   isBenignFailedResourceUrl,
   shouldRecordFailedHttpResponse,
 } from "../../core/page-browser-gate.js";
@@ -72,7 +73,7 @@ describe("page-browser-gate (#0680)", () => {
     handlers.console[0]?.({
       type: () => "error",
       text: () =>
-        'Failed to preconnect to https://fonts.googleapis.com/. Error: Error resolving "fonts.googleapis.com": Name or service not known',
+        "Failed to preconnect to https://fonts.googleapis.com/. Error: The Internet connection appears to be offline.",
       location: () => ({ url: "" }),
     });
     handlers.console[0]?.({
@@ -82,6 +83,26 @@ describe("page-browser-gate (#0680)", () => {
       location: () => ({ url: "" }),
     });
     expect(collector.drain()).toHaveLength(0);
+  });
+
+  it("treats failed webfont resource console messages as benign", () => {
+    expect(
+      isBenignFailedResourceConsoleError(
+        "Failed to load resource: The Internet connection appears to be offline.",
+        "https://fonts.googleapis.com/css2?family=Sora&display=swap",
+      ),
+    ).toBe(true);
+    expect(
+      isBenignFailedResourceConsoleError(
+        "Failed to load resource: The Internet connection appears to be offline. (https://fonts.gstatic.com/s/sora.woff2)",
+      ),
+    ).toBe(true);
+    expect(
+      isBenignFailedResourceConsoleError(
+        "Failed to load resource: The Internet connection appears to be offline.",
+        "https://evil.example/app.js",
+      ),
+    ).toBe(false);
   });
 
   it("still records non-benign preconnect failures", () => {
