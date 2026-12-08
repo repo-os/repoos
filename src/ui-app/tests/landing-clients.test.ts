@@ -87,15 +87,16 @@ describe("For Clients landing page", () => {
     ]);
     expect(links.at(-1)!.attributes("aria-current")).toBe("page");
     expect(links[0]!.attributes("href")).toBe("/?theme=gruvbox&appearance=light#why");
-    expect(links[4]!.attributes("href")).toBe(
-      "/?theme=gruvbox&appearance=light#built-with-repoos",
-    );
+    expect(links[4]!.attributes("href")).toBe("/?theme=gruvbox&appearance=light#built-with-repoos");
     expect(links[5]!.attributes("href")).toContain(
       "docs.repoos.org/?theme=gruvbox&appearance=light",
     );
     await wrapper.get('[aria-controls="mobile-menu"]').trigger("click");
     expect(
-      wrapper.findAll("#mobile-menu .nav-menu-link").map((link) => link.text()).slice(0, 7),
+      wrapper
+        .findAll("#mobile-menu .nav-menu-link")
+        .map((link) => link.text())
+        .slice(0, 7),
     ).toEqual([
       "The problem",
       "How it works",
