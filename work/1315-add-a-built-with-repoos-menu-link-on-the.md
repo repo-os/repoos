@@ -12,7 +12,7 @@ branch: feat/add-a-built-with-repoos-menu-link-on-the
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T19:58:36Z"
-updated_at: "2026-12-08T13:15:02Z"
+updated_at: "2026-12-08T13:16:27Z"
 last_close_out_gate_ms: 148915
 last_close_out_gate_at: "2026-12-08T13:15:02.787Z"
 review_passes: 3
@@ -113,4 +113,4 @@ Follow how the existing nav links ("The problem", "How it works") are defined. I
 - 2026-12-08T13:10:47Z · message_queued at 2026-12-08T13:10:47.901Z
 - 2026-12-08T13:12:11Z · note: review pass 3: good to go
 - 2026-12-08T13:15:02Z · close-out gate completed in 149s
-
+- 2026-12-08T13:16:27Z · status done→done, release:success
