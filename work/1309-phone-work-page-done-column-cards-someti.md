@@ -60,3 +60,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T06:06:40Z · message_queued at 2026-12-09T06:06:40.039Z
 - 2026-12-09T06:06:40Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-09T06:10:35Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-09T06:10:35Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Remote build has passed and the changed-path suite is now running on the task checkpoint. The earlier interruption occurred before the gate could print its final summary, so I’m watching this run through the remaining tests and local guard… · stderr: 2026-12-09T06:04:59.143140Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 53572
