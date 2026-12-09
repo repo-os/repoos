@@ -12,7 +12,7 @@ branch: feat/phone-work-page-parked-column-won-t-scro
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T08:58:21Z"
+updated_at: "2026-12-09T09:18:15Z"
 last_close_out_gate_ms: 665881
 last_close_out_gate_at: "2026-12-09T08:57:14.004Z"
 review_passes: 1
@@ -101,3 +101,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T08:36:17Z · close-out gate completed in 168s
 - 2026-12-09T08:57:14Z · close-out gate completed in 666s
 - 2026-12-09T08:58:21Z · status done→done, release:success
+- 2026-12-09T09:18:15Z · message_dropped: 1 queued message(s) discarded — task is done
