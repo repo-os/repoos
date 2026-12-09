@@ -7,12 +7,12 @@ needs_input: true
 needs_input_reason: underspecified
 needs_input_detail: "missing sections: Desired UX, Acceptance criteria, Notes for AI"
 priority: p2
-area: web
+area: [mobile, web]
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:39:31Z"
+updated_at: "2026-12-09T07:39:37Z"
 ---
 ## Problem
 
@@ -46,3 +46,4 @@ Check at phone width (~390px) in the Work page views. Related: #1309 (phone Work
 - 2026-12-09T07:39:29Z · created · t@t
 - 2026-12-09T07:39:29Z · screenshots
 - 2026-12-09T07:39:31Z · needs_input
+- 2026-12-09T07:39:37Z · area
