@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-09T19:46:39Z"
+review_passes: 1
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -17,7 +19,6 @@ branch: feat/landing-page-must-be-readable-without-ja
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T19:46:39Z"
 handoff_signal_retry_count: 2
 dev_error_count: 1
 ---
@@ -181,3 +182,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T19:44:44Z · status active→review
 - 2026-12-09T19:44:44Z · message_queued at 2026-12-09T19:44:44.875Z
 - 2026-12-09T19:46:39Z · note: review pass 1: needs some work
+
