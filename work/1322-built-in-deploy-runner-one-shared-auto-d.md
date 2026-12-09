@@ -186,3 +186,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T23:18:11Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-09T23:22:24Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T23:22:46Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-09T23:22:46Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: QA browser tests pass locally after the empty-state overflow fix. Requesting handoff again. · stderr: (empty)
