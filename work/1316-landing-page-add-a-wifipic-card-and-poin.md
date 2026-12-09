@@ -2,7 +2,7 @@
 id: "1316"
 title: "Landing page: add a WifiPic card and point divot and JaiNotes at their sites"
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: landing
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
-updated_at: "2026-12-09T03:29:04Z"
+updated_at: "2026-12-09T03:29:07Z"
 ---
 ## Problem
 
@@ -36,3 +36,4 @@ Nick asked for these addresses on 9 Dec and is putting the sites up himself. `wi
 
 - 2026-12-09T03:29:02Z · created · t@t
 - 2026-12-09T03:29:04Z · cli_override, model_override
+- 2026-12-09T03:29:07Z · status inbox→ready
