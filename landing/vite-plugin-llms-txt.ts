@@ -241,6 +241,30 @@ export function collectLandingAgentFileFailures(repoRoot = defaultRepoRoot()): s
       "landing call to action does not render the shared prompt preview from agent/cta.ts",
     );
   }
+  const indexMd = readText(
+    path.join(distRoot, "index.md"),
+    "landing/dist/index.md (vite build must emit it)",
+    failures,
+  );
+  if (indexMd) {
+    if (!indexMd.includes("Built with RepoOS")) {
+      failures.push("landing/dist/index.md does not include the Built with RepoOS section");
+    }
+    if (!/^# The repo is the operating system\./m.test(indexMd)) {
+      failures.push("landing/dist/index.md hero heading is broken across lines");
+    }
+    if (!indexMd.includes("```bash")) {
+      failures.push("landing/dist/index.md is missing a fenced install command");
+    }
+  }
+
+  for (const relative of ["robots.txt", "sitemap.xml"] as const) {
+    const absolute = path.join(distRoot, relative);
+    if (!existsSync(absolute)) {
+      failures.push(`landing/dist/${relative} is missing from the build output`);
+    }
+  }
+
   if (prompt) {
     const assetsDir = path.join(distRoot, "assets");
     if (!existsSync(assetsDir)) {

@@ -348,4 +348,19 @@ The landing Vite config builds home and clients entries; `public/robots.txt` and
 
 The current Vue catalogue contains six entries, including WifiPic. The five-entry description in #1311 predates the current page. Preserving the existing page requires retaining all current entries and deriving any new representation from the same source.
 
-Cloudflare AI Crawl Control, managed robots, WAF, bot protection and cache rules were not inspected: no authorized dashboard or account connection was available. A human with account access must inspect these settings and relevant Security Events for the affected requests, and supply evidence before any narrow rule change can be justified. No dashboard value or change is asserted here. A production deployment and requests from the affected retrieval system are also needed to verify any eventual fix. The branch now prerenders the Vue home page and derives Markdown from that same render, routes text resources through the Worker, and includes a post-deployment probe (`cd landing && bun run check-deployed`). Production has not yet been deployed or rechecked.
+Cloudflare AI Crawl Control, managed robots, WAF, bot protection and cache rules were not inspected from this environment: no authorized dashboard session was available. A human with Cloudflare access for the `repoos.org` zone should verify the following **before** changing anything, using Security → Events filtered to the reported paths (`/`, `/llms.txt`, `/robots.txt`) and the GPTBot user-agent:
+
+| Area | Dashboard path | What to check |
+| --- | --- | --- |
+| AI Crawl Control | **Security** → **Bots** → **AI Crawl Control** (or **Settings** → **Crawler Hints**, depending on plan) | Whether GPTBot / ChatGPT-User / OAI-SearchBot are blocked or challenged for `repoos.org` but not `docs.repoos.org`. |
+| Managed robots.txt | **Security** → **Bots** → **Configure Super Bot Fight Mode** / **Bot Management** | Whether Cloudflare is overriding or replacing origin `robots.txt`. |
+| WAF custom rules | **Security** → **WAF** → **Custom rules** | Rules that match bot user-agents or file paths ending in `.txt`. |
+| Cache | **Caching** → **Cache Rules** / **Configuration** | Rules that cache HTML for `/` without varying on `Accept` (the Worker now sets `Vary: Accept` on HTML; purge cached `/` after deploy). |
+
+Record screenshots or exported rule JSON in a follow-up note. If a rule blocks legitimate crawlers, narrow it (allow listed AI search bots on `/`, `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/index.md` only) rather than disabling bot protection site-wide.
+
+**Catalogue size:** the live Vue source lists six “Built with RepoOS” projects (including WifiPic); task #1311’s “five approved entries” predates that page — prerender and `index.md` must keep every entry in `builtProjects`, not truncate to five.
+
+**`/for-clients`:** `sitemap.xml` lists `https://repoos.org/for-clients`, but that page is still a client-only Vue shell (no prerender). Crawlers that follow the sitemap get an empty mount point; fixing that is out of scope for the home-page deliverable unless a separate prerender task is filed.
+
+The branch prerenders the Vue home page and derives Markdown from that same render, routes agent text through the Worker with explicit content types, sets `Vary: Accept` on both HTML and negotiated Markdown for `/`, and adds build-time checks for `dist/index.md`, `robots.txt`, and `sitemap.xml`. Post-deploy verification: `cd landing && bun run check-deployed` against production after the landing Worker ships. That probe has not run against a post-fix deploy yet; ChatGPT’s retrieval failure was also not reproduced from this network.

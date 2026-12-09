@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import vue from "@vitejs/plugin-vue";
 import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { parse, NodeTypes, type TemplateChildNode } from "@vue/compiler-dom";
+import { htmlToMarkdown } from "./ssr-markdown.js";
 
 // Render the same Vue component used in the browser. Vue replaces the static
 // markup on mount, retaining the existing client-side behaviour.
@@ -23,7 +23,7 @@ export function prerenderPlugin(): Plugin {
       try {
         const { default: App } = await server.ssrLoadModule("/src/App.vue");
         html = await renderToString(createSSRApp(App));
-        markdown = toMarkdown(html);
+        markdown = htmlToMarkdown(html);
       } finally {
         await server.close();
       }
@@ -60,36 +60,27 @@ export function prerenderPlugin(): Plugin {
         if (![html, markdown].every((output) => output.includes(name) && output.includes(url)))
           throw new Error(`Landing prerender missing ${name} or link`);
       }
+      const markdownPath = new URL("./dist/index.md", import.meta.url);
+      const robotsPath = new URL("./dist/robots.txt", import.meta.url);
+      const sitemapPath = new URL("./dist/sitemap.xml", import.meta.url);
+      for (const [file, url] of [
+        ["index.md", markdownPath],
+        ["robots.txt", robotsPath],
+        ["sitemap.xml", sitemapPath],
+      ] as const) {
+        try {
+          readFileSync(url, "utf8");
+        } catch {
+          throw new Error(`Landing build did not emit dist/${file}`);
+        }
+      }
+      const builtMarkdown = readFileSync(markdownPath, "utf8");
+      if (!/^# The repo is the operating system\./m.test(builtMarkdown)) {
+        throw new Error("dist/index.md hero heading is broken across lines");
+      }
+      if (!builtMarkdown.includes("```bash")) {
+        throw new Error("dist/index.md is missing a fenced install command");
+      }
     },
   };
-}
-
-function toMarkdown(html: string): string {
-  const root = parse(html);
-  function visit(node: TemplateChildNode): string {
-    if (node.type === NodeTypes.TEXT) return node.content;
-    if (node.type !== NodeTypes.ELEMENT) return "";
-    const tag = node.tag.toLowerCase();
-    if (["svg", "script", "style", "button", "input"].includes(tag)) return "";
-    const content = node.children.map(visit).join("");
-    if (/^h[1-6]$/.test(tag)) return `\n\n${"#".repeat(Number(tag[1]))} ${content.trim()}\n\n`;
-    if (tag === "a") {
-      const href = node.props.find((p) => p.type === NodeTypes.ATTRIBUTE && p.name === "href");
-      const url = href && href.type === NodeTypes.ATTRIBUTE ? href.value?.content : "";
-      return content.trim() && url ? `[${content.trim()}](${url})` : content;
-    }
-    if (tag === "li") return `\n- ${content.trim()}\n`;
-    if (tag === "br") return "\n";
-    if (["p", "section", "article", "header", "footer", "nav", "div", "pre"].includes(tag))
-      return `\n${content}\n`;
-    return content;
-  }
-  return (
-    root.children
-      .map(visit)
-      .join("")
-      .replace(/[ \t]+\n/g, "\n")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim() + "\n"
-  );
 }

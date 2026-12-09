@@ -79,6 +79,7 @@ describe("landing llms.txt caching", () => {
 
     const html = await worker.fetch(new Request("https://repoos.org/"), site);
     expect(html.headers.get("Content-Type")).toContain("text/html");
+    expect(html.headers.get("Vary")).toBe("Accept");
     expect(await html.text()).toBe("<html></html>");
 
     const direct = await worker.fetch(new Request("https://repoos.org/llms.txt"), site);

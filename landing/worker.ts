@@ -313,6 +313,20 @@ export default {
       url.pathname = "/for-clients/index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
+    if (
+      (url.pathname === "/" || url.pathname === "/index.html") &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      const asset = await env.ASSETS.fetch(request);
+      const headers = new Headers(asset.headers);
+      const existing = headers.get("Vary");
+      headers.set("Vary", existing ? `${existing}, Accept` : "Accept");
+      return new Response(asset.body, {
+        status: asset.status,
+        statusText: asset.statusText,
+        headers,
+      });
+    }
     return env.ASSETS.fetch(request);
   },
 };
