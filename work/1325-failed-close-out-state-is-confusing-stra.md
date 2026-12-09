@@ -13,7 +13,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T19:28:44Z"
+updated_at: "2026-12-09T19:30:43Z"
 review_rounds: 1
 review_passes: 2
 ---
@@ -49,18 +49,27 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 ```json
 [
 {
-"label": "Landable close-out failure offers retry",
-"target": "default",
-"route": "/work",
-"highlight": "[data-task-id=\"9999\"] .tc-done-error",
-"state": "card:closeOutFailedLandable"
+  "label": "Failed close-out card with retry",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-task-id=\"9999\"] .tc-done-error",
+  "state": "card:closeOutFailedLandable"
 },
 {
-"label": "Drawer shows close-out failure and retry",
-"target": "default",
-"route": "/work?task=9999",
-"highlight": ".drawer-done-error",
-"state": "card:closeOutFailedLandable"
+  "label": "Failed close-out drawer actions",
+  "target": "default",
+  "route": "/work?task=9999",
+  "highlight": ".drawer-done-error",
+  "state": "card:closeOutFailedLandable"
+},
+{
+  "label": "Failed close-out drawer at phone width",
+  "target": "default",
+  "route": "/work?task=9999",
+  "highlight": ".quickbar-row",
+  "state": "drawer:closeOutFailedLandableNarrow",
+  "viewportWidth": 375,
+  "viewportHeight": 844
 }
 ]
 ```
@@ -111,3 +120,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T19:27:30Z · status review→active
 - 2026-12-09T19:27:33Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T19:28:19Z · message_delivered: 1 message(s)
+- 2026-12-09T19:30:43Z · body
