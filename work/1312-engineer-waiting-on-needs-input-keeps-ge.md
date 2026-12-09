@@ -11,7 +11,7 @@ branch: feat/engineer-waiting-on-needs-input-keeps-ge
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:26:56Z"
-updated_at: "2026-12-09T06:28:53Z"
+updated_at: "2026-12-09T06:28:54Z"
 last_check_failure: "repoos check at 2026-12-09T04:51:57.065Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs f58424002"
 ---
 ## Problem
@@ -58,3 +58,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-09T06:19:51Z · body
 - 2026-12-09T06:26:52Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T06:28:53Z · status active→review
+- 2026-12-09T06:28:54Z · message_queued at 2026-12-09T06:28:54.030Z
