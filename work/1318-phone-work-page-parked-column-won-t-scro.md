@@ -11,7 +11,7 @@ branch: feat/phone-work-page-parked-column-won-t-scro
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T08:14:55Z"
+updated_at: "2026-12-09T08:18:47Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-09T08:14:01.239Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work parked groups scroll and expand (target \"default\"): highlight .mobile-parked-lists matched nothing on /work (http://127.0.0.1:36595/work)"
 ---
@@ -53,10 +53,10 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 ```json
 [
 {
-  "label": "Work page parked list layout",
-  "target": "default",
-  "route": "/work",
-  "highlight": ".work-page"
+"label": "Work page parked list layout",
+"target": "default",
+"route": "/work",
+"highlight": ".work-page"
 }
 ]
 ```
@@ -89,3 +89,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T08:13:57Z · message_queued at 2026-12-09T08:13:57.941Z
 - 2026-12-09T08:14:00Z · message_delivered: 1 message(s)
 - 2026-12-09T08:14:55Z · body
+- 2026-12-09T08:18:47Z · body
