@@ -5,11 +5,13 @@ type: feature
 status: inbox
 priority: p2
 area: landing
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
-updated_at: "2026-12-09T03:29:02Z"
+updated_at: "2026-12-09T03:29:04Z"
 ---
 ## Problem
 
@@ -33,3 +35,4 @@ Nick asked for these addresses on 9 Dec and is putting the sites up himself. `wi
 ## Activity
 
 - 2026-12-09T03:29:02Z · created · t@t
+- 2026-12-09T03:29:04Z · cli_override, model_override
