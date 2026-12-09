@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:39:38Z"
+updated_at: "2026-12-09T07:39:40Z"
 ---
 ## Problem
 
@@ -37,6 +37,14 @@ Check at phone width (~390px) in the Work page views. Related: #1309 (phone Work
 ## Desired UX
 Parked column scrolls and its Human/Held groups expand/collapse; filters sheet has no dead gap; Held and Human banners align; the pipeline chip no longer covers +.
 
+## Acceptance criteria
+- At 390px width the Parked column scrolls to its last card.
+- Tapping Human/Held toggles the group.
+- Filters sheet: Priority row sits directly under the search bar.
+- Held and Human banners have identical width.
+- With a move-to-done chip showing, the + button is fully visible and tappable.
+- Tests cover the changed behaviour where practical.
+
 
 ## Screenshots
 
@@ -52,3 +60,4 @@ Parked column scrolls and its Human/Held groups expand/collapse; filters sheet h
 - 2026-12-09T07:39:31Z · needs_input
 - 2026-12-09T07:39:37Z · area
 - 2026-12-09T07:39:38Z · body: Desired UX (added)
+- 2026-12-09T07:39:40Z · body: Acceptance criteria (added)
