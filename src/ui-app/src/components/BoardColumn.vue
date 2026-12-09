@@ -88,6 +88,7 @@ const GAP = 10;
 const scrollTop = ref(0);
 const heightVersion = ref(0);
 const heights = new Map<string, number>();
+const actualHeights = new Map<string, number>();
 let cardObserver: ResizeObserver | null = null;
 const columnTasks = computed(() => {
   const tasks = props.tasks ?? repo.byStatus(props.col.id);
@@ -131,9 +132,24 @@ const bottomSpace = computed(
 function observeCards() {
   if (!cardObserver || !bodyEl.value) return;
   cardObserver.disconnect();
-  bodyEl.value
-    .querySelectorAll<HTMLElement>("[data-virtual-task]")
-    .forEach((el) => cardObserver!.observe(el));
+  bodyEl.value.querySelectorAll<HTMLElement>("[data-virtual-task]").forEach((el) => {
+    const id = el.dataset.virtualTask;
+    const height = el.getBoundingClientRect().height;
+    if (id && height > 0) actualHeights.set(id, height);
+    if (id) el.style.marginBottom = `${ESTIMATED_HEIGHT - height}px`;
+    cardObserver!.observe(el);
+  });
+  heightVersion.value++;
+}
+function virtualTaskStyle(id: string) {
+  // Keep a row's virtual stride fixed after its first measurement. When a web
+  // font finishes loading or content rewraps, the row itself can grow or
+  // shrink; compensate in its trailing margin so following cards and prefix
+  // offsets keep their existing content-space positions.
+  void heightVersion.value;
+  const actual = actualHeights.get(id);
+  const marginBottom = actual !== undefined ? ESTIMATED_HEIGHT - actual : 0;
+  return { flexShrink: 0, marginBottom: `${marginBottom}px` };
 }
 function onScroll() {
   scrollTop.value = bodyEl.value?.scrollTop ?? 0;
@@ -158,14 +174,23 @@ onMounted(() => {
     cardObserver = new ResizeObserver((entries) => {
       let changed = false;
       for (const entry of entries) {
-        const id = (entry.target as HTMLElement).dataset.virtualTask;
-        const height = entry.contentRect.height;
-        if (id && height > 0 && heights.get(id) !== height) {
-          heights.set(id, height);
-          changed = true;
+        const target = entry.target as HTMLElement;
+        const id = target.dataset.virtualTask;
+        // Use the same border-box measurement as observeCards(). contentRect
+        // excludes the wrapper's padding and border, which would otherwise be
+        // added again to the virtual stride as an 18px margin on phone cards.
+        const height = target.getBoundingClientRect().height;
+        if (id && height > 0) {
+          if (actualHeights.get(id) !== height) {
+            actualHeights.set(id, height);
+            changed = true;
+          }
+          target.style.marginBottom = `${ESTIMATED_HEIGHT - height}px`;
         }
       }
-      if (changed) heightVersion.value++;
+      if (changed) {
+        heightVersion.value++;
+      }
     });
     observeCards();
   }
@@ -507,7 +532,7 @@ const unackedBadge = computed(() =>
         v-for="t in renderedTasks"
         :key="t.id"
         :data-virtual-task="col.id === 'done' ? t.id : undefined"
-        style="flex-shrink: 0"
+        :style="col.id === 'done' ? virtualTaskStyle(t.id) : { flexShrink: 0 }"
       >
         <TaskCard :task="t" :drag-enabled="dragEnabled" :highlighted="props.highlightId === t.id" />
       </div>

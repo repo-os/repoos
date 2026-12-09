@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 187444
-last_close_out_gate_at: "2026-12-09T07:10:10.535Z"
 id: "1309"
 title: "Phone Work page: Done column cards sometimes jump 36px while scrolling"
 type: bug
-status: review
+status: done
 priority: p2
 area: web
+merged_commit: 168bc1399df4ad463d7d5b6746baeee352573711
 assigned_to: ai
 created_by: t@t
 branch: feat/phone-work-page-done-column-cards-someti
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
 updated_at: "2026-12-09T07:10:10Z"
+last_close_out_gate_ms: 187444
+last_close_out_gate_at: "2026-12-09T07:10:10.535Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T06:32:46.693Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:38421/work) (http://127.0.0.1:38421/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:38421/work) (http://127.0.0.1:38421/work)"
 handoff_signal_retry_count: 1

@@ -114,6 +114,12 @@ async function waitForWorkBoard(page: SmokePage): Promise<void> {
     },
     { timeout: 10_000 },
   );
+  // WorkView can expose the board shell before its first task fetch settles.
+  // Wait for the smoke fixture card before the later pointer interactions.
+  await page.waitForFunction(
+    () => document.querySelector('.task-card[data-task-id="9001"]') !== null,
+    { timeout: 10_000 },
+  );
 }
 
 async function runUISmokeTest(): Promise<void> {
