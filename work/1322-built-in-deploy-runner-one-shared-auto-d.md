@@ -1,0 +1,37 @@
+---
+id: "1322"
+title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
+type: feature
+status: inbox
+priority: p2
+area: [server, core]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-09T13:15:26Z"
+updated_at: "2026-12-09T13:15:26Z"
+---
+## Problem
+RepoOS only describes deployments (`[[deployments]]` rows are labels and links). The real deploy work lives in each project's own `scripts/auto-deploy.sh`: Tiao, tuk-driver and wifipic each carry a copy. A bug fixed in one is not fixed in the others. Example (2026-12-09): the deploy lock was opened on file descriptor 9, a background adb server inherited it and held it, so all later deploys waited forever and about 58 queued runs piled up (Tiao #0204 fixes Tiao's copy; tuk-driver and wifipic have the same pattern). Cloudflare site publishing and app-download publishing are likewise hand-rolled per project.
+
+## Desired behavior
+RepoOS ships one deploy runner that every project uses, fixed and updated in one place. Not a plugin ecosystem: built-in target types, configured per project in `repoos.toml`.
+- `repoos deploy <target>` and a hook installer that replaces project-specific git hooks.
+- Built-in target types, first version limited to what Tiao does today: Android phone over adb, a dev update channel, a Cloudflare Worker or static site, and an app download page (`version.json` plus latest APK).
+- The runner owns the shared plumbing: a lock that child processes (adb, gradle daemons) cannot inherit, newest-main-wins queue coalescing with a cap and timeout, last-deployed markers per target, logs, and a clear "waiting for lock for N minutes" status.
+- Each project's `repoos.toml` supplies only what differs: build command, package ids, phone address source, token and secret locations, site paths. Secrets never go in config (see `docs/api-keys.md` and the project-secrets rule in AGENTS.md).
+- Deploy state shows on the existing Deployments page.
+- Keep the first version small. Add target types only when a second project needs them.
+
+## Acceptance criteria
+- A short design doc in `docs/` covering config shape, the lock design, the queue, markers, and how releases and the Cloudflare publish step share one model.
+- The runner reproduces Tiao's current auto-deploy behavior end to end (phone install, dev channel, site) with tests, including a regression test that a background adb server started during a deploy never holds the lock.
+- A migration note for moving a project from its own `auto-deploy.sh` to the runner. Migrating Tiao, tuk-driver and wifipic are separate follow-up tasks; do not change another project's board or scripts in this task.
+- Docs under `user-docs/` for how a user configures a target.
+
+## Notes for AI
+Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, plus `scripts/deploy-phone.sh` and `scripts/publish-dev.sh`/`publish-site.sh` in the Tiao repo at `~/code/nick/tiao` on host bee for behavior. Never run adb against Nick's physical phone while developing; use fakes. Zero runtime dependencies stays a hard rule. Follow the "Every user-facing `repoos.toml` feature setting needs a Settings UI control" rule or document the exemption.
+
+## Activity
+
+- 2026-12-09T13:15:26Z · created · t@t
