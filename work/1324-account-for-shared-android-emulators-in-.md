@@ -115,3 +115,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T21:35:34Z · message_delivered: 1 message(s)
 - 2026-12-09T21:37:20Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T21:53:42Z · status active→review
+- 2026-12-09T21:53:42Z · message_queued at 2026-12-09T21:53:42.980Z
