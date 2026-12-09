@@ -1,0 +1,50 @@
+---
+id: "1325"
+title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
+type: bug
+status: inbox
+priority: p2
+area: web
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-09T16:52:45Z"
+updated_at: "2026-12-09T16:52:46Z"
+---
+## Problem
+
+Seen on #1312 (2026-12-10), which was reviewed "good to go" and ready to merge, but whose last close-out had failed earlier for reasons already fixed on main (#1319). Nick could not tell what state it was in:
+
+1. **Yellow pill in the drawer header.** "Last successful close-out gate: 19 min" sits beside Stop work and pushes the Move to done button onto its own row. Nick can't interpret it and expects Move to done in that top row.
+2. **The board card shows only a red "Fix" action** (with the failure summary) and no Move to done / retry. A normal user would click Fix, which sends an engineer after a failure that may no longer apply (here it was stale; the right action was simply to retry Move to done).
+3. **A "HANDOFF FAILED" badge** in the drawer title row, on a task whose review passed and which `repoos landable` says is ready. The wording blames the handoff when the failure was in a close-out.
+4. The failure record stays after main has changed in the meantime, with nothing saying it may be out of date.
+
+## Desired UX
+
+- The yellow pill is either removed or moved to its own line below the action row; Move to done stays in the first action row.
+- When a close-out failed but the task is otherwise landable, the card and the drawer offer **Retry Move to done** (clearly worded) next to Fix, and a short line explains the difference: Fix sends an engineer to change the branch; Retry re-runs the gate.
+- The badge says what failed ("Close-out failed"), not "Handoff failed", when the handoff passed.
+- If main has moved since the failure was recorded, say so on the failure ("main changed since this failed — retry may pass").
+
+## Acceptance criteria
+
+- [ ] Drawer: Move to done is in the first action row with Stop work, at phone and desktop widths; the yellow pill no longer displaces it
+- [ ] Board card with a failed close-out on a landable task shows a retry/Move to done action as well as Fix
+- [ ] Badge text matches the failing stage
+- [ ] The "main moved since failure" hint appears only when it is true
+- [ ] Tests cover the card/drawer states above
+
+## Notes for AI
+
+Reproduce with a review-state task whose last close-out failed. The failed state comes from the close-out failure record, not from `repoos landable`. No other new UI beyond what is described.
+
+## Screenshots
+
+![Task drawer for #1312: yellow 'Last successful close-out gate: 19 min' pill beside Stop work pushes Move to done onto its own row; HANDOFF FAILED badge shown on a task that is ready to merge](/api/tasks/1325/attachments/att_833a03b6-90ea-437b-ae19-98e32d6655ed.png)
+![Board card for the same task: the only action is Fix, no Move to done / retry](/api/tasks/1325/attachments/att_5200cd7d-74b1-47f6-8cc1-8b1392c1c69d.png)
+
+## Activity
+
+- 2026-12-09T16:52:45Z · created · t@t
+- 2026-12-09T16:52:46Z · screenshots
