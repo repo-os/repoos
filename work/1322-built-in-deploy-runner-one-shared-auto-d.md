@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
@@ -41,3 +42,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T17:02:47Z · status inbox→ready
 - 2026-12-09T17:02:53Z · status ready→active, branch
 - 2026-12-09T17:05:08Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains **active and incomplete**. I inspected the existing deployment and release paths and the Tiao reference scripts, including the #0204 fix on its task branch. I did not implement the runner or run the scoped check, so I ha… · stderr: Reading additional input from stdin...
+
