@@ -318,6 +318,21 @@ describe("checkGateHeadDriftAllowed (#1061)", () => {
 });
 
 describe("tracked source snapshots for non-regular entries (#1061)", () => {
+  it("ignores screenshot artifacts written under the task report attachments during a check", async () => {
+    const { wt } = initRepo();
+    writeFileSync(join(wt, ".gitignore"), "work/.attachments/\n");
+    git(wt, ["add", ".gitignore"]);
+    git(wt, ["commit", "-qm", "ignore task report attachments"]);
+
+    const before = await trackedSourceSnapshot(wt, cfg(wt));
+    const screenshots = join(wt, "work", ".attachments", "0001", "shots");
+    mkdirSync(screenshots, { recursive: true });
+    writeFileSync(join(screenshots, "emulator-screen.png"), "png bytes");
+    const after = await trackedSourceSnapshot(wt, cfg(wt));
+
+    expect(after).toEqual(before);
+  });
+
   it("snapshots a tracked gitlink directory by its checked-out commit", async () => {
     const { wt } = initRepo();
     const dependency = join(wt, "src", "dependency");

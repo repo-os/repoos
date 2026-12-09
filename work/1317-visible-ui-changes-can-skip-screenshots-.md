@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1611405
-last_close_out_gate_at: "2026-12-09T12:34:42.378Z"
 id: "1317"
 title: Visible UI changes can skip screenshots and still get a green review
 type: feature
-status: review
+status: done
 priority: p1
 area: [core, web]
+merged_commit: cc1bc7a39900d0e9c8eba990239c18ba1916b67d
 assigned_to: ai
 created_by: t@t
 branch: feat/visible-ui-changes-can-skip-screenshots-
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T05:45:48Z"
 updated_at: "2026-12-09T12:34:42Z"
+last_close_out_gate_ms: 1611405
+last_close_out_gate_at: "2026-12-09T12:34:42.378Z"
 review_passes: 2
 last_check_failure: "repoos check at 2026-12-09T10:11:11.276Z: repoos check failed: ui-smoke — UI smoke test failed: goto: Timeout 20000ms exceeded."
 review_rounds: 1

@@ -301,7 +301,7 @@ export async function taskNeedsUiHandoffVerification(
  *   - `none` — no capture plan applies.
  * A mixed plan is `browser` (web wins, matching capture order).
  */
-export type UiVerificationMode = "browser" | "command" | "none";
+export type UiVerificationMode = "browser" | "command" | "missing" | "none";
 
 export async function taskUiVerificationMode(
   config: RepoOSConfig,
@@ -310,7 +310,11 @@ export async function taskUiVerificationMode(
   const policy = resolvedUiVerification(config);
   if (!policy.enabled) return "none";
   const plan = await planAutoCapture(config, task);
-  if ("reason" in plan) return "none";
+  if ("reason" in plan) {
+    // Only the explicit no-target outcome is an evidence gap. Other reasons
+    // include an engineer-made shot already in the drawer, which is evidence.
+    return plan.reason.startsWith("visible change, no screenshots") ? "missing" : "none";
+  }
   const commandTargets = new Set((config.shot?.targets ?? []).map((t) => t.name));
   let hasWeb = false;
   let hasCommand = false;
