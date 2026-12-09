@@ -79,6 +79,19 @@ in the panel and `repoos stats`. `repoos stats` and the dashboard also show
 Queue state is also written to `.repoos/queue-markers/` so the task card and
 Debug output show the same reason.
 
+## Android emulator on a shared host (#1323)
+
+On bee, concurrent Android projects used about 20 of 28 GB RAM and filled 4 GB
+of swap; four Gradle daemons each used 1.4–3 GB, and the headless emulator
+froze with “System UI isn't responding”. The [shared Android host guide](../user-docs/shared-android-host.md)
+records a shared emulator and host-wide Gradle limits. Native RepoOS Hub mobile
+testing (#0300, not started) can adopt it later.
+
+A running emulator should count as a heavy job in the host-wide budget, but
+pressure measurements and heavy slots are distinct mechanisms. Follow-up #1324
+should design lifecycle and accounting so an emulator-backed check cannot
+deadlock or double-count; this task changes neither guard behavior nor thresholds.
+
 ## Shared engineer heavy slots (#0961)
 
 Engineer processes receive `VITEST_MAX_WORKERS` (plus `REPOOS_TEST_WORKERS` for
