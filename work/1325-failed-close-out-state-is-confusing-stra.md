@@ -13,7 +13,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T19:27:30Z"
+updated_at: "2026-12-09T19:27:33Z"
 review_rounds: 1
 review_passes: 2
 ---
@@ -109,3 +109,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T19:25:00Z · note: shots: skipped — 6 shots already captured — an engineer-made capture pre-empts the automatic one
 - 2026-12-09T19:27:29Z · note: review pass 2: needs some work
 - 2026-12-09T19:27:30Z · status review→active
+- 2026-12-09T19:27:33Z · CTO nudge: held — an undelivered message is already queued
