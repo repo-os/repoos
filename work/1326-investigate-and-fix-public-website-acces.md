@@ -14,12 +14,12 @@ area: landing
 assigned_to: ai
 created_by: hello@repoos.org
 branch: feat/landing-page-must-be-readable-without-ja
-cli_override: codex
-model_override: gpt-6.1-terra
+cli_override: cursor
+model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T20:50:43Z"
+updated_at: "2026-12-09T20:54:22Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 6
@@ -198,3 +198,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T20:40:21Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T20:50:29Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-09T20:50:37Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
+- 2026-12-09T20:54:22Z · cli_override, model_override
