@@ -44,6 +44,25 @@ describe("planActiveWithoutEngineerRecovery (#0993)", () => {
     expect(plan).toEqual({ action: "recover" });
   });
 
+  it("never restarts a task waiting for a human answer", () => {
+    const plan = planActiveWithoutEngineerRecovery({
+      task: baseTask({ needsInput: true }),
+      now: Date.now(),
+      windowMs: DEFAULT_ACTIVE_WITHOUT_ENGINEER_RECOVER_MS,
+      running: false,
+      queued: false,
+      handoffInFlight: false,
+      pendingHandoff: false,
+      paused: false,
+      held: false,
+      humanAssigned: false,
+      closingOut: false,
+      stoppedByPerson: false,
+      idleMs: DEFAULT_ACTIVE_WITHOUT_ENGINEER_RECOVER_MS + 1,
+    });
+    expect(plan).toEqual({ action: "skip", reason: "waiting for human input" });
+  });
+
   it.each([
     ["held", { held: true }],
     ["paused", { paused: true }],

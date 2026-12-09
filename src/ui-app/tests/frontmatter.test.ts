@@ -10,6 +10,13 @@ const roundTrip = (title: string) => {
 };
 
 describe("frontmatter quote escaping", () => {
+  it("keeps commas inside a quoted inline-list item", () => {
+    const parsed = parseDocument(
+      `---\nquestions: ["Which of these apps, if any, should be included?"]\n---\nBody\n`,
+    );
+    expect(parsed.data.questions).toEqual(["Which of these apps, if any, should be included?"]);
+  });
+
   it('unescapes \\" inside double-quoted values', () => {
     const out = parseDocument(doc(String.raw`"Make default \"Assign To\" set to AI"`));
     expect(out.data.title).toBe('Make default "Assign To" set to AI');

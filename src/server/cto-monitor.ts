@@ -261,6 +261,9 @@ export class CTOMonitor {
       // Archived tasks are parked (#0657): never nudge them, even if their
       // underlying status is active.
       if (task.isArchived) continue;
+      // A needs-input task is waiting for the human; don't queue a reminder
+      // that could be mistaken for an automatic restart invitation.
+      if (task.needsInput) continue;
       // #0960: a held task is inert for all automation, including idle nudges.
       if (isHoldActive(task)) continue;
       if (task.assignee === "human") continue;

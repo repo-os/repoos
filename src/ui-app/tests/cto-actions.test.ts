@@ -459,4 +459,35 @@ describe("CTO restart skips held tasks (#0960)", () => {
     } as never);
     expect(relaunchEngineerOnActiveTask).not.toHaveBeenCalled();
   });
+
+  it("does not restart a task waiting for human input", async () => {
+    vi.mocked(relaunchEngineerOnActiveTask).mockClear();
+    const root = mkdtempSync(join(tmpdir(), "repoos-cto-needs-input-"));
+    const task = { ...stalledTask("0004", false), needsInput: true };
+    const config = { ...DEFAULT_CONFIG, root, cto: { actions: ["restart-stalled-agent"] } };
+    await runCtoMonitorSafeActions({
+      config,
+      index: {
+        getTask: () => task,
+        getTasks: () => [task],
+        applyFileChange: () => {},
+      } as never,
+      runner: {
+        isRunning: () => false,
+        isPaused: () => false,
+        isHandoffInFlight: () => false,
+        hasPendingHandoff: () => false,
+        output: vi.fn(() => null),
+      } as never,
+      jobCoordinator: { allJobs: () => [], getJob: () => null, enqueue: () => null } as never,
+      attentionEvents: createAttentionEventStore(root),
+      rates: createCtoActionRateStore(root),
+      logger: { agent: vi.fn(), task: vi.fn() } as never,
+      emitEvent: vi.fn(),
+      triggerJobProcessing: vi.fn(),
+      reportedStages: {},
+      reportedStageAt: {},
+    } as never);
+    expect(relaunchEngineerOnActiveTask).not.toHaveBeenCalled();
+  });
 });
