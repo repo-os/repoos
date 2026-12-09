@@ -103,3 +103,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T19:21:11Z · note: handoff requested (cli)
 - 2026-12-09T19:22:19Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T19:24:59Z · status active→review
+- 2026-12-09T19:24:59Z · note: shots: skipped — 6 shots already captured — an engineer-made capture pre-empts the automatic one
