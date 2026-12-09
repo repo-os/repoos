@@ -204,3 +204,4 @@ Acceptance criteria — verify and report each one:
 - 2026-12-09T17:27:18Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T17:31:44Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-09T17:31:48Z · status active→review
+- 2026-12-09T17:31:48Z · message_queued at 2026-12-09T17:31:48.959Z
