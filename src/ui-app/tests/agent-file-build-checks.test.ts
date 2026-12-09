@@ -99,6 +99,24 @@ function landingFixture(): string {
     'import { STARTER_PROMPT_PREVIEW } from "../../../agent/cta";\n<template>{{ STARTER_PROMPT_PREVIEW }}</template>\n',
   );
   write(root, "landing/dist/llms.txt", landingLlms());
+  write(
+    root,
+    "landing/dist/index.md",
+    `# The repo is the operating system.
+
+Built with RepoOS
+
+\`\`\`bash
+$ ${INSTALL_COMMANDS[0]}
+\`\`\`
+`,
+  );
+  write(root, "landing/dist/robots.txt", "User-agent: *\nAllow: /\n");
+  write(
+    root,
+    "landing/dist/sitemap.xml",
+    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',
+  );
   write(root, "landing/dist/assets/main.js", `var prompt=${JSON.stringify(prompt)};`);
   return root;
 }
@@ -208,6 +226,18 @@ describe("landing agent-file build check", () => {
     rmSync(join(root, "landing/dist/llms.txt"));
     expect(collectLandingAgentFileFailures(root)).toContainEqual(
       expect.stringContaining("missing landing/dist/llms.txt"),
+    );
+  });
+
+  it("fails when dist/index.md or static agent files are missing from the build", () => {
+    const root = landingFixture();
+    rmSync(join(root, "landing/dist/index.md"));
+    expect(collectLandingAgentFileFailures(root)).toContainEqual(
+      expect.stringContaining("landing/dist/index.md"),
+    );
+    rmSync(join(root, "landing/dist/robots.txt"));
+    expect(collectLandingAgentFileFailures(root)).toContainEqual(
+      expect.stringContaining("landing/dist/robots.txt is missing"),
     );
   });
 
