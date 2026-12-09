@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 2296413
-last_close_out_gate_at: "2026-12-09T17:52:34.625Z"
 id: "1312"
 title: Engineer waiting on needs-input keeps getting restarted by the watchdog and CTO monitor
 type: bug
-status: review
+status: done
 priority: p1
 area: server
+merged_commit: fb5400d8b60a49e63e9bfae317678f9bf24b7b02
 assigned_to: ai
 created_by: t@t
 branch: feat/engineer-waiting-on-needs-input-keeps-ge
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:26:56Z"
 updated_at: "2026-12-09T17:52:34Z"
+last_close_out_gate_ms: 2296413
+last_close_out_gate_at: "2026-12-09T17:52:34.625Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T04:51:57.065Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs f58424002"
 ---
