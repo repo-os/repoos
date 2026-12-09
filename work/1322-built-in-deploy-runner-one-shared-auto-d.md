@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T19:37:23Z"
+updated_at: "2026-12-09T19:38:32Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -71,3 +71,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T19:27:24Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
 - 2026-12-09T19:28:20Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains **incomplete**. The existing marker and phone-deployment helpers are not yet connected to a deploy runner; the coordinator, CLI and hook, publishing flows, configuration, and Deployments-page integration still need imple… · stderr: Reading additional input from stdin...
 - 2026-12-09T19:37:23Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
+- 2026-12-09T19:38:32Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The deploy runner is **not ready for handoff**. I added a bounded TCP port scanner for phone discovery; it and the existing phone and marker prototypes passed 12 focused tests using fakes and a loopback server. The coordinator, lock and qu… · stderr: Reading additional input from stdin...
