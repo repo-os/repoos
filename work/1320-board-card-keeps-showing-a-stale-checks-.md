@@ -11,7 +11,7 @@ branch: feat/board-card-keeps-showing-a-stale-checks-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:35:58Z"
-updated_at: "2026-12-09T13:10:36Z"
+updated_at: "2026-12-09T13:13:34Z"
 last_check_failure: "repoos check at 2026-12-09T12:23:30.497Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Stale handoff progress hidden on task card (target \"default\"): state \"card:handoffStaleActive\" did not render on target \"default\" — the page at /work did not apply the fixture (is this the app target?) (http://127.0.0.1:42409/work?shotState=card%3AhandoffStaleActive)"
 ---
 ## Problem
@@ -72,3 +72,4 @@ Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at ho
 - 2026-12-09T13:10:33Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-09T13:10:35Z · status active→review
 - 2026-12-09T13:10:36Z · message_queued at 2026-12-09T13:10:36.477Z
+- 2026-12-09T13:13:34Z · note: review pass 1: good to go
