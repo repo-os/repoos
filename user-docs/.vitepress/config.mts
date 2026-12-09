@@ -130,6 +130,7 @@ export default defineConfig({
           { text: "Remote engineer sessions (planned)", link: "/remote-engineers" },
           { text: "Tunnels", link: "/tunnels" },
           { text: "Dev targets", link: "/dev-targets" },
+          { text: "Shared Android host", link: "/shared-android-host" },
         ],
       },
       {

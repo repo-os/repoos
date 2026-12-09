@@ -492,6 +492,14 @@ describe("scaffoldInto starter tasks", () => {
     expect(agents).toContain("`docs/`");
   });
 
+  it("AGENTS.md points Android projects to shared host guidance", () => {
+    const root = scratch();
+    scaffoldInto(root, "", "", "new");
+    const agents = readFileSync(join(root, "AGENTS.md"), "utf8");
+    expect(agents).toContain("share one host emulator and apply host-wide Gradle limits");
+    expect(agents).toContain("https://docs.repoos.org/shared-android-host");
+  });
+
   it("AGENTS.md tells agents not to invent evidence (#0698)", () => {
     const root = scratch();
     scaffoldInto(root, "", "", "new");
