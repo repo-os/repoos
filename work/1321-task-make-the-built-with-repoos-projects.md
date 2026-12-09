@@ -8,8 +8,10 @@ area: [landing, docs]
 assigned_to: ai
 created_by: hello@repoos.org
 branch: ""
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
-updated_at: "2026-12-09T12:31:31Z"
+updated_at: "2026-12-09T17:02:00Z"
 ---
 ## Problem
 
@@ -181,3 +183,4 @@ Acceptance criteria — verify and report each one:
 
 - 2026-12-09T12:29:24Z · created · hello@repoos.org
 - 2026-12-09T12:31:31Z · status draft→inbox, title, area, body: Problem (added); Desired UX (added); Acceptance criteria (added); Notes for AI (added); Scope (added); Related (added)
+- 2026-12-09T17:02:00Z · cli_override, model_override
