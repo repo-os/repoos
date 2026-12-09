@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:39:37Z"
+updated_at: "2026-12-09T07:39:38Z"
 ---
 ## Problem
 
@@ -34,6 +34,10 @@ Four defects on the phone Work page (Android hub), reported by Nick 2026-12-09:
 
 Check at phone width (~390px) in the Work page views. Related: #1309 (phone Work page).
 
+## Desired UX
+Parked column scrolls and its Human/Held groups expand/collapse; filters sheet has no dead gap; Held and Human banners align; the pipeline chip no longer covers +.
+
+
 ## Screenshots
 
 ![Held and Human banners are different widths](/api/tasks/1318/attachments/att_99964c21-4049-4663-aae5-ee39150eca4d.png)
@@ -47,3 +51,4 @@ Check at phone width (~390px) in the Work page views. Related: #1309 (phone Work
 - 2026-12-09T07:39:29Z · screenshots
 - 2026-12-09T07:39:31Z · needs_input
 - 2026-12-09T07:39:37Z · area
+- 2026-12-09T07:39:38Z · body: Desired UX (added)
