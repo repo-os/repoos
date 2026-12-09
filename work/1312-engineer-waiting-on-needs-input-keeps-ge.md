@@ -8,8 +8,10 @@ area: server
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-07T01:26:56Z"
-updated_at: "2026-12-07T01:27:03Z"
+updated_at: "2026-12-09T04:03:22Z"
 ---
 ## Problem
 
@@ -38,3 +40,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-07T01:26:57Z · needs_input
 - 2026-12-07T01:27:01Z · body: Notes for AI (added)
 - 2026-12-07T01:27:01Z · needs_input
+- 2026-12-09T04:03:22Z · cli_override, model_override
