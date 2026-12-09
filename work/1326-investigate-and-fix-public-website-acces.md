@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: review
+status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
@@ -16,7 +16,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T20:50:37Z"
+updated_at: "2026-12-09T20:50:38Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 6
@@ -195,4 +195,3 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T20:40:21Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T20:50:29Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-09T20:50:37Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
-- 2026-12-09T20:50:37Z · status active→review
