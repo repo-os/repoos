@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 1
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
@@ -12,7 +11,8 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T17:05:08Z"
+updated_at: "2026-12-09T17:11:00Z"
+handoff_signal_retry_count: 1
 ---
 ## Problem
 RepoOS only describes deployments (`[[deployments]]` rows are labels and links). The real deploy work lives in each project's own `scripts/auto-deploy.sh`: Tiao, tuk-driver and wifipic each carry a copy. A bug fixed in one is not fixed in the others. Example (2026-12-09): the deploy lock was opened on file descriptor 9, a background adb server inherited it and held it, so all later deploys waited forever and about 58 queued runs piled up (Tiao #0204 fixes Tiao's copy; tuk-driver and wifipic have the same pattern). Cloudflare site publishing and app-download publishing are likewise hand-rolled per project.
@@ -42,4 +42,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T17:02:47Z · status inbox→ready
 - 2026-12-09T17:02:53Z · status ready→active, branch
 - 2026-12-09T17:05:08Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains **active and incomplete**. I inspected the existing deployment and release paths and the Tiao reference scripts, including the #0204 fix on its task branch. I did not implement the runner or run the scoped check, so I ha… · stderr: Reading additional input from stdin...
-
+- 2026-12-09T17:11:00Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The runner is still incomplete. I rechecked the worktree and the existing lock and deployment code; there are no implementation changes to hand off, and I have not run the required check. I cannot honestly emit the handoff signal: doing so… · stderr: Reading additional input from stdin...
