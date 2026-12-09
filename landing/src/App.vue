@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { builtProjects } from "../../shared/projects";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import AgentPromptCta from "./components/AgentPromptCta.vue";
 import ForClients from "./components/ForClients.vue";
@@ -171,47 +172,6 @@ const roles = [
   ["Reviewer", "Reads the spec and the diff and points out real problems before you look."],
   ["Debugger", "Starts from the failed check and the evidence instead of redoing the whole task."],
   ["CTO", "Watches the board for stuck work, tech debt and decisions that need a human."],
-];
-
-const builtProjects = [
-  {
-    name: "DivotBar",
-    description: "An open-source Mac status bar designed around the camera notch.",
-    url: "https://divotbar.app",
-    icon: "/projects/divotbar.svg",
-  },
-  {
-    name: "Tiao",
-    description:
-      "An Android app for frequent travellers: currencies, time zones, sunrise and local info when you land.",
-    url: "https://tiao.jachowski.fyi",
-    icon: "/projects/tiao.png",
-  },
-  {
-    name: "Neung",
-    description:
-      "One person, one button: a tiny, private Android app for calling the person you call most.",
-    url: "https://neung.jachowski.fyi",
-    icon: "/projects/neung.png",
-  },
-  {
-    name: "Laisen",
-    description: "A Thai-first Android app for preparing, signing and tracking business documents.",
-    url: "https://laisen.jachowski.fyi",
-    icon: "/projects/laisen.png",
-  },
-  {
-    name: "JaiNotes",
-    description: "A native, local-first notes app that works offline.",
-    url: "https://jainotes.jachowski.fyi",
-    icon: "/projects/jainotes.png",
-  },
-  {
-    name: "WifiPic",
-    description: "An Android app: photograph a Wi-Fi sign, check the details, and connect.",
-    url: "https://wifipic.jachowski.fyi",
-    icon: "/projects/wifipic.png",
-  },
 ];
 
 const notList = [

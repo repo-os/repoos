@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-09T17:33:08Z"
-review_passes: 1
 id: "1321"
 title: Make Built with RepoOS projects discoverable to AI agents
 type: feature
@@ -13,6 +11,7 @@ branch: feat/make-built-with-repoos-projects-discover
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
+updated_at: "2026-12-09T17:31:48Z"
 ---
 ## Problem
 
@@ -143,18 +142,6 @@ Deferred: visual redesign, screenshots or testimonials for projects, adding proj
 - `docs/agent-ui-and-preview-conventions.md` — static-rendering and shot conventions for landing changes
 - `landing/src/App.vue`, `landing/vite-plugin-llms-txt.ts`, `landing/worker.ts`, `user-docs/.vitepress/llms-index.ts`, `user-docs/.vitepress/config.mts`
 
-## Shots
-```json
-[
-{
-"label": "Built with RepoOS project listing",
-"target": "Docs site",
-"route": "/built-with-repoos",
-"highlight": ".vp-doc h1"
-}
-]
-```
-
 ## Original prompt
 
 Task: Make the "Built with RepoOS" projects discoverable to AI agents, not just humans scrolling the homepage.
@@ -199,12 +186,4 @@ Acceptance criteria — verify and report each one:
 - 2026-12-09T17:02:00Z · cli_override, model_override
 - 2026-12-09T17:02:08Z · status inbox→ready
 - 2026-12-09T17:02:13Z · status ready→active, branch
-- 2026-12-09T17:07:39Z · body
-- 2026-12-09T17:11:40Z · body
-- 2026-12-09T17:21:13Z · body
-- 2026-12-09T17:27:18Z · CTO nudge: held — handoff gate is running
-- 2026-12-09T17:31:44Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-09T17:31:48Z · status active→review
-- 2026-12-09T17:31:48Z · message_queued at 2026-12-09T17:31:48.959Z
-- 2026-12-09T17:33:07Z · note: review pass 1: good to go
-
