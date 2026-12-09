@@ -2,7 +2,7 @@
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
-status: inbox
+status: ready
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -14,7 +14,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T18:32:37Z"
+updated_at: "2026-12-09T18:33:03Z"
 ---
 Assess how a running shared Android emulator can count toward the host-wide heavy-job budget across RepoOS projects without double-counting or deadlocking emulator-backed checks. Define lifecycle, discovery, stale-holder recovery, and tests; preserve the existing pressureGuard verdict and thresholds unless separately justified. See docs/memory-pressure-guard.md and user-docs/shared-android-host.md.
 
@@ -45,3 +45,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T16:41:23Z · cli_override, model_override
 - 2026-12-09T18:32:34Z · review_cli_override
 - 2026-12-09T18:32:37Z · review_model_override
+- 2026-12-09T18:33:03Z · status inbox→ready
