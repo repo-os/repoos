@@ -5,11 +5,13 @@ type: bug
 status: inbox
 priority: p0
 area: web
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-09T10:08:03Z"
-updated_at: "2026-12-09T10:08:03Z"
+updated_at: "2026-12-09T10:08:06Z"
 ---
 ## Problem
 
@@ -38,3 +40,4 @@ P0: this blocks all landing. Update the pinned test values only where the new de
 ## Activity
 
 - 2026-12-09T10:08:03Z · created · t@t
+- 2026-12-09T10:08:06Z · cli_override, model_override
