@@ -175,36 +175,42 @@ const roles = [
 
 const builtProjects = [
   {
-    name: "divot",
+    name: "DivotBar",
     description: "An open-source Mac status bar designed around the camera notch.",
     url: "https://divotbar.app",
+    icon: "/projects/divotbar.svg",
   },
   {
     name: "Tiao",
     description:
       "An Android app for frequent travellers: currencies, time zones, sunrise and local info when you land.",
     url: "https://tiao.jachowski.fyi",
+    icon: "/projects/tiao.png",
   },
   {
     name: "Neung",
     description:
       "One person, one button: a tiny, private Android app for calling the person you call most.",
     url: "https://neung.jachowski.fyi",
+    icon: "/projects/neung.png",
   },
   {
     name: "Laisen",
     description: "A Thai-first Android app for preparing, signing and tracking business documents.",
     url: "https://laisen.jachowski.fyi",
+    icon: "/projects/laisen.png",
   },
   {
     name: "JaiNotes",
     description: "A native, local-first notes app that works offline.",
     url: "https://jainotes.jachowski.fyi",
+    icon: "/projects/jainotes.png",
   },
   {
     name: "WifiPic",
     description: "An Android app: photograph a Wi-Fi sign, check the details, and connect.",
     url: "https://wifipic.jachowski.fyi",
+    icon: "/projects/wifipic.png",
   },
 ];
 
@@ -725,7 +731,10 @@ const year = new Date().getFullYear();
           :key="project.name"
           class="panel flex flex-col p-6"
         >
-          <h3 class="text-[17px] font-semibold">{{ project.name }}</h3>
+          <div class="flex items-center gap-3">
+            <img :src="project.icon" alt="" class="size-11 shrink-0 rounded-xl object-cover" />
+            <h3 class="text-[17px] font-semibold">{{ project.name }}</h3>
+          </div>
           <p class="mt-3 flex-1 text-[14px] leading-relaxed text-[var(--txt-dim)]">
             {{ project.description }}
           </p>

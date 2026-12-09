@@ -119,7 +119,7 @@ describe("For Clients landing page", () => {
     await flushPromises();
     const cards = wrapper.findAll("#built-with-repoos article");
     expect(cards.map((card) => card.get("h3").text())).toEqual([
-      "divot",
+      "DivotBar",
       "Tiao",
       "Neung",
       "Laisen",
@@ -143,12 +143,20 @@ describe("For Clients landing page", () => {
       "https://wifipic.jachowski.fyi",
     ]);
     expect(cards.map((card) => card.get("a").text().trim())).toEqual([
-      "Visit divot →",
+      "Visit DivotBar →",
       "Visit Tiao →",
       "Visit Neung →",
       "Visit Laisen →",
       "Visit JaiNotes →",
       "Visit WifiPic →",
+    ]);
+    expect(cards.map((card) => card.get("img").attributes())).toEqual([
+      { src: "/projects/divotbar.svg", alt: "", class: "size-11 shrink-0 rounded-xl object-cover" },
+      { src: "/projects/tiao.png", alt: "", class: "size-11 shrink-0 rounded-xl object-cover" },
+      { src: "/projects/neung.png", alt: "", class: "size-11 shrink-0 rounded-xl object-cover" },
+      { src: "/projects/laisen.png", alt: "", class: "size-11 shrink-0 rounded-xl object-cover" },
+      { src: "/projects/jainotes.png", alt: "", class: "size-11 shrink-0 rounded-xl object-cover" },
+      { src: "/projects/wifipic.png", alt: "", class: "size-11 shrink-0 rounded-xl object-cover" },
     ]);
   });
   it("offers the Mac download and keeps Android unavailable until an APK is published", async () => {
