@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 1043651
+last_close_out_gate_at: "2026-12-09T07:50:02.409Z"
 id: "1312"
 title: Engineer waiting on needs-input keeps getting restarted by the watchdog and CTO monitor
 type: bug
@@ -11,9 +13,7 @@ branch: feat/engineer-waiting-on-needs-input-keeps-ge
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:26:56Z"
-updated_at: "2026-12-09T07:39:56Z"
-last_close_out_gate_ms: 1517137
-last_close_out_gate_at: "2026-12-09T07:32:29.083Z"
+updated_at: "2026-12-09T07:50:02Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T04:51:57.065Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs f58424002"
 ---
@@ -66,3 +66,5 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-09T06:29:53Z · note: review pass 1: good to go
 - 2026-12-09T07:32:29Z · close-out gate completed in 1517s
 - 2026-12-09T07:39:56Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-09T07:50:02Z · close-out gate completed in 1044s
+
