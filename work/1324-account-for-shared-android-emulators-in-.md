@@ -12,8 +12,9 @@ branch: ""
 cli_override: codex
 model_override: gpt-6.1-terra
 review_cli_override: claude code
+review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T18:32:34Z"
+updated_at: "2026-12-09T18:32:37Z"
 ---
 Assess how a running shared Android emulator can count toward the host-wide heavy-job budget across RepoOS projects without double-counting or deadlocking emulator-backed checks. Define lifecycle, discovery, stale-holder recovery, and tests; preserve the existing pressureGuard verdict and thresholds unless separately justified. See docs/memory-pressure-guard.md and user-docs/shared-android-host.md.
 
@@ -43,3 +44,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T16:41:10Z · needs_input
 - 2026-12-09T16:41:23Z · cli_override, model_override
 - 2026-12-09T18:32:34Z · review_cli_override
+- 2026-12-09T18:32:37Z · review_model_override
