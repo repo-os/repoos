@@ -6,6 +6,9 @@ status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
+debug_tldr: "Engineer hit its Codex usage limit — switch to a different engineer agent or retry after the 7:24 AM reset."
+debug_tldr_at: "2026-12-09T19:42:47Z"
+debug_tldr_key: "dev-error|Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: web
 assigned_to: ai
@@ -16,7 +19,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T19:42:46Z"
+updated_at: "2026-12-09T19:42:47Z"
 review_rounds: 1
 review_passes: 2
 dev_error_count: 2
