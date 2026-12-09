@@ -104,3 +104,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T20:54:40Z · cli_override, model_override
 - 2026-12-09T20:54:41Z · needs_input
 - 2026-12-09T21:07:20Z · message_queued at 2026-12-09T21:07:20.432Z
+- 2026-12-09T21:07:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
