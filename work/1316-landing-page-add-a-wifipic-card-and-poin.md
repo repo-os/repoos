@@ -11,7 +11,7 @@ branch: feat/landing-page-add-a-wifipic-card-and-poin
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
-updated_at: "2026-12-09T03:30:21Z"
+updated_at: "2026-12-09T03:30:29Z"
 ---
 ## Problem
 
@@ -43,6 +43,18 @@ DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#f4f3ec"/><path d="M9 13h7v5a4 4 0 0 0 8 0v-5h7v15H9z" fill="#183d43"/></svg>
 ```
 
+## Shots
+```json
+[
+{
+  "label": "Built with RepoOS project cards",
+  "target": "Landing page",
+  "route": "/",
+  "highlight": "#built-with-repoos"
+}
+]
+```
+
 ## Screenshots
 
 ![tiao app icon](/api/tasks/1316/attachments/att_d96d5843-508b-4e42-b8af-aba350e99fb6.png)
@@ -67,3 +79,4 @@ DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/
 - 2026-12-09T03:30:19Z · screenshots
 - 2026-12-09T03:30:20Z · screenshots
 - 2026-12-09T03:30:21Z · message_queued at 2026-12-09T03:30:21.442Z
+- 2026-12-09T03:30:29Z · body
