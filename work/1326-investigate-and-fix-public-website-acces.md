@@ -6,6 +6,9 @@ status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
+debug_tldr: Codex engineer hit its ChatGPT usage limit before sending the handoff signal — upgrade the plan or switch engineer agents and retry.
+debug_tldr_at: "2026-12-09T20:40:27Z"
+debug_tldr_key: "dev-error|Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p1
 area: landing
 assigned_to: ai
@@ -16,7 +19,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T20:40:22Z"
+updated_at: "2026-12-09T20:40:27Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 5
