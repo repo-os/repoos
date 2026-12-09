@@ -3632,6 +3632,29 @@ export class CloseOutOrchestrator {
         let currentCheckStep = "running check";
         let currentTestProgress: { done: number; total: number } | null = null;
         let checkStepBuffer = "";
+        let checkCancelRequested = false;
+        // One predicate for "stop this close-out check": the per-check cancel
+        // button OR a whole-job Stop MTD. Every post-pass decision below uses
+        // it so a cancel can never be dropped between the child exiting and
+        // the gate consuming its result (#1313).
+        const gateCancelled = (): boolean => checkCancelRequested || this.isCancelled(job.taskId);
+        let activeCheck: Promise<ProcessRunResult> | undefined;
+        let checkHandleFinished = false;
+        const finishCheck = (code: number | null): void => {
+          if (checkHandleFinished) return;
+          checkHandleFinished = true;
+          checkHandle?.done(code);
+        };
+        checkHandle?.setCancel(async () => {
+          checkCancelRequested = true;
+          const running = activeCheck;
+          const result = running ? await running : null;
+          // `TaskCheckManager.cancel` verifies that the check has become
+          // terminal before it reports success. Complete the visible run only
+          // after its active process (if any) has exited.
+          finishCheck(null);
+          return result === null || result.cancelled === true;
+        });
         const noteCheckStep = (chunk: string): void => {
           checkStepBuffer = (checkStepBuffer + chunk).slice(-2000);
           const heading = parseCheckStepHeading(checkStepBuffer);
@@ -3652,12 +3675,15 @@ export class CloseOutOrchestrator {
           );
           return currentCheckStep;
         };
-        const rawCheck = (
+        const rawCheck = async (
           cli: string,
           args: string[],
           env: NodeJS.ProcessEnv,
-        ): Promise<ProcessRunResult> =>
-          runProcess(cli, args, {
+        ): Promise<ProcessRunResult> => {
+          if (checkCancelRequested) {
+            return Promise.resolve({ status: null, stdout: "", stderr: "", cancelled: true });
+          }
+          const running = runProcess(cli, args, {
             cwd: wtPath,
             timeout: 600_000,
             env,
@@ -3665,9 +3691,21 @@ export class CloseOutOrchestrator {
               noteCheckStep(chunk);
               checkHandle?.chunk(chunk);
             },
-            isCancelled: () => this.isCancelled(job.taskId),
+            isCancelled: () => checkCancelRequested || this.isCancelled(job.taskId),
             ...(deadlineAt !== undefined ? { deadlineAt } : {}),
           });
+          activeCheck = running;
+          try {
+            const result = await running;
+            // A cancel can arrive after the child has exited successfully but
+            // before the gate consumes its result. Once requested, that pass
+            // must still abort close-out rather than treating the late success
+            // as permission to continue validation or start a fallback.
+            return checkCancelRequested ? { ...result, cancelled: true } : result;
+          } finally {
+            if (activeCheck === running) activeCheck = undefined;
+          }
+        };
         // A check whose ONLY failure is a stale build marker: the same marker the
         // close-out build above should have refreshed. This is the self-resolving
         // staleness pattern (#0276 Flavour B) — refreshing the marker and re-running
@@ -3733,6 +3771,9 @@ export class CloseOutOrchestrator {
             }
           } else {
             checkRes = await rawCheck(process.execPath, [localCli, "check", ...args], env);
+            if (checkRes.cancelled || checkCancelRequested) {
+              return { checkRes: { ...checkRes, cancelled: true }, outcome: "local-ok" };
+            }
             if (checkRes.status === 0) {
               outcome = "local-ok";
             } else if (isStalenessFailure(checkRes)) {
@@ -3749,12 +3790,23 @@ export class CloseOutOrchestrator {
                 "info",
                 "check reported self-resolving build staleness — refreshing marker and re-checking the same tree in place (no debugger detour)",
               );
-              await runProcess("bun", ["run", "build"], {
+              const recoveryBuild = runProcess("bun", ["run", "build"], {
                 cwd: wtPath,
                 timeout: 300_000,
-                isCancelled: () => this.isCancelled(job.taskId),
+                isCancelled: () => checkCancelRequested || this.isCancelled(job.taskId),
                 ...(deadlineAt !== undefined ? { deadlineAt } : {}),
               });
+              activeCheck = recoveryBuild;
+              let recoveryResult: ProcessRunResult;
+              try {
+                recoveryResult = await recoveryBuild;
+              } finally {
+                if (activeCheck === recoveryBuild) activeCheck = undefined;
+              }
+              if (recoveryResult.cancelled || checkCancelRequested) {
+                checkRes = { ...recoveryResult, cancelled: true };
+                return { checkRes, outcome: "absorbed" };
+              }
               checkRes = await rawCheck(process.execPath, [localCli, "check", ...args], env);
               outcome = "absorbed";
             } else {
@@ -3766,6 +3818,7 @@ export class CloseOutOrchestrator {
               outcome = "fallback";
               // Each rerun is a new attempt that records why it runs (#1276).
               if (
+                !checkCancelRequested &&
                 !this.beginRetryAttempt(
                   job,
                   "local check failed — retrying with the globally linked repoos",
@@ -3773,14 +3826,21 @@ export class CloseOutOrchestrator {
               ) {
                 return { checkRes: { ...checkRes, cancelled: true }, outcome };
               }
+              if (checkCancelRequested) {
+                return { checkRes: { ...checkRes, cancelled: true }, outcome };
+              }
               checkRes = await rawCheck("repoos", ["check", ...args], env);
               if (checkRes.status !== 0 && !this.pipelineTimedOut(job)) {
                 if (
+                  !checkCancelRequested &&
                   !this.beginRetryAttempt(
                     job,
                     "global repoos check failed — retrying with bun run repoos",
                   )
                 ) {
+                  return { checkRes: { ...checkRes, cancelled: true }, outcome };
+                }
+                if (checkCancelRequested) {
                   return { checkRes: { ...checkRes, cancelled: true }, outcome };
                 }
                 checkRes = await rawCheck("bun", ["run", "repoos", "check", ...args], env);
@@ -3796,8 +3856,8 @@ export class CloseOutOrchestrator {
         );
 
         // A check killed by Stop MTD (#0459) is not a gate failure — abort.
-        if (checkRes.cancelled) {
-          checkHandle?.done(checkRes.status);
+        if (checkRes.cancelled || gateCancelled()) {
+          finishCheck(checkRes.status);
           return { ok: false, cancelled: true, reason: CANCEL_REASON };
         }
 
@@ -3805,7 +3865,7 @@ export class CloseOutOrchestrator {
         // timeout, not a gate failure — classify it before the recorder below
         // would blame the branch for the machine's clock.
         if (this.pipelineTimedOut(job)) {
-          checkHandle?.done(checkRes.status);
+          finishCheck(checkRes.status);
           return this.timeoutResult();
         }
 
@@ -3814,12 +3874,7 @@ export class CloseOutOrchestrator {
         // full suite once before failing the close-out, so a scoped miss costs
         // time, never correctness. Bounded to this single retry; the pipeline
         // budget still gates it.
-        if (
-          checkRes.status !== 0 &&
-          scopedRef &&
-          !this.pipelineTimedOut(job) &&
-          !this.isCancelled(job.taskId)
-        ) {
+        if (checkRes.status !== 0 && scopedRef && !this.pipelineTimedOut(job) && !gateCancelled()) {
           this.logger?.integration(
             job.taskId,
             "warn",
@@ -3838,7 +3893,7 @@ export class CloseOutOrchestrator {
               "scoped close-out gate failed — re-running the full suite once",
             )
           ) {
-            checkHandle?.done(checkRes.status);
+            finishCheck(checkRes.status);
             return { ok: false, cancelled: true, reason: CANCEL_REASON };
           }
           const retry = await this.withStageHeartbeat(job.taskId, checkLabel, () =>
@@ -3846,16 +3901,20 @@ export class CloseOutOrchestrator {
           );
           checkRes = retry.checkRes;
           outcome = retry.outcome;
-          if (checkRes.cancelled) {
-            checkHandle?.done(checkRes.status);
+          if (checkRes.cancelled || gateCancelled()) {
+            finishCheck(checkRes.status);
             return { ok: false, cancelled: true, reason: CANCEL_REASON };
           }
           if (this.pipelineTimedOut(job)) {
-            checkHandle?.done(checkRes.status);
+            finishCheck(checkRes.status);
             return this.timeoutResult();
           }
         }
-        checkHandle?.done(checkRes.status);
+        if (gateCancelled()) {
+          finishCheck(checkRes.status);
+          return { ok: false, cancelled: true, reason: CANCEL_REASON };
+        }
+        finishCheck(checkRes.status);
 
         if (checkRes.status !== 0) {
           const failure = this.recordCheckFailure(job, "check failed", checkRes);
