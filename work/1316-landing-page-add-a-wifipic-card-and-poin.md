@@ -48,6 +48,7 @@ DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/
 ![tiao app icon](/api/tasks/1316/attachments/att_d96d5843-508b-4e42-b8af-aba350e99fb6.png)
 ![neung app icon](/api/tasks/1316/attachments/att_ca44041b-e8d7-48a2-82c1-3fb94e4df5b7.png)
 ![laisen app icon](/api/tasks/1316/attachments/att_9c4614d1-4301-4bc7-ab41-219c88f2c5dd.png)
+![jainotes app icon](/api/tasks/1316/attachments/att_461d6cb4-f0b3-4885-a82b-72cdf05c307a.png)
 
 ## Activity
 
@@ -62,3 +63,4 @@ DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/
 - 2026-12-09T03:30:16Z · screenshots
 - 2026-12-09T03:30:17Z · screenshots
 - 2026-12-09T03:30:18Z · screenshots
+- 2026-12-09T03:30:19Z · screenshots
