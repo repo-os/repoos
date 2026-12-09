@@ -3,9 +3,6 @@ id: "1317"
 title: Visible UI changes can skip screenshots and still get a green review
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "empty sections: Notes for AI"
 priority: p2
 area: general
 assigned_to: ai
@@ -43,3 +40,4 @@ Building emulator or simulator tooling inside RepoOS itself; a project supplies 
 - 2026-12-09T05:46:19Z · body: Acceptance criteria (added 6, removed 1)
 - 2026-12-09T05:46:25Z · body: Out of scope (added)
 - 2026-12-09T05:46:29Z · body: Notes for AI (added 1, removed 1)
+- 2026-12-09T05:46:29Z · needs_input
