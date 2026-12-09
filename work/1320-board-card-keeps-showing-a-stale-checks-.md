@@ -12,7 +12,7 @@ branch: feat/board-card-keeps-showing-a-stale-checks-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:35:58Z"
-updated_at: "2026-12-09T16:59:13Z"
+updated_at: "2026-12-09T17:00:59Z"
 last_close_out_gate_ms: 1189103
 last_close_out_gate_at: "2026-12-09T16:59:13.444Z"
 review_passes: 1
@@ -79,4 +79,4 @@ Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at ho
 - 2026-12-09T13:13:34Z · note: review pass 1: good to go
 - 2026-12-09T15:46:49Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-09T16:59:13Z · close-out gate completed in 1189s
-
+- 2026-12-09T17:00:59Z · status done→done, release:success
