@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 665881
-last_close_out_gate_at: "2026-12-09T08:57:14.004Z"
 id: "1318"
 title: "Phone Work page: Parked column won't scroll, filters sheet gap, banner widths, MTD chip covers +"
 type: bug
-status: review
+status: done
 priority: p2
 area: [mobile, web]
+merged_commit: 27101441de262464e1f56cc12737f7b3b8d1cfb3
 assigned_to: ai
 created_by: t@t
 branch: feat/phone-work-page-parked-column-won-t-scro
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
 updated_at: "2026-12-09T08:57:14Z"
+last_close_out_gate_ms: 665881
+last_close_out_gate_at: "2026-12-09T08:57:14.004Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T08:14:01.239Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work parked groups scroll and expand (target \"default\"): highlight .mobile-parked-lists matched nothing on /work (http://127.0.0.1:36595/work)"
 ---

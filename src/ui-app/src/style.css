@@ -3508,6 +3508,8 @@
   border-radius: 10px;
   background: var(--amber-tint);
   color: var(--foreground);
+  box-sizing: border-box;
+  width: auto;
 }
 .held-panel-copy {
   display: flex;
@@ -9021,6 +9023,18 @@
   padding: 10px 12px;
   margin-bottom: 10px;
   line-height: 1.5;
+}
+.drawer-human-task {
+  box-sizing: border-box;
+  width: auto;
+  margin-inline: 0;
+}
+@media (max-width: 719.98px) {
+  /* The phone quickbar has 16px side padding while the held panel has 22px
+     outer margins; inset the human notice to match the held panel edges. */
+  .drawer-human-task {
+    margin-inline: 6px;
+  }
 }
 .ff-notice a {
   color: var(--cyan);
