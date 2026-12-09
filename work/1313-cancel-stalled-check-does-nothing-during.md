@@ -14,7 +14,7 @@ branch: feat/cancel-stalled-check-does-nothing-during
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T07:33:56Z"
+updated_at: "2026-12-09T07:36:55Z"
 review_passes: 3
 review_rounds: 2
 ---
@@ -75,3 +75,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T07:33:50Z · status review→active
 - 2026-12-09T07:33:53Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T07:33:56Z · note: handoff requested (cli)
+- 2026-12-09T07:36:55Z · CTO nudge: held — handoff gate is running
