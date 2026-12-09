@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: review
+status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
@@ -187,4 +187,3 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T20:09:19Z · needs_input
 - 2026-12-09T20:09:23Z · message_delivered: 1 message(s)
 - 2026-12-09T20:09:28Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
-- 2026-12-09T20:09:28Z · status active→review
