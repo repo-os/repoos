@@ -11,7 +11,7 @@ branch: feat/phone-work-page-parked-column-won-t-scro
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:39:48Z"
+updated_at: "2026-12-09T07:42:36Z"
 ---
 ## Problem
 
@@ -47,6 +47,17 @@ Parked column scrolls and its Human/Held groups expand/collapse; filters sheet h
 ## Notes for AI
 Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webview of the same UI. Do not add new UI beyond the fixes.
 
+## Shots
+```json
+[
+{
+  "label": "Phone Work parked groups scroll and expand",
+  "target": "default",
+  "route": "/work",
+  "highlight": ".mobile-parked-lists"
+}
+]
+```
 
 ## Screenshots
 
@@ -68,3 +79,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T07:39:42Z · cli_override, model_override
 - 2026-12-09T07:39:45Z · status inbox→ready
 - 2026-12-09T07:39:48Z · status ready→active, branch
+- 2026-12-09T07:42:36Z · body
