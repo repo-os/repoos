@@ -2,16 +2,16 @@
 id: "1312"
 title: Engineer waiting on needs-input keeps getting restarted by the watchdog and CTO monitor
 type: bug
-status: ready
+status: active
 priority: p1
 area: server
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/engineer-waiting-on-needs-input-keeps-ge
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:26:56Z"
-updated_at: "2026-12-09T04:03:26Z"
+updated_at: "2026-12-09T04:03:28Z"
 ---
 ## Problem
 
@@ -42,3 +42,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-07T01:27:01Z · needs_input
 - 2026-12-09T04:03:22Z · cli_override, model_override
 - 2026-12-09T04:03:26Z · status inbox→ready
+- 2026-12-09T04:03:28Z · status ready→active, branch
