@@ -139,3 +139,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T23:25:31Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-09T23:25:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: no assistant message · stderr: (empty)
 - 2026-12-09T23:25:32Z · status active→review
+- 2026-12-09T23:25:32Z · message_delivered: 1 message(s)
