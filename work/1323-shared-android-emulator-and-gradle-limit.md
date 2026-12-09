@@ -3,9 +3,6 @@ id: "1323"
 title: Shared Android emulator and Gradle limits for hosts that run several RepoOS projects
 type: chore
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "empty sections: Notes for AI"
 priority: p2
 area: general
 assigned_to: ai
@@ -42,3 +39,4 @@ Changing other projects' repositories directly (each adopts the guidance through
 - 2026-12-09T15:41:02Z · body: Acceptance criteria (added 5, removed 1)
 - 2026-12-09T15:41:03Z · body: Out of scope (added)
 - 2026-12-09T15:41:04Z · body: Notes for AI (added 1, removed 1)
+- 2026-12-09T15:41:04Z · needs_input
