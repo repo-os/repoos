@@ -64,4 +64,4 @@ When the runner is enabled, the Deployments page shows **Auto deploy** status: l
 successful commit per target, waiting-for-lock time, and run messages. Git `[[deployments]]`
 rows (push-to-origin) are separate and can stay as-is.
 
-Full design: [deploy-runner.md](/docs/deploy-runner.html) in the maintainer docs.
+Full design details live in the RepoOS source tree at `docs/deploy-runner.md`.
