@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-column-cards-someti
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
-updated_at: "2026-12-09T06:57:49Z"
+updated_at: "2026-12-09T06:59:13Z"
 last_check_failure: "repoos check at 2026-12-09T06:32:46.693Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:38421/work) (http://127.0.0.1:38421/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:38421/work) (http://127.0.0.1:38421/work)"
 handoff_signal_retry_count: 1
 ---
@@ -89,3 +89,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T06:57:46Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-09T06:57:49Z · status active→review
 - 2026-12-09T06:57:49Z · message_queued at 2026-12-09T06:57:49.675Z
+- 2026-12-09T06:59:13Z · note: review pass 1: good to go
