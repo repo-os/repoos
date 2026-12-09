@@ -20,6 +20,20 @@ What happened, what I did, and what RepoOS could do better — with the evidence
 
 ## Entries
 
+## STANDING ORDER FROM NICK (2026-12-09) — hand-fix easy, safe findings early
+
+A driving agent may hand-fix a task's worktree after **3 review rounds**, or as
+soon as no round has come back green, when the fix is **easy and safe**: small,
+in the task's own scope, no schema/parser/security change, and a failing
+`repoos check --changed main` would catch a mistake. (Hard or risky fixes keep
+the older limit: hand-finish by round 4–5.) Typical case: the reviewer finds a
+new instance of one bug class each round (#1313: cancel state checked at ten
+call sites) — collapse it into a single predicate yourself instead of sending
+it back. Procedure: move the task to active first, edit by absolute worktree
+path, run the scoped check, commit on the task branch, `repoos mv <id> review`,
+and tell Nick what you changed. Never push or merge by hand; landing still goes
+through Move to done.
+
 ## STANDING ORDER FROM NICK (2026-11-17) — read this first, every agent, every harness
 
 This applies to ANY agent driving this board (Claude Code, Codex, Cursor, Muse,
