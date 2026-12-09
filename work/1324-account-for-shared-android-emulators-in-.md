@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T20:54:52Z"
+updated_at: "2026-12-09T21:02:20Z"
 handoff_signal_retry_count: 2
 dev_error_count: 9
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:24:22.100Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:34:36.749Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:44:51.573Z\",\"kind\":\"dev-error\"}]"
@@ -80,3 +80,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T20:44:51Z · engineer crash recovery: surfaced instead of switching — a human-set task override (codex + gpt-6.1-terra) is pinned, so RepoOS did not replace it (3/3 crashes in 30m)
 - 2026-12-09T20:54:48Z · cli_override, model_override
 - 2026-12-09T20:54:50Z · needs_input
+- 2026-12-09T21:02:20Z · message_queued at 2026-12-09T21:02:20.780Z
