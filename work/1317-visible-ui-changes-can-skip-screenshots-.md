@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-09T11:28:55Z"
-review_passes: 2
+last_close_out_gate_ms: 1611405
+last_close_out_gate_at: "2026-12-09T12:34:42.378Z"
 id: "1317"
 title: Visible UI changes can skip screenshots and still get a green review
 type: feature
@@ -13,6 +13,8 @@ branch: feat/visible-ui-changes-can-skip-screenshots-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T05:45:48Z"
+updated_at: "2026-12-09T12:34:42Z"
+review_passes: 2
 last_check_failure: "repoos check at 2026-12-09T10:11:11.276Z: repoos check failed: ui-smoke — UI smoke test failed: goto: Timeout 20000ms exceeded."
 review_rounds: 1
 ---
@@ -82,4 +84,5 @@ Building emulator or simulator tooling inside RepoOS itself; a project supplies 
 - 2026-12-09T11:27:40Z · message_queued at 2026-12-09T11:27:40.575Z
 - 2026-12-09T11:27:41Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-09T11:28:54Z · note: review pass 2: good to go
+- 2026-12-09T12:34:42Z · close-out gate completed in 1611s
 
