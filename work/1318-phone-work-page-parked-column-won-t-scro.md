@@ -11,7 +11,7 @@ branch: feat/phone-work-page-parked-column-won-t-scro
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T08:26:55Z"
+updated_at: "2026-12-09T08:26:56Z"
 last_check_failure: "repoos check at 2026-12-09T08:14:01.239Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work parked groups scroll and expand (target \"default\"): highlight .mobile-parked-lists matched nothing on /work (http://127.0.0.1:36595/work)"
 ---
 ## Problem
@@ -92,3 +92,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T08:21:55Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T08:26:52Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-09T08:26:55Z · status active→review
+- 2026-12-09T08:26:56Z · message_queued at 2026-12-09T08:26:56.261Z
