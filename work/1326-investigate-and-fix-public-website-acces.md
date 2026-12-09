@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: active
+status: review
 priority: p1
 area: landing
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T22:30:28Z"
+updated_at: "2026-12-09T22:30:29Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: fefe08d84c463ba95793fa1ed1c86a969c6a2d65
 review_passes: 1
@@ -225,3 +225,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T22:27:24Z · message_queued at 2026-12-09T22:27:24.260Z
 - 2026-12-09T22:27:24Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-09T22:30:28Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-09T22:30:29Z · status active→review
