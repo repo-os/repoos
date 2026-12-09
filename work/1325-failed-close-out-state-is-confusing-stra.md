@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T21:36:07Z"
+updated_at: "2026-12-09T21:37:22Z"
 review_rounds: 1
 review_passes: 2
 dev_error_count: 11
@@ -156,3 +156,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T21:35:31Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-09T21:35:34Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Copying the shots section into the branch task file — `repoos update` wrote only to the main checkout. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
 - 2026-12-09T21:36:07Z · message_delivered: 1 message(s)
+- 2026-12-09T21:37:22Z · message_queued at 2026-12-09T21:37:22.533Z
