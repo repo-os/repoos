@@ -437,8 +437,9 @@ onBeforeUnmount(() => {
             </div>
           </section>
           <p v-if="!status.branches.length" class="dep-panel dep-empty dep-empty-targets">
-            No git deployment rows yet. Add a <code>[[deployments]]</code> block to
-            <a href="/settings?tab=toml">repoos.toml</a> for each service and branch you deploy.
+            No deployment targets yet. Add <code>[[deployments]]</code> rows and/or
+            <code>[deploy]</code> runner targets in
+            <a href="/settings?tab=toml">repoos.toml</a>.
           </p>
 
           <!-- Shared branch state, stated once per branch: pushing a branch
