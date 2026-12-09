@@ -135,3 +135,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T23:12:45Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-09T23:12:49Z · message_delivered: 1 message(s)
 - 2026-12-09T23:22:25Z · message_queued at 2026-12-09T23:22:25.353Z
+- 2026-12-09T23:22:25Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
