@@ -12,14 +12,13 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-09T18:34:33Z"
+updated_at: "2026-12-09T18:34:34Z"
 ---
 ## Problem
 A remote Mac runner (the Mac mini used for JaiNotes Mac builds, reached over SSH) cannot produce screenshots of a running Mac app, so reviewers keep returning 'EVIDENCE-GAP-ONLY: running-app screenshots missing' and tasks loop for hours (JaiNotes #0189, #0191, #0201, #0203 on 2026-12-09/10, dozens of rounds). Diagnosed on the mini on 2026-12-10: (1) the user logged in at the console is a different account from the one the runner uses (peckjachowski vs nick) and its screen is locked, so the SSH account has no GUI session; (2) screencapture fails with 'could not create image from display' and the machine reports no display, i.e. it looks headless with no monitor or virtual display; (3) once those are fixed, macOS also needs a Screen Recording permission grant for the capturing process. Engineers reported 'no capturable display session' and could not get past it. On a developer's own Mac the same capture works only after the user approves a screen-recording prompt. Any RepoOS project with a native Mac or iOS app on a remote runner hits this.
 
 ## Desired UX
-
-_What should the end experience be?_
+RepoOS gives reviewers and engineers a supported way to get UI evidence from a remote Mac runner, and tells the driver plainly when the runner cannot. Options to evaluate and combine: (A) Runner with a real desktop: auto-login for the runner account, screen lock and sleep off, an HDMI dummy plug or a virtual display, and Screen Recording granted (ideally via an MDM profile) to a small capture helper launched in the user's GUI domain (launchctl asuser or a LaunchAgent); one-time human setup, documented step by step. (B) Offscreen rendering in tests: render SwiftUI/AppKit views to PNG inside the test run (NSHostingView bitmapImageRepForCachingDisplay, SwiftUI ImageRenderer, or snapshot tests), needing no display or permission; good for component and layout evidence, not for real window behaviour such as sizing; may still need a window-server connection. (C) iOS Simulator screenshots via xcrun simctl io screenshot, which work headless and cover iPhone evidence. (D) A Mac with a screen (the owner's laptop) as a human-in-the-loop capture fallback. (E) Let the reviewer accept a clearly labelled alternative (unit tests plus offscreen renders) when the runner is flagged headless, instead of looping. Pick a default per runner type and record it.
 
 ## Acceptance criteria
 
@@ -34,3 +33,4 @@ _Constraints, files to touch, things NOT to do._
 - 2026-12-09T18:34:30Z · created · t@t
 - 2026-12-09T18:34:31Z · needs_input
 - 2026-12-09T18:34:33Z · body: Problem (added 1, removed 1)
+- 2026-12-09T18:34:34Z · body: Desired UX (added 1, removed 1)
