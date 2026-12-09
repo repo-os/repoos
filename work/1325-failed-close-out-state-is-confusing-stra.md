@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T21:20:44Z"
+updated_at: "2026-12-09T21:26:12Z"
 review_rounds: 1
 review_passes: 2
 dev_error_count: 11
@@ -51,27 +51,27 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 ```json
 [
 {
-"label": "Failed close-out card with retry",
-"target": "default",
-"route": "/work",
-"highlight": "[data-task-id=\"9999\"] .tc-done-error",
-"state": "card:closeOutFailedLandable"
+  "label": "Failed close-out card with retry",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-task-id=\"9999\"] .tc-done-error",
+  "state": "card:closeOutFailedLandable"
 },
 {
-"label": "Failed close-out drawer actions",
-"target": "default",
-"route": "/work?task=9999",
-"highlight": ".drawer-done-error",
-"state": "card:closeOutFailedLandable"
+  "label": "Failed close-out drawer actions",
+  "target": "default",
+  "route": "/work?task=9999",
+  "highlight": ".drawer-done-error",
+  "state": "card:closeOutFailedLandable"
 },
 {
-"label": "Failed close-out drawer at phone width",
-"target": "default",
-"route": "/work?task=9999",
-"highlight": ".quickbar-row",
-"state": "drawer:closeOutFailedLandableNarrow",
-"viewportWidth": 375,
-"viewportHeight": 844
+  "label": "Failed close-out drawer at phone width",
+  "target": "default",
+  "route": "/work?task=9999",
+  "highlight": ".quickbar-row",
+  "state": "drawer:closeOutFailedLandableNarrow",
+  "viewportWidth": 375,
+  "viewportHeight": 844
 }
 ]
 ```
@@ -149,3 +149,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T21:09:14Z · cli_override, model_override
 - 2026-12-09T21:10:35Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T21:20:44Z · watchdog: restarting engineer after 10m with no live process
+- 2026-12-09T21:26:12Z · body
