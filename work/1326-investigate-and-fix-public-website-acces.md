@@ -1,9 +1,8 @@
 ---
-handoff_signal_retry_count: 2
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: active
+status: review
 priority: p1
 area: landing
 assigned_to: ai
@@ -12,7 +11,8 @@ branch: feat/landing-page-must-be-readable-without-ja
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T19:33:04Z"
+updated_at: "2026-12-09T19:38:27Z"
+handoff_signal_retry_count: 2
 ---
 ## Problem
 
@@ -166,4 +166,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T18:34:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The investigation confirmed that the production landing page’s no-JavaScript HTML contains only a generated overview, not the full page or its “Built with RepoOS” cards. Requests from this environment returned the same statuses for browser… · stderr: Reading additional input from stdin...
 - 2026-12-09T19:28:12Z · body
 - 2026-12-09T19:33:04Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The landing page changes are implemented, and `REPOOS_CHECK_CHANGED=main repoos check` passed. The build now renders the Vue landing page into the initial HTML and generates `/index.md` from the same content. It also adds explicit agent-fi… · stderr: (empty)
-
+- 2026-12-09T19:38:27Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
