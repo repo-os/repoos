@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-column-cards-someti
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
-updated_at: "2026-12-09T05:54:54Z"
+updated_at: "2026-12-09T05:54:55Z"
 handoff_signal_retry_count: 1
 ---
 ## Problem
@@ -45,3 +45,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T05:52:08Z · body
 - 2026-12-09T05:54:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-09T05:54:54Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The smoke failure was a race in its helper: the board shell was visible before the fixture task had loaded. Waiting for card `9001` makes the smoke pass. I’ve also independently rerun the timed-out Inbox case successfully. I’m rerunning th… · stderr: 2026-12-09T04:29:34.054271Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out 2026-12-09T04:29:34.193010Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out 2026-12-09T04:29:57.331180Z ERROR codex_models_manager::manager: failed to refres…
+- 2026-12-09T05:54:55Z · message_delivered: 1 message(s)
