@@ -2,7 +2,7 @@
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
-status: review
+status: active
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -15,6 +15,7 @@ review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
 updated_at: "2026-12-09T21:56:07Z"
+review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 9
@@ -120,3 +121,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T21:53:43Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-09T21:56:06Z · note: review pass 1: needs some work
 - 2026-12-09T21:56:07Z · message_delivered: 1 message(s)
+- 2026-12-09T21:56:07Z · status review→active
