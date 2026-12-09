@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-09T17:33:08Z"
-review_passes: 1
 id: "1321"
 title: Make Built with RepoOS projects discoverable to AI agents
 type: feature
@@ -13,6 +11,8 @@ branch: feat/make-built-with-repoos-projects-discover
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
+updated_at: "2026-12-09T18:32:12Z"
+review_passes: 1
 ---
 ## Problem
 
@@ -207,4 +207,4 @@ Acceptance criteria — verify and report each one:
 - 2026-12-09T17:31:48Z · status active→review
 - 2026-12-09T17:31:48Z · message_queued at 2026-12-09T17:31:48.959Z
 - 2026-12-09T17:33:07Z · note: review pass 1: good to go
-
+- 2026-12-09T18:32:12Z · message_overdue: still queued after 60m without being delivered
