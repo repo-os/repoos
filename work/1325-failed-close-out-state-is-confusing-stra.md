@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T21:50:31Z"
+updated_at: "2026-12-09T21:51:15Z"
 review_rounds: 1
 review_passes: 2
 dev_error_count: 11
@@ -170,3 +170,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T21:50:29Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-09T21:50:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Previous check was aborted during remote validation. Restarting verification and monitoring to completion. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
 - 2026-12-09T21:50:31Z · message_delivered: 1 message(s)
+- 2026-12-09T21:51:15Z · orphaned run process stopped · pid 29857 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 13m
