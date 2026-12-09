@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/agent-file-build-checks.test.ts > landing agent-file build check > passes when the generated file, install copies, and shared prompt agree on bee — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: c3c73fd3f282460a3953b89b24b859a74b762105
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -15,7 +13,9 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T21:22:28Z"
+updated_at: "2026-12-09T21:25:29Z"
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/agent-file-build-checks.test.ts > landing agent-file build check > passes when the generated file, install copies, and shared prompt agree on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: c3c73fd3f282460a3953b89b24b859a74b762105
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 6
@@ -205,4 +205,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T21:07:20Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T21:22:28Z · message_queued at 2026-12-09T21:22:28.138Z
 - 2026-12-09T21:22:28Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/agent-file-build-checks.test.ts > landing agent-file build check > passes when the generated file, install copies, and shared prompt agree on bee — fix it in the feature branch and re-run the gate
-
+- 2026-12-09T21:25:29Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
