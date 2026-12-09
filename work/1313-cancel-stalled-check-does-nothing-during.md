@@ -2,7 +2,7 @@
 id: "1313"
 title: Cancel stalled check does nothing during close-out
 type: bug
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — after a passing `runGatePass`, cancel with no in-flight process can record success while the gate still treats `checkRe…"
@@ -14,7 +14,7 @@ branch: feat/cancel-stalled-check-does-nothing-during
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T08:02:26Z"
+updated_at: "2026-12-09T08:04:08Z"
 review_passes: 3
 review_rounds: 2
 ---
@@ -81,3 +81,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T07:53:25Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1313.md
 - 2026-12-09T07:53:25Z · message_delivered: 2 message(s)
 - 2026-12-09T08:02:26Z · body
+- 2026-12-09T08:04:08Z · status active→review
