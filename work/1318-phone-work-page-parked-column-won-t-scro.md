@@ -11,7 +11,7 @@ branch: feat/phone-work-page-parked-column-won-t-scro
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T08:06:55Z"
+updated_at: "2026-12-09T08:13:57Z"
 ---
 ## Problem
 
@@ -83,3 +83,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T07:49:11Z · body
 - 2026-12-09T07:59:47Z · body
 - 2026-12-09T08:06:55Z · CTO nudge: held — handoff gate is running
+- 2026-12-09T08:13:57Z · note: ui verification failed: ui verification failed (1 issue(s)): [missing-target] Phone Work parked groups scroll and expand (target "default"): highlight .mobile-parked-lists matched nothing on /work (http://127.0.0.1:36595/work)
