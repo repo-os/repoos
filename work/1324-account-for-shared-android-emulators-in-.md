@@ -110,3 +110,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T21:27:21Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T21:30:31Z · message_delivered: 1 message(s)
 - 2026-12-09T21:32:21Z · message_queued at 2026-12-09T21:32:21.243Z
+- 2026-12-09T21:32:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
