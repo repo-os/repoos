@@ -3,6 +3,9 @@ id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-09T19:42:31.901649Z ERROR codex_core::session: failed to record rollout items: thread 01a25bb9-43b8-7372-9ca9-bdbefa6e7eeb not found)"
 priority: p2
 area: web
 assigned_to: ai
@@ -13,9 +16,11 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T19:32:19Z"
+updated_at: "2026-12-09T19:42:32Z"
 review_rounds: 1
 review_passes: 2
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:42:32.218Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -122,3 +127,5 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T19:28:19Z · message_delivered: 1 message(s)
 - 2026-12-09T19:30:43Z · body
 - 2026-12-09T19:32:19Z · CTO nudge: held — remote validation is running
+- 2026-12-09T19:42:32Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-09T19:42:31.901649Z ERROR codex_core::session: failed to record rollout items: thread 01a25bb9-43b8-7372-9ca9-bdbefa6e7eeb not found)
+- 2026-12-09T19:42:32Z · engineer crash recovery: resuming codex + gpt-6.1-terra (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-09T19:42:31.901649Z ERROR codex_core::session: failed to record rollout items: thread 01a25bb9-43b8-7372-9ca9-bdbefa6e7eeb not found)
