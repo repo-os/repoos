@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T16:41:02Z"
+updated_at: "2026-12-09T16:41:09Z"
 ---
 Assess how a running shared Android emulator can count toward the host-wide heavy-job budget across RepoOS projects without double-counting or deadlocking emulator-backed checks. Define lifecycle, discovery, stale-holder recovery, and tests; preserve the existing pressureGuard verdict and thresholds unless separately justified. See docs/memory-pressure-guard.md and user-docs/shared-android-host.md.
 
@@ -29,6 +29,9 @@ Follow-up from #1323, which records the decision and the reference setup in `use
 - [ ] Tests cover: one emulator shared by two projects counts once; a stale holder is released; an emulator-backed check still starts when only its own emulator is running
 - [ ] `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` are updated to match
 
+## Notes for AI
+Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` first. Do not touch repoos.toml. Do not add user-visible UI. Reference scripts live on host bee (`~/bin/emu`); read them over ssh, do not edit them. If a real design choice is open (for example counting at the host or at the repo level), pick the simpler one, record why, and flag it in the report.
+
 
 ## Activity
 
@@ -36,3 +39,4 @@ Follow-up from #1323, which records the decision and the reference setup in `use
 - 2026-12-09T15:48:05Z · needs_input
 - 2026-12-09T16:40:53Z · body: Problem (added)
 - 2026-12-09T16:41:01Z · body: Acceptance criteria (added)
+- 2026-12-09T16:41:09Z · body: Notes for AI (added)
