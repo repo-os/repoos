@@ -3,6 +3,9 @@ id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "engineer keeps crashing (4 in 30m): a human-set task override (codex + gpt-6.1-terra) is pinned, so RepoOS did not replace it. Review the crash detail and either fix the environment, change the override, or resume manually. If the conversation itself is poisoned (it repeats the same failure), reset it with `repoos start 1322 --fresh`."
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -11,11 +14,11 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T19:55:26Z"
+updated_at: "2026-12-09T19:55:34Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
-dev_error_count: 3
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:44:56.069Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:45:05.164Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:45:14.549Z\",\"kind\":\"dev-error\"}]"
+dev_error_count: 4
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:44:56.069Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:45:05.164Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:45:14.549Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:55:34.128Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 RepoOS only describes deployments (`[[deployments]]` rows are labels and links). The real deploy work lives in each project's own `scripts/auto-deploy.sh`: Tiao, tuk-driver and wifipic each carry a copy. A bug fixed in one is not fixed in the others. Example (2026-12-09): the deploy lock was opened on file descriptor 9, a background adb server inherited it and held it, so all later deploys waited forever and about 58 queued runs piled up (Tiao #0204 fixes Tiao's copy; tuk-driver and wifipic have the same pattern). Cloudflare site publishing and app-download publishing are likewise hand-rolled per project.
@@ -84,3 +87,5 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T19:45:14Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T19:45:14Z · engineer crash recovery: surfaced instead of switching — a human-set task override (codex + gpt-6.1-terra) is pinned, so RepoOS did not replace it (3/3 crashes in 30m)
 - 2026-12-09T19:55:26Z · watchdog: restarting engineer after 10m with no live process
+- 2026-12-09T19:55:33Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
+- 2026-12-09T19:55:34Z · engineer crash recovery: surfaced instead of switching — a human-set task override (codex + gpt-6.1-terra) is pinned, so RepoOS did not replace it (4/3 crashes in 30m)
