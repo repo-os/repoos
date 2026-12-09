@@ -152,6 +152,8 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
     const releaseCheck = await acquireCrossProcessSlot({
       slots: limit,
       lockRoot: localCheckLockRoot(board, cacheDir),
+      sharedAndroid: true,
+      androidCheck: opts.env.REPOOS_SHARED_ANDROID_CHECK === "1",
       waitTimeoutMs: waitMs,
       meta: {
         kind: "local-check",

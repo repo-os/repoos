@@ -2,7 +2,15 @@
  * Local check and Playwright caps (#0836): third waiter blocks until a slot frees.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { existsSync, mkdtempSync, mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
@@ -16,6 +24,7 @@ import {
   localCheckLockRoot,
   localFallbackSerializeLockRoot,
   playwrightLockRoot,
+  sharedAndroidRunning,
 } from "../../core/cross-process-slots.js";
 import { ConcurrencyGate } from "../../core/concurrency-gate.js";
 import { pressureReason } from "../../core/pressure-guard.js";
@@ -69,6 +78,70 @@ describe("ConcurrencyGate", () => {
 });
 
 describe("cross-process local check slots", () => {
+  it("discovers the wrapper's emulator status and ignores failed or absent probes", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-status-"));
+    dirs.push(root);
+    const wrapper = join(root, "emu");
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "emulator-5590 offline\\n"\n');
+    chmodSync(wrapper, 0o755);
+    expect(sharedAndroidRunning(wrapper)).toBe(true);
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "not running\\n"\n');
+    expect(sharedAndroidRunning(wrapper)).toBe(false);
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "emulator-5590 device\\n"\nexit 1\n');
+    expect(sharedAndroidRunning(wrapper)).toBe(false);
+    expect(sharedAndroidRunning(join(root, "missing"))).toBe(false);
+  });
+
+  it("accounts for one shared emulator across projects and recovers dead holders", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-budget-"));
+    dirs.push(root);
+    const lockRoot = join(root, "host-slots");
+    let running = true;
+    const options = {
+      slots: 2,
+      lockRoot,
+      waitTimeoutMs: 250,
+      sharedAndroid: true,
+      androidRunning: () => running,
+    };
+    const release = await acquireCrossProcessSlot({ ...options, meta: { project: "one" } });
+    expect(heavyJobCounts(lockRoot, () => running).running).toBe(2);
+    await expect(acquireCrossProcessSlot({ ...options, meta: { project: "two" } })).rejects.toThrow(
+      /timed out/,
+    );
+    release();
+    const second = await acquireCrossProcessSlot({ ...options, meta: { project: "two" } });
+    expect(heavyJobCounts(lockRoot, () => running).running).toBe(2);
+    second();
+
+    const deadSlot = join(lockRoot, "0");
+    mkdirSync(deadSlot, { recursive: true });
+    writeFileSync(join(deadSlot, ".holder"), "2147483647");
+    writeFileSync(join(deadSlot, ".meta.json"), JSON.stringify({ kind: "local-check" }));
+    const recovered = await acquireCrossProcessSlot(options);
+    recovered();
+    running = false;
+    expect(heavyJobCounts(lockRoot, () => running).running).toBe(0);
+  });
+
+  it("allows one marked emulator check alongside its emulator at limit one", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-check-"));
+    dirs.push(root);
+    const options = {
+      slots: 1,
+      lockRoot: join(root, "slots"),
+      waitTimeoutMs: 250,
+      sharedAndroid: true,
+      androidRunning: () => true,
+    };
+    await expect(acquireCrossProcessSlot(options)).rejects.toThrow(/timed out/);
+    const release = await acquireCrossProcessSlot({ ...options, androidCheck: true });
+    await expect(acquireCrossProcessSlot({ ...options, androidCheck: true })).rejects.toThrow(
+      /timed out/,
+    );
+    release();
+  });
+
   it("lists only live queue markers with positions based on live wait order", () => {
     const marker = (taskId: string, pid: number, since: string): LocalQueueMarker => ({
       taskId,

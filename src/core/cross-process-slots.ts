@@ -170,6 +170,21 @@ export interface SlotAcquireOptions {
   onHeartbeat?: () => void;
   staleAfterMs?: number;
   reclaimGraceMs?: number;
+  /** Account for the host's shared Android emulator in this pool. */
+  sharedAndroid?: boolean;
+  /** This job uses the shared emulator and may run alongside it at limit one. */
+  androidCheck?: boolean;
+  /** Injectable for deterministic tests. */
+  androidRunning?: () => boolean;
+}
+
+/** The reference host wrapper reports its single configured emulator via ADB. */
+export function sharedAndroidRunning(wrapper = join(homedir(), "bin", "emu")): boolean {
+  const result = spawnSync(wrapper, ["status"], {
+    encoding: "utf8",
+    timeout: 2_000,
+  });
+  return result.status === 0 && /^emulator-\d+\s+\S+/m.test(result.stdout ?? "");
 }
 
 function slotDirs(lockRoot: string): string[] {
@@ -487,7 +502,35 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
   };
 
   while (!held) {
-    held = tryTakeSlot(opts.lockRoot, slots, opts.meta, opts.staleAfterMs, opts.reclaimGraceMs);
+    if (opts.sharedAndroid) {
+      // Serialize the capacity check and allocation across checkouts. The guard
+      // is itself a recoverable process-owned slot in a separate directory.
+      let unlock: (() => void) | undefined;
+      try {
+        unlock = await acquireCrossProcessSlot({
+          lockRoot: join(opts.lockRoot, ".allocation"),
+          slots: 1,
+          waitTimeoutMs: Math.max(0, Math.min(1000, deadline - Date.now())),
+        });
+        const emulator = (opts.androidRunning ?? sharedAndroidRunning)();
+        const capacity = Math.max(emulator && opts.androidCheck ? 1 : 0, slots - Number(emulator));
+        if (countActiveSlots(opts.lockRoot, opts.staleAfterMs, opts.reclaimGraceMs) < capacity) {
+          held = tryTakeSlot(
+            opts.lockRoot,
+            slots,
+            opts.meta,
+            opts.staleAfterMs,
+            opts.reclaimGraceMs,
+          );
+        }
+      } catch (error) {
+        if (!(error instanceof SlotQueueTimeoutError)) throw error;
+      } finally {
+        unlock?.();
+      }
+    } else {
+      held = tryTakeSlot(opts.lockRoot, slots, opts.meta, opts.staleAfterMs, opts.reclaimGraceMs);
+    }
     if (held) {
       clearWaiter();
       for (const [signal, handler] of signalHandlers) process.off(signal, handler);
@@ -567,10 +610,13 @@ export function listSlotWaiterPids(lockRoot: string): number[] {
   return pids;
 }
 
-export function heavyJobCounts(lockRoot: string): { running: number; queued: number } {
+export function heavyJobCounts(
+  lockRoot: string,
+  androidRunning: () => boolean = () => sharedAndroidRunning(),
+): { running: number; queued: number } {
   const holders = inspectCrossProcessSlots(lockRoot);
   return {
-    running: holders.filter((h) => h.pid && !h.dead).length,
+    running: holders.filter((h) => h.pid && !h.dead).length + Number(androidRunning()),
     queued: countSlotWaiters(lockRoot),
   };
 }

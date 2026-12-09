@@ -42,6 +42,23 @@ A reuse response can occur while another start is still booting, so wait for
 its configured port, so inspect `adb devices` for other emulators first. If a
 startup hangs, inspect `/tmp/emu.log` and resolve the host issue before retrying.
 
+## RepoOS heavy-job accounting
+
+RepoOS checks `~/bin/emu status` when admitting a local heavy job and counts the
+reported shared emulator once for the host, across projects. The wrapper must be
+executable and return a line beginning with `emulator-<port>` followed by its
+ADB state. ADB registration can lag startup and shutdown; failed or timed-out
+status probes cannot establish that the emulator is running. Do not start the
+emulator concurrently with unrelated heavy work, and verify status before
+relying on the budget. RepoOS does not start or stop the device.
+
+Run a check that uses this shared device with
+`REPOOS_SHARED_ANDROID_CHECK=1` in its environment. At a heavy-slot limit of
+one, this allows one such check to run with the emulator; other heavy jobs wait.
+This marker does not coordinate mutable device state outside the RepoOS pool.
+All projects must use a RepoOS version with this accounting for the host-wide
+limit to apply consistently. See the [design](../docs/shared-android-accounting.md).
+
 ## Host-wide Gradle limits
 
 Put these in the user's `~/.gradle/gradle.properties`, not separately in each
