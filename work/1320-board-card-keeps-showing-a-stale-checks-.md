@@ -2,7 +2,7 @@
 id: "1320"
 title: Board card keeps showing a stale checks progress bar after review passed
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: web
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:35:58Z"
-updated_at: "2026-12-09T12:05:10Z"
+updated_at: "2026-12-09T12:05:13Z"
 ---
 ## Problem
 A task card in the Review column shows "REVIEW PASSED · READY TO FINISH" and a "Move to done" button, but still shows an activity progress bar reading "Checks · step 9 of 9 · 8m 45s". The task is not running anything: `repoos handoff-status` says passed/step done, `repoos agents` shows no agents, and `repoos landable` is green. The bar is stale. Seen on Tiao #0201 (and Nick saw a similar stale "issues" display on #0200, which cleared on refresh and showed as a normal done card).
@@ -47,3 +47,4 @@ Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at ho
 - 2026-12-09T12:05:03Z · body: Notes for AI (added 3, removed 1)
 - 2026-12-09T12:05:09Z · body: Notes for AI (added 4, removed 3)
 - 2026-12-09T12:05:10Z · cli_override, model_override
+- 2026-12-09T12:05:13Z · status inbox→ready
