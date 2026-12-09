@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-09T08:14:01.239Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work parked groups scroll and expand (target \"default\"): highlight .mobile-parked-lists matched nothing on /work (http://127.0.0.1:36595/work)"
 id: "1318"
 title: "Phone Work page: Parked column won't scroll, filters sheet gap, banner widths, MTD chip covers +"
 type: bug
@@ -86,3 +88,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T08:13:57Z · note: ui verification failed: ui verification failed (1 issue(s)): [missing-target] Phone Work parked groups scroll and expand (target "default"): highlight .mobile-parked-lists matched nothing on /work (http://127.0.0.1:36595/work)
 - 2026-12-09T08:13:57Z · message_queued at 2026-12-09T08:13:57.941Z
 - 2026-12-09T08:14:00Z · message_delivered: 1 message(s)
+
