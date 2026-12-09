@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T21:07:21Z"
+updated_at: "2026-12-09T21:10:30Z"
 handoff_signal_retry_count: 2
 dev_error_count: 9
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:24:22.100Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:34:36.749Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:44:51.573Z\",\"kind\":\"dev-error\"}]"
@@ -87,3 +87,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T21:05:36Z · message_delivered: 1 message(s)
 - 2026-12-09T21:07:21Z · message_queued at 2026-12-09T21:07:21.413Z
 - 2026-12-09T21:07:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-09T21:10:30Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
