@@ -2,16 +2,16 @@
 id: "1319"
 title: "Fix main: #1318's narrower pipeline bar broke 3 mobile tests and blocks every close-out"
 type: bug
-status: ready
+status: active
 priority: p0
 area: web
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/fix-main-1318-s-narrower-pipeline-bar-br
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:08:03Z"
-updated_at: "2026-12-09T10:08:09Z"
+updated_at: "2026-12-09T10:08:12Z"
 ---
 ## Problem
 
@@ -42,3 +42,4 @@ P0: this blocks all landing. Update the pinned test values only where the new de
 - 2026-12-09T10:08:03Z · created · t@t
 - 2026-12-09T10:08:06Z · cli_override, model_override
 - 2026-12-09T10:08:09Z · status inbox→ready
+- 2026-12-09T10:08:12Z · status ready→active, branch
