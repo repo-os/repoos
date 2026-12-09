@@ -2,7 +2,7 @@
 id: "1321"
 title: Make Built with RepoOS projects discoverable to AI agents
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: [landing, docs]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
-updated_at: "2026-12-09T17:02:00Z"
+updated_at: "2026-12-09T17:02:08Z"
 ---
 ## Problem
 
@@ -184,3 +184,4 @@ Acceptance criteria — verify and report each one:
 - 2026-12-09T12:29:24Z · created · hello@repoos.org
 - 2026-12-09T12:31:31Z · status draft→inbox, title, area, body: Problem (added); Desired UX (added); Acceptance criteria (added); Notes for AI (added); Scope (added); Related (added)
 - 2026-12-09T17:02:00Z · cli_override, model_override
+- 2026-12-09T17:02:08Z · status inbox→ready
