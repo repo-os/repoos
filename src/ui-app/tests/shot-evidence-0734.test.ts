@@ -388,7 +388,7 @@ describe("reviewMission missing-evidence rule (#0734, #0765)", () => {
     for (const t of temps.splice(0)) rmSync(t, { recursive: true, force: true });
   });
 
-  function mission(options: { uiVerification?: "browser" | "command" | "none" }) {
+  function mission(options: { uiVerification?: "browser" | "command" | "missing" | "none" }) {
     const root = mkdtempSync(join(tmpdir(), "repoos-mission-"));
     temps.push(root);
     mkdirSync(join(root, "work"), { recursive: true });
@@ -443,5 +443,12 @@ describe("reviewMission missing-evidence rule (#0734, #0765)", () => {
     expect(text).toContain("No UI capture applies to this task");
     expect(text).toContain("Do not block on a missing browser console record");
     expect(text).not.toContain("Browser UI verification applies to this task");
+  });
+
+  it("requires evidence for a visible change without screenshots", () => {
+    const { text } = mission({ uiVerification: "missing" });
+    expect(text).toContain("visible change, no screenshots");
+    expect(text).toContain("concrete manual visual check");
+    expect(text).toContain("request the evidence under `needs some work`");
   });
 });

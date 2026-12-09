@@ -54,6 +54,7 @@ import { launchWebkit, type SmokeBrowser, type SmokeContext } from "../commands/
 import {
   captureCommandEntries,
   captureEntryPage,
+  isLikelyVisibleUiChange,
   planAutoCapture,
   reserveBrowserCapture,
   releaseBrowserCapture,
@@ -61,6 +62,7 @@ import {
   type CommandCaptureEvidence,
   type ShotCaptureResult,
 } from "./shot-capture.js";
+import { computeTaskShotContext } from "./shot-context.js";
 import type { PreviewManager } from "./preview.js";
 import { importShotArtifacts, localShotStore, shotsDir, shotUrl, type ShotMeta } from "./shots.js";
 import { withPreviewVerificationSlot } from "./preview-verification-slot.js";
@@ -301,7 +303,7 @@ export async function taskNeedsUiHandoffVerification(
  *   - `none` — no capture plan applies.
  * A mixed plan is `browser` (web wins, matching capture order).
  */
-export type UiVerificationMode = "browser" | "command" | "none";
+export type UiVerificationMode = "browser" | "command" | "missing" | "none";
 
 export async function taskUiVerificationMode(
   config: RepoOSConfig,
@@ -310,7 +312,10 @@ export async function taskUiVerificationMode(
   const policy = resolvedUiVerification(config);
   if (!policy.enabled) return "none";
   const plan = await planAutoCapture(config, task);
-  if ("reason" in plan) return "none";
+  if ("reason" in plan) {
+    const context = await computeTaskShotContext(config, task);
+    return isLikelyVisibleUiChange(task, context.changedPaths) ? "missing" : "none";
+  }
   const commandTargets = new Set((config.shot?.targets ?? []).map((t) => t.name));
   let hasWeb = false;
   let hasCommand = false;

@@ -484,10 +484,13 @@ rare fallback, plus the width it was taken at (`· phone 390x844`,
 `· desktop 1280x800`). A touched web target is captured at phone and desktop
 by default, so the review shows the mobile result next to the desktop one;
 a declared shot can set `viewport` to `tablet` as well. Test-only and task-note diffs capture nothing, and docs
-targets need a declared route. So a `shots: skipped` note (tests-only or
-docs-wording-only diff, missing Playwright, a preview that would not boot)
-is information, not an error: it is recorded as a visible note in the task
-log and activity, never a failed handoff. An engineer-made capture with
+targets need a declared route. A tests-only or docs-wording-only diff may
+record `shots: skipped` as informational. If changed paths or the task describe
+user-visible UI and no target matches, handoff instead records
+`visible change, no screenshots`; the reviewer must ask for screenshots or a
+specific manual visual check before recommending `good to go`. Configure
+non-web capture commands with `[[shot.targets]]` in `repoos.toml` (the Capture
+targets setting points to this repeatable TOML configuration). An engineer-made capture with
 [`repoos shot`](/cli#repoos-shot) before handoff pre-empts the automatic one.
 
 Shots can also be added and deleted by hand in the drawer's **UI changes**

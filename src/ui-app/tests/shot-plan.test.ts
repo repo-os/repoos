@@ -32,7 +32,11 @@ import {
 } from "../../commands/shot";
 import { describeTargetPathMatches, targetsForPaths } from "../../core/shot-targets";
 import { captureShotPage, type ShotDriverPage } from "../../core/shot-page";
-import { planAutoCapture, runAutoShotCapture } from "../../server/shot-capture";
+import {
+  isLikelyVisibleUiChange,
+  planAutoCapture,
+  runAutoShotCapture,
+} from "../../server/shot-capture";
 import type { PreviewManager } from "../../server/preview";
 import { localShotStore } from "../../server/shots";
 import type { RepoOSConfig, Task } from "../../core/types";
@@ -626,6 +630,19 @@ describe("planAutoCapture gates (#0594)", () => {
     const root = repo();
     const plan = await planAutoCapture(fixtureConfig(root), fakeTask());
     expect(plan).toMatchObject({ reason: expect.stringContaining("touches no") });
+  });
+
+  it("recognizes native UI-only diffs as visible work even without a capture target", () => {
+    expect(
+      isLikelyVisibleUiChange(fakeTask({ title: "Refresh profile screen" }), [
+        "app/src/main/java/example/ProfileScreen.kt",
+      ]),
+    ).toBe(true);
+    expect(
+      isLikelyVisibleUiChange(fakeTask({ title: "Update dependency" }), [
+        "gradle/libs.versions.toml",
+      ]),
+    ).toBe(false);
   });
 
   it("captures declared shots even when the diff matches no glob (#0603 review)", async () => {
