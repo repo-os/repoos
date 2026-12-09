@@ -3634,12 +3634,21 @@ export class CloseOutOrchestrator {
         let checkStepBuffer = "";
         let checkCancelRequested = false;
         let activeCheck: Promise<ProcessRunResult> | undefined;
+        let checkHandleFinished = false;
+        const finishCheck = (code: number | null): void => {
+          if (checkHandleFinished) return;
+          checkHandleFinished = true;
+          checkHandle?.done(code);
+        };
         checkHandle?.setCancel(async () => {
           checkCancelRequested = true;
           const running = activeCheck;
-          if (!running) return true;
-          const result = await running;
-          return result.cancelled === true;
+          const result = running ? await running : null;
+          // `TaskCheckManager.cancel` verifies that the check has become
+          // terminal before it reports success. Complete the visible run only
+          // after its active process (if any) has exited.
+          finishCheck(null);
+          return result === null || result.cancelled === true;
         });
         const noteCheckStep = (chunk: string): void => {
           checkStepBuffer = (checkStepBuffer + chunk).slice(-2000);
@@ -3768,12 +3777,23 @@ export class CloseOutOrchestrator {
                 "info",
                 "check reported self-resolving build staleness — refreshing marker and re-checking the same tree in place (no debugger detour)",
               );
-              await runProcess("bun", ["run", "build"], {
+              const recoveryBuild = runProcess("bun", ["run", "build"], {
                 cwd: wtPath,
                 timeout: 300_000,
-                isCancelled: () => this.isCancelled(job.taskId),
+                isCancelled: () => checkCancelRequested || this.isCancelled(job.taskId),
                 ...(deadlineAt !== undefined ? { deadlineAt } : {}),
               });
+              activeCheck = recoveryBuild;
+              let recoveryResult: ProcessRunResult;
+              try {
+                recoveryResult = await recoveryBuild;
+              } finally {
+                if (activeCheck === recoveryBuild) activeCheck = undefined;
+              }
+              if (recoveryResult.cancelled || checkCancelRequested) {
+                checkRes = { ...recoveryResult, cancelled: true };
+                return { checkRes, outcome: "absorbed" };
+              }
               checkRes = await rawCheck(process.execPath, [localCli, "check", ...args], env);
               outcome = "absorbed";
             } else {
@@ -3816,7 +3836,7 @@ export class CloseOutOrchestrator {
 
         // A check killed by Stop MTD (#0459) is not a gate failure — abort.
         if (checkRes.cancelled) {
-          checkHandle?.done(checkRes.status);
+          finishCheck(checkRes.status);
           return { ok: false, cancelled: true, reason: CANCEL_REASON };
         }
 
@@ -3824,7 +3844,7 @@ export class CloseOutOrchestrator {
         // timeout, not a gate failure — classify it before the recorder below
         // would blame the branch for the machine's clock.
         if (this.pipelineTimedOut(job)) {
-          checkHandle?.done(checkRes.status);
+          finishCheck(checkRes.status);
           return this.timeoutResult();
         }
 
@@ -3857,7 +3877,7 @@ export class CloseOutOrchestrator {
               "scoped close-out gate failed — re-running the full suite once",
             )
           ) {
-            checkHandle?.done(checkRes.status);
+            finishCheck(checkRes.status);
             return { ok: false, cancelled: true, reason: CANCEL_REASON };
           }
           const retry = await this.withStageHeartbeat(job.taskId, checkLabel, () =>
@@ -3866,15 +3886,15 @@ export class CloseOutOrchestrator {
           checkRes = retry.checkRes;
           outcome = retry.outcome;
           if (checkRes.cancelled) {
-            checkHandle?.done(checkRes.status);
+            finishCheck(checkRes.status);
             return { ok: false, cancelled: true, reason: CANCEL_REASON };
           }
           if (this.pipelineTimedOut(job)) {
-            checkHandle?.done(checkRes.status);
+            finishCheck(checkRes.status);
             return this.timeoutResult();
           }
         }
-        checkHandle?.done(checkRes.status);
+        finishCheck(checkRes.status);
 
         if (checkRes.status !== 0) {
           const failure = this.recordCheckFailure(job, "check failed", checkRes);
