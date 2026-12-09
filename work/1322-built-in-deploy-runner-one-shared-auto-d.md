@@ -133,3 +133,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T21:32:20Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T21:35:32Z · message_delivered: 1 message(s)
 - 2026-12-09T21:37:20Z · message_queued at 2026-12-09T21:37:20.222Z
+- 2026-12-09T21:37:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
