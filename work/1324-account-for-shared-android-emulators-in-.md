@@ -2,7 +2,7 @@
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
-status: review
+status: active
 priority: p2
 area: infra
 depends_on: ["1323"]
