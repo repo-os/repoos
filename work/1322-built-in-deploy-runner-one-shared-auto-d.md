@@ -114,3 +114,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T21:15:29Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Finishing verification and handoff: checking check status and fixing any remaining issues. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
 - 2026-12-09T21:15:30Z · message_delivered: 1 message(s)
 - 2026-12-09T21:17:20Z · message_queued at 2026-12-09T21:17:20.089Z
+- 2026-12-09T21:17:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
