@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 2
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
@@ -15,7 +14,8 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T18:39:49Z"
+updated_at: "2026-12-09T19:25:19Z"
+handoff_signal_retry_count: 2
 ---
 Assess how a running shared Android emulator can count toward the host-wide heavy-job budget across RepoOS projects without double-counting or deadlocking emulator-backed checks. Define lifecycle, discovery, stale-holder recovery, and tests; preserve the existing pressureGuard verdict and thresholds unless separately justified. See docs/memory-pressure-guard.md and user-docs/shared-android-host.md.
 
@@ -34,7 +34,6 @@ Follow-up from #1323, which records the decision and the reference setup in `use
 ## Notes for AI
 Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` first. Do not touch repoos.toml. Do not add user-visible UI. Reference scripts live on host bee (`~/bin/emu`); read them over ssh, do not edit them. If a real design choice is open (for example counting at the host or at the repo level), pick the simpler one, record why, and flag it in the report.
 
-
 ## Activity
 
 - 2026-12-09T15:48:03Z · created · t@t
@@ -50,4 +49,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T18:33:06Z · status ready→active, branch
 - 2026-12-09T18:33:57Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I inspected the task, the host-wide slot implementation, and bee’s `~/bin/emu` wrapper. I did not complete the implementation or run the required check, so the task remains active and is not ready for handoff. The key design constraint is … · stderr: Reading additional input from stdin...
 - 2026-12-09T18:39:49Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The task is still incomplete, so I cannot emit the handoff signal. The worktree remains unchanged, and I did not run `repoos check`. The unresolved implementation needs atomic host-wide accounting while the emulator starts or stops indepen… · stderr: Reading additional input from stdin...
-
+- 2026-12-09T19:25:19Z · body
