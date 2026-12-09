@@ -1924,6 +1924,11 @@ export function applyShotPreviewFixture(repo: RepoStore, fixture: ShotPreviewFix
       );
       pinnedIntegration = repo.integration;
       break;
+    case "drawer:closeOutFailedLandableNarrow":
+      applyShotPreviewFixture(repo, "card:closeOutFailedLandable");
+      setNarrowDrawerWidth();
+      setShotPreviewAppliedAttr("drawer:closeOutFailedLandableNarrow");
+      break;
     case "card:closeOutFailedLandable":
       applyShotPreviewFixture(repo, "card:reviewLandableReady");
       repo.doneErrors = {

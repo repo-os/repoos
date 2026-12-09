@@ -58,6 +58,7 @@ export const SHOT_PREVIEW_FIXTURE_IDS = [
   "pipeline:parallelValidations",
   "card:doneError",
   "card:closeOutFailedLandable",
+  "drawer:closeOutFailedLandableNarrow",
   "board:withReviewTask",
   // #1183 — first-run Work queue with no task cards.
   "work:empty",

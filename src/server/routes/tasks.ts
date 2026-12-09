@@ -4858,14 +4858,17 @@ export const getCloseOutOutcomes: RouteHandler = (ctx, _req, res) => {
 };
 
 export const getIntegrationJobs: RouteHandler = async (ctx, _req, res) => {
-  const branch = await resolveDefaultBranch(ctx.config.root);
-  const head = await getGitWorker(ctx.config.root).runGit(
-    ctx.config.root,
-    ["rev-parse", `${branch}^{commit}`],
-    4000,
-  );
-  const mainSha = head.status === 0 ? head.stdout.trim() : undefined;
   const allJobs = ctx.jobCoordinator.allJobs();
+  let mainSha: string | undefined;
+  if (allJobs.some((job) => job.phase === "failed" && job.failureMainSha)) {
+    const branch = await resolveDefaultBranch(ctx.config.root);
+    const head = await getGitWorker(ctx.config.root).runGit(
+      ctx.config.root,
+      ["rev-parse", `${branch}^{commit}`],
+      4000,
+    );
+    if (head.status === 0) mainSha = head.stdout.trim();
+  }
   const pendingJobs = pendingCloseOutJobs(allJobs);
   const pendingIndex = new Map(pendingJobs.map((job, idx) => [job.taskId, idx]));
   return json(res, 200, {
@@ -4880,7 +4883,7 @@ export const getIntegrationJobs: RouteHandler = async (ctx, _req, res) => {
       failedPhase: job.failedPhase,
       failedAt: job.failedAt,
       mainChangedSinceFailure: Boolean(
-        job.failureMainSha && mainSha && job.failureMainSha !== mainSha,
+        job.phase === "failed" && job.failureMainSha && mainSha && job.failureMainSha !== mainSha,
       ),
       debugTldr: job.debugTldr,
       queuePosition: pendingIndex.get(job.taskId) ?? -1,

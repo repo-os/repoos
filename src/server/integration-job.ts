@@ -614,8 +614,13 @@ export function createJobCoordinator(root: string): JobCoordinator {
         updated.phaseStartedAt = now;
         updated.phaseTimings = timings;
       }
-      if (update.phase === "failed") updated.failedAt ??= new Date().toISOString();
-      else if (update.phase) delete updated.failedAt;
+      if (update.phase === "failed") {
+        if (existing.phase === "failed") updated.failureMainSha = existing.failureMainSha;
+        updated.failedAt ??= new Date().toISOString();
+      } else if (update.phase) {
+        delete updated.failedAt;
+        delete updated.failureMainSha;
+      }
       writeJob(root, updated);
       return updated;
     },
