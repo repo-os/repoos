@@ -11,7 +11,7 @@ branch: feat/landing-page-must-be-readable-without-ja
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T19:28:12Z"
+updated_at: "2026-12-09T19:33:04Z"
 handoff_signal_retry_count: 1
 ---
 ## Problem
@@ -165,3 +165,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T18:32:26Z · status ready→active, branch
 - 2026-12-09T18:34:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The investigation confirmed that the production landing page’s no-JavaScript HTML contains only a generated overview, not the full page or its “Built with RepoOS” cards. Requests from this environment returned the same statuses for browser… · stderr: Reading additional input from stdin...
 - 2026-12-09T19:28:12Z · body
+- 2026-12-09T19:33:04Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The landing page changes are implemented, and `REPOOS_CHECK_CHANGED=main repoos check` passed. The build now renders the Vue landing page into the initial HTML and generates `/index.md` from the same content. It also adds explicit agent-fi… · stderr: (empty)
