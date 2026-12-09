@@ -765,6 +765,14 @@ export interface RepoOSConfig {
    */
   deployments?: DeploymentConfig[];
   /**
+   * Built-in deploy runner (#1322). When enabled, `repoos deploy` and the
+   * optional git hook run phone, dev-channel and site targets declared in
+   * `[[deploy.targets]]`. TOML-only: no Settings UI yet (see docs/deploy-runner.md).
+   */
+  deploy?: DeployRunnerConfig;
+  /** Parse errors for malformed `[[deploy.targets]]` rows. */
+  deployTargetErrors?: string[];
+  /**
    * Advisory ceiling on registered git worktrees (including the main checkout).
    * Above it, the Control page's Codebase card turns amber and the server logs
    * a "run `repoos gc`" warning — never enforced, never blocks a task start.
@@ -870,6 +878,64 @@ export interface DeploymentConfig {
    * signal.
    */
   subdir?: string;
+}
+
+/** Built-in executable deploy target kinds (#1322). */
+export type DeployTargetType =
+  | "android-phone"
+  | "dev-channel"
+  | "cloudflare-site"
+  | "app-download";
+
+/** Shared auto-deploy runner configuration from `[deploy]` in repoos.toml. */
+export interface DeployRunnerConfig {
+  enabled?: boolean;
+  /** Branch whose tip the hook and default CLI run deploy (default `main`). */
+  branch?: string;
+  /** Detached worktree path relative to the repo root. */
+  worktree?: string;
+  /** State directory relative to the repo root (markers, logs, lock slots). */
+  stateDir?: string;
+  /** Shell command run inside the worktree to produce the APK once per run. */
+  buildCommand?: string;
+  /** APK path relative to the worktree after `buildCommand`. */
+  apk?: string;
+  lockWaitSeconds?: number;
+  lockNoticeSeconds?: number;
+  queueCap?: number;
+  /** Regexes; when every changed path since the oldest marker matches, skip the run. */
+  skipPathPatterns?: string[];
+  targets?: DeployTargetConfig[];
+}
+
+/** One row of `[[deploy.targets]]`. */
+export interface DeployTargetConfig {
+  name: string;
+  type: DeployTargetType;
+  packageId?: string;
+  activity?: string;
+  /** Absolute or ~-relative wireless-debugging address cache file. */
+  addressFile?: string;
+  defaultIp?: string;
+  scanFrom?: number;
+  scanTo?: number;
+  /** Env var holding the dev-channel capability token (never in TOML). */
+  tokenEnv?: string;
+  /** Repo-relative or absolute token file (gitignored in the project). */
+  tokenFile?: string;
+  /** Staging directory relative to the worktree. */
+  stageDir?: string;
+  /** Cache of the last full public site asset set. */
+  publicCacheDir?: string;
+  publicSiteUrl?: string;
+  /** Command run in the worktree to stage the static site (before dev assets). */
+  stageSiteCommand?: string;
+  /** Command that publishes the staged site (e.g. wrangler). */
+  publishCommand?: string;
+  /** Site source tree copied when `stageSiteCommand` is omitted. */
+  siteRoot?: string;
+  /** Path segment under the site for the public APK download page. */
+  downloadPath?: string;
 }
 
 /**

@@ -51,6 +51,17 @@ interface DeploymentBranch {
   mainSync: DeploymentMainSync;
 }
 
+interface DeployRunnerTargetStatus {
+  name: string;
+  type: string;
+  state: string;
+  commit: string | null;
+  lastSuccessCommit: string | null;
+  lastSuccessAt: string | null;
+  message: string | null;
+  waitingForLockSeconds: number | null;
+}
+
 interface DeploymentsStatus {
   enabled: boolean;
   rows: DeploymentRow[];
@@ -59,6 +70,12 @@ interface DeploymentsStatus {
   dirty: boolean;
   currentBranch: string | null;
   environments: { id: string }[];
+  runner: {
+    enabled: boolean;
+    waitingForLockSeconds: number | null;
+    logPath: string;
+    targets: DeployRunnerTargetStatus[];
+  } | null;
 }
 
 /** One row of the services × branches matrix: a service and its cell per branch. */
@@ -234,6 +251,7 @@ async function load(): Promise<void> {
         dirty: false,
         currentBranch: "main",
         environments: [{ id: "dev" }, { id: "staging" }, { id: "production" }],
+        runner: null,
       };
       if (shotState === "deployments:deployFailure") {
         confirmBranch.value = "prod";
@@ -375,14 +393,43 @@ onBeforeUnmount(() => {
 
       <template v-if="status">
         <div v-if="!status.enabled" class="dep-panel dep-empty">
-          Deployments aren't configured for this repository. Add a
-          <code>[[deployments]]</code> block to <a href="/settings?tab=toml">repoos.toml</a> — one
-          per service and branch — to turn this page on.
+          Deployments aren't configured for this repository. Add
+          <code>[[deployments]]</code> rows and/or enable the
+          <code>[deploy]</code> runner in <a href="/settings?tab=toml">repoos.toml</a>.
         </div>
 
         <template v-else>
+          <section v-if="status.runner?.enabled" class="dep-panel dep-runner" aria-label="Auto deploy">
+            <h2 class="dep-runner-title">Auto deploy</h2>
+            <p class="dep-runner-sub">
+              Built-in runner targets (phone, dev channel, site). Status reflects the last successful
+              marker per target, not a provider build log.
+            </p>
+            <p v-if="status.runner.waitingForLockSeconds" class="dep-runner-wait" role="status">
+              Waiting for deploy lock — {{ status.runner.waitingForLockSeconds }}s
+            </p>
+            <div class="dep-runner-grid">
+              <div class="dep-runner-row dep-runner-head">
+                <span>Target</span>
+                <span>State</span>
+                <span>Last success</span>
+              </div>
+              <div
+                v-for="target in status.runner.targets"
+                :key="target.name"
+                class="dep-runner-row"
+              >
+                <span>{{ target.name }} <small>({{ target.type }})</small></span>
+                <span>{{ target.state }}</span>
+                <span>
+                  <code v-if="target.lastSuccessCommit">{{ target.lastSuccessCommit.slice(0, 7) }}</code>
+                  <span v-else>—</span>
+                </span>
+              </div>
+            </div>
+          </section>
           <p v-if="!status.branches.length" class="dep-panel dep-empty dep-empty-targets">
-            No deployment targets yet. Add a <code>[[deployments]]</code> block to
+            No git deployment rows yet. Add a <code>[[deployments]]</code> block to
             <a href="/settings?tab=toml">repoos.toml</a> for each service and branch you deploy.
           </p>
 
@@ -786,6 +833,37 @@ onBeforeUnmount(() => {
   margin: 0 0 12px;
 }
 
+.dep-runner-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.dep-runner-sub,
+.dep-runner-wait {
+  font-size: 12.5px;
+  color: var(--txt-dim);
+  margin: 0 0 12px;
+}
+.dep-runner-wait {
+  color: var(--amber);
+}
+.dep-runner-grid {
+  display: grid;
+  gap: 6px;
+}
+.dep-runner-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+  font-size: 13px;
+  align-items: center;
+}
+.dep-runner-head {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--txt-dim);
+}
 .dep-panel {
   border: 1px solid var(--border);
   background: var(--panel-gradient);
