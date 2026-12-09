@@ -1,0 +1,37 @@
+---
+id: "1320"
+title: Board card keeps showing a stale checks progress bar after review passed
+type: feature
+status: inbox
+priority: p2
+area: web
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-09T10:35:58Z"
+updated_at: "2026-12-09T10:36:01Z"
+---
+## Problem
+A task card in the Review column shows "REVIEW PASSED · READY TO FINISH" and a "Move to done" button, but still shows an activity progress bar reading "Checks · step 9 of 9 · 8m 45s". The task is not running anything: `repoos handoff-status` says passed/step done, `repoos agents` shows no agents, and `repoos landable` is green. The bar is stale. Seen on Tiao #0201 (and Nick saw a similar stale "issues" display on #0200, which cleared on refresh and showed as a normal done card).
+
+## Desired UX
+- Once the handoff has passed and no check or agent is running, the card shows no progress bar and no running timer.
+- The card state updates without a manual refresh when a handoff or close-out finishes.
+- A card never shows a problem or activity indicator that contradicts the task's actual state.
+
+## Acceptance criteria
+- Reproduce: a task whose last check step (9 of 9) completes and whose handoff passes; the card clears the bar live, without reload.
+- Same for the card shown while a task moves from review to done (no leftover issue badge until refresh).
+- Test covering the card's state when the final check step finishes (the SSE or poll update clears the progress state).
+
+## Notes for AI
+Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at how the card derives its progress/activity state from check steps and handoff status, and why the final "step N of N" event is not treated as terminal. Do not add new UI; fix the stale state only.
+
+## Screenshots
+
+![Tiao #0201: review passed, card still shows Checks step 9 of 9 with a progress bar](/api/tasks/1320/attachments/att_cbc6f302-8e71-462b-9e06-645d3fb0ca5b.png)
+
+## Activity
+
+- 2026-12-09T10:35:58Z · created · t@t
+- 2026-12-09T10:36:01Z · screenshots
