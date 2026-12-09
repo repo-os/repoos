@@ -2,7 +2,7 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: review
+status: active
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -11,7 +11,8 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T23:46:05Z"
+updated_at: "2026-12-09T23:46:08Z"
+review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T23:17:34.146Z: repoos check failed: user-docs-build — Error: ENOENT: no such file or directory, open '/Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/user-docs/.vitepress/dist/agent-skill.md'"
 handoff_signal_retry_count: 2
@@ -194,3 +195,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T23:44:22Z · message_queued at 2026-12-09T23:44:22.387Z
 - 2026-12-09T23:46:04Z · note: review pass 1: needs some work
 - 2026-12-09T23:46:05Z · message_delivered: 1 message(s)
+- 2026-12-09T23:46:08Z · status review→active
