@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T15:40:57Z"
-updated_at: "2026-12-09T15:41:01Z"
+updated_at: "2026-12-09T15:41:02Z"
 ---
 ## Problem
 On one host (bee) several RepoOS projects (JaiNotes, Tiao, tuk-driver, wifipic) build and test native Android apps at the same time. Each agent can start its own emulator and its own Gradle daemons. Memory and swap filled up (about 20 of 28 GB used, 4 GB swap full, 4 separate Gradle daemons of 1.4 to 3 GB each) and the headless emulator froze with 'System UI isn't responding'. RepoOS has no guidance telling agents or new projects how to share an emulator or keep Gradle in check, so every project rediscovers this.
@@ -21,8 +21,11 @@ On one host (bee) several RepoOS projects (JaiNotes, Tiao, tuk-driver, wifipic) 
 A short, findable piece of guidance that any RepoOS project with a native Android app (including RepoOS's own mobile app, see #0300) gets: (1) run at most one shared headless emulator per host, 2 GB RAM, reused across tasks and stopped when the check is done; (2) put host-wide Gradle limits in the user's ~/.gradle/gradle.properties (daemon idle timeout 10 minutes, 4 workers, Kotlin daemon 1 GB) instead of per project; (3) never start your own emulator when a shared one exists. Include the working reference setup from bee: a small wrapper script 'emu start|stop|status' (port 5590, -memory 2048, -read-only -no-snapshot -no-window -no-audio -gpu swiftshader_indirect, a lock so two starts cannot race) and the gradle.properties lines. Where it fits RepoOS's existing model, the resource pressure guard should count a running emulator as a heavy job, and repoos init / the AGENTS.md template for Android projects should point at this guidance.
 
 ## Acceptance criteria
-
-- [ ] ...
+- [ ] A user-docs page (or a section of an existing mobile or previews page) explains the shared emulator and Gradle limits, with the reference script and properties
+- [ ] docs/ records why (the freezes and memory numbers above) and links the page
+- [ ] The AGENTS.md template that repoos init scaffolds (src/commands/init.ts) gets a one-to-two line rule for Android projects pointing at the guidance, with a test, and the repo's own AGENTS.md stays under its size limit
+- [ ] Decide and record whether the pressure guard should treat a running emulator as a heavy job; implement it if small, otherwise file a follow-up task
+- [ ] Coordinate with #0300 (mobile testing for the native RepoOS app) so the two do not duplicate or contradict
 
 ## Notes for AI
 
@@ -34,3 +37,4 @@ _Constraints, files to touch, things NOT to do._
 - 2026-12-09T15:40:58Z · needs_input
 - 2026-12-09T15:40:59Z · body: Problem (added 1, removed 1)
 - 2026-12-09T15:41:01Z · body: Desired UX (added 1, removed 1)
+- 2026-12-09T15:41:02Z · body: Acceptance criteria (added 5, removed 1)
