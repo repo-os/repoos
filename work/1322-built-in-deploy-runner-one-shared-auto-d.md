@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T22:57:24Z"
+updated_at: "2026-12-09T23:17:30Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 9
@@ -178,3 +178,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T22:55:30Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Fixing the handoff failure: QA tests need `runner` on API mocks and narrower empty-state copy to prevent overflow at 375px. · stderr: (empty)
 - 2026-12-09T22:55:31Z · message_delivered: 1 message(s)
 - 2026-12-09T22:57:24Z · CTO nudge: held — handoff gate is running
+- 2026-12-09T23:17:30Z · message_queued at 2026-12-09T23:17:30.835Z
