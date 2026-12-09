@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 186642
-last_close_out_gate_at: "2026-12-09T04:05:17.608Z"
 id: "1316"
 title: "Landing page: add a WifiPic card and point divot and JaiNotes at their sites"
 type: feature
-status: review
+status: done
 priority: p2
 area: landing
+merged_commit: 254496e357568a9aa70aba460d300bf97f821c2b
 assigned_to: ai
 created_by: t@t
 branch: feat/landing-page-add-a-wifipic-card-and-poin
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
 updated_at: "2026-12-09T04:05:17Z"
+last_close_out_gate_ms: 186642
+last_close_out_gate_at: "2026-12-09T04:05:17.608Z"
 review_passes: 1
 ---
 ## Problem
