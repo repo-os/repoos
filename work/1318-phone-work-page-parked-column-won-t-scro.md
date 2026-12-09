@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:39:40Z"
+updated_at: "2026-12-09T07:39:41Z"
 ---
 ## Problem
 
@@ -45,6 +45,9 @@ Parked column scrolls and its Human/Held groups expand/collapse; filters sheet h
 - With a move-to-done chip showing, the + button is fully visible and tappable.
 - Tests cover the changed behaviour where practical.
 
+## Notes for AI
+Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webview of the same UI. Do not add new UI beyond the fixes.
+
 
 ## Screenshots
 
@@ -61,3 +64,4 @@ Parked column scrolls and its Human/Held groups expand/collapse; filters sheet h
 - 2026-12-09T07:39:37Z · area
 - 2026-12-09T07:39:38Z · body: Desired UX (added)
 - 2026-12-09T07:39:40Z · body: Acceptance criteria (added)
+- 2026-12-09T07:39:41Z · body: Notes for AI (added)
