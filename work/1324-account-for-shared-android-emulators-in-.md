@@ -3,9 +3,6 @@ id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -17,7 +14,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T19:42:51Z"
+updated_at: "2026-12-09T19:42:55Z"
 handoff_signal_retry_count: 2
 dev_error_count: 2
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:42:41.131Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:42:51.108Z\",\"kind\":\"dev-error\"}]"
@@ -60,3 +57,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T19:42:45Z · needs_input
 - 2026-12-09T19:42:50Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T19:42:51Z · engineer crash recovery: resuming codex + gpt-6.1-terra (2/3 crashes in 30m) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
+- 2026-12-09T19:42:55Z · needs_input
