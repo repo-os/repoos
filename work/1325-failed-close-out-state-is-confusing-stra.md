@@ -95,3 +95,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T18:30:37Z · review_model_override
 - 2026-12-09T18:32:12Z · status review→active
 - 2026-12-09T18:32:12Z · note: follow-up message — moved from review to active so work can be committed and re-handoffed
+- 2026-12-09T18:32:12Z · message_delivered: 1 message(s)
