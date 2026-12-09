@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T21:20:29Z"
+updated_at: "2026-12-09T21:20:31Z"
 handoff_signal_retry_count: 2
 dev_error_count: 9
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:24:22.100Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:34:36.749Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:44:51.573Z\",\"kind\":\"dev-error\"}]"
@@ -100,3 +100,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T21:17:21Z · message_queued at 2026-12-09T21:17:21.147Z
 - 2026-12-09T21:17:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-09T21:20:29Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-09T21:20:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Completing the engineering report and re-running the scoped check after the previous run was interrupted during remote CI. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
