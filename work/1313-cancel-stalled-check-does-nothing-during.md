@@ -74,3 +74,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T07:13:56Z · orphaned run process stopped · pid 7414 · curl --silent --show-error --location --max-redirs 3 --proto =https --proto-redir =https --tlsv1.2 - · cpu 2s · age 52s
 - 2026-12-09T07:33:50Z · status review→active
 - 2026-12-09T07:33:53Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-09T07:33:56Z · note: handoff requested (cli)
