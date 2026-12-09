@@ -104,6 +104,8 @@ describe("task drawer status summary (#0952)", () => {
     expect(wrapper.findAll(".drawer-critical")).toHaveLength(0);
     expect(wrapper.findAll(".drawer-done-error")).toHaveLength(1);
     expect(wrapper.find(".drawer-done-error").text()).toContain("Close-out failed");
+    expect(wrapper.find(".drawer-head").text()).toContain("Close-out failed");
+    expect(wrapper.find(".drawer-head").text()).not.toContain("Handoff failed");
     expect(wrapper.find(".drawer-done-error .done-error-help").exists()).toBe(false);
     expect(wrapper.find(".done-error-pre").text()).toContain("failed test output");
   });

@@ -1,3 +1,4 @@
+import { resolveDefaultBranch } from "../../core/repo-log.js";
 import type { Status, Agent, Task, RepoOSConfig } from "../../core/types.js";
 import type { RouteHandler, RouteContext } from "./types.js";
 import { json, readBody } from "./utils.js";
@@ -4856,7 +4857,14 @@ export const getCloseOutOutcomes: RouteHandler = (ctx, _req, res) => {
   return json(res, 200, { ok: true, outcomes: store.list() });
 };
 
-export const getIntegrationJobs: RouteHandler = (ctx, _req, res) => {
+export const getIntegrationJobs: RouteHandler = async (ctx, _req, res) => {
+  const branch = await resolveDefaultBranch(ctx.config.root);
+  const head = await getGitWorker(ctx.config.root).runGit(
+    ctx.config.root,
+    ["rev-parse", `${branch}^{commit}`],
+    4000,
+  );
+  const mainSha = head.status === 0 ? head.stdout.trim() : undefined;
   const allJobs = ctx.jobCoordinator.allJobs();
   const pendingJobs = pendingCloseOutJobs(allJobs);
   const pendingIndex = new Map(pendingJobs.map((job, idx) => [job.taskId, idx]));
@@ -4871,6 +4879,9 @@ export const getIntegrationJobs: RouteHandler = (ctx, _req, res) => {
       logPath: job.logPath,
       failedPhase: job.failedPhase,
       failedAt: job.failedAt,
+      mainChangedSinceFailure: Boolean(
+        job.failureMainSha && mainSha && job.failureMainSha !== mainSha,
+      ),
       debugTldr: job.debugTldr,
       queuePosition: pendingIndex.get(job.taskId) ?? -1,
     })),

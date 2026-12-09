@@ -61,6 +61,8 @@ const props = withDefaults(
     fixDisabledTitle?: string;
     /** Hide redundant help in the drawer, where full error output is visible. */
     hideHelp?: boolean;
+    canRetry?: boolean;
+    mainChangedSinceFailure?: boolean;
   }>(),
   { mode: "card" },
 );
@@ -133,6 +135,7 @@ const emit = defineEmits<{
   /** Refresh main's install and re-queue close-out (#0674). */
   (e: "refresh-install-retry"): void;
   (e: "keep-review-and-merge"): void;
+  (e: "retry"): void;
 }>();
 /**
  * Surface the redacted support bundle right on the failed-setup path: a failed
@@ -369,6 +372,20 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
       {{ keepReviewBusy ? "Keeping verdict…" : "Keep review verdict and merge" }}
     </button>
 
+    <p v-if="mainChangedSinceFailure && !stale" class="done-error-sub">
+      main changed since this failed — retry may pass.
+    </p>
+    <p v-if="canRetry && !stale && !collapsed" class="done-error-sub">
+      Fix sends an engineer to change the branch; Retry re-runs the gate.
+    </p>
+    <button
+      v-if="canRetry && !stale && !collapsed"
+      type="button"
+      class="done-error-support"
+      @click="emit('retry')"
+    >
+      Retry Move to done
+    </button>
     <button
       v-if="taskId && !collapsed"
       type="button"

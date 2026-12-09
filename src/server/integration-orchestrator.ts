@@ -1628,9 +1628,16 @@ export class CloseOutOrchestrator {
       this.coordinator.removeJob(job.taskId, this.ownedAttempt);
       return { ok: true };
     }
+    const failureBranch = await resolveDefaultBranch(this.config.root);
+    const failureHead = await runGit(
+      this.config.root,
+      ["rev-parse", `${failureBranch}^{commit}`],
+      4000,
+    );
     const recorded = this.coordinator.updateJob(
       job.taskId,
       {
+        failureMainSha: failureHead.status === 0 ? failureHead.stdout.trim() : undefined,
         phase: PHASE_FAILED,
         failedPhase,
         reason,

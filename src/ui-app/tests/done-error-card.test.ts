@@ -379,3 +379,34 @@ describe("DoneErrorCard (panel mode — collapse and copy)", () => {
     expect(wrapper.find('button[aria-label="Copied"]').exists()).toBe(true);
   });
 });
+
+describe("close-out retry", () => {
+  for (const mode of ["card", "panel"] as const) {
+    it(`offers retry beside Fix in ${mode} mode only when eligible`, async () => {
+      const wrapper = mount(DoneErrorCard, {
+        props: {
+          mode,
+          message: "failed",
+          taskId: "42",
+          canRetry: true,
+          mainChangedSinceFailure: true,
+        },
+      });
+      expect(wrapper.text()).toContain(
+        "Fix sends an engineer to change the branch; Retry re-runs the gate.",
+      );
+      expect(wrapper.text()).toContain("main changed since this failed");
+      expect(wrapper.text()).toContain("Fix");
+      const retry = wrapper
+        .findAll("button")
+        .find((button) => button.text() === "Retry Move to done");
+      expect(retry).toBeDefined();
+      await retry!.trigger("click");
+      expect(wrapper.emitted("retry")).toHaveLength(1);
+      await wrapper.setProps({ canRetry: false, mainChangedSinceFailure: false });
+      expect(wrapper.text()).not.toContain("Retry Move to done");
+      expect(wrapper.text()).not.toContain("main changed since this failed");
+      wrapper.unmount();
+    });
+  }
+});
