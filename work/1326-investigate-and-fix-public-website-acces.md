@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 1
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -12,7 +11,8 @@ branch: feat/landing-page-must-be-readable-without-ja
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T18:34:45Z"
+updated_at: "2026-12-09T19:28:12Z"
+handoff_signal_retry_count: 1
 ---
 ## Problem
 
@@ -164,4 +164,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T18:32:20Z · status inbox→ready
 - 2026-12-09T18:32:26Z · status ready→active, branch
 - 2026-12-09T18:34:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The investigation confirmed that the production landing page’s no-JavaScript HTML contains only a generated overview, not the full page or its “Built with RepoOS” cards. Requests from this environment returned the same statuses for browser… · stderr: Reading additional input from stdin...
-
+- 2026-12-09T19:28:12Z · body
