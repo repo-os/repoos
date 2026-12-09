@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T19:22:10Z"
+updated_at: "2026-12-09T19:27:24Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -68,3 +68,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T18:42:35Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains incomplete and active. I reviewed the existing draft and helpers against Tiao’s phone and auto-deploy scripts, and added fake-device tests for reconnecting through an existing adb connection and for failed discovery. The… · stderr: Reading additional input from stdin...
 - 2026-12-09T18:52:40Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-09T19:22:10Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains incomplete and active. The existing phone and success-marker foundations are not connected to a deploy runner; the lock, queue, publishing, configuration, UI integration, and migration guidance still need work. The two f… · stderr: Reading additional input from stdin...
+- 2026-12-09T19:27:24Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
