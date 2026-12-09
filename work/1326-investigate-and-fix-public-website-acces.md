@@ -3,6 +3,12 @@ id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
+debug_tldr: "Agent hit its Codex usage limit during handoff finalization — wait for the reset time or switch agents, then restart the task to hand off again."
+debug_tldr_at: "2026-12-09T19:42:47Z"
+debug_tldr_key: "dev-error|handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
 priority: p1
 area: landing
 assigned_to: ai
@@ -11,8 +17,9 @@ branch: feat/landing-page-must-be-readable-without-ja
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T19:42:19Z"
+updated_at: "2026-12-09T19:42:47Z"
 handoff_signal_retry_count: 2
+dev_error_count: 1
 ---
 ## Problem
 
@@ -169,3 +176,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T19:38:27Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-09T19:38:28Z · note: handoff requested (cli)
 - 2026-12-09T19:42:19Z · CTO nudge: held — handoff gate is running
+- 2026-12-09T19:42:37Z · agent exited with an error (codex) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
