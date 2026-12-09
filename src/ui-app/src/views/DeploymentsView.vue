@@ -477,9 +477,8 @@ onBeforeUnmount(() => {
             </div>
           </section>
           <p v-if="!status.branches.length" class="dep-panel dep-empty dep-empty-targets">
-            No deployment targets yet. Add <code>[[deployments]]</code> rows and/or
-            <code>[deploy]</code> runner targets in
-            <a href="/settings?tab=toml">repoos.toml</a>.
+            No deployment targets yet. Add <code>[[deployments]]</code> and/or
+            <code>[deploy]</code> in <a href="/settings?tab=toml">repoos.toml</a>.
           </p>
 
           <!-- Shared branch state, stated once per branch: pushing a branch
@@ -1241,6 +1240,10 @@ onBeforeUnmount(() => {
 
 .dep-empty {
   color: var(--txt-faint);
+  overflow-wrap: anywhere;
+}
+.dep-empty-targets {
+  max-width: 100%;
 }
 .dep-empty code {
   font-family: var(--mono);
