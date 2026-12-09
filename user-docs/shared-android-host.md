@@ -57,7 +57,7 @@ Run a check that uses this shared device with
 one, this allows one such check to run with the emulator; other heavy jobs wait.
 This marker does not coordinate mutable device state outside the RepoOS pool.
 All projects must use a RepoOS version with this accounting for the host-wide
-limit to apply consistently. See the [design](../docs/shared-android-accounting.md).
+limit to apply consistently.
 
 ## Host-wide Gradle limits
 
