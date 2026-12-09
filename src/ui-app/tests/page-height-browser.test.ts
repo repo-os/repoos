@@ -174,9 +174,9 @@ describe.skipIf(!existsSync(webkit.executablePath()))(
         expect(edges.pipelineRight).toBeLessThanOrEqual(edges.viewportWidth);
         expect(edges.headsRight).toBeLessThanOrEqual(edges.viewportWidth);
         if (width < 720) {
-          // Narrow composition deliberately lets the floating heads sit over
-          // the pipeline card; they no longer reserve a content column.
-          expect(edges.pipelineRight).toBeGreaterThan(edges.headsLeft);
+          // Keep the pipeline card clear of the fixed phone controls on the
+          // right while remaining fully inside the viewport.
+          expect(edges.pipelineRight).toBeLessThanOrEqual(edges.headsLeft);
         } else {
           expect(edges.pipelineRight).toBeLessThan(edges.headsLeft);
         }
