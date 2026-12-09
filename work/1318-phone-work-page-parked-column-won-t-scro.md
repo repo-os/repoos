@@ -2,7 +2,7 @@
 id: "1318"
 title: "Phone Work page: Parked column won't scroll, filters sheet gap, banner widths, MTD chip covers +"
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:39:42Z"
+updated_at: "2026-12-09T07:39:45Z"
 ---
 ## Problem
 
@@ -66,3 +66,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T07:39:41Z · body: Notes for AI (added)
 - 2026-12-09T07:39:42Z · needs_input
 - 2026-12-09T07:39:42Z · cli_override, model_override
+- 2026-12-09T07:39:45Z · status inbox→ready
