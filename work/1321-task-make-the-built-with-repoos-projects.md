@@ -12,7 +12,7 @@ branch: feat/make-built-with-repoos-projects-discover
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
-updated_at: "2026-12-09T18:41:01Z"
+updated_at: "2026-12-09T18:41:19Z"
 last_close_out_gate_ms: 1205437
 last_close_out_gate_at: "2026-12-09T18:41:01.674Z"
 review_passes: 1
@@ -212,4 +212,4 @@ Acceptance criteria — verify and report each one:
 - 2026-12-09T17:33:07Z · note: review pass 1: good to go
 - 2026-12-09T18:32:12Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-09T18:41:01Z · close-out gate completed in 1205s
-
+- 2026-12-09T18:41:19Z · message_dropped: 1 queued message(s) discarded — task is done
