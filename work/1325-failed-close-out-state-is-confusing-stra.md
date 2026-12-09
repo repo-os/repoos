@@ -2,7 +2,7 @@
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
-status: active
+status: review
 priority: p2
 area: web
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/failed-close-out-state-is-confusing-stra
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T18:27:08Z"
+updated_at: "2026-12-09T18:27:10Z"
 ---
 ## Problem
 
@@ -85,3 +85,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T18:01:51Z · body
 - 2026-12-09T18:07:18Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T18:27:08Z · note: ui verification passed: 2 of 2 shots captured with clean console
+- 2026-12-09T18:27:10Z · status active→review
