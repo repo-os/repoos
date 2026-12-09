@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T22:42:26Z"
+updated_at: "2026-12-09T22:42:27Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 2
@@ -125,3 +125,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T22:12:25Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T22:42:26Z · status active→review
 - 2026-12-09T22:42:26Z · message_queued at 2026-12-09T22:42:26.730Z
+- 2026-12-09T22:42:27Z · note: shots: skipped — Docs site skipped: no docs shot declared
