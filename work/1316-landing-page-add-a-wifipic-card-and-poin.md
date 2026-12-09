@@ -2,7 +2,7 @@
 id: "1316"
 title: "Landing page: add a WifiPic card and point divot and JaiNotes at their sites"
 type: feature
-status: active
+status: review
 priority: p2
 area: landing
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/landing-page-add-a-wifipic-card-and-poin
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
-updated_at: "2026-12-09T03:50:01Z"
+updated_at: "2026-12-09T03:50:04Z"
 ---
 ## Problem
 
@@ -89,3 +89,4 @@ DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/
 - 2026-12-09T03:34:11Z · message_delivered: 4 message(s)
 - 2026-12-09T03:46:37Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T03:50:01Z · note: ui verification passed: 1 of 1 shot captured with clean console
+- 2026-12-09T03:50:04Z · status active→review
