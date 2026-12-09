@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T21:22:20Z"
+updated_at: "2026-12-09T21:25:30Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 9
@@ -120,3 +120,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T21:20:30Z · message_delivered: 1 message(s)
 - 2026-12-09T21:22:20Z · message_queued at 2026-12-09T21:22:20.009Z
 - 2026-12-09T21:22:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-09T21:25:30Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
