@@ -8,6 +8,8 @@ area: [docs, infra]
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-09T15:40:57Z"
 updated_at: "2026-12-09T15:46:39Z"
 ---
@@ -45,3 +47,4 @@ Changing other projects' repositories directly (each adopts the guidance through
 - 2026-12-09T15:41:08Z · status inbox→ready
 - 2026-12-09T15:46:38Z · body: Acceptance criteria (added 3, removed 2)
 - 2026-12-09T15:46:39Z · area
+- 2026-12-09T15:46:39Z · cli_override, model_override
