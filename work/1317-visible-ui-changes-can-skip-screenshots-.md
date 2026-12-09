@@ -12,7 +12,7 @@ branch: feat/visible-ui-changes-can-skip-screenshots-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T05:45:48Z"
-updated_at: "2026-12-09T12:34:42Z"
+updated_at: "2026-12-09T12:36:06Z"
 last_close_out_gate_ms: 1611405
 last_close_out_gate_at: "2026-12-09T12:34:42.378Z"
 review_passes: 2
@@ -86,4 +86,4 @@ Building emulator or simulator tooling inside RepoOS itself; a project supplies 
 - 2026-12-09T11:27:41Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-09T11:28:54Z · note: review pass 2: good to go
 - 2026-12-09T12:34:42Z · close-out gate completed in 1611s
-
+- 2026-12-09T12:36:06Z · status done→done, release:success
