@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-column-cards-someti
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
-updated_at: "2026-12-09T06:01:40Z"
+updated_at: "2026-12-09T06:04:46Z"
 handoff_signal_retry_count: 1
 ---
 ## Problem
@@ -53,3 +53,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T05:59:50Z · message_delivered: 1 message(s)
 - 2026-12-09T06:01:40Z · message_queued at 2026-12-09T06:01:40.030Z
 - 2026-12-09T06:01:40Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-09T06:04:46Z · CTO nudge: held — an undelivered message is already queued
