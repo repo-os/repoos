@@ -2,7 +2,7 @@
 id: "1313"
 title: Cancel stalled check does nothing during close-out
 type: bug
-status: review
+status: active
 priority: p2
 area: server
 assigned_to: ai
@@ -12,6 +12,7 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
 updated_at: "2026-12-09T04:30:03Z"
+review_rounds: 1
 review_passes: 1
 ---
 ## Problem
@@ -44,3 +45,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T04:28:45Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-09T04:30:02Z · note: review pass 1: needs some work
 - 2026-12-09T04:30:03Z · message_delivered: 1 message(s)
+- 2026-12-09T04:30:03Z · status review→active
