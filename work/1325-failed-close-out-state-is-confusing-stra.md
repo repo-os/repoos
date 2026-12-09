@@ -17,7 +17,6 @@ updated_at: "2026-12-09T21:50:31Z"
 review_rounds: 1
 review_passes: 2
 dev_error_count: 11
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:42:32.218Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
