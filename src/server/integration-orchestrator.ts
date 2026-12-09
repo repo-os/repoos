@@ -3633,6 +3633,11 @@ export class CloseOutOrchestrator {
         let currentTestProgress: { done: number; total: number } | null = null;
         let checkStepBuffer = "";
         let checkCancelRequested = false;
+        // One predicate for "stop this close-out check": the per-check cancel
+        // button OR a whole-job Stop MTD. Every post-pass decision below uses
+        // it so a cancel can never be dropped between the child exiting and
+        // the gate consuming its result (#1313).
+        const gateCancelled = (): boolean => checkCancelRequested || this.isCancelled(job.taskId);
         let activeCheck: Promise<ProcessRunResult> | undefined;
         let checkHandleFinished = false;
         const finishCheck = (code: number | null): void => {
@@ -3851,7 +3856,7 @@ export class CloseOutOrchestrator {
         );
 
         // A check killed by Stop MTD (#0459) is not a gate failure — abort.
-        if (checkRes.cancelled) {
+        if (checkRes.cancelled || gateCancelled()) {
           finishCheck(checkRes.status);
           return { ok: false, cancelled: true, reason: CANCEL_REASON };
         }
@@ -3869,12 +3874,7 @@ export class CloseOutOrchestrator {
         // full suite once before failing the close-out, so a scoped miss costs
         // time, never correctness. Bounded to this single retry; the pipeline
         // budget still gates it.
-        if (
-          checkRes.status !== 0 &&
-          scopedRef &&
-          !this.pipelineTimedOut(job) &&
-          !this.isCancelled(job.taskId)
-        ) {
+        if (checkRes.status !== 0 && scopedRef && !this.pipelineTimedOut(job) && !gateCancelled()) {
           this.logger?.integration(
             job.taskId,
             "warn",
@@ -3901,7 +3901,7 @@ export class CloseOutOrchestrator {
           );
           checkRes = retry.checkRes;
           outcome = retry.outcome;
-          if (checkRes.cancelled) {
+          if (checkRes.cancelled || gateCancelled()) {
             finishCheck(checkRes.status);
             return { ok: false, cancelled: true, reason: CANCEL_REASON };
           }
@@ -3909,6 +3909,10 @@ export class CloseOutOrchestrator {
             finishCheck(checkRes.status);
             return this.timeoutResult();
           }
+        }
+        if (gateCancelled()) {
+          finishCheck(checkRes.status);
+          return { ok: false, cancelled: true, reason: CANCEL_REASON };
         }
         finishCheck(checkRes.status);
 
