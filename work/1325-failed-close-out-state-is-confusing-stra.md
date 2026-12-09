@@ -8,8 +8,10 @@ area: web
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T16:52:46Z"
+updated_at: "2026-12-09T16:52:50Z"
 ---
 ## Problem
 
@@ -48,3 +50,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 
 - 2026-12-09T16:52:45Z · created · t@t
 - 2026-12-09T16:52:46Z · screenshots
+- 2026-12-09T16:52:50Z · cli_override, model_override
