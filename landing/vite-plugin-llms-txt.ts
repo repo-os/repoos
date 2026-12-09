@@ -8,6 +8,7 @@ import {
   extractInstallCommands,
   normalizeInstallCommand,
 } from "../agent/install-commands.js";
+import { builtProjects } from "../shared/projects.js";
 import { CURRENT_RELEASE_URL, releaseStamp } from "../shared/release.js";
 
 // Re-exported for the tests and for callers that read the published list.
@@ -62,6 +63,12 @@ export function renderLlmsTxt(starterPrompt: string = readStarterPrompt()): stri
 Current release: ${releaseStamp()} — ${CURRENT_RELEASE_URL}
 
 RepoOS is local-first and source-available. The package has no runtime npm dependencies. It runs on Bun, with Node.js 20.6.0 or newer as a fallback.
+
+## Built with RepoOS
+
+These projects span macOS and Android, open-source and native apps, consumer utilities and Thai-first business software, and local-first offline and travel tools.
+
+${builtProjects.map((project) => `- [${project.name}](${project.url}) — ${project.description} (${project.platform})`).join("\n")}
 
 ## How it works
 
@@ -272,6 +279,20 @@ export function collectLandingAgentFileFailures(repoRoot = defaultRepoRoot()): s
     }
   }
 
+  // Markdown cannot import the shared module; require its checked-in lists to
+  // match exactly so additions, removals and edits cannot silently drift.
+  const projectLines = builtProjects
+    .map((p) => `- [${p.name}](${p.url}) — ${p.description} (${p.platform})`)
+    .join("\n");
+  for (const relative of ["README.md", "user-docs/built-with-repoos.md"]) {
+    const content = readText(path.join(repoRoot, relative), relative, failures);
+    const section = content
+      .split("<!-- projects:start -->")[1]
+      ?.split("<!-- projects:end -->")[0]
+      ?.trim();
+    if (section !== projectLines)
+      failures.push(`${relative} project list differs from shared/projects.ts`);
+  }
   return failures;
 }
 
@@ -339,7 +360,8 @@ export function renderAgentHtml(markdown: string = renderLlmsTxt()): string {
   }
   closeList();
   if (code) out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`);
-  return `<main data-agent-fallback>${out.join("\n")}</main>`;
+  const projectSection = `<section aria-labelledby="static-projects"><h2 id="static-projects">Built with RepoOS</h2>${builtProjects.map((p) => `<article><h3><a href="${p.url}">${p.name}</a></h3><p>${p.description} (${p.platform})</p></article>`).join("")}</section>`;
+  return `<main data-agent-fallback>${out.join("\n")}${projectSection}</main>`;
 }
 
 export function llmsTxtPlugin(options: LlmsTxtPluginOptions = {}): Plugin {
@@ -359,7 +381,23 @@ export function llmsTxtPlugin(options: LlmsTxtPluginOptions = {}): Plugin {
     transformIndexHtml(html, ctx) {
       // Homepage only: /for-clients has its own page.
       if (ctx.filename && !/(^|[\\/])landing[\\/]index\.html$/.test(ctx.filename)) return html;
+      const jsonLd = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        itemListElement: builtProjects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: project.name,
+            description: project.description,
+            url: project.url,
+            applicationCategory: project.platform,
+          },
+        })),
+      }).replace(/</g, "\\u003c");
       return html
+        .replace("</head>", `<script type="application/ld+json">${jsonLd}</script>\n</head>`)
         .replace(
           "</head>",
           '    <link rel="alternate" type="text/markdown" href="/llms.txt" title="RepoOS for AI agents (llms.txt)" />\n  </head>',
