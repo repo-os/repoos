@@ -2,10 +2,7 @@
 id: "1313"
 title: Cancel stalled check does nothing during close-out
 type: bug
-status: active
-needs_input: true
-needs_input_reason: check-wait
-needs_input_detail: "waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m"
+status: review
 priority: p2
 area: server
 assigned_to: ai
@@ -14,7 +11,7 @@ branch: feat/cancel-stalled-check-does-nothing-during
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T05:48:26Z"
+updated_at: "2026-12-09T05:50:09Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -55,3 +52,5 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T05:24:48Z · message_delivered: 1 message(s)
 - 2026-12-09T05:37:08Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-09T05:48:26Z · body
+- 2026-12-09T05:48:37Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-09T05:50:09Z · status active→review
