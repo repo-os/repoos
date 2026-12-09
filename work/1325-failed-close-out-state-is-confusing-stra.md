@@ -2,7 +2,7 @@
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
-status: review
+status: active
 priority: p2
 area: web
 assigned_to: ai
@@ -142,4 +142,3 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T20:44:22Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T20:54:29Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-09T20:54:32Z · engineer stopped by request
-- 2026-12-09T20:54:33Z · status active→review
