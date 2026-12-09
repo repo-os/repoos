@@ -2,7 +2,7 @@
 id: "1309"
 title: "Phone Work page: Done column cards sometimes jump 36px while scrolling"
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: web
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
-updated_at: "2026-12-09T04:03:52Z"
+updated_at: "2026-12-09T04:03:56Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 
 - 2026-12-03T23:28:57Z · created · t@t
 - 2026-12-09T04:03:52Z · cli_override, model_override
+- 2026-12-09T04:03:56Z · status inbox→ready
