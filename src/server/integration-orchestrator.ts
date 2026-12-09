@@ -3691,7 +3691,12 @@ export class CloseOutOrchestrator {
           });
           activeCheck = running;
           try {
-            return await running;
+            const result = await running;
+            // A cancel can arrive after the child has exited successfully but
+            // before the gate consumes its result. Once requested, that pass
+            // must still abort close-out rather than treating the late success
+            // as permission to continue validation or start a fallback.
+            return checkCancelRequested ? { ...result, cancelled: true } : result;
           } finally {
             if (activeCheck === running) activeCheck = undefined;
           }
