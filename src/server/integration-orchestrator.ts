@@ -3761,6 +3761,9 @@ export class CloseOutOrchestrator {
             }
           } else {
             checkRes = await rawCheck(process.execPath, [localCli, "check", ...args], env);
+            if (checkRes.cancelled || checkCancelRequested) {
+              return { checkRes: { ...checkRes, cancelled: true }, outcome: "local-ok" };
+            }
             if (checkRes.status === 0) {
               outcome = "local-ok";
             } else if (isStalenessFailure(checkRes)) {
@@ -3805,6 +3808,7 @@ export class CloseOutOrchestrator {
               outcome = "fallback";
               // Each rerun is a new attempt that records why it runs (#1276).
               if (
+                !checkCancelRequested &&
                 !this.beginRetryAttempt(
                   job,
                   "local check failed — retrying with the globally linked repoos",
@@ -3812,14 +3816,21 @@ export class CloseOutOrchestrator {
               ) {
                 return { checkRes: { ...checkRes, cancelled: true }, outcome };
               }
+              if (checkCancelRequested) {
+                return { checkRes: { ...checkRes, cancelled: true }, outcome };
+              }
               checkRes = await rawCheck("repoos", ["check", ...args], env);
               if (checkRes.status !== 0 && !this.pipelineTimedOut(job)) {
                 if (
+                  !checkCancelRequested &&
                   !this.beginRetryAttempt(
                     job,
                     "global repoos check failed — retrying with bun run repoos",
                   )
                 ) {
+                  return { checkRes: { ...checkRes, cancelled: true }, outcome };
+                }
+                if (checkCancelRequested) {
                   return { checkRes: { ...checkRes, cancelled: true }, outcome };
                 }
                 checkRes = await rawCheck("bun", ["run", "repoos", "check", ...args], env);
