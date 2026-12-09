@@ -57,6 +57,8 @@ export const SHOT_PREVIEW_FIXTURE_IDS = [
   // behind both, so the pipeline shows "Also running" and a publish-order position.
   "pipeline:parallelValidations",
   "card:doneError",
+  "card:closeOutFailedLandable",
+  "drawer:closeOutFailedLandableNarrow",
   "board:withReviewTask",
   // #1183 — first-run Work queue with no task cards.
   "work:empty",

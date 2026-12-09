@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1453679
-last_close_out_gate_at: "2026-12-09T23:03:35.082Z"
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
-status: review
+status: done
 priority: p2
 area: web
+merged_commit: 95046930cc12e2374b45a70edd4a72666155bcbb
 assigned_to: ai
 created_by: t@t
 branch: feat/failed-close-out-state-is-confusing-stra
@@ -16,6 +15,8 @@ review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
 updated_at: "2026-12-09T23:03:35Z"
+last_close_out_gate_ms: 1453679
+last_close_out_gate_at: "2026-12-09T23:03:35.082Z"
 review_passes: 4
 review_rounds: 2
 dev_error_count: 11

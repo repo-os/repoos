@@ -207,6 +207,7 @@ export interface DoneError {
   logPath?: string;
   /** ISO 8601 time the failure was recorded (SSE `at` or client capture). */
   failedAt?: string;
+  mainChangedSinceFailure?: boolean;
   /** Debugger one-line tl;dr for this failure (#0595). */
   tldr?: string;
   /** One-click repair for environment failures (#0674). */
@@ -239,6 +240,7 @@ interface IntegrationJobSummary {
   failedPhase?: string;
   failedAt?: string;
   debugTldr?: string;
+  mainChangedSinceFailure?: boolean;
 }
 
 /** A task branch's merge conflict against main, as a diff-shaped patch. */
@@ -1519,13 +1521,22 @@ export const useRepoStore = defineStore("repo", () => {
       const dismissed = readDismissedDoneErrors();
       for (const job of r.jobs ?? []) {
         if (job.phase !== "failed" || !job.reason) continue;
-        if (doneErrors.value[job.taskId]) continue;
+        const existing = doneErrors.value[job.taskId];
+        if (existing) {
+          setDoneError(
+            job.taskId,
+            { ...existing, mainChangedSinceFailure: job.mainChangedSinceFailure },
+            { hydrated: true },
+          );
+          continue;
+        }
         const task = tasks.value.find((t) => t.id === job.taskId);
         if (task && task.status !== "review") continue;
         const err: DoneError = {
           ...describeCloseOutFailure(job.failedPhase, job.reason),
           logPath: job.logPath,
           failedAt: job.failedAt,
+          mainChangedSinceFailure: job.mainChangedSinceFailure,
           tldr: job.debugTldr,
         };
         if (dismissed[job.taskId] === doneErrorKey(err)) continue;
@@ -2101,6 +2112,7 @@ export const useRepoStore = defineStore("repo", () => {
             failedAt: e.at,
             tldr: e.tldr,
           });
+          void refreshDoneErrors();
         }
       }
     } else if (e.type === "task.corrected") {
