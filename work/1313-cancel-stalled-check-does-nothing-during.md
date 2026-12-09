@@ -2,7 +2,7 @@
 id: "1313"
 title: Cancel stalled check does nothing during close-out
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: server
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T04:03:38Z"
+updated_at: "2026-12-09T04:03:41Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 
 - 2026-12-07T01:43:15Z · created · t@t
 - 2026-12-09T04:03:38Z · cli_override, model_override
+- 2026-12-09T04:03:41Z · status inbox→ready
