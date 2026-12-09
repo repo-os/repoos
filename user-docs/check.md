@@ -62,6 +62,7 @@ definition of done. Only a step you mark `required = false` is advisory.
 | `requires` | — | Binaries that must be on `PATH`. |
 | `runsOn` | any host | Host capabilities a **remote** run of this plan needs (`remoteValidation`), e.g. `runsOn = ["macos"]`. The runner routes the whole job to a host whose `os`/`labels` provide every capability; a job with no `runsOn` runs on any host, and local runs ignore the field. |
 | `dependsOn` | — | Skip this step if a named earlier step failed. |
+| `sharedAndroidCheck` | `false` | When `true`, `repoos check` marks the run as using the host [shared Android emulator](shared-android-host.md) so heavy-slot admission can run alongside it at limit one. |
 
 ### Built-in `kind`s
 

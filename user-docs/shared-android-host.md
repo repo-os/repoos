@@ -52,10 +52,13 @@ status probes cannot establish that the emulator is running. Do not start the
 emulator concurrently with unrelated heavy work, and verify status before
 relying on the budget. RepoOS does not start or stop the device.
 
-Run a check that uses this shared device with
-`REPOOS_SHARED_ANDROID_CHECK=1` in its environment. At a heavy-slot limit of
-one, this allows one such check to run with the emulator; other heavy jobs wait.
-This marker does not coordinate mutable device state outside the RepoOS pool.
+Declare emulator-backed check steps with `sharedAndroidCheck = true` on the
+`[[check.steps]]` row (see [checks](check.md)); `repoos check`, handoff, and
+close-out set `REPOOS_SHARED_ANDROID_CHECK=1` automatically when such a step is
+in the selected plan. At a heavy-slot limit of one, this allows one such check
+to run with the emulator; other heavy jobs wait. You can still set
+`REPOOS_SHARED_ANDROID_CHECK=1` manually for ad-hoc commands. The marker does not
+coordinate mutable device state outside the RepoOS pool.
 All projects must use a RepoOS version with this accounting for the host-wide
 limit to apply consistently.
 

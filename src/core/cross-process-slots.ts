@@ -502,9 +502,14 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
   };
 
   while (!held) {
+    const observedEmulator =
+      opts.sharedAndroid === true ? (opts.androidRunning ?? sharedAndroidRunning)() : false;
+    const emulatorBlocks = Boolean(observedEmulator && !opts.androidCheck);
     if (opts.sharedAndroid) {
       // Serialize the capacity check and allocation across checkouts. The guard
       // is itself a recoverable process-owned slot in a separate directory.
+      // Probe the emulator outside the allocation lock so slow status checks
+      // do not hold the global admission mutex.
       let unlock: (() => void) | undefined;
       try {
         unlock = await acquireCrossProcessSlot({
@@ -512,8 +517,10 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
           slots: 1,
           waitTimeoutMs: Math.max(0, Math.min(1000, deadline - Date.now())),
         });
-        const emulator = (opts.androidRunning ?? sharedAndroidRunning)();
-        const capacity = Math.max(emulator && opts.androidCheck ? 1 : 0, slots - Number(emulator));
+        const capacity = Math.max(
+          observedEmulator && opts.androidCheck ? 1 : 0,
+          slots - Number(observedEmulator),
+        );
         if (countActiveSlots(opts.lockRoot, opts.staleAfterMs, opts.reclaimGraceMs) < capacity) {
           held = tryTakeSlot(
             opts.lockRoot,
@@ -567,14 +574,17 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
     }
     markWaiting();
     const active = countActiveSlots(opts.lockRoot, opts.staleAfterMs, opts.reclaimGraceMs);
-    const ahead = Math.max(0, active);
+    const ahead = Math.max(0, active) + (emulatorBlocks ? 1 : 0);
     const position = ahead + 1;
     opts.onQueued?.(ahead, position);
     if (Date.now() >= deadline) {
       clearWaiter();
+      const emulatorHint = emulatorBlocks
+        ? " — the shared Android emulator is running and counts toward the host heavy-job limit"
+        : "";
       throw new SlotQueueTimeoutError(
         `timed out after ${Math.round((Date.now() - started) / 1000)}s waiting for a free slot ` +
-          `(limit ${slots}) — another check or Playwright run may be stuck. ` +
+          `(limit ${slots})${emulatorHint} — another check or Playwright run may be stuck. ` +
           "Inspect running `repoos check` / Playwright processes, or raise localChecks / playwright limits in Settings.",
       );
     }

@@ -20,8 +20,10 @@ Already running jobs are not stopped if the emulator starts or the limit drops;
 new work waits until capacity is available. Processes using an older RepoOS do
 not participate in the allocation lock or emulator accounting.
 
-An emulator-backed check declares `REPOOS_SHARED_ANDROID_CHECK=1`. At a limit
-of one it may occupy one check slot alongside the emulator, avoiding deadlock;
+An emulator-backed check declares `sharedAndroidCheck = true` on its
+`[[check.steps]]` row; `repoos check` sets `REPOOS_SHARED_ANDROID_CHECK=1`
+before acquiring a heavy slot when that step is selected. At a limit of one it
+may occupy one check slot alongside the emulator, avoiding deadlock;
 other checks still wait. At larger limits the emulator occupies one unit and a
 check occupies another. This exception admits extra load at limit one, so the
 unchanged pressure guard still has the final say on starting the check. The

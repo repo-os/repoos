@@ -1667,6 +1667,13 @@ export interface CheckStepConfig {
    * for a build against source that is about to be rewritten.
    */
   dependsOn?: string[];
+  /**
+   * When true, a `repoos check` run that executes this step sets
+   * `REPOOS_SHARED_ANDROID_CHECK=1` before acquiring a local heavy slot so the
+   * check can run alongside the host shared emulator at limit one. See
+   * user-docs/shared-android-host.md.
+   */
+  sharedAndroidCheck?: boolean;
 }
 
 /**

@@ -80,6 +80,7 @@ import {
   formatPlanToml,
   resolveCheckPlan,
   selectSteps,
+  sharedAndroidCheckEnvForPlan,
   type BuiltinCheckKind,
   type CheckPlan,
   type CheckStep,
@@ -2685,6 +2686,14 @@ export async function cmdCheck(argv: string[] = []): Promise<void> {
 
   let releaseLocalCheck: (() => void) | undefined;
   let waitRecord: CheckWait | null = null;
+  const androidCheckMark = sharedAndroidCheckEnvForPlan(plan, {
+    profile,
+    changedPaths: changedRef ? (changedPaths ?? undefined) : undefined,
+    stepNames: opts.steps,
+  });
+  if (androidCheckMark.REPOOS_SHARED_ANDROID_CHECK) {
+    process.env.REPOOS_SHARED_ANDROID_CHECK = "1";
+  }
   // #0974: a check waiting on the pressure guard or a heavy slot must say so —
   // on stdout (the handoff transcript captures it) and in the run record below.
   const waits = createCheckWaitRecorder((line) => console.log(c.dim(`  ${line}`)));

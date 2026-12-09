@@ -5,6 +5,7 @@ import {
   localCheckLockRoot,
   inspectCrossProcessSlots,
   playwrightLockRoot,
+  sharedAndroidRunning,
   SlotQueueTimeoutError,
 } from "./cross-process-slots.js";
 import {
@@ -169,8 +170,20 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
           localCheckLockRoot(board, cacheDir),
           limit,
         ).filter((holder) => holder.pid);
-        const blockerText = blockers.length
-          ? `; waiting behind ${blockers.map((holder) => `#${String(holder.meta?.taskId ?? "unknown")} check (pid ${holder.pid}, ${holder.dead ? "dead, reclaiming" : holder.wedged ? "wedged" : "alive"})`).join(", ")}`
+        const emulatorBlocks =
+          opts.env.REPOOS_SHARED_ANDROID_CHECK !== "1" && sharedAndroidRunning();
+        const emulatorText = emulatorBlocks
+          ? "shared Android emulator (host heavy-job budget)"
+          : "";
+        const blockerParts = [
+          ...blockers.map(
+            (holder) =>
+              `#${String(holder.meta?.taskId ?? "unknown")} check (pid ${holder.pid}, ${holder.dead ? "dead, reclaiming" : holder.wedged ? "wedged" : "alive"})`,
+          ),
+          ...(emulatorText ? [emulatorText] : []),
+        ];
+        const blockerText = blockerParts.length
+          ? `; waiting behind ${blockerParts.join(", ")}`
           : "";
         const title = `waiting for a local check slot (${ahead} ahead, position ${position})${blockerText}`;
         const label = position > 1 ? `queued #${position}` : "queued";

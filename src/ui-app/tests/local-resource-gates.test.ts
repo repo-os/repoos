@@ -124,6 +124,29 @@ describe("cross-process local check slots", () => {
     expect(heavyJobCounts(lockRoot, () => running).running).toBe(0);
   });
 
+  it("reports the shared emulator in queue ahead counts and timeout errors", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-wait-msg-"));
+    dirs.push(root);
+    const lockRoot = join(root, "slots");
+    const options = {
+      slots: 1,
+      lockRoot,
+      waitTimeoutMs: 200,
+      sharedAndroid: true,
+      androidRunning: () => true,
+    };
+    let seenAhead = -1;
+    await expect(
+      acquireCrossProcessSlot({
+        ...options,
+        onQueued: (ahead) => {
+          seenAhead = ahead;
+        },
+      }),
+    ).rejects.toThrow(/shared Android emulator/);
+    expect(seenAhead).toBe(1);
+  });
+
   it("allows one marked emulator check alongside its emulator at limit one", async () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-android-check-"));
     dirs.push(root);

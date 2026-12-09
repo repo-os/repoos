@@ -80,6 +80,7 @@ describe("missing candidate node_modules (#0712)", () => {
           requires: [],
           runsOn: [],
           dependsOn: [],
+          sharedAndroidCheck: false,
         },
         {
           name: "build",
@@ -91,6 +92,7 @@ describe("missing candidate node_modules (#0712)", () => {
           requires: [],
           runsOn: [],
           dependsOn: [],
+          sharedAndroidCheck: false,
         },
       ],
       source: "declared",
