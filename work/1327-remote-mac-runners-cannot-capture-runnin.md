@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-09T18:34:38Z"
+updated_at: "2026-12-09T18:34:39Z"
 ---
 ## Problem
 A remote Mac runner (the Mac mini used for JaiNotes Mac builds, reached over SSH) cannot produce screenshots of a running Mac app, so reviewers keep returning 'EVIDENCE-GAP-ONLY: running-app screenshots missing' and tasks loop for hours (JaiNotes #0189, #0191, #0201, #0203 on 2026-12-09/10, dozens of rounds). Diagnosed on the mini on 2026-12-10: (1) the user logged in at the console is a different account from the one the runner uses (peckjachowski vs nick) and its screen is locked, so the SSH account has no GUI session; (2) screencapture fails with 'could not create image from display' and the machine reports no display, i.e. it looks headless with no monitor or virtual display; (3) once those are fixed, macOS also needs a Screen Recording permission grant for the capturing process. Engineers reported 'no capturable display session' and could not get past it. On a developer's own Mac the same capture works only after the user approves a screen-recording prompt. Any RepoOS project with a native Mac or iOS app on a remote runner hits this.
@@ -29,8 +29,7 @@ RepoOS gives reviewers and engineers a supported way to get UI evidence from a r
 - [ ] docs/ records the incident (the loop on JaiNotes Mac tasks) and the decision
 
 ## Notes for AI
-
-_Constraints, files to touch, things NOT to do._
+Do not edit repoos.toml. Read the existing EVIDENCE-GAP-ONLY handling in user-docs/review-and-close-out.md and the shots code before changing it. The diagnosis above came from read-only commands on nick@mini (stat -f%Su /dev/console, who, ioreg CGSSessionScreenIsLocked, screencapture, system_profiler). Do not change login or privacy settings on the mini yourself; those need the owner. Related: #1323 (shared Android emulator guidance) for the same class of runner-environment guidance.
 
 ## Out of scope
 Changing the JaiNotes app itself; buying hardware; disabling macOS security features machine-wide without the owner's explicit setup step.
@@ -43,3 +42,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-09T18:34:34Z · body: Desired UX (added 1, removed 1)
 - 2026-12-09T18:34:36Z · body: Acceptance criteria (added 6, removed 1)
 - 2026-12-09T18:34:38Z · body: Out of scope (added)
+- 2026-12-09T18:34:39Z · body: Notes for AI (added 1, removed 1)
