@@ -211,7 +211,8 @@ async function load(): Promise<void> {
     const shotState = readShotPreviewFixtureFromLocation(window.location);
     if (
       shotState === "deployments:environmentBinding" ||
-      shotState === "deployments:deployFailure"
+      shotState === "deployments:deployFailure" ||
+      shotState === "deployments:autoDeploy"
     ) {
       // Screenshot-only state: the preview fixture represents an admin
       // reviewing the binding controls. Production auth still gates every
@@ -251,7 +252,46 @@ async function load(): Promise<void> {
         dirty: false,
         currentBranch: "main",
         environments: [{ id: "dev" }, { id: "staging" }, { id: "production" }],
-        runner: null,
+        runner:
+          shotState === "deployments:autoDeploy"
+            ? {
+                enabled: true,
+                waitingForLockSeconds: null,
+                logPath: ".repoos/deploy/run.log",
+                targets: [
+                  {
+                    name: "phone",
+                    type: "android-phone",
+                    state: "success",
+                    commit: "a1b2c3d4e5f6789012345678abcdef9012345678",
+                    lastSuccessCommit: "a1b2c3d4e5f6789012345678abcdef9012345678",
+                    lastSuccessAt: "2026-12-09T12:00:00.000Z",
+                    message: null,
+                    waitingForLockSeconds: null,
+                  },
+                  {
+                    name: "dev",
+                    type: "dev-channel",
+                    state: "idle",
+                    commit: null,
+                    lastSuccessCommit: "99887766554433221100aabbccddeeff00112233",
+                    lastSuccessAt: "2026-12-08T18:30:00.000Z",
+                    message: null,
+                    waitingForLockSeconds: null,
+                  },
+                  {
+                    name: "site",
+                    type: "cloudflare-site",
+                    state: "skipped",
+                    commit: null,
+                    lastSuccessCommit: null,
+                    lastSuccessAt: null,
+                    message: "No changes under site/",
+                    waitingForLockSeconds: null,
+                  },
+                ],
+              }
+            : null,
       };
       if (shotState === "deployments:deployFailure") {
         confirmBranch.value = "prod";
