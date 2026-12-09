@@ -12,7 +12,7 @@ branch: feat/landing-page-add-a-wifipic-card-and-poin
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
-updated_at: "2026-12-09T04:07:00Z"
+updated_at: "2026-12-09T04:28:44Z"
 last_close_out_gate_ms: 186642
 last_close_out_gate_at: "2026-12-09T04:05:17.608Z"
 review_passes: 1
@@ -99,3 +99,4 @@ DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/
 - 2026-12-09T03:52:36Z · note: shots: skipped — 1 handoff shot already captured for this exact plan (254496e35) during finalization (#0734)
 - 2026-12-09T04:05:17Z · close-out gate completed in 187s
 - 2026-12-09T04:07:00Z · status done→done, release:success
+- 2026-12-09T04:28:44Z · message_dropped: 1 queued message(s) discarded — task is done
