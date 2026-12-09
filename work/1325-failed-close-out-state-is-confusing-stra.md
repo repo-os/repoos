@@ -11,7 +11,7 @@ branch: feat/failed-close-out-state-is-confusing-stra
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T17:47:31Z"
+updated_at: "2026-12-09T17:47:35Z"
 ---
 ## Problem
 
@@ -80,3 +80,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T17:44:23Z · message_queued at 2026-12-09T17:44:23.347Z
 - 2026-12-09T17:47:18Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T17:47:31Z · watchdog: restarting engineer because a queued message waited 3m with no live process
+- 2026-12-09T17:47:35Z · message_delivered: 1 message(s)
