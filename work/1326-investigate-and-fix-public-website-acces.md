@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-09T23:36:25Z"
-review_passes: 2
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -15,6 +13,8 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
+updated_at: "2026-12-09T23:36:25Z"
+review_passes: 2
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: fefe08d84c463ba95793fa1ed1c86a969c6a2d65
 handoff_signal_retry_count: 2
@@ -230,4 +230,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T23:18:02Z · status active→review
 - 2026-12-09T23:36:23Z · message_queued at 2026-12-09T23:36:23.695Z
 - 2026-12-09T23:36:25Z · note: review pass 2: needs some work
-
+- 2026-12-09T23:36:25Z · message_delivered: 1 message(s)
