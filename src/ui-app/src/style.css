@@ -9031,9 +9031,9 @@
 }
 @media (max-width: 719.98px) {
   /* The phone quickbar has 16px side padding while the held panel has 22px
-     outer margins; extend the human notice to match the held panel edges. */
+     outer margins; inset the human notice to match the held panel edges. */
   .drawer-human-task {
-    margin-inline: -6px;
+    margin-inline: 6px;
   }
 }
 .ff-notice a {
