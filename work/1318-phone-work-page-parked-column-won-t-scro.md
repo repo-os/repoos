@@ -12,7 +12,6 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
 updated_at: "2026-12-09T08:21:55Z"
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-09T08:14:01.239Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Phone Work parked groups scroll and expand (target \"default\"): highlight .mobile-parked-lists matched nothing on /work (http://127.0.0.1:36595/work)"
 ---
 ## Problem
@@ -91,3 +90,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T08:14:55Z · body
 - 2026-12-09T08:18:47Z · body
 - 2026-12-09T08:21:55Z · CTO nudge: held — handoff gate is running
+
