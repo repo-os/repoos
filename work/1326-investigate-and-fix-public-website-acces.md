@@ -179,3 +179,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T19:42:37Z · agent exited with an error (codex) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
 - 2026-12-09T19:44:41Z · note: ui verification passed: 2 shots captured with clean console
 - 2026-12-09T19:44:44Z · status active→review
+- 2026-12-09T19:44:44Z · message_queued at 2026-12-09T19:44:44.875Z
