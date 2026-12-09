@@ -41,3 +41,4 @@ Nick asked for these addresses on 9 Dec and is putting the sites up himself. `wi
 - 2026-12-09T03:29:07Z · status inbox→ready
 - 2026-12-09T03:29:09Z · status ready→active, branch
 - 2026-12-09T03:30:14Z · body: Acceptance criteria (added 3, removed 1)
+- 2026-12-09T03:30:14Z · message_queued at 2026-12-09T03:30:14.210Z
