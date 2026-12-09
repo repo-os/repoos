@@ -3,12 +3,6 @@ id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
 status: active
-needs_input: true
-needs_input_reason: watchdog-stuck
-needs_input_detail: "3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1322 --fresh`."
-debug_tldr: "The engineer keeps exiting cleanly without requesting handoff after 3 auto-resumes — review the transcript and resume manually, or reset the conversation with `repoos start 1322 --fresh`."
-debug_tldr_at: "2026-12-09T17:40:25Z"
-debug_tldr_key: "watchdog-stuck|3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1322 --fresh`."
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -17,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T17:40:25Z"
+updated_at: "2026-12-09T17:50:30Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -58,3 +52,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T17:34:02Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
 - 2026-12-09T17:35:02Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains incomplete and active. I reviewed the existing design draft and the Tiao reference scripts, including the fixed lock implementation, and expanded the draft with phone deployment and Cloudflare asset-preservation requirem… · stderr: Reading additional input from stdin...
 - 2026-12-09T17:40:16Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
+- 2026-12-09T17:50:30Z · watchdog: restarting engineer after 10m with no live process
