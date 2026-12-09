@@ -1,0 +1,44 @@
+---
+id: "1318"
+title: "Phone Work page: Parked column won't scroll, filters sheet gap, banner widths, MTD chip covers +"
+type: bug
+status: inbox
+priority: p2
+area: web
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-09T07:39:29Z"
+updated_at: "2026-12-09T07:39:29Z"
+---
+## Problem
+
+Four defects on the phone Work page (Android hub), reported by Nick 2026-12-09:
+
+1. **Parked column won't scroll.** The last column ("Parked", Human + Held groups + inbox cards) does not scroll vertically, so cards below the fold are unreachable. Tapping the "Human (6)" / "Held (6)" group headers appears to do nothing visible (nothing expands/collapses, and it can't be scrolled to check).
+2. **Search and filters sheet has a big empty gap** under the search bar, before the Priority row.
+3. **Held and Human banners on a task card view are different widths** (the "Held — automation won't start this task" box is narrower than the "Human task" box beneath it). They should align.
+4. **The move-to-done pipeline chip** ("#1312 integrating… check 24m 49s") **covers the floating + button.** Make the chip narrower (or reserve space) so the + stays reachable.
+
+## Desired result
+
+- Parked column scrolls vertically like the other columns; Human/Held headers expand/collapse their groups (or clearly do what they claim).
+- No dead space in the filters sheet.
+- Held and Human banners share one width.
+- The pipeline chip never overlaps the + button.
+
+## Notes
+
+Check at phone width (~390px) in the Work page views. Related: #1309 (phone Work page).
+
+## Screenshots
+
+![Held and Human banners are different widths](/api/tasks/1318/attachments/att_99964c21-4049-4663-aae5-ee39150eca4d.png)
+![Parked column (Human/Held/inbox cards) does not scroll vertically](/api/tasks/1318/attachments/att_1571c532-1661-4a7e-92c2-33c57762d013.png)
+![Search and filters sheet: big empty gap under search bar](/api/tasks/1318/attachments/att_4329705e-ef89-4bc1-91cb-c002e84e8f11.png)
+![Move-to-done pipeline chip covers the + button](/api/tasks/1318/attachments/att_10418d94-6774-4afd-a2c2-45f39a7a65f7.png)
+
+## Activity
+
+- 2026-12-09T07:39:29Z · created · t@t
+- 2026-12-09T07:39:29Z · screenshots
