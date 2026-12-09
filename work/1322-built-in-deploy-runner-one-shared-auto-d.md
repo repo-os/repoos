@@ -15,7 +15,6 @@ updated_at: "2026-12-09T21:50:29Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 9
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:26:21.898Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:36:37.176Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T20:46:54.070Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 RepoOS only describes deployments (`[[deployments]]` rows are labels and links). The real deploy work lives in each project's own `scripts/auto-deploy.sh`: Tiao, tuk-driver and wifipic each carry a copy. A bug fixed in one is not fixed in the others. Example (2026-12-09): the deploy lock was opened on file descriptor 9, a background adb server inherited it and held it, so all later deploys waited forever and about 58 queued runs piled up (Tiao #0204 fixes Tiao's copy; tuk-driver and wifipic have the same pattern). Cloudflare site publishing and app-download publishing are likewise hand-rolled per project.
