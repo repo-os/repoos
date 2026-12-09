@@ -403,10 +403,19 @@ describe("close-out retry", () => {
       expect(retry).toBeDefined();
       await retry!.trigger("click");
       expect(wrapper.emitted("retry")).toHaveLength(1);
-      await wrapper.setProps({ canRetry: false, mainChangedSinceFailure: false });
-      expect(wrapper.text()).not.toContain("Retry Move to done");
-      expect(wrapper.text()).not.toContain("main changed since this failed");
       wrapper.unmount();
+      const blocked = mount(DoneErrorCard, {
+        props: {
+          mode,
+          message: "failed",
+          taskId: "42",
+          canRetry: false,
+          mainChangedSinceFailure: false,
+        },
+      });
+      expect(blocked.text()).not.toContain("Retry Move to done");
+      expect(blocked.text()).not.toContain("main changed since this failed");
+      blocked.unmount();
     });
   }
 });
