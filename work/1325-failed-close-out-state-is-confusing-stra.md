@@ -11,7 +11,7 @@ branch: feat/failed-close-out-state-is-confusing-stra
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T17:27:19Z"
+updated_at: "2026-12-09T17:44:22Z"
 ---
 ## Problem
 
@@ -76,3 +76,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T16:56:52Z · body
 - 2026-12-09T17:20:29Z · body
 - 2026-12-09T17:27:19Z · CTO nudge: held — handoff gate is running
+- 2026-12-09T17:44:22Z · handoff failed · remote validation failed: test failure: tests/ui-verification-config.test.ts > stale-only review stays in review (#0766) > stale-only with auto-refresh enabled refreshes once and never bounces (#0772), tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 375px within budget, tests/agent-review.test.ts > agent review before human sign-off (#0101) > gates follow-up creation before the freeze and rejects Land anyway without an eligible review on mini — fix it in the feature branch and re-run the gate
