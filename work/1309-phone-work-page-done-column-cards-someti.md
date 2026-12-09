@@ -88,3 +88,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T06:51:52Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T06:57:46Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-09T06:57:49Z · status active→review
+- 2026-12-09T06:57:49Z · message_queued at 2026-12-09T06:57:49.675Z
