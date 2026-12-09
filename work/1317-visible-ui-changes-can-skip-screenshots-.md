@@ -11,7 +11,7 @@ branch: feat/visible-ui-changes-can-skip-screenshots-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T05:45:48Z"
-updated_at: "2026-12-09T11:27:40Z"
+updated_at: "2026-12-09T11:27:41Z"
 last_check_failure: "repoos check at 2026-12-09T10:11:11.276Z: repoos check failed: ui-smoke — UI smoke test failed: goto: Timeout 20000ms exceeded."
 review_rounds: 1
 review_passes: 1
@@ -80,3 +80,4 @@ Building emulator or simulator tooling inside RepoOS itself; a project supplies 
 - 2026-12-09T11:12:09Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T11:27:39Z · status active→review
 - 2026-12-09T11:27:40Z · message_queued at 2026-12-09T11:27:40.575Z
+- 2026-12-09T11:27:41Z · note: shots: skipped — Docs site skipped: no docs shot declared
