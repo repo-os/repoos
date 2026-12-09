@@ -165,7 +165,7 @@ export interface SlotAcquireOptions {
   waitTimeoutMs: number;
   /** Written into the slot dir for debugging and stale recovery. */
   meta?: Record<string, unknown>;
-  onQueued?: (ahead: number, position: number) => void;
+  onQueued?: (ahead: number, position: number, blockedByEmulator?: boolean) => void;
   onWaiterCleared?: () => void;
   onHeartbeat?: () => void;
   staleAfterMs?: number;
@@ -185,6 +185,28 @@ export function sharedAndroidRunning(wrapper = join(homedir(), "bin", "emu")): b
     timeout: 2_000,
   });
   return result.status === 0 && /^emulator-\d+\s+\S+/m.test(result.stdout ?? "");
+}
+
+const SHARED_ANDROID_STATS_PROBE_TTL_MS = 5_000;
+let sharedAndroidProbeCache: { at: number; value: boolean } | null = null;
+
+/** Cached host probe for stats and other read-mostly callers (avoids adb per SSE tick). */
+export function probeSharedAndroidForStats(probe: () => boolean = sharedAndroidRunning): boolean {
+  const now = Date.now();
+  if (
+    sharedAndroidProbeCache &&
+    now - sharedAndroidProbeCache.at < SHARED_ANDROID_STATS_PROBE_TTL_MS
+  ) {
+    return sharedAndroidProbeCache.value;
+  }
+  const value = probe();
+  sharedAndroidProbeCache = { at: now, value };
+  return value;
+}
+
+/** Clear the stats probe cache (unit tests). */
+export function clearSharedAndroidProbeCache(): void {
+  sharedAndroidProbeCache = null;
 }
 
 function slotDirs(lockRoot: string): string[] {
@@ -501,9 +523,9 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
     }
   };
 
+  const androidProbe = opts.androidRunning ?? sharedAndroidRunning;
   while (!held) {
-    const observedEmulator =
-      opts.sharedAndroid === true ? (opts.androidRunning ?? sharedAndroidRunning)() : false;
+    const observedEmulator = opts.sharedAndroid === true ? androidProbe() : false;
     const emulatorBlocks = Boolean(observedEmulator && !opts.androidCheck);
     if (opts.sharedAndroid) {
       // Serialize the capacity check and allocation across checkouts. The guard
@@ -576,7 +598,7 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
     const active = countActiveSlots(opts.lockRoot, opts.staleAfterMs, opts.reclaimGraceMs);
     const ahead = Math.max(0, active) + (emulatorBlocks ? 1 : 0);
     const position = ahead + 1;
-    opts.onQueued?.(ahead, position);
+    opts.onQueued?.(ahead, position, emulatorBlocks);
     if (Date.now() >= deadline) {
       clearWaiter();
       const emulatorHint = emulatorBlocks
@@ -622,7 +644,7 @@ export function listSlotWaiterPids(lockRoot: string): number[] {
 
 export function heavyJobCounts(
   lockRoot: string,
-  androidRunning: () => boolean = () => sharedAndroidRunning(),
+  androidRunning: () => boolean = () => probeSharedAndroidForStats(),
 ): { running: number; queued: number } {
   const holders = inspectCrossProcessSlots(lockRoot);
   return {

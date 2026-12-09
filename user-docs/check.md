@@ -64,6 +64,11 @@ definition of done. Only a step you mark `required = false` is advisory.
 | `dependsOn` | — | Skip this step if a named earlier step failed. |
 | `sharedAndroidCheck` | `false` | When `true`, `repoos check` marks the run as using the host [shared Android emulator](shared-android-host.md) so heavy-slot admission can run alongside it at limit one. |
 
+Per-step `[[check.steps]]` fields (`command`, `whenChanged`, `runsOn`,
+`sharedAndroidCheck`, and the rest) are **repoos.toml only** — there is no
+Settings control for individual step rows, same as declaring the check plan
+itself.
+
 ### Built-in `kind`s
 
 `kind` runs a guard that inspects your repo and **skips with a stated reason

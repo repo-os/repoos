@@ -5,7 +5,6 @@ import {
   localCheckLockRoot,
   inspectCrossProcessSlots,
   playwrightLockRoot,
-  sharedAndroidRunning,
   SlotQueueTimeoutError,
 } from "./cross-process-slots.js";
 import {
@@ -94,6 +93,8 @@ export interface AcquireLocalCheckSlotOpts {
   env: NodeJS.ProcessEnv;
   onStatusLine?: (line: string) => void;
   skipPressure?: boolean;
+  /** Injectable emulator probe (unit tests). */
+  androidRunning?: () => boolean;
 }
 
 /**
@@ -149,12 +150,14 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
     });
   }
 
+  const androidCheck = opts.env.REPOOS_SHARED_ANDROID_CHECK === "1";
   try {
     const releaseCheck = await acquireCrossProcessSlot({
       slots: limit,
       lockRoot: localCheckLockRoot(board, cacheDir),
       sharedAndroid: true,
-      androidCheck: opts.env.REPOOS_SHARED_ANDROID_CHECK === "1",
+      androidCheck,
+      androidRunning: opts.androidRunning,
       waitTimeoutMs: waitMs,
       meta: {
         kind: "local-check",
@@ -165,14 +168,12 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
       },
       staleAfterMs: opts.config.localChecks?.staleAfterMs,
       reclaimGraceMs: opts.config.localChecks?.reclaimGraceMs,
-      onQueued: (ahead, position) => {
+      onQueued: (ahead, position, blockedByEmulator) => {
         const blockers = inspectCrossProcessSlots(
           localCheckLockRoot(board, cacheDir),
           limit,
         ).filter((holder) => holder.pid);
-        const emulatorBlocks =
-          opts.env.REPOOS_SHARED_ANDROID_CHECK !== "1" && sharedAndroidRunning();
-        const emulatorText = emulatorBlocks
+        const emulatorText = blockedByEmulator
           ? "shared Android emulator (host heavy-job budget)"
           : "";
         const blockerParts = [

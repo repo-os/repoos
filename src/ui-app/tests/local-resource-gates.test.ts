@@ -2,6 +2,8 @@
  * Local check and Playwright caps (#0836): third waiter blocks until a slot frees.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
+import * as crossProcessSlots from "../../core/cross-process-slots.js";
+import { acquireLocalCheckSlot } from "../../core/local-gates.js";
 import {
   chmodSync,
   existsSync,
@@ -17,9 +19,11 @@ import { spawn } from "node:child_process";
 import type { RepoOSConfig } from "../../core/types.js";
 import {
   acquireCrossProcessSlot,
+  clearSharedAndroidProbeCache,
   heavyJobCounts,
   listSlotWaiterPids,
   inspectCrossProcessSlots,
+  probeSharedAndroidForStats,
   reapOrphanedLocalCheckGroups,
   localCheckLockRoot,
   localFallbackSerializeLockRoot,
@@ -28,6 +32,7 @@ import {
 } from "../../core/cross-process-slots.js";
 import { ConcurrencyGate } from "../../core/concurrency-gate.js";
 import { pressureReason } from "../../core/pressure-guard.js";
+import * as resourceLimits from "../../core/resource-limits.js";
 import {
   localCheckLimitForRun,
   localChecksMaxConcurrent,
@@ -77,7 +82,73 @@ describe("ConcurrencyGate", () => {
   });
 });
 
+describe("acquireLocalCheckSlot shared Android env (#1324)", () => {
+  afterEach(() => {
+    crossProcessSlots.clearSharedAndroidProbeCache();
+    vi.restoreAllMocks();
+  });
+
+  it("maps REPOOS_SHARED_ANDROID_CHECK into androidCheck on acquireCrossProcessSlot", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-local-gate-"));
+    dirs.push(root);
+    const config = cfg(root);
+    config.pressureGuard = { enabled: false };
+    config.localChecks = { maxConcurrent: 1 };
+    const acquireSpy = vi
+      .spyOn(crossProcessSlots, "acquireCrossProcessSlot")
+      .mockResolvedValue(() => {});
+
+    await acquireLocalCheckSlot({ repoRoot: root, config, env: {}, skipPressure: true });
+    expect(acquireSpy.mock.calls[0]?.[0]?.androidCheck).toBe(false);
+
+    await acquireLocalCheckSlot({
+      repoRoot: root,
+      config,
+      env: { REPOOS_SHARED_ANDROID_CHECK: "1" },
+      skipPressure: true,
+    });
+    expect(acquireSpy.mock.calls[1]?.[0]?.androidCheck).toBe(true);
+  });
+
+  it("admits marked env at limit one while an unmarked env times out against the emulator", async () => {
+    vi.spyOn(resourceLimits, "localChecksQueueTimeoutMs").mockReturnValue(250);
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-local-gate-"));
+    dirs.push(root);
+    const config = cfg(root);
+    config.pressureGuard = { enabled: false };
+    config.localChecks = { maxConcurrent: 1 };
+    const androidRunning = vi.fn(() => true);
+
+    await expect(
+      acquireLocalCheckSlot({
+        repoRoot: root,
+        config,
+        env: {},
+        skipPressure: true,
+        androidRunning,
+      }),
+    ).rejects.toThrow(/shared Android emulator|timed out/);
+
+    const release = await acquireLocalCheckSlot({
+      repoRoot: root,
+      config,
+      env: { REPOOS_SHARED_ANDROID_CHECK: "1" },
+      skipPressure: true,
+      androidRunning,
+    });
+    release();
+  });
+});
+
 describe("cross-process local check slots", () => {
+  it("caches shared Android probes used for heavyJobCounts stats", () => {
+    const probe = vi.fn(() => true);
+    clearSharedAndroidProbeCache();
+    expect(probeSharedAndroidForStats(probe)).toBe(true);
+    expect(probeSharedAndroidForStats(probe)).toBe(true);
+    expect(probe).toHaveBeenCalledTimes(1);
+  });
+
   it("discovers the wrapper's emulator status and ignores failed or absent probes", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-android-status-"));
     dirs.push(root);
