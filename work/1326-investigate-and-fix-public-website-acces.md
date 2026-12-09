@@ -1,62 +1,107 @@
 ---
 id: "1326"
-title: Investigate and fix public website accessibility for AI a…
-type: feature
-status: draft
-priority: p2
-area: general
-assigned_to: ""
+title: Landing page must be readable without JavaScript for AI crawlers and search
+type: bug
+status: inbox
+priority: p1
+area: landing
+assigned_to: ai
 created_by: hello@repoos.org
 branch: ""
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T17:51:35Z"
+updated_at: "2026-12-09T17:53:05Z"
 ---
-Investigate and fix public website accessibility for AI agents and search crawlers
+## Problem
 
-We have repeatedly encountered accessibility problems when ChatGPT attempts to read the public RepoOS website.
+Externally observed on 2026-12-10, when ChatGPT's web retrieval tried to read the public RepoOS website:
 
-Observed externally on December 10, 2026
+- `https://repoos.org/` returns only a partial textual overview — installation commands and a starter prompt — but not the complete marketing landing page, including the "Built with RepoOS" section.
+- `https://repoos.org/llms.txt` is inaccessible to ChatGPT's web retrieval system.
+- `https://repoos.org/robots.txt` is also inaccessible.
+- `https://docs.repoos.org/` and `https://docs.repoos.org/llms.txt` are retrieved successfully, and the documentation site is significantly more discoverable in search results than the main landing page.
 
-- https://repoos.org/ returns a partial textual overview, installation commands and starter prompt, but not the complete marketing landing page or Built with RepoOS section.
-- https://repoos.org/llms.txt is inaccessible to ChatGPT's web retrieval system.
-- https://repoos.org/robots.txt is also inaccessible.
-- https://docs.repoos.org/ and https://docs.repoos.org/llms.txt are successfully retrieved.
-- The documentation site appears significantly more discoverable in search results than the main landing page.
+So the marketing site — the page that explains what RepoOS is and shows what people have built with it — is effectively invisible to AI agents and search crawlers, while the docs site is fine. What a crawler gets is neither the real page nor a usable agent entry point, and the failure is asymmetric between two sites deployed from the same repo, which is the main clue.
 
-Do not assume Cloudflare is the cause. Establish the root cause through actual testing.
+The cause has not been established. It must be found by testing production, not guessed.
 
-Investigation
+## Desired UX
 
-1. Inspect raw production HTTP responses, status codes, redirects, headers and bodies using curl.
-2. Compare responses across standard browser and AI crawler user agents.
-3. Check whether the complete landing-page content exists in the initial server-delivered HTML without JavaScript execution.
-4. Inspect the Vite build configuration, generated assets, Cloudflare deployment configuration, redirects, headers and SPA fallback behavior.
-5. Check Cloudflare AI Crawl Control, managed robots.txt, WAF and bot protection settings if authorized access is available.
-6. Compare the landing-page deployment with the working VitePress documentation deployment.
+A person's normal JavaScript-enabled browser sees exactly the site it sees today: same layout, same design, same interactions, same "Built with RepoOS" cards.
 
-Desired outcome
+An agent or crawler that fetches the site with plain HTTP sees a complete, faithful text version instead of a stub:
 
-- The complete marketing landing page, including Built with RepoOS, is readable without JavaScript.
-- llms.txt is served directly as UTF-8 plain text.
-- robots.txt and sitemap.xml are correctly deployed.
-- Provide a full Markdown representation of the landing page at /index.md.
-- Generate project listings and factual content from canonical sources shared between the HTML and Markdown representations.
-- Permit legitimate AI search and user-initiated crawlers without unnecessarily weakening unrelated security controls.
-- Preserve the existing visual design and functionality.
+- `GET /` without JavaScript returns the whole landing page content, including the "Built with RepoOS" section.
+- `GET /llms.txt` returns the site overview directly as `text/plain` (UTF-8), with no challenge, redirect or login.
+- `GET /robots.txt` and `GET /sitemap.xml` return their real contents, correct content types, and 200.
+- `GET /index.md` returns a full Markdown representation of the landing page (`Content-Type: text/markdown; charset=utf-8`).
+- Legitimate AI search crawlers and user-initiated fetchers are allowed; unrelated security controls (rate limiters, enquiry endpoint protections, WAF rules that do not concern crawlers) stay as strict as they are now.
+- Human-facing HTML and agent-facing Markdown agree: same projects, same links, same current release.
 
-Regression prevention
+## Acceptance criteria
 
-Add automated build and post-deployment checks verifying:
+- [ ] Root cause is established by testing production, with evidence recorded: raw `curl` output for at least `/`, `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/index.md`, and the working `https://docs.repoos.org/` equivalents — status line, redirect chain, `content-type`, cache and bot-related headers, and body prefix.
+- [ ] The same requests are compared across a normal browser user agent and an AI-crawler user agent, and any difference in what is returned is explained.
+- [ ] It is confirmed whether the complete landing-page content exists in the server-delivered HTML with JavaScript disabled; the answer is stated explicitly.
+- [ ] The Vite build configuration, generated `landing/dist` assets, `landing/wrangler.jsonc` (`run_worker_first`, `not_found_handling`), `landing/worker.ts` routing, redirects, headers and SPA fallback behaviour are all inspected and their contribution to the fault is documented.
+- [ ] The landing deployment is compared against the VitePress documentation deployment (`user-docs/`) and the difference that explains why docs are retrievable and the landing page is not is identified.
+- [ ] Cloudflare-side settings (AI Crawl Control, managed robots.txt, WAF, bot protection, cache rules) are checked only with authorized access, and ruled in or out with evidence — not assumed either way.
+- [ ] `GET https://repoos.org/` with JavaScript disabled returns the complete landing page content, including every "Built with RepoOS" project card.
+- [ ] `GET https://repoos.org/llms.txt` returns 200 with `Content-Type: text/plain; charset=utf-8` and the full overview body, directly, with no redirect, challenge page or SPA fallback.
+- [ ] `GET https://repoos.org/robots.txt` and `GET https://repoos.org/sitemap.xml` return 200 with their real contents and correct content types, and the sitemap lists the live pages.
+- [ ] `GET https://repoos.org/index.md` returns 200 with `Content-Type: text/markdown; charset=utf-8` and a complete Markdown representation of the landing page.
+- [ ] Both the HTML and the Markdown are generated from the same canonical sources — the project catalogue (the five approved entries from #1311), documentation links and current release info — so they cannot drift; no content is hand-duplicated in two places.
+- [ ] Documentation links and the current release version are correct and current in both representations.
+- [ ] Legitimate AI search crawlers and user-initiated fetchers are permitted, without loosening unrelated security controls (enquiry rate limiters, API routes, WAF rules unrelated to crawling).
+- [ ] The visual design and existing functionality are unchanged in a normal browser: layout, theme handling, animations and the enquiry form behave as before.
+- [ ] Automated checks are added at build time (asserting the built output contains the full catalogue, the agent text files, correct content types and no fallback stubs) and a post-deployment check exists that verifies status codes, content types, absence of unexpected redirects/challenge pages/SPA fallbacks for text resources, presence of the full catalogue in raw HTML and Markdown, correct docs links and release info, and HTML/Markdown consistency.
+- [ ] The new checks fail if the landing page regresses to a JavaScript-only shell, or if a text resource starts returning a redirect, challenge or soft-404.
+- [ ] A written report in the task records the root cause, the evidence, the changes made, and any Cloudflare dashboard changes that must be performed by a human (with exact dashboard location and value), filed as needs-input if they cannot be made by an agent.
+- [ ] Completion is not claimed on the basis that the site renders fine in a JavaScript-enabled browser; the no-JavaScript and crawler-user-agent results are what decide it.
 
-- Correct HTTP status and content types.
-- No unexpected redirects, challenge pages or SPA fallbacks for text resources.
-- Presence of the complete project catalogue in raw HTML and Markdown.
-- Correct documentation links and current release information.
-- Content consistency between human-facing and agent-facing pages.
+## Notes for AI
 
-Document the root cause, evidence, changes made, and any Cloudflare dashboard changes that require human intervention.
+**Diagnose before changing anything.** Do not assume Cloudflare is the cause — the bug report explicitly asks for the root cause to be established by testing. The docs site working while the landing page does not is the strongest signal; explain that asymmetry before writing a fix.
 
-Do not mark this task complete solely because the website works in a normal JavaScript-enabled browser.
+**Where the code is.**
+
+- Marketing site: `landing/` — Vite + Vue 3 with its own `package.json`, lockfile and build (`landing/vite.config.ts`, `landing/index.html`, `landing/src/`). `index.html` currently ships an empty `<div id="app">` plus a module script, so anything about "content without JavaScript" likely starts here.
+- Worker and deployment: `landing/worker.ts` and `landing/wrangler.jsonc` (`run_worker_first` list, `not_found_handling: "404-page"`, static assets from `dist/`). Agent text paths, redirects and `Accept: text/markdown` negotiation already live in `worker.ts`; read it fully before adding another route.
+- Static agent files: `landing/public/robots.txt`, `landing/public/sitemap.xml`; generated agent text: `landing/vite-plugin-llms-txt.ts` (builds `llms.txt` from `agent/starter-prompt.md`, `agent/install-commands.ts` and `shared/release.ts`). Reuse these canonical sources rather than adding new copies.
+- Docs site for comparison: `user-docs/` with its own `.vitepress` config, `user-docs/worker.ts` and `user-docs/wrangler.jsonc`.
+- Existing landing tests live in `src/ui-app/tests/landing-*.test.ts` (for example `landing-llms-txt.test.ts`, `landing-agent-redirects.test.ts`, `landing-llms-cache.test.ts`, `landing-enquiry.test.ts`). Extend that suite; don't start a parallel one.
+
+**Constraints.**
+
+- Preserve the existing design and functionality. This is a delivery bug, not a redesign; do not restyle, rename sections or reword marketing copy.
+- Do not invent project entries, descriptions or links. The "Built with RepoOS" catalogue is the five approved entries recorded in #1311; that is the canonical list until the repo says otherwise.
+- Keep unrelated security controls intact. Allow crawlers narrowly; do not blanket-disable bot protection, WAF or the enquiry rate limiters, and do not add a catch-all "allow everything" rule.
+- `landing/` is a separate package with its own build and deploy pipeline — build it explicitly (`bun run build` inside `landing/`, or the documented wrangler dry-run) rather than assuming the root build covers it. `dist/` is gitignored; never commit it.
+- If a fix requires a Cloudflare dashboard change, do not fake it in code. Record the exact location, setting and value, mark the task needs-input — need human step, or file a follow-up human task, and land the parts an agent can land.
+- If production access (curl against `repoos.org`, or Cloudflare dashboard) is unavailable from the task environment, say so with the evidence you do have rather than claiming the fix is verified. Local built-output checks are not a substitute for the production check the bug report demands.
+- Keep the root cause write-up in the task body or `docs/` — an incident like this belongs in the repo, not in a chat summary.
+- Run `repoos check --changed main` once before handoff, and rebuild the landing assets first.
+
+**Assumptions made (adjust if wrong).**
+
+- Area is `landing`; Cloudflare account-level configuration is treated as part of this task's investigation but human-gated for changes.
+- `GET /index.md` is a new route on the landing worker, served as raw Markdown rather than negotiated HTML.
+- The post-deployment check may be a script run manually or on deploy rather than a scheduled probe, since the repo has no existing production-probe job — pick the smallest mechanism that actually runs.
+
+## Scope
+
+In scope: root-cause investigation of production responses for the landing site, the no-JavaScript HTML deliverable, `/index.md`, the availability and content types of `llms.txt`, `robots.txt` and `sitemap.xml`, canonical-source generation for shared content, build-time and post-deployment regression checks, and documentation of the cause and any human-gated Cloudflare changes.
+
+Out of scope: redesigning or rewriting landing copy, changing the docs site's own agent files beyond the comparison needed to find the cause, adding new marketing sections, or broad security-policy changes beyond permitting legitimate crawlers.
+
+## Related
+
+- #1311 — "Built with RepoOS" section (source of the approved project catalogue).
+- #0879 — canonical starter prompt and landing `llms.txt`.
+- #0880 — docs `llms.txt` index, full dump and raw Markdown output.
+- #0992 — `llms.txt` descriptions and raw skill links.
+- #1111 — docs and landing sync after v0.5.84.
+- `landing/README.md` (deploy and Cloudflare notes), `docs/agent-debugging-and-incidents.md`.
+- [`docs/agent-ui-and-preview-conventions.md`](docs/agent-ui-and-preview-conventions.md) — headless-only browser verification.
 
 ## Original prompt
 
@@ -110,3 +155,4 @@ Do not mark this task complete solely because the website works in a normal Java
 ## Activity
 
 - 2026-12-09T17:51:35Z · created · hello@repoos.org
+- 2026-12-09T17:53:05Z · status draft→inbox, title, priority, area, type, body: Problem (added); Desired UX (added); Acceptance criteria (added); Notes for AI (added); Scope (added); Related (added)
