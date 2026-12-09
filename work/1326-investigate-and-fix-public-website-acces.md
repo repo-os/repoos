@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: review
+status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
@@ -19,7 +19,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T20:09:01Z"
+updated_at: "2026-12-09T20:09:15Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -185,3 +185,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T19:44:44Z · message_queued at 2026-12-09T19:44:44.875Z
 - 2026-12-09T19:46:39Z · note: review pass 1: needs some work
 - 2026-12-09T20:09:01Z · cli_override, model_override
+- 2026-12-09T20:09:15Z · status review→active
