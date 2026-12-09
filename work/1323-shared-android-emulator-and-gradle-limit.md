@@ -11,7 +11,7 @@ branch: feat/shared-android-emulator-and-gradle-limit
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T15:40:57Z"
-updated_at: "2026-12-09T15:52:36Z"
+updated_at: "2026-12-09T15:57:14Z"
 ---
 ## Problem
 On one host (bee) several RepoOS projects (JaiNotes, Tiao, tuk-driver, wifipic) build and test native Android apps at the same time. Each agent can start its own emulator and its own Gradle daemons. Memory and swap filled up (about 20 of 28 GB used, 4 GB swap full, 4 separate Gradle daemons of 1.4 to 3 GB each) and the headless emulator froze with 'System UI isn't responding'. RepoOS has no guidance telling agents or new projects how to share an emulator or keep Gradle in check, so every project rediscovers this.
@@ -50,3 +50,4 @@ Changing other projects' repositories directly (each adopts the guidance through
 - 2026-12-09T15:46:39Z · cli_override, model_override
 - 2026-12-09T15:46:41Z · status ready→active, branch
 - 2026-12-09T15:52:36Z · body
+- 2026-12-09T15:57:14Z · CTO nudge: held — handoff gate is running
