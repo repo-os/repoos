@@ -217,3 +217,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T21:30:35Z · note: handoff requested (cli)
 - 2026-12-09T21:32:20Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T22:00:35Z · message_queued at 2026-12-09T22:00:35.326Z
+- 2026-12-09T22:00:35Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
