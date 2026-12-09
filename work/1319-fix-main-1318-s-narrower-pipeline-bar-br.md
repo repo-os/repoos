@@ -11,7 +11,7 @@ branch: feat/fix-main-1318-s-narrower-pipeline-bar-br
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:08:03Z"
-updated_at: "2026-12-09T10:49:19Z"
+updated_at: "2026-12-09T10:49:21Z"
 ---
 ## Problem
 
@@ -46,3 +46,4 @@ P0: this blocks all landing. Update the pinned test values only where the new de
 - 2026-12-09T10:47:03Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T10:49:16Z · status active→review
 - 2026-12-09T10:49:19Z · message_queued at 2026-12-09T10:49:19.509Z
+- 2026-12-09T10:49:21Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
