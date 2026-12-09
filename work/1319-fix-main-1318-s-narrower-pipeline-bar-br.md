@@ -12,7 +12,7 @@ branch: feat/fix-main-1318-s-narrower-pipeline-bar-br
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:08:03Z"
-updated_at: "2026-12-09T11:48:43Z"
+updated_at: "2026-12-09T11:50:09Z"
 last_close_out_gate_ms: 1152980
 last_close_out_gate_at: "2026-12-09T11:48:43.505Z"
 review_passes: 1
@@ -53,4 +53,4 @@ P0: this blocks all landing. Update the pinned test values only where the new de
 - 2026-12-09T10:49:21Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-09T10:50:29Z · note: review pass 1: good to go
 - 2026-12-09T11:48:43Z · close-out gate completed in 1153s
-
+- 2026-12-09T11:50:09Z · status done→done, release:success
