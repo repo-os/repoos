@@ -348,6 +348,14 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           <button type="button" @click="emit('open-status-details')">Open Status details</button>
         </div>
       </details>
+      <div v-if="mainChangedSinceFailure || canRetry" class="flex flex-col gap-2 mt-2">
+        <p v-if="mainChangedSinceFailure && !stale" class="done-error-hint">
+          main changed since this failed — retry may pass.
+        </p>
+        <p v-if="canRetry && !stale" class="done-error-hint">
+          Fix sends an engineer to change the branch; Retry re-runs the gate.
+        </p>
+      </div>
       <button type="button" class="done-error-support" @click="openSupportBundle">
         <LifeBuoy class="size-3.5" />
         Create a redacted support bundle
@@ -372,38 +380,44 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
       {{ keepReviewBusy ? "Keeping verdict…" : "Keep review verdict and merge" }}
     </button>
 
-    <p v-if="mainChangedSinceFailure && !stale" class="done-error-sub">
-      main changed since this failed — retry may pass.
-    </p>
-    <p v-if="canRetry && !stale && !collapsed" class="done-error-sub">
-      Fix sends an engineer to change the branch; Retry re-runs the gate.
-    </p>
-    <button
-      v-if="canRetry && !stale && !collapsed"
-      type="button"
-      class="done-error-support"
-      @click="emit('retry')"
+    <div
+      v-if="mode === 'card' && !stale && (mainChangedSinceFailure || canRetry)"
+      class="flex flex-col gap-2 px-3 pb-3"
     >
-      Retry Move to done
-    </button>
-    <button
-      v-if="taskId && !collapsed"
-      type="button"
-      class="done-error-fix"
-      :disabled="fixing || fixSent || fixDisabled"
-      :title="fixTitle"
-      @click="fix"
+      <p v-if="mainChangedSinceFailure" class="done-error-hint">
+        main changed since this failed — retry may pass.
+      </p>
+      <p v-if="canRetry && !collapsed" class="done-error-hint">
+        Fix sends an engineer to change the branch; Retry re-runs the gate.
+      </p>
+    </div>
+    <div
+      v-if="!collapsed && (taskId || (canRetry && !stale))"
+      class="flex flex-wrap gap-2"
+      :class="mode === 'card' ? 'px-3 pb-3' : 'mt-2'"
     >
-      <Wrench class="size-3.5" />
-      {{
-        fixing
-          ? "Sending…"
-          : fixSent
-            ? "Sent to Debugger"
-            : retryHint
-              ? "Investigate anyway"
-              : "Fix"
-      }}
-    </button>
+      <button v-if="canRetry && !stale" type="button" class="btn primary" @click="emit('retry')">
+        Retry Move to done
+      </button>
+      <button
+        v-if="taskId"
+        type="button"
+        class="btn done-error-fix inline-flex items-center gap-2"
+        :disabled="fixing || fixSent || fixDisabled"
+        :title="fixTitle"
+        @click="fix"
+      >
+        <Wrench class="size-3.5" />
+        {{
+          fixing
+            ? "Sending…"
+            : fixSent
+              ? "Sent to Debugger"
+              : retryHint
+                ? "Investigate anyway"
+                : "Fix"
+        }}
+      </button>
+    </div>
   </div>
 </template>
