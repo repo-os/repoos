@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T05:45:48Z"
-updated_at: "2026-12-09T05:46:13Z"
+updated_at: "2026-12-09T05:46:19Z"
 ---
 ## Problem
 A project whose UI is not a web page (a native Android app here) has no matching capture target, so handoff records 'shots: skipped — the diff (N changed paths) touches no capture target's globs — no UI change to capture' even when the task adds a whole new screen. Observed twice on one project: an Android task that added a new page, and its engineers' own emulator capture attempts did not produce clean screenshots. The reviewer then passed the task from code and unit tests alone, so a new page shipped that no human or agent had looked at. The same applies to any project without a web preview, so this affects every non-web RepoOS user. The skip is silent about being a gap: it reads as 'nothing to check'. Source: the skip reason in src/server/shot-capture.ts (the branch where targets resolves empty).
@@ -21,8 +21,12 @@ A project whose UI is not a web page (a native Android app here) has no matching
 1) When a task's acceptance criteria or title describe user-visible UI but no capture target matched, handoff says so plainly ('UI change with no screenshot') instead of 'no UI change to capture', and the reviewer treats missing evidence as a gap it must flag, not a pass. 2) Projects can declare a non-web capture target (a command that produces screenshots, for example an emulator or simulator script) in repoos.toml, with globs, so native UI diffs resolve to it. 3) Screenshots an engineer produced during a check should land in an ignored report directory, not the worktree, so the check's drift guard does not fail (also seen in that project).
 
 ## Acceptance criteria
-
-- [ ] ...
+- [ ] A diff that adds or changes UI files with no matching capture target is reported as 'visible change, no screenshots', not as 'no UI change'
+- [ ] Reviewer prompt: a visible change with no screenshots or a recorded manual check cannot get 'good to go'; it asks for evidence
+- [ ] A custom (non-web) capture target can be configured with a command and globs, documented in user-docs, with a Settings control per the repo rules
+- [ ] Screenshots written during a scoped check do not trip the worktree-drift guard
+- [ ] Tests for each, including a diff of only native UI files
+- [ ] Docs updated where they describe shot capture
 
 ## Notes for AI
 
@@ -34,3 +38,4 @@ _Constraints, files to touch, things NOT to do._
 - 2026-12-09T05:45:52Z · needs_input
 - 2026-12-09T05:46:05Z · body: Problem (added 1, removed 1)
 - 2026-12-09T05:46:13Z · body: Desired UX (added 1, removed 1)
+- 2026-12-09T05:46:19Z · body: Acceptance criteria (added 6, removed 1)
