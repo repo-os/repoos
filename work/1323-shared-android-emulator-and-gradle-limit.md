@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T15:40:57Z"
-updated_at: "2026-12-09T15:41:02Z"
+updated_at: "2026-12-09T15:41:03Z"
 ---
 ## Problem
 On one host (bee) several RepoOS projects (JaiNotes, Tiao, tuk-driver, wifipic) build and test native Android apps at the same time. Each agent can start its own emulator and its own Gradle daemons. Memory and swap filled up (about 20 of 28 GB used, 4 GB swap full, 4 separate Gradle daemons of 1.4 to 3 GB each) and the headless emulator froze with 'System UI isn't responding'. RepoOS has no guidance telling agents or new projects how to share an emulator or keep Gradle in check, so every project rediscovers this.
@@ -31,6 +31,9 @@ A short, findable piece of guidance that any RepoOS project with a native Androi
 
 _Constraints, files to touch, things NOT to do._
 
+## Out of scope
+Changing other projects' repositories directly (each adopts the guidance through its own task), iOS simulators, physical phone installs.
+
 ## Activity
 
 - 2026-12-09T15:40:57Z · created · t@t
@@ -38,3 +41,4 @@ _Constraints, files to touch, things NOT to do._
 - 2026-12-09T15:40:59Z · body: Problem (added 1, removed 1)
 - 2026-12-09T15:41:01Z · body: Desired UX (added 1, removed 1)
 - 2026-12-09T15:41:02Z · body: Acceptance criteria (added 5, removed 1)
+- 2026-12-09T15:41:03Z · body: Out of scope (added)
