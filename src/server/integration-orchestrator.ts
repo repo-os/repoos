@@ -3661,7 +3661,7 @@ export class CloseOutOrchestrator {
           );
           return currentCheckStep;
         };
-        const rawCheck = (
+        const rawCheck = async (
           cli: string,
           args: string[],
           env: NodeJS.ProcessEnv,
