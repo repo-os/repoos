@@ -8,8 +8,9 @@ area: landing
 assigned_to: ai
 created_by: hello@repoos.org
 branch: ""
+review_cli_override: claude code
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T17:53:05Z"
+updated_at: "2026-12-09T18:32:11Z"
 ---
 ## Problem
 
@@ -156,3 +157,4 @@ Do not mark this task complete solely because the website works in a normal Java
 
 - 2026-12-09T17:51:35Z · created · hello@repoos.org
 - 2026-12-09T17:53:05Z · status draft→inbox, title, priority, area, type, body: Problem (added); Desired UX (added); Acceptance criteria (added); Notes for AI (added); Scope (added); Related (added)
+- 2026-12-09T18:32:11Z · review_cli_override
