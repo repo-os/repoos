@@ -2,7 +2,7 @@
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
-status: active
+status: review
 priority: p2
 area: web
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T19:21:09Z"
+updated_at: "2026-12-09T19:21:10Z"
 review_passes: 1
 ---
 ## Problem
@@ -100,3 +100,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T18:42:19Z · CTO nudge: held — remote validation is running
 - 2026-12-09T19:11:12Z · body
 - 2026-12-09T19:21:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The styling changes are implemented, and both final shots were captured. I haven’t requested handoff because I couldn’t inspect them: RepoOS saved the PNGs in the main checkout, which you marked off-limits. May I read only the two generate… · stderr: (empty)
+- 2026-12-09T19:21:10Z · status active→review
