@@ -11,7 +11,7 @@ branch: feat/failed-close-out-state-is-confusing-stra
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T18:27:11Z"
+updated_at: "2026-12-09T18:28:38Z"
 ---
 ## Problem
 
@@ -87,3 +87,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T18:27:08Z · note: ui verification passed: 2 of 2 shots captured with clean console
 - 2026-12-09T18:27:10Z · status active→review
 - 2026-12-09T18:27:11Z · message_queued at 2026-12-09T18:27:11.248Z
+- 2026-12-09T18:28:38Z · note: review pass 1: good to go
