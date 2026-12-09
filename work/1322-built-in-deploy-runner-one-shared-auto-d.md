@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T22:50:27Z"
+updated_at: "2026-12-09T22:50:28Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 9
@@ -170,3 +170,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T22:47:24Z · message_queued at 2026-12-09T22:47:24.055Z
 - 2026-12-09T22:47:24Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-09T22:50:27Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-09T22:50:28Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Adding a shot fixture for the new Auto deploy UI and writing the engineering report. · stderr: (empty)
