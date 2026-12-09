@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1152980
-last_close_out_gate_at: "2026-12-09T11:48:43.505Z"
 id: "1319"
 title: "Fix main: #1318's narrower pipeline bar broke 3 mobile tests and blocks every close-out"
 type: bug
-status: review
+status: done
 priority: p0
 area: web
+merged_commit: d8b6d05462d7bff1f32598265281ad2b098fbc3f
 assigned_to: ai
 created_by: t@t
 branch: feat/fix-main-1318-s-narrower-pipeline-bar-br
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:08:03Z"
 updated_at: "2026-12-09T11:48:43Z"
+last_close_out_gate_ms: 1152980
+last_close_out_gate_at: "2026-12-09T11:48:43.505Z"
 review_passes: 1
 ---
 ## Problem
