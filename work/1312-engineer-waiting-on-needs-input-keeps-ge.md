@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-09T04:51:57.065Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs f58424002"
 id: "1312"
 title: Engineer waiting on needs-input keeps getting restarted by the watchdog and CTO monitor
 type: bug
@@ -53,3 +55,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-09T04:47:21Z · orphaned run process stopped · pid 97120 · bash /Users/nick/.local/bin/muse --version · cpu 0s · age 41s
 - 2026-12-09T04:47:37Z · orphaned run process stopped · pid 97123 · curl --silent --show-error --location --max-redirs 3 --proto =https --proto-redir =https --tlsv1.2 - · cpu 0s · age 56s
 - 2026-12-09T04:51:54Z · message_queued at 2026-12-09T04:51:54.014Z
+
