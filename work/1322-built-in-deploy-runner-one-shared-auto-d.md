@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T22:19:00Z"
+updated_at: "2026-12-09T22:32:11Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 9
@@ -36,6 +36,19 @@ RepoOS ships one deploy runner that every project uses, fixed and updated in one
 
 ## Notes for AI
 Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, plus `scripts/deploy-phone.sh` and `scripts/publish-dev.sh`/`publish-site.sh` in the Tiao repo at `~/code/nick/tiao` on host bee for behavior. Never run adb against Nick's physical phone while developing; use fakes. Zero runtime dependencies stays a hard rule. Follow the "Every user-facing `repoos.toml` feature setting needs a Settings UI control" rule or document the exemption.
+
+## Shots
+```json
+[
+{
+  "label": "Built-in deploy runner status on Deployments",
+  "target": "default",
+  "route": "/deployments",
+  "highlight": ".dep-runner",
+  "state": "deployments:autoDeploy"
+}
+]
+```
 
 ## Activity
 
@@ -152,3 +165,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T22:17:24Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T22:18:51Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-09T22:19:00Z · message_delivered: 1 message(s)
+- 2026-12-09T22:32:11Z · body
