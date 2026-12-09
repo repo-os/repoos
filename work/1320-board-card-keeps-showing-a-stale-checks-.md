@@ -11,7 +11,7 @@ branch: feat/board-card-keeps-showing-a-stale-checks-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:35:58Z"
-updated_at: "2026-12-09T12:23:26Z"
+updated_at: "2026-12-09T12:23:30Z"
 ---
 ## Problem
 A task card in the Review column shows "REVIEW PASSED · READY TO FINISH" and a "Move to done" button, but still shows an activity progress bar reading "Checks · step 9 of 9 · 8m 45s". The task is not running anything: `repoos handoff-status` says passed/step done, `repoos agents` shows no agents, and `repoos landable` is green. The bar is stale. Seen on Tiao #0201 (and Nick saw a similar stale "issues" display on #0200, which cleared on refresh and showed as a normal done card).
@@ -66,3 +66,4 @@ Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at ho
 - 2026-12-09T12:17:14Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T12:23:26Z · note: ui verification failed: ui verification failed (1 issue(s)): [missing-target] Stale handoff progress hidden on task card (target "default"): state "card:handoffStaleActive" did not render on target "default" — the page at /work did not apply the fixture (is this the app target?) (http://127.0.0.1:42409/work?shotState=card%3AhandoffStaleActive)
 - 2026-12-09T12:23:26Z · message_queued at 2026-12-09T12:23:26.875Z
+- 2026-12-09T12:23:30Z · message_delivered: 1 message(s)
