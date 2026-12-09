@@ -11,7 +11,7 @@ branch: feat/visible-ui-changes-can-skip-screenshots-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T05:45:48Z"
-updated_at: "2026-12-09T09:01:57Z"
+updated_at: "2026-12-09T09:18:14Z"
 ---
 ## Problem
 A project whose UI is not a web page (a native Android app here) has no matching capture target, so handoff records 'shots: skipped — the diff (N changed paths) touches no capture target's globs — no UI change to capture' even when the task adds a whole new screen. Observed twice on one project: an Android task that added a new page, and its engineers' own emulator capture attempts did not produce clean screenshots. The reviewer then passed the task from code and unit tests alone, so a new page shipped that no human or agent had looked at. The same applies to any project without a web preview, so this affects every non-web RepoOS user. The skip is silent about being a gap: it reads as 'nothing to check'. Source: the skip reason in src/server/shot-capture.ts (the branch where targets resolves empty).
@@ -59,3 +59,4 @@ Building emulator or simulator tooling inside RepoOS itself; a project supplies 
 - 2026-12-09T09:00:08Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Remote validation has not emitted progress yet. I’m leaving the gate running and checking the worktree only after it completes, since the check creates a checkpoint for the exact tree it tests. · stderr: 2026-12-09T08:55:10.967395Z ERROR codex_core::util: Custom tool call output is missing for call id: call_790d4dfcf44748a195add02682fe8ef2 2026-12-09T08:55:19.489269Z ERROR codex_core::util: Custom tool call output is missing for call id: call_790d4dfcf44748a195add02682fe8ef2 2026-12-09T08:56:03.509812Z ERROR codex_cor…
 - 2026-12-09T09:00:08Z · message_delivered: 1 message(s)
 - 2026-12-09T09:01:57Z · CTO nudge: held — handoff gate is running
+- 2026-12-09T09:18:14Z · handoff failed · remote validation failed: test failure: tests/shot-command.test.ts > handoff capture plans a command target (#0761) > skips with an actionable reason when the diff matches no capture target on thinkpad — fix it in the feature branch and re-run the gate
