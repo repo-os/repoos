@@ -3,19 +3,13 @@ id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
-debug_tldr: "Codex engineer hit its ChatGPT usage limit, so no handoff was sent and the task loops active — switch agents and resume."
-debug_tldr_at: "2026-12-09T20:44:30Z"
-debug_tldr_key: "dev-error|Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: web
 assigned_to: ai
 created_by: t@t
 branch: feat/failed-close-out-state-is-confusing-stra
-cli_override: cursor
-model_override: composer-2.5
+cli_override: codex
+model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
@@ -146,4 +140,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T20:34:07Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T20:44:14Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-09T20:44:22Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
-- 2026-12-09T20:54:29Z · cli_override, model_override
+- 2026-12-09T20:54:29Z · watchdog: restarting engineer after 10m with no live process
