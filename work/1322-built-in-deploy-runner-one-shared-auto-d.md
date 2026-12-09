@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T17:22:05Z"
+updated_at: "2026-12-09T17:22:57Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -46,3 +46,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T17:11:00Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The runner is still incomplete. I rechecked the worktree and the existing lock and deployment code; there are no implementation changes to hand off, and I have not run the required check. I cannot honestly emit the handoff signal: doing so… · stderr: Reading additional input from stdin...
 - 2026-12-09T17:16:59Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The task remains **incomplete**, so I have not emitted the handoff signal or run the scoped check. No runner, CLI command, hook, or deployment UI has been implemented. I added [design notes](/Users/nick/code/nick/repoos-worktrees/feat/buil… · stderr: Reading additional input from stdin...
 - 2026-12-09T17:22:05Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
+- 2026-12-09T17:22:57Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains active and is **not ready for handoff**. The deploy runner, CLI, target integrations, deployment status, tests, and user documentation are still incomplete. I verified the Tiao reference behavior and retained the existin… · stderr: Reading additional input from stdin...
