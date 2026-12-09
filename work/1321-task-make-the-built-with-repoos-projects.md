@@ -11,7 +11,7 @@ branch: feat/make-built-with-repoos-projects-discover
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
-updated_at: "2026-12-09T17:07:39Z"
+updated_at: "2026-12-09T17:11:40Z"
 ---
 ## Problem
 
@@ -146,10 +146,10 @@ Deferred: visual redesign, screenshots or testimonials for projects, adding proj
 ```json
 [
 {
-  "label": "Built with RepoOS project listing",
-  "target": "Docs site",
-  "route": "/built-with-repoos",
-  "highlight": ".vp-doc h1"
+"label": "Built with RepoOS project listing",
+"target": "Docs site",
+"route": "/built-with-repoos",
+"highlight": ".vp-doc h1"
 }
 ]
 ```
@@ -199,3 +199,4 @@ Acceptance criteria — verify and report each one:
 - 2026-12-09T17:02:08Z · status inbox→ready
 - 2026-12-09T17:02:13Z · status ready→active, branch
 - 2026-12-09T17:07:39Z · body
+- 2026-12-09T17:11:40Z · body
