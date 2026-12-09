@@ -2,7 +2,7 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: active
+status: review
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T17:02:53Z"
+updated_at: "2026-12-09T23:44:21Z"
 ---
 ## Problem
 RepoOS only describes deployments (`[[deployments]]` rows are labels and links). The real deploy work lives in each project's own `scripts/auto-deploy.sh`: Tiao, tuk-driver and wifipic each carry a copy. A bug fixed in one is not fixed in the others. Example (2026-12-09): the deploy lock was opened on file descriptor 9, a background adb server inherited it and held it, so all later deploys waited forever and about 58 queued runs piled up (Tiao #0204 fixes Tiao's copy; tuk-driver and wifipic have the same pattern). Cloudflare site publishing and app-download publishing are likewise hand-rolled per project.
@@ -40,3 +40,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T17:02:34Z · cli_override, model_override
 - 2026-12-09T17:02:47Z · status inbox→ready
 - 2026-12-09T17:02:53Z · status ready→active, branch
+- 2026-12-09T23:44:21Z · status active→review
