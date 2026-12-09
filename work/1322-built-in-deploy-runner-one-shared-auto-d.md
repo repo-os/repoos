@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T18:27:17Z"
+updated_at: "2026-12-09T18:28:53Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -61,3 +61,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T18:17:26Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
 - 2026-12-09T18:18:03Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains incomplete. I reviewed the existing design draft and Tiao’s reference scripts, and added the public-release signing, secret-canary, APK-size, App Links, and web-publishing requirements to the [design draft](/Users/nick/c… · stderr: Reading additional input from stdin... 2026-12-09T18:17:52.866750Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/docs/deploy-runner-design-draft.md: Public releases also have …
 - 2026-12-09T18:27:17Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
+- 2026-12-09T18:28:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1322 remains incomplete and active. I added a standalone per-target deployment marker store with atomic writes and validation; its two focused tests pass. The store is not yet connected to a deploy runner. The runner, locking and que… · stderr: Reading additional input from stdin...
