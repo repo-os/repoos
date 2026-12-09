@@ -2,7 +2,7 @@
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
-status: review
+status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
@@ -135,4 +135,3 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T19:53:04Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T20:03:11Z · watchdog: restarting engineer after 10m with no live process
 - 2026-12-09T20:03:20Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
-- 2026-12-09T20:03:20Z · status active→review
