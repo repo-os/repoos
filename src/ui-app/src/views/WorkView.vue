@@ -758,6 +758,7 @@ function openHeld(task: Task): void {
               v-if="repo.humanTasks.length"
               type="button"
               class="human-toggle"
+              :aria-expanded="humanExpanded"
               @click="toggleHuman"
             >
               Human ({{ repo.humanTasks.length }})
@@ -766,6 +767,7 @@ function openHeld(task: Task): void {
               v-if="repo.heldTasks.length"
               type="button"
               class="held-toggle"
+              :aria-expanded="heldExpanded"
               @click="toggleHeld"
             >
               Held ({{ repo.heldTasks.length }})
@@ -779,7 +781,25 @@ function openHeld(task: Task): void {
               Archived ({{ repo.archivedTasks.length }})
             </button>
             <button
-              v-for="task in [...repo.humanTasks, ...repo.heldTasks, ...repo.archivedTasks]"
+              v-for="task in humanExpanded ? repo.humanTasks : []"
+              :key="task.id"
+              type="button"
+              class="mobile-parked-task"
+              @click="ui.openTask(task)"
+            >
+              #{{ task.id }} · {{ task.title }} <span>{{ task.status }}</span>
+            </button>
+            <button
+              v-for="task in heldExpanded ? repo.heldTasks : []"
+              :key="task.id"
+              type="button"
+              class="mobile-parked-task"
+              @click="ui.openTask(task)"
+            >
+              #{{ task.id }} · {{ task.title }} <span>{{ task.status }}</span>
+            </button>
+            <button
+              v-for="task in archivedExpanded ? repo.archivedTasks : []"
               :key="task.id"
               type="button"
               class="mobile-parked-task"
@@ -1583,6 +1603,22 @@ function openHeld(task: Task): void {
   visibility: hidden;
   pointer-events: none;
 }
+.mobile-parked-slide {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+.mobile-parked-slide::-webkit-scrollbar {
+  display: none;
+}
+.mobile-parked-slide .mobile-parked-lists {
+  margin: 0;
+  max-width: none;
+  min-height: 100%;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
 .mobile-board-slide :deep(.board-col) {
   width: 100%;
   height: 100%;
@@ -1641,7 +1677,9 @@ function openHeld(task: Task): void {
   color: var(--txt-faint);
 }
 .mobile-filter-sheet :deep(.board-queue-search) {
+  flex: none;
   width: 100%;
+  min-width: 0;
   max-width: none;
 }
 .mobile-filter-sheet :deep(.filter-bar) {

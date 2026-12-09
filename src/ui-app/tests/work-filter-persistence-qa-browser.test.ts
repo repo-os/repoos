@@ -498,6 +498,36 @@ describe("Work queue filters on the phone queue (375 px)", () => {
   });
 });
 
+describe("phone Work parked groups", () => {
+  it("expands Human and Held groups independently in the parked column", async () => {
+    stubViewport(390);
+    const human = task("0101", { assignee: "human", assignedTo: "human" });
+    const held = task("0102", { isHeld: true });
+    const repo = useRepoStore();
+    repo.tasks = [human, held];
+    const wrapper = mount(WorkView, { global: { stubs: workViewStubs() } });
+    mounted.push(wrapper);
+    await flushPromises();
+
+    const parked = wrapper.get(".mobile-parked-lists");
+    expect(parked.findAll(".mobile-parked-task")).toHaveLength(0);
+    const humanToggle = parked.get(".human-toggle");
+    await humanToggle.trigger("click");
+    expect(humanToggle.attributes("aria-expanded")).toBe("true");
+    expect(parked.findAll(".mobile-parked-task").map((card) => card.text())).toEqual([
+      expect.stringContaining("0101"),
+    ]);
+
+    const heldToggle = parked.get(".held-toggle");
+    await heldToggle.trigger("click");
+    expect(heldToggle.attributes("aria-expanded")).toBe("true");
+    expect(parked.findAll(".mobile-parked-task").map((card) => card.text())).toEqual([
+      expect.stringContaining("0101"),
+      expect.stringContaining("0102"),
+    ]);
+  });
+});
+
 describe("Board filter chip bar at 375 / 768 / 1280 px (WebKit, fixtures)", () => {
   let browser: Browser;
   let globalCss: string;
