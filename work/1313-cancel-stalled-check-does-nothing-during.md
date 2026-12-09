@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 671946
-last_close_out_gate_at: "2026-12-09T08:44:32.009Z"
 id: "1313"
 title: Cancel stalled check does nothing during close-out
 type: bug
-status: review
+status: done
 priority: p2
 area: server
+merged_commit: 796774704a1c132cb589ac27436d0ffb0cb6e630
 assigned_to: ai
 created_by: t@t
 branch: feat/cancel-stalled-check-does-nothing-during
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
 updated_at: "2026-12-09T08:44:32Z"
+last_close_out_gate_ms: 671946
+last_close_out_gate_at: "2026-12-09T08:44:32.009Z"
 review_passes: 4
 review_rounds: 2
 ---
