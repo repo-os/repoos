@@ -473,7 +473,7 @@ describe("handoff capture plans a command target (#0761)", () => {
     });
   });
 
-  it("skips with an actionable reason when the diff matches no capture target", async () => {
+  it("reports a native UI-only diff with no matching capture target as missing evidence", async () => {
     const { planAutoCapture } = await import("../../server/shot-capture.js");
     const { root, taskId } = fixture();
     const config = loadConfig(root);
@@ -495,7 +495,8 @@ describe("handoff capture plans a command target (#0761)", () => {
     const plan = await planAutoCapture(config, task);
     expect("reason" in plan).toBe(true);
     if (!("reason" in plan)) return;
-    expect(plan.reason).toMatch(/touches no capture target/i);
+    expect(plan.reason).toMatch(/visible change, no screenshots/i);
+    expect(plan.reason).toMatch(/configure a target or record a manual visual check/i);
   });
 });
 

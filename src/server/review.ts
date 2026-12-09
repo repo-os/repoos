@@ -520,6 +520,22 @@ function uiVerificationEvidenceSection(
       "  section shows a failure.",
     ];
   }
+  if (mode === "missing") {
+    return [
+      "## UI verification evidence",
+      "",
+      "This diff appears to change user-visible UI, but handoff recorded no screenshots:",
+      "`visible change, no screenshots`. Treat this as an evidence gap, not as a successful",
+      "visual check. Do NOT write `good to go` unless the task or engineer transcript records",
+      "a concrete manual visual check for the changed screen (device or simulator, screen",
+      "visited, and observed result). If neither screenshots nor that manual-check record",
+      "exists, request the evidence under `needs some work`. Keep the finding advisory: you",
+      "do not approve or change task status.",
+      "",
+      "A project can add a `[[shot.targets]]` command and path globs in repoos.toml to capture",
+      "non-web UI. Missing capture tooling does not make this diff a no-UI change.",
+    ];
+  }
   if (mode === "none") {
     return [
       "## UI verification evidence",

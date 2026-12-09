@@ -366,8 +366,11 @@ export async function planAutoCapture(
     if (targets.length === 0) {
       const previousPlan = refreshExistingPlan();
       if (previousPlan) return previousPlan;
+      const visibleChange = isLikelyVisibleUiChange(task, context.changedPaths);
       return {
-        reason: `the diff (${context.changedPaths.length} changed paths) touches no capture target's globs — no UI change to capture`,
+        reason: visibleChange
+          ? `visible change, no screenshots — the diff (${context.changedPaths.length} changed paths) matches no capture target; configure a target or record a manual visual check`
+          : `the diff (${context.changedPaths.length} changed paths) touches no capture target's globs — no UI change to capture`,
       };
     }
   }
@@ -413,6 +416,18 @@ export async function planAutoCapture(
     };
   }
   return { entries: built.entries, errors, blockingErrors, skips, collapsed: built.collapsed };
+}
+
+/** Conservative path/spec signal for UI work that has no configured capture target. */
+export function isLikelyVisibleUiChange(task: Task, changedPaths: string[]): boolean {
+  const uiSpec =
+    /\b(ui|screen|page|view|visual|interface|layout|component|dialog|navigation|android|ios|mobile|native app)\b/i;
+  if (uiSpec.test(`${task.title}\n${task.body}`)) return true;
+  return changedPaths.some((path) =>
+    /(?:^|\/)(?:ui|views?|screens?|components?|layouts?|presentation|composables?)(?:\/|$)|\.(?:kt|kts|swift|xib|storyboard|dart|axaml|xaml|resx|xml)$/i.test(
+      path,
+    ),
+  );
 }
 
 /**

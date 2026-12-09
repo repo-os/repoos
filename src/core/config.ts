@@ -4616,11 +4616,9 @@ export function getConfigSchema(): ConfigFieldMeta[] {
         'Native app targets use [[preview.targets]] with kind = native, platform, areas, build_command and launch_command; optional stop, cwd, env, requires, timeout_ms, device and launch_mode ("foreground" or "handoff") are configured in repoos.toml.',
     },
     {
-      // Command-based capture targets (#0761). Deliberately raw-TOML-only, like
-      // `[[preview.targets]]`: a capture target is a command + globs + optional
-      // binary, and a plain Settings row cannot express the table. The schema
-      // entry exists so the search overlay and the "does this key have a UI
-      // row?" resolver can find it and point the user at the toml tab.
+      // Command-based capture targets (#0761). The Settings row links users to
+      // the TOML editor because repeatable command + glob tables cannot be
+      // represented as a scalar form field.
       key: "shot.targets",
       label: "Capture targets",
       type: "array",
@@ -4630,8 +4628,9 @@ export function getConfigSchema(): ConfigFieldMeta[] {
       description:
         "How RepoOS captures evidence images for a non-web app (native macOS, iOS/Android, desktop) " +
         "by running a command that renders image files — the counterpart of [[preview.targets]] for " +
-        "a repo with no dev server. Declared in repoos.toml as [[shot.targets]] tables (name, areas, " +
-        "paths, command, outputGlob, requires, timeoutMs); edit them there. Web preview targets keep working unchanged.",
+        "a repo with no dev server. Configure repeatable [[shot.targets]] tables in repoos.toml " +
+        "(name, areas, paths, command, outputGlob, requires, timeoutMs); edit these tables in " +
+        "the repoos.toml tab in Settings. Web preview targets keep working unchanged.",
     },
     {
       key: "shot.maxAutoShots",

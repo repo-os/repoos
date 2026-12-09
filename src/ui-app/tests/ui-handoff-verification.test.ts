@@ -1574,6 +1574,20 @@ describe("command-target capture evidence (#0765)", () => {
     const noneTask = { ...task, id: "0765none", body: "## Problem\n\nprose only" } as Task;
     expect(await taskUiVerificationMode(config, noneTask)).toBe("none");
   });
+
+  it("treats only the no-target visible-change reason as missing evidence", async () => {
+    const { config, task } = commandRepo();
+    vi.spyOn(shotCapture, "planAutoCapture")
+      .mockResolvedValueOnce({
+        reason: "visible change, no screenshots — no capture target matched",
+      })
+      .mockResolvedValueOnce({
+        reason: "1 shot already captured — an engineer-made capture pre-empts the automatic one",
+      });
+
+    expect(await taskUiVerificationMode(config, task)).toBe("missing");
+    expect(await taskUiVerificationMode(config, task)).toBe("none");
+  });
 });
 
 describe("docs shot skip copy and help link (#0819)", () => {
