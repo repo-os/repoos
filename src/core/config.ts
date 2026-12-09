@@ -4629,8 +4629,8 @@ export function getConfigSchema(): ConfigFieldMeta[] {
         "How RepoOS captures evidence images for a non-web app (native macOS, iOS/Android, desktop) " +
         "by running a command that renders image files — the counterpart of [[preview.targets]] for " +
         "a repo with no dev server. Configure repeatable [[shot.targets]] tables in repoos.toml " +
-        "(name, areas, paths, command, outputGlob, requires, timeoutMs); this Settings row opens " +
-        "that configuration. Web preview targets keep working unchanged.",
+        "(name, areas, paths, command, outputGlob, requires, timeoutMs); edit these tables in " +
+        "the repoos.toml tab in Settings. Web preview targets keep working unchanged.",
     },
     {
       key: "shot.maxAutoShots",
