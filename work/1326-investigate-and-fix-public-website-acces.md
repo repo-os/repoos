@@ -2,16 +2,16 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: ready
+status: active
 priority: p1
 area: landing
 assigned_to: ai
 created_by: hello@repoos.org
-branch: ""
+branch: feat/landing-page-must-be-readable-without-ja
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T18:32:20Z"
+updated_at: "2026-12-09T18:32:26Z"
 ---
 ## Problem
 
@@ -161,3 +161,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T18:32:11Z · review_cli_override
 - 2026-12-09T18:32:15Z · review_model_override
 - 2026-12-09T18:32:20Z · status inbox→ready
+- 2026-12-09T18:32:26Z · status ready→active, branch
