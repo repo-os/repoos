@@ -98,3 +98,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T21:15:59Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Running targeted verification first, then attempting the full scoped check in the background to avoid slot-queue timeouts. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
 - 2026-12-09T21:16:00Z · message_delivered: 1 message(s)
 - 2026-12-09T21:17:21Z · message_queued at 2026-12-09T21:17:21.147Z
+- 2026-12-09T21:17:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
