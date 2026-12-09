@@ -59,3 +59,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-09T06:26:52Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T06:28:53Z · status active→review
 - 2026-12-09T06:28:54Z · message_queued at 2026-12-09T06:28:54.030Z
+- 2026-12-09T06:28:54Z · note: shots: skipped — the diff (8 changed paths) touches no capture target's globs — no UI change to capture
