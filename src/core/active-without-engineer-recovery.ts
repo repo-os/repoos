@@ -12,7 +12,7 @@ export const DEFAULT_ACTIVE_WITHOUT_ENGINEER_RECOVER_MS = 10 * 60 * 1000;
 export const MIN_ACTIVE_WITHOUT_ENGINEER_RECOVER_MS = 60_000;
 
 export interface ActiveWithoutEngineerPlanInput {
-  task: Pick<Task, "status" | "isArchived" | "assignee" | "assignedTo">;
+  task: Pick<Task, "status" | "isArchived" | "assignee" | "assignedTo" | "needsInput">;
   now: number;
   windowMs: number;
   running: boolean;
@@ -50,6 +50,7 @@ export function planActiveWithoutEngineerRecovery(
   if (input.task.status !== "active" || input.task.isArchived) {
     return { action: "skip", reason: "not active" };
   }
+  if (input.task.needsInput) return { action: "skip", reason: "waiting for human input" };
   if (input.humanAssigned) return { action: "skip", reason: "human-assigned" };
   if (input.held) return { action: "skip", reason: "held" };
   if (input.closingOut) return { action: "skip", reason: "closing out" };

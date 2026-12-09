@@ -92,7 +92,26 @@ function coerceScalar(raw: string): unknown {
 function parseInlineList(raw: string): unknown[] {
   const inner = raw.trim().slice(1, -1).trim();
   if (inner === "") return [];
-  return inner.split(",").map((s) => coerceScalar(s));
+  const items: string[] = [];
+  let start = 0;
+  let quote: "'" | '"' | null = null;
+  let escaped = false;
+  for (let i = 0; i < inner.length; i++) {
+    const char = inner[i]!;
+    if (quote === '"' && char === "\\" && !escaped) {
+      escaped = true;
+      continue;
+    }
+    if (quote && char === quote && !escaped) quote = null;
+    else if (!quote && (char === '"' || char === "'")) quote = char;
+    else if (!quote && char === ",") {
+      items.push(inner.slice(start, i));
+      start = i + 1;
+    }
+    escaped = false;
+  }
+  items.push(inner.slice(start));
+  return items.map((s) => coerceScalar(s));
 }
 
 interface FrontmatterScan {
