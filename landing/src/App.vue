@@ -177,7 +177,7 @@ const builtProjects = [
   {
     name: "divot",
     description: "An open-source Mac status bar designed around the camera notch.",
-    url: "https://github.com/divotbar/divot",
+    url: "https://divotbar.app",
   },
   {
     name: "Tiao",
@@ -199,6 +199,12 @@ const builtProjects = [
   {
     name: "JaiNotes",
     description: "A native, local-first notes app that works offline.",
+    url: "https://jainotes.jachowski.fyi",
+  },
+  {
+    name: "WifiPic",
+    description: "An Android app: photograph a Wi-Fi sign, check the details, and connect.",
+    url: "https://wifipic.jachowski.fyi",
   },
 ];
 

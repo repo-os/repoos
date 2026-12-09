@@ -114,6 +114,43 @@ describe("For Clients landing page", () => {
     expect(wrapper.get("h1").text()).toContain("operating system");
     expect(wrapper.find('.nav-link[href*="/for-clients"]').exists()).toBe(true);
   });
+  it("lists the six built projects with their landing page links", async () => {
+    wrapper = mount(LandingApp);
+    await flushPromises();
+    const cards = wrapper.findAll("#built-with-repoos article");
+    expect(cards.map((card) => card.get("h3").text())).toEqual([
+      "divot",
+      "Tiao",
+      "Neung",
+      "Laisen",
+      "JaiNotes",
+      "WifiPic",
+    ]);
+    expect(cards.map((card) => card.get("p").text())).toEqual([
+      "An open-source Mac status bar designed around the camera notch.",
+      "An Android app for frequent travellers: currencies, time zones, sunrise and local info when you land.",
+      "One person, one button: a tiny, private Android app for calling the person you call most.",
+      "A Thai-first Android app for preparing, signing and tracking business documents.",
+      "A native, local-first notes app that works offline.",
+      "An Android app: photograph a Wi-Fi sign, check the details, and connect.",
+    ]);
+    expect(cards.map((card) => card.get("a").attributes("href"))).toEqual([
+      "https://divotbar.app",
+      "https://tiao.jachowski.fyi",
+      "https://neung.jachowski.fyi",
+      "https://laisen.jachowski.fyi",
+      "https://jainotes.jachowski.fyi",
+      "https://wifipic.jachowski.fyi",
+    ]);
+    expect(cards.map((card) => card.get("a").text().trim())).toEqual([
+      "Visit divot →",
+      "Visit Tiao →",
+      "Visit Neung →",
+      "Visit Laisen →",
+      "Visit JaiNotes →",
+      "Visit WifiPic →",
+    ]);
+  });
   it("offers the Mac download and keeps Android unavailable until an APK is published", async () => {
     wrapper = mount(LandingApp);
     await flushPromises();
