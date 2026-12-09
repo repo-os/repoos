@@ -114,6 +114,7 @@ export default defineConfig({
             link: "/getting-started#starting-a-new-project-as-an-agent",
           },
           { text: "Concepts", link: "/concepts" },
+          { text: "Built with RepoOS", link: "/built-with-repoos" },
           { text: "Adding RepoOS to an existing repo", link: "/existing-repo" },
         ],
       },

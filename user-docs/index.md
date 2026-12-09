@@ -85,3 +85,5 @@ straight to the [CLI reference](/cli).
 
 New to RepoOS vocabulary? See the [glossary](/glossary) for task statuses,
 review verdicts and common shorthand.
+
+See [Built with RepoOS](/built-with-repoos) for projects made with RepoOS.

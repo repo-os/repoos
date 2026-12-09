@@ -6,6 +6,7 @@ import {
   readStarterPrompt,
   renderLlmsTxt,
 } from "../../../landing/vite-plugin-llms-txt.js";
+import { builtProjects } from "../../../shared/projects.js";
 import { CURRENT_RELEASE_URL, releaseStamp } from "../../../shared/release.js";
 
 const repoRoot = process.cwd();
@@ -79,5 +80,24 @@ describe("landing homepage is readable without JavaScript", () => {
     expect(html).toContain("<p>Tasks are Markdown.</p>");
     expect(html).toContain("<ul>\n<li>one</li>\n<li>two</li>\n</ul>");
     expect(html).toContain("<pre><code>repoos init</code></pre>");
+  });
+});
+
+describe("built projects", () => {
+  it("publishes each shared project in the overview and semantic fallback", async () => {
+    const { renderAgentHtml } = await import("../../../landing/vite-plugin-llms-txt.js");
+    const overview = renderLlmsTxt();
+    const html = renderAgentHtml();
+    expect(overview.indexOf("## Built with RepoOS")).toBeLessThan(
+      overview.indexOf("## How it works"),
+    );
+    expect(builtProjects).toHaveLength(6);
+    for (const project of builtProjects) {
+      expect(overview).toContain(
+        `- [${project.name}](${project.url}) — ${project.description} (${project.platform})`,
+      );
+      expect(html).toContain(`<h3><a href="${project.url}">${project.name}</a></h3>`);
+      expect(html).toContain(project.description);
+    }
   });
 });

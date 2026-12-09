@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1205437
-last_close_out_gate_at: "2026-12-09T18:41:01.674Z"
 id: "1321"
 title: Make Built with RepoOS projects discoverable to AI agents
 type: feature
-status: review
+status: done
 priority: p2
 area: [landing, docs]
+merged_commit: 35efecfce1c8e2ef46bbe95266f2102f4502544d
 assigned_to: ai
 created_by: hello@repoos.org
 branch: feat/make-built-with-repoos-projects-discover
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
 updated_at: "2026-12-09T18:41:01Z"
+last_close_out_gate_ms: 1205437
+last_close_out_gate_at: "2026-12-09T18:41:01.674Z"
 review_passes: 1
 ---
 ## Problem
