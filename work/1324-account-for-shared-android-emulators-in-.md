@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
@@ -48,3 +49,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T18:33:03Z · status inbox→ready
 - 2026-12-09T18:33:06Z · status ready→active, branch
 - 2026-12-09T18:33:57Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I inspected the task, the host-wide slot implementation, and bee’s `~/bin/emu` wrapper. I did not complete the implementation or run the required check, so the task remains active and is not ready for handoff. The key design constraint is … · stderr: Reading additional input from stdin...
+
