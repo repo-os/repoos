@@ -3,9 +3,6 @@ id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -13,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T16:41:09Z"
+updated_at: "2026-12-09T16:41:10Z"
 ---
 Assess how a running shared Android emulator can count toward the host-wide heavy-job budget across RepoOS projects without double-counting or deadlocking emulator-backed checks. Define lifecycle, discovery, stale-holder recovery, and tests; preserve the existing pressureGuard verdict and thresholds unless separately justified. See docs/memory-pressure-guard.md and user-docs/shared-android-host.md.
 
@@ -40,3 +37,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T16:40:53Z · body: Problem (added)
 - 2026-12-09T16:41:01Z · body: Acceptance criteria (added)
 - 2026-12-09T16:41:09Z · body: Notes for AI (added)
+- 2026-12-09T16:41:10Z · needs_input
