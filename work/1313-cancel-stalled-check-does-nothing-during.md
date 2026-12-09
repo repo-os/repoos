@@ -12,7 +12,7 @@ branch: feat/cancel-stalled-check-does-nothing-during
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T08:44:32Z"
+updated_at: "2026-12-09T08:45:39Z"
 last_close_out_gate_ms: 671946
 last_close_out_gate_at: "2026-12-09T08:44:32.009Z"
 review_passes: 4
@@ -87,4 +87,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T08:05:28Z · note: review pass 4: good to go
 - 2026-12-09T08:05:28Z · needs_input
 - 2026-12-09T08:44:32Z · close-out gate completed in 672s
-
+- 2026-12-09T08:45:39Z · status done→done, release:success
