@@ -131,9 +131,20 @@ const bottomSpace = computed(
 function observeCards() {
   if (!cardObserver || !bodyEl.value) return;
   cardObserver.disconnect();
-  bodyEl.value
-    .querySelectorAll<HTMLElement>("[data-virtual-task]")
-    .forEach((el) => cardObserver!.observe(el));
+  let changed = false;
+  bodyEl.value.querySelectorAll<HTMLElement>("[data-virtual-task]").forEach((el) => {
+    // ResizeObserver reports asynchronously. Seed the height cache now so a
+    // first report arriving after a scroll cannot replace an estimate above
+    // the current window and shift cards that are still mounted.
+    const id = el.dataset.virtualTask;
+    const height = el.getBoundingClientRect().height;
+    if (id && height > 0 && !heights.has(id)) {
+      heights.set(id, height);
+      changed = true;
+    }
+    cardObserver!.observe(el);
+  });
+  if (changed) heightVersion.value++;
 }
 function onScroll() {
   scrollTop.value = bodyEl.value?.scrollTop ?? 0;
@@ -160,7 +171,12 @@ onMounted(() => {
       for (const entry of entries) {
         const id = (entry.target as HTMLElement).dataset.virtualTask;
         const height = entry.contentRect.height;
-        if (id && height > 0 && heights.get(id) !== height) {
+        // Each card enters the window with an estimate, then gets one measured
+        // height. Replacing that measurement on later observer notifications
+        // changes every following offset, which can move cards that remain in
+        // the window while scrolling (notably on narrow phone layouts where
+        // fractional line wrapping can settle across frames).
+        if (id && height > 0 && !heights.has(id)) {
           heights.set(id, height);
           changed = true;
         }
