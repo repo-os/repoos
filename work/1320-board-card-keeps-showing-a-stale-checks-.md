@@ -65,3 +65,4 @@ Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at ho
 - 2026-12-09T12:11:52Z · body
 - 2026-12-09T12:17:14Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T12:23:26Z · note: ui verification failed: ui verification failed (1 issue(s)): [missing-target] Stale handoff progress hidden on task card (target "default"): state "card:handoffStaleActive" did not render on target "default" — the page at /work did not apply the fixture (is this the app target?) (http://127.0.0.1:42409/work?shotState=card%3AhandoffStaleActive)
+- 2026-12-09T12:23:26Z · message_queued at 2026-12-09T12:23:26.875Z
