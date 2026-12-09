@@ -11,7 +11,7 @@ branch: feat/cancel-stalled-check-does-nothing-during
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T05:21:39Z"
+updated_at: "2026-12-09T05:24:44Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -48,3 +48,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T04:30:03Z · status review→active
 - 2026-12-09T05:21:37Z · message_queued at 2026-12-09T05:21:37.842Z
 - 2026-12-09T05:21:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-09T05:24:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
