@@ -2,7 +2,7 @@
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
-status: active
+status: review
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T23:25:31Z"
+updated_at: "2026-12-09T23:25:32Z"
 review_rounds: 2
 review_passes: 2
 handoff_signal_retry_count: 2
@@ -138,3 +138,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T23:22:25Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-09T23:25:31Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-09T23:25:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: no assistant message · stderr: (empty)
+- 2026-12-09T23:25:32Z · status active→review
