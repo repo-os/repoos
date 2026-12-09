@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-09T23:17:34.146Z: repoos check failed: user-docs-build — Error: ENOENT: no such file or directory, open '/Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/user-docs/.vitepress/dist/agent-skill.md'"
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
@@ -180,3 +182,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T22:57:24Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T23:17:30Z · message_queued at 2026-12-09T23:17:30.835Z
 - 2026-12-09T23:17:33Z · message_delivered: 1 message(s)
+
