@@ -11,7 +11,7 @@ branch: feat/failed-close-out-state-is-confusing-stra
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T17:20:29Z"
+updated_at: "2026-12-09T17:27:19Z"
 ---
 ## Problem
 
@@ -75,3 +75,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T16:53:02Z · status ready→active, branch
 - 2026-12-09T16:56:52Z · body
 - 2026-12-09T17:20:29Z · body
+- 2026-12-09T17:27:19Z · CTO nudge: held — handoff gate is running
