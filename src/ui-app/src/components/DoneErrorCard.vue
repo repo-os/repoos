@@ -382,14 +382,17 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
 
     <div
       v-if="mode === 'card' && !stale && (mainChangedSinceFailure || canRetry)"
-      class="flex flex-col gap-2 px-3 pb-3"
+      class="flex gap-2 px-3 pb-3"
     >
-      <p v-if="mainChangedSinceFailure" class="done-error-hint">
-        main changed since this failed — retry may pass.
-      </p>
-      <p v-if="canRetry && !collapsed" class="done-error-hint">
-        Fix sends an engineer to change the branch; Retry re-runs the gate.
-      </p>
+      <span class="size-3.5 shrink-0" aria-hidden="true"></span>
+      <div class="flex flex-col gap-2">
+        <p v-if="mainChangedSinceFailure" class="done-error-hint">
+          main changed since this failed — retry may pass.
+        </p>
+        <p v-if="canRetry && !collapsed" class="done-error-hint">
+          Fix sends an engineer to change the branch; Retry re-runs the gate.
+        </p>
+      </div>
     </div>
     <div
       v-if="!collapsed && (taskId || (canRetry && !stale))"
