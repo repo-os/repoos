@@ -168,3 +168,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T22:32:11Z · body
 - 2026-12-09T22:32:38Z · body
 - 2026-12-09T22:47:24Z · message_queued at 2026-12-09T22:47:24.055Z
+- 2026-12-09T22:47:24Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
