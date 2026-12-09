@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T21:30:47Z"
+updated_at: "2026-12-09T21:30:48Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 9
@@ -129,3 +129,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T21:30:33Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Running verification in smaller steps, then requesting handoff. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
 - 2026-12-09T21:30:47Z · orphaned run process stopped · pid 78829 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 18m
 - 2026-12-09T21:30:47Z · orphaned run process stopped · pid 83071 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 13m
+- 2026-12-09T21:30:48Z · orphaned run process stopped · pid 96011 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 2m
