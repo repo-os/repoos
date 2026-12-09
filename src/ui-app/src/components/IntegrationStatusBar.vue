@@ -1230,8 +1230,9 @@ async function fileSetupTask(): Promise<void> {
   }
 
   .ibar-wrap {
-    /* Float over the content; mobile pages use the full available width. */
-    right: 12px;
+    /* Keep the active pipeline card clear of Work's fixed phone add button. */
+    right: 82px;
+    max-width: calc(100vw - 100px);
     bottom: calc(74px + var(--safe-bot));
     z-index: 60;
   }
