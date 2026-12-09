@@ -2,7 +2,7 @@
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
-status: review
+status: active
 priority: p2
 area: web
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T18:30:37Z"
+updated_at: "2026-12-09T18:32:12Z"
 review_passes: 1
 ---
 ## Problem
@@ -93,3 +93,5 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T18:28:38Z · note: review pass 1: good to go
 - 2026-12-09T18:30:36Z · review_cli_override, review_model_override
 - 2026-12-09T18:30:37Z · review_model_override
+- 2026-12-09T18:32:12Z · status review→active
+- 2026-12-09T18:32:12Z · note: follow-up message — moved from review to active so work can be committed and re-handoffed
