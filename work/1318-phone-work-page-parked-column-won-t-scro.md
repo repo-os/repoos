@@ -8,6 +8,8 @@ area: [mobile, web]
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
 updated_at: "2026-12-09T07:39:42Z"
 ---
@@ -63,3 +65,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T07:39:40Z · body: Acceptance criteria (added)
 - 2026-12-09T07:39:41Z · body: Notes for AI (added)
 - 2026-12-09T07:39:42Z · needs_input
+- 2026-12-09T07:39:42Z · cli_override, model_override
