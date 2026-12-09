@@ -11,7 +11,7 @@ branch: feat/failed-close-out-state-is-confusing-stra
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T16:53:02Z"
+updated_at: "2026-12-09T16:56:52Z"
 ---
 ## Problem
 
@@ -41,6 +41,26 @@ Seen on #1312 (2026-12-10), which was reviewed "good to go" and ready to merge, 
 
 Reproduce with a review-state task whose last close-out failed. The failed state comes from the close-out failure record, not from `repoos landable`. No other new UI beyond what is described.
 
+## Shots
+```json
+[
+{
+  "label": "Landable close-out failure offers retry",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-task-id=\"9999\"] .tc-done-error",
+  "state": "card:closeOutFailedLandable"
+},
+{
+  "label": "Drawer shows close-out failure and retry",
+  "target": "default",
+  "route": "/work?task=9999",
+  "highlight": ".drawer-done-error",
+  "state": "card:closeOutFailedLandable"
+}
+]
+```
+
 ## Screenshots
 
 ![Task drawer for #1312: yellow 'Last successful close-out gate: 19 min' pill beside Stop work pushes Move to done onto its own row; HANDOFF FAILED badge shown on a task that is ready to merge](/api/tasks/1325/attachments/att_833a03b6-90ea-437b-ae19-98e32d6655ed.png)
@@ -53,3 +73,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T16:52:50Z · cli_override, model_override
 - 2026-12-09T16:52:57Z · status inbox→ready
 - 2026-12-09T16:53:02Z · status ready→active, branch
+- 2026-12-09T16:56:52Z · body
