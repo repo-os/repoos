@@ -79,3 +79,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T07:39:56Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-09T07:53:24Z · message_queued at 2026-12-09T07:53:24.988Z
 - 2026-12-09T07:53:25Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1313.md
+- 2026-12-09T07:53:25Z · message_delivered: 2 message(s)
