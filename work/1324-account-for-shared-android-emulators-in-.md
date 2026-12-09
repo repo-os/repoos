@@ -3,9 +3,6 @@ id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-09T19:42:40.667167Z ERROR codex_core::session: failed to record rollout items: thread 01a25c14-c658-7e31-9eb2-49f1f78b549f not found)"
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -17,7 +14,7 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T19:42:41Z"
+updated_at: "2026-12-09T19:42:45Z"
 handoff_signal_retry_count: 2
 dev_error_count: 1
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:42:41.131Z\",\"kind\":\"dev-error\"}]"
@@ -57,3 +54,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T19:25:19Z · body
 - 2026-12-09T19:42:40Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-09T19:42:40.667167Z ERROR codex_core::session: failed to record rollout items: thread 01a25c14-c658-7e31-9eb2-49f1f78b549f not found)
 - 2026-12-09T19:42:41Z · engineer crash recovery: resuming codex + gpt-6.1-terra (1/3 crashes in 30m) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-09T19:42:40.667167Z ERROR codex_core::session: failed to record rollout items: thread 01a25c14-c658-7e31-9eb2-49f1f78b549f not found)
+- 2026-12-09T19:42:45Z · needs_input
