@@ -19,10 +19,7 @@ import {
 } from "../core/project-environments.js";
 import type { DeploymentConfig, RepoOSConfig } from "../core/types.js";
 import { deployRunnerEnabled } from "../core/deploy-targets.js";
-import {
-  buildDeployRunnerStatus,
-  type DeployRunnerStatusSnapshot,
-} from "../core/deploy-state.js";
+import { buildDeployRunnerStatus, type DeployRunnerStatusSnapshot } from "../core/deploy-state.js";
 
 export interface DeploymentRow {
   name: string;

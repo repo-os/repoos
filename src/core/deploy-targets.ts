@@ -33,9 +33,7 @@ function parseDeploySection(parsed: Record<string, unknown>): {
   const queueCap = positiveInt(parsed["deploy.queueCap"]);
   const skipRaw = parsed["deploy.skipPathPatterns"];
   const skipPathPatterns = Array.isArray(skipRaw)
-    ? skipRaw
-        .map((item) => (typeof item === "string" ? item.trim() : ""))
-        .filter(Boolean)
+    ? skipRaw.map((item) => (typeof item === "string" ? item.trim() : "")).filter(Boolean)
     : undefined;
 
   const hasDeployKeys =
@@ -110,7 +108,7 @@ export function parseDeployTargets(parsed: Record<string, unknown>): {
       continue;
     }
     const type = typeRaw as DeployTargetType;
-  const target: DeployTargetConfig = { name, type };
+    const target: DeployTargetConfig = { name, type };
     const stringField = (key: keyof DeployTargetConfig, label: string): void => {
       const value = row[label];
       if (typeof value === "string" && value.trim()) {

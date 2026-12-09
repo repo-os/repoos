@@ -394,16 +394,20 @@ onBeforeUnmount(() => {
       <template v-if="status">
         <div v-if="!status.enabled" class="dep-panel dep-empty">
           Deployments aren't configured for this repository. Add
-          <code>[[deployments]]</code> rows and/or enable the
-          <code>[deploy]</code> runner in <a href="/settings?tab=toml">repoos.toml</a>.
+          <code>[[deployments]]</code> rows and/or enable the <code>[deploy]</code> runner in
+          <a href="/settings?tab=toml">repoos.toml</a>.
         </div>
 
         <template v-else>
-          <section v-if="status.runner?.enabled" class="dep-panel dep-runner" aria-label="Auto deploy">
+          <section
+            v-if="status.runner?.enabled"
+            class="dep-panel dep-runner"
+            aria-label="Auto deploy"
+          >
             <h2 class="dep-runner-title">Auto deploy</h2>
             <p class="dep-runner-sub">
-              Built-in runner targets (phone, dev channel, site). Status reflects the last successful
-              marker per target, not a provider build log.
+              Built-in runner targets (phone, dev channel, site). Status reflects the last
+              successful marker per target, not a provider build log.
             </p>
             <p v-if="status.runner.waitingForLockSeconds" class="dep-runner-wait" role="status">
               Waiting for deploy lock — {{ status.runner.waitingForLockSeconds }}s
@@ -419,10 +423,14 @@ onBeforeUnmount(() => {
                 :key="target.name"
                 class="dep-runner-row"
               >
-                <span>{{ target.name }} <small>({{ target.type }})</small></span>
+                <span
+                  >{{ target.name }} <small>({{ target.type }})</small></span
+                >
                 <span>{{ target.state }}</span>
                 <span>
-                  <code v-if="target.lastSuccessCommit">{{ target.lastSuccessCommit.slice(0, 7) }}</code>
+                  <code v-if="target.lastSuccessCommit">{{
+                    target.lastSuccessCommit.slice(0, 7)
+                  }}</code>
                   <span v-else>—</span>
                 </span>
               </div>

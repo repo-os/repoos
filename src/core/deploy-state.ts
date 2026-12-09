@@ -49,7 +49,9 @@ export async function writeDeployRuntimeStatus(
   await writeFile(join(stateDir, STATUS_FILE), JSON.stringify(status), "utf8");
 }
 
-export async function readDeployRuntimeStatus(stateDir: string): Promise<DeployRuntimeStatus | null> {
+export async function readDeployRuntimeStatus(
+  stateDir: string,
+): Promise<DeployRuntimeStatus | null> {
   try {
     const value: unknown = JSON.parse(await readFile(join(stateDir, STATUS_FILE), "utf8"));
     if (!value || typeof value !== "object") return null;

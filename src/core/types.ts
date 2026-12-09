@@ -881,11 +881,7 @@ export interface DeploymentConfig {
 }
 
 /** Built-in executable deploy target kinds (#1322). */
-export type DeployTargetType =
-  | "android-phone"
-  | "dev-channel"
-  | "cloudflare-site"
-  | "app-download";
+export type DeployTargetType = "android-phone" | "dev-channel" | "cloudflare-site" | "app-download";
 
 /** Shared auto-deploy runner configuration from `[deploy]` in repoos.toml. */
 export interface DeployRunnerConfig {

@@ -176,7 +176,8 @@ export async function runDeploy(options: RunDeployOptions): Promise<RunDeployRes
     let built = !needsBuild;
     const apkPath = join(paths.worktree, paths.apkRel);
     if (needsBuild) {
-      if (!cfg.buildCommand) throw new Error("buildCommand is required when a target needs a new build");
+      if (!cfg.buildCommand)
+        throw new Error("buildCommand is required when a target needs a new build");
       await log("building artifact once for all targets");
       const build = await runShellCommand(cfg.buildCommand, paths.worktree);
       if (build.code !== 0) throw new Error(redactDeployText(build.output, []));
@@ -298,14 +299,15 @@ async function markTarget(
   commit: string | null,
   message: string,
 ): Promise<void> {
-  const current =
-    (await import("./deploy-state.js").then((m) => m.readDeployRuntimeStatus(stateDir))) ?? {
-      phase: "running" as const,
-      waitingForLockSeconds: null,
-      commit,
-      targetStates: {},
-      messages: {},
-    };
+  const current = (await import("./deploy-state.js").then((m) =>
+    m.readDeployRuntimeStatus(stateDir),
+  )) ?? {
+    phase: "running" as const,
+    waitingForLockSeconds: null,
+    commit,
+    targetStates: {},
+    messages: {},
+  };
   await writeDeployRuntimeStatus(stateDir, {
     ...current,
     phase: "running",
@@ -317,7 +319,11 @@ async function markTarget(
 
 async function targetSecrets(repoRoot: string, target: DeployTargetConfig): Promise<string[]> {
   if (target.type !== "dev-channel") return [];
-  const token = await readDeployToken({ repoRoot, tokenEnv: target.tokenEnv, tokenFile: target.tokenFile });
+  const token = await readDeployToken({
+    repoRoot,
+    tokenEnv: target.tokenEnv,
+    tokenFile: target.tokenFile,
+  });
   return collectDeploySecrets(token ?? undefined);
 }
 
@@ -338,8 +344,7 @@ async function runOneTarget(options: {
       activity: target.activity!,
       addressFile,
       defaultIp: target.defaultIp?.trim() || "127.0.0.1",
-      scan: (ip) =>
-        scanDeployPorts(ip, target.scanFrom ?? 30_000, target.scanTo ?? 49_999),
+      scan: (ip) => scanDeployPorts(ip, target.scanFrom ?? 30_000, target.scanTo ?? 49_999),
       adb: async (args) => {
         const res = await runShellCommand(
           `adb ${args.map((a) => `'${a.replace(/'/g, `'\\''`)}'`).join(" ")}`,

@@ -30,15 +30,23 @@ export async function cmdDeploy(args: string[]): Promise<number> {
   const target = args.find((a) => !a.startsWith("-"));
   const config = loadConfig();
   if (!deployRunnerEnabled(config.deploy)) {
-    console.error(c.red("Deploy runner is not enabled — set [deploy] enabled = true and add [[deploy.targets]]"));
+    console.error(
+      c.red(
+        "Deploy runner is not enabled — set [deploy] enabled = true and add [[deploy.targets]]",
+      ),
+    );
     return 1;
   }
   if (background) {
-    const child = spawn(process.execPath, [process.argv[1], "deploy", ...(target ? [target] : [])], {
-      detached: true,
-      stdio: "ignore",
-      cwd: config.root,
-    });
+    const child = spawn(
+      process.execPath,
+      [process.argv[1], "deploy", ...(target ? [target] : [])],
+      {
+        detached: true,
+        stdio: "ignore",
+        cwd: config.root,
+      },
+    );
     child.unref();
     return 0;
   }

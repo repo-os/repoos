@@ -29,10 +29,7 @@ async function restorePublicCache(stageDir: string, cacheDir: string): Promise<v
 }
 
 export async function publishDevChannel(options: DevChannelPublishOptions): Promise<void> {
-  const stageDir = join(
-    options.worktree,
-    options.target.stageDir?.trim() || "build/site-stage",
-  );
+  const stageDir = join(options.worktree, options.target.stageDir?.trim() || "build/site-stage");
   const devDir = join(stageDir, "dev", options.token);
   if (options.target.stageSiteCommand) {
     const staged = await options.runShell(options.target.stageSiteCommand, options.worktree);
@@ -73,7 +70,10 @@ function expandPublishPath(path: string, options: DevChannelPublishOptions): str
   return join(options.repoRoot, path);
 }
 
-export async function runShellCommand(command: string, cwd: string): Promise<{ code: number; output: string }> {
+export async function runShellCommand(
+  command: string,
+  cwd: string,
+): Promise<{ code: number; output: string }> {
   const result = await spawnDeployCommand("sh", ["-c", command], { cwd });
   return { code: result.code, output: `${result.stdout}${result.stderr}` };
 }

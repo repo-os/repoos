@@ -30,7 +30,10 @@ fi
 exit 0
 `;
 
-export async function installDeployHooks(repoRoot: string, hooksDir = "scripts/git-hooks"): Promise<string> {
+export async function installDeployHooks(
+  repoRoot: string,
+  hooksDir = "scripts/git-hooks",
+): Promise<string> {
   const dir = join(repoRoot, hooksDir);
   await mkdir(dir, { recursive: true });
   const hookPath = join(dir, "reference-transaction");
