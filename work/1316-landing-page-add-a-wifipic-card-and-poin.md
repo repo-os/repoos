@@ -11,7 +11,7 @@ branch: feat/landing-page-add-a-wifipic-card-and-poin
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
-updated_at: "2026-12-09T03:30:14Z"
+updated_at: "2026-12-09T03:30:15Z"
 ---
 ## Problem
 
@@ -34,6 +34,16 @@ Six cards filling a 3x2 grid, each with a "Visit" link to the project's own land
 
 Nick asked for these addresses on 9 Dec and is putting the sites up himself. `wifipic.jachowski.fyi`, `jainotes.jachowski.fyi` and `divotbar.app` not resolving yet is expected: do not treat it as a defect or remove the links.
 
+## Icons
+Real icons copied from each project's repo. The PNGs are attached to this task and also readable at `/private/tmp/claude-501/s/913024971110/scratchpad/icons/`: `tiao.png`, `neung.png`, `laisen.png`, `jainotes.png`, `wifipic.png`. Copy the bytes; do not re-create them.
+
+DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/icons/divotbar.svg`):
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#f4f3ec"/><path d="M9 13h7v5a4 4 0 0 0 8 0v-5h7v15H9z" fill="#183d43"/></svg>
+```
+
+
 ## Activity
 
 - 2026-12-09T03:29:02Z · created · t@t
@@ -42,3 +52,4 @@ Nick asked for these addresses on 9 Dec and is putting the sites up himself. `wi
 - 2026-12-09T03:29:09Z · status ready→active, branch
 - 2026-12-09T03:30:14Z · body: Acceptance criteria (added 3, removed 1)
 - 2026-12-09T03:30:14Z · message_queued at 2026-12-09T03:30:14.210Z
+- 2026-12-09T03:30:15Z · body: Icons (added)
