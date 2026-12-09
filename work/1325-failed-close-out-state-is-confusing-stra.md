@@ -6,6 +6,9 @@ status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
+debug_tldr: "Engineer's ChatGPT usage limit is exhausted, so each turn errors before handoff — switch the engineer agent or retry after 7:24 AM."
+debug_tldr_at: "2026-12-09T21:10:40Z"
+debug_tldr_key: "dev-error|Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: web
 assigned_to: ai
@@ -16,7 +19,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T21:10:36Z"
+updated_at: "2026-12-09T21:10:40Z"
 review_rounds: 1
 review_passes: 2
 dev_error_count: 11
