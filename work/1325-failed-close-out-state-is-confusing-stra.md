@@ -2,7 +2,10 @@
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
-status: active
+status: review
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: web
 assigned_to: ai
@@ -13,10 +16,10 @@ model_override: gpt-6.1-terra
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
-updated_at: "2026-12-09T19:52:56Z"
+updated_at: "2026-12-09T19:53:04Z"
 review_rounds: 1
 review_passes: 2
-dev_error_count: 2
+dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-09T19:42:32.218Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
@@ -129,3 +132,5 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T19:42:36Z · needs_input
 - 2026-12-09T19:42:41Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-09T19:52:56Z · watchdog: restarting engineer after 10m with no live process
+- 2026-12-09T19:53:04Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
+- 2026-12-09T19:53:04Z · status active→review
