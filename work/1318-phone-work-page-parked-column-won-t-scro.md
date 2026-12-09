@@ -3,16 +3,13 @@ id: "1318"
 title: "Phone Work page: Parked column won't scroll, filters sheet gap, banner widths, MTD chip covers +"
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: [mobile, web]
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:39:41Z"
+updated_at: "2026-12-09T07:39:42Z"
 ---
 ## Problem
 
@@ -65,3 +62,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T07:39:38Z · body: Desired UX (added)
 - 2026-12-09T07:39:40Z · body: Acceptance criteria (added)
 - 2026-12-09T07:39:41Z · body: Notes for AI (added)
+- 2026-12-09T07:39:42Z · needs_input
