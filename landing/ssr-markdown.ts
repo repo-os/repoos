@@ -1,8 +1,18 @@
 import { parse, NodeTypes, type ElementNode, type TemplateChildNode } from "@vue/compiler-dom";
 
+const SITE_ORIGIN = "https://repoos.org";
+
 /** Collapse HTML-ish inter-tag whitespace the Vue templates leave in SSR output. */
 export function collapseInlineText(text: string): string {
   return text.replace(/\s+/g, " ").trim();
+}
+
+export function resolveMarkdownHref(href: string, origin = SITE_ORIGIN): string {
+  if (!href) return href;
+  if (/^https?:\/\//i.test(href) || href.startsWith("mailto:")) return href;
+  if (href.startsWith("#")) return `${origin}/${href}`;
+  if (href.startsWith("/")) return `${origin}${href}`;
+  return `${origin}/${href}`;
 }
 
 function hasClass(node: ElementNode, token: string): boolean {
@@ -43,16 +53,63 @@ function plainText(node: ElementNode): string {
   return collapseInlineText(parts.join(" "));
 }
 
+const BLOCK_TAGS = new Set([
+  "address",
+  "article",
+  "aside",
+  "blockquote",
+  "div",
+  "dl",
+  "figure",
+  "footer",
+  "form",
+  "header",
+  "li",
+  "main",
+  "nav",
+  "ol",
+  "section",
+  "table",
+  "ul",
+]);
+
+const INLINE_CONTAINER_TAGS = new Set(["p", "span", "strong", "em", "label", "dt", "dd"]);
+
 interface VisitContext {
   inPre: boolean;
+  list: "ol" | "ul" | null;
+  listIndex: number;
+}
+
+function joinBlockParts(parts: string[]): string {
+  return parts
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 /** Turn prerendered landing HTML into agent-facing Markdown. */
-export function htmlToMarkdown(html: string): string {
+export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
   const root = parse(html);
 
   function visitChildren(nodes: TemplateChildNode[], context: VisitContext): string {
     return nodes.map((child) => visit(child, context)).join("");
+  }
+
+  function visitChildrenBlocks(nodes: TemplateChildNode[], context: VisitContext): string {
+    return joinBlockParts(nodes.map((child) => visit(child, context)));
+  }
+
+  function visitStatGroup(node: ElementNode, context: VisitContext): string {
+    const dt = findFirstTag(node, "dt");
+    const dds = node.children.filter(
+      (child): child is ElementNode =>
+        child.type === NodeTypes.ELEMENT && child.tag.toLowerCase() === "dd",
+    );
+    const label = dt ? plainText(dt) : "";
+    const values = dds.map((dd) => plainText(dd)).filter(Boolean);
+    if (!label || !values.length) return visitChildrenBlocks(node.children, context);
+    return `${label}: ${values.join(" — ")}`;
   }
 
   function visit(node: TemplateChildNode, context: VisitContext): string {
@@ -63,7 +120,7 @@ export function htmlToMarkdown(html: string): string {
     if (node.type !== NodeTypes.ELEMENT) return "";
 
     const tag = node.tag.toLowerCase();
-    if (["svg", "script", "style", "button", "input"].includes(tag)) return "";
+    if (["svg", "script", "style", "button", "input", "img"].includes(tag)) return "";
 
     if (hasClass(node, "install-box")) {
       const code = findFirstTag(node, "code");
@@ -72,7 +129,7 @@ export function htmlToMarkdown(html: string): string {
     }
 
     if (tag === "pre") {
-      const body = visitChildren(node.children, { inPre: true }).trimEnd();
+      const body = visitChildren(node.children, { ...context, inPre: true }).trimEnd();
       return body ? `\n\n\`\`\`\n${body}\n\`\`\`\n\n` : "";
     }
 
@@ -83,8 +140,6 @@ export function htmlToMarkdown(html: string): string {
 
     if (tag === "br") return " ";
 
-    const content = visitChildren(node.children, context);
-
     if (tag === "nav") {
       const links = node.children
         .filter((child): child is ElementNode => child.type === NodeTypes.ELEMENT)
@@ -93,40 +148,76 @@ export function htmlToMarkdown(html: string): string {
       return links.length ? `\n\n${links.join(" ")}\n\n` : "";
     }
 
+    if (tag === "ol") {
+      const items = node.children.filter(
+        (child): child is ElementNode =>
+          child.type === NodeTypes.ELEMENT && child.tag.toLowerCase() === "li",
+      );
+      const lines = items.map((li, index) => {
+        const body = visitChildrenBlocks(li.children, {
+          ...context,
+          list: "ol",
+          listIndex: index + 1,
+        });
+        return body ? `${index + 1}. ${body.replace(/\n\n/g, "\n   ")}` : "";
+      });
+      return lines.length ? `\n\n${lines.join("\n\n")}\n\n` : "";
+    }
+
+    if (tag === "ul") {
+      const items = node.children.filter(
+        (child): child is ElementNode =>
+          child.type === NodeTypes.ELEMENT && child.tag.toLowerCase() === "li",
+      );
+      const lines = items.map((li) => {
+        const body = visitChildrenBlocks(li.children, { ...context, list: "ul", listIndex: 0 });
+        return body ? `- ${body.replace(/\n\n/g, "\n  ")}` : "";
+      });
+      return lines.length ? `\n\n${lines.join("\n\n")}\n\n` : "";
+    }
+
+    if (tag === "li" && !context.list) {
+      const body = visitChildrenBlocks(node.children, context);
+      return body ? `\n- ${body.replace(/\n\n/g, "\n  ")}\n` : "";
+    }
+
+    if (tag === "div" && findFirstTag(node, "dt")) return visitStatGroup(node, context);
+
     if (/^h[1-6]$/.test(tag)) {
-      const heading = collapseInlineText(content);
+      const heading = collapseInlineText(visitChildren(node.children, context));
       return heading ? `\n\n${"#".repeat(Number(tag[1]))} ${heading}\n\n` : "";
     }
 
     if (tag === "a") {
-      const url = attr(node, "href");
-      const label = collapseInlineText(content);
+      const url = resolveMarkdownHref(attr(node, "href"), origin);
+      const label = collapseInlineText(visitChildren(node.children, context));
       return label && url ? `[${label}](${url})` : label;
     }
 
-    if (tag === "li") {
-      const item = collapseInlineText(content);
-      return item ? `\n- ${item}\n` : "";
-    }
-
     if (tag === "p") {
-      const block = collapseInlineText(content);
+      const block = collapseInlineText(visitChildren(node.children, context));
       return block ? `\n\n${block}\n\n` : "";
     }
 
-    if (["section", "article", "header", "footer", "div"].includes(tag)) {
-      return content;
+    if (BLOCK_TAGS.has(tag)) {
+      return visitChildrenBlocks(node.children, context);
     }
 
-    return content;
+    if (INLINE_CONTAINER_TAGS.has(tag)) {
+      return visitChildren(node.children, context);
+    }
+
+    return visitChildren(node.children, context);
   }
 
-  return (
-    root.children
-      .map((child) => visit(child, { inPre: false }))
-      .join("")
-      .replace(/[ \t]+\n/g, "\n")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim() + "\n"
-  );
+  const markdown = joinBlockParts(
+    root.children.map((child) => visit(child, { inPre: false, list: null, listIndex: 0 })),
+  )
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/\]\(([^)]+)\)\[/g, "]($1) [")
+    .replace(/\.([A-Z])/g, ".\n\n$1")
+    .trim();
+
+  return `${markdown}\n`;
 }

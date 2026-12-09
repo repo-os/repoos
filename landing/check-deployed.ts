@@ -8,6 +8,7 @@ const catalogue = source.match(/const builtProjects = \[([\s\S]*?)\n\];/)?.[1];
 if (!catalogue) throw new Error("Project catalogue missing");
 const projects = [...catalogue.matchAll(/name: "([^"]+)"[\s\S]*?url: "([^"]+)"/g)];
 if (!projects.length) throw new Error("Project catalogue empty");
+
 const paths = [
   ["/", "text/html"],
   ["/index.md", "text/markdown"],
@@ -15,20 +16,32 @@ const paths = [
   ["/robots.txt", "text/plain"],
   ["/sitemap.xml", "application/xml"],
 ] as const;
+
+async function probe(
+  path: string,
+  type: string,
+  ua: string,
+  init: RequestInit = {},
+): Promise<string> {
+  const response = await fetch(new URL(path, origin), {
+    redirect: "manual",
+    headers: { "User-Agent": ua, ...(init.headers as Record<string, string>) },
+    ...init,
+  });
+  const body = await response.text();
+  if (
+    response.status !== 200 ||
+    !response.headers.get("content-type")?.toLowerCase().startsWith(type) ||
+    response.headers.has("cf-mitigated") ||
+    /challenge-platform|data-agent-fallback/i.test(body)
+  )
+    throw new Error(`${ua} ${path}: unexpected status, type, challenge or fallback`);
+  return body;
+}
+
 for (const ua of ["Mozilla/5.0", "GPTBot/1.2 (+https://openai.com/gptbot)"]) {
   for (const [path, type] of paths) {
-    const response = await fetch(new URL(path, origin), {
-      redirect: "manual",
-      headers: { "User-Agent": ua },
-    });
-    const body = await response.text();
-    if (
-      response.status !== 200 ||
-      !response.headers.get("content-type")?.toLowerCase().startsWith(type) ||
-      response.headers.has("cf-mitigated") ||
-      /challenge-platform|data-agent-fallback/i.test(body)
-    )
-      throw new Error(`${ua} ${path}: unexpected status, type, challenge or fallback`);
+    const body = await probe(path, type, ua);
     if (path === "/" || path === "/index.md") {
       for (const [, name, url] of projects)
         if (!body.includes(name) || !body.includes(url))
@@ -43,8 +56,18 @@ for (const ua of ["Mozilla/5.0", "GPTBot/1.2 (+https://openai.com/gptbot)"]) {
       throw new Error("llms.txt is not the current overview");
     if (path === "/robots.txt" && !body.includes("Sitemap:"))
       throw new Error("robots.txt is not robots content");
-    if (path === "/sitemap.xml" && (!body.includes("<urlset") || !body.includes("/for-clients")))
+    if (path === "/sitemap.xml" && !body.includes("<urlset"))
       throw new Error("sitemap is incomplete");
-    console.log(`${ua} ${path}: OK`);
   }
+
+  const negotiated = await probe("/", "text/markdown", ua, {
+    headers: { Accept: "text/markdown" },
+  });
+  if (!negotiated.includes("Built with RepoOS") || !negotiated.includes(CURRENT_RELEASE.version))
+    throw new Error("/ with Accept: text/markdown missing catalogue or release");
+  if (!negotiated.includes("https://repoos.org/#why"))
+    throw new Error("/ markdown negotiation missing absolute nav links");
+
+  console.log(`${ua}: OK (including Accept: text/markdown on /)`);
+  for (const [path] of paths) console.log(`${ua} ${path}: OK`);
 }

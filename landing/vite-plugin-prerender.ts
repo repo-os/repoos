@@ -1,5 +1,6 @@
 import { createServer, type Plugin } from "vite";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import vue from "@vitejs/plugin-vue";
 import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
@@ -14,9 +15,14 @@ export function prerenderPlugin(): Plugin {
     name: "repoos:prerender-home",
     apply: "build",
     async buildStart() {
+      const landingRoot = fileURLToPath(new URL(".", import.meta.url));
       const server = await createServer({
         configFile: false,
+        root: landingRoot,
         plugins: [vue()],
+        resolve: {
+          alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+        },
         server: { middlewareMode: true },
         appType: "custom",
       });
@@ -80,6 +86,15 @@ export function prerenderPlugin(): Plugin {
       }
       if (!builtMarkdown.includes("```bash")) {
         throw new Error("dist/index.md is missing a fenced install command");
+      }
+      if (/tasks completed550/i.test(builtMarkdown) || /\]\([^)]+\)\[/.test(builtMarkdown)) {
+        throw new Error("dist/index.md glues adjacent blocks or links");
+      }
+      if (!builtMarkdown.includes("https://repoos.org/#why")) {
+        throw new Error("dist/index.md nav links are not absolute");
+      }
+      if (!/\n1\. .+\n   ### /s.test(builtMarkdown)) {
+        throw new Error("dist/index.md workflow steps are not structured");
       }
     },
   };
