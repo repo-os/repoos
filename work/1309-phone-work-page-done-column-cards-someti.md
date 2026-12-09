@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-column-cards-someti
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
-updated_at: "2026-12-09T05:59:50Z"
+updated_at: "2026-12-09T06:01:40Z"
 handoff_signal_retry_count: 1
 ---
 ## Problem
@@ -51,3 +51,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T05:59:49Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-09T05:59:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The long scoped check is still running: remote validation passed, and RepoOS is finishing its local rendered-contrast guard. The 20-run phone test and browser suite are green; I’ll wait for the check’s final exit before handoff. · stderr: 2026-12-09T05:55:03.696084Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 21331
 - 2026-12-09T05:59:50Z · message_delivered: 1 message(s)
+- 2026-12-09T06:01:40Z · message_queued at 2026-12-09T06:01:40.030Z
