@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-09T15:40:57Z"
-updated_at: "2026-12-09T15:41:04Z"
+updated_at: "2026-12-09T15:41:05Z"
 ---
 ## Problem
 On one host (bee) several RepoOS projects (JaiNotes, Tiao, tuk-driver, wifipic) build and test native Android apps at the same time. Each agent can start its own emulator and its own Gradle daemons. Memory and swap filled up (about 20 of 28 GB used, 4 GB swap full, 4 separate Gradle daemons of 1.4 to 3 GB each) and the headless emulator froze with 'System UI isn't responding'. RepoOS has no guidance telling agents or new projects how to share an emulator or keep Gradle in check, so every project rediscovers this.
