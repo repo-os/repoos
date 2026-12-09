@@ -11,7 +11,7 @@ branch: feat/make-built-with-repoos-projects-discover
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-09T12:29:24Z"
-updated_at: "2026-12-09T17:02:13Z"
+updated_at: "2026-12-09T17:07:39Z"
 ---
 ## Problem
 
@@ -142,6 +142,18 @@ Deferred: visual redesign, screenshots or testimonials for projects, adding proj
 - `docs/agent-ui-and-preview-conventions.md` — static-rendering and shot conventions for landing changes
 - `landing/src/App.vue`, `landing/vite-plugin-llms-txt.ts`, `landing/worker.ts`, `user-docs/.vitepress/llms-index.ts`, `user-docs/.vitepress/config.mts`
 
+## Shots
+```json
+[
+{
+  "label": "Built with RepoOS project listing",
+  "target": "Docs site",
+  "route": "/built-with-repoos",
+  "highlight": ".vp-doc h1"
+}
+]
+```
+
 ## Original prompt
 
 Task: Make the "Built with RepoOS" projects discoverable to AI agents, not just humans scrolling the homepage.
@@ -186,3 +198,4 @@ Acceptance criteria — verify and report each one:
 - 2026-12-09T17:02:00Z · cli_override, model_override
 - 2026-12-09T17:02:08Z · status inbox→ready
 - 2026-12-09T17:02:13Z · status ready→active, branch
+- 2026-12-09T17:07:39Z · body
