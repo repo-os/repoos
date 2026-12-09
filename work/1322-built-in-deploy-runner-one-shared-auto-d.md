@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-09T22:15:43Z"
+updated_at: "2026-12-09T22:15:45Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 9
@@ -148,3 +148,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T21:50:29Z · message_delivered: 1 message(s)
 - 2026-12-09T21:52:19Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T22:15:43Z · handoff failed · remote validation failed: test failure: tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 375px, tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 768px, tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 1280px on thinkpad — fix it in the feature branch and re-run the gate
+- 2026-12-09T22:15:45Z · message_queued at 2026-12-09T22:15:45.087Z
