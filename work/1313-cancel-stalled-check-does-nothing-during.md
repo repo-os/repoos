@@ -2,7 +2,7 @@
 id: "1313"
 title: Cancel stalled check does nothing during close-out
 type: bug
-status: review
+status: active
 priority: p2
 area: server
 assigned_to: ai
@@ -11,9 +11,9 @@ branch: feat/cancel-stalled-check-does-nothing-during
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T05:51:42Z"
+updated_at: "2026-12-09T05:51:43Z"
+review_rounds: 2
 review_passes: 2
-review_rounds: 1
 ---
 ## Problem
 
@@ -58,3 +58,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T05:51:19Z · message_queued at 2026-12-09T05:51:19.393Z
 - 2026-12-09T05:51:41Z · note: review pass 2: needs some work
 - 2026-12-09T05:51:42Z · message_delivered: 1 message(s)
+- 2026-12-09T05:51:43Z · status review→active
