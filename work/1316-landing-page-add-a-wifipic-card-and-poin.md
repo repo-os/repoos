@@ -11,7 +11,7 @@ branch: feat/landing-page-add-a-wifipic-card-and-poin
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
-updated_at: "2026-12-09T03:33:25Z"
+updated_at: "2026-12-09T03:34:08Z"
 ---
 ## Problem
 
@@ -82,3 +82,4 @@ DivotBar's icon is this SVG (`/private/tmp/claude-501/s/913024971110/scratchpad/
 - 2026-12-09T03:30:29Z · body
 - 2026-12-09T03:31:37Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-09T03:33:25Z · body
+- 2026-12-09T03:34:08Z · handoff_deferred: 3 queued message(s) must be read before review
