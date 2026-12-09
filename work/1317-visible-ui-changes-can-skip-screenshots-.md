@@ -2,7 +2,7 @@
 id: "1317"
 title: Visible UI changes can skip screenshots and still get a green review
 type: feature
-status: review
+status: active
 priority: p1
 area: [core, web]
 assigned_to: ai
@@ -12,6 +12,7 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T05:45:48Z"
 updated_at: "2026-12-09T09:48:08Z"
+review_rounds: 1
 review_passes: 1
 ---
 ## Problem
@@ -70,3 +71,4 @@ Building emulator or simulator tooling inside RepoOS itself; a project supplies 
 - 2026-12-09T09:46:58Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-09T09:48:07Z · note: review pass 1: needs some work
 - 2026-12-09T09:48:08Z · message_delivered: 1 message(s)
+- 2026-12-09T09:48:08Z · status review→active
