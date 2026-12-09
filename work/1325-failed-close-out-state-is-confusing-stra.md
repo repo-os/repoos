@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-09T22:14:46Z"
-review_passes: 3
 id: "1325"
 title: "Failed close-out state is confusing: stray yellow gate pill pushes Move to done down, and the card offers only Fix"
 type: bug
@@ -15,6 +13,8 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T16:52:45Z"
+updated_at: "2026-12-09T22:14:47Z"
+review_passes: 3
 review_rounds: 1
 dev_error_count: 11
 ---
@@ -177,4 +177,4 @@ Reproduce with a review-state task whose last close-out failed. The failed state
 - 2026-12-09T22:12:35Z · note: shots: skipped — 9 shots already captured — an engineer-made capture pre-empts the automatic one
 - 2026-12-09T22:12:40Z · message_queued at 2026-12-09T22:12:40.780Z
 - 2026-12-09T22:14:45Z · note: review pass 3: needs some work
-
+- 2026-12-09T22:14:47Z · message_delivered: 1 message(s)
