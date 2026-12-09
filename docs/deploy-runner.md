@@ -62,8 +62,11 @@ status reports **“waiting for deploy lock — Ns”** (see Deployments page an
 ## Queue
 
 Concurrent hook/CLI invocations serialize on the slot. Each waiter re-reads `main` after
-acquiring the lock so only the **newest** commit is built. `lockWaitSeconds` bounds wait
-time; exceeded waits fail without starting a partial build.
+acquiring the lock so only the **newest** commit is built. `deploy.queueCap` (default **32**)
+limits how many processes may wait on the lock; when the wait list is already at the cap, a
+new run logs **deploy queue full** and exits without joining the queue (hooks stay
+successful). `lockWaitSeconds` bounds wait time for runs that do queue; exceeded waits fail
+without starting a partial build.
 
 ## Markers
 

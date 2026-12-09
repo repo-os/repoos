@@ -1,7 +1,12 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { DeployRunnerConfig, DeployTargetConfig, RepoOSConfig } from "./types.js";
-import { acquireCrossProcessSlot, SlotQueueTimeoutError } from "./cross-process-slots.js";
+import {
+  acquireCrossProcessSlot,
+  countSlotWaiters,
+  SlotQueueTimeoutError,
+} from "./cross-process-slots.js";
+import { DEFAULT_DEPLOY_QUEUE_CAP, deployQueueSaturated } from "./deploy-queue.js";
 import { deployRunnerEnabled } from "./deploy-targets.js";
 import { readDeployMarker, writeDeployMarker } from "./deploy-markers.js";
 import { isBookkeepingOnlyChange } from "./deploy-skip.js";
@@ -102,6 +107,13 @@ export async function runDeploy(options: RunDeployOptions): Promise<RunDeployRes
     return { ok: false, commit: null, output: msg };
   }
 
+  const queueCap = cfg.queueCap ?? DEFAULT_DEPLOY_QUEUE_CAP;
+  if (deployQueueSaturated(paths.lockRoot, queueCap)) {
+    const waiting = countSlotWaiters(paths.lockRoot);
+    await log(`deploy queue full (${waiting} waiting, cap ${queueCap}); skipping run for ${commit}`);
+    return { ok: true, commit, output: lines.join("\n") };
+  }
+
   const waitLimit = (cfg.lockWaitSeconds ?? 900) * 1000;
   const noticeAfter = (cfg.lockNoticeSeconds ?? 180) * 1000;
   const waitStarted = Date.now();
@@ -160,7 +172,7 @@ export async function runDeploy(options: RunDeployOptions): Promise<RunDeployRes
       return { ok: true, commit, output: lines.join("\n") };
     }
 
-    const oldest = await oldestMarkerCommit(paths.stateDir, pending);
+    const oldest = await oldestMarkerCommit(git, repoRoot, paths.stateDir, pending);
     if (oldest && oldest !== commit) {
       const changed = await changedFiles(git, repoRoot, oldest, commit);
       const patterns = cfg.skipPathPatterns?.length ? cfg.skipPathPatterns : DEFAULT_SKIP;
@@ -281,15 +293,26 @@ async function planTargets(
 }
 
 async function oldestMarkerCommit(
+  git: DeployGit,
+  repoRoot: string,
   stateDir: string,
   pending: { target: DeployTargetConfig; state: string; message: string }[],
 ): Promise<string | null> {
-  const commits: string[] = [];
+  let oldest: string | null = null;
   for (const item of pending) {
     const marker = await readDeployMarker(stateDir, item.target.name);
-    if (marker?.commit) commits.push(marker.commit);
+    if (!marker?.commit) continue;
+    const commit = marker.commit;
+    const exists = await git(["cat-file", "-e", `${commit}^{commit}`], repoRoot);
+    if (exists.code !== 0) continue;
+    if (!oldest) {
+      oldest = commit;
+      continue;
+    }
+    const older = await git(["merge-base", "--is-ancestor", commit, oldest], repoRoot);
+    if (older.code === 0) oldest = commit;
   }
-  return commits[0] ?? null;
+  return oldest;
 }
 
 async function markTarget(
