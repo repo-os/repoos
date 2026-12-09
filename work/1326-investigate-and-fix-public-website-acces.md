@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: active
+status: review
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
@@ -17,7 +17,7 @@ branch: feat/landing-page-must-be-readable-without-ja
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-09T19:44:41Z"
+updated_at: "2026-12-09T19:44:44Z"
 handoff_signal_retry_count: 2
 dev_error_count: 1
 ---
@@ -178,3 +178,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-09T19:42:19Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T19:42:37Z · agent exited with an error (codex) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
 - 2026-12-09T19:44:41Z · note: ui verification passed: 2 shots captured with clean console
+- 2026-12-09T19:44:44Z · status active→review
