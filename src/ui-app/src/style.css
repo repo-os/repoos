@@ -6984,19 +6984,6 @@
   line-height: 1.5;
   margin: 0;
 }
-.done-error-fix {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 9px;
-  padding: 5px 9px;
-  border: 1px solid var(--red-border-tint);
-  border-radius: 7px;
-  background: var(--panel);
-  color: var(--red);
-  font: 600 11px var(--font-sans);
-  cursor: pointer;
-}
 /* Secondary, quieter action next to Fix: hand a redacted bundle to support
      without leaving the failure panel. */
 .done-error-support {
@@ -7015,24 +7002,6 @@
 .done-error-support:hover {
   border-color: var(--cyan);
   color: var(--cyan);
-}
-.done-error-fix:hover:not(:disabled) {
-  border-color: var(--red);
-  background: var(--red-tint);
-}
-.done-error-fix:disabled {
-  opacity: 0.65;
-  cursor: default;
-}
-/* Card mode (0272): the fix button is a full-width, prominent primary
-     action; the panel mode keeps it inline. */
-.done-error--card .done-error-fix {
-  display: flex;
-  width: 100%;
-  justify-content: center;
-  padding: 8px 12px;
-  font-size: 12px;
-  border-radius: 0;
 }
 .done-error-stale {
   width: 100%;
@@ -7075,13 +7044,6 @@
    only in panel mode, so card mode needs the breathing room here (#0768). */
 .tc-card-footer .done-error--card .done-error-row {
   padding: 10px 12px;
-}
-.tc-card-footer .done-error--card .done-error-fix {
-  margin-top: 0;
-  border-left: none;
-  border-right: none;
-  border-bottom: none;
-  border-radius: 0;
 }
 .tc-card-footer .done-error--card .done-error-stale .done-error-row {
   padding: 10px 12px;

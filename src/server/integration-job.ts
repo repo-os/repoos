@@ -87,6 +87,8 @@ export interface IntegrationJob {
   candidateSha: string | null;
   /** When the job entered `failed` (ISO string); lets a refreshed UI re-show the error. */
   failedAt?: string;
+  /** Default branch tip when this failure was recorded, if available. */
+  failureMainSha?: string;
   /** Failure reason or recovery action (when phase is "failed") */
   reason?: string;
   /**
@@ -412,6 +414,7 @@ function readJob(root: string, taskId: string): IntegrationJob | null {
       handoffSha: stored.handoffSha ?? null,
       candidateSha: stored.candidateSha,
       failedAt: stored.failedAt,
+      failureMainSha: stored.failureMainSha,
       reason: stored.reason,
       logPath: stored.logPath,
       step: stored.step,
@@ -611,8 +614,13 @@ export function createJobCoordinator(root: string): JobCoordinator {
         updated.phaseStartedAt = now;
         updated.phaseTimings = timings;
       }
-      if (update.phase === "failed") updated.failedAt ??= new Date().toISOString();
-      else if (update.phase) delete updated.failedAt;
+      if (update.phase === "failed") {
+        if (existing.phase === "failed") updated.failureMainSha = existing.failureMainSha;
+        updated.failedAt ??= new Date().toISOString();
+      } else if (update.phase) {
+        delete updated.failedAt;
+        delete updated.failureMainSha;
+      }
       writeJob(root, updated);
       return updated;
     },

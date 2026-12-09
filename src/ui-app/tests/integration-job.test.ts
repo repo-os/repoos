@@ -147,6 +147,26 @@ describe("integration jobs (0118)", () => {
     expect(again.phase).toBe("done");
   });
 
+  it("keeps the first failure tip and timestamp together, then clears both on retry", () => {
+    const coordinator = createJobCoordinator(testRepo);
+    coordinator.enqueue({ id: "failure", branch: "feat/failure" } as any);
+    coordinator.updateJob("failure", {
+      phase: "failed",
+      failureMainSha: "first",
+      failedAt: "2026-01-01T00:00:00Z",
+    });
+    coordinator.updateJob("failure", { phase: "failed", failureMainSha: "second" });
+    expect(coordinator.getJob("failure")).toMatchObject({
+      failedAt: "2026-01-01T00:00:00Z",
+      failureMainSha: "first",
+    });
+    coordinator.updateJob("failure", { phase: "syncing" });
+    expect(coordinator.getJob("failure")?.failedAt).toBeUndefined();
+    expect(coordinator.getJob("failure")?.failureMainSha).toBeUndefined();
+    coordinator.updateJob("failure", { phase: "failed", failureMainSha: "second" });
+    expect(coordinator.getJob("failure")?.failureMainSha).toBe("second");
+  });
+
   it("should recover interrupted jobs on startup", () => {
     const coordinator = createJobCoordinator(testRepo);
 

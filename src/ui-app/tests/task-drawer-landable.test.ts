@@ -152,6 +152,52 @@ afterEach(() => {
 });
 
 describe("task drawer landing pre-checks (#0867)", () => {
+  it("shows the close-out retry and main-change hint only for a landable failure", async () => {
+    const pinia = setup();
+    const repo = useRepoStore();
+    const task = reviewTask({ extra: { last_close_out_gate_ms: 60000 } });
+    repo.doneErrors[task.id] = {
+      message: "check failed",
+      conflicts: [],
+      step: "check",
+      mainChangedSinceFailure: true,
+    };
+    const complete = vi
+      .spyOn(repo, "completeTask")
+      .mockResolvedValue({ ok: true, merged: false, conflicts: [], ff: false });
+    const green = {
+      ...FAILING,
+      landable: true,
+      checks: [],
+      summary: { pass: 6, warn: 0, fail: 0 },
+    };
+    const wrapper = await mountDrawer(pinia, task, green);
+    const row = wrapper.get(".quickbar-row");
+    expect(row.text()).toContain("Stop work");
+    expect(row.text()).toContain("Move to done");
+    expect(row.find(".close-out-gate-hint").exists()).toBe(false);
+    expect(row.element.nextElementSibling?.classList.contains("close-out-gate-hint")).toBe(true);
+    expect(wrapper.get(".drawer-done-error").text()).toContain("main changed since this failed");
+    repo.doneErrors[task.id]!.mainChangedSinceFailure = false;
+    await wrapper.vm.$nextTick();
+    expect(wrapper.get(".drawer-done-error").text()).not.toContain(
+      "main changed since this failed",
+    );
+    repo.seedLandable(task.id, { ...green, landable: false });
+    await wrapper.vm.$nextTick();
+    expect(wrapper.findAll("button").some((button) => button.text() === "Retry Move to done")).toBe(
+      false,
+    );
+    repo.seedLandable(task.id, green);
+    await wrapper.vm.$nextTick();
+    const retry = wrapper
+      .findAll("button")
+      .find((button) => button.text() === "Retry Move to done");
+    expect(retry).toBeDefined();
+    await retry!.trigger("click");
+    expect(complete).toHaveBeenCalledWith(task, {});
+  });
+
   it("posts an empty body from Move to done and preserves typed Land anyway reasons", async () => {
     const green = {
       ok: true,

@@ -1924,6 +1924,25 @@ export function applyShotPreviewFixture(repo: RepoStore, fixture: ShotPreviewFix
       );
       pinnedIntegration = repo.integration;
       break;
+    case "drawer:closeOutFailedLandableNarrow":
+      applyShotPreviewFixture(repo, "card:closeOutFailedLandable");
+      setNarrowDrawerWidth();
+      setShotPreviewAppliedAttr("drawer:closeOutFailedLandableNarrow");
+      break;
+    case "card:closeOutFailedLandable":
+      applyShotPreviewFixture(repo, "card:reviewLandableReady");
+      repo.doneErrors = {
+        ...repo.doneErrors,
+        [SHOT_PREVIEW_FIXTURE_TASK_ID]: {
+          message: "Check gate failed",
+          conflicts: [],
+          step: "check",
+          failedAt: nowIso(),
+          mainChangedSinceFailure: true,
+        },
+      };
+      setShotPreviewAppliedAttr("card:closeOutFailedLandable");
+      break;
     case "card:doneError":
       ensureFixtureTask(repo, "review");
       repo.integration = activePipeline(SHOT_PREVIEW_FIXTURE_TASK_ID);

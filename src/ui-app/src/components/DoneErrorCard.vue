@@ -61,6 +61,8 @@ const props = withDefaults(
     fixDisabledTitle?: string;
     /** Hide redundant help in the drawer, where full error output is visible. */
     hideHelp?: boolean;
+    canRetry?: boolean;
+    mainChangedSinceFailure?: boolean;
   }>(),
   { mode: "card" },
 );
@@ -133,6 +135,7 @@ const emit = defineEmits<{
   /** Refresh main's install and re-queue close-out (#0674). */
   (e: "refresh-install-retry"): void;
   (e: "keep-review-and-merge"): void;
+  (e: "retry"): void;
 }>();
 /**
  * Surface the redacted support bundle right on the failed-setup path: a failed
@@ -345,6 +348,14 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           <button type="button" @click="emit('open-status-details')">Open Status details</button>
         </div>
       </details>
+      <div v-if="mainChangedSinceFailure || canRetry" class="flex flex-col gap-2 mt-2">
+        <p v-if="mainChangedSinceFailure && !stale" class="done-error-hint">
+          main changed since this failed — retry may pass.
+        </p>
+        <p v-if="canRetry && !stale" class="done-error-hint">
+          Fix sends an engineer to change the branch; Retry re-runs the gate.
+        </p>
+      </div>
       <button type="button" class="done-error-support" @click="openSupportBundle">
         <LifeBuoy class="size-3.5" />
         Create a redacted support bundle
@@ -369,24 +380,47 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
       {{ keepReviewBusy ? "Keeping verdict…" : "Keep review verdict and merge" }}
     </button>
 
-    <button
-      v-if="taskId && !collapsed"
-      type="button"
-      class="done-error-fix"
-      :disabled="fixing || fixSent || fixDisabled"
-      :title="fixTitle"
-      @click="fix"
+    <div
+      v-if="mode === 'card' && !stale && (mainChangedSinceFailure || canRetry)"
+      class="flex gap-2 px-3 pb-3"
     >
-      <Wrench class="size-3.5" />
-      {{
-        fixing
-          ? "Sending…"
-          : fixSent
-            ? "Sent to Debugger"
-            : retryHint
-              ? "Investigate anyway"
-              : "Fix"
-      }}
-    </button>
+      <span class="size-3.5 shrink-0" aria-hidden="true"></span>
+      <div class="flex flex-col gap-2">
+        <p v-if="mainChangedSinceFailure" class="done-error-hint">
+          main changed since this failed — retry may pass.
+        </p>
+        <p v-if="canRetry && !collapsed" class="done-error-hint">
+          Fix sends an engineer to change the branch; Retry re-runs the gate.
+        </p>
+      </div>
+    </div>
+    <div
+      v-if="!collapsed && (taskId || (canRetry && !stale))"
+      class="flex flex-wrap gap-2"
+      :class="mode === 'card' ? 'px-3 pb-3' : 'mt-2'"
+    >
+      <button v-if="canRetry && !stale" type="button" class="btn primary" @click="emit('retry')">
+        Retry Move to done
+      </button>
+      <button
+        v-if="taskId"
+        type="button"
+        class="btn done-error-fix inline-flex items-center gap-2"
+        :disabled="fixing || fixSent || fixDisabled"
+        :title="fixTitle"
+        @click="fix"
+      >
+        <Wrench class="size-3.5" />
+        {{
+          fixing
+            ? "Sending…"
+            : fixSent
+              ? "Sent to Debugger"
+              : retryHint
+                ? "Investigate anyway"
+                : "Fix"
+        }}
+      </button>
+    </div>
   </div>
 </template>
