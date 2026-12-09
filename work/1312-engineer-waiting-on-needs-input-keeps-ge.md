@@ -11,7 +11,7 @@ branch: feat/engineer-waiting-on-needs-input-keeps-ge
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:26:56Z"
-updated_at: "2026-12-09T04:36:52Z"
+updated_at: "2026-12-09T04:37:21Z"
 ---
 ## Problem
 
@@ -47,3 +47,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-09T04:36:51Z · orphaned run process stopped · pid 54092 · sleep 60 · cpu 0s · age 17s
 - 2026-12-09T04:36:51Z · orphaned run process stopped · pid 54249 · sleep 60 · cpu 0s · age 11s
 - 2026-12-09T04:36:52Z · orphaned run process stopped · pid 54311 · sleep 60 · cpu 0s · age 10s
+- 2026-12-09T04:37:21Z · orphaned run process stopped · pid 54548 · sleep 60 · cpu 0s · age 34s
