@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-09T23:46:12Z"
+updated_at: "2026-12-09T23:46:13Z"
 review_rounds: 2
 review_passes: 2
 handoff_signal_retry_count: 2
@@ -146,3 +146,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-09T23:39:34Z · status review→active
 - 2026-12-09T23:39:37Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T23:46:12Z · message_queued at 2026-12-09T23:46:12.672Z
+- 2026-12-09T23:46:13Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: src/core/cross-process-slots.ts, src/ui-app/tests/local-resource-gates.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
