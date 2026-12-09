@@ -3632,6 +3632,15 @@ export class CloseOutOrchestrator {
         let currentCheckStep = "running check";
         let currentTestProgress: { done: number; total: number } | null = null;
         let checkStepBuffer = "";
+        let checkCancelRequested = false;
+        let activeCheck: Promise<ProcessRunResult> | undefined;
+        checkHandle?.setCancel(async () => {
+          checkCancelRequested = true;
+          const running = activeCheck;
+          if (!running) return true;
+          const result = await running;
+          return result.cancelled === true;
+        });
         const noteCheckStep = (chunk: string): void => {
           checkStepBuffer = (checkStepBuffer + chunk).slice(-2000);
           const heading = parseCheckStepHeading(checkStepBuffer);
@@ -3656,8 +3665,11 @@ export class CloseOutOrchestrator {
           cli: string,
           args: string[],
           env: NodeJS.ProcessEnv,
-        ): Promise<ProcessRunResult> =>
-          runProcess(cli, args, {
+        ): Promise<ProcessRunResult> => {
+          if (checkCancelRequested) {
+            return Promise.resolve({ status: null, stdout: "", stderr: "", cancelled: true });
+          }
+          const running = runProcess(cli, args, {
             cwd: wtPath,
             timeout: 600_000,
             env,
@@ -3665,9 +3677,16 @@ export class CloseOutOrchestrator {
               noteCheckStep(chunk);
               checkHandle?.chunk(chunk);
             },
-            isCancelled: () => this.isCancelled(job.taskId),
+            isCancelled: () => checkCancelRequested || this.isCancelled(job.taskId),
             ...(deadlineAt !== undefined ? { deadlineAt } : {}),
           });
+          activeCheck = running;
+          try {
+            return await running;
+          } finally {
+            if (activeCheck === running) activeCheck = undefined;
+          }
+        };
         // A check whose ONLY failure is a stale build marker: the same marker the
         // close-out build above should have refreshed. This is the self-resolving
         // staleness pattern (#0276 Flavour B) — refreshing the marker and re-running
