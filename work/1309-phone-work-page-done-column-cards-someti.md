@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-column-cards-someti
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
-updated_at: "2026-12-09T06:32:42Z"
+updated_at: "2026-12-09T06:32:43Z"
 handoff_signal_retry_count: 1
 ---
 ## Problem
@@ -67,3 +67,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T06:20:27Z · body
 - 2026-12-09T06:26:52Z · CTO nudge: held — handoff gate is running
 - 2026-12-09T06:32:42Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:38421/work) (http://127.0.0.1:38421/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:38421/work) (http://127.0.0.1:38421/work)
+- 2026-12-09T06:32:43Z · message_queued at 2026-12-09T06:32:43.379Z
