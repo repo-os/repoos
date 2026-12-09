@@ -12,7 +12,7 @@ branch: feat/engineer-waiting-on-needs-input-keeps-ge
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:26:56Z"
-updated_at: "2026-12-09T17:54:47Z"
+updated_at: "2026-12-09T17:57:22Z"
 last_close_out_gate_ms: 2296413
 last_close_out_gate_at: "2026-12-09T17:52:34.625Z"
 review_passes: 1
@@ -72,3 +72,4 @@ A task waiting for the human's answer stays stopped, shows its question whole, a
 - 2026-12-09T17:09:25Z · close-out gate completed in 1122s
 - 2026-12-09T17:52:34Z · close-out gate completed in 2296s
 - 2026-12-09T17:54:47Z · status done→done, release:success
+- 2026-12-09T17:57:22Z · message_dropped: 1 queued message(s) discarded — task is done
