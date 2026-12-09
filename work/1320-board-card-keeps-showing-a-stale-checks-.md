@@ -30,8 +30,10 @@ Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at ho
 ## Screenshots
 
 ![Tiao #0201: review passed, card still shows Checks step 9 of 9 with a progress bar](/api/tasks/1320/attachments/att_cbc6f302-8e71-462b-9e06-645d3fb0ca5b.png)
+![RepoOS board, #1317: 'Review passed · ready to finish' yet still 'Checks · step 11 of 14 · 18m 44s · stale' with a progress bar](/api/tasks/1320/attachments/att_4d975e5e-b586-4b28-aa24-ad736007b3c2.png)
 
 ## Activity
 
 - 2026-12-09T10:35:58Z · created · t@t
 - 2026-12-09T10:36:01Z · screenshots
+- 2026-12-09T12:05:00Z · screenshots
