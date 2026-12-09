@@ -11,7 +11,7 @@ branch: feat/cancel-stalled-check-does-nothing-during
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-07T01:43:15Z"
-updated_at: "2026-12-09T05:50:13Z"
+updated_at: "2026-12-09T05:51:19Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -55,3 +55,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T05:48:37Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-09T05:50:09Z · status active→review
 - 2026-12-09T05:50:13Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-09T05:51:19Z · message_queued at 2026-12-09T05:51:19.393Z
