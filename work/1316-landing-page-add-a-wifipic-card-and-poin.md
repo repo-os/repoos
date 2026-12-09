@@ -12,7 +12,6 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T03:29:02Z"
 updated_at: "2026-12-09T03:34:11Z"
-deferred_handoff_resume_count: 1
 ---
 ## Problem
 
