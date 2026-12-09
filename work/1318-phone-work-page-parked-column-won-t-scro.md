@@ -11,7 +11,7 @@ branch: feat/phone-work-page-parked-column-won-t-scro
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T07:39:29Z"
-updated_at: "2026-12-09T07:42:36Z"
+updated_at: "2026-12-09T07:49:11Z"
 ---
 ## Problem
 
@@ -51,10 +51,10 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 ```json
 [
 {
-  "label": "Phone Work parked groups scroll and expand",
-  "target": "default",
-  "route": "/work",
-  "highlight": ".mobile-parked-lists"
+"label": "Phone Work parked groups scroll and expand",
+"target": "default",
+"route": "/work",
+"highlight": ".mobile-parked-lists"
 }
 ]
 ```
@@ -80,3 +80,4 @@ Phone views live under src/ui-app (Work page, mobile hub). Android hub is a webv
 - 2026-12-09T07:39:45Z · status inbox→ready
 - 2026-12-09T07:39:48Z · status ready→active, branch
 - 2026-12-09T07:42:36Z · body
+- 2026-12-09T07:49:11Z · body
