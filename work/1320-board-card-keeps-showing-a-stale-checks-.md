@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 1189103
+last_close_out_gate_at: "2026-12-09T16:59:13.444Z"
 id: "1320"
 title: Board card keeps showing a stale checks progress bar after review passed
 type: feature
@@ -11,7 +13,7 @@ branch: feat/board-card-keeps-showing-a-stale-checks-
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-09T10:35:58Z"
-updated_at: "2026-12-09T15:46:49Z"
+updated_at: "2026-12-09T16:59:13Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T12:23:30.497Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Stale handoff progress hidden on task card (target \"default\"): state \"card:handoffStaleActive\" did not render on target \"default\" — the page at /work did not apply the fixture (is this the app target?) (http://127.0.0.1:42409/work?shotState=card%3AhandoffStaleActive)"
 ---
@@ -75,3 +77,5 @@ Found on a Tiao board but the bug is in the RepoOS web UI board card. Look at ho
 - 2026-12-09T13:10:36Z · message_queued at 2026-12-09T13:10:36.477Z
 - 2026-12-09T13:13:34Z · note: review pass 1: good to go
 - 2026-12-09T15:46:49Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-09T16:59:13Z · close-out gate completed in 1189s
+
