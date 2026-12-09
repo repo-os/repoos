@@ -60,6 +60,57 @@ afterEach(() => {
 });
 
 describe("active checks gate work actions (#1054)", () => {
+  it("clears stale handoff progress but keeps a live re-run visible", async () => {
+    const task = makeTask({ status: "review", branch: "feat/handoff-actions" });
+    stubApi(task);
+    const repo = useRepoStore();
+    repo.handoffStatuses[task.id] = {
+      state: "passed",
+      step: "done",
+      attempt: 1,
+      progress: {
+        id: "old-check",
+        taskId: task.id,
+        kind: "handoff-finalize",
+        running: false,
+        output: "",
+        stepsDone: 11,
+        stepsTotal: 14,
+        startedAt: new Date(Date.now() - 60_000).toISOString(),
+      } as never,
+      updatedAt: new Date().toISOString(),
+      startedAt: new Date(Date.now() - 60_000).toISOString(),
+      machine: null,
+    };
+    repo.handoffStatuses[task.id].stale = true;
+    const card = mount(TaskCard, {
+      props: { task, dragEnabled: false },
+      global: { plugins: [pinia] },
+    });
+    await nextTick();
+    expect(card.find('[data-test-id="task-card-check-progress"]').exists()).toBe(false);
+
+    repo.taskChecks[task.id] = [
+      {
+        id: "rerun",
+        taskId: task.id,
+        kind: "check",
+        running: true,
+        output: "",
+        startedAt: new Date().toISOString(),
+        finishedAt: null,
+        durationMs: null,
+        passed: null,
+        code: null,
+        scope: "changed:main",
+        machine: "test",
+      } as never,
+    ];
+    await nextTick();
+    expect(card.find('[data-test-id="task-card-check-progress"]').exists()).toBe(true);
+    card.unmount();
+  });
+
   it.each(["check", "verify", "review", "capture"])(
     "shows running checks during handoff step %s after the engineer exits",
     async (step) => {

@@ -85,10 +85,21 @@ const handoffProgress = computed(
     null,
 );
 const handoffStatus = computed(() => repo.handoffStatuses[props.task.id] ?? null);
-const showCardCheckProgress = computed(() => activeTaskChecksBusy(repo, props.task.id, now.value));
 const cardCheckRun = computed(
   () => (repo.taskChecks[props.task.id] ?? []).find((run) => run.running) ?? null,
 );
+const showCardCheckProgress = computed(() => {
+  const id = props.task.id;
+  const status = repo.handoffStatuses[id];
+  const slot = repo.localCheckSlotForTask(id, now.value);
+  const stale =
+    status?.stale === true || (slot?.ageMs != null && slot.ageMs >= CHECK_WAIT_STALLED_MS);
+  // Progress is only a snapshot. Once its handoff or local slot is stale, it
+  // must not keep painting activity unless a live check or fresh slot confirms
+  // that work has started again (including a re-run after review passed).
+  if (stale && !cardCheckRun.value && (!slot || slot.ageMs >= CHECK_WAIT_STALLED_MS)) return false;
+  return activeTaskChecksBusy(repo, id, now.value);
+});
 function cardCheckProgressFields(run: TaskCheckRun | null): CheckProgress | null {
   if (!run) return handoffProgress.value;
   return toCheckProgress(run);
