@@ -54,7 +54,6 @@ import { launchWebkit, type SmokeBrowser, type SmokeContext } from "../commands/
 import {
   captureCommandEntries,
   captureEntryPage,
-  isLikelyVisibleUiChange,
   planAutoCapture,
   reserveBrowserCapture,
   releaseBrowserCapture,
@@ -62,7 +61,6 @@ import {
   type CommandCaptureEvidence,
   type ShotCaptureResult,
 } from "./shot-capture.js";
-import { computeTaskShotContext } from "./shot-context.js";
 import type { PreviewManager } from "./preview.js";
 import { importShotArtifacts, localShotStore, shotsDir, shotUrl, type ShotMeta } from "./shots.js";
 import { withPreviewVerificationSlot } from "./preview-verification-slot.js";
@@ -313,8 +311,9 @@ export async function taskUiVerificationMode(
   if (!policy.enabled) return "none";
   const plan = await planAutoCapture(config, task);
   if ("reason" in plan) {
-    const context = await computeTaskShotContext(config, task);
-    return isLikelyVisibleUiChange(task, context.changedPaths) ? "missing" : "none";
+    // Only the explicit no-target outcome is an evidence gap. Other reasons
+    // include an engineer-made shot already in the drawer, which is evidence.
+    return plan.reason.startsWith("visible change, no screenshots") ? "missing" : "none";
   }
   const commandTargets = new Set((config.shot?.targets ?? []).map((t) => t.name));
   let hasWeb = false;
