@@ -12,7 +12,7 @@ branch: feat/phone-work-page-done-column-cards-someti
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-03T23:28:57Z"
-updated_at: "2026-12-09T07:11:24Z"
+updated_at: "2026-12-09T07:39:56Z"
 last_close_out_gate_ms: 187444
 last_close_out_gate_at: "2026-12-09T07:10:10.535Z"
 review_passes: 1
@@ -96,3 +96,4 @@ Scrolling the Done column on a phone never makes cards visibly jump.
 - 2026-12-09T06:59:13Z · note: review pass 1: good to go
 - 2026-12-09T07:10:10Z · close-out gate completed in 187s
 - 2026-12-09T07:11:24Z · status done→done, release:success
+- 2026-12-09T07:39:56Z · message_dropped: 1 queued message(s) discarded — task is done
