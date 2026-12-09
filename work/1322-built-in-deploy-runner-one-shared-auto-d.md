@@ -106,3 +106,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-09T21:07:20Z · message_queued at 2026-12-09T21:07:20.432Z
 - 2026-12-09T21:07:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-09T21:10:29Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-09T21:10:29Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Adding core types and modules, then wiring CLI, server, and UI. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
