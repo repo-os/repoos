@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-09T10:11:11.276Z: repoos check failed: ui-smoke — UI smoke test failed: goto: Timeout 20000ms exceeded."
 id: "1317"
 title: Visible UI changes can skip screenshots and still get a green review
 type: feature
@@ -76,3 +78,4 @@ Building emulator or simulator tooling inside RepoOS itself; a project supplies 
 - 2026-12-09T10:05:11Z · body
 - 2026-12-09T10:11:07Z · message_queued at 2026-12-09T10:11:07.957Z
 - 2026-12-09T10:11:10Z · message_delivered: 1 message(s)
+
