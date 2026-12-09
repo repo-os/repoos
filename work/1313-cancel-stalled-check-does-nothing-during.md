@@ -3,6 +3,9 @@ id: "1313"
 title: Cancel stalled check does nothing during close-out
 type: bug
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — after a passing `runGatePass`, cancel with no in-flight process can record success while the gate still treats `checkRe…"
 priority: p2
 area: server
 assigned_to: ai
@@ -64,3 +67,4 @@ Clicking the button stops the running close-out check, records it as cancelled a
 - 2026-12-09T06:04:44Z · message_queued at 2026-12-09T06:04:44.920Z
 - 2026-12-09T06:04:45Z · note: shots: skipped — the diff (7 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-09T06:06:49Z · note: review pass 3: needs some work
+- 2026-12-09T06:06:49Z · needs_input
