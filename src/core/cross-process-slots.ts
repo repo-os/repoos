@@ -170,6 +170,8 @@ export interface SlotAcquireOptions {
   onHeartbeat?: () => void;
   staleAfterMs?: number;
   reclaimGraceMs?: number;
+  /** Delay between acquire attempts while queued (default 500). Tests shorten it. */
+  pollMs?: number;
   /** Account for the host's shared Android emulator in this pool. */
   sharedAndroid?: boolean;
   /** This job uses the shared emulator and may run alongside it at limit one. */
@@ -660,7 +662,7 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
           "Inspect running `repoos check` / Playwright processes, or raise localChecks / playwright limits in Settings.",
       );
     }
-    await new Promise((r) => setTimeout(r, 500));
+    await new Promise((r) => setTimeout(r, opts.pollMs ?? 500));
   }
   return release;
 }

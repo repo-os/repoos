@@ -1,7 +1,7 @@
 /**
  * Local check and Playwright caps (#0836): third waiter blocks until a slot frees.
  */
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as crossProcessSlots from "../../core/cross-process-slots.js";
 import { acquireLocalCheckSlot } from "../../core/local-gates.js";
 import {
@@ -43,7 +43,19 @@ import { currentQueueMarkers, type LocalQueueMarker } from "../../core/local-que
 import { spawnTestProcess } from "./helpers";
 
 const dirs: string[] = [];
+let priorSlotHome: string | undefined;
+// `localCheckLockRoot` resolves to the real host-wide `~/.repoos/local-check-slots`
+// unless this override is set, so slots held by a concurrent `repoos check` on the
+// same machine would make these tests time out. Point every test at a private root.
+beforeEach(() => {
+  priorSlotHome = process.env.REPOOS_LOCAL_CHECK_SLOT_HOME;
+  const home = mkdtempSync(join(tmpdir(), "repoos-slot-home-"));
+  dirs.push(home);
+  process.env.REPOOS_LOCAL_CHECK_SLOT_HOME = home;
+});
 afterEach(() => {
+  if (priorSlotHome === undefined) delete process.env.REPOOS_LOCAL_CHECK_SLOT_HOME;
+  else process.env.REPOOS_LOCAL_CHECK_SLOT_HOME = priorSlotHome;
   clearSharedAndroidProbeCache();
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
@@ -190,7 +202,10 @@ describe("cross-process local check slots", () => {
     const options = {
       slots: 2,
       lockRoot,
-      waitTimeoutMs: 3_000,
+      // Two expected queue timeouts run back to back; keep each short so the
+      // pair cannot approach the 5s test budget on a loaded host.
+      waitTimeoutMs: 300,
+      pollMs: 20,
       sharedAndroid: true,
       androidRunning: () => running,
     };
@@ -243,7 +258,9 @@ describe("cross-process local check slots", () => {
     const options = {
       slots: 1,
       lockRoot: join(root, "slots"),
-      waitTimeoutMs: 3_000,
+      // Two expected queue timeouts run back to back; keep them short.
+      waitTimeoutMs: 300,
+      pollMs: 20,
       sharedAndroid: true,
       androidRunning: () => true,
     };
@@ -587,6 +604,7 @@ describe("cross-process local check slots", () => {
         slots: localChecksMaxConcurrent(cfg(root)),
         lockRoot,
         waitTimeoutMs: 30_000,
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);
@@ -612,6 +630,7 @@ describe("cross-process local check slots", () => {
         lockRoot,
         waitTimeoutMs: 20_000,
         meta: { kind: "local-check" },
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);
@@ -665,6 +684,7 @@ describe("playwright cross-process slots", () => {
         slots: limit,
         lockRoot,
         waitTimeoutMs: 30_000,
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);
@@ -698,6 +718,7 @@ describe("localFallback serialize", () => {
         slots: 1,
         lockRoot,
         waitTimeoutMs: 30_000,
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);

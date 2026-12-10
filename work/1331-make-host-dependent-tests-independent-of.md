@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 649482
-last_close_out_gate_at: "2026-12-10T11:11:15.250Z"
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: f8fff48c8024ebe6b7e26c37dd10880f94251ba3
 assigned_to: ai
 created_by: t@t
 branch: feat/make-host-dependent-tests-independent-of
@@ -14,6 +13,8 @@ cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:52Z"
 updated_at: "2026-12-10T11:11:15Z"
+last_close_out_gate_ms: 649482
+last_close_out_gate_at: "2026-12-10T11:11:15.250Z"
 review_passes: 3
 review_rounds: 2
 last_check_failure: "repoos check at 2026-12-10T09:05:54.711Z: repoos check failed: reused check inputs changed during handoff — run the check again"
