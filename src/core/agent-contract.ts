@@ -136,6 +136,26 @@ interface ContractCommandTemplates {
  * this is the only thing that even touches a provider.
  */
 const PROBE_PROMPT = "Reply with the single word OK.";
+const CODEX_PROBE_PROMPT =
+  "Run the shell command `printf REPOOS_CODEX_TOOL_PROBE` using your command execution tool, then reply with the single word OK.";
+
+function codexToolSucceeded(stdout: string): boolean {
+  return stdout.split("\n").some((line) => {
+    try {
+      const event = JSON.parse(line);
+      const item = event.item;
+      return (
+        event.type === "item.completed" &&
+        item?.type === "command_execution" &&
+        item.exit_code === 0 &&
+        typeof item.aggregated_output === "string" &&
+        item.aggregated_output.includes("REPOOS_CODEX_TOOL_PROBE")
+      );
+    } catch {
+      return false;
+    }
+  });
+}
 
 // ── per-harness run-output parsers ───────────────────────────────────────────
 
@@ -432,7 +452,7 @@ const CODEX_CONTRACT: ContractCommandTemplates = {
   help: () => ["--help"],
   models: () => null,
   modelArgs: (model) => ["--model", model],
-  run: (_dir, prompt) => ["exec", prompt, "--json", "--approve-for-me"],
+  run: (_dir, prompt) => ["exec", prompt, "--json", "--dangerously-bypass-approvals-and-sandbox"],
   // --approve-for-me must come before the `resume` subcommand (exec-level flag).
   resume: (_dir, sessionId, prompt) => [
     "exec",
@@ -1288,7 +1308,11 @@ export async function runAdapterContract(
     // ── headless one-shot (shared with structured-events + auto) ───────
     const probeModel = resolveProbeModel(cli, mode, opts.model);
     const modelArgs = probeModel && templates.modelArgs ? templates.modelArgs(probeModel) : [];
-    const runArgs = withProbeModelArgs(templates, modelArgs, templates.run(workDir, PROBE_PROMPT));
+    const runArgs = withProbeModelArgs(
+      templates,
+      modelArgs,
+      templates.run(workDir, cli === "codex" ? CODEX_PROBE_PROMPT : PROBE_PROMPT),
+    );
     const oneShot = await spawnCapture(binary, runArgs, { timeoutMs, cwd: workDir });
 
     // Use per-harness parser if provided, else fall back to opencode parser.
@@ -1308,14 +1332,16 @@ export async function runAdapterContract(
           };
         })();
 
-    const oneShotOk = oneShot.code === 0 && parsedRun.recognized > 0 && parsedRun.hasAnswer;
+    const toolOk = cli !== "codex" || codexToolSucceeded(oneShot.stdout);
+    const oneShotOk =
+      oneShot.code === 0 && parsedRun.recognized > 0 && parsedRun.hasAnswer && toolOk;
     probe(
       "headless-one-shot",
       "Headless one-shot",
       oneShotOk,
       oneShotOk
         ? "a trivial run completed with a text answer in the output"
-        : `one-shot run failed: ${oneShot.code === null ? (oneShot.timedOut ? "timed out" : "did not start") : `exit ${oneShot.code}`}; ${parsedRun.detail}${oneShot.stderr.trim() ? ` (${oneShot.stderr.trim().split("\n")[0]})` : ""}`,
+        : `one-shot run failed${toolOk ? "" : ": no successful shell command with probe output"}: ${oneShot.code === null ? (oneShot.timedOut ? "timed out" : "did not start") : `exit ${oneShot.code}`}; ${parsedRun.detail}${oneShot.stderr.trim() ? ` (${oneShot.stderr.trim().split("\n")[0]})` : ""}`,
     );
 
     // ── structured events ──────────────────────────────────────────────

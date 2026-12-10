@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 870559
-last_close_out_gate_at: "2026-12-10T21:08:59.416Z"
 id: "1340"
 title: "Codex 0.175 engineer turns fail under RepoOS: code-mode host BrokenPipe on every command"
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: 5f9666789f6540b6e82436a7ea56c8302fdb6dff
 assigned_to: ai
 created_by: t@t
 branch: feat/codex-0-175-engineer-turns-fail-under-re
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T15:35:15Z"
 updated_at: "2026-12-10T21:08:59Z"
+last_close_out_gate_ms: 870559
+last_close_out_gate_at: "2026-12-10T21:08:59.416Z"
 review_passes: 1
 handoff_signal_retry_count: 1
 ---

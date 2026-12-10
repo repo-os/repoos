@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import {
   checkAgentCompatibility,
+  codexPathFinding,
   classifyGitSignature,
   compatibilityFindingSeverity,
   compatibilityRemediation,
@@ -746,6 +747,24 @@ describe("config key and value helpers", () => {
     const fixes = doctorRemediations(report);
     expect(fixes.length).toBeGreaterThan(0);
     expect(new Set(fixes).size).toBe(fixes.length);
+  });
+});
+
+describe("Codex PATH diagnosis", () => {
+  it("warns for distinct installs but ignores repeated paths and aliases", () => {
+    const root = tmp("codex-path-");
+    const first = join(root, "first");
+    const second = join(root, "second");
+    mkdirSync(first);
+    mkdirSync(second);
+    writeFileSync(join(first, "codex"), "", { mode: 0o755 });
+    symlinkSync(join(first, "codex"), join(second, "codex"));
+    expect(codexPathFinding([first, second, first].join(delimiter))).toBeNull();
+    rmSync(join(second, "codex"));
+    writeFileSync(join(second, "codex"), "", { mode: 0o755 });
+    const result = codexPathFinding([first, second].join(delimiter));
+    expect(result?.severity).toBe("warn");
+    expect(result?.detail).toContain("codex-code-mode-host");
   });
 });
 

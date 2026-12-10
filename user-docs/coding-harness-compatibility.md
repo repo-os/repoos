@@ -63,7 +63,7 @@ session continuation, and cancellation. The one-shot, resume, and cancellation
 seams each start a real harness run, so the probe **may consume provider
 tokens**. The command warns clearly about this, asks for confirmation when you
 are at a terminal (pass `--yes` to skip the prompt), and cleans up the fixture
-when it finishes.
+when it finishes. The Codex probe also runs a shell command and checks its output. Plain doctor warns about multiple Codex installations on PATH, which can expose a stale code-mode host.
 
 Run a probe when:
 

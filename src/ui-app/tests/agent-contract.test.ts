@@ -204,6 +204,33 @@ afterAll(() => {
   delete process.env.REPOOS_CONTRACT_BROKEN;
 });
 
+describe("Codex shell probe", () => {
+  it.each([true, false])(
+    "requires successful command output (tool succeeds: %s)",
+    async (success) => {
+      const fx = makeFixture();
+      writeFileSync(
+        fx.bin,
+        `#!/usr/bin/env bun
+const args = process.argv.slice(2);
+if (args.includes("--version")) { console.log("codex 0.175.0"); process.exit(0); }
+if (args.includes("--help")) { console.log("Usage: codex exec"); process.exit(0); }
+if (process.env.REPOOS_AGENT_CONTRACT_CANCEL_PROBE) setInterval(() => {}, 1000);
+else {
+ console.log(JSON.stringify({type:"thread.started", thread_id:"test"}));
+ if (${success} && args.some(a => a.includes("REPOOS_CODEX_TOOL_PROBE")) && args.includes("--dangerously-bypass-approvals-and-sandbox"))
+   console.log(JSON.stringify({type:"item.completed", item:{type:"command_execution", exit_code:0, aggregated_output:"REPOOS_CODEX_TOOL_PROBE"}}));
+ console.log(JSON.stringify({type:"item.completed", item:{type:"agent_message", text:"OK"}}));
+}`,
+        { mode: 0o755 },
+      );
+      const result = await runAdapterContract({ cli: "codex", bin: fx.bin, mode: "fixture" });
+      expect(result.capabilities.find((c) => c.id === "headless-one-shot")?.ok).toBe(success);
+      expect(result.passed).toBe(success);
+    },
+  );
+});
+
 describe("adapter contract suite", () => {
   it("passes every seam against a deterministic fixture opencode v2 binary", async () => {
     const fx = makeFixture();
