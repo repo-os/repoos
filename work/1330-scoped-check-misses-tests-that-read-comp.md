@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T04:43:04Z"
+updated_at: "2026-12-10T04:55:33Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
 last_handoff_failure_sha: c28e5769af0fc28821437090020cc162a9e4734b
 handoff_signal_retry_count: 2
@@ -64,3 +64,5 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T04:19:11Z · message_delivered: 2 message(s)
 - 2026-12-10T04:40:57Z · orphaned run process stopped · pid 51245 · /opt/homebrew/bin/bun run --bun test -- --changed main · cpu 0s · age 37s
 - 2026-12-10T04:43:04Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T04:53:43Z · watchdog: check wait escalated · waiting: waiting for a local check slot (2 ahead, position 3); waiting behind #1322 check (pid 59259, alive); slot holder 83382 is dead for 10s · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T04:55:33Z · watchdog: check wait ended or recovered — cleared needs_input
