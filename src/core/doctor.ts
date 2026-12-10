@@ -304,6 +304,31 @@ export function compatibilityRemediation(cli: string, result: AgentCompatibility
   );
 }
 
+/** Distinct Codex executables on PATH can select a stale code-mode host. */
+export function codexPathFinding(pathValue: string): DoctorFinding | null {
+  const executables = new Map<string, string>();
+  for (const dir of pathValue.split(delimiter)) {
+    if (!dir) continue;
+    const candidate = join(dir, process.platform === "win32" ? "codex.exe" : "codex");
+    try {
+      accessSync(candidate, constants.X_OK);
+      const target = realpathSync(candidate);
+      if (!executables.has(target)) executables.set(target, candidate);
+    } catch {
+      // Missing or inaccessible PATH entries are irrelevant.
+    }
+  }
+  if (executables.size < 2) return null;
+  return finding(
+    "runtime.codex-multiple-installs",
+    "runtime",
+    "warn",
+    "Multiple Codex installations on PATH",
+    `Distinct Codex executables were found: ${[...executables.values()].join(", ")}. A stale codex-code-mode-host on PATH can break tool execution.`,
+    "Remove stale Codex and codex-code-mode-host links from PATH, then run `repoos doctor --probe codex --yes`.",
+  );
+}
+
 export async function checkAgentCompatibility(
   config: RepoOSConfig,
   hasBin: (tool: string) => boolean,
@@ -326,6 +351,10 @@ export async function checkAgentCompatibility(
   }
 
   const findings: DoctorFinding[] = [];
+  if (enabledClis.has("codex")) {
+    const pathFinding = codexPathFinding(process.env.PATH ?? "");
+    if (pathFinding) findings.push(pathFinding);
+  }
   for (const entry of enabled) {
     const cli = entry.cli!;
     if (!enabledClis.has(cli)) continue;
