@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T17:01:36Z"
+updated_at: "2026-12-10T17:01:37Z"
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
@@ -115,4 +115,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T16:39:12Z · note: handoff requested (cli)
 - 2026-12-10T16:39:13Z · cli_override, model_override
 - 2026-12-10T17:01:36Z · status active→review
-
+- 2026-12-10T17:01:37Z · message_queued at 2026-12-10T17:01:37.605Z
