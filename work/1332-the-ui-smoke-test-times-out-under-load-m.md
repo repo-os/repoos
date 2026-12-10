@@ -12,7 +12,6 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
 updated_at: "2026-12-10T15:19:34Z"
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
@@ -90,3 +89,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T15:13:05Z · note: handoff requested (cli)
 - 2026-12-10T15:16:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T15:19:34Z · message_delivered: 1 message(s)
+
