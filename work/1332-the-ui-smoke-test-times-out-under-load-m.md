@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T09:28:28Z"
+updated_at: "2026-12-10T13:54:01Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
