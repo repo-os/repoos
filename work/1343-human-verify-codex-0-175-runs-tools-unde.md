@@ -10,7 +10,7 @@ assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T20:24:07Z"
-updated_at: "2026-12-10T20:24:11Z"
+updated_at: "2026-12-10T20:24:12Z"
 ---
 ## Problem
 
@@ -28,9 +28,20 @@ _What should the end experience be?_
 
 _Constraints, files to touch, things NOT to do._
 
+## Step-by-step guide
+Split from #1340: live verification needs a host with Codex 0.175+ (the engineer machine has 0.160).
+
+1. On the mini, update RepoOS to a build that includes #1340.
+2. Run `codex --version` and confirm it is 0.175 or newer.
+3. Run `repoos doctor --probe codex --yes` and confirm the shell tool call passes.
+4. Start one small Codex engineer task and confirm it runs commands.
+5. If both pass, record that version in `src/core/agent-compatibility.json` (an agent can do this once you confirm).
+
+
 ## Activity
 
 - 2026-12-10T20:24:07Z · created · t@t
 - 2026-12-10T20:24:08Z · needs_input
 - 2026-12-10T20:24:11Z · assigned_to
 - 2026-12-10T20:24:11Z · needs_input
+- 2026-12-10T20:24:12Z · body: Step-by-step guide (added)
