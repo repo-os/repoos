@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T04:30:14Z"
+updated_at: "2026-12-10T05:39:17Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -52,3 +52,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T04:29:47Z · ↻ resuming engineer to read queued message
 - 2026-12-10T04:30:01Z · message_delivered: 2 message(s)
 - 2026-12-10T04:30:14Z · message_queued at 2026-12-10T04:30:14.874Z
+- 2026-12-10T05:39:17Z · message_overdue: still queued after 60m without being delivered
