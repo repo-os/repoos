@@ -12,7 +12,7 @@ branch: feat/cleanup-close-or-update-stale-held-task-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:13Z"
-updated_at: "2026-12-10T17:00:06Z"
+updated_at: "2026-12-10T17:00:07Z"
 ---
 ## Problem
 #0848 is a human-held KIV task ("add a Built with RepoOS project showcase to For Clients when content is ready"). Since then the repoos.org homepage shipped a Built with RepoOS section with six approved projects (#1315, #1316). The task text lists different candidates and may mislead the next driver.
@@ -61,3 +61,4 @@ Cleanup completed 2026-12-11 (task #1334).
 - 2026-12-10T16:56:01Z · orphaned run process stopped · pid 24682 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 7m
 - 2026-12-10T16:56:46Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T17:00:06Z · status active→review
+- 2026-12-10T17:00:07Z · message_queued at 2026-12-10T17:00:07.125Z
