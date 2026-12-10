@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T07:42:24Z"
+updated_at: "2026-12-10T07:43:09Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -53,3 +53,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:42:23Z · status active→review
 - 2026-12-10T07:42:24Z · message_queued at 2026-12-10T07:42:24.070Z
 - 2026-12-10T07:42:24Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-10T07:43:09Z · note: review pass 1: needs some work
