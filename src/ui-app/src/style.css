@@ -8894,9 +8894,26 @@
     flex: none;
     white-space: nowrap;
   }
-  /* The three header links share one rhythm: 44px tall rows, a single gap. */
+  /* Header help links: one wrapped row group with even gaps (#1337). */
   .agents-page .page-header-actions {
-    gap: 0 16px;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .agents-page .agent-tabs,
+  .agents-page .agent-tab-panel {
+    padding-inline: 0;
+  }
+  .agents-page .sec-label--with-refresh {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .agents-page .sec-label--with-refresh .agents-refresh-models {
+    flex: 0 0 100%;
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
   }
   .agent-tabs .tab-btn {
     min-width: 44px;
@@ -11356,6 +11373,15 @@
 .agent-tab-panel {
   background: transparent;
   border: none;
+  padding: 0 18px 6px;
+  margin-bottom: 16px;
+}
+.agents-page .agent-tab-panel .sec-label {
+  padding-top: 16px;
+  margin-bottom: 4px;
+}
+.agents-page .agents-refresh-models {
+  margin-left: auto;
 }
 .agent-card {
   border: 1px solid var(--border);
@@ -17927,8 +17953,6 @@
     min-width: 0;
     max-width: 52ch;
   }
-  /* The status card / done-error keep their own 22px gutter (scoped rules in
-     TaskDrawer beat a global override, and 22px already fits a 360px phone). */
   .drawer-body {
     padding: 16px;
     overflow-x: hidden;

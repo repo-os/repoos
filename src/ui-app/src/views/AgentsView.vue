@@ -838,12 +838,8 @@ onUnmounted(() => {
         class="agents-tab-content"
         :class="{ 'agents-tab-content--playground': activeTab === 'playground' }"
       >
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'default'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'default'">
+          <div class="sec-label sec-label--with-refresh">
             <span class="live-dot"></span>Default agents
             <!-- <a
             class="model-pricing-link"
@@ -858,7 +854,7 @@ onUnmounted(() => {
             <Button
               variant="outline"
               size="sm"
-              style="margin-left: auto"
+              class="agents-refresh-models"
               :disabled="modelsLoading"
               @click="loadModels(true)"
             >
@@ -906,12 +902,8 @@ onUnmounted(() => {
           />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'default'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'default'">
+          <div class="sec-label">
             <span class="live-dot" style="background: var(--violet, var(--cyan))"></span>Custom
             agents
           </div>
@@ -957,12 +949,8 @@ onUnmounted(() => {
           />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'team'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'team'">
+          <div class="sec-label">
             <span class="live-dot" style="background: var(--green)"></span>Build your team
           </div>
           <div class="agent-desc">
@@ -997,23 +985,15 @@ onUnmounted(() => {
           <BuiltInAgentCard agent="docs-debt" />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'scheduled'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
+        <div class="agent-tab-panel" v-show="activeTab === 'scheduled'">
           <ScheduledTasksPanel />
         </div>
         <div class="agent-tab-panel" v-show="activeTab === 'reminders'">
           <RemindersPanel />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'detected'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'detected'">
+          <div class="sec-label">
             <span class="live-dot" style="background: var(--violet, var(--cyan))"></span>
             Detected coding agents
             <Button

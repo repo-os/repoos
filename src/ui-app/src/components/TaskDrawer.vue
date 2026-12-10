@@ -8702,6 +8702,16 @@ watch(
   background: var(--red);
 }
 
+/* #1337: match the 16px quickbar gutter on a phone, not the desktop 22px card inset. */
+@media (max-width: 719.98px) {
+  .drawer-status-summary,
+  .drawer-done-error {
+    width: auto;
+    margin-inline: 16px;
+    box-sizing: border-box;
+  }
+}
+
 .drawer-status-l2,
 .drawer-status-l3 {
   color: var(--txt-dim);
