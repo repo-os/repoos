@@ -274,11 +274,40 @@ function formatPageErrors(getErrors: () => readonly string[]): string {
 }
 
 /**
+ * What the page looked like when a wait gave up. Read at timeout, same as
+ * console errors, so a miss names the board-settled hook and how many cards
+ * were actually painted (#1332).
+ */
+async function formatPageState(page: SmokePage): Promise<string> {
+  try {
+    const snap = await page.evaluate(() => {
+      const work = document.querySelector(".work-page");
+      const loadError = document.querySelector("[data-testid='work-load-error']");
+      return {
+        href: location.href,
+        boardSettled: work?.getAttribute("data-board-settled") ?? null,
+        boardError: work?.getAttribute("data-board-error") ?? null,
+        loadError: loadError?.textContent?.replace(/\s+/g, " ").trim().slice(0, 300) ?? null,
+        taskCards: document.querySelectorAll(".task-card").length,
+        loadingShell: document.querySelector(".main-route.page-loading") !== null,
+      };
+    });
+    return `\n  page state: ${JSON.stringify(snap)}`;
+  } catch (err) {
+    return `\n  page state: (unavailable: ${errorMessage(err)})`;
+  }
+}
+
+/**
  * Wait for a concrete readiness condition in the page. On timeout the error
  * names what was missing and lists the console/page errors seen by then, so a
  * loaded-machine failure is diagnosable (#1332). `pageErrors` is a getter so
  * errors emitted during the wait are included. Always passes the timeout in
  * Playwright's third `options` slot.
+ *
+ * Poll on a timer, never `requestAnimationFrame`. WebKit stops firing frames
+ * once a headless page is idle, so an rAF poll can sit on a painted card for
+ * the whole timeout (seen on the thinkpad gate, fixture card 9001).
  */
 export async function waitForReady(
   page: SmokePage,
@@ -286,18 +315,15 @@ export async function waitForReady(
   fn: () => unknown,
   timeout: number,
   pageErrors: () => readonly string[] = () => [],
-  polling?: number | "raf",
+  polling = 100,
 ): Promise<void> {
   try {
-    await page.waitForFunction(
-      fn,
-      undefined,
-      polling === undefined ? { timeout } : { timeout, polling },
-    );
+    await page.waitForFunction(fn, undefined, { timeout, polling });
   } catch (err) {
     const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
     const errors = formatPageErrors(pageErrors);
-    throw new Error(`Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}`);
+    const state = await formatPageState(page);
+    throw new Error(`Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}${state}`);
   }
 }
 
@@ -319,8 +345,9 @@ export async function clickWhenReady(
   } catch (err) {
     const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
     const errors = formatPageErrors(pageErrors);
+    const state = await formatPageState(page);
     throw new Error(
-      `Timed out after ${timeout}ms clicking ${what} [${selector}] (${reason})${errors}`,
+      `Timed out after ${timeout}ms clicking ${what} [${selector}] (${reason})${errors}${state}`,
     );
   }
 }

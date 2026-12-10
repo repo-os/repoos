@@ -104,6 +104,7 @@ describe("waitForReady (#1332)", () => {
     await waitForReady(page, "test widget", () => true, 1234);
     expect(waitForFunction).toHaveBeenCalledWith(expect.any(Function), undefined, {
       timeout: 1234,
+      polling: 100,
     });
   });
 
@@ -112,6 +113,14 @@ describe("waitForReady (#1332)", () => {
       waitForFunction: vi
         .fn()
         .mockRejectedValue(new Error("waitForFunction: Timeout 100ms exceeded.")),
+      evaluate: vi.fn().mockResolvedValue({
+        href: "http://127.0.0.1/work",
+        boardSettled: null,
+        boardError: null,
+        loadError: null,
+        taskCards: 0,
+        loadingShell: true,
+      }),
     } as unknown as SmokePage;
     await expect(
       waitForReady(
@@ -131,6 +140,9 @@ describe("waitForReady (#1332)", () => {
         () => ["oops"],
       ),
     ).rejects.toThrow(/page console errors:\n\s+- oops/);
+    await expect(
+      waitForReady(page, "the board pane", () => false, 100, () => ["oops"]),
+    ).rejects.toThrow(/page state:.*loadingShell":true/);
   });
 
   it("reads page errors at timeout, not at call time", async () => {
@@ -143,6 +155,7 @@ describe("waitForReady (#1332)", () => {
     });
     const page = {
       waitForFunction: vi.fn().mockImplementation(() => pending),
+      evaluate: vi.fn().mockResolvedValue({ taskCards: 0 }),
     } as unknown as SmokePage;
     const waiting = waitForReady(
       page,
@@ -164,6 +177,7 @@ describe("waitForReady (#1332)", () => {
     });
     const page = {
       click: vi.fn().mockImplementation(() => pending),
+      evaluate: vi.fn().mockResolvedValue({ taskCards: 0 }),
     } as unknown as SmokePage;
     const clicking = clickWhenReady(page, "the board pane", ".board", () => errors, 100);
     errors.push("emitted during the wait");

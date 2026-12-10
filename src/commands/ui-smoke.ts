@@ -112,7 +112,6 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
     () => !document.querySelector(".main-route.page-loading"),
     120_000,
     allErrs,
-    "raf",
   );
   await waitForReady(
     page,
@@ -152,20 +151,47 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
     30_000,
     allErrs,
   );
+  // `.work-page[data-board-settled]` flips when the board fetch finishes
+  // (success or error). That is the readiness event; the card check below is
+  // the painted result of it, polled on a timer so an idle WebKit page still
+  // observes it.
+  await waitForReady(
+    page,
+    'the board fetch to settle (.work-page[data-board-settled="true"])',
+    () => document.querySelector(".work-page")?.getAttribute("data-board-settled") === "true",
+    120_000,
+    allErrs,
+  );
+  const boardError = await page.evaluate(
+    () => document.querySelector(".work-page")?.getAttribute("data-board-error") ?? "",
+  );
+  if (boardError) {
+    throw new Error(
+      `Board fetch failed before the fixture card could render: ${boardError}${formatSmokeErrors()}`,
+    );
+  }
   await waitForReady(
     page,
     `a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles`,
     () => {
-      if (document.querySelector('[data-testid="work-load-error"]')) return false;
       const card = document.querySelector('.task-card[data-task-id="9001"]');
       if (!(card instanceof HTMLElement)) return false;
       const r = card.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     },
-    120_000,
+    30_000,
     allErrs,
-    "raf",
   );
+}
+
+function formatSmokeErrors(): string {
+  let errors: string[] = [];
+  try {
+    errors = allErrs();
+  } catch {
+    return "";
+  }
+  return errors.length ? `\n  page console errors:\n${errors.map((e) => `    - ${e}`).join("\n")}` : "";
 }
 
 async function runUISmokeTest(): Promise<void> {
