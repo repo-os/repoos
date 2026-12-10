@@ -28,6 +28,8 @@ import {
   localCheckLockRoot,
   localFallbackSerializeLockRoot,
   playwrightLockRoot,
+  sharedAndroidCountsTowardBudget,
+  sharedAndroidHolderStartToken,
   sharedAndroidRunning,
 } from "../../core/cross-process-slots.js";
 import { ConcurrencyGate } from "../../core/concurrency-gate.js";
@@ -192,6 +194,118 @@ describe("cross-process local check slots", () => {
     expect(sharedAndroidRunning(wrapper)).toBe(true);
     const lockRoot = join(root, "slots");
     expect(heavyJobCounts(lockRoot, () => sharedAndroidRunning(wrapper)).running).toBe(1);
+  });
+
+  function fakeEmuWithStarter(root: string): {
+    wrapper: string;
+    starterPath: string;
+    stopFlag: string;
+  } {
+    const stopFlag = join(root, "emu-stopped");
+    const starterPath = join(root, "starter.json");
+    const wrapper = join(root, "emu");
+    writeFileSync(
+      wrapper,
+      `#!/bin/sh
+case "$1" in
+  status) printf "emulator-5590 device\\n" ;;
+  stop) touch ${stopFlag} ;;
+esac
+`,
+    );
+    chmodSync(wrapper, 0o755);
+    return { wrapper, starterPath, stopFlag };
+  }
+
+  it("reclaims an orphan emulator when the starter is dead and no marked check runs (#1329)", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-reclaim-"));
+    dirs.push(root);
+    const lockRoot = join(root, "slots");
+    const { wrapper, starterPath, stopFlag } = fakeEmuWithStarter(root);
+    writeFileSync(
+      starterPath,
+      JSON.stringify({ pid: 2_147_483_647, startToken: "gone", project: "demo" }),
+    );
+    expect(sharedAndroidRunning(wrapper, { starterPath, lockRoot, reclaimOrphan: true })).toBe(
+      false,
+    );
+    expect(existsSync(stopFlag)).toBe(true);
+    expect(existsSync(starterPath)).toBe(false);
+  });
+
+  it("does not reclaim when the starter pid and token are still live (#1329)", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-live-starter-"));
+    dirs.push(root);
+    const { wrapper, starterPath, stopFlag } = fakeEmuWithStarter(root);
+    const token = sharedAndroidHolderStartToken(process.pid);
+    expect(token).toBeTruthy();
+    writeFileSync(
+      starterPath,
+      JSON.stringify({ pid: process.pid, startToken: token, project: "demo" }),
+    );
+    expect(sharedAndroidRunning(wrapper, { starterPath, reclaimOrphan: true })).toBe(true);
+    expect(existsSync(stopFlag)).toBe(false);
+  });
+
+  it("does not reclaim an emulator while a marked shared-android check holds a slot (#1329)", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-marked-check-"));
+    dirs.push(root);
+    const lockRoot = join(root, "slots");
+    const { wrapper, starterPath, stopFlag } = fakeEmuWithStarter(root);
+    writeFileSync(
+      starterPath,
+      JSON.stringify({ pid: 2_147_483_647, startToken: "gone", project: "demo" }),
+    );
+    const release = await acquireCrossProcessSlot({
+      slots: 1,
+      lockRoot,
+      waitTimeoutMs: 5_000,
+      sharedAndroid: true,
+      androidCheck: true,
+      androidRunning: () => true,
+    });
+    expect(sharedAndroidRunning(wrapper, { starterPath, lockRoot, reclaimOrphan: true })).toBe(
+      true,
+    );
+    expect(existsSync(stopFlag)).toBe(false);
+    release();
+  });
+
+  it("keeps counting a dead starter on the stats path until admission reclaims (#1329)", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-stats-dead-"));
+    dirs.push(root);
+    const lockRoot = join(root, "slots");
+    const { wrapper, starterPath } = fakeEmuWithStarter(root);
+    writeFileSync(
+      starterPath,
+      JSON.stringify({ pid: 2_147_483_647, startToken: "gone", project: "demo" }),
+    );
+    const probe = () =>
+      sharedAndroidCountsTowardBudget(true, "emulator-5590 device\n", wrapper, {
+        starterPath,
+        lockRoot,
+        reclaimOrphan: false,
+      });
+    expect(probe()).toBe(true);
+    expect(heavyJobCounts(lockRoot, probe).running).toBe(1);
+  });
+
+  it("does not run emu stop when sharedAndroidCountsTowardBudget has reclaimOrphan false (#1329)", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-no-stats-reclaim-"));
+    dirs.push(root);
+    const { wrapper, starterPath, stopFlag } = fakeEmuWithStarter(root);
+    writeFileSync(
+      starterPath,
+      JSON.stringify({ pid: 2_147_483_647, startToken: "gone", project: "demo" }),
+    );
+    expect(
+      sharedAndroidCountsTowardBudget(true, "emulator-5590 device\n", wrapper, {
+        starterPath,
+        lockRoot: join(root, "slots"),
+        reclaimOrphan: false,
+      }),
+    ).toBe(true);
+    expect(existsSync(stopFlag)).toBe(false);
   });
 
   it("accounts for one shared emulator across projects and recovers dead holders", async () => {

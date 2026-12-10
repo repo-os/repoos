@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1676248
-last_close_out_gate_at: "2026-12-10T20:31:00.881Z"
 id: "1329"
 title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
 type: feature
-status: review
+status: done
 priority: p3
 area: infra
+merged_commit: 7a22f1dd177d19c78e50ee75c7fa06d6aeae515b
 assigned_to: ai
 created_by: t@t
 branch: feat/reclaim-an-orphaned-shared-android-emula
@@ -14,6 +13,8 @@ cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
 updated_at: "2026-12-10T20:31:00Z"
+last_close_out_gate_ms: 1676248
+last_close_out_gate_at: "2026-12-10T20:31:00.881Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
