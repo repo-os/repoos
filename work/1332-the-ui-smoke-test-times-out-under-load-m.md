@@ -57,3 +57,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T14:06:26Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T14:10:41Z · queued message undelivered for 6m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T14:10:43Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Restoring the loading-skeleton readiness gate and direct `/work` navigation — the 10s fixture-card wait was too aggressive under load. · stderr: (empty)
+- 2026-12-10T14:10:43Z · message_delivered: 1 message(s)
