@@ -2,7 +2,7 @@
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T02:20:19Z"
+updated_at: "2026-12-10T02:20:33Z"
 ---
 ## Problem
 Several tests pass or fail depending on the live state of the host, which makes close-outs flaky: `tests/servers-command.test.ts` > "groups running, inactive, and stale entries, deduplicates roots, and omits removed roots" failed on a host with real RepoOS servers registered; `tests/debugger-integration.test.ts` > "does not re-broadcast a turn the panel already drew optimistically (#0443)" failed under load; `src/ui-app/tests/local-resource-gates.test.ts` cases for the slot pool fail with slot timeouts when other checks hold real slots in `~/.repoos/local-check-slots`.
@@ -32,3 +32,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 
 - 2026-12-10T02:11:52Z · created · t@t
 - 2026-12-10T02:20:19Z · cli_override, model_override
+- 2026-12-10T02:20:33Z · status inbox→ready
