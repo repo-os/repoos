@@ -967,7 +967,12 @@ function openHeld(task: Task): void {
       >
     </main>
   </template>
-  <div v-else class="work-page">
+  <div
+    v-else
+    class="work-page"
+    :data-board-settled="repo.loading ? undefined : 'true'"
+    :data-board-error="repo.boardLoadError || undefined"
+  >
     <RouteNotice
       v-if="missingTaskId"
       title="This task isn't on the board"

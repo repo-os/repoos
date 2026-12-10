@@ -48,6 +48,7 @@ import {
   type SmokeBrowser,
   type SmokeContext,
   type SmokePage,
+  waitForReady,
 } from "./ui-harness.js";
 
 // ── Theme scope → rendered attributes ───────────────────────────────────
@@ -879,9 +880,12 @@ interface ScreenState {
 /** Navigate and wait for the SPA to render with its theme applied. */
 async function gotoApp(page: SmokePage, url: string, path: string): Promise<void> {
   await page.goto(url + path, { waitUntil: "load", timeout: 20_000 });
-  await page.waitForFunction(() => Boolean(document.querySelector("#app")?.textContent?.trim()), {
-    timeout: 10_000,
-  });
+  await waitForReady(
+    page,
+    "#app to render content",
+    () => Boolean(document.querySelector("#app")?.textContent?.trim()),
+    10_000,
+  );
   // `data-ui-theme` is written ONLY by the config store's async `load()`
   // (index.html sets `data-theme` pre-paint but never the ui theme), so its
   // presence means the app's own theme application has finished. Without this
@@ -910,7 +914,7 @@ async function gotoApp(page: SmokePage, url: string, path: string): Promise<void
 /** Best-effort wait; false means the expectation was not met (not fatal). */
 async function waitFor(page: SmokePage, fn: () => unknown, timeout: number): Promise<boolean> {
   try {
-    await page.waitForFunction(fn, { timeout });
+    await page.waitForFunction(fn, undefined, { timeout });
     return true;
   } catch {
     return false;

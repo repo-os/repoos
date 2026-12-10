@@ -71,7 +71,16 @@ export interface SmokePage {
   evaluate<R, A = undefined>(fn: (arg: A) => R, arg?: A): Promise<R>;
   $(selector: string): Promise<unknown>;
   setViewportSize(viewport: { width: number; height: number }): Promise<void>;
-  waitForFunction(fn: () => unknown, options?: { timeout?: number }): Promise<unknown>;
+  /**
+   * Playwright's signature is `(fn, arg, options)`: the timeout is the THIRD
+   * parameter. Passing `{ timeout }` second sets the page-function argument and
+   * silently leaves the 30 s default (#1332), so `arg` is typed `undefined`.
+   */
+  waitForFunction(
+    fn: () => unknown,
+    arg: undefined,
+    options?: { timeout?: number; polling?: number | "raf" },
+  ): Promise<unknown>;
   waitForTimeout(ms: number): Promise<void>;
   /**
    * Real pointer click: unlike `el.click()` in evaluate, the browser runs the
@@ -245,4 +254,102 @@ export function combineHarnessErrors(primary: unknown, teardown: unknown): Error
   return new Error(`${errorMessage(primary)}; teardown also failed: ${errorMessage(teardown)}`, {
     cause: [primary, teardown],
   });
+}
+
+/**
+ * Page errors are read through a getter, not a snapshot: a wait can run for
+ * minutes, and the errors that explain the timeout usually arrive *during* it.
+ * Evaluating the array at call time would report only pre-wait errors (#1332).
+ */
+function formatPageErrors(getErrors: () => readonly string[]): string {
+  let errors: readonly string[];
+  try {
+    errors = getErrors();
+  } catch (err) {
+    return `\n  page console errors: (unavailable: ${errorMessage(err)})`;
+  }
+  return errors.length
+    ? `\n  page console errors:\n${errors.map((e) => `    - ${e}`).join("\n")}`
+    : "\n  page console errors: (none)";
+}
+
+/**
+ * What the page looked like when a wait gave up. Read at timeout, same as
+ * console errors, so a miss names the board-settled hook and how many cards
+ * were actually painted (#1332).
+ */
+async function formatPageState(page: SmokePage): Promise<string> {
+  try {
+    const snap = await page.evaluate(() => {
+      const work = document.querySelector(".work-page");
+      const loadError = document.querySelector("[data-testid='work-load-error']");
+      return {
+        href: location.href,
+        boardSettled: work?.getAttribute("data-board-settled") ?? null,
+        boardError: work?.getAttribute("data-board-error") ?? null,
+        loadError: loadError?.textContent?.replace(/\s+/g, " ").trim().slice(0, 300) ?? null,
+        taskCards: document.querySelectorAll(".task-card").length,
+        loadingShell: document.querySelector(".main-route.page-loading") !== null,
+      };
+    });
+    return `\n  page state: ${JSON.stringify(snap)}`;
+  } catch (err) {
+    return `\n  page state: (unavailable: ${errorMessage(err)})`;
+  }
+}
+
+/**
+ * Wait for a concrete readiness condition in the page. On timeout the error
+ * names what was missing and lists the console/page errors seen by then, so a
+ * loaded-machine failure is diagnosable (#1332). `pageErrors` is a getter so
+ * errors emitted during the wait are included. Always passes the timeout in
+ * Playwright's third `options` slot.
+ *
+ * Poll on a timer, never `requestAnimationFrame`. WebKit stops firing frames
+ * once a headless page is idle, so an rAF poll can sit on a painted card for
+ * the whole timeout (seen on the thinkpad gate, fixture card 9001).
+ */
+export async function waitForReady(
+  page: SmokePage,
+  what: string,
+  fn: () => unknown,
+  timeout: number,
+  pageErrors: () => readonly string[] = () => [],
+  polling = 100,
+): Promise<void> {
+  try {
+    await page.waitForFunction(fn, undefined, { timeout, polling });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+    const errors = formatPageErrors(pageErrors);
+    const state = await formatPageState(page);
+    throw new Error(
+      `Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}${state}`,
+    );
+  }
+}
+
+/**
+ * Real pointer click with an explicit bound (Playwright waits for the target to
+ * be visible, enabled and stable within it). A timeout names the element and prints the page errors
+ * instead of Playwright's anonymous 30 s ceiling (#1332). `pageErrors` is a
+ * getter so errors emitted while the click waits are included.
+ */
+export async function clickWhenReady(
+  page: SmokePage,
+  what: string,
+  selector: string,
+  pageErrors: () => readonly string[] = () => [],
+  timeout = 20_000,
+): Promise<void> {
+  try {
+    await page.click(selector, { timeout });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+    const errors = formatPageErrors(pageErrors);
+    const state = await formatPageState(page);
+    throw new Error(
+      `Timed out after ${timeout}ms clicking ${what} [${selector}] (${reason})${errors}${state}`,
+    );
+  }
 }

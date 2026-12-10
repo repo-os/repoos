@@ -126,6 +126,7 @@ async function expectNoHorizontalOverflow(
         window.innerWidth < 720
           ? document.querySelector('[data-testid="mobile-work-queue"]') !== null
           : document.querySelector(".work-page") !== null,
+      undefined,
       { timeout: 10_000 },
     );
   }
@@ -161,10 +162,11 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/work`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="work-load-error"]') !== null,
+        undefined,
         { timeout: 10_000 },
       );
       // The loading shell must have resolved to the error, not spun forever.
-      await page.waitForFunction(() => !document.querySelector(".page-loading"), {
+      await page.waitForFunction(() => !document.querySelector(".page-loading"), undefined, {
         timeout: 5_000,
       });
       const text = await page.evaluate(
@@ -175,9 +177,13 @@ describeBrowser("slow network and offline QA (#1226)", () => {
 
       // The global recovery banner names the problem in plain English too.
       await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-      await page.waitForFunction(() => document.querySelector(".ui-recovery-banner") !== null, {
-        timeout: 10_000,
-      });
+      await page.waitForFunction(
+        () => document.querySelector(".ui-recovery-banner") !== null,
+        undefined,
+        {
+          timeout: 10_000,
+        },
+      );
       const banner = await page.evaluate(() => {
         const el = document.querySelector(".ui-recovery-banner");
         return { title: el?.querySelector("strong")?.textContent ?? "" };
@@ -200,10 +206,14 @@ describeBrowser("slow network and offline QA (#1226)", () => {
         ["/settings", "Couldn’t load settings"],
       ] as const) {
         await page.goto(`${server!.url}${route}`, { waitUntil: "load", timeout: 20_000 });
-        await page.waitForFunction(() => document.querySelector(".page-load-error") !== null, {
-          timeout: 10_000,
-        });
-        await page.waitForFunction(() => !document.querySelector(".page-skeleton"), {
+        await page.waitForFunction(
+          () => document.querySelector(".page-load-error") !== null,
+          undefined,
+          {
+            timeout: 10_000,
+          },
+        );
+        await page.waitForFunction(() => !document.querySelector(".page-skeleton"), undefined, {
           timeout: 5_000,
         });
         const text = await page.evaluate(
@@ -230,6 +240,7 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/work`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="work-load-error"]') !== null,
+        undefined,
         { timeout: 10_000 },
       );
       const text = await page.evaluate(
@@ -239,13 +250,21 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       expect(text).toContain("The server hit an unexpected error");
 
       await page.goto(`${server!.url}/agents`, { waitUntil: "load", timeout: 20_000 });
-      await page.waitForFunction(() => document.querySelector(".page-load-error") !== null, {
-        timeout: 10_000,
-      });
+      await page.waitForFunction(
+        () => document.querySelector(".page-load-error") !== null,
+        undefined,
+        {
+          timeout: 10_000,
+        },
+      );
       await page.goto(`${server!.url}/settings`, { waitUntil: "load", timeout: 20_000 });
-      await page.waitForFunction(() => document.querySelector(".page-load-error") !== null, {
-        timeout: 10_000,
-      });
+      await page.waitForFunction(
+        () => document.querySelector(".page-load-error") !== null,
+        undefined,
+        {
+          timeout: 10_000,
+        },
+      );
       expect(bootErrors).toEqual([]);
     } finally {
       await page.close();
@@ -274,7 +293,7 @@ describeBrowser("slow network and offline QA (#1226)", () => {
         waitUntil: "load",
         timeout: 20_000,
       });
-      await page.waitForFunction(() => document.querySelector(".drawer") !== null, {
+      await page.waitForFunction(() => document.querySelector(".drawer") !== null, undefined, {
         timeout: 15_000,
       });
       const drawer = await page.evaluate(() => {
@@ -302,6 +321,7 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/work`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => (document.body.textContent ?? "").includes("Smoke review fixture"),
+        undefined,
         { timeout: 20_000 },
       );
       expect(bootErrors).toEqual([]);
@@ -323,6 +343,7 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/work`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="work-load-error"]') !== null,
+        undefined,
         { timeout: 25_000 },
       );
       const text = await page.evaluate(
@@ -337,6 +358,7 @@ describeBrowser("slow network and offline QA (#1226)", () => {
           document
             .querySelector(".ui-recovery-banner strong")
             ?.textContent?.includes("is not responding") === true,
+        undefined,
         { timeout: 20_000 },
       );
       expect(bootErrors).toEqual([]);
@@ -350,9 +372,13 @@ describeBrowser("slow network and offline QA (#1226)", () => {
     try {
       await goOffline(page);
       await page.goto(`${server!.url}/agents`, { waitUntil: "load", timeout: 20_000 });
-      await page.waitForFunction(() => document.querySelector(".page-load-error") !== null, {
-        timeout: 10_000,
-      });
+      await page.waitForFunction(
+        () => document.querySelector(".page-load-error") !== null,
+        undefined,
+        {
+          timeout: 10_000,
+        },
+      );
 
       // The server comes back: lift the interception.
       await page.unroute("**/api/**");
@@ -360,13 +386,13 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       // The app notices on its own (focus re-probes /api/health) and clears
       // the recovery banner.
       await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-      await page.waitForFunction(() => !document.querySelector(".ui-recovery-banner"), {
+      await page.waitForFunction(() => !document.querySelector(".ui-recovery-banner"), undefined, {
         timeout: 10_000,
       });
 
       // The page's own Retry button reloads its data — no full reload needed.
       await page.click(".page-load-error button");
-      await page.waitForFunction(() => document.querySelector(".agent-tabs") !== null, {
+      await page.waitForFunction(() => document.querySelector(".agent-tabs") !== null, undefined, {
         timeout: 10_000,
       });
       expect(bootErrors).toEqual([]);
@@ -382,6 +408,7 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/work`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="work-load-error"]') !== null,
+        undefined,
         { timeout: 10_000 },
       );
 
@@ -391,13 +418,15 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.unroute("**/api/**");
       await page.waitForFunction(
         () => (document.body.textContent ?? "").includes("Smoke review fixture"),
+        undefined,
         { timeout: 20_000 },
       );
-      await page.waitForFunction(() => !document.querySelector(".ui-recovery-banner"), {
+      await page.waitForFunction(() => !document.querySelector(".ui-recovery-banner"), undefined, {
         timeout: 10_000,
       });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="work-load-error"]') === null,
+        undefined,
         { timeout: 10_000 },
       );
       expect(bootErrors).toEqual([]);
@@ -413,10 +442,11 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/login`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="login-status-error"]') !== null,
+        undefined,
         { timeout: 15_000 },
       );
       // The loading shell must have resolved to the error, not spun forever.
-      await page.waitForFunction(() => !document.querySelector(".login-loading"), {
+      await page.waitForFunction(() => !document.querySelector(".login-loading"), undefined, {
         timeout: 5_000,
       });
       const text = await page.evaluate(
@@ -441,6 +471,7 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/login`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="login-status-error"]') !== null,
+        undefined,
         { timeout: 15_000 },
       );
 
@@ -471,10 +502,12 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.evaluate(() => window.dispatchEvent(new Event("focus")));
       await page.waitForFunction(
         () => document.querySelector('input[aria-label="Email address"]') !== null,
+        undefined,
         { timeout: 10_000 },
       );
       await page.waitForFunction(
         () => document.querySelector('[data-testid="login-status-error"]') === null,
+        undefined,
         { timeout: 5_000 },
       );
       expect(bootErrors).toEqual([]);
@@ -492,9 +525,10 @@ describeBrowser("slow network and offline QA (#1226)", () => {
       await page.goto(`${server!.url}/login`, { waitUntil: "load", timeout: 20_000 });
       await page.waitForFunction(
         () => document.querySelector('[data-testid="login-status-error"]') !== null,
+        undefined,
         { timeout: 20_000 },
       );
-      await page.waitForFunction(() => !document.querySelector(".login-loading"), {
+      await page.waitForFunction(() => !document.querySelector(".login-loading"), undefined, {
         timeout: 5_000,
       });
       const text = await page.evaluate(

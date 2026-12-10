@@ -189,7 +189,7 @@ async function expectNoHorizontalOverflow(page: SmokePage, width: number): Promi
 /** Open the Cut-a-release drawer directly (the page honours `?drawer=cut`). */
 async function openCutDrawer(page: SmokePage): Promise<void> {
   await page.goto(`${server!.url}/releases?drawer=cut`, { waitUntil: "load", timeout: 20_000 });
-  await page.waitForFunction(() => document.querySelector(".release-drawer") !== null, {
+  await page.waitForFunction(() => document.querySelector(".release-drawer") !== null, undefined, {
     timeout: 10_000,
   });
 }
@@ -305,9 +305,13 @@ describeBrowser("Releases publish flow failures (#1240)", { timeout: 60_000 }, (
       await setField(page, VERSION, "0.7.0");
       await setField(page, NOTES, "Fixes the publish flow");
       await page.click(PUBLISH);
-      await page.waitForFunction(() => document.querySelector(".release-drawer-error") !== null, {
-        timeout: 10_000,
-      });
+      await page.waitForFunction(
+        () => document.querySelector(".release-drawer-error") !== null,
+        undefined,
+        {
+          timeout: 10_000,
+        },
+      );
       const error = await textOf(page, ".release-drawer-error");
       expect(error).toContain("Can't reach the RepoOS server");
       expect(stub.postCount()).toBe(1);
@@ -354,9 +358,13 @@ describeBrowser("Releases publish flow failures (#1240)", { timeout: 60_000 }, (
       await openCutDrawer(page);
       await setField(page, VERSION, "0.7.0");
       await page.click(PUBLISH);
-      await page.waitForFunction(() => document.querySelector(".release-drawer-error") !== null, {
-        timeout: 15_000,
-      });
+      await page.waitForFunction(
+        () => document.querySelector(".release-drawer-error") !== null,
+        undefined,
+        {
+          timeout: 15_000,
+        },
+      );
       const headline = await textOf(page, ".release-drawer-error strong");
       expect(headline).toContain("during checking");
       expect(headline).toContain("one or more tests failed");
@@ -384,9 +392,13 @@ describeBrowser("Releases publish flow failures (#1240)", { timeout: 60_000 }, (
         },
       });
       await page.goto(`${server!.url}/releases`, { waitUntil: "load", timeout: 20_000 });
-      await page.waitForFunction(() => document.querySelector(".ff-error[role='alert']") !== null, {
-        timeout: 10_000,
-      });
+      await page.waitForFunction(
+        () => document.querySelector(".ff-error[role='alert']") !== null,
+        undefined,
+        {
+          timeout: 10_000,
+        },
+      );
       const text = await textOf(page, ".ff-error[role='alert']");
       expect(text).toContain("The release workflow failed");
       expect(text).toContain("publish");
