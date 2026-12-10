@@ -11,7 +11,7 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T18:41:50Z"
+updated_at: "2026-12-10T18:42:48Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
@@ -30,6 +30,8 @@ The `emu` wrapper records its starter (pid + start token + project) when it star
 Depends on #1324 landing. See docs/shared-android-accounting.md.
 
 The human-applied wrapper part (deploying the starter-file writer on bee's `~/bin/emu`) is split into #1342 (human task, depends on this one); agents must not edit ~/bin/emu on bee.
+
+Server-side finalization check failed twice with ui-smoke "smoke fixture task card: waitForFunction: Timeout 40000ms exceeded" — this is the known smoke-under-load flake tracked as #1332 (same waitForFunction signature, triggered by concurrent checks on the host). Local verification passes: scoped `repoos check --changed main` green twice, isolated `repoos check --step ui-smoke` green, all 35 local-resource-gates tests pass. The branch touches no UI code; not fixable on this task without scope creep.
 
 ## Activity
 
@@ -87,3 +89,4 @@ The human-applied wrapper part (deploying the starter-file writer on bee's `~/bi
 - 2026-12-10T18:36:49Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T18:37:02Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The isolated `ui-smoke` re-run is still going — it escalated to remote validation via Tailscale (the local check host had a problem, retrying on another host). That's the gate working as designed; I'll wait for its verdict and re-emit the … · stderr: (empty)
 - 2026-12-10T18:41:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T18:42:48Z · body: Notes for AI (added 1)
