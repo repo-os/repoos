@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T08:46:09Z"
-review_passes: 3
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
@@ -14,6 +12,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
+updated_at: "2026-12-10T08:48:53Z"
+review_passes: 3
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -92,4 +92,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:44:52Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-10T08:46:09Z · note: review pass 3: needs some work
 - 2026-12-10T08:46:09Z · needs_input
-
+- 2026-12-10T08:48:53Z · message_delivered: 1 message(s)
