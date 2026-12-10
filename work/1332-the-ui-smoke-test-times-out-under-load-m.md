@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T13:54:10Z"
+updated_at: "2026-12-10T14:05:08Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -51,3 +51,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T13:54:03Z · status ready→active
 - 2026-12-10T13:54:06Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T13:54:10Z · message_delivered: 1 message(s)
+- 2026-12-10T14:05:08Z · message_queued at 2026-12-10T14:05:08.051Z
