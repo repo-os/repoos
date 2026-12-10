@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T03:13:50Z"
+updated_at: "2026-12-10T03:42:39Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -49,3 +49,6 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T03:08:36Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T03:13:47Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-10T03:13:50Z · note: handoff requested (cli)
+- 2026-12-10T03:17:47Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T03:40:56Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-10T03:42:39Z · message_queued at 2026-12-10T03:42:39.998Z
