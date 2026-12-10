@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:44:51Z"
+updated_at: "2026-12-10T08:44:52Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -85,4 +85,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:42:16Z · note: handoff requested (cli)
 - 2026-12-10T08:43:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T08:44:51Z · status active→review
-
+- 2026-12-10T08:44:52Z · message_queued at 2026-12-10T08:44:52.416Z
