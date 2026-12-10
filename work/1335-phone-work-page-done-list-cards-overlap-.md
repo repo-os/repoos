@@ -86,3 +86,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:18:00Z · watchdog: check wait escalated · waiting: waiting for a local check slot (2 ahead, position 3); waiting behind #1331 check (pid 50205, alive); slot holder 83382 is dead for 13s · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-10T06:21:38Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-10T06:23:30Z · message_queued at 2026-12-10T06:23:30.366Z
+- 2026-12-10T06:23:30Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
