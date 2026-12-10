@@ -87,10 +87,15 @@ froze with “System UI isn't responding”. The [shared Android host guide](../
 records a shared emulator and host-wide Gradle limits. Native RepoOS Hub mobile
 testing (#0300, not started) can adopt it later.
 
-A running emulator should count as a heavy job in the host-wide budget, but
-pressure measurements and heavy slots are distinct mechanisms. Follow-up #1324
-should design lifecycle and accounting so an emulator-backed check cannot
-deadlock or double-count; this task changes neither guard behavior nor thresholds.
+The host-wide heavy-slot pool counts the shared emulator once when `~/bin/emu
+status` reports an ADB emulator serial. Allocation is serialized across
+projects, and dead check holders are reclaimed as before. A check plan that
+selects a step declaring `sharedAndroidCheck = true` gets
+`REPOOS_SHARED_ANDROID_CHECK=1` set by `repoos check` (set it by hand only for
+ad-hoc commands); at a one-slot limit
+it can run alongside the emulator, one check at a time. The emulator is still
+visible in the running count. See [shared emulator accounting](shared-android-accounting.md)
+for lifecycle and discovery limits. Pressure verdicts and thresholds are unchanged.
 
 ## Shared engineer heavy slots (#0961)
 

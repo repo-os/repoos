@@ -1,13 +1,12 @@
 ---
-last_close_out_gate_ms: 1890481
-last_close_out_gate_at: "2026-12-10T07:14:18.557Z"
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
-status: review
+status: done
 priority: p2
 area: infra
 depends_on: ["1323"]
+merged_commit: aadffff48fec889c9dfd6f4c4d1aa5fc46e6bf73
 assigned_to: ai
 created_by: t@t
 branch: feat/account-for-shared-android-emulators-in-
@@ -17,6 +16,8 @@ review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
 updated_at: "2026-12-10T07:14:18Z"
+last_close_out_gate_ms: 1890481
+last_close_out_gate_at: "2026-12-10T07:14:18.557Z"
 review_passes: 6
 last_check_failure: "repoos check at 2026-12-10T04:53:31.866Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
