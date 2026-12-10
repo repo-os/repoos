@@ -2,16 +2,16 @@
 id: "1329"
 title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
 type: feature
-status: ready
+status: active
 priority: p3
 area: infra
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T17:09:55Z"
+updated_at: "2026-12-10T17:10:17Z"
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
@@ -32,3 +32,4 @@ Depends on #1324 landing. See docs/shared-android-accounting.md.
 - 2026-12-10T01:15:19Z · created · t@t
 - 2026-12-10T17:09:48Z · cli_override, model_override
 - 2026-12-10T17:09:55Z · status inbox→ready
+- 2026-12-10T17:10:17Z · status ready→active, branch
