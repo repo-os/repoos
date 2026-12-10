@@ -47,6 +47,12 @@ then propagate:
 5. The result lists **applied**, **unreachable** or **refused** per project and
    host. The receiver also reports allowed CLIs the host is not logged in to;
    logins and credentials are never synced.
+6. **The push is in the background (#1336).** The request returns right after
+   the local write; discovery, SSH (concurrent, 10 s per host) and the login
+   probe run afterwards. Remote members show **pending** until they answer. The
+   UI polls `GET /api/budget/allowlist-group/propagation` and offers **Retry**
+   (`POST …/propagation/retry`, skips members that already applied). The CLI
+   sends `wait: true` and still prints every outcome inline.
 
 Timed pauses (`pausedUntil`) need no timer: selection evaluates the deadline at
 call time, so an expired pause stops blocking starts on every member.
