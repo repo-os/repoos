@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T05:42:50Z"
-review_passes: 6
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
@@ -16,6 +14,8 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
+updated_at: "2026-12-10T05:42:56Z"
+review_passes: 6
 last_check_failure: "repoos check at 2026-12-10T04:53:31.866Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 handoff_signal_retry_count: 2
