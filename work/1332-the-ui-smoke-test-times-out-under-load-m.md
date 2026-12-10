@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T17:09:23Z"
+updated_at: "2026-12-10T17:09:32Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
