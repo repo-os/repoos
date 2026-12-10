@@ -45,3 +45,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 - 2026-12-10T21:01:39Z · body
 - 2026-12-10T21:06:50Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T21:08:46Z · status active→review
+- 2026-12-10T21:08:46Z · message_queued at 2026-12-10T21:08:46.541Z
