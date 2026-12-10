@@ -110,7 +110,9 @@ export async function runDeploy(options: RunDeployOptions): Promise<RunDeployRes
   const queueCap = cfg.queueCap ?? DEFAULT_DEPLOY_QUEUE_CAP;
   if (deployQueueSaturated(paths.lockRoot, queueCap)) {
     const waiting = countSlotWaiters(paths.lockRoot);
-    await log(`deploy queue full (${waiting} waiting, cap ${queueCap}); skipping run for ${commit}`);
+    await log(
+      `deploy queue full (${waiting} waiting, cap ${queueCap}); skipping run for ${commit}`,
+    );
     return { ok: true, commit, output: lines.join("\n") };
   }
 
