@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:13:05Z"
+updated_at: "2026-12-10T08:13:09Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -66,3 +66,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T08:08:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T08:13:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The branch contains the capture probe, headless-review handling, capture failure guidance, and setup documentation. **The task is not ready for handoff:** the required offscreen proof for a real JaiNotes Mac view is still missing. The avai… · stderr: Reading additional input from stdin...
 - 2026-12-10T08:13:05Z · status active→review
+- 2026-12-10T08:13:09Z · note: shots: skipped — Docs site skipped: no docs shot declared
