@@ -41,7 +41,7 @@ Layout checks held on both builds at 768 and 1280 px. A card that stayed mounted
 1. **Done sort computes each key once.** `sortTasks` in `src/ui-app/src/stores/repo.ts` ran the activity-log regex inside the comparator, so a sort of 980 done tasks scanned bodies O(n log n) times. It now derives each key once. The ordering rules are unchanged and covered by `src/ui-app/tests/board-visibility-perf.test.ts`.
 2. **A filter that hides nothing in a column keeps that column's array.** `withoutHiddenTasks` (`src/ui-app/src/lib/boardVisibility.ts`) returns the same array when none of a column's tasks are hidden. Before, every filter change made a new Done array, which re-sorted the 980 cards.
 3. **Hidden-id and held-list identity are stable.** The held list re-derives every second while any hold is active. `keepSameIds` and `keepSameList` return the previous `Set` or array when the contents are equal, so the board does not re-render once a second for no change.
-4. **Regression test.** `src/ui-app/tests/work-board-large-perf-browser.test.ts` runs the same measurements in WebKit at all three widths. It asserts the structural invariants above and loose timing budgets (first card under 15 s, filter paint under 1.5 s, phone "Show more" under 1.5 s, idle stall under 2 s). It does not assert the medians in the table.
+4. **Regression test.** `src/ui-app/tests/work-board-large-perf-browser.test.ts` runs the same measurements in WebKit at all three widths. It asserts the structural invariants above and loose timing budgets (first card under 15 s, filter paint under 1.5 s, phone "Show more" under 1.5 s, idle stall under 3 s; open timing uses the median of three runs). It does not assert the medians in the table.
 
 ## Findings and what was not fixed
 
