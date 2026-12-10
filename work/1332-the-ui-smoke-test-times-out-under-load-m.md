@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T18:44:43Z"
+updated_at: "2026-12-10T18:53:22Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T18:43:54.923Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work)"
 review_rounds: 1
@@ -37,10 +37,10 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 ```json
 [
 {
-  "label": "Work board after the board fetch settles",
-  "target": "default",
-  "route": "/work",
-  "highlight": ".work-page"
+"label": "Work board after the board fetch settles",
+"target": "default",
+"route": "/work",
+"highlight": ".work-page"
 }
 ]
 ```
@@ -157,3 +157,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T18:43:51Z · message_queued at 2026-12-10T18:43:51.629Z
 - 2026-12-10T18:43:54Z · message_delivered: 1 message(s)
 - 2026-12-10T18:44:43Z · body
+- 2026-12-10T18:53:22Z · body
