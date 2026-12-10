@@ -101,3 +101,9 @@ Screen Recording preflight in the SSH probe's process context. Unknown is not
 ready. Permission and session results do not prove the actual helper can
 capture: verify that helper in its GUI session as described above. With `--json`
 the checks are machine-readable; a failed or unknown check exits nonzero.
+
+The reproducible example at `examples/mac-offscreen/render.swift` renders a
+simple SwiftUI view; `examples/mac-offscreen/swiftui.png` is the result produced
+on a Mac during development. Run the command in the source file with an output
+path to reproduce it. This example is not a JaiNotes view or evidence of a
+remote runner's capabilities.

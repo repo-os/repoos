@@ -57,7 +57,7 @@ export function evidenceGapSummary(report: string): string {
 }
 
 function evidenceGapAttemptsPath(config: RepoOSConfig, taskId: string): string {
-  return join(config.root, config.cacheDir, "evidence-gap-repair", `${taskId}.json`);
+  return join(config.root, config.cacheDir || ".repoos", "evidence-gap-repair", `${taskId}.json`);
 }
 
 export function readEvidenceGapRepairAttempts(config: RepoOSConfig, taskId: string): number {
