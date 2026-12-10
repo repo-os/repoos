@@ -1,0 +1,36 @@
+---
+id: "1335"
+title: "Phone Work page: Done list cards overlap each other (one list only)"
+type: bug
+status: inbox
+priority: p1
+area: [mobile, web]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T02:22:10Z"
+updated_at: "2026-12-10T02:22:15Z"
+---
+## Problem
+On the phone Work page, the **Done** list shows cards drawn on top of each other: #1321's card is overlapped by #1312's top row (its "Acknowledge" label shows through the #1312 header), and the card edges collide. Only the Done list does this; the other lists are fine. Seen 2026-12-10 09:38 on the Android Hub after #1309 (Done cards jumping) and #1318 landed.
+
+## Desired UX
+Done cards stack with a consistent gap, never overlap, at any scroll position, including right after new tasks land or an Acknowledge changes a card's height.
+
+## Acceptance criteria
+- [ ] Reproduce at ~390px width with a long Done list (the live board has 1229 done tasks) and fix the cause (likely a virtualized list with stale or estimated card heights, or an absolutely positioned card whose measured height changed when its Acknowledge row appeared)
+- [ ] No two cards overlap while scrolling, after Acknowledge, and after a card list update
+- [ ] A browser test at phone width asserts consecutive card boxes do not intersect for the Done list
+- [ ] Do not regress #1309 (Done cards must not jump) or #1318 (Parked column scroll)
+
+## Notes for AI
+Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue and the card list component) and what changed in #1309/#1318 (git log -p on those files). Fix defects only; no new UI.
+
+## Screenshots
+
+![Done list on phone: #1321 card overlaps #1312's header, cards drawn on top of each other](/api/tasks/1335/attachments/att_38e87a5b-7c29-46c4-b96b-58df55e37ebb.png)
+
+## Activity
+
+- 2026-12-10T02:22:10Z · created · t@t
+- 2026-12-10T02:22:15Z · screenshots
