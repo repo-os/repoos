@@ -780,9 +780,17 @@ models = ["gpt-6", "gpt-6.1-terra"]
       let gate: Promise<void> | undefined;
       let releaseGate: () => void = () => {};
       let sshCalls = 0;
-      const members = fakeMembers();
+      const loadMembers = fakeMembers() as unknown as () => Promise<{
+        members: Array<{
+          host: string;
+          local: boolean;
+          reachable: boolean;
+          projectName: string;
+          root?: string;
+        }>;
+      }>;
       propagationDeps.buildState = (async (_cfg, opts) => {
-        const state = await members();
+        const state = await loadMembers();
         if (opts?.discoverRemote === false) return state;
         remoteDiscovers += 1;
         if (remoteDiscovers === 1) {

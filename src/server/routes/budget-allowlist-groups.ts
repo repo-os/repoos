@@ -452,9 +452,7 @@ function startPropagation(
       const merged = record.results.map(
         (row) => outcome.get(memberKey(row)) ?? row,
       ) as GroupApplyResult[];
-      record.results = propagationDeps.probeLogins
-        ? await annotateLogins(merged, latest)
-        : merged;
+      record.results = propagationDeps.probeLogins ? await annotateLogins(merged, latest) : merged;
     } catch (error) {
       if (!isCurrent()) return;
       record.error = error instanceof Error ? error.message : String(error);
