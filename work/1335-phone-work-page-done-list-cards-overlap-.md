@@ -100,3 +100,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:48:19Z · agent exited with an error (claude) · Claude exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at check: repoos check failed: ui-smoke — timed out — timed out after 300s. The same worktree can be resumed and retried.)
 - 2026-12-10T06:48:20Z · engineer crash recovery: resuming claude code + sonnet (1/3 crashes in 30m) · Claude exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at check: repoos check failed: ui-smoke — timed out — timed out after 300s. The same worktree can be resumed and retried.)
 - 2026-12-10T06:48:35Z · needs_input
+- 2026-12-10T06:48:35Z · message_delivered: 1 message(s)
