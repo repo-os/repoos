@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T03:47:17Z"
+updated_at: "2026-12-10T03:47:19Z"
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
@@ -246,3 +246,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T02:33:35Z · note: adopted orphaned engineer pid 16154
 - 2026-12-10T03:47:11Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: Handoff failed earlier due to a missing engineering report; that's fixed. Re-running the check now that machine pressure has eased — previous failures looked like load-related flakes in unrelated tests. · stderr: (empty)
 - 2026-12-10T03:47:17Z · note: handoff requested (cli)
+- 2026-12-10T03:47:19Z · orphaned run process stopped · pid 31534 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 2s · age 4m
