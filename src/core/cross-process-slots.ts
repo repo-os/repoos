@@ -178,18 +178,98 @@ export interface SlotAcquireOptions {
   androidRunning?: () => boolean;
 }
 
+const SHARED_ANDROID_EMULATOR_LINE = /^emulator-\d+\s+\S+/m;
+
+/** Written by the reference `emu` wrapper when something calls `emu start`. */
+export const SHARED_ANDROID_STARTER_PID_PATH = "/tmp/emu.starter.pid";
+
+function sharedAndroidReportedInStatus(stdout: string): boolean {
+  return SHARED_ANDROID_EMULATOR_LINE.test(stdout);
+}
+
+function readSharedAndroidStarterPid(path = SHARED_ANDROID_STARTER_PID_PATH): number | undefined {
+  try {
+    const raw = readFileSync(path, "utf8").trim();
+    if (!/^\d+$/.test(raw)) return undefined;
+    const pid = Number(raw);
+    return Number.isInteger(pid) && pid > 0 ? pid : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+let sharedAndroidOrphanReclaimAt = 0;
+const SHARED_ANDROID_ORPHAN_RECLAIM_COOLDOWN_MS = 30_000;
+
+function tryReclaimOrphanSharedAndroid(
+  wrapper: string,
+  starterPidPath = SHARED_ANDROID_STARTER_PID_PATH,
+): void {
+  const now = Date.now();
+  if (now - sharedAndroidOrphanReclaimAt < SHARED_ANDROID_ORPHAN_RECLAIM_COOLDOWN_MS) return;
+  sharedAndroidOrphanReclaimAt = now;
+  try {
+    spawnSync(wrapper, ["stop"], { encoding: "utf8", timeout: 5_000 });
+  } catch {
+    /* best effort */
+  }
+  try {
+    rmSync(starterPidPath, { force: true });
+  } catch {
+    /* best effort */
+  }
+}
+
+export interface SharedAndroidRunningOptions {
+  starterPidPath?: string;
+  /** When false, a dead starter PID still counts (tests only). */
+  reclaimOrphan?: boolean;
+}
+
+function sharedAndroidCountsTowardBudget(
+  statusOk: boolean,
+  stdout: string,
+  wrapper: string,
+  opts?: SharedAndroidRunningOptions,
+): boolean {
+  if (!statusOk || !sharedAndroidReportedInStatus(stdout ?? "")) return false;
+  const starterPidPath = opts?.starterPidPath ?? SHARED_ANDROID_STARTER_PID_PATH;
+  const starterPid = readSharedAndroidStarterPid(starterPidPath);
+  if (starterPid === undefined) return true;
+  if (processIsAlive(starterPid)) return true;
+  if (opts?.reclaimOrphan !== false) tryReclaimOrphanSharedAndroid(wrapper, starterPidPath);
+  return false;
+}
+
 /** The reference host wrapper reports its single configured emulator via ADB. */
-export function sharedAndroidRunning(wrapper = join(homedir(), "bin", "emu")): boolean {
+export function sharedAndroidRunning(
+  wrapper = join(homedir(), "bin", "emu"),
+  opts?: SharedAndroidRunningOptions,
+): boolean {
   const result = spawnSync(wrapper, ["status"], {
     encoding: "utf8",
     timeout: 2_000,
   });
-  return result.status === 0 && /^emulator-\d+\s+\S+/m.test(result.stdout ?? "");
+  return sharedAndroidCountsTowardBudget(result.status === 0, result.stdout ?? "", wrapper, opts);
 }
 
 const SHARED_ANDROID_STATS_PROBE_TTL_MS = 5_000;
 let sharedAndroidProbeCache: { at: number; value: boolean } | null = null;
 let sharedAndroidProbeInFlight = false;
+let sharedAndroidAdmissionCache: { at: number; value: boolean } | null = null;
+
+function probeSharedAndroidForAdmission(probe: () => boolean): boolean {
+  const now = Date.now();
+  if (
+    sharedAndroidAdmissionCache &&
+    now - sharedAndroidAdmissionCache.at < SHARED_ANDROID_STATS_PROBE_TTL_MS
+  ) {
+    return sharedAndroidAdmissionCache.value;
+  }
+  const value = probe();
+  sharedAndroidAdmissionCache = { at: now, value };
+  return value;
+}
 
 /**
  * Cached host probe for stats and other read-mostly callers (avoids adb per
@@ -211,16 +291,14 @@ export function probeSharedAndroidForStats(probe?: () => boolean): boolean {
   }
   if (!sharedAndroidProbeInFlight) {
     sharedAndroidProbeInFlight = true;
+    const wrapper = join(homedir(), "bin", "emu");
     const done = (value: boolean): void => {
       sharedAndroidProbeCache = { at: Date.now(), value };
       sharedAndroidProbeInFlight = false;
     };
     try {
-      execFile(
-        join(homedir(), "bin", "emu"),
-        ["status"],
-        { encoding: "utf8", timeout: 2_000 },
-        (err, stdout) => done(!err && /^emulator-\d+\s+\S+/m.test(stdout ?? "")),
+      execFile(wrapper, ["status"], { encoding: "utf8", timeout: 2_000 }, (err, stdout) =>
+        done(sharedAndroidCountsTowardBudget(!err, stdout ?? "", wrapper)),
       );
     } catch {
       done(false);
@@ -233,6 +311,8 @@ export function probeSharedAndroidForStats(probe?: () => boolean): boolean {
 export function clearSharedAndroidProbeCache(): void {
   sharedAndroidProbeCache = null;
   sharedAndroidProbeInFlight = false;
+  sharedAndroidAdmissionCache = null;
+  sharedAndroidOrphanReclaimAt = 0;
 }
 
 function slotDirs(lockRoot: string): string[] {
@@ -551,7 +631,8 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
 
   const androidProbe = opts.androidRunning ?? sharedAndroidRunning;
   while (!held) {
-    const observedEmulator = opts.sharedAndroid === true ? androidProbe() : false;
+    const observedEmulator =
+      opts.sharedAndroid === true ? probeSharedAndroidForAdmission(androidProbe) : false;
     const emulatorBlocks = Boolean(observedEmulator && !opts.androidCheck);
     if (opts.sharedAndroid) {
       // Serialize the capacity check and allocation across checkouts. The guard

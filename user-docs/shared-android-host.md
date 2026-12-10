@@ -24,13 +24,14 @@ completion. Coordinate stop with other users; this wrapper does not track them.
 # emu status
 AVD=${2:-tiao-api36}; PORT=5590; SER=emulator-$PORT
 ADB=$HOME/Android/Sdk/platform-tools/adb; EMU=$HOME/Android/Sdk/emulator/emulator
+STARTER_PID=/tmp/emu.starter.pid
 case "$1" in
  start)
-  if $ADB devices | grep -q "^$SER"; then echo "reusing $SER"; exit 0; fi
+  if $ADB devices | grep -q "^$SER"; then echo "reusing $SER"; echo "${EMU_STARTER_PID:-$PPID}" >"$STARTER_PID"; exit 0; fi
   exec 9>/tmp/emu.lock; flock -n 9 || { echo "another start is in progress"; exit 1; }
   nohup $EMU -avd $AVD -port $PORT -memory 2048 -read-only -no-snapshot -no-window -no-audio -gpu swiftshader_indirect >/tmp/emu.log 2>&1 &
-  $ADB -s $SER wait-for-device; until [ "$($ADB -s $SER shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done; echo "$SER ready";;
- stop) $ADB -s $SER emu kill 2>&1 | tail -1;;
+  $ADB -s $SER wait-for-device; until [ "$($ADB -s $SER shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done; echo "${EMU_STARTER_PID:-$PPID}" >"$STARTER_PID"; echo "$SER ready";;
+ stop) rm -f "$STARTER_PID"; $ADB -s $SER emu kill 2>&1 | tail -1;;
  status) $ADB devices | grep "^$SER" || echo "not running";;
  *) echo "usage: emu start [avd] | stop | status";;
 esac
@@ -50,7 +51,10 @@ executable and return a line beginning with `emulator-<port>` followed by its
 ADB state. ADB registration can lag startup and shutdown; failed or timed-out
 status probes cannot establish that the emulator is running. Do not start the
 emulator concurrently with unrelated heavy work, and verify status before
-relying on the budget. RepoOS does not start or stop the device.
+relying on the budget. RepoOS does not start the device. When the wrapper
+records `/tmp/emu.starter.pid` and that process has exited while ADB still
+lists the emulator, RepoOS best-effort runs `emu stop` and stops counting the
+orphan toward the budget.
 
 Declare emulator-backed check steps with `sharedAndroidCheck = true` on the
 `[[check.steps]]` row (see [checks](check.md)); `repoos check`, handoff, and

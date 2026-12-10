@@ -14,8 +14,14 @@ starting it concurrently with unrelated work and check status. Other emulators
 and wrappers outside this interface are not discovered.
 
 Admission checks the observed unit and live process-owned slots under a separate
-host-wide allocation lock. Its holder and the check holders use the existing PID
-and stale recovery; a crashed project cannot reserve capacity indefinitely.
+host-wide allocation lock. Check holders use the existing PID and stale
+recovery, so a crashed project's check slots are always reclaimed. The reference
+`emu` wrapper writes `/tmp/emu.starter.pid` when `emu start` runs (the invoking
+process PID, or `EMU_STARTER_PID` when set). If `emu status` still reports the
+device but that PID has exited, RepoOS stops counting the emulator toward the
+budget and best-effort runs `emu stop` so a crash cannot block the host forever.
+Hosts on an older wrapper without the starter file keep counting while ADB
+reports the device, as before.
 Already running jobs are not stopped if the emulator starts or the limit drops;
 new work waits until capacity is available. Processes using an older RepoOS do
 not participate in the allocation lock or emulator accounting.
