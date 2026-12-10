@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:23:07Z"
+updated_at: "2026-12-10T08:32:15Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -81,3 +81,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:22:02Z · message_delivered: 1 message(s)
 - 2026-12-10T08:23:07Z · body: Evidence blocker (added)
 - 2026-12-10T08:23:07Z · message_queued at 2026-12-10T08:23:07.877Z
+- 2026-12-10T08:32:15Z · body
