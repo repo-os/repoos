@@ -54,3 +54,4 @@ Cleanup completed 2026-12-11 (task #1334).
 - 2026-12-10T16:43:07Z · handoff_deferred: 2 queued message(s) must be read before review
 - 2026-12-10T16:43:08Z · message_queued at 2026-12-10T16:43:08.374Z
 - 2026-12-10T16:43:09Z · ↻ resuming engineer to read queued message
+- 2026-12-10T16:43:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS updated the main checkout instead of the worktree — checking the worktree state and fixing it. · stderr: (empty)
