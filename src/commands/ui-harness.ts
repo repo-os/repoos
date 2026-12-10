@@ -71,7 +71,16 @@ export interface SmokePage {
   evaluate<R, A = undefined>(fn: (arg: A) => R, arg?: A): Promise<R>;
   $(selector: string): Promise<unknown>;
   setViewportSize(viewport: { width: number; height: number }): Promise<void>;
-  waitForFunction(fn: () => unknown, options?: { timeout?: number }): Promise<unknown>;
+  /**
+   * Playwright's signature is `(fn, arg, options)`: the timeout is the THIRD
+   * parameter. Passing `{ timeout }` second sets the page-function argument and
+   * silently leaves the 30 s default (#1332), so `arg` is typed `undefined`.
+   */
+  waitForFunction(
+    fn: () => unknown,
+    arg: undefined,
+    options?: { timeout?: number },
+  ): Promise<unknown>;
   waitForTimeout(ms: number): Promise<void>;
   /**
    * Real pointer click: unlike `el.click()` in evaluate, the browser runs the
@@ -245,4 +254,28 @@ export function combineHarnessErrors(primary: unknown, teardown: unknown): Error
   return new Error(`${errorMessage(primary)}; teardown also failed: ${errorMessage(teardown)}`, {
     cause: [primary, teardown],
   });
+}
+
+/**
+ * Wait for a concrete readiness condition in the page. On timeout the error
+ * names what was missing and lists the console/page errors seen so far, so a
+ * loaded-machine failure is diagnosable (#1332). Always passes the timeout in
+ * Playwright's third `options` slot.
+ */
+export async function waitForReady(
+  page: SmokePage,
+  what: string,
+  fn: () => unknown,
+  timeout: number,
+  pageErrors: readonly string[] = [],
+): Promise<void> {
+  try {
+    await page.waitForFunction(fn, undefined, { timeout });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+    const errors = pageErrors.length
+      ? `\n  page console errors:\n${pageErrors.map((e) => `    - ${e}`).join("\n")}`
+      : "\n  page console errors: (none)";
+    throw new Error(`Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}`);
+  }
 }

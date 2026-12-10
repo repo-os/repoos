@@ -25,6 +25,7 @@ import {
   isPlaywrightUnavailable,
   teardownUiHarness,
   combineHarnessErrors,
+  waitForReady,
   type SmokeBrowser,
   type SmokeContext,
   type SmokePage,
@@ -93,11 +94,22 @@ export function makeSmokeFixture(): string {
  * Exports failures as thrown errors. Server startup + webkit launch share the
  * harness in ui-harness.ts with the screenshot script (#0213).
  */
+/**
+ * Console + page errors seen so far, attached to every readiness-wait timeout
+ * so a failure on a loaded machine says what the page was complaining about.
+ */
+let collectErrors: () => string[] = () => [];
+const allErrs = (): string[] => collectErrors();
+
 /** Work view is lazy-loaded; under a loaded gate the board can appear after 500ms. */
 async function waitForWorkBoard(page: SmokePage): Promise<void> {
-  await page.waitForFunction(() => document.querySelector(".work-page") !== null, {
-    timeout: 10_000,
-  });
+  await waitForReady(
+    page,
+    ".work-page to render",
+    () => document.querySelector(".work-page") !== null,
+    10_000,
+    allErrs(),
+  );
   // Board and Pipeline both stay mounted (#1062 scroll preservation); ensure the
   // board is the active pane before smoke clicks task cards on it.
   await page.evaluate(() => {
@@ -107,18 +119,24 @@ async function waitForWorkBoard(page: SmokePage): Promise<void> {
       }
     }
   });
-  await page.waitForFunction(
+  await waitForReady(
+    page,
+    "the Board pane to become visible",
     () => {
       const board = document.querySelector(".board");
       return board instanceof HTMLElement && board.offsetParent !== null;
     },
-    { timeout: 10_000 },
+    10_000,
+    allErrs(),
   );
   // WorkView can expose the board shell before its first task fetch settles.
   // Wait for the smoke fixture card before the later pointer interactions.
-  await page.waitForFunction(
+  await waitForReady(
+    page,
+    `the fixture card .task-card[data-task-id="9001"]`,
     () => document.querySelector('.task-card[data-task-id="9001"]') !== null,
-    { timeout: 10_000 },
+    10_000,
+    allErrs(),
   );
 }
 
@@ -152,6 +170,7 @@ async function runUISmokeTest(): Promise<void> {
     // Resource-failure console errors, keyed to the URL that failed so each
     // can be matched against `benign404Urls` rather than tolerated by count.
     const resourceErrs: { text: string; url: string }[] = [];
+    collectErrors = () => [...consoleErrs, ...pageErrors, ...resourceErrs.map((r) => r.text)];
     page.on("console", (msg) => {
       if (msg.type() !== "error") return;
       const text = msg.text();
@@ -212,11 +231,14 @@ async function runUISmokeTest(): Promise<void> {
     ): Promise<void> => {
       await page.setViewportSize({ width, height: width < 600 ? 812 : 900 });
       await page.goto(url, { waitUntil: "load", timeout: 20_000 });
-      await page.waitForFunction(
+      await waitForReady(
+        page,
+        "#app to render content (overflow check)",
         () =>
           document.readyState === "complete" &&
           Boolean(document.querySelector("#app")?.textContent?.trim()),
-        { timeout: 5_000 },
+        5_000,
+        allErrs(),
       );
       const dims = await page.evaluate(() => ({
         scrollWidth: document.body.scrollWidth,
@@ -246,9 +268,12 @@ async function runUISmokeTest(): Promise<void> {
           timeout: 20_000,
         },
       );
-      await page.waitForFunction(
+      await waitForReady(
+        page,
+        "#app to render content (responsive layout)",
         () => Boolean(document.querySelector("#app")?.textContent?.trim()),
-        { timeout: 8_000 },
+        8_000,
+        allErrs(),
       );
       const result = await page.evaluate(() => {
         const width = window.innerWidth;
@@ -497,14 +522,17 @@ async function runUISmokeTest(): Promise<void> {
     await goWork();
     await page.click('.task-card[data-task-id="9001"]');
     await page.waitForTimeout(600); // drawer opens on the Review tab
-    await page.waitForFunction(
+    await waitForReady(
+      page,
+      `the enabled "Send engineer" button`,
       () => {
         const btn = Array.from(document.querySelectorAll("button")).find((b) =>
           (b.textContent ?? "").includes("Send engineer"),
         );
         return Boolean(btn && !btn.hasAttribute("disabled"));
       },
-      { timeout: 5_000 },
+      5_000,
+      allErrs(),
     );
     await page.evaluate(() => {
       const btn = Array.from(document.querySelectorAll("button")).find((b) =>
@@ -548,7 +576,9 @@ async function runUISmokeTest(): Promise<void> {
         waitUntil: "load",
         timeout: 20_000,
       });
-      await page.waitForFunction(
+      await waitForReady(
+        page,
+        "the settled task drawer (transform none)",
         () => {
           const drawer = document.querySelector(".drawer");
           if (!(drawer instanceof HTMLElement)) return false;
@@ -560,7 +590,8 @@ async function runUISmokeTest(): Promise<void> {
           // (#1137). Wait for the transform to settle before measuring.
           return getComputedStyle(drawer).transform === "none";
         },
-        { timeout: 10_000 },
+        10_000,
+        allErrs(),
       );
       await page.waitForTimeout(250);
 
@@ -723,11 +754,14 @@ async function runUISmokeTest(): Promise<void> {
             }
           }
         });
-        await recovPage.waitForFunction(
+        await waitForReady(
+          recovPage,
+          "the update-recovery banner",
           () =>
             document.querySelector(".ui-recovery-banner") !== null ||
             document.body.innerText.includes("RepoOS was updated"),
-          { timeout: 5_000 },
+          5_000,
+          allErrs(),
         );
       } finally {
         await recovPage.close();
@@ -767,11 +801,14 @@ async function runUISmokeTest(): Promise<void> {
               waitUntil: "load",
               timeout: 20_000,
             });
-            await checksPage.waitForFunction(
+            await waitForReady(
+              checksPage,
+              "the Checks page title and selected tab",
               () =>
                 document.querySelector(".ck-title") !== null &&
                 document.querySelector('[role="tab"][aria-selected="true"]') !== null,
-              { timeout: 10_000 },
+              10_000,
+              allErrs(),
             );
 
             const renderedAppearance = await checksPage.evaluate(
