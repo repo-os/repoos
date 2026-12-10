@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T11:14:44Z"
+updated_at: "2026-12-10T11:44:07Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T10:42:29.024Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
@@ -119,15 +119,15 @@ Out of scope: redesigning or rewriting landing copy, changing the docs site's ow
 ```json
 [
 {
-"label": "Built with RepoOS catalogue (SSR in HTML)",
-"target": "Landing page",
-"route": "/",
-"highlight": "#built-with-repoos",
-"steps": [
-{
-"waitFor": "#built-with-repoos"
-}
-]
+  "label": "Built with RepoOS section (SSR prerender)",
+  "target": "Landing page",
+  "route": "/",
+  "highlight": "#built-with-repoos",
+  "steps": [
+    {
+      "waitFor": "#built-with-repoos"
+    }
+  ]
 }
 ]
 ```
@@ -437,3 +437,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T10:52:50Z · orphaned run process stopped · pid 29025 · /Applications/Xcode.app/Contents/Developer/usr/bin/git bundle create /Users/nick/.repoos/agent-run-t · cpu 0s · age 2m
 - 2026-12-10T10:53:12Z · orphaned run process stopped · pid 29034 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 31s · age 2m
 - 2026-12-10T11:14:44Z · message_delivered: 1 message(s)
+- 2026-12-10T11:44:07Z · body
