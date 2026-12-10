@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T02:27:33Z"
+updated_at: "2026-12-10T02:27:46Z"
 ---
 ## Problem
 Several RepoOS screens look desktop-shaped on a phone (Nick, 2026-12-10, Android Hub). In the attached Agents page: the three header links wrap loosely, the tab bar wraps into three rows of text-only tabs with big gaps, spacing between sections is uneven, and content is far from the edges in some places and flush in others. The same kind of issues were reported on the Work page (#1318).
@@ -46,3 +46,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T02:27:01Z · status ready→active, branch
 - 2026-12-10T02:27:10Z · status active→ready
 - 2026-12-10T02:27:33Z · status ready→active
+- 2026-12-10T02:27:46Z · message_queued at 2026-12-10T02:27:46.852Z
