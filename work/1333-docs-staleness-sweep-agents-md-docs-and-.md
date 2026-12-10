@@ -1,6 +1,4 @@
 ---
-check_retry_count: 2
-last_check_failure: "repoos check at 2026-12-10T10:58:01.441Z: repoos check failed: tests — Test Files 1 failed | 3 passed (4)"
 id: "1333"
 title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
 type: chore
@@ -13,7 +11,9 @@ branch: feat/docs-staleness-sweep-agents-md-docs-and-
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T10:58:01Z"
+updated_at: "2026-12-10T10:59:30Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-10T10:58:01.441Z: repoos check failed: tests — Test Files 1 failed | 3 passed (4)"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 last_handoff_failure_sha: 132797fab544132a4db7626122ec643c8f3d90a4
 ---
@@ -66,4 +66,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T10:49:36Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T10:57:58Z · message_queued at 2026-12-10T10:57:58.007Z
 - 2026-12-10T10:58:01Z · message_delivered: 1 message(s)
-
+- 2026-12-10T10:59:30Z · message_queued at 2026-12-10T10:59:30.522Z
