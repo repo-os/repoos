@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-10T06:10:09.141Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
@@ -13,7 +11,9 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T06:10:06Z"
+updated_at: "2026-12-10T06:10:15Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T06:10:09.141Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -77,4 +77,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:07:38Z · orphaned run process stopped · pid 25599 · /opt/homebrew/bin/bun run smoke · cpu 0s · age 31s
 - 2026-12-10T06:08:29Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T06:10:06Z · message_queued at 2026-12-10T06:10:06.055Z
-
+- 2026-12-10T06:10:15Z · message_delivered: 1 message(s)
