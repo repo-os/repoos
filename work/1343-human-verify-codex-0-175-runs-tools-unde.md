@@ -3,6 +3,9 @@ id: "1343"
 title: "Human: verify Codex 0.175+ runs tools under RepoOS on the mini and certify it"
 type: feature
 status: inbox
+hold: true
+hold_reason: "needs a host with Codex 0.175+ after #1340 lands"
+hold_at: "2026-12-10T20:24:13.478Z"
 priority: p2
 area: general
 depends_on: ["1340"]
@@ -10,7 +13,7 @@ assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T20:24:07Z"
-updated_at: "2026-12-10T20:24:12Z"
+updated_at: "2026-12-10T20:24:13Z"
 ---
 ## Problem
 
@@ -45,3 +48,4 @@ Split from #1340: live verification needs a host with Codex 0.175+ (the engineer
 - 2026-12-10T20:24:11Z · assigned_to
 - 2026-12-10T20:24:11Z · needs_input
 - 2026-12-10T20:24:12Z · body: Step-by-step guide (added)
+- 2026-12-10T20:24:13Z · held, held-reason, held-at
