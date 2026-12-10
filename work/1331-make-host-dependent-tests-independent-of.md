@@ -11,7 +11,7 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T09:05:51Z"
+updated_at: "2026-12-10T09:05:52Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T07:06:17.921Z: repoos check failed: tests (945.8s)"
@@ -73,3 +73,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T09:01:17Z · status active→review
 - 2026-12-10T09:01:40Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T09:05:51Z · message_queued at 2026-12-10T09:05:51.329Z
+- 2026-12-10T09:05:52Z · note: review pass 2: needs some work
