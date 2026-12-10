@@ -2,14 +2,17 @@
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: inbox
+status: ready
 priority: p2
 area: [mobile, web]
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/mobile-ui-ux-pass-agents-settings-work-a
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T02:22:44Z"
+updated_at: "2026-12-10T09:28:26Z"
+handoff_signal_retry_count: 2
 ---
 ## Problem
 Several RepoOS screens look desktop-shaped on a phone (Nick, 2026-12-10, Android Hub). In the attached Agents page: the three header links wrap loosely, the tab bar wraps into three rows of text-only tabs with big gaps, spacing between sections is uneven, and content is far from the edges in some places and flush in others. The same kind of issues were reported on the Work page (#1318).
@@ -39,3 +42,21 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 
 - 2026-12-10T02:22:39Z · created · t@t
 - 2026-12-10T02:22:44Z · screenshots
+- 2026-12-10T02:26:15Z · cli_override, model_override
+- 2026-12-10T02:26:37Z · status inbox→ready
+- 2026-12-10T02:27:01Z · status ready→active, branch
+- 2026-12-10T02:27:10Z · status active→ready
+- 2026-12-10T02:27:33Z · status ready→active
+- 2026-12-10T02:27:46Z · message_queued at 2026-12-10T02:27:46.852Z
+- 2026-12-10T02:35:01Z · watchdog: restarting engineer because a queued message waited 7m with no live process
+- 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:44:31Z · message_queued at 2026-12-10T02:44:31.039Z
+- 2026-12-10T02:49:49Z · message_queued at 2026-12-10T02:49:49.285Z
+- 2026-12-10T02:56:04Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:28:53Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T03:49:16Z · message_delivered: 1 message(s)
+- 2026-12-10T03:54:32Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:18:35Z · note: stopped orphaned engineer pid 73569
+- 2026-12-10T04:18:42Z · orphaned run process stopped · pid 84551 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun --experimental-import-meta-resolve --require /Users/nick/code · cpu 24s · age 3m
+- 2026-12-10T04:19:02Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T09:28:26Z · cli_override, model_override

@@ -42,6 +42,8 @@ import {
   evidenceGapSummary,
   incrementEvidenceGapRepairAttempts,
   isEvidenceGapOnlyReview,
+  readEvidenceGapRepairAttempts,
+  hasHeadlessRunnerEvidence,
 } from "../core/review-evidence-gaps.js";
 import { parseTask, recordChange, serializeTask, utcTimestamp } from "../core/task.js";
 import { buildStoryContext } from "../core/story-context.js";
@@ -722,6 +724,7 @@ export function reviewMission(
   // #0765: tell the reviewer whether browser UI verification applies, so it is
   // never sent looking for a console log a command-target task cannot produce.
   const uiMode = options.uiVerification ?? "none";
+  const failedEvidenceRepairs = readEvidenceGapRepairAttempts(config, task.id);
   const spec = task.body.trim().slice(0, SPEC_CHARS);
   const role = agent.instructions?.trim();
   const storyContext = buildStoryContext(task, config);
@@ -832,6 +835,18 @@ export function reviewMission(
     ...landablePromptSection(task.id, options.landable),
     "",
     ...blockingBarSection(blockingBar, priorPasses + 1, freezeAfter, acceptedScope),
+    ...(failedEvidenceRepairs > 0
+      ? [
+          "## Headless native runner evidence",
+          "After a failed evidence repair, do not demand another running-app screenshot",
+          "solely because a Mac runner is demonstrably headless. Verify the recorded",
+          "runner diagnosis and inspect labelled offscreen renders and test results for",
+          "the changed view. Accept them only for the behavior they actually show;",
+          "window behavior, missing required proof, and code defects still need evidence",
+          "or a human-approved scope change. Never invent a runner diagnosis or proof.",
+          "",
+        ]
+      : []),
     "## How to inspect it",
     "",
     `- \`git diff ${baseBranch}...HEAD\` and \`git log ${baseBranch}..HEAD --oneline\` in the`,
@@ -965,6 +980,10 @@ export function reviewMission(
     "the task before this is merged as-is.",
     "",
     "## Evidence",
+    "When a native runner diagnosis establishes that it is headless, include",
+    "`HEADLESS-RUNNER` and the diagnosis in Evidence so one failed repair can",
+    "trigger reconsideration of labelled alternatives. Do not infer headlessness",
+    "from a missing screenshot alone.",
     "When `EVIDENCE-GAP-ONLY` applies: each missing, blank, or wrong handoff shot",
     "(route/label) on its own line. Write `None` when not applicable.",
     "",
@@ -2355,7 +2374,19 @@ export class ReviewManager {
         return;
       }
       const attempts = incrementEvidenceGapRepairAttempts(this.config, task.id);
-      if (attempts < MAX_EVIDENCE_GAP_REPAIR_ATTEMPTS) return;
+      if (attempts < MAX_EVIDENCE_GAP_REPAIR_ATTEMPTS) {
+        // A reviewer may flag a diagnosed headless runner for one reconsideration
+        // of labelled alternative evidence after the first failed repair.
+        const current = this.index?.getTask(task.id) ?? task;
+        if (
+          hasHeadlessRunnerEvidence(reportText) &&
+          current.status === "review" &&
+          !current.isArchived
+        ) {
+          void this.run(current, { trigger: REVIEW_RUN_TRIGGERS.EVIDENCE_GAP_REREVIEW });
+        }
+        return;
+      }
       const current = this.index?.getTask(task.id) ?? task;
       if (current.needsInput && current.needsInputReason === "evidence-gap-exhausted") return;
       const detail = evidenceGapSummary(reportText);

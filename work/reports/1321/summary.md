@@ -1,3 +1,14 @@
+---
+id: summary
+title: summary
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: ""
+---
 ## TL;DR
 
 The six released Built with RepoOS projects are now discoverable to text-only AI agents. They appear in the landing page's static no-JS HTML, in `repoos.org/llms.txt`, on a new docs page with full `llms.txt` / `llms-full.txt` coverage, and in the README — all fed from one shared project module with a build-time drift guard. The visible homepage is unchanged. One review pass returned `good to go` with no bugs; the task landed as `35efecfce1c8e2ef46bbe95266f2102f4502544d`.
@@ -23,10 +34,10 @@ Final verdict: review pass 1, `good to go`, `still relevant`, no code defects fo
 - **Review rounds:** 1 pass, verdict `good to go` (2026-12-09T17:33:07Z).
 - **Wall clock start → done:** 2026-12-09T12:29:24Z → 2026-12-09T18:43:29Z — **6h 14m 5s**. Of that, work was effectively bounded by: task created 12:29, promoted to `ready` at 17:02:08, active at 17:02:13, handoff 17:31:48, done 18:43:29.
 - **Agents and models per role:**
-  - Engineer: `codex` agent, model `gpt-6.1-terra`, 1283s elapsed, 8,500,043 tokens, cost not recorded.
-  - Reviewer: `cursor` agent, model `composer-2.5`, started 17:31:54Z, 73s elapsed, tokens and cost not recorded.
-  - Routing: `Model router (jev)`, model unknown, 0s.
-  - PM: `opencode-go/deepseek-v4.1-flash`, 124s, 33,844 tokens, cost 0.
+- Engineer: `codex` agent, model `gpt-6.1-terra`, 1283s elapsed, 8,500,043 tokens, cost not recorded.
+- Reviewer: `cursor` agent, model `composer-2.5`, started 17:31:54Z, 73s elapsed, tokens and cost not recorded.
+- Routing: `Model router (jev)`, model unknown, 0s.
+- PM: `opencode-go/deepseek-v4.1-flash`, 124s, 33,844 tokens, cost 0.
 - **Overrides:** `cli_override` and `model_override` were applied at 2026-12-09T17:02:00Z, immediately before the task went `ready`. The exact override values are not recorded in the activity facts.
 - **Check gate:** close-out gate completed in 1205s (20m 5s).
 - **Token/cost totals:** 8,533,887 tokens recorded across sessions with usage (engineer + PM); reviewer, routing and therefore total cost are not recorded beyond the PM's 0.

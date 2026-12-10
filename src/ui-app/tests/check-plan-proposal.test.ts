@@ -105,6 +105,7 @@ describe("formatPlanProposalToml", () => {
             requires: ["go"],
             runsOn: [],
             dependsOn: [],
+            sharedAndroidCheck: false,
           },
         ],
       },

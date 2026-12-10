@@ -2,16 +2,17 @@
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
-status: active
+status: ready
 priority: p2
 area: [core, web]
 assigned_to: ai
 created_by: t@t
 branch: feat/the-ui-smoke-test-times-out-under-load-m
-cli_override: claude code
-model_override: sonnet
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T02:21:18Z"
+updated_at: "2026-12-10T09:28:28Z"
+handoff_signal_retry_count: 2
 ---
 ## Problem
 `scripts/ui-smoke.mjs` failed with "waitForFunction: Timeout 30000ms exceeded" while the machine ran several checks at once (seen 2026-12-10 on a #1324 scoped check). A smoke test that depends on how busy the machine is makes close-outs flaky.
@@ -34,3 +35,16 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T02:20:55Z · cli_override, model_override
 - 2026-12-10T02:21:09Z · status inbox→ready
 - 2026-12-10T02:21:18Z · status ready→active, branch
+- 2026-12-10T02:33:36Z · note: adopted orphaned engineer pid 20888
+- 2026-12-10T02:33:38Z · orphaned run process stopped · pid 20888 · claude -p Working directory: /Users/nick/code/nick/repoos-worktrees/feat/the-ui-smoke-test-times-out · cpu 33s · age 12m
+- 2026-12-10T02:33:38Z · orphaned run process stopped · pid 32476 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js /Users/n · cpu 1s · age 6m
+- 2026-12-10T02:33:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: The browser tests have the same mis-ordered argument. I'll list every occurrence. · stderr: (empty)
+- 2026-12-10T02:33:54Z · orphaned run process stopped · pid 32603 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 5s · age 6m
+- 2026-12-10T02:39:32Z · message_queued at 2026-12-10T02:39:32.802Z
+- 2026-12-10T02:43:30Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:49:05Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:42:39Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:18:41Z · orphaned run process stopped · pid 73710 · claude -p --resume bc6c2131-ea7a-428c-80a7-074995c0714c Automatic recovery (attempt 1 of 2): your pr · cpu 1m · age 29m
+- 2026-12-10T04:18:43Z · note: stopped orphaned engineer pid 73710
+- 2026-12-10T04:19:03Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T09:28:28Z · cli_override, model_override

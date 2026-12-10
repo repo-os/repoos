@@ -353,6 +353,16 @@ describe("runShotCommand (#0761)", () => {
     expect(outcome.reason).toMatch(/boom/);
   });
 
+  it("explains a macOS display capture failure", () => {
+    const outcome = runShotCommand(
+      target({ command: "echo 'could not create image from display' >&2; exit 1" }),
+      tmp("repoos-shot-wt-"),
+      tmp("repoos-shot-out-"),
+    );
+    expect(outcome.status).toBe("failed");
+    if (outcome.status === "failed") expect(outcome.reason).toContain("Stop retrying");
+  });
+
   it("collects files even when the command exits non-zero, with a warning", () => {
     const worktree = tmp("repoos-shot-cmd-partial-");
     const out = tmp("repoos-shot-cmd-out-");

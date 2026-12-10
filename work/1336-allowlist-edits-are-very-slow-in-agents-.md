@@ -2,14 +2,17 @@
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: [web, server]
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/allowlist-edits-are-very-slow-in-agents-
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T02:22:26Z"
+updated_at: "2026-12-10T09:28:25Z"
+handoff_signal_retry_count: 2
 ---
 ## Problem
 Adding or removing a row in the budget allowlist (Agents > Budget Controls, "Add to allowlist") takes a long time since the allowlist group feature landed. Reported by Nick 2026-12-10 when adding `claude code + sonnet`.
@@ -33,3 +36,21 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 ## Activity
 
 - 2026-12-10T02:22:26Z · created · t@t
+- 2026-12-10T02:24:26Z · cli_override, model_override
+- 2026-12-10T02:24:48Z · status inbox→ready
+- 2026-12-10T02:25:08Z · status ready→active, branch
+- 2026-12-10T02:30:23Z · message_queued at 2026-12-10T02:30:23.053Z
+- 2026-12-10T02:34:50Z · watchdog: restarting engineer because a queued message waited 4m with no live process
+- 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:44:06Z · message_queued at 2026-12-10T02:44:06.825Z
+- 2026-12-10T02:49:29Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:26:28Z · message_delivered: 1 message(s)
+- 2026-12-10T03:49:04Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:19:03Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:29:45Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-10T04:29:46Z · message_queued at 2026-12-10T04:29:46.300Z
+- 2026-12-10T04:29:47Z · ↻ resuming engineer to read queued message
+- 2026-12-10T04:30:01Z · message_delivered: 2 message(s)
+- 2026-12-10T04:30:14Z · message_queued at 2026-12-10T04:30:14.874Z
+- 2026-12-10T05:39:17Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T09:28:25Z · cli_override, model_override
