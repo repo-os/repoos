@@ -2,7 +2,7 @@
 id: "1338"
 title: Review task card shows stale/contradictory state until the page is refreshed (reviewing vs stale evidence)
 type: bug
-status: active
+status: review
 priority: p1
 area: web
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/review-task-card-shows-stale-contradicto
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T04:07:32Z"
-updated_at: "2026-12-10T06:05:33Z"
+updated_at: "2026-12-10T06:05:37Z"
 last_check_failure: "repoos check at 2026-12-10T06:01:23.329Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:46117/work) (http://127.0.0.1:46117/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:46117/work) (http://127.0.0.1:46117/work)"
 ---
 Nick reports a recurring bug (seen on #1322, and on many other RepoOS projects, not just this one): a task card in Review keeps showing old state until the page is manually refreshed.
@@ -64,3 +64,4 @@ Start by finding which task fields the card renders (review state, handoff/check
 - 2026-12-10T06:01:23Z · message_delivered: 1 message(s)
 - 2026-12-10T06:01:35Z · body
 - 2026-12-10T06:05:33Z · note: ui verification passed: 1 of 1 shot captured with clean console
+- 2026-12-10T06:05:37Z · status active→review
