@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
-last_handoff_failure_sha: c28e5769af0fc28821437090020cc162a9e4734b
 id: "1330"
 title: "Scoped check misses tests that read component source (found by #1319)"
 type: bug
@@ -13,7 +11,9 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T03:42:40Z"
+updated_at: "2026-12-10T03:42:43Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
+last_handoff_failure_sha: c28e5769af0fc28821437090020cc162a9e4734b
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -55,4 +55,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T03:40:56Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-10T03:42:39Z · message_queued at 2026-12-10T03:42:39.998Z
 - 2026-12-10T03:42:40Z · handoff failed · task-file handoff failed at check · repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed
-
+- 2026-12-10T03:42:43Z · orphaned run process stopped · pid 16944 · bun run --bun test -- --changed 55be96d2c · cpu 0s · age 9s
