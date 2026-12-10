@@ -2,16 +2,16 @@
 id: "1341"
 title: Server exits on unhandled 'git worker git-command timed out after 9000ms' rejection
 type: bug
-status: ready
+status: active
 priority: p1
 area: core
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/server-exits-on-unhandled-git-worker-git
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T16:33:01Z"
-updated_at: "2026-12-10T19:54:09Z"
+updated_at: "2026-12-10T19:54:11Z"
 ---
 ## Problem
 
@@ -36,3 +36,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 - 2026-12-10T16:33:01Z · created · t@t
 - 2026-12-10T19:54:07Z · status inbox→ready
 - 2026-12-10T19:54:09Z · cli_override, model_override
+- 2026-12-10T19:54:11Z · status ready→active, branch
