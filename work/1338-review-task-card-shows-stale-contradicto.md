@@ -47,3 +47,4 @@ Start by finding which task fields the card renders (review state, handoff/check
 - 2026-12-10T05:55:52Z · body
 - 2026-12-10T05:58:29Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T06:01:19Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:46117/work) (http://127.0.0.1:46117/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:46117/work) (http://127.0.0.1:46117/work)
+- 2026-12-10T06:01:19Z · message_queued at 2026-12-10T06:01:19.982Z
