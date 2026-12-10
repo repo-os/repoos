@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: review
+status: active
 priority: p1
 area: landing
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T00:17:00Z"
+updated_at: "2026-12-10T00:24:43Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-09T23:36:27.249Z: repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
 review_rounds: 1
@@ -258,3 +258,5 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T00:02:25Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T00:03:26Z · message_delivered: 1 message(s)
 - 2026-12-10T00:17:00Z · status active→review
+- 2026-12-10T00:24:41Z · status review→active
+- 2026-12-10T00:24:43Z · CTO nudge: held — handoff gate is running
