@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
@@ -44,3 +45,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-09T18:34:44Z · status inbox→ready
 - 2026-12-10T07:23:58Z · status ready→active, branch
 - 2026-12-10T07:26:34Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1327 remains active and is **not ready for handoff**. I added a [remote Mac evidence guide](/Users/nick/code/nick/repoos-worktrees/feat/remote-mac-runners-cannot-capture-runnin/user-docs/mac-runner-evidence.md) covering desktop setup… · stderr: Reading additional input from stdin...
+
