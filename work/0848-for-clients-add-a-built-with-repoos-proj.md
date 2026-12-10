@@ -12,7 +12,7 @@ assigned_to: human
 created_by: njachowski@gmail.com
 branch: ""
 created_at: "2026-10-19T10:17:15Z"
-updated_at: "2026-12-10T16:26:15Z"
+updated_at: "2026-12-10T16:26:20Z"
 ---
 ## Intent
 Preserve this deferred human requirement: **repoos.org/for-clients** should eventually include a project showcase so prospective clients can see real software built with RepoOS.
@@ -44,7 +44,9 @@ The human has not approved For Clients–specific copy (layout, which projects t
 - Match the established For Clients and RepoOS marketing design; explain what each featured project does using **verified** information only.
 
 ## Prototype context
-The concept uses For Clients after Docs in the top navigation, with the heading Your software. Built with RepoOS. It positions the service as personally led custom software development supported by RepoOS. The current prototype is separate from the live site.
+**Live today:** `repoos.org/for-clients` ships the hero (“Your software. Built with RepoOS.”), process, and use-case sections via `landing/src/components/ForClients.vue`. It does **not** yet include a Built with RepoOS project grid.
+
+**Also live:** the homepage section `#built-with-repoos` shows all six catalogue projects. This task covers only a future For Clients–native showcase when the human is ready.
 
 ## Human task
 
@@ -57,3 +59,4 @@ _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; th
 - 2026-12-10T16:26:02Z · body: Candidate projects (added 8, removed 5)
 - 2026-12-10T16:26:09Z · body: Timing and scope (added 3, removed 1)
 - 2026-12-10T16:26:15Z · body: Later acceptance criteria (added 3, removed 3)
+- 2026-12-10T16:26:20Z · body: Prototype context (added 2, removed 1)
