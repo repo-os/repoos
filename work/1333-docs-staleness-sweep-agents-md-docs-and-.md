@@ -2,7 +2,7 @@
 id: "1333"
 title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
 type: chore
-status: review
+status: active
 priority: p3
 area: docs
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/docs-staleness-sweep-agents-md-docs-and-
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T10:04:33Z"
+updated_at: "2026-12-10T10:04:34Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T09:28:17.249Z: repoos check failed: build — timed out — timed out after 120s"
 ---
