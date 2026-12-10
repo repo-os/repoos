@@ -11,7 +11,7 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T07:43:01Z"
+updated_at: "2026-12-10T07:43:02Z"
 last_check_failure: "repoos check at 2026-12-10T07:06:17.921Z: repoos check failed: tests (945.8s)"
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -55,3 +55,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T07:17:40Z · body
 - 2026-12-10T07:23:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T07:43:01Z · status active→review
+- 2026-12-10T07:43:02Z · message_queued at 2026-12-10T07:43:02.236Z
