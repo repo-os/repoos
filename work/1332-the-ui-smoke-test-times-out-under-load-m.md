@@ -8,10 +8,10 @@ area: [core, web]
 assigned_to: ai
 created_by: t@t
 branch: feat/the-ui-smoke-test-times-out-under-load-m
-cli_override: opencode
-model_override: opencode-go/deepseek-v4.1-flash
+cli_override: cursor
+model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T17:02:58Z"
+updated_at: "2026-12-10T17:09:23Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -122,3 +122,5 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T17:02:55Z · note: review pass 1: needs some work
 - 2026-12-10T17:02:57Z · message_delivered: 1 message(s)
 - 2026-12-10T17:02:58Z · status review→active
+- 2026-12-10T17:09:22Z · engineer stopped by request
+- 2026-12-10T17:09:23Z · cli_override, model_override
