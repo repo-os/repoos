@@ -267,8 +267,8 @@ In short:
   agent, and adding a second engineer for the same task is forbidden.
 - Placement reuses the #0901 health probe. A pressured/unreachable host is
   skipped; `[remoteEngineers] placement`, `maxPerHost` and
-  `heartbeatTimeoutSeconds` have Settings controls, and local remains the
-  default and the fallback.
+  `heartbeatTimeoutSeconds` are planned Settings controls (nothing reads that
+  block today), and local remains the default and the fallback.
 - Reload durability (#0288) adopts a live remote entry from the durable
   registry; phantom healing (#0863) only clears an entry when the supervisor is
   provably gone on a reachable host. An unreachable host is never a phantom

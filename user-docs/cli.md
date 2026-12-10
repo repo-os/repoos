@@ -323,6 +323,22 @@ appear in the auto-engineering picker, and a held `ready` task is never
 selected. A `hold` tag on a task is treated the same as the `hold` flag, so you
 can park work without editing frontmatter directly.
 
+### `repoos reminder <subcommand>`
+
+Availability reminders for a credit reset, rate-limit reset, or a provider
+coming back online:
+
+```bash
+repoos reminder add --text "Check Cursor credit" --at 2026-10-22T09:00:00+08:00 --link agent:cursor
+repoos reminder list
+repoos reminder done <id>
+repoos reminder snooze <id> --at 2026-10-23T09:00:00+08:00
+repoos reminder delete <id> --yes
+```
+
+Requires the running server; reminders are stored as `<remindersDir>/<id>.md`
+(see [Agents](/agents#availability-reminders) and `docs/reminders.md`).
+
 ### `repoos bundle` (easter-eggs bundles)
 
 Surgical edits to an open **Easter eggs bundle:** task without replacing the
@@ -337,7 +353,8 @@ repoos bundle undo 0822 E1
 ```
 
 `add` appends one `## Items` checklist line and a matching `## E<n> · Title`
-section (next free id). `edit` changes one `###` subsection inside an item.
+section (next free id); `--test "…"` also adds a `- Test: …` line under that
+item's Acceptance criteria. `edit` changes one `###` subsection inside an item.
 `done` / `undo` tick or clear that item's `- [x]` checkbox in `## Items` only.
 
 Refuses tasks whose title does not start with `Easter eggs bundle:` unless
@@ -446,6 +463,15 @@ an agent should read before picking the task up.
 
 Deletes the task's file from the repo — the same thing the UI's Delete button
 does. Refuses without `--yes`; there is no undo beyond git history.
+
+### `repoos split <id>`
+
+Splits a mixed task — one whose acceptance criteria contain both `[human]` and
+`[ai]` lines — into the AI task plus a held, human-assigned follow-up. The human
+criteria move to a new task that depends on the source; the source keeps the AI
+criteria and can start. Same action as **Split human steps** in the drawer (see
+[Configuration](/configuration#task-body-sections-underspecified-check)). Fails
+when either tag is missing.
 
 ### `repoos new-doc "<description>"`
 
@@ -586,9 +612,19 @@ enable/disable login auto-start, list all services). With no subcommand, shows
 this repo's service status — the usual way to run an unattended control plane
 instead of keeping `repoos serve` in a terminal.
 
-### `repoos uninstall`
+### `repoos deploy [target]`
 
-Removes a **standalone** install created by the curl installer (`install.sh`).
+Runs the project's built-in deploy runner: all `[[deploy.targets]]` or one named
+target. Requires `[deploy] enabled = true` in `repoos.toml`. `repoos deploy
+hooks install` installs the `reference-transaction` git hook (and sets
+`core.hooksPath` when unset); the hook runs `repoos deploy --background` when
+the deploy branch moves. See [docs/deploy-runner.md](https://github.com/repo-os/repoos/blob/main/docs/deploy-runner.md)
+and [Deploy targets](/deploy-targets).
+
+### `repoos uninstall [--yes]`
+
+Removes a **standalone** install created by the curl installer (`install.sh`);
+`--yes` skips the confirmation prompt.
 Does not remove source checkouts or package-manager installs; those are
 uninstalled through npm, Homebrew, or your package manager. Project data and
 user configuration are left in place.
@@ -914,6 +950,7 @@ repoos shot https://example.test/x   # capture an arbitrary URL
 repoos shot --target "macOS app"     # run a command capture target (non-web app)
 repoos shot --target "macOS app" --env KEY=VALUE --glob "*.png"   # narrow a command target
 repoos shot --base develop           # resolve changed paths against another base (default main)
+repoos shot --task 0766              # pick a task by id (default: this worktree's branch)
 ```
 
 ### `repoos handoff-status`

@@ -8,7 +8,7 @@ Ran the rendered contrast audit from the task worktree with headless WebKit usin
 
 Passed on 2026-11-19 in 22.3 seconds. The audit examined 17,282 visible text runs. It exempted 320 runs by the configured contrast exemption or `data-contrast-ok` annotations, skipped 64 disabled-component runs and zero invisible runs, and judged 9,265 runs against the worst stop of a background gradient. No text fell below the WCAG contrast floor in any theme scope.
 
-Twenty text runs using `background-clip: text` (the gradient logo) were unchecked by the rendered text probe. The audit reported these separately; they were not counted as contrast failures. The configured collapsed board column label/count exemption remains in force because text overlays per-column status gradients; see `docs/contrast-audit-triage.md` for its existing rationale.
+Twenty text runs using `background-clip: text` (the gradient logo) were unchecked by the rendered text probe. The audit reported these separately; they were not counted as contrast failures. The configured collapsed board column label/count exemption remains in force because text overlays per-column status gradients; see `docs/contrast-audit.md` for its existing rationale.
 
 ## Changes
 

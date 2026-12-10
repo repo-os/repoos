@@ -28,7 +28,7 @@ logs endpoint so the pass did not write to the repository's task log.
 
 ## Verification
 
-- `bun run test -- tests/debug-event-expand.test.ts` — passed, 14 tests. Added a
+- `bun run test -- src/ui-app/tests/debug-event-expand.test.ts` — passed, 14 tests. Added a
   regression case preserving the complete very long unbroken message and its
   expanded context.
 - `bun run build:ui` — passed.
