@@ -171,41 +171,15 @@ describe("cross-process local check slots", () => {
     expect(sharedAndroidRunning(join(root, "missing"))).toBe(false);
   });
 
-  it("reclaims an orphan emulator when the starter pid is dead (#1324)", () => {
+  it("counts an emulator from status alone until emu stop (#1324)", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-android-orphan-"));
     dirs.push(root);
-    const state = join(root, "state");
-    const starterPidPath = join(root, "starter.pid");
-    const stopMarker = join(root, "stopped");
     const wrapper = join(root, "emu");
-    writeFileSync(state, "emulator-5590 device\n");
-    writeFileSync(
-      wrapper,
-      `#!/bin/sh
-case "$1" in
-status) cat "${state}";;
-stop) echo stopped >"${stopMarker}"; echo not running >"${state}"; rm -f "${starterPidPath}";;
-*) exit 2;;
-esac
-`,
-    );
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "emulator-5590 device\\n"\n');
     chmodSync(wrapper, 0o755);
-    writeFileSync(starterPidPath, "2147483647");
-    expect(sharedAndroidRunning(wrapper, { starterPidPath })).toBe(false);
-    expect(existsSync(stopMarker)).toBe(true);
-    expect(sharedAndroidRunning(wrapper, { starterPidPath })).toBe(false);
-
+    expect(sharedAndroidRunning(wrapper)).toBe(true);
     const lockRoot = join(root, "slots");
-    const release = acquireCrossProcessSlot({
-      slots: 1,
-      lockRoot,
-      waitTimeoutMs: 250,
-      sharedAndroid: true,
-      androidRunning: () => sharedAndroidRunning(wrapper, { starterPidPath }),
-    });
-    return release.then((unlock) => {
-      unlock();
-    });
+    expect(heavyJobCounts(lockRoot, () => sharedAndroidRunning(wrapper)).running).toBe(1);
   });
 
   it("accounts for one shared emulator across projects and recovers dead holders", async () => {
