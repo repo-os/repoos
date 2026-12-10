@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T16:20:04Z"
+updated_at: "2026-12-10T16:24:06Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -56,12 +56,12 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 "route": "/work",
 "highlight": ".mobile-filter-sheet",
 "steps": [
-  {
-    "click": "[data-testid=mobile-filter-button]"
-  },
-  {
-    "waitFor": "[data-testid=mobile-filter-sheet]"
-  }
+{
+  "click": "[data-testid=mobile-filter-button]"
+},
+{
+  "waitFor": "[data-testid=mobile-filter-sheet]"
+}
 ],
 "state": "board:severalWorkingCards",
 "viewportWidth": 390,
@@ -73,15 +73,15 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 "route": "/work?task=9999&tab=details",
 "highlight": ".drawer-status-summary",
 "steps": [
-  {
-    "waitFor": ".drawer-tabs"
-  },
-  {
-    "waitFor": ".drawer-status-summary"
-  },
-  {
-    "waitMs": 300
-  }
+{
+  "waitFor": ".drawer-tabs"
+},
+{
+  "waitFor": ".drawer-status-summary"
+},
+{
+  "waitMs": 300
+}
 ],
 "state": "drawer:landableNarrow",
 "viewportWidth": 390,
@@ -199,3 +199,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T16:09:35Z · needs_input
 - 2026-12-10T16:17:05Z · body
 - 2026-12-10T16:20:04Z · body
+- 2026-12-10T16:24:06Z · engineer stopped by request
