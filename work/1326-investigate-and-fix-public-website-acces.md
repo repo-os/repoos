@@ -3,9 +3,6 @@ id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
 status: active
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — the `/for-clients` rewrite now sends `/for-clients/` into a redirect loop, and `/for-clients` returns a 307 that the ne…"
 priority: p1
 area: landing
 assigned_to: ai
@@ -16,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T13:54:17Z"
+updated_at: "2026-12-10T13:54:22Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-10T12:40:53.067Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 review_rounds: 2
@@ -478,3 +475,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T13:46:24Z · note: review pass 5: needs some work
 - 2026-12-10T13:46:25Z · needs_input
 - 2026-12-10T13:54:17Z · status review→active
+- 2026-12-10T13:54:22Z · needs_input
