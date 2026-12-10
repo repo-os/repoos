@@ -69,3 +69,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:06:03Z · body
 - 2026-12-10T06:06:43Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T06:06:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped `repoos check` is running. I'll hand off once it passes. · stderr: (empty)
+- 2026-12-10T06:06:45Z · message_delivered: 1 message(s)
