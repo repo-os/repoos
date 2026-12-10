@@ -2,7 +2,10 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: active
+status: review
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Cursor exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at review: Engineering report draft is missing: .repoos/engineering-report-drafts/1322.md. The same worktree can be resumed and retried.)"
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -11,7 +14,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T02:15:15Z"
+updated_at: "2026-12-10T02:19:08Z"
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
@@ -19,7 +22,7 @@ review_rounds: 1
 last_check_failure: "repoos check at 2026-12-09T23:17:34.146Z: repoos check failed: user-docs-build — Error: ENOENT: no such file or directory, open '/Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/user-docs/.vitepress/dist/agent-skill.md'"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
-dev_error_count: 9
+dev_error_count: 10
 ---
 ## Problem
 RepoOS only describes deployments (`[[deployments]]` rows are labels and links). The real deploy work lives in each project's own `scripts/auto-deploy.sh`: Tiao, tuk-driver and wifipic each carry a copy. A bug fixed in one is not fixed in the others. Example (2026-12-09): the deploy lock was opened on file descriptor 9, a background adb server inherited it and held it, so all later deploys waited forever and about 58 queued runs piled up (Tiao #0204 fixes Tiao's copy; tuk-driver and wifipic have the same pattern). Cloudflare site publishing and app-download publishing are likewise hand-rolled per project.
@@ -239,3 +242,5 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T02:12:33Z · message_queued at 2026-12-10T02:12:33.323Z
 - 2026-12-10T02:12:33Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T02:15:15Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:19:08Z · agent exited with an error (cursor) · Cursor exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at review: Engineering report draft is missing: .repoos/engineering-report-drafts/1322.md. The same worktree can be resumed and retried.)
+- 2026-12-10T02:19:08Z · status active→review
