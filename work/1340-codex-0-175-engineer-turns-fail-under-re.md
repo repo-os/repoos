@@ -13,6 +13,7 @@ model_override: gpt-6.1-terra
 created_at: "2026-12-10T15:35:15Z"
 updated_at: "2026-12-10T20:24:24Z"
 handoff_signal_retry_count: 1
+deferred_handoff_resume_count: 1
 ---
 ## Problem
 
