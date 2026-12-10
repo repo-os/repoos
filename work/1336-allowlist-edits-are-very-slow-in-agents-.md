@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-10T17:02:21Z"
+review_passes: 2
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
@@ -12,11 +14,9 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T17:02:21Z"
 last_close_out_gate_ms: 1367958
 last_close_out_gate_at: "2026-12-10T17:02:19.372Z"
 review_rounds: 1
-review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T14:11:04.468Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:40727/work) (http://127.0.0.1:40727/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:40727/work) (http://127.0.0.1:40727/work)"
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -139,3 +139,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T17:02:19Z · close-out gate completed in 1368s
 - 2026-12-10T17:02:21Z · note: review pass 2: good to go
 - 2026-12-10T17:02:21Z · status done→review
+
