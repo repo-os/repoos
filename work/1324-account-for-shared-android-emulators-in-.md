@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: 803716c9d22aa572aa31cb7dfa694ec5d6f77040
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
@@ -16,8 +18,6 @@ review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
 updated_at: "2026-12-10T03:55:25Z"
 review_passes: 5
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/local-resource-gates.test.ts > cross-process local check slots > accounts for one shared emulator across projects and recovers dead holders, tests/local-resource-gates.test.ts > cross-process local check slots > reports the shared emulator in queue ahead counts and timeout errors, tests/local-resource-gates.test.ts > cross-process local check slots > allows one marked emulator check alongside its emulator at limit one on mini — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: bfea57f0630fb9c0d644733935d312696b5f775f
 review_rounds: 2
 handoff_signal_retry_count: 2
 dev_error_count: 9
@@ -212,3 +212,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T03:34:18Z · note: handoff requested (cli)
 - 2026-12-10T03:55:22Z · message_queued at 2026-12-10T03:55:22.744Z
 - 2026-12-10T03:55:25Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on bee — fix it in the feature branch and re-run the gate
+
