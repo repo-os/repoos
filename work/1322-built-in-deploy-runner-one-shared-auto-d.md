@@ -12,7 +12,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T05:01:35Z"
+updated_at: "2026-12-10T05:02:56Z"
 last_close_out_gate_ms: 1967104
 last_close_out_gate_at: "2026-12-10T04:58:15.094Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
@@ -258,3 +258,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T04:17:32Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-10T04:58:15Z · close-out gate completed in 1967s
 - 2026-12-10T05:01:35Z · status done→done, release:success
+- 2026-12-10T05:02:56Z · message_dropped: 1 queued message(s) discarded — task is done
