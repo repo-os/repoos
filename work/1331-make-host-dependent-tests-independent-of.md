@@ -1,0 +1,31 @@
+---
+id: "1331"
+title: Make host-dependent tests independent of the machine they run on
+type: bug
+status: inbox
+priority: p2
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T02:11:52Z"
+updated_at: "2026-12-10T02:11:52Z"
+---
+## Problem
+Several tests pass or fail depending on the live state of the host, which makes close-outs flaky: `tests/servers-command.test.ts` > "groups running, inactive, and stale entries, deduplicates roots, and omits removed roots" failed on a host with real RepoOS servers registered; `tests/debugger-integration.test.ts` > "does not re-broadcast a turn the panel already drew optimistically (#0443)" failed under load; `src/ui-app/tests/local-resource-gates.test.ts` cases for the slot pool fail with slot timeouts when other checks hold real slots in `~/.repoos/local-check-slots`.
+
+## Desired UX
+These tests use temporary state (temp registry dir, temp slot root, deterministic waits) and give the same result on an idle and a busy machine.
+
+## Acceptance criteria
+- [ ] The three tests above pass repeatedly while another `repoos check` and a registered server run on the same host
+- [ ] No test reads the real `~/.repoos` registry or slot directories; use the existing env overrides (`REPOOS_LOCAL_CHECK_SLOT_HOME`, registry dir override) and add one where missing
+- [ ] Replace fixed sleeps with event waits where the failure was a timing assertion
+- [ ] Run each fixed test 20 times in a loop and record the result in the report
+
+## Notes for AI
+Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts. If a test cannot be isolated, say why in the report instead of skipping it.
+
+## Activity
+
+- 2026-12-10T02:11:52Z · created · t@t
