@@ -3,9 +3,6 @@ id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — the `emu status` probe on the git-worker stats path still blocks for up to 2 s per snapshot while adb hangs.
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -17,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T00:54:09Z"
+updated_at: "2026-12-10T00:54:30Z"
 review_passes: 3
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -156,3 +153,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T00:04:34Z · needs_input
 - 2026-12-10T00:12:36Z · note: review pass 3: needs some work
 - 2026-12-10T00:28:12Z · message_queued at 2026-12-10T00:28:12.411Z
+- 2026-12-10T00:54:30Z · needs_input (review-rounds-exhausted) cleared for review again by human
