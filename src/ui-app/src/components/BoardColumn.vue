@@ -87,7 +87,6 @@ const ESTIMATED_HEIGHT = 150;
 const GAP = 10;
 const scrollTop = ref(0);
 const heightVersion = ref(0);
-const heights = new Map<string, number>();
 const actualHeights = new Map<string, number>();
 let cardObserver: ResizeObserver | null = null;
 const columnTasks = computed(() => {
@@ -100,7 +99,7 @@ const offsets = computed(() => {
   void heightVersion.value;
   const result = [0];
   for (const task of columnTasks.value)
-    result.push(result[result.length - 1] + (heights.get(task.id) ?? ESTIMATED_HEIGHT) + GAP);
+    result.push(result[result.length - 1] + (actualHeights.get(task.id) ?? ESTIMATED_HEIGHT) + GAP);
   return result;
 });
 const windowStart = computed(() => {
@@ -129,27 +128,38 @@ const topSpace = computed(() => offsets.value[windowStart.value]);
 const bottomSpace = computed(
   () => offsets.value[columnTasks.value.length] - offsets.value[windowEnd.value],
 );
+/**
+ * Rows keep their real height (#1335): an earlier fixed-stride scheme forced
+ * every row to 150px with a negative bottom margin, so any taller card was
+ * drawn over the next one. Instead, when a measured height differs from what
+ * the offsets assumed and the row sits above the viewport, scrollTop absorbs
+ * the difference so visible cards do not jump (#1309).
+ */
+function recordHeight(el: HTMLElement): boolean {
+  const id = el.dataset.virtualTask;
+  const height = el.getBoundingClientRect().height;
+  if (!id || height <= 0) return false;
+  const previous = actualHeights.get(id) ?? ESTIMATED_HEIGHT;
+  if (actualHeights.get(id) === height) return false;
+  actualHeights.set(id, height);
+  const body = bodyEl.value;
+  if (body && height !== previous && el.getBoundingClientRect().top < body.getBoundingClientRect().top) {
+    body.scrollTop += height - previous;
+  }
+  return true;
+}
 function observeCards() {
   if (!cardObserver || !bodyEl.value) return;
   cardObserver.disconnect();
+  let changed = false;
   bodyEl.value.querySelectorAll<HTMLElement>("[data-virtual-task]").forEach((el) => {
-    const id = el.dataset.virtualTask;
-    const height = el.getBoundingClientRect().height;
-    if (id && height > 0) actualHeights.set(id, height);
-    if (id) el.style.marginBottom = `${ESTIMATED_HEIGHT - height}px`;
+    if (recordHeight(el)) changed = true;
     cardObserver!.observe(el);
   });
-  heightVersion.value++;
+  if (changed) heightVersion.value++;
 }
-function virtualTaskStyle(id: string) {
-  // Keep a row's virtual stride fixed after its first measurement. When a web
-  // font finishes loading or content rewraps, the row itself can grow or
-  // shrink; compensate in its trailing margin so following cards and prefix
-  // offsets keep their existing content-space positions.
-  void heightVersion.value;
-  const actual = actualHeights.get(id);
-  const marginBottom = actual !== undefined ? ESTIMATED_HEIGHT - actual : 0;
-  return { flexShrink: 0, marginBottom: `${marginBottom}px` };
+function virtualTaskStyle(_id: string) {
+  return { flexShrink: 0 };
 }
 function onScroll() {
   scrollTop.value = bodyEl.value?.scrollTop ?? 0;
@@ -174,19 +184,7 @@ onMounted(() => {
     cardObserver = new ResizeObserver((entries) => {
       let changed = false;
       for (const entry of entries) {
-        const target = entry.target as HTMLElement;
-        const id = target.dataset.virtualTask;
-        // Use the same border-box measurement as observeCards(). contentRect
-        // excludes the wrapper's padding and border, which would otherwise be
-        // added again to the virtual stride as an 18px margin on phone cards.
-        const height = target.getBoundingClientRect().height;
-        if (id && height > 0) {
-          if (actualHeights.get(id) !== height) {
-            actualHeights.set(id, height);
-            changed = true;
-          }
-          target.style.marginBottom = `${ESTIMATED_HEIGHT - height}px`;
-        }
+        if (recordHeight(entry.target as HTMLElement)) changed = true;
       }
       if (changed) {
         heightVersion.value++;

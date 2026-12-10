@@ -2076,6 +2076,8 @@
      bottom padding cannot protect their final cards from the fixed controls. */
   padding: 4px 8px 0;
   scrollbar-width: none;
+  /* The Done column compensates scrollTop itself (#1335); native anchoring would double it. */
+  overflow-anchor: none;
 }
 /* A flex spacer adds scrollable clearance without imposing the inset as the
    scrollport's minimum physical height (important for wrapped tablet rows). */

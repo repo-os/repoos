@@ -39,6 +39,8 @@ export interface ScrollTiming {
   maxMountedDoneCards: number;
   /** Largest content-space shift of a card that stayed mounted across a step. */
   maxCardJumpPx: number;
+  /** Deepest vertical intersection between consecutive mounted Done cards (#1335). */
+  maxCardOverlapPx: number;
   /** Steps where the scroller did not move by the requested amount. */
   clampedSteps: number;
 }
@@ -190,11 +192,11 @@ export async function measureDoneScroll(
 
       // Card content-space positions before each step, so a card that stays
       // mounted can be checked for jumps across the window shift.
-      const contentY = () => {
+      const viewportY = () => {
         const top = body.getBoundingClientRect().top;
         const map = new Map<string, number>();
         body.querySelectorAll<HTMLElement>("[data-virtual-task]").forEach((el) => {
-          map.set(el.dataset.virtualTask!, el.getBoundingClientRect().top - top + body.scrollTop);
+          map.set(el.dataset.virtualTask!, el.getBoundingClientRect().top - top);
         });
         return map;
       };
@@ -206,9 +208,10 @@ export async function measureDoneScroll(
       let longFrames = 0;
       let maxMounted = 0;
       let maxJump = 0;
+      let maxOverlap = 0;
       let clamped = 0;
       for (let i = 0; i < steps; i++) {
-        const before = contentY();
+        const before = viewportY();
         const requested = body.scrollTop + stepPx;
         body.scrollTop = requested;
         // Two frames: one for the scroll-driven window update, one to paint it.
@@ -220,12 +223,18 @@ export async function measureDoneScroll(
           if (gap > 50) longFrames++;
           last = t;
         }
-        const after = contentY();
+        const after = viewportY();
+        // On-screen movement beyond the requested scroll (what a reader sees as a jump).
         for (const [id, y] of before) {
           const next = after.get(id);
-          if (next !== undefined) maxJump = Math.max(maxJump, Math.abs(next - y));
+          if (next !== undefined) maxJump = Math.max(maxJump, Math.abs(next - y + stepPx));
         }
         maxMounted = Math.max(maxMounted, after.size);
+        const boxes = [...body.querySelectorAll<HTMLElement>("[data-virtual-task]")].map((el) =>
+          el.getBoundingClientRect(),
+        );
+        for (let k = 1; k < boxes.length; k++)
+          maxOverlap = Math.max(maxOverlap, boxes[k - 1]!.bottom - boxes[k]!.top);
         if (Math.abs(body.scrollTop - requested) > 1) clamped++;
         if (body.scrollTop + body.clientHeight >= body.scrollHeight - 1) break;
       }
@@ -237,6 +246,7 @@ export async function measureDoneScroll(
         longFrames,
         maxMountedDoneCards: maxMounted,
         maxCardJumpPx: maxJump,
+        maxCardOverlapPx: maxOverlap,
         clampedSteps: clamped,
       };
     });
