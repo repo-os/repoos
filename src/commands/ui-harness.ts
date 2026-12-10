@@ -279,3 +279,28 @@ export async function waitForReady(
     throw new Error(`Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}`);
   }
 }
+
+/**
+ * Real pointer click with an explicit bound (Playwright waits for the target to
+ * be visible, enabled and stable within it). A timeout names the element and prints the page errors
+ * instead of Playwright's anonymous 30 s ceiling (#1332).
+ */
+export async function clickWhenReady(
+  page: SmokePage,
+  what: string,
+  selector: string,
+  pageErrors: readonly string[] = [],
+  timeout = 20_000,
+): Promise<void> {
+  try {
+    await page.click(selector, { timeout });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+    const errors = pageErrors.length
+      ? `\n  page console errors:\n${pageErrors.map((e) => `    - ${e}`).join("\n")}`
+      : "\n  page console errors: (none)";
+    throw new Error(
+      `Timed out after ${timeout}ms clicking ${what} [${selector}] (${reason})${errors}`,
+    );
+  }
+}

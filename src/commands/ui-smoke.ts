@@ -26,6 +26,7 @@ import {
   teardownUiHarness,
   combineHarnessErrors,
   waitForReady,
+  clickWhenReady,
   type SmokeBrowser,
   type SmokeContext,
   type SmokePage,
@@ -471,14 +472,19 @@ async function runUISmokeTest(): Promise<void> {
 
     // (a) Area picker over the New-task drawer's modal dialog.
     await goWork();
-    await page.click(".new-btn");
+    await clickWhenReady(page, "the +New Task button", ".new-btn", allErrs());
     await page.waitForTimeout(400);
-    await page.click(".drawer-tabs .tab-btn:nth-child(2)"); // Manual mode form
+    await clickWhenReady(
+      page,
+      "the Manual mode tab",
+      ".drawer-tabs .tab-btn:nth-child(2)",
+      allErrs(),
+    ); // Manual mode form
     await page.waitForTimeout(200);
-    await page.click("#nt-area"); // opens the teleported picker panel
+    await clickWhenReady(page, "the area input", "#nt-area", allErrs()); // opens the teleported picker panel
     await page.waitForTimeout(300);
     const areaInput = 'input[aria-label="Add a custom area"]';
-    await page.click(areaInput);
+    await clickWhenReady(page, "the area picker input", areaInput, allErrs());
     await assertActive(areaInput, "area picker free-text input");
     await page.keyboard.type("smoke-area");
     const typedArea = await page.evaluate(
@@ -520,7 +526,12 @@ async function runUISmokeTest(): Promise<void> {
     // seeds task 9001 (status review) with a stored report so the button is
     // enabled; the flow stops before confirming, so nothing is spawned.
     await goWork();
-    await page.click('.task-card[data-task-id="9001"]');
+    await clickWhenReady(
+      page,
+      "the fixture task card",
+      '.task-card[data-task-id="9001"]',
+      allErrs(),
+    );
     await page.waitForTimeout(600); // drawer opens on the Review tab
     await waitForReady(
       page,
@@ -540,9 +551,15 @@ async function runUISmokeTest(): Promise<void> {
       );
       (btn as HTMLElement).click();
     });
-    await page.waitForTimeout(300);
     const noteArea = "textarea.ste-note";
-    await page.click(noteArea);
+    await waitForReady(
+      page,
+      "the send-to-engineer note textarea",
+      () => document.querySelector("textarea.ste-note") !== null,
+      10_000,
+      allErrs(),
+    );
+    await clickWhenReady(page, "the send-to-engineer note textarea", noteArea, allErrs());
     await assertActive(noteArea, "send-to-engineer note textarea");
     await page.keyboard.type("smoke note text");
     const noteValue = await page.evaluate(
