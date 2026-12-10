@@ -127,3 +127,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T17:16:24Z · body
 - 2026-12-10T17:31:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T17:59:05Z · handoff failed · remote validation failed: test failure: gate exit 1 on thinkpad — fix it in the feature branch and re-run the gate
+- 2026-12-10T17:59:05Z · message_queued at 2026-12-10T17:59:05.691Z
