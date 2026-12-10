@@ -64,3 +64,4 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T20:24:26Z · message_delivered: 2 message(s)
 - 2026-12-10T20:26:50Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T20:41:48Z · status active→review
+- 2026-12-10T20:41:48Z · message_queued at 2026-12-10T20:41:48.889Z
