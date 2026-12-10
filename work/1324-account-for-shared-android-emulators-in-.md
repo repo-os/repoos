@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T04:53:31.866Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
@@ -221,3 +223,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T04:53:05Z · message_queued at 2026-12-10T04:53:05.821Z
 - 2026-12-10T04:53:21Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T04:53:29Z · message_delivered: 1 message(s)
+
