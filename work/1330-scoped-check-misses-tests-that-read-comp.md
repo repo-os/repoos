@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T05:03:00.316Z: repoos check failed: tests — ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯"
 id: "1330"
 title: "Scoped check misses tests that read component source (found by #1319)"
 type: bug
@@ -68,3 +70,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T04:55:33Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-10T05:02:57Z · message_queued at 2026-12-10T05:02:57.334Z
 - 2026-12-10T05:03:00Z · message_delivered: 1 message(s)
+
