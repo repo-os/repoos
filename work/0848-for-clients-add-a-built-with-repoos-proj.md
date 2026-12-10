@@ -12,7 +12,7 @@ assigned_to: human
 created_by: njachowski@gmail.com
 branch: ""
 created_at: "2026-10-19T10:17:15Z"
-updated_at: "2026-12-10T16:26:20Z"
+updated_at: "2026-12-10T16:26:41Z"
 ---
 ## Intent
 Preserve this deferred human requirement: **repoos.org/for-clients** should eventually include a project showcase so prospective clients can see real software built with RepoOS.
@@ -52,6 +52,13 @@ The human has not approved For Clients–specific copy (layout, which projects t
 
 _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; the acceptance criteria are the human's checklist._
 
+## Step-by-step guide
+1. When you are ready to ship a For Clients showcase, open `shared/projects.ts` and `landing/src/components/ForClients.vue` to confirm the live homepage catalogue and what the For Clients page already contains.
+2. Decide which catalogue projects belong on `/for-clients` (all six or a subset) and approve client-facing copy, layout notes, and screenshots — do not paste secrets into the task.
+3. File or unhold an engineer task with that approved content; cite this task (#0848). Scope must be **For Clients only** (homepage grid is already live).
+4. After deploy, spot-check `repoos.org/for-clients` and confirm the new section matches approved copy and links.
+5. Report back: which projects shipped, deploy date, and whether to close #0848 or keep it held for more content.
+
 ## Activity
 
 - 2026-10-19T10:17:15Z · created · njachowski@gmail.com
@@ -60,3 +67,4 @@ _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; th
 - 2026-12-10T16:26:09Z · body: Timing and scope (added 3, removed 1)
 - 2026-12-10T16:26:15Z · body: Later acceptance criteria (added 3, removed 3)
 - 2026-12-10T16:26:20Z · body: Prototype context (added 2, removed 1)
+- 2026-12-10T16:26:41Z · body: Step-by-step guide (added)
