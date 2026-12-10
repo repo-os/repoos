@@ -1,0 +1,30 @@
+---
+id: "1334"
+title: "Cleanup: close or update stale held task #0848 (For Clients project showcase)"
+type: chore
+status: inbox
+priority: p3
+area: docs
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T02:12:13Z"
+updated_at: "2026-12-10T02:12:13Z"
+---
+## Problem
+#0848 is a human-held KIV task ("add a Built with RepoOS project showcase to For Clients when content is ready"). Since then the repoos.org homepage shipped a Built with RepoOS section with six approved projects (#1315, #1316). The task text lists different candidates and may mislead the next driver.
+
+## Desired UX
+The board shows an accurate record: #0848 either updated to what is still deferred (the For Clients page only) or closed as superseded.
+
+## Acceptance criteria
+- [ ] Read #0848 and the landing page; update its body to the real remaining scope (For Clients page only) with the six current projects, or recommend closing it in the report
+- [ ] Do not implement the showcase and do not publish anything; the human holds that content decision
+- [ ] Use `repoos update` for task changes, never hand-edit work/*.md
+
+## Notes for AI
+Tiny task: a task-metadata edit plus a report. Leave it `held` and assigned to the human.
+
+## Activity
+
+- 2026-12-10T02:12:13Z · created · t@t
