@@ -3,9 +3,6 @@ id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)"
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -14,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T15:19:29Z"
+updated_at: "2026-12-10T16:09:35Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -199,3 +196,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T15:05:13Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T15:11:27Z · message_delivered: 1 message(s)
 - 2026-12-10T15:19:28Z · agent exited with an error (cursor) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
+- 2026-12-10T16:09:35Z · needs_input
