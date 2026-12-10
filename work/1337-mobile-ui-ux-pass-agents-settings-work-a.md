@@ -2,7 +2,7 @@
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: active
+status: review
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T22:04:56Z"
+updated_at: "2026-12-10T22:04:59Z"
 last_close_out_gate_ms: 565779
 last_close_out_gate_at: "2026-12-10T20:05:14.930Z"
 review_passes: 5
@@ -251,3 +251,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T21:41:58Z · note: handoff requested (cli)
 - 2026-12-10T21:46:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T22:04:56Z · note: ui verification passed: 3 of 3 shots captured with clean console
+- 2026-12-10T22:04:59Z · status active→review
