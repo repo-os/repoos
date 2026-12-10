@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T13:50:09Z"
+updated_at: "2026-12-10T13:50:25Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T13:49:06.686Z: repoos check failed: ui verification failed (2 issue(s)): [missing-target] Work mobile queue — 44px filter chips (target \"default\"): highlight [data-testid=mobile-work-queue] .mobile-chip-row matched nothing on /work (http://127.0.0.1:37911/work?shotState=board%3AseveralWorkingCards); [missing-target] Task drawer — scrollable tab strip on phone (target \"default\"): highlight .drawer-tabs-scroll matched nothing on /work?task=1252&tab=changes (http://127.0.0.1:37911/work?task=1252&tab=changes&shotS… (truncated)"
 handoff_signal_retry_count: 2
@@ -40,33 +40,39 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 ```json
 [
 {
-"label": "Agents — one scrollable tab row at phone width",
-"target": "default",
-"route": "/agents",
-"highlight": ".agent-tabs",
-"state": "agents:lastRuns"
+  "label": "Agents — one scrollable tab row at phone width",
+  "target": "default",
+  "route": "/agents",
+  "highlight": ".agent-tabs",
+  "state": "agents:lastRuns",
+  "viewportWidth": 390,
+  "viewportHeight": 844
 },
 {
-"label": "Work — search and filters sheet at phone width",
-"target": "default",
-"route": "/work",
-"highlight": ".mobile-filter-sheet",
-"steps": [
-{
-  "click": "[data-testid=mobile-filter-button]"
+  "label": "Work — search and filters sheet at phone width",
+  "target": "default",
+  "route": "/work",
+  "highlight": ".mobile-filter-sheet",
+  "steps": [
+    {
+      "click": "[data-testid=mobile-filter-button]"
+    },
+    {
+      "waitFor": "[data-testid=mobile-filter-sheet]"
+    }
+  ],
+  "state": "board:severalWorkingCards",
+  "viewportWidth": 390,
+  "viewportHeight": 844
 },
 {
-  "waitFor": "[data-testid=mobile-filter-sheet]"
-}
-],
-"state": "board:severalWorkingCards"
-},
-{
-"label": "Task drawer — scrollable tab strip on phone",
-"target": "default",
-"route": "/work?task=9999&tab=changes",
-"highlight": ".drawer-tabs",
-"state": "drawer:landableNarrow"
+  "label": "Task drawer — scrollable tab strip on phone",
+  "target": "default",
+  "route": "/work?task=9999&tab=changes",
+  "highlight": ".drawer-tabs",
+  "state": "drawer:landableNarrow",
+  "viewportWidth": 390,
+  "viewportHeight": 844
 }
 ]
 ```
@@ -130,3 +136,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:50:04Z · body
 - 2026-12-10T13:50:09Z · message_queued at 2026-12-10T13:50:09.403Z
 - 2026-12-10T13:50:09Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T13:50:25Z · body
