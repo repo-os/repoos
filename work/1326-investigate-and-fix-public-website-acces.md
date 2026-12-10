@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 97397a378286249d0a8db887ba048f0303a754eb
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -504,3 +506,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T15:22:43Z · orphaned run process stopped · pid 21327 · sleep 60 · cpu 0s · age 26s
 - 2026-12-10T15:23:27Z · message_queued at 2026-12-10T15:23:27.583Z
 - 2026-12-10T15:23:28Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+
