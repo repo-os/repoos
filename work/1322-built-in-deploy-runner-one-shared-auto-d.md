@@ -2,7 +2,7 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: active
+status: review
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -223,3 +223,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T01:02:32Z · message_queued at 2026-12-10T01:02:32.532Z
 - 2026-12-10T01:02:32Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T01:06:02Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T01:06:02Z · status active→review
