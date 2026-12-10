@@ -12,7 +12,7 @@ assigned_to: human
 created_by: njachowski@gmail.com
 branch: ""
 created_at: "2026-10-19T10:17:15Z"
-updated_at: "2026-12-10T16:25:24Z"
+updated_at: "2026-12-10T16:26:02Z"
 ---
 ## Intent
 Preserve this deferred human requirement: **repoos.org/for-clients** should eventually include a project showcase so prospective clients can see real software built with RepoOS.
@@ -20,11 +20,16 @@ Preserve this deferred human requirement: **repoos.org/for-clients** should even
 The **repoos.org homepage** already ships a “Built with RepoOS” section with six approved projects (tasks #1311, #1315, #1316). Canonical names, links, and descriptions live in `shared/projects.ts` and appear in docs/README agent catalogues. That homepage work is **complete** and is **out of scope** here.
 
 ## Candidate projects
-- Divot
-- LightingAI
-- JaiNotes
-- Neung
-- PayoutAudit
+When the human is ready, feature projects from the **same approved catalogue** as the homepage (`shared/projects.ts`), unless the human explicitly chooses a subset for For Clients:
+
+- **DivotBar** — https://divotbar.app — open-source Mac status bar designed around the camera notch.
+- **Tiao** — https://tiao.jachowski.fyi — Android travel utility (currencies, time zones, sunrise, local info).
+- **Neung** — https://neung.jachowski.fyi — tiny private Android app for calling one person.
+- **Laisen** — https://laisen.jachowski.fyi — Thai-first Android app for business documents.
+- **JaiNotes** — https://jainotes.jachowski.fyi — native, local-first notes app (offline).
+- **WifiPic** — https://wifipic.jachowski.fyi — Android app to photograph a Wi-Fi sign and connect.
+
+Obsolete names from the 2025 draft (Divot, LightingAI, PayoutAudit) are **not** catalogue entries — do not resurrect them unless the human adds new approvals.
 
 ## Timing and scope
 KIV only. The human does not have the showcase content ready yet and explicitly requested that it not be included now. Keep the current For Clients prototype unchanged. Do not implement, publish placeholders, or invent project descriptions, results, testimonials, or claims. Resume only once the human supplies or approves the content.
@@ -45,3 +50,4 @@ _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; th
 
 - 2026-10-19T10:17:15Z · created · njachowski@gmail.com
 - 2026-12-10T16:25:24Z · questions, body: Intent (added 2, removed 1)
+- 2026-12-10T16:26:02Z · body: Candidate projects (added 8, removed 5)
