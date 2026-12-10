@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T11:00:12Z"
+updated_at: "2026-12-10T11:04:31Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: f3624aa0cde155cb8bb139f79b92016d1f9a2789
 review_passes: 1
@@ -167,3 +167,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T11:00:11Z · ↻ resuming engineer to read queued message
 - 2026-12-10T11:00:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: **#1335 — Done column spacing** The overlap fix is extended so Done cards keep the same inter-card gap as the other columns (`--board-col-card-gap`, including 12px on clear theme): spacing is baked into each virtual row via `padding-bottom… · stderr: (empty)
 - 2026-12-10T11:00:12Z · message_delivered: 2 message(s)
+- 2026-12-10T11:04:31Z · message_queued at 2026-12-10T11:04:31.233Z
