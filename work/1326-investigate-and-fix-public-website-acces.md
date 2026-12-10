@@ -380,3 +380,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T09:28:50Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T09:30:14Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-10T09:35:22Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at check · remote validation failed: test failure: tests/agent-file-build-checks.test.ts > landing agent-file build check > passes when the generated file, install copies, and shared prompt agree on bee — fix it in the feature branch and re-run the gate · next step: check the transcript for an unanswered permission/approval prompt — see docs/adr/0005-agents-use-repoos-apis-for-privileged-operations.md
+- 2026-12-10T09:35:23Z · note: handoff requested (cli)
