@@ -16,6 +16,7 @@ import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  clickWhenReady,
   combineHarnessErrors,
   teardownUiHarness,
   waitForReady,
@@ -112,12 +113,62 @@ describe("waitForReady (#1332)", () => {
         .fn()
         .mockRejectedValue(new Error("waitForFunction: Timeout 100ms exceeded.")),
     } as unknown as SmokePage;
-    await expect(waitForReady(page, "the board pane", () => false, 100, ["oops"])).rejects.toThrow(
-      /Timed out after 100ms waiting for the board pane/,
+    await expect(
+      waitForReady(
+        page,
+        "the board pane",
+        () => false,
+        100,
+        () => ["oops"],
+      ),
+    ).rejects.toThrow(/Timed out after 100ms waiting for the board pane/);
+    await expect(
+      waitForReady(
+        page,
+        "the board pane",
+        () => false,
+        100,
+        () => ["oops"],
+      ),
+    ).rejects.toThrow(/page console errors:\n\s+- oops/);
+  });
+
+  it("reads page errors at timeout, not at call time", async () => {
+    // A long wait must report errors that arrived during it, not the snapshot
+    // taken before it (review round 1 on #1332).
+    const errors: string[] = [];
+    let rejectWait!: (err: Error) => void;
+    const pending = new Promise<void>((_, reject) => {
+      rejectWait = reject;
+    });
+    const page = {
+      waitForFunction: vi.fn().mockImplementation(() => pending),
+    } as unknown as SmokePage;
+    const waiting = waitForReady(
+      page,
+      "the board pane",
+      () => false,
+      100,
+      () => errors,
     );
-    await expect(waitForReady(page, "the board pane", () => false, 100, ["oops"])).rejects.toThrow(
-      /page console errors:\n\s+- oops/,
-    );
+    errors.push("emitted during the wait");
+    rejectWait(new Error("waitForFunction: Timeout 100ms exceeded."));
+    await expect(waiting).rejects.toThrow(/page console errors:\n\s+- emitted during the wait/);
+  });
+
+  it("clickWhenReady reads page errors at timeout, not at call time", async () => {
+    const errors: string[] = [];
+    let rejectClick!: (err: Error) => void;
+    const pending = new Promise<void>((_, reject) => {
+      rejectClick = reject;
+    });
+    const page = {
+      click: vi.fn().mockImplementation(() => pending),
+    } as unknown as SmokePage;
+    const clicking = clickWhenReady(page, "the board pane", ".board", () => errors, 100);
+    errors.push("emitted during the wait");
+    rejectClick(new Error("locator.click: Timeout 100ms exceeded."));
+    await expect(clicking).rejects.toThrow(/page console errors:\n\s+- emitted during the wait/);
   });
 });
 

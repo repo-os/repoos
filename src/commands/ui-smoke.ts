@@ -97,7 +97,8 @@ export function makeSmokeFixture(): string {
  */
 /**
  * Console + page errors seen so far, attached to every readiness-wait timeout
- * so a failure on a loaded machine says what the page was complaining about.
+ * (as a getter, so errors emitted during the wait are included) so a failure on
+ * a loaded machine says what the page was complaining about.
  */
 let collectErrors: () => string[] = () => [];
 const allErrs = (): string[] => collectErrors();
@@ -110,7 +111,7 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
     "the app loading shell to clear on /work",
     () => !document.querySelector(".main-route.page-loading"),
     120_000,
-    allErrs(),
+    allErrs,
     "raf",
   );
   await waitForReady(
@@ -118,7 +119,7 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
     ".work-page to render",
     () => document.querySelector(".work-page") !== null,
     30_000,
-    allErrs(),
+    allErrs,
   );
   // Board and Pipeline both stay mounted (#1062 scroll preservation); ensure the
   // board is the active pane before smoke clicks task cards on it.
@@ -139,7 +140,7 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
       return Boolean(btn?.classList.contains("active"));
     },
     30_000,
-    allErrs(),
+    allErrs,
   );
   await waitForReady(
     page,
@@ -149,7 +150,7 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
       return board instanceof HTMLElement && board.offsetParent !== null;
     },
     30_000,
-    allErrs(),
+    allErrs,
   );
   await waitForReady(
     page,
@@ -162,7 +163,7 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
       return r.width > 0 && r.height > 0;
     },
     120_000,
-    allErrs(),
+    allErrs,
     "raf",
   );
 }
@@ -266,7 +267,7 @@ async function runUISmokeTest(): Promise<void> {
           document.readyState === "complete" &&
           Boolean(document.querySelector("#app")?.textContent?.trim()),
         5_000,
-        allErrs(),
+        allErrs,
       );
       const dims = await page.evaluate(() => ({
         scrollWidth: document.body.scrollWidth,
@@ -301,7 +302,7 @@ async function runUISmokeTest(): Promise<void> {
         "#app to render content (responsive layout)",
         () => Boolean(document.querySelector("#app")?.textContent?.trim()),
         8_000,
-        allErrs(),
+        allErrs,
       );
       const result = await page.evaluate(() => {
         const width = window.innerWidth;
@@ -487,19 +488,19 @@ async function runUISmokeTest(): Promise<void> {
 
     // (a) Area picker over the New-task drawer's modal dialog.
     await goWork();
-    await clickWhenReady(page, "the +New Task button", ".new-btn", allErrs());
+    await clickWhenReady(page, "the +New Task button", ".new-btn", allErrs);
     await page.waitForTimeout(400);
     await clickWhenReady(
       page,
       "the Manual mode tab",
       ".drawer-tabs .tab-btn:nth-child(2)",
-      allErrs(),
+      allErrs,
     ); // Manual mode form
     await page.waitForTimeout(200);
-    await clickWhenReady(page, "the area input", "#nt-area", allErrs()); // opens the teleported picker panel
+    await clickWhenReady(page, "the area input", "#nt-area", allErrs); // opens the teleported picker panel
     await page.waitForTimeout(300);
     const areaInput = 'input[aria-label="Add a custom area"]';
-    await clickWhenReady(page, "the area picker input", areaInput, allErrs());
+    await clickWhenReady(page, "the area picker input", areaInput, allErrs);
     await assertActive(areaInput, "area picker free-text input");
     await page.keyboard.type("smoke-area");
     const typedArea = await page.evaluate(
@@ -541,12 +542,7 @@ async function runUISmokeTest(): Promise<void> {
     // seeds task 9001 (status review) with a stored report so the button is
     // enabled; the flow stops before confirming, so nothing is spawned.
     await goWork();
-    await clickWhenReady(
-      page,
-      "the fixture task card",
-      '.task-card[data-task-id="9001"]',
-      allErrs(),
-    );
+    await clickWhenReady(page, "the fixture task card", '.task-card[data-task-id="9001"]', allErrs);
     await page.waitForTimeout(600); // drawer opens on the Review tab
     await waitForReady(
       page,
@@ -558,7 +554,7 @@ async function runUISmokeTest(): Promise<void> {
         return Boolean(btn && !btn.hasAttribute("disabled"));
       },
       5_000,
-      allErrs(),
+      allErrs,
     );
     await page.evaluate(() => {
       const btn = Array.from(document.querySelectorAll("button")).find((b) =>
@@ -572,9 +568,9 @@ async function runUISmokeTest(): Promise<void> {
       "the send-to-engineer note textarea",
       () => document.querySelector("textarea.ste-note") !== null,
       10_000,
-      allErrs(),
+      allErrs,
     );
-    await clickWhenReady(page, "the send-to-engineer note textarea", noteArea, allErrs());
+    await clickWhenReady(page, "the send-to-engineer note textarea", noteArea, allErrs);
     await assertActive(noteArea, "send-to-engineer note textarea");
     await page.keyboard.type("smoke note text");
     const noteValue = await page.evaluate(
@@ -623,7 +619,7 @@ async function runUISmokeTest(): Promise<void> {
           return getComputedStyle(drawer).transform === "none";
         },
         10_000,
-        allErrs(),
+        allErrs,
       );
       await page.waitForTimeout(250);
 
@@ -793,7 +789,7 @@ async function runUISmokeTest(): Promise<void> {
             document.querySelector(".ui-recovery-banner") !== null ||
             document.body.innerText.includes("RepoOS was updated"),
           5_000,
-          allErrs(),
+          allErrs,
         );
       } finally {
         await recovPage.close();
@@ -840,7 +836,7 @@ async function runUISmokeTest(): Promise<void> {
                 document.querySelector(".ck-title") !== null &&
                 document.querySelector('[role="tab"][aria-selected="true"]') !== null,
               10_000,
-              allErrs(),
+              allErrs,
             );
 
             const renderedAppearance = await checksPage.evaluate(

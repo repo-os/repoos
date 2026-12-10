@@ -257,9 +257,27 @@ export function combineHarnessErrors(primary: unknown, teardown: unknown): Error
 }
 
 /**
+ * Page errors are read through a getter, not a snapshot: a wait can run for
+ * minutes, and the errors that explain the timeout usually arrive *during* it.
+ * Evaluating the array at call time would report only pre-wait errors (#1332).
+ */
+function formatPageErrors(getErrors: () => readonly string[]): string {
+  let errors: readonly string[];
+  try {
+    errors = getErrors();
+  } catch (err) {
+    return `\n  page console errors: (unavailable: ${errorMessage(err)})`;
+  }
+  return errors.length
+    ? `\n  page console errors:\n${errors.map((e) => `    - ${e}`).join("\n")}`
+    : "\n  page console errors: (none)";
+}
+
+/**
  * Wait for a concrete readiness condition in the page. On timeout the error
- * names what was missing and lists the console/page errors seen so far, so a
- * loaded-machine failure is diagnosable (#1332). Always passes the timeout in
+ * names what was missing and lists the console/page errors seen by then, so a
+ * loaded-machine failure is diagnosable (#1332). `pageErrors` is a getter so
+ * errors emitted during the wait are included. Always passes the timeout in
  * Playwright's third `options` slot.
  */
 export async function waitForReady(
@@ -267,7 +285,7 @@ export async function waitForReady(
   what: string,
   fn: () => unknown,
   timeout: number,
-  pageErrors: readonly string[] = [],
+  pageErrors: () => readonly string[] = () => [],
   polling?: number | "raf",
 ): Promise<void> {
   try {
@@ -278,9 +296,7 @@ export async function waitForReady(
     );
   } catch (err) {
     const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
-    const errors = pageErrors.length
-      ? `\n  page console errors:\n${pageErrors.map((e) => `    - ${e}`).join("\n")}`
-      : "\n  page console errors: (none)";
+    const errors = formatPageErrors(pageErrors);
     throw new Error(`Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}`);
   }
 }
@@ -288,22 +304,21 @@ export async function waitForReady(
 /**
  * Real pointer click with an explicit bound (Playwright waits for the target to
  * be visible, enabled and stable within it). A timeout names the element and prints the page errors
- * instead of Playwright's anonymous 30 s ceiling (#1332).
+ * instead of Playwright's anonymous 30 s ceiling (#1332). `pageErrors` is a
+ * getter so errors emitted while the click waits are included.
  */
 export async function clickWhenReady(
   page: SmokePage,
   what: string,
   selector: string,
-  pageErrors: readonly string[] = [],
+  pageErrors: () => readonly string[] = () => [],
   timeout = 20_000,
 ): Promise<void> {
   try {
     await page.click(selector, { timeout });
   } catch (err) {
     const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
-    const errors = pageErrors.length
-      ? `\n  page console errors:\n${pageErrors.map((e) => `    - ${e}`).join("\n")}`
-      : "\n  page console errors: (none)";
+    const errors = formatPageErrors(pageErrors);
     throw new Error(
       `Timed out after ${timeout}ms clicking ${what} [${selector}] (${reason})${errors}`,
     );
