@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 232009
-last_close_out_gate_at: "2026-12-10T13:18:57.930Z"
 id: "1333"
 title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
 type: chore
-status: review
+status: done
 priority: p3
 area: docs
+merged_commit: 2e5fe7ec21f0937a4f48a4a235383404e363b2cd
 assigned_to: ai
 created_by: t@t
 branch: feat/docs-staleness-sweep-agents-md-docs-and-
@@ -14,6 +13,8 @@ cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
 updated_at: "2026-12-10T13:18:57Z"
+last_close_out_gate_ms: 232009
+last_close_out_gate_at: "2026-12-10T13:18:57.930Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T10:58:01.441Z: repoos check failed: tests — Test Files 1 failed | 3 passed (4)"
 ---
