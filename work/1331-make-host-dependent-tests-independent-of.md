@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T10:14:09Z"
-review_passes: 3
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
@@ -10,11 +8,14 @@ area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/make-host-dependent-tests-independent-of
-cli_override: cursor
-model_override: grok-4.7-low
+cli_override: claude code
+model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
+updated_at: "2026-12-10T10:12:31Z"
 review_rounds: 2
+check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T09:05:54.711Z: repoos check failed: reused check inputs changed during handoff — run the check again"
+review_passes: 2
 handoff_signal_retry_count: 2
 dev_error_count: 1
 ---
@@ -77,23 +78,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T09:05:53Z · message_delivered: 1 message(s)
 - 2026-12-10T09:05:54Z · message_queued at 2026-12-10T09:05:54.345Z
 - 2026-12-10T09:05:55Z · status review→active
-- 2026-12-10T09:05:59Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-10T09:26:58Z · engineer stopped by request
-- 2026-12-10T09:27:02Z · cli_override, model_override
-- 2026-12-10T09:27:09Z · orphaned run process stopped · pid 83794 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js vitest r · cpu 0s · age 1m
-- 2026-12-10T09:28:20Z · model_override
-- 2026-12-10T09:28:22Z · message_delivered: 1 message(s)
-- 2026-12-10T09:38:52Z · message_queued at 2026-12-10T09:38:52.104Z
-- 2026-12-10T09:38:52Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-12-10T09:41:53Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-10T09:41:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Continuing task #1331: assessing worktree state, merge conflicts, and test fixes. · stderr: (empty)
-- 2026-12-10T09:43:50Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-10T09:49:23Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
-- 2026-12-10T09:49:34Z · note: handoff requested (cli)
-- 2026-12-10T09:54:10Z · CTO nudge: held — handoff gate is running
-- 2026-12-10T09:55:43Z · message_delivered: 1 message(s)
 - 2026-12-10T10:12:31Z · status active→review
-- 2026-12-10T10:12:33Z · message_queued at 2026-12-10T10:12:33.368Z
-- 2026-12-10T10:12:34Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-10T10:14:08Z · note: review pass 3: good to go
-

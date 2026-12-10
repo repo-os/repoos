@@ -19,8 +19,10 @@ function makeFixture(): Fixture {
   mkdirSync(join(root, "work"), { recursive: true });
   writeFileSync(
     join(bin, "opencode"),
-    `#!/usr/bin/env node
-console.log(JSON.stringify({ type: "text", text: "diagnosis from fake" }));
+    `#!/bin/sh
+# POSIX sh, not node: a Node cold start under host load is what made the
+# 5s test budget flaky; the fake only needs to print one event line.
+echo '{"type":"text","text":"diagnosis from fake"}'
 `,
     { mode: 0o755 },
   );
