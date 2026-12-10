@@ -310,7 +310,8 @@ export default {
     if (url.pathname === "/api/enquiry") return handleEnquiry(request, env);
     if (url.pathname.startsWith("/api/")) return json(404, false);
     if (/^\/for-clients\/?$/.test(url.pathname)) {
-      url.pathname = "/for-clients/index.html";
+      // The trailing-slash form: ASSETS answers an explicit index.html path with a 307.
+      url.pathname = "/for-clients/";
       return env.ASSETS.fetch(new Request(url, request));
     }
     if (
