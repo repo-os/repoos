@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T18:49:39Z"
-review_passes: 1
 id: "1329"
 title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
 type: feature
@@ -13,6 +11,8 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
+updated_at: "2026-12-10T19:54:21Z"
+review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
 ## Problem
@@ -101,4 +101,4 @@ Server-side finalization check failed twice with ui-smoke "smoke fixture task ca
 - 2026-12-10T18:48:45Z · message_queued at 2026-12-10T18:48:45.942Z
 - 2026-12-10T18:48:46Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-10T18:49:38Z · note: review pass 1: good to go
-
+- 2026-12-10T19:54:21Z · message_overdue: still queued after 60m without being delivered
