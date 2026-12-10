@@ -583,6 +583,8 @@ import {
   getTailnetPeerDiscovery,
   // Machine-local allowlist groups and their tailnet propagation (#1132)
   getAllowlistGroup,
+  getAllowlistGroupPropagation,
+  retryAllowlistGroupPropagation,
   mutateAllowlistGroup,
   resyncAllowlistGroup,
   applyAllowlistGroup,
@@ -4379,6 +4381,12 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   router.register("POST", "/api/budget/allowlist-group/pause", mutateAllowlistGroup);
   router.register("POST", "/api/budget/allowlist-group/resync", resyncAllowlistGroup);
   router.register("POST", "/api/budget/allowlist-group/apply", applyAllowlistGroup);
+  router.register("GET", "/api/budget/allowlist-group/propagation", getAllowlistGroupPropagation);
+  router.register(
+    "POST",
+    "/api/budget/allowlist-group/propagation/retry",
+    retryAllowlistGroupPropagation,
+  );
   router.register("GET", "/api/config/raw", readRawConfig);
   router.register("PUT", "/api/config/raw", writeRawConfig);
   router.register("POST", "/api/dev/copy-inspector/open", postCopyInspectorOpen);

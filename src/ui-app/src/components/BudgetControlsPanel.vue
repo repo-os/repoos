@@ -63,9 +63,14 @@ interface GroupApplyView {
   host: string;
   projectName?: string;
   local: boolean;
-  status: "applied" | "unreachable" | "refused";
+  status: "applied" | "unreachable" | "refused" | "pending";
   reason?: string;
   notLoggedIn?: string[];
+}
+
+interface PropagationView {
+  state: "running" | "done";
+  error?: string;
 }
 
 interface GroupStateView {
@@ -88,6 +93,47 @@ const group = ref<GroupStateView | null>(null);
 const groupBusy = ref(false);
 const groupError = ref("");
 const lastResults = ref<GroupApplyView[]>([]);
+/** Background push to other machines (#1336); the local change is already live. */
+const propagation = ref<PropagationView | null>(null);
+let propagationTimer: ReturnType<typeof setTimeout> | undefined;
+const needsRetry = computed(
+  () =>
+    propagation.value?.state === "done" &&
+    lastResults.value.some((r) => !r.local && r.status !== "applied"),
+);
+
+function stopPropagationPoll(): void {
+  if (propagationTimer) clearTimeout(propagationTimer);
+  propagationTimer = undefined;
+}
+
+/** Adopt a propagation snapshot and keep polling until the push settles. */
+function trackPropagation(res: {
+  propagation?: PropagationView | null;
+  results?: GroupApplyView[];
+}): void {
+  stopPropagationPoll();
+  propagation.value = res.propagation ?? null;
+  if (res.results) lastResults.value = res.results;
+  if (res.propagation?.state !== "running") return;
+  propagationTimer = setTimeout(async () => {
+    try {
+      trackPropagation(await api("/api/budget/allowlist-group/propagation"));
+    } catch {
+      stopPropagationPoll();
+    }
+  }, 1000);
+}
+
+async function retryPropagation(): Promise<void> {
+  try {
+    trackPropagation(
+      await api("/api/budget/allowlist-group/propagation/retry", { method: "POST" }),
+    );
+  } catch (error) {
+    groupError.value = error instanceof Error ? error.message : String(error);
+  }
+}
 /** False keeps a pause local without touching tailnet members. */
 const propagateToMembers = ref(true);
 
@@ -194,6 +240,7 @@ function flashAdded(cli: string, model: string): void {
 }
 
 onUnmounted(() => {
+  stopPropagationPoll();
   if (clock) clearInterval(clock);
   if (addedTimer) clearTimeout(addedTimer);
 });
@@ -268,22 +315,26 @@ async function runGroupMutation(
   groupBusy.value = true;
   groupError.value = "";
   try {
-    const res = await api<{ results?: GroupApplyView[] }>("/api/budget/allowlist-group/pause", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        action,
-        cli,
-        ...(model ? { model } : {}),
-        ...(action === "pause" && until ? { until } : {}),
-        ...(reason ? { reason } : {}),
-        propagate: propagateToMembers.value,
-      }),
-    });
-    lastResults.value = res.results ?? [];
-    await refreshGroup();
-    await config.load();
-    const failed = lastResults.value.filter((result) => result.status !== "applied").length;
+    const res = await api<{ results?: GroupApplyView[]; propagation?: PropagationView }>(
+      "/api/budget/allowlist-group/pause",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          action,
+          cli,
+          ...(model ? { model } : {}),
+          ...(action === "pause" && until ? { until } : {}),
+          ...(reason ? { reason } : {}),
+          propagate: propagateToMembers.value,
+        }),
+      },
+    );
+    trackPropagation(res);
+    await Promise.all([refreshGroup(), config.load()]);
+    const failed = lastResults.value.filter(
+      (result) => result.status !== "applied" && result.status !== "pending",
+    ).length;
     const target = model ? `${cli} + ${modelLabel(model, cli)}` : cli;
     repo.pushToast(
       failed
@@ -386,13 +437,17 @@ async function mutateGroupEntry(
   groupBusy.value = true;
   groupError.value = "";
   try {
-    await api("/api/budget/allowlist-group/pause", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action, cli, ...(model ? { model } : {}) }),
-    });
-    await config.load();
-    await refreshGroup();
+    const res = await api<{ results?: GroupApplyView[]; propagation?: PropagationView }>(
+      "/api/budget/allowlist-group/pause",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action, cli, ...(model ? { model } : {}) }),
+      },
+    );
+    // The local change is live; other machines update in the background.
+    trackPropagation(res);
+    await Promise.all([config.load(), refreshGroup()]);
     return true;
   } catch (error) {
     groupError.value = error instanceof Error ? error.message : String(error);
@@ -613,7 +668,21 @@ async function resumeModel(cli: string, model: string): Promise<void> {
     </div>
 
     <div v-if="lastResults.length" class="budget-results" data-testid="budget-results">
-      <div class="budget-results-head">Last group change</div>
+      <div class="budget-results-head">
+        Last group change
+        <span v-if="propagation?.state === 'running'" data-testid="budget-results-syncing">
+          · updating other machines…
+        </span>
+        <Button
+          v-if="needsRetry"
+          variant="outline"
+          size="sm"
+          data-testid="budget-results-retry"
+          @click="retryPropagation"
+        >
+          Retry
+        </Button>
+      </div>
       <ul class="budget-results-list">
         <li v-for="result in lastResults" :key="`${result.host}-${result.projectName}`">
           <span class="budget-result-where">
@@ -1059,6 +1128,9 @@ async function resumeModel(cli: string, model: string): Promise<void> {
 }
 .budget-result-status.is-applied {
   color: var(--green);
+}
+.budget-result-status.is-pending {
+  color: var(--txt-dim);
 }
 .budget-result-status.is-unreachable {
   color: var(--amber);

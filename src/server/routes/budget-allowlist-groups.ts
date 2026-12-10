@@ -175,6 +175,8 @@ interface PauseBody {
   skipHosts?: unknown;
   /** Set false to apply only on this machine (no tailnet attempt). */
   propagate?: unknown;
+  /** Set true to hold the response until every member answered (CLI). */
+  wait?: unknown;
 }
 
 /**
@@ -183,6 +185,7 @@ interface PauseBody {
  * "applied / unreachable / refused" for each project and host.
  */
 export const mutateAllowlistGroup: RouteHandler = async (ctx, req, res) => {
+  const startedAt = Date.now();
   const config = ctx.repoos.config;
   const name = groupNameOf(config);
   if (!name) {
@@ -275,23 +278,183 @@ export const mutateAllowlistGroup: RouteHandler = async (ctx, req, res) => {
       ? body.skipHosts.filter((host): host is string => typeof host === "string")
       : [],
   );
-  // Remote members are only needed when the change is actually going out; a
-  // local-only save (`propagate: false`) must not wait on tailnet discovery.
-  const state = await buildAllowlistGroupState(ctx.repoos.config, {
-    discoverRemote: body.propagate !== false,
+  const timings: Record<string, number> = { localMs: Date.now() - startedAt };
+  // A local-only save (`propagate: false`) never touches the tailnet.
+  if (body.propagate === false) {
+    const state = await buildAllowlistGroupState(ctx.repoos.config, { discoverRemote: false });
+    const results = state.members
+      .filter((member) => !skip.has(member.host))
+      .map((member) => ({ ...member, status: "applied" as const }));
+    return json(res, 200, { ok: true, group: next, results, timings });
+  }
+  // Remote members are slow (tailnet discovery, one SSH hop each, a login probe).
+  // The local change is already live, so push in the background (#1336) and let
+  // the caller poll `GET …/propagation`. `wait: true` keeps the old blocking
+  // shape for the CLI, which prints each member's outcome inline.
+  const job = startPropagation(ctx.repoos.config, next, skip);
+  if (body.wait === true) {
+    await job.done;
+    return json(res, 200, {
+      ok: true,
+      group: next,
+      results: job.record.results,
+      propagation: publicPropagation(job.record),
+      timings: { ...timings, totalMs: Date.now() - startedAt },
+    });
+  }
+  return json(res, 200, {
+    ok: true,
+    group: next,
+    results: job.record.results,
+    propagation: publicPropagation(job.record),
+    timings,
   });
-  const members = state.members.filter((member) => !skip.has(member.host));
-  let results: GroupApplyResult[] =
-    body.propagate === false
-      ? members.map((member) => ({ ...member, status: "applied" as const }))
-      : await propagateAllowlistGroup(next, members, "local", {
-          remoteExec: defaultRemoteExec,
-          remoteValidation: config.remoteValidation,
-          remoteHosts: resolveRemoteHosts(config.remoteValidation),
-          timeoutMs: 10_000,
-        });
-  if (body.propagate !== false) results = await annotateLogins(results, next);
-  return json(res, 200, { ok: true, group: next, results });
+};
+
+// ── Background propagation (#1336) ──────────────────────────────────────────
+
+type PropagationState = "running" | "done";
+
+interface PropagationRecord {
+  id: number;
+  group: string;
+  state: PropagationState;
+  startedAt: string;
+  finishedAt?: string;
+  durationMs?: number;
+  /** One row per member; remote members start `pending` and settle as SSH answers. */
+  results: Array<GroupApplyResult | PendingMember>;
+  error?: string;
+}
+
+type PendingMember = GroupMember & { status: "pending"; reason?: string; notLoggedIn?: string[] };
+
+/** Test seam: tests swap SSH and discovery for fakes; production uses the defaults. */
+export const propagationDeps: {
+  remoteExec: typeof defaultRemoteExec;
+  buildState: typeof buildAllowlistGroupState;
+  timeoutMs: number;
+  probeLogins: boolean;
+} = {
+  remoteExec: defaultRemoteExec,
+  buildState: buildAllowlistGroupState,
+  timeoutMs: 10_000,
+  probeLogins: true,
+};
+
+const propagations = new Map<string, PropagationRecord>();
+let propagationSeq = 0;
+
+function publicPropagation(record: PropagationRecord): Omit<PropagationRecord, "results"> {
+  const { results: _results, ...rest } = record;
+  return rest;
+}
+
+function memberKey(member: GroupMember): string {
+  return `${member.host}\u0000${member.root ?? ""}\u0000${member.projectName ?? ""}`;
+}
+
+/**
+ * Start (or restart) a background push of `group` to every other member. Never
+ * throws: a failure lands in `record.error`. Hosts push concurrently, each with
+ * its own 10 s budget, and results are visible per member as they arrive.
+ */
+function startPropagation(
+  config: RepoOSConfig,
+  group: AllowlistGroup,
+  skip: Set<string>,
+  carry: PropagationRecord["results"] = [],
+): { record: PropagationRecord; done: Promise<void> } {
+  const record: PropagationRecord = {
+    id: ++propagationSeq,
+    group: group.name,
+    state: "running",
+    startedAt: new Date().toISOString(),
+    results: [],
+  };
+  propagations.set(group.name, record);
+  const t0 = Date.now();
+  const done = (async () => {
+    try {
+      const state = await propagationDeps.buildState(config, { discoverRemote: true });
+      let members = state.members.filter((member) => !skip.has(member.host));
+      // Members that already applied (a retry) are kept as-is, not contacted again.
+      const carried = new Map(carry.map((row) => [memberKey(row), row]));
+      const toContact = members.filter((member) => member.local || !carried.has(memberKey(member)));
+      record.results = members.map(
+        (member) =>
+          carried.get(memberKey(member)) ??
+          (member.local
+            ? { ...member, status: "applied" as const }
+            : { ...member, status: "pending" as const }),
+      );
+      const settle = (result: GroupApplyResult): void => {
+        const key = memberKey(result);
+        record.results = record.results.map((row) => (memberKey(row) === key ? result : row));
+      };
+      const results = await propagateAllowlistGroup(group, toContact, "local", {
+        remoteExec: propagationDeps.remoteExec,
+        remoteValidation: config.remoteValidation,
+        remoteHosts: resolveRemoteHosts(config.remoteValidation),
+        timeoutMs: propagationDeps.timeoutMs,
+        onResult: settle,
+      });
+      const settled = new Map(results.map((row) => [memberKey(row), row]));
+      const merged = record.results.map(
+        (row) => settled.get(memberKey(row)) ?? row,
+      ) as GroupApplyResult[];
+      record.results = propagationDeps.probeLogins ? await annotateLogins(merged, group) : merged;
+    } catch (error) {
+      record.error = error instanceof Error ? error.message : String(error);
+      record.results = record.results.map((row) =>
+        row.status === "pending"
+          ? { ...row, status: "unreachable" as const, reason: record.error }
+          : row,
+      );
+    } finally {
+      record.state = "done";
+      record.finishedAt = new Date().toISOString();
+      record.durationMs = Date.now() - t0;
+    }
+  })();
+  return { record, done };
+}
+
+/** Latest background propagation for this project's group (the UI polls this). */
+export const getAllowlistGroupPropagation: RouteHandler = async (ctx, _req, res) => {
+  const name = groupNameOf(ctx.repoos.config);
+  if (!name) return json(res, 200, { propagation: null, results: [] });
+  const record = propagations.get(name);
+  if (!record) return json(res, 200, { propagation: null, results: [] });
+  return json(res, 200, { propagation: publicPropagation(record), results: record.results });
+};
+
+/**
+ * Retry: push the group's current state again. Members that already applied
+ * are not contacted; the call returns at once and the UI keeps polling.
+ */
+export const retryAllowlistGroupPropagation: RouteHandler = async (ctx, _req, res) => {
+  const config = ctx.repoos.config;
+  const name = groupNameOf(config);
+  if (!name) return json(res, 400, { error: "This project is not in an allowlist group" });
+  const loaded = loadAllowlistGroup(name);
+  if (!loaded?.group)
+    return json(res, 400, { error: `Allowlist group "${name}" has no state yet` });
+  const previous = propagations.get(name);
+  if (previous?.state === "running") {
+    return json(res, 200, {
+      ok: true,
+      propagation: publicPropagation(previous),
+      results: previous.results,
+    });
+  }
+  const applied = (previous?.results ?? []).filter((row) => !row.local && row.status === "applied");
+  const job = startPropagation(config, loaded.group, new Set(), applied);
+  return json(res, 200, {
+    ok: true,
+    propagation: publicPropagation(job.record),
+    results: job.record.results,
+  });
 };
 
 /** Report CLIs an applied host is not logged in to (credentials are never synced). */

@@ -1694,7 +1694,7 @@ async function runAllowlistPauseResume(
       ...(target.model ? { model: target.model } : {}),
       ...(mode === "pause" && target.until ? { until: target.until } : {}),
       ...(target.reason ? { reason: target.reason } : {}),
-      ...(target.noPropagate ? { propagate: false } : {}),
+      ...(target.noPropagate ? { propagate: false } : { wait: true }),
     };
     const data = (await api.requestOk(
       "POST",
