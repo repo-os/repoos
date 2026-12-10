@@ -46,6 +46,11 @@ function processStartToken(pid: number): string | undefined {
   return result.status === 0 && result.stdout.trim() ? result.stdout.trim() : undefined;
 }
 
+/** Exposed for unit tests that build starter JSON fixtures (#1329). */
+export function sharedAndroidHolderStartToken(pid: number): string | undefined {
+  return processStartToken(pid);
+}
+
 function monotonicMs(): number {
   return Number(process.hrtime.bigint() / 1_000_000n);
 }
@@ -182,17 +187,122 @@ export interface SlotAcquireOptions {
 
 const SHARED_ANDROID_EMULATOR_LINE = /^emulator-\d+\s+\S+/m;
 
+/** Written by the reference `emu` wrapper when something calls `emu start`. */
+export const SHARED_ANDROID_STARTER_PATH = "/tmp/emu.starter.json";
+
+export interface SharedAndroidStarter {
+  pid: number;
+  startToken: string;
+  project?: string;
+}
+
 function sharedAndroidReportedInStatus(stdout: string): boolean {
   return SHARED_ANDROID_EMULATOR_LINE.test(stdout);
 }
 
+export function readSharedAndroidStarter(
+  path = SHARED_ANDROID_STARTER_PATH,
+): SharedAndroidStarter | undefined {
+  try {
+    const raw = JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
+    const pid = Number(raw.pid);
+    const startToken = typeof raw.startToken === "string" ? raw.startToken.trim() : "";
+    if (!Number.isInteger(pid) || pid <= 0 || !startToken) return undefined;
+    const project = typeof raw.project === "string" ? raw.project : undefined;
+    return { pid, startToken, project };
+  } catch {
+    return undefined;
+  }
+}
+
+export function sharedAndroidStarterIsLive(starter: SharedAndroidStarter): boolean {
+  if (!processIsAlive(starter.pid)) return false;
+  const token = processStartToken(starter.pid);
+  return Boolean(token && token === starter.startToken);
+}
+
+function hasLiveMarkedSharedAndroidCheck(lockRoot: string | undefined): boolean {
+  if (!lockRoot) return false;
+  return inspectCrossProcessSlots(lockRoot).some(
+    (holder) => !holder.dead && holder.meta?.sharedAndroidCheck === true,
+  );
+}
+
+let sharedAndroidOrphanReclaimAt = 0;
+const SHARED_ANDROID_ORPHAN_RECLAIM_COOLDOWN_MS = 30_000;
+
+function tryReclaimOrphanSharedAndroid(
+  wrapper: string,
+  starterPath = SHARED_ANDROID_STARTER_PATH,
+): void {
+  const now = Date.now();
+  if (now - sharedAndroidOrphanReclaimAt < SHARED_ANDROID_ORPHAN_RECLAIM_COOLDOWN_MS) return;
+  sharedAndroidOrphanReclaimAt = now;
+  try {
+    spawnSync(wrapper, ["stop"], { encoding: "utf8", timeout: 5_000 });
+  } catch {
+    /* best effort */
+  }
+  try {
+    rmSync(starterPath, { force: true });
+  } catch {
+    /* best effort */
+  }
+  clearSharedAndroidProbeCacheForReclaim();
+}
+
+function clearSharedAndroidProbeCacheForReclaim(): void {
+  sharedAndroidProbeCache = null;
+  sharedAndroidAdmissionCache = null;
+}
+
+export interface SharedAndroidRunningOptions {
+  starterPath?: string;
+  /** Host-wide local check slot root; needed to see marked emulator checks. */
+  lockRoot?: string;
+  /** When true, best-effort `emu stop` for a dead starter with no marked check (#1329). */
+  reclaimOrphan?: boolean;
+}
+
+/**
+ * Whether the emulator reported by `emu status` occupies one heavy-job unit.
+ * A dead starter with no live marked check is reclaimed on the admission path only.
+ */
+export function sharedAndroidCountsTowardBudget(
+  statusOk: boolean,
+  stdout: string,
+  wrapper: string,
+  opts?: SharedAndroidRunningOptions,
+): boolean {
+  if (!statusOk || !sharedAndroidReportedInStatus(stdout ?? "")) return false;
+  const starterPath = opts?.starterPath ?? SHARED_ANDROID_STARTER_PATH;
+  const starter = readSharedAndroidStarter(starterPath);
+  if (!starter) return true;
+  if (sharedAndroidStarterIsLive(starter)) return true;
+  if (hasLiveMarkedSharedAndroidCheck(opts?.lockRoot)) return true;
+  if (opts?.reclaimOrphan) {
+    tryReclaimOrphanSharedAndroid(wrapper, starterPath);
+    return false;
+  }
+  // Stats and other read paths keep counting until admission reclaims (#1329).
+  return true;
+}
+
 /** The reference host wrapper reports its single configured emulator via ADB. */
-export function sharedAndroidRunning(wrapper = join(homedir(), "bin", "emu")): boolean {
+export function sharedAndroidRunning(
+  wrapper = join(homedir(), "bin", "emu"),
+  opts?: SharedAndroidRunningOptions,
+): boolean {
   const result = spawnSync(wrapper, ["status"], {
     encoding: "utf8",
     timeout: 2_000,
   });
-  return result.status === 0 && sharedAndroidReportedInStatus(result.stdout ?? "");
+  return sharedAndroidCountsTowardBudget(
+    result.status === 0,
+    result.stdout ?? "",
+    wrapper,
+    { ...opts, reclaimOrphan: opts?.reclaimOrphan ?? Boolean(opts?.lockRoot) },
+  );
 }
 
 const SHARED_ANDROID_STATS_PROBE_TTL_MS = 5_000;
@@ -239,8 +349,14 @@ export function probeSharedAndroidForStats(probe?: () => boolean): boolean {
       sharedAndroidProbeInFlight = false;
     };
     try {
+      const lockRoot = localCheckLockRoot("", "");
       execFile(wrapper, ["status"], { encoding: "utf8", timeout: 2_000 }, (err, stdout) =>
-        done(!err && sharedAndroidReportedInStatus(stdout ?? "")),
+        done(
+          sharedAndroidCountsTowardBudget(!err, stdout ?? "", wrapper, {
+            lockRoot,
+            reclaimOrphan: false,
+          }),
+        ),
       );
     } catch {
       done(false);
@@ -254,6 +370,7 @@ export function clearSharedAndroidProbeCache(): void {
   sharedAndroidProbeCache = null;
   sharedAndroidProbeInFlight = false;
   sharedAndroidAdmissionCache = null;
+  sharedAndroidOrphanReclaimAt = 0;
 }
 
 function slotDirs(lockRoot: string): string[] {
@@ -513,6 +630,14 @@ function countActiveSlots(
   ).length;
 }
 
+function slotMetaForAcquire(opts: SlotAcquireOptions): Record<string, unknown> | undefined {
+  if (!opts.meta && !opts.androidCheck) return undefined;
+  return {
+    ...opts.meta,
+    ...(opts.androidCheck ? { sharedAndroidCheck: true } : {}),
+  };
+}
+
 /**
  * Portable counting semaphore using atomic `mkdir` (#0521 pattern, #0836).
  * Works across processes on one machine (standalone `repoos check` + server).
@@ -570,7 +695,13 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
     }
   };
 
-  const androidProbe = opts.androidRunning ?? sharedAndroidRunning;
+  const slotMeta = slotMetaForAcquire(opts);
+  const defaultAndroidProbe = (): boolean =>
+    sharedAndroidRunning(join(homedir(), "bin", "emu"), {
+      lockRoot: opts.lockRoot,
+      reclaimOrphan: true,
+    });
+  const androidProbe = opts.androidRunning ?? defaultAndroidProbe;
   while (!held) {
     const observedEmulator =
       opts.sharedAndroid === true
@@ -599,7 +730,7 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
           held = tryTakeSlot(
             opts.lockRoot,
             slots,
-            opts.meta,
+            slotMeta,
             opts.staleAfterMs,
             opts.reclaimGraceMs,
           );
@@ -610,7 +741,7 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
         unlock?.();
       }
     } else {
-      held = tryTakeSlot(opts.lockRoot, slots, opts.meta, opts.staleAfterMs, opts.reclaimGraceMs);
+      held = tryTakeSlot(opts.lockRoot, slots, slotMeta, opts.staleAfterMs, opts.reclaimGraceMs);
     }
     if (held) {
       clearWaiter();

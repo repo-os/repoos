@@ -15,12 +15,13 @@ and wrappers outside this interface are not discovered.
 
 Admission checks the observed unit and live process-owned slots under a separate
 host-wide allocation lock. Check holders use the existing PID and stale
-recovery, so a crashed project's check slots are always reclaimed. The deployed
-`~/bin/emu` on bee does not write a starter PID file; emulator budget counts
-while `emu status` reports the device and stops only after `emu stop`. An
-emulator left running after a project crash is real host load and keeps counting
-until an operator stops it. Automatic orphan reclaim is out of scope here and
-needs wrapper changes (#1329).
+recovery, so a crashed project's check slots are always reclaimed. The deployed `~/bin/emu` on bee does not yet write `/tmp/emu.starter.json`;
+emulator budget counts while `emu status` reports the device. With the starter
+file (#1329), RepoOS treats the emulator as orphaned when the recorded starter
+PID and start token no longer match a live process and no marked
+`sharedAndroidCheck` slot is active; admission then best-effort runs `emu stop`.
+Live starters and emulator-backed checks are untouched. Stats and dashboard probes
+never call `emu stop`; they keep counting an orphan until admission reclaims it.
 Already running jobs are not stopped if the emulator starts or the limit drops;
 new work waits until capacity is available. Processes using an older RepoOS do
 not participate in the allocation lock or emulator accounting.

@@ -11,12 +11,17 @@ also be adopted by the future native RepoOS Hub mobile testing work (#0300).
 
 The following Linux/Bash setup is a **proposed** wrapper shape, not a verbatim
 copy of what is deployed on bee today (`~/bin/emu` on bee matches the commands
-below but does not write `/tmp/emu.starter.pid`). It needs `flock`, an Android
+below but does not write `/tmp/emu.starter.json`). It needs `flock`, an Android
 SDK and an existing AVD. Save it as `~/bin/emu`, make it executable, and adjust
 `AVD`, `ADB` and `EMU` for your host. Port 5590 must be available. A concurrent
 start can return “another start is in progress”; wait for the first start to
 finish before using the device. `status` reports ADB registration, not boot
 completion. Coordinate stop with other users; this wrapper does not track them.
+
+Before `emu start`, export who is starting the device so RepoOS can tell an
+orphan from a live project. `EMU_STARTER_PID` and `EMU_STARTER_START_TOKEN`
+must name a live process (RepoOS check slots record the same token pair on the
+holder PID). `EMU_STARTER_PROJECT` is optional context for operators.
 
 ```bash
 #!/usr/bin/env bash
@@ -26,13 +31,24 @@ completion. Coordinate stop with other users; this wrapper does not track them.
 # emu status
 AVD=${2:-tiao-api36}; PORT=5590; SER=emulator-$PORT
 ADB=$HOME/Android/Sdk/platform-tools/adb; EMU=$HOME/Android/Sdk/emulator/emulator
+STARTER_JSON=/tmp/emu.starter.json
+write_starter() {
+  [ -n "$EMU_STARTER_PID" ] && [ -n "$EMU_STARTER_START_TOKEN" ] || return 0
+  proj=${EMU_STARTER_PROJECT:-}
+  printf '{"pid":%s,"startToken":%s,"project":%s}\n' \
+    "$EMU_STARTER_PID" \
+    "$(printf '%s' "$EMU_STARTER_START_TOKEN" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))')" \
+    "$(printf '%s' "$proj" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))')" \
+    >"$STARTER_JSON"
+}
 case "$1" in
  start)
-  if $ADB devices | grep -q "^$SER"; then echo "reusing $SER"; exit 0; fi
+  if $ADB devices | grep -q "^$SER"; then write_starter; echo "reusing $SER"; exit 0; fi
   exec 9>/tmp/emu.lock; flock -n 9 || { echo "another start is in progress"; exit 1; }
   nohup $EMU -avd $AVD -port $PORT -memory 2048 -read-only -no-snapshot -no-window -no-audio -gpu swiftshader_indirect >/tmp/emu.log 2>&1 &
-  $ADB -s $SER wait-for-device; until [ "$($ADB -s $SER shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done; echo "$SER ready";;
- stop) $ADB -s $SER emu kill 2>&1 | tail -1;;
+  $ADB -s $SER wait-for-device; until [ "$($ADB -s $SER shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done
+  write_starter; echo "$SER ready";;
+ stop) rm -f "$STARTER_JSON"; $ADB -s $SER emu kill 2>&1 | tail -1;;
  status) $ADB devices | grep "^$SER" || echo "not running";;
  *) echo "usage: emu start [avd] | stop | status";;
 esac
@@ -52,10 +68,12 @@ executable and return a line beginning with `emulator-<port>` followed by its
 ADB state. ADB registration can lag startup and shutdown; failed or timed-out
 status probes cannot establish that the emulator is running. Do not start the
 emulator concurrently with unrelated heavy work, and verify status before
-relying on the budget. RepoOS does not start or stop the device. An emulator
-left running after a crash is real load on the host and keeps counting until an
-operator runs `emu stop`. Automatic orphan reclaim needs the wrapper to record
-who started it and is tracked separately (#1329).
+relying on the budget. RepoOS does not start the device. When the wrapper writes
+`/tmp/emu.starter.json` and that starter process has exited while no
+`sharedAndroidCheck` job holds a slot, RepoOS best-effort runs `emu stop` so the
+host is not blocked until an operator intervenes. Wrappers without a starter file
+behave as before: a left-over emulator is real load and keeps counting until
+`emu stop`. Stats probes never call `emu stop`; admission does the reclaim.
 
 Declare emulator-backed check steps with `sharedAndroidCheck = true` on the
 `[[check.steps]]` row (see [checks](check.md)); `repoos check`, handoff, and
