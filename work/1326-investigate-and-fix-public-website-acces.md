@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T12:53:05Z"
+updated_at: "2026-12-10T12:53:06Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-10T12:40:53.067Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
@@ -465,3 +465,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T12:50:06Z · message_queued at 2026-12-10T12:50:06.778Z
 - 2026-12-10T12:50:07Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T12:53:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: ## #1326 handoff — root cause (not landing code) The UI error only shows the check **plan header**. The stored runs tell the real story: | Run | Outcome | Actual failure | |-----|---------|----------------| | `handoff-finalize-24` | Fail |… · stderr: (empty)
+- 2026-12-10T12:53:06Z · message_delivered: 1 message(s)
