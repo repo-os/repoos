@@ -11,7 +11,7 @@ branch: feat/server-exits-on-unhandled-git-worker-git
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T16:33:01Z"
-updated_at: "2026-12-10T20:34:58Z"
+updated_at: "2026-12-10T20:36:39Z"
 ---
 ## Problem
 
@@ -39,3 +39,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 - 2026-12-10T19:54:11Z · status ready→active, branch
 - 2026-12-10T20:28:11Z · body
 - 2026-12-10T20:34:58Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T20:36:39Z · message_queued at 2026-12-10T20:36:39.343Z
