@@ -13,8 +13,6 @@ model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
 updated_at: "2026-12-10T05:25:38Z"
 last_check_failure: "repoos check at 2026-12-10T05:03:00.316Z: repoos check failed: tests — ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯"
-last_handoff_failure_fingerprint: "check|repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
-last_handoff_failure_sha: c28e5769af0fc28821437090020cc162a9e4734b
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -71,3 +69,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T05:03:00Z · message_delivered: 1 message(s)
 - 2026-12-10T05:08:21Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T05:25:38Z · status active→review
+
