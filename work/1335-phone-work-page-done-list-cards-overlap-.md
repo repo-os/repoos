@@ -182,3 +182,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T11:14:31Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T11:17:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T11:17:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Investigating the remote gate failure on bee and fixing it on the feature branch. · stderr: (empty)
+- 2026-12-10T11:17:45Z · message_delivered: 1 message(s)
