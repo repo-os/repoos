@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T04:19:56Z"
+updated_at: "2026-12-10T04:53:05Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: 803716c9d22aa572aa31cb7dfa694ec5d6f77040
 review_passes: 5
@@ -215,3 +215,7 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T04:19:51Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T04:19:52Z · watchdog: restarted engineer after identical check failure · branch tip unchanged since the last failing handoff validation
 - 2026-12-10T04:19:56Z · message_delivered: 1 message(s)
+- 2026-12-10T04:23:04Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T04:25:39Z · watchdog: check wait escalated · waiting: swap in/out 90.9 MB/s over 26.703 s (limit 1.0 MB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; pageouts 353 KB/s over 26.703 s (limit 256 KB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T04:52:48Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-10T04:53:05Z · message_queued at 2026-12-10T04:53:05.821Z
