@@ -11,7 +11,7 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T17:18:04Z"
+updated_at: "2026-12-10T17:18:05Z"
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
@@ -36,3 +36,4 @@ Depends on #1324 landing. See docs/shared-android-accounting.md.
 - 2026-12-10T17:10:47Z · message_queued at 2026-12-10T17:10:47.577Z
 - 2026-12-10T17:11:49Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T17:18:04Z · queued message undelivered for 7m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T17:18:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Implementing starter JSON reclaim logic and updating docs and tests. · stderr: (empty)
