@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-10T12:20:06Z"
-review_passes: 2
+last_close_out_gate_ms: 295308
+last_close_out_gate_at: "2026-12-10T12:29:19.799Z"
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
@@ -13,6 +13,8 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
+updated_at: "2026-12-10T12:29:19Z"
+review_passes: 2
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -198,4 +200,5 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T12:18:10Z · status active→review
 - 2026-12-10T12:18:11Z · message_queued at 2026-12-10T12:18:11.817Z
 - 2026-12-10T12:20:06Z · note: review pass 2: good to go
+- 2026-12-10T12:29:19Z · close-out gate completed in 295s
 
