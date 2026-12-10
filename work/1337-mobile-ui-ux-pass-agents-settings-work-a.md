@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-10T17:04:07Z"
-review_passes: 4
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: review
+status: active
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -13,6 +11,8 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
+updated_at: "2026-12-10T17:54:08Z"
+review_passes: 4
 last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -207,4 +207,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T17:02:45Z · status active→review
 - 2026-12-10T17:02:46Z · message_queued at 2026-12-10T17:02:46.404Z
 - 2026-12-10T17:04:07Z · note: review pass 4: good to go
-
+- 2026-12-10T17:54:08Z · status review→active
