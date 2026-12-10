@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 id: "1329"
 title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
 type: feature
@@ -13,7 +11,9 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T18:34:21Z"
+updated_at: "2026-12-10T18:35:13Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
@@ -83,4 +83,4 @@ The human-applied wrapper part (deploying the starter-file writer on bee's `~/bi
 - 2026-12-10T18:31:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T18:34:18Z · message_queued at 2026-12-10T18:34:18.499Z
 - 2026-12-10T18:34:21Z · message_delivered: 1 message(s)
-
+- 2026-12-10T18:35:13Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The `ui-smoke` step is re-running in isolation now. Context: my full scoped check passed twice locally this session (including ui-smoke), the branch's diff touches only `src/core/cross-process-slots.ts`, tests, and docs — no UI app code — … · stderr: (empty)
