@@ -473,9 +473,7 @@ async function mutateGroupEntry(
     // The local change is live; other machines update in the background.
     trackPropagation(res);
     await Promise.all([config.load(), refreshGroup()]);
-    const target = model
-      ? `${cli} + ${modelLabel(model, cli)}`
-      : cli;
+    const target = model ? `${cli} + ${modelLabel(model, cli)}` : cli;
     const headline =
       action === "add"
         ? `Added ${target} to the allowlist group`

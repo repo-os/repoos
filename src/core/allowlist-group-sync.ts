@@ -180,9 +180,7 @@ async function withTimeout<T>(
       pollTimer = setTimeout(tick, 100);
     });
   try {
-    return await Promise.race(
-      superseded ? [promise, timeout, superseded] : [promise, timeout],
-    );
+    return await Promise.race(superseded ? [promise, timeout, superseded] : [promise, timeout]);
   } finally {
     if (timer) clearTimeout(timer);
     if (pollTimer) clearTimeout(pollTimer);
