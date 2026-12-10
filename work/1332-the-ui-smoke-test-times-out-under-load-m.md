@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T18:43:50Z"
+updated_at: "2026-12-10T18:43:51Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -141,3 +141,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T18:17:11Z · orphaned run process stopped · pid 85355 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 9m
 - 2026-12-10T18:21:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T18:43:50Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work)
+- 2026-12-10T18:43:51Z · message_queued at 2026-12-10T18:43:51.629Z
