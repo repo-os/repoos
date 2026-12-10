@@ -1,0 +1,12 @@
+{
+  "taskId": "1338",
+  "round": 1,
+  "at": "2026-12-10T06:05:36.167Z",
+  "agent": "claude code",
+  "model": "sonnet",
+  "branch": "feat/review-task-card-shows-stale-contradicto",
+  "baseSha": "af3dac1b197abc253b2a0115116ba1eb6b54cf74",
+  "sourceSha": "763a265f02140c57558a7a7463857b8833a6a6b1",
+  "wordCount": 254,
+  "markdown": "## TL;DR\nThe review card read handoff state from a store snapshot (`handoffStatuses`) that was re-read only on `handoff:superseded` and while polling a `running` state. Other terminal handoff steps and finished checks left a stale `running` record on screen. The store now re-reads handoff status on every terminal handoff stage, on `task-check.done`, and when a task enters or leaves review. The \"Stale evidence\" prompt is hidden while checks run.\n\n## Work and rationale\n- `src/ui-app/src/stores/repo.ts`: `refreshHandoffStatus` now fires on `handoff:done|failed|superseded|deferred|review`, on `task-check.done`, and on a status change into or out of `review`.\n- `TaskCard.vue`: `staleEvidenceOnly` is false while `reviewChecksRunning` is true, so the card never shows a running check beside \"Stale evidence\" and Refresh evidence. Move to done already reports \"Checks are still running.\" in that case, so the two signals now agree.\n- Test: `src/ui-app/tests/handoff-status-live-refresh.test.ts` pushes SSE events into the store and asserts handoff state changes with no reload.\n\n## Approaches tried\nConsidered a server-side push of the full handoff record on every change. Re-reading the existing endpoint on events is smaller and reuses the same path as the drawer.\n\n## Challenges and blockers\nI could not reproduce the live #1322 sequence, so the cause is inferred from the code paths. Bare `bunx vitest` lacks the jsdom config; `bun run test` works.\n\n## Key learnings\nCard state that is hydrated from an endpoint needs a re-read on every event that can change it, not just the one that was noticed first.\n\n## Generated change summary\n\nBase tree: `af3dac1b197abc253b2a0115116ba1eb6b54cf74`\nSource tree: `5679b867face391a889c495eab3d124099cec147`\n\n- M src/ui-app/src/components/TaskCard.vue: +2 / −0\n- M src/ui-app/src/stores/repo.ts: +11 / −1\n- A src/ui-app/tests/handoff-status-live-refresh.test.ts: +72 / −0"
+}
