@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T14:06:26Z"
+updated_at: "2026-12-10T14:10:41Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -55,3 +55,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T14:05:08Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T14:05:10Z · body
 - 2026-12-10T14:06:26Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T14:10:41Z · queued message undelivered for 6m and the engineer produced no output — ending the turn so it is delivered
