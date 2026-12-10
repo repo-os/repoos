@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T05:25:40Z"
+updated_at: "2026-12-10T05:25:47Z"
 last_check_failure: "repoos check at 2026-12-10T05:03:00.316Z: repoos check failed: tests — ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯"
 handoff_signal_retry_count: 2
 ---
@@ -70,3 +70,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T05:08:21Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T05:25:38Z · status active→review
 - 2026-12-10T05:25:40Z · message_queued at 2026-12-10T05:25:40.648Z
+- 2026-12-10T05:25:47Z · note: shots: skipped — Docs site skipped: no docs shot declared
