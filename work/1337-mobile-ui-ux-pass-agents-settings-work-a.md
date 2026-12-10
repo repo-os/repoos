@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-10T19:34:57Z"
+review_passes: 5
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
@@ -11,9 +13,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T19:34:56Z"
 last_check_failure: "repoos check at 2026-12-10T19:15:48.150Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
-review_passes: 4
 handoff_signal_retry_count: 2
 dev_error_count: 1
 ---
@@ -233,3 +233,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T19:33:52Z · status active→review
 - 2026-12-10T19:33:53Z · message_queued at 2026-12-10T19:33:53.019Z
 - 2026-12-10T19:34:56Z · note: review pass 5: good to go
+
