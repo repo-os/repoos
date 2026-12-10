@@ -1,4 +1,8 @@
 import { EventEmitter } from "node:events";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { spawn } from "node:child_process";
@@ -48,6 +52,34 @@ const overview = {
 };
 
 describe("Git worker lifecycle", () => {
+  it("keeps the server alive for a detached timed-out git call and logs a warning", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-git-timeout-"));
+    try {
+      const script = `
+        import { EventEmitter } from "node:events";
+        import { PassThrough } from "node:stream";
+        import { GitWorker } from ${JSON.stringify(new URL("../../server/git-worker.ts", import.meta.url).href)};
+        import { registerFatalHandlersOnce } from ${JSON.stringify(new URL("../../server/server.ts", import.meta.url).href)};
+        registerFatalHandlersOnce();
+        const child = new EventEmitter();
+        Object.assign(child, { stdin: new PassThrough(), stdout: new PassThrough(), stderr: new PassThrough(),
+          unref() {}, kill() { queueMicrotask(() => child.emit("exit", null, "SIGKILL")); } });
+        const worker = new GitWorker(${JSON.stringify(root)}, () => child);
+        worker.runGit(${JSON.stringify(root)}, ["status"], -4980);
+        setTimeout(() => { worker.close(); console.log("survived"); }, 100);
+      `;
+      const env = { ...process.env, VITEST: "false" };
+      const result = spawnSync("bun", ["-e", script], { env, encoding: "utf8", timeout: 15000 });
+      expect(result.status, result.stderr).toBe(0);
+      expect(result.stdout).toContain("survived");
+      const log = readFileSync(join(root, ".repoos/logs/system.log"), "utf8");
+      expect(log).toContain('"level":"warn"');
+      expect(log).toContain("git worker git-command timed out");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("expires a request that waits too long in the queue without interrupting the running one", async () => {
     vi.useFakeTimers();
     const process = child();
