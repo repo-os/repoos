@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T19:15:48.150Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
@@ -13,7 +15,6 @@ model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
 updated_at: "2026-12-10T19:15:47Z"
 review_passes: 4
-last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 handoff_signal_retry_count: 2
 dev_error_count: 1
 ---
@@ -227,3 +228,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T19:11:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T19:15:44Z · message_queued at 2026-12-10T19:15:44.821Z
 - 2026-12-10T19:15:47Z · message_delivered: 1 message(s)
+
