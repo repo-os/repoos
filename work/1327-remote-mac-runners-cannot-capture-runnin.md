@@ -9,11 +9,12 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T07:43:10Z"
+updated_at: "2026-12-10T08:00:05Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
 handoff_signal_retry_count: 2
+engineer_stall_resume_log: "[{\"at\":\"2026-12-10T08:00:05.342Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
 ## Problem
 A remote Mac runner (the Mac mini used for JaiNotes Mac builds, reached over SSH) cannot produce screenshots of a running Mac app, so reviewers keep returning 'EVIDENCE-GAP-ONLY: running-app screenshots missing' and tasks loop for hours (JaiNotes #0189, #0191, #0201, #0203 on 2026-12-09/10, dozens of rounds). Diagnosed on the mini on 2026-12-10: (1) the user logged in at the console is a different account from the one the runner uses (peckjachowski vs nick) and its screen is locked, so the SSH account has no GUI session; (2) screencapture fails with 'could not create image from display' and the machine reports no display, i.e. it looks headless with no monitor or virtual display; (3) once those are fixed, macOS also needs a Screen Recording permission grant for the capturing process. Engineers reported 'no capturable display session' and could not get past it. On a developer's own Mac the same capture works only after the user approves a screen-recording prompt. Any RepoOS project with a native Mac or iOS app on a remote runner hits this.
@@ -59,3 +60,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:43:09Z · note: review pass 1: needs some work
 - 2026-12-10T07:43:10Z · message_delivered: 1 message(s)
 - 2026-12-10T07:43:10Z · status review→active
+- 2026-12-10T08:00:05Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
