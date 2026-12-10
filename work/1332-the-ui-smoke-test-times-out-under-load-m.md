@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T04:18:43Z"
+updated_at: "2026-12-10T04:19:03Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -46,3 +46,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T03:42:39Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T04:18:41Z · orphaned run process stopped · pid 73710 · claude -p --resume bc6c2131-ea7a-428c-80a7-074995c0714c Automatic recovery (attempt 1 of 2): your pr · cpu 1m · age 29m
 - 2026-12-10T04:18:43Z · note: stopped orphaned engineer pid 73710
+- 2026-12-10T04:19:03Z · message_overdue: still queued after 60m without being delivered
