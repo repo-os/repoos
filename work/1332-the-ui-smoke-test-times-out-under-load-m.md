@@ -12,7 +12,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T20:01:25Z"
+updated_at: "2026-12-10T20:02:37Z"
 last_close_out_gate_ms: 396323
 last_close_out_gate_at: "2026-12-10T20:01:25.024Z"
 review_passes: 2
@@ -166,4 +166,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T19:04:16Z · message_queued at 2026-12-10T19:04:16.642Z
 - 2026-12-10T19:05:32Z · note: review pass 2: good to go
 - 2026-12-10T20:01:25Z · close-out gate completed in 396s
-
+- 2026-12-10T20:02:37Z · status done→done, release:success
