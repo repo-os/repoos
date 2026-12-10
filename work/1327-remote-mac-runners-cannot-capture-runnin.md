@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T07:38:21Z"
+updated_at: "2026-12-10T07:38:22Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -47,3 +47,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:26:34Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1327 remains active and is **not ready for handoff**. I added a [remote Mac evidence guide](/Users/nick/code/nick/repoos-worktrees/feat/remote-mac-runners-cannot-capture-runnin/user-docs/mac-runner-evidence.md) covering desktop setup… · stderr: Reading additional input from stdin...
 - 2026-12-10T07:32:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The task is still incomplete, so I have not requested handoff. The documentation and incident record are in place, and the scoped check passed for those changes. I also ran the SwiftUI rendering recipe locally and produced a 240 × 80 PNG; … · stderr: Reading additional input from stdin...
 - 2026-12-10T07:38:21Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T07:38:22Z · note: handoff requested (cli)
