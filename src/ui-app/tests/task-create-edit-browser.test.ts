@@ -188,6 +188,9 @@ describe("real task drawer layout (WebKit)", () => {
             right: controlRect.right,
             width: controlRect.width,
             height: controlRect.height,
+            // #1337: phone tabs scroll sideways; off-screen labels may sit past the
+            // drawer edge while the strip itself stays clipped inside it.
+            scrollTab: Boolean(control.closest(".drawer-tabs-scroll")),
           };
         }),
       };
@@ -202,6 +205,7 @@ describe("real task drawer layout (WebKit)", () => {
     expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewportWidth);
     for (const control of geometry.controls) {
       if (control.width === 0 || control.height === 0) continue;
+      if (control.scrollTab) continue;
       expect(control.left, `${control.name} starts inside the drawer`).toBeGreaterThanOrEqual(
         geometry.left - 1,
       );
@@ -216,6 +220,7 @@ describe("real task drawer layout (WebKit)", () => {
     for (let index = 0; index < (await controls.count()); index++) {
       const control = controls.nth(index);
       if (!(await control.isVisible())) continue;
+      if (await control.evaluate((el) => Boolean(el.closest(".drawer-tabs-scroll")))) continue;
       await control.evaluate((element) => element.scrollIntoView({ block: "center" }));
       const rect = await control.boundingBox();
       if (!rect || rect.width === 0 || rect.height === 0) continue;
