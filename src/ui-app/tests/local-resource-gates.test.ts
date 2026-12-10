@@ -2,23 +2,37 @@
  * Local check and Playwright caps (#0836): third waiter blocks until a slot frees.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { existsSync, mkdtempSync, mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import * as crossProcessSlots from "../../core/cross-process-slots.js";
+import { acquireLocalCheckSlot } from "../../core/local-gates.js";
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
 import type { RepoOSConfig } from "../../core/types.js";
 import {
   acquireCrossProcessSlot,
+  clearSharedAndroidProbeCache,
   heavyJobCounts,
   listSlotWaiterPids,
   inspectCrossProcessSlots,
+  probeSharedAndroidForStats,
   reapOrphanedLocalCheckGroups,
   localCheckLockRoot,
   localFallbackSerializeLockRoot,
   playwrightLockRoot,
+  sharedAndroidRunning,
 } from "../../core/cross-process-slots.js";
 import { ConcurrencyGate } from "../../core/concurrency-gate.js";
 import { pressureReason } from "../../core/pressure-guard.js";
+import * as resourceLimits from "../../core/resource-limits.js";
 import {
   localCheckLimitForRun,
   localChecksMaxConcurrent,
@@ -42,6 +56,7 @@ beforeEach(() => {
 afterEach(() => {
   if (priorSlotHome === undefined) delete process.env.REPOOS_LOCAL_CHECK_SLOT_HOME;
   else process.env.REPOOS_LOCAL_CHECK_SLOT_HOME = priorSlotHome;
+  clearSharedAndroidProbeCache();
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
 
@@ -80,7 +95,178 @@ describe("ConcurrencyGate", () => {
   });
 });
 
+describe("acquireLocalCheckSlot shared Android env (#1324)", () => {
+  afterEach(() => {
+    crossProcessSlots.clearSharedAndroidProbeCache();
+    vi.restoreAllMocks();
+  });
+
+  it("maps REPOOS_SHARED_ANDROID_CHECK into androidCheck on acquireCrossProcessSlot", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-local-gate-"));
+    dirs.push(root);
+    const config = cfg(root);
+    config.pressureGuard = { enabled: false };
+    config.localChecks = { maxConcurrent: 1 };
+    const acquireSpy = vi
+      .spyOn(crossProcessSlots, "acquireCrossProcessSlot")
+      .mockResolvedValue(() => {});
+
+    await acquireLocalCheckSlot({ repoRoot: root, config, env: {}, skipPressure: true });
+    expect(acquireSpy.mock.calls[0]?.[0]?.androidCheck).toBe(false);
+
+    await acquireLocalCheckSlot({
+      repoRoot: root,
+      config,
+      env: { REPOOS_SHARED_ANDROID_CHECK: "1" },
+      skipPressure: true,
+    });
+    expect(acquireSpy.mock.calls[1]?.[0]?.androidCheck).toBe(true);
+  });
+
+  it("admits marked env at limit one while an unmarked env times out against the emulator", async () => {
+    vi.spyOn(resourceLimits, "localChecksQueueTimeoutMs").mockReturnValue(250);
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-local-gate-"));
+    dirs.push(root);
+    const config = cfg(root);
+    config.pressureGuard = { enabled: false };
+    config.localChecks = { maxConcurrent: 1 };
+    const androidRunning = vi.fn(() => true);
+
+    await expect(
+      acquireLocalCheckSlot({
+        repoRoot: root,
+        config,
+        env: {},
+        skipPressure: true,
+        androidRunning,
+      }),
+    ).rejects.toThrow(/shared Android emulator|timed out/);
+
+    const release = await acquireLocalCheckSlot({
+      repoRoot: root,
+      config,
+      env: { REPOOS_SHARED_ANDROID_CHECK: "1" },
+      skipPressure: true,
+      androidRunning,
+    });
+    release();
+  });
+});
+
 describe("cross-process local check slots", () => {
+  it("caches shared Android probes used for heavyJobCounts stats", () => {
+    const probe = vi.fn(() => true);
+    clearSharedAndroidProbeCache();
+    expect(probeSharedAndroidForStats(probe)).toBe(true);
+    expect(probeSharedAndroidForStats(probe)).toBe(true);
+    expect(probe).toHaveBeenCalledTimes(1);
+  });
+
+  it("never blocks on the default probe: a cold cache answers false at once (#1324)", () => {
+    clearSharedAndroidProbeCache();
+    const started = Date.now();
+    expect(probeSharedAndroidForStats()).toBe(false);
+    expect(Date.now() - started).toBeLessThan(500);
+  });
+
+  it("discovers the wrapper's emulator status and ignores failed or absent probes", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-status-"));
+    dirs.push(root);
+    const wrapper = join(root, "emu");
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "emulator-5590 offline\\n"\n');
+    chmodSync(wrapper, 0o755);
+    expect(sharedAndroidRunning(wrapper)).toBe(true);
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "not running\\n"\n');
+    expect(sharedAndroidRunning(wrapper)).toBe(false);
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "emulator-5590 device\\n"\nexit 1\n');
+    expect(sharedAndroidRunning(wrapper)).toBe(false);
+    expect(sharedAndroidRunning(join(root, "missing"))).toBe(false);
+  });
+
+  it("counts an emulator from status alone until emu stop (#1324)", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-orphan-"));
+    dirs.push(root);
+    const wrapper = join(root, "emu");
+    writeFileSync(wrapper, '#!/bin/sh\nprintf "emulator-5590 device\\n"\n');
+    chmodSync(wrapper, 0o755);
+    expect(sharedAndroidRunning(wrapper)).toBe(true);
+    const lockRoot = join(root, "slots");
+    expect(heavyJobCounts(lockRoot, () => sharedAndroidRunning(wrapper)).running).toBe(1);
+  });
+
+  it("accounts for one shared emulator across projects and recovers dead holders", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-budget-"));
+    dirs.push(root);
+    const lockRoot = join(root, "host-slots");
+    let running = true;
+    const options = {
+      slots: 2,
+      lockRoot,
+      waitTimeoutMs: 3_000,
+      sharedAndroid: true,
+      androidRunning: () => running,
+    };
+    const release = await acquireCrossProcessSlot({ ...options, meta: { project: "one" } });
+    expect(heavyJobCounts(lockRoot, () => running).running).toBe(2);
+    await expect(acquireCrossProcessSlot({ ...options, meta: { project: "two" } })).rejects.toThrow(
+      /timed out/,
+    );
+    release();
+    const second = await acquireCrossProcessSlot({ ...options, meta: { project: "two" } });
+    expect(heavyJobCounts(lockRoot, () => running).running).toBe(2);
+    second();
+
+    const deadSlot = join(lockRoot, "0");
+    mkdirSync(deadSlot, { recursive: true });
+    writeFileSync(join(deadSlot, ".holder"), "2147483647");
+    writeFileSync(join(deadSlot, ".meta.json"), JSON.stringify({ kind: "local-check" }));
+    const recovered = await acquireCrossProcessSlot(options);
+    recovered();
+    running = false;
+    expect(heavyJobCounts(lockRoot, () => running).running).toBe(0);
+  });
+
+  it("reports the shared emulator in queue ahead counts and timeout errors", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-wait-msg-"));
+    dirs.push(root);
+    const lockRoot = join(root, "slots");
+    const options = {
+      slots: 1,
+      lockRoot,
+      waitTimeoutMs: 3_000,
+      sharedAndroid: true,
+      androidRunning: () => true,
+    };
+    let seenAhead = -1;
+    await expect(
+      acquireCrossProcessSlot({
+        ...options,
+        onQueued: (ahead) => {
+          seenAhead = ahead;
+        },
+      }),
+    ).rejects.toThrow(/shared Android emulator/);
+    expect(seenAhead).toBe(1);
+  });
+
+  it("allows one marked emulator check alongside its emulator at limit one", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-android-check-"));
+    dirs.push(root);
+    const options = {
+      slots: 1,
+      lockRoot: join(root, "slots"),
+      waitTimeoutMs: 3_000,
+      sharedAndroid: true,
+      androidRunning: () => true,
+    };
+    await expect(acquireCrossProcessSlot(options)).rejects.toThrow(/timed out/);
+    const release = await acquireCrossProcessSlot({ ...options, androidCheck: true });
+    await expect(acquireCrossProcessSlot({ ...options, androidCheck: true })).rejects.toThrow(
+      /timed out/,
+    );
+    release();
+  });
+
   it("lists only live queue markers with positions based on live wait order", () => {
     const marker = (taskId: string, pid: number, since: string): LocalQueueMarker => ({
       taskId,

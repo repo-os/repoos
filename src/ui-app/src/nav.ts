@@ -139,9 +139,15 @@ export function navFromConfig(config: Record<string, unknown> | null | undefined
   const release = config?.release as { enabled?: unknown } | undefined;
   const stories = config?.stories as { enabled?: unknown } | undefined;
   const dev = config?.dev as { targets?: unknown } | undefined;
+  const deploy = config?.deploy as { enabled?: unknown; targets?: unknown } | undefined;
+  const deployRunnerOn =
+    deploy?.enabled === true &&
+    Array.isArray(deploy.targets) &&
+    (deploy.targets as unknown[]).length > 0;
   return navFor(
     release?.enabled === true,
-    Array.isArray(config?.deployments) && (config?.deployments as unknown[]).length > 0,
+    deployRunnerOn ||
+      (Array.isArray(config?.deployments) && (config?.deployments as unknown[]).length > 0),
     stories?.enabled === true,
     Array.isArray(dev?.targets) && dev.targets.length > 0,
   );

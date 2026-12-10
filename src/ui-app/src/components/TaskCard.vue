@@ -1167,6 +1167,8 @@ const staleEvidenceOnly = computed(() => {
   return (
     props.task.status === "review" &&
     !integrationEvidencePromptHidden(repo.integration, props.task.id) &&
+    // #1338: no "Stale evidence" prompt while a check is still running.
+    !reviewChecksRunning.value &&
     report?.state === "ok" &&
     report.markdown.includes("STALE-EVIDENCE-ONLY")
   );

@@ -1,0 +1,55 @@
+---
+id: "1336"
+title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
+type: bug
+status: ready
+priority: p2
+area: [web, server]
+assigned_to: ai
+created_by: t@t
+branch: feat/allowlist-edits-are-very-slow-in-agents-
+cli_override: claude code
+model_override: sonnet
+created_at: "2026-12-10T02:22:26Z"
+updated_at: "2026-12-10T05:39:17Z"
+handoff_signal_retry_count: 2
+---
+## Problem
+Adding or removing a row in the budget allowlist (Agents > Budget Controls, "Add to allowlist") takes a long time since the allowlist group feature landed. Reported by Nick 2026-12-10 when adding `claude code + sonnet`.
+
+## Likely cause (verify, do not assume)
+In `src/ui-app/src/components/BudgetControlsPanel.vue`, `save()` calls `config.setConfigValues({"budget.allowlist": next})` and then `refreshGroup()`; the add flow also posts to `/api/budget/allowlist-group/pause`. In `src/server/routes/budget-allowlist-groups.ts` an edit propagates to every group member over SSH (`propagateAllowlistGroup`, 10 s timeout per member). If members are contacted one after another, and a host is unreachable (bee timed out on SSH earlier today), the user waits for each timeout before the modal returns. The members list also rediscovers the tailnet.
+
+## Desired UX
+Adding or removing an allowlist row feels instant (under about a second). Propagation to other group members happens in the background; the UI shows each member's status (applied, pending, unreachable) when it arrives, and a retry for unreachable ones.
+
+## Acceptance criteria
+- [ ] Measure first: record the time of one add and one remove with and without group members, and where the time goes (log timings in the report)
+- [ ] The local save returns without waiting for remote members; remote propagation is concurrent (not sequential) and non-blocking for the request that the UI awaits
+- [ ] An unreachable member never delays the local change by more than a second and is reported clearly, with a retry action that already exists or is the smallest possible addition
+- [ ] Tests: add with an unreachable fake member returns fast; propagation status is reported; allowlist group semantics (group rows never copied into repoos.toml) unchanged
+- [ ] No change to who can edit the allowlist
+
+## Notes for AI
+Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SSH; never contact real hosts in tests.
+
+## Activity
+
+- 2026-12-10T02:22:26Z · created · t@t
+- 2026-12-10T02:24:26Z · cli_override, model_override
+- 2026-12-10T02:24:48Z · status inbox→ready
+- 2026-12-10T02:25:08Z · status ready→active, branch
+- 2026-12-10T02:30:23Z · message_queued at 2026-12-10T02:30:23.053Z
+- 2026-12-10T02:34:50Z · watchdog: restarting engineer because a queued message waited 4m with no live process
+- 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:44:06Z · message_queued at 2026-12-10T02:44:06.825Z
+- 2026-12-10T02:49:29Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:26:28Z · message_delivered: 1 message(s)
+- 2026-12-10T03:49:04Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:19:03Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:29:45Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-10T04:29:46Z · message_queued at 2026-12-10T04:29:46.300Z
+- 2026-12-10T04:29:47Z · ↻ resuming engineer to read queued message
+- 2026-12-10T04:30:01Z · message_delivered: 2 message(s)
+- 2026-12-10T04:30:14Z · message_queued at 2026-12-10T04:30:14.874Z
+- 2026-12-10T05:39:17Z · message_overdue: still queued after 60m without being delivered

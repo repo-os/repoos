@@ -374,10 +374,10 @@ printf 'end %s\\n' "$$" >> "$REPOOS_TEST_RUN_LOG"
       // the old 200ms overlap window, which could disappear while the host was
       // descheduled and make a valid two-slot run look serial.
       const deadline = Date.now() + 15_000;
-      let counts = heavyJobCounts(sharedLockRoot);
+      let counts = heavyJobCounts(sharedLockRoot, () => false);
       while ((counts.running !== 2 || counts.queued !== 3) && Date.now() < deadline) {
         await new Promise((resolve) => setTimeout(resolve, 25));
-        counts = heavyJobCounts(sharedLockRoot);
+        counts = heavyJobCounts(sharedLockRoot, () => false);
       }
       expect(counts).toEqual({ running: 2, queued: 3 });
       writeFileSync(releaseFile, "release\n");
@@ -389,7 +389,7 @@ printf 'end %s\\n' "$$" >> "$REPOOS_TEST_RUN_LOG"
       const codes = await Promise.all(completions);
       expect(codes).toEqual([0, 0, 0, 0, 0]);
       expect(readFileSync(runLog, "utf8").match(/^start /gm)).toHaveLength(5);
-      expect(heavyJobCounts(sharedLockRoot)).toEqual({
+      expect(heavyJobCounts(sharedLockRoot, () => false)).toEqual({
         running: 0,
         queued: 0,
       });

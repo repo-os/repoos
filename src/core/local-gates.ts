@@ -93,6 +93,8 @@ export interface AcquireLocalCheckSlotOpts {
   env: NodeJS.ProcessEnv;
   onStatusLine?: (line: string) => void;
   skipPressure?: boolean;
+  /** Injectable emulator probe (unit tests). */
+  androidRunning?: () => boolean;
 }
 
 /**
@@ -148,10 +150,14 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
     });
   }
 
+  const androidCheck = opts.env.REPOOS_SHARED_ANDROID_CHECK === "1";
   try {
     const releaseCheck = await acquireCrossProcessSlot({
       slots: limit,
       lockRoot: localCheckLockRoot(board, cacheDir),
+      sharedAndroid: true,
+      androidCheck,
+      androidRunning: opts.androidRunning,
       waitTimeoutMs: waitMs,
       meta: {
         kind: "local-check",
@@ -162,13 +168,23 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
       },
       staleAfterMs: opts.config.localChecks?.staleAfterMs,
       reclaimGraceMs: opts.config.localChecks?.reclaimGraceMs,
-      onQueued: (ahead, position) => {
+      onQueued: (ahead, position, blockedByEmulator) => {
         const blockers = inspectCrossProcessSlots(
           localCheckLockRoot(board, cacheDir),
           limit,
         ).filter((holder) => holder.pid);
-        const blockerText = blockers.length
-          ? `; waiting behind ${blockers.map((holder) => `#${String(holder.meta?.taskId ?? "unknown")} check (pid ${holder.pid}, ${holder.dead ? "dead, reclaiming" : holder.wedged ? "wedged" : "alive"})`).join(", ")}`
+        const emulatorText = blockedByEmulator
+          ? "shared Android emulator (host heavy-job budget)"
+          : "";
+        const blockerParts = [
+          ...blockers.map(
+            (holder) =>
+              `#${String(holder.meta?.taskId ?? "unknown")} check (pid ${holder.pid}, ${holder.dead ? "dead, reclaiming" : holder.wedged ? "wedged" : "alive"})`,
+          ),
+          ...(emulatorText ? [emulatorText] : []),
+        ];
+        const blockerText = blockerParts.length
+          ? `; waiting behind ${blockerParts.join(", ")}`
           : "";
         const title = `waiting for a local check slot (${ahead} ahead, position ${position})${blockerText}`;
         const label = position > 1 ? `queued #${position}` : "queued";
