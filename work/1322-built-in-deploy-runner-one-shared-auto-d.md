@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T00:39:00Z"
+updated_at: "2026-12-10T00:42:12Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T23:17:34.146Z: repoos check failed: user-docs-build — Error: ENOENT: no such file or directory, open '/Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/user-docs/.vitepress/dist/agent-skill.md'"
@@ -201,3 +201,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T00:26:02Z · body
 - 2026-12-10T00:37:47Z · body
 - 2026-12-10T00:39:00Z · message_queued at 2026-12-10T00:39:00.229Z
+- 2026-12-10T00:42:12Z · watchdog: restarting engineer because a queued message waited 3m with no live process
