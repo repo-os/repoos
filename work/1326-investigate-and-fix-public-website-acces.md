@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T14:58:35Z"
+updated_at: "2026-12-10T15:22:13Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-10T12:40:53.067Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 review_rounds: 2
@@ -498,3 +498,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T14:54:11Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T14:56:45Z · status active→review
 - 2026-12-10T14:58:35Z · orphaned run process stopped · pid 16169 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 15m
+- 2026-12-10T15:22:13Z · orphaned run process stopped · pid 20857 · sleep 60 · cpu 0s · age 9s
