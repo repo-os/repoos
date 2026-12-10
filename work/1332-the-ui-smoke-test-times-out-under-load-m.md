@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 405bf17e9"
+last_handoff_failure_sha: 967b870e838a8dffef335ceef3f683b850ed3490
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
@@ -95,3 +97,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T15:19:57Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T15:45:46Z · message_queued at 2026-12-10T15:45:46.695Z
 - 2026-12-10T15:45:47Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 405bf17e9
+
