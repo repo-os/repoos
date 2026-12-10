@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T07:06:17.921Z: repoos check failed: tests (945.8s)"
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
@@ -50,3 +52,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T06:38:43Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T07:06:14Z · message_queued at 2026-12-10T07:06:14.955Z
 - 2026-12-10T07:06:17Z · message_delivered: 1 message(s)
+
