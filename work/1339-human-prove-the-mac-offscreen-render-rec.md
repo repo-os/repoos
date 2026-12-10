@@ -3,6 +3,9 @@ id: "1339"
 title: "Human: prove the Mac offscreen render recipe on a JaiNotes Mac view on the mini (follow-up to #1327)"
 type: chore
 status: inbox
+hold: true
+hold_reason: "needs Nick on the Mac mini; follow-up to #1327"
+hold_at: "2026-12-10T08:56:12.877Z"
 priority: p2
 area: general
 depends_on: ["1327"]
@@ -10,7 +13,7 @@ assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T08:55:53Z"
-updated_at: "2026-12-10T08:56:10Z"
+updated_at: "2026-12-10T08:56:12Z"
 ---
 ## Step-by-step guide
 1. After #1327 lands, read user-docs/mac-runner-evidence.md and examples/mac-offscreen/ in this repo.
@@ -30,3 +33,4 @@ updated_at: "2026-12-10T08:56:10Z"
 - 2026-12-10T08:55:58Z · needs_input
 - 2026-12-10T08:56:10Z · assigned_to
 - 2026-12-10T08:56:10Z · needs_input
+- 2026-12-10T08:56:12Z · held, held-reason, held-at
