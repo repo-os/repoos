@@ -24,7 +24,7 @@ describe("repoos servers local groups", () => {
     const vanishedRoot = join(root, "vanished");
     mkdirSync(inactiveRoot);
     mkdirSync(runningRoot);
-    const listed = vi.spyOn(registry, "listValidatedServerRegistry").mockResolvedValue([
+    const rows = [
       {
         entry: {
           schema: 1,
@@ -59,7 +59,8 @@ describe("repoos servers local groups", () => {
         uptimeSeconds: null,
         healthRoot: null,
       },
-    ]);
+    ];
+    const listRegistry = (async () => rows) as typeof registry.listValidatedServerRegistry;
     const logs: string[] = [];
     const log = vi.spyOn(console, "log").mockImplementation((...args) => {
       logs.push(args.map(String).join(" "));
@@ -75,7 +76,7 @@ describe("repoos servers local groups", () => {
       }) as ReturnType<typeof import("../../core/service-manager.js").listServices>;
     const getServiceStatus = vi.fn(async () => ({ status: "stopped" }) as never);
     try {
-      await cmdServers([], { listServices, getServiceStatus });
+      await cmdServers([], { listServices, getServiceStatus, listRegistry });
       const text = logs.join("\n");
       expect(text).toContain("Running:");
       expect(text).toContain("running-project");
@@ -89,15 +90,17 @@ describe("repoos servers local groups", () => {
       expect(getServiceStatus).toHaveBeenCalledWith(inactiveRoot);
 
       logs.length = 0;
-      await cmdServers(["--json"], { listServices, getServiceStatus });
+      await cmdServers(["--json"], { listServices, getServiceStatus, listRegistry });
       const json = JSON.parse(logs.join("\n")) as { servers: { projectName: string }[] };
       expect(json.servers.map((server) => server.projectName)).toEqual([
         "running-project",
         "stale-project",
+        // Installed-but-not-running services are appended after registry rows;
+        // only the injected list contributes, never this host's real services.
+        "inactive-project",
       ]);
-      expect(JSON.stringify(json)).not.toContain("inactive-project");
+      expect(JSON.stringify(json)).not.toContain("vanished-project");
     } finally {
-      listed.mockRestore();
       log.mockRestore();
       rmSync(root, { recursive: true, force: true });
     }

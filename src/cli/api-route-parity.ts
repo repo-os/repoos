@@ -64,6 +64,10 @@ const CONTROL_API_MATCHERS: Matcher[] = [
   exact("POST", "/api/budget/allowlist-group/pause"),
   exact("POST", "/api/budget/allowlist-group/resync"),
   exact("POST", "/api/budget/allowlist-group/apply"),
+  // #1336: UI-only status poll + retry for the background push. The CLI sends
+  // `wait: true` to the pause route and reads each member's outcome inline.
+  exact("GET", "/api/budget/allowlist-group/propagation"),
+  exact("POST", "/api/budget/allowlist-group/propagation/retry"),
   exact("GET", "/api/remote-validation/status"),
   exact("POST", "/api/remote-validation/test"),
   exact("GET", "/api/agents/running"),

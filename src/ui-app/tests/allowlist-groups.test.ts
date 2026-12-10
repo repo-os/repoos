@@ -3,7 +3,7 @@
  * member discovery/propagation, and the guarantee that one group's pause never
  * touches another group.
  */
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -31,7 +31,13 @@ import {
   parseGroupApplyOutput,
   propagateAllowlistGroup,
 } from "../../core/allowlist-group-sync.js";
-import { mutateAllowlistGroup } from "../../server/routes/budget-allowlist-groups.js";
+import {
+  buildAllowlistGroupState,
+  getAllowlistGroupPropagation,
+  mutateAllowlistGroup,
+  propagationDeps,
+  retryAllowlistGroupPropagation,
+} from "../../server/routes/budget-allowlist-groups.js";
 import { patchConfig } from "../../server/routes/config.js";
 import type { AgentModelAllowRow } from "../../core/types.js";
 
@@ -657,5 +663,240 @@ models = ["gpt-6", "gpt-6.1-terra"]
       "gpt-6",
       "gpt-6.2",
     ]);
+  });
+
+  describe("background propagation (#1336)", () => {
+    const original = { ...propagationDeps };
+    afterEach(() => Object.assign(propagationDeps, original));
+
+    function fakeMembers(): never {
+      return (async () => ({
+        enabled: true,
+        name: "acme",
+        group: null,
+        projectRows: [],
+        effective: [],
+        sources: {},
+        drift: [],
+        members: [
+          { host: "local", local: true, reachable: true, projectName: "here" },
+          { host: "bee", local: false, reachable: true, projectName: "there", root: "/srv/there" },
+        ],
+      })) as never;
+    }
+
+    async function call(handler: typeof getAllowlistGroupPropagation): Promise<{
+      payload: Record<string, any>;
+    }> {
+      const res: { payload?: string; writeHead(c: number): unknown; end(p: string): void } = {
+        writeHead() {
+          return res;
+        },
+        end(p: string) {
+          res.payload = p;
+        },
+      };
+      const cfg = loadConfig(root);
+      await handler(
+        { repoos: { config: cfg }, config: cfg } as never,
+        {} as never,
+        res as never,
+        {},
+      );
+      return { payload: JSON.parse(res.payload ?? "{}") };
+    }
+
+    it("returns fast while an unreachable member is still timing out, then reports and retries it", async () => {
+      writeAllowlistGroup({
+        name: "acme",
+        version: 1,
+        updatedAt: "2026-11-16T10:00:00Z",
+        allowlist: [{ cli: "codex", models: ["gpt-6"] }],
+      });
+      writeRepo('budget.allowlistGroup = "acme"\n');
+      let release: (v: string) => void = () => {};
+      let calls = 0;
+      propagationDeps.buildState = fakeMembers();
+      propagationDeps.probeLogins = false;
+      propagationDeps.remoteExec = (() => {
+        calls += 1;
+        // First attempt hangs like a dead SSH host; the retry succeeds.
+        if (calls === 1) return new Promise<string>((resolve) => (release = resolve));
+        return Promise.resolve(JSON.stringify({ applied: true, status: "applied" }));
+      }) as never;
+
+      const t0 = Date.now();
+      const { status, payload: raw } = await mutate({
+        action: "add",
+        cli: "codex",
+        model: "gpt-6.2",
+      });
+      const payload = raw as Record<string, any>;
+      expect(Date.now() - t0).toBeLessThan(1000);
+      expect(status).toBe(200);
+      expect(payload.propagation.state).toBe("running");
+      expect(payload.results.map((r: { status: string }) => r.status)).toEqual([
+        "applied",
+        "pending",
+      ]);
+      expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toContain(
+        "gpt-6.2",
+      );
+      // Group rows never land in the committed project file.
+      expect(readFileSync(join(root, "repoos.toml"), "utf8")).not.toContain("gpt-6.2");
+
+      await vi.waitFor(async () => {
+        const polled = (await call(getAllowlistGroupPropagation)).payload;
+        expect(polled.results.map((r: { status: string }) => r.status)).toEqual([
+          "applied",
+          "pending",
+        ]);
+      });
+      release("");
+      await vi.waitFor(async () => {
+        const polled = (await call(getAllowlistGroupPropagation)).payload;
+        expect(polled.propagation.state).toBe("done");
+        const bee = polled.results.find((r: { host: string }) => r.host === "bee");
+        expect(bee.status).toBe("unreachable");
+      });
+
+      await call(retryAllowlistGroupPropagation);
+      await vi.waitFor(async () => {
+        const polled = (await call(getAllowlistGroupPropagation)).payload;
+        expect(polled.propagation.state).toBe("done");
+        expect(polled.results.every((r: { status: string }) => r.status === "applied")).toBe(true);
+      });
+      expect(calls).toBe(2);
+    });
+
+    it("supersedes an in-flight propagation so only the latest group state is pushed", async () => {
+      writeAllowlistGroup({
+        name: "acme",
+        version: 1,
+        updatedAt: "2026-11-16T10:00:00Z",
+        allowlist: [{ cli: "codex", models: ["gpt-6"] }],
+      });
+      writeRepo('budget.allowlistGroup = "acme"\n');
+      let remoteDiscovers = 0;
+      let gate: Promise<void> | undefined;
+      let releaseGate: () => void = () => {};
+      let sshCalls = 0;
+      const loadMembers = fakeMembers() as unknown as () => Promise<{
+        members: Array<{
+          host: string;
+          local: boolean;
+          reachable: boolean;
+          projectName: string;
+          root?: string;
+        }>;
+      }>;
+      propagationDeps.buildState = (async (
+        _cfg: Parameters<typeof buildAllowlistGroupState>[0],
+        opts: Parameters<typeof buildAllowlistGroupState>[1],
+      ) => {
+        const state = await loadMembers();
+        if (opts?.discoverRemote === false) return state;
+        remoteDiscovers += 1;
+        if (remoteDiscovers === 1) {
+          gate = new Promise<void>((resolve) => {
+            releaseGate = resolve;
+          });
+          await gate;
+        }
+        return state;
+      }) as never;
+      propagationDeps.probeLogins = false;
+      propagationDeps.remoteExec = (() => {
+        sshCalls += 1;
+        return Promise.resolve(JSON.stringify({ applied: true, status: "applied" }));
+      }) as never;
+
+      const first = mutate({ action: "add", cli: "codex", model: "gpt-6.2" });
+      await vi.waitFor(() => {
+        expect(remoteDiscovers).toBe(1);
+      });
+      await mutate({ action: "add", cli: "codex", model: "gpt-6.3" });
+      releaseGate();
+      await first;
+      await vi.waitFor(async () => {
+        const polled = (await call(getAllowlistGroupPropagation)).payload;
+        expect(polled.propagation.state).toBe("done");
+      });
+      expect(sshCalls).toBe(1);
+      expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toEqual([
+        "gpt-6",
+        "gpt-6.2",
+        "gpt-6.3",
+      ]);
+    });
+
+    it("aborts an in-flight SSH when a newer mutation supersedes it", async () => {
+      writeAllowlistGroup({
+        name: "acme",
+        version: 1,
+        updatedAt: "2026-11-16T10:00:00Z",
+        allowlist: [{ cli: "codex", models: ["gpt-6"] }],
+      });
+      writeRepo('budget.allowlistGroup = "acme"\n');
+      let releaseSsh: (v: string) => void = () => {};
+      let sshCalls = 0;
+      propagationDeps.buildState = fakeMembers();
+      propagationDeps.probeLogins = false;
+      propagationDeps.remoteExec = (() => {
+        sshCalls += 1;
+        if (sshCalls === 1) {
+          return new Promise<string>((resolve) => {
+            releaseSsh = resolve;
+          });
+        }
+        return Promise.resolve(JSON.stringify({ applied: true, status: "applied" }));
+      }) as never;
+
+      const first = mutate({ action: "add", cli: "codex", model: "gpt-6.2" });
+      await vi.waitFor(() => expect(sshCalls).toBe(1));
+      const t0 = Date.now();
+      await mutate({ action: "add", cli: "codex", model: "gpt-6.3" });
+      expect(Date.now() - t0).toBeLessThan(1500);
+      await vi.waitFor(async () => {
+        const polled = (await call(getAllowlistGroupPropagation)).payload;
+        expect(polled.propagation.state).toBe("done");
+        expect(polled.results.every((r: { status: string }) => r.status === "applied")).toBe(true);
+      });
+      expect(sshCalls).toBe(2);
+      releaseSsh(JSON.stringify({ applied: true, status: "applied" }));
+      await first;
+      expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toEqual([
+        "gpt-6",
+        "gpt-6.2",
+        "gpt-6.3",
+      ]);
+    });
+
+    it("wait:true holds the response until every member answered", async () => {
+      writeAllowlistGroup({
+        name: "acme",
+        version: 1,
+        updatedAt: "2026-11-16T10:00:00Z",
+        allowlist: [{ cli: "codex", models: ["gpt-6"] }],
+      });
+      writeRepo('budget.allowlistGroup = "acme"\n');
+      propagationDeps.buildState = fakeMembers();
+      propagationDeps.probeLogins = false;
+      propagationDeps.remoteExec = (async () => {
+        throw new Error("ssh: connect to host bee port 22: Operation timed out");
+      }) as never;
+      const { payload: raw } = await mutate({
+        action: "add",
+        cli: "codex",
+        model: "gpt-6.2",
+        wait: true,
+      });
+      const payload = raw as Record<string, any>;
+      expect(payload.propagation.state).toBe("done");
+      expect(payload.results.map((r: { status: string }) => r.status)).toEqual([
+        "applied",
+        "unreachable",
+      ]);
+    });
   });
 });

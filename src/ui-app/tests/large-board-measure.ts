@@ -39,6 +39,14 @@ export interface ScrollTiming {
   maxMountedDoneCards: number;
   /** Largest content-space shift of a card that stayed mounted across a step. */
   maxCardJumpPx: number;
+  /** Deepest vertical intersection between consecutive mounted Done cards (#1335). */
+  maxCardOverlapPx: number;
+  /** Largest deviation of the gap between consecutive Done cards from the 10px column gap. */
+  maxGapDeviationPx: number;
+  /** Deepest overlap after card heights were changed live (content swap, Acknowledge strip). */
+  overlapAfterResizePx: number;
+  /** Largest gap deviation after the same live height changes. */
+  gapDeviationAfterResizePx: number;
   /** Steps where the scroller did not move by the requested amount. */
   clampedSteps: number;
 }
@@ -188,13 +196,24 @@ export async function measureDoneScroll(
         ?.closest<HTMLElement>(".col-body");
       if (!body) throw new Error("Done column body was not rendered");
 
+      const readColGap = () => {
+        const raw = getComputedStyle(body).getPropertyValue("--board-col-card-gap").trim();
+        const parsed = parseFloat(raw);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : 10;
+      };
+      const colGapPx = readColGap();
+      const doneCardBoxes = () =>
+        [...body.querySelectorAll<HTMLElement>("[data-virtual-task] .task-card")].map((el) =>
+          el.getBoundingClientRect(),
+        );
+
       // Card content-space positions before each step, so a card that stays
       // mounted can be checked for jumps across the window shift.
-      const contentY = () => {
+      const viewportY = () => {
         const top = body.getBoundingClientRect().top;
         const map = new Map<string, number>();
         body.querySelectorAll<HTMLElement>("[data-virtual-task]").forEach((el) => {
-          map.set(el.dataset.virtualTask!, el.getBoundingClientRect().top - top + body.scrollTop);
+          map.set(el.dataset.virtualTask!, el.getBoundingClientRect().top - top);
         });
         return map;
       };
@@ -206,9 +225,11 @@ export async function measureDoneScroll(
       let longFrames = 0;
       let maxMounted = 0;
       let maxJump = 0;
+      let maxOverlap = 0;
+      let maxGapDev = 0;
       let clamped = 0;
       for (let i = 0; i < steps; i++) {
-        const before = contentY();
+        const before = viewportY();
         const requested = body.scrollTop + stepPx;
         body.scrollTop = requested;
         // Two frames: one for the scroll-driven window update, one to paint it.
@@ -220,15 +241,52 @@ export async function measureDoneScroll(
           if (gap > 50) longFrames++;
           last = t;
         }
-        const after = contentY();
+        const after = viewportY();
+        // On-screen movement beyond the requested scroll (what a reader sees as a jump).
         for (const [id, y] of before) {
           const next = after.get(id);
-          if (next !== undefined) maxJump = Math.max(maxJump, Math.abs(next - y));
+          if (next !== undefined) maxJump = Math.max(maxJump, Math.abs(next - y + stepPx));
         }
         maxMounted = Math.max(maxMounted, after.size);
+        const boxes = doneCardBoxes();
+        for (let k = 1; k < boxes.length; k++)
+          maxOverlap = Math.max(maxOverlap, boxes[k - 1]!.bottom - boxes[k]!.top);
+        for (let k = 1; k < boxes.length; k++)
+          maxGapDev = Math.max(
+            maxGapDev,
+            Math.abs(boxes[k]!.top - boxes[k - 1]!.bottom - colGapPx),
+          );
         if (Math.abs(body.scrollTop - requested) > 1) clamped++;
         if (body.scrollTop + body.clientHeight >= body.scrollHeight - 1) break;
       }
+      // Live height changes (a card gaining an Acknowledge strip or swapping its
+      // Review content for Done content) must be re-measured, not left stale.
+      body.scrollTop = 0;
+      await nextPaint();
+      const mounted = [...body.querySelectorAll<HTMLElement>("[data-virtual-task]")];
+      const probes: HTMLElement[] = [];
+      mounted.slice(0, 6).forEach((el, i) => {
+        const extra = document.createElement("div");
+        extra.style.height = i % 2 === 0 ? "70px" : "0px";
+        el.firstElementChild?.appendChild(extra);
+        probes.push(extra);
+      });
+      await nextPaint();
+      await nextPaint();
+      probes.forEach((extra, i) => (extra.style.height = i % 2 === 0 ? "0px" : "55px"));
+      await nextPaint();
+      await nextPaint();
+      const liveBoxes = doneCardBoxes();
+      let liveOverlap = -Infinity;
+      let liveGapDev = 0;
+      for (let k = 1; k < liveBoxes.length; k++) {
+        liveOverlap = Math.max(liveOverlap, liveBoxes[k - 1]!.bottom - liveBoxes[k]!.top);
+        liveGapDev = Math.max(
+          liveGapDev,
+          Math.abs(liveBoxes[k]!.top - liveBoxes[k - 1]!.bottom - colGapPx),
+        );
+      }
+      probes.forEach((extra) => extra.remove());
       return {
         width: window.innerWidth,
         expandMs,
@@ -237,6 +295,10 @@ export async function measureDoneScroll(
         longFrames,
         maxMountedDoneCards: maxMounted,
         maxCardJumpPx: maxJump,
+        maxCardOverlapPx: maxOverlap,
+        maxGapDeviationPx: maxGapDev,
+        overlapAfterResizePx: liveOverlap,
+        gapDeviationAfterResizePx: liveGapDev,
         clampedSteps: clamped,
       };
     });

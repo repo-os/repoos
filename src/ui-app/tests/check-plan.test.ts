@@ -26,8 +26,10 @@ import {
   listProfiles,
   resolveCheckPlan,
   selectSteps,
+  sharedAndroidCheckEnvForPlan,
   stepInProfile,
   stepMatchesChanged,
+  type CheckPlan,
   type CheckStep,
   type RepoMarkers,
 } from "../../core/check-plan.js";
@@ -61,6 +63,7 @@ function step(over: Partial<CheckStep> = {}): CheckStep {
     requires: [],
     runsOn: [],
     dependsOn: [],
+    sharedAndroidCheck: false,
     ...over,
   };
 }
@@ -471,6 +474,42 @@ describe("selectSteps — profiles and changed paths", () => {
     expect(stepInProfile(step(), "anything")).toBe(true);
     expect(stepInProfile(step({ profiles: ["ci"] }), "ci")).toBe(true);
     expect(stepInProfile(step({ profiles: ["ci"] }), "default")).toBe(false);
+  });
+
+  it("reads sharedAndroidCheck on a step row (#1324)", () => {
+    const root = tmpRepo(`[check]
+version = 1
+
+[[check.steps]]
+name = "android"
+command = "./gradlew connectedCheck"
+sharedAndroidCheck = true
+`);
+    const plan = resolveCheckPlan({ check: loadConfig(root).check, markers: markers() });
+    expect(plan.steps[0]?.sharedAndroidCheck).toBe(true);
+  });
+
+  it("sharedAndroidCheckEnvForPlan sets REPOOS_SHARED_ANDROID_CHECK when a selected step needs it", () => {
+    const plan: CheckPlan = {
+      version: 1,
+      defaultProfile: "default",
+      source: "declared",
+      warnings: [],
+      errors: [],
+      steps: [
+        step({ name: "fmt", command: "true" }),
+        step({ name: "android", command: "true", sharedAndroidCheck: true }),
+      ],
+    };
+    expect(sharedAndroidCheckEnvForPlan(plan, { profile: "default" })).toEqual({
+      REPOOS_SHARED_ANDROID_CHECK: "1",
+    });
+    expect(
+      sharedAndroidCheckEnvForPlan(plan, {
+        profile: "default",
+        stepNames: ["fmt"],
+      }),
+    ).toEqual({});
   });
 
   it("--step filters to the named steps and reports the rest as filtered (#0651)", () => {

@@ -1609,6 +1609,20 @@ Deployments nav item and API on. A row missing `name` or `branch` is dropped.
 | `deployments.dashboard_url` | string | unset | yes | Optional provider-dashboard URL. Note the snake_case spelling. |
 | `deployments.subdir` | string | unset | yes | Repo subdirectory this service lives in, scoping the freshness lookup so an unrelated push doesn't read as a deploy. |
 
+### Built-in deploy runner
+
+Phone, dev-channel and Cloudflare targets driven by `repoos deploy` (TOML-only — no
+Settings control yet; see [Deploy targets](/deploy-targets)). Keys include
+`deploy.enabled`, `deploy.branch`, `deploy.worktree`, `deploy.stateDir`,
+`deploy.buildCommand`, `deploy.apk`, `deploy.lockWaitSeconds`, `deploy.lockNoticeSeconds`,
+`deploy.queueCap`, `deploy.skipPathPatterns`, and `deploy.targets.name`, `deploy.targets.type`,
+`deploy.targets.packageId`, `deploy.targets.activity`, `deploy.targets.addressFile`,
+`deploy.targets.defaultIp`, `deploy.targets.scanFrom`, `deploy.targets.scanTo`,
+`deploy.targets.tokenEnv`, `deploy.targets.tokenFile`, `deploy.targets.stageDir`,
+`deploy.targets.publicCacheDir`, `deploy.targets.publicSiteUrl`,
+`deploy.targets.stageSiteCommand`, `deploy.targets.publishCommand`,
+`deploy.targets.siteRoot`, `deploy.targets.downloadPath`.
+
 ### Release emails
 
 ```toml

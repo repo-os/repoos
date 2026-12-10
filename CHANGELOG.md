@@ -5,6 +5,17 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.100] - 2026-12-10
+
+- Work page on phones: the Done list cards no longer overlap, the status bar no longer covers the + button, and the Review and Done cards follow live state without a refresh.
+- Failed close-outs are explained in plain words, with a clear Retry Move to done.
+- Deployments: a built-in auto-deploy runner for the phone, dev channel and site shows its status.
+- Engineers and checks: shared Android emulators count against the heavy-job limit, scoped checks now run tests that read component source, and several host-dependent tests no longer depend on the machine.
+- Remote Mac runners: a capability check says whether a runner can capture screenshots, and reviewers stop demanding running-app screenshots from headless runners.
+- This Mac Hub build is not Developer ID signed or notarized, so Open Anyway may still be needed.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.100)
+
 ## [v0.5.99] - 2026-12-07
 
 - Web: on phones, swiping between Work page columns is reliable, the task list fills the screen, and the arrow buttons are gone.

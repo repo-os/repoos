@@ -2,19 +2,22 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: active
+status: done
 priority: p2
 area: [server, core]
+merged_commit: 66120295a425a688e2e30ffcaed5657a02e61a78
 assigned_to: ai
 created_by: t@t
 branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T02:19:32Z"
+updated_at: "2026-12-10T05:02:56Z"
+last_close_out_gate_ms: 1967104
+last_close_out_gate_at: "2026-12-10T04:58:15.094Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 66120295a425a688e2e30ffcaed5657a02e61a78
 review_passes: 2
-last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
-last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
 review_rounds: 1
 last_check_failure: "repoos check at 2026-12-09T23:17:34.146Z: repoos check failed: user-docs-build — Error: ENOENT: no such file or directory, open '/Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/user-docs/.vitepress/dist/agent-skill.md'"
 handoff_signal_retry_count: 2
@@ -242,3 +245,17 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T02:19:08Z · agent exited with an error (cursor) · Cursor exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at review: Engineering report draft is missing: .repoos/engineering-report-drafts/1322.md. The same worktree can be resumed and retried.)
 - 2026-12-10T02:19:26Z · watchdog: restarting engineer because a queued message waited 7m with no live process
 - 2026-12-10T02:19:32Z · message_delivered: 1 message(s)
+- 2026-12-10T02:27:20Z · body
+- 2026-12-10T02:33:35Z · note: adopted orphaned engineer pid 16154
+- 2026-12-10T03:47:11Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: Handoff failed earlier due to a missing engineering report; that's fixed. Re-running the check now that machine pressure has eased — previous failures looked like load-related flakes in unrelated tests. · stderr: (empty)
+- 2026-12-10T03:47:17Z · note: handoff requested (cli)
+- 2026-12-10T03:47:19Z · orphaned run process stopped · pid 31534 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 2s · age 4m
+- 2026-12-10T03:47:19Z · orphaned run process stopped · pid 31535 · tee /tmp/check-1322-3.log · cpu 0s · age 4m
+- 2026-12-10T03:47:20Z · orphaned run process stopped · pid 31536 · rg -n Check (passed|failed)|M-bM^\M^T All|M-bM^\M^V|tests.*failed|passed in|exit code · cpu 0s · age 4m
+- 2026-12-10T03:47:30Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — remote validation failed: test failure: tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 375px, tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 768px, tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 1280px on thinkpad — fix it in the feature branch and re-run the gate · next step: the agent turn was interrupted — open the task and resume the session in its worktree to finish and hand off
+- 2026-12-10T04:01:27Z · orphaned run process stopped · pid 37965 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-r · cpu 1s · age 1m
+- 2026-12-10T04:17:30Z · message_queued at 2026-12-10T04:17:30.436Z
+- 2026-12-10T04:17:32Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+- 2026-12-10T04:58:15Z · close-out gate completed in 1967s
+- 2026-12-10T05:01:35Z · status done→done, release:success
+- 2026-12-10T05:02:56Z · message_dropped: 1 queued message(s) discarded — task is done

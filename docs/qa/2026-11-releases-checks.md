@@ -50,7 +50,7 @@ one slot-release request.
 
 ## Verification
 
-- `bunx vitest run tests/checks-page-default-tab.test.ts -t 'confirms a wedged'`:
+- `bunx vitest run src/ui-app/tests/checks-page-default-tab.test.ts -t 'confirms a wedged'`:
   passed.
 - Full scoped RepoOS check is recorded separately by the task handoff gate.
 

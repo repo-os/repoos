@@ -77,7 +77,7 @@ short llmstxt.org overview with the published install commands, the current
 version/release date from `../release-history.json`, and links to the docs site.
 `vite dev` serves the same text at `/llms.txt`; `vite build` emits
 `dist/llms.txt` at the dist root so the Worker serves it. A request to `/` with
-`Accept: text/markdown` returns that same body (`Content-Type: text/markdown`,
+`Accept: text/markdown` returns the generated full page at `/index.md` (`Content-Type: text/markdown`,
 `Vary: Accept`); a request without that preference still gets the HTML page.
 Edit the prompt file, not a copy in a Vue component.
 
@@ -300,3 +300,5 @@ Screenshots stay in RepoOS's gitignored attachment store.
 References: [Resend send email](https://resend.com/docs/api-reference/emails/send-email),
 [Worker asset routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/),
 [Cloudflare rate limit bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+
+After deployment, run `bun run check-deployed` from `landing/` to verify the public responses with browser and crawler user agents. The probe compares the published catalogue and release with the current source.

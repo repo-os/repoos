@@ -62,6 +62,12 @@ definition of done. Only a step you mark `required = false` is advisory.
 | `requires` | — | Binaries that must be on `PATH`. |
 | `runsOn` | any host | Host capabilities a **remote** run of this plan needs (`remoteValidation`), e.g. `runsOn = ["macos"]`. The runner routes the whole job to a host whose `os`/`labels` provide every capability; a job with no `runsOn` runs on any host, and local runs ignore the field. |
 | `dependsOn` | — | Skip this step if a named earlier step failed. |
+| `sharedAndroidCheck` | `false` | When `true`, `repoos check` marks the run as using the host [shared Android emulator](shared-android-host.md) so heavy-slot admission can run alongside it at limit one. |
+
+Per-step `[[check.steps]]` fields (`command`, `whenChanged`, `runsOn`,
+`sharedAndroidCheck`, and the rest) are **repoos.toml only** — there is no
+Settings control for individual step rows, same as declaring the check plan
+itself.
 
 ### Built-in `kind`s
 
@@ -395,6 +401,18 @@ name = "tests"
 kind = "tests"
 alwaysRun = ["**/critical.test.ts"]
 ```
+
+**How scoped selection works, and its limits.** The scoped set is the union of
+(1) tests Vitest's `--changed` finds through the import graph, (2) the
+always-run suites, and (3) tests that *read* a changed file: any test file whose
+text mentions a changed file's basename (for example `IntegrationStatusBar.vue`).
+This catches source-reading tests such as ones that regex-match a component's
+CSS, which the import graph cannot see. For generic basenames (`index`, `types`,
+`style`, `utils`, `config`, `main`, `app`, or stems under four characters) the
+test must mention `parentdir/basename`. Changed tests, `work/`, `docs/` and
+`user-docs/` files never trigger this. It is a cheap text match, so a test that
+builds the path dynamically or reads a file it never names is still missed;
+the full suite at release catches those.
 
 If the merge base, git diff, or changed-test discovery cannot be computed, the
 test wrapper prints a warning and runs the full suite. A failing scoped gate

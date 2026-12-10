@@ -1,3 +1,14 @@
+---
+id: summary
+title: summary
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: ""
+---
 ## TL;DR
 
 The landing page's "Built with RepoOS" section now has a menu entry. It sits after "Design" and before "Docs" in both the desktop header and the phone menu, and links to `#built-with-repoos`. Fitting the extra label forced the desktop header breakpoint from `lg` (1024px) to `xl` (1280px), so 1024–1279px now uses the phone menu. The handoff gate also gained a fix for webfont-offline console errors that had nothing to do with this task but blocked it twice. Final review verdict: `good to go` (pass 3, noted `EVIDENCE-GAP-ONLY`), close-out gate passed in 149s, merged as `dc2dbf6`.
@@ -23,10 +34,10 @@ The spec itself moved mid-flight: the original body put the link before "The pro
 - **Review passes:** 3, all verdict `good to go` — pass 1 at 2026-12-07T20:15:43Z, pass 2 at 2026-12-07T20:30:54Z, pass 3 at 2026-12-08T13:12:11Z.
 - **Forced returns to `active`:** 3 recorded `review→active` events (2026-12-07T20:16:26Z and 2026-12-08T03:44:01Z note "moved from review to active so work can be committed and re-handoffed"; plus the 2026-12-08T03:44:01Z pair bundled with the body edit).
 - **Agents and models by role:**
-  - Engineer: codex, `gpt-6-luna`.
-  - Reviewer: cursor, `composer-2.5` (all three passes).
-  - Routing: "Model router (jev)", model unknown.
-  - Debugger: `opencode-go/deepseek-v4.1-flash`, errored — timed out after 180s.
+- Engineer: codex, `gpt-6-luna`.
+- Reviewer: cursor, `composer-2.5` (all three passes).
+- Routing: "Model router (jev)", model unknown.
+- Debugger: `opencode-go/deepseek-v4.1-flash`, errored — timed out after 180s.
 - **Restarts/swaps:** two watchdog restarts of the engineer (2026-12-08T07:06:07Z after 85m with no live process; 2026-12-08T07:12:17Z after an identical check failure with the branch tip unchanged). No engineer model swap.
 - **Tokens:** 45,058,461 recorded on the single engineer session row. Reviewer sessions: one pass recorded 0 tokens; the other two are not recorded. Routing and debugger: not recorded. No aggregate token total is recorded.
 - **Cost:** not recorded for any session.
