@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1330"
 title: "Scoped check misses tests that read component source (found by #1319)"
 type: bug
@@ -35,3 +36,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T02:19:57Z · status inbox→ready
 - 2026-12-10T02:20:04Z · status ready→active, branch
 - 2026-12-10T02:25:25Z · message_queued at 2026-12-10T02:25:25.980Z
+
