@@ -12,7 +12,7 @@ branch: feat/review-task-card-shows-stale-contradicto
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T04:07:32Z"
-updated_at: "2026-12-10T07:35:44Z"
+updated_at: "2026-12-10T07:37:50Z"
 last_close_out_gate_ms: 1164643
 last_close_out_gate_at: "2026-12-10T07:35:44.092Z"
 review_passes: 1
@@ -75,4 +75,4 @@ Start by finding which task fields the card renders (review state, handoff/check
 - 2026-12-10T06:43:56Z · close-out gate completed in 1428s
 - 2026-12-10T07:06:14Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T07:35:44Z · close-out gate completed in 1165s
-
+- 2026-12-10T07:37:50Z · status done→done, release:success
