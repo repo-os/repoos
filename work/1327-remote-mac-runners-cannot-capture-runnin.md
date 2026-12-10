@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:19:45Z"
+updated_at: "2026-12-10T08:22:02Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -75,3 +75,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T08:19:40Z · note: review pass 2: needs some work
 - 2026-12-10T08:19:42Z · status review→active
 - 2026-12-10T08:19:45Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T08:22:02Z · message_delivered: 1 message(s)
