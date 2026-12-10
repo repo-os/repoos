@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T07:38:41Z"
+updated_at: "2026-12-10T07:38:46Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -49,3 +49,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:38:21Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-10T07:38:22Z · note: handoff requested (cli)
 - 2026-12-10T07:38:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The worktree is still **not ready for handoff**. The documentation and local SwiftUI example are in place, but the runner capability check and headless-aware review handling remain unimplemented. The JaiNotes view and remote-runner proof a… · stderr: Reading additional input from stdin...
+- 2026-12-10T07:38:46Z · CTO nudge: held — handoff gate is running
