@@ -2,7 +2,7 @@
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
-status: active
+status: review
 priority: p2
 area: [core, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T15:19:54Z"
+updated_at: "2026-12-10T15:19:55Z"
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
@@ -91,4 +91,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T15:19:34Z · message_delivered: 1 message(s)
 - 2026-12-10T15:19:53Z · message_queued at 2026-12-10T15:19:53.873Z
 - 2026-12-10T15:19:54Z · handoff failed · task-file handoff failed at commit · git commit failed: fatal: Unable to create '/Users/nick/code/nick/repoos/.git/worktrees/the-ui-smoke-test-times-out-under-load-m/index.lock': File exists. · Another git process seems to be running in this repository, or the lock file may be stale
-- 2026-12-10T15:19:54Z · engineer stopped by request
+- 2026-12-10T15:19:55Z · status active→review
