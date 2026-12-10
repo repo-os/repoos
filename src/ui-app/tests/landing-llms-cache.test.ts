@@ -95,6 +95,8 @@ describe("landing llms.txt caching", () => {
     expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/llms\.txt"/);
     expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/llms-full\.txt"/);
     expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/AGENTS\.md"/);
+    expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/index\.html"/);
+    expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/for-clients"/);
     const headers = readFileSync(
       new URL("../../../user-docs/public/_headers", import.meta.url),
       "utf8",
