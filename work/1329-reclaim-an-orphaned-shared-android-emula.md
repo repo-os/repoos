@@ -5,11 +5,13 @@ type: feature
 status: inbox
 priority: p3
 area: infra
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T01:15:19Z"
+updated_at: "2026-12-10T17:09:48Z"
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
@@ -28,3 +30,4 @@ Depends on #1324 landing. See docs/shared-android-accounting.md.
 ## Activity
 
 - 2026-12-10T01:15:19Z · created · t@t
+- 2026-12-10T17:09:48Z · cli_override, model_override
