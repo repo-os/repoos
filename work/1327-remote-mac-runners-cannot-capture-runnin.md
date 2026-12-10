@@ -68,3 +68,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T08:13:05Z · status active→review
 - 2026-12-10T08:13:09Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-10T08:19:36Z · message_queued at 2026-12-10T08:19:36.099Z
+- 2026-12-10T08:19:36Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/invented-evidence-prompts.test.ts > invented evidence defaults (#0698) > includes invented-evidence checks in the built-in review mission on mini — fix it in the feature branch and re-run the gate
