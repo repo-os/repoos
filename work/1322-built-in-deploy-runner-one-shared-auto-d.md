@@ -218,3 +218,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T01:00:17Z · handoff failed · task-file handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded.
 - 2026-12-10T01:01:20Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-10T01:01:21Z · message_queued at 2026-12-10T01:01:21.181Z
+- 2026-12-10T01:01:21Z · ↻ resuming engineer to read queued message
