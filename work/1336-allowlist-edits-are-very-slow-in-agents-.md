@@ -12,7 +12,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T17:04:03Z"
+updated_at: "2026-12-10T17:09:44Z"
 review_passes: 2
 last_close_out_gate_ms: 1367958
 last_close_out_gate_at: "2026-12-10T17:02:19.372Z"
@@ -140,3 +140,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T17:02:21Z · note: review pass 2: good to go
 - 2026-12-10T17:02:21Z · status done→review
 - 2026-12-10T17:04:03Z · status review→done, release:success
+- 2026-12-10T17:09:44Z · message_dropped: 1 queued message(s) discarded — task is done
