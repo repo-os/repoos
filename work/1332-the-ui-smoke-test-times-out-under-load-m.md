@@ -2,7 +2,7 @@
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
-status: active
+status: ready
 priority: p2
 area: [core, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T02:43:30Z"
+updated_at: "2026-12-10T02:49:05Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -42,3 +42,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T02:33:54Z · orphaned run process stopped · pid 32603 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 5s · age 6m
 - 2026-12-10T02:39:32Z · message_queued at 2026-12-10T02:39:32.802Z
 - 2026-12-10T02:43:30Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:49:05Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
