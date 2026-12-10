@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T16:09:38Z"
+updated_at: "2026-12-10T16:09:51Z"
 last_close_out_gate_ms: 2876124
 last_close_out_gate_at: "2026-12-10T16:09:38.291Z"
 review_passes: 6
@@ -511,4 +511,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T15:23:28Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-10T15:43:21Z · note: review pass 6: good to go
 - 2026-12-10T16:09:38Z · close-out gate completed in 2876s
-
+- 2026-12-10T16:09:51Z · message_dropped: 1 queued message(s) discarded — task is done
