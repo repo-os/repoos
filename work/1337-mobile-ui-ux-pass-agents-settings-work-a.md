@@ -67,3 +67,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:20:09Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T13:25:08Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T13:25:24Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T13:25:24Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Updating the layout guard test for #1337 and fixing the outdated TaskDrawer comment. · stderr: (empty)
