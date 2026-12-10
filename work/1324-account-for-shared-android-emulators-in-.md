@@ -15,7 +15,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T07:15:45Z"
+updated_at: "2026-12-10T07:24:08Z"
 last_close_out_gate_ms: 1890481
 last_close_out_gate_at: "2026-12-10T07:14:18.557Z"
 review_passes: 6
@@ -245,3 +245,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T06:43:45Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T07:14:18Z · close-out gate completed in 1890s
 - 2026-12-10T07:15:45Z · status done→done, release:success
+- 2026-12-10T07:24:08Z · message_dropped: 1 queued message(s) discarded — task is done
