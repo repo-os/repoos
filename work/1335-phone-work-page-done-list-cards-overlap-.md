@@ -12,7 +12,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T12:34:34Z"
+updated_at: "2026-12-10T12:37:21Z"
 last_close_out_gate_ms: 295308
 last_close_out_gate_at: "2026-12-10T12:29:19.799Z"
 review_passes: 2
@@ -203,3 +203,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T12:20:06Z · note: review pass 2: good to go
 - 2026-12-10T12:29:19Z · close-out gate completed in 295s
 - 2026-12-10T12:34:34Z · status done→done, release:success
+- 2026-12-10T12:37:21Z · message_dropped: 1 queued message(s) discarded — task is done
