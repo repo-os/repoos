@@ -71,3 +71,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T13:35:08Z · message_queued at 2026-12-10T13:35:08.356Z
 - 2026-12-10T13:35:08Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T13:38:20Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T13:38:20Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Retrying verification after the ui-smoke timeout and completing handoff. · stderr: (empty)
