@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:22:02Z"
+updated_at: "2026-12-10T08:23:07Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -38,6 +38,9 @@ Do not edit repoos.toml. Read the existing EVIDENCE-GAP-ONLY handling in user-do
 
 ## Out of scope
 Changing the JaiNotes app itself; buying hardware; disabling macOS security features machine-wide without the owner's explicit setup step.
+
+## Evidence blocker
+The SwiftUI example in examples/mac-offscreen has been rendered locally. The JaiNotes view and remote-runner proof remain unverified because JaiNotes source and the target runner are not available in this worktree. Please split the real-runner JaiNotes proof and any owner setup into a held human task, or provide access to the project and a suitable runner.
 
 ## Activity
 
@@ -76,3 +79,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T08:19:42Z · status review→active
 - 2026-12-10T08:19:45Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T08:22:02Z · message_delivered: 1 message(s)
+- 2026-12-10T08:23:07Z · body: Evidence blocker (added)
