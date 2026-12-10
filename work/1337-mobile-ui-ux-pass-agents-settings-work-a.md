@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T16:17:05Z"
+updated_at: "2026-12-10T16:20:04Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -42,50 +42,50 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 ```json
 [
 {
-  "label": "Agents — 16px gutters, header link wrap, refresh row",
-  "target": "default",
-  "route": "/agents",
-  "highlight": ".agents-page .page-header-actions",
-  "state": "agents:lastRuns",
-  "viewportWidth": 390,
-  "viewportHeight": 844
+"label": "Agents — 16px gutters, header link wrap, refresh row",
+"target": "default",
+"route": "/agents",
+"highlight": ".agents-page .page-header-actions",
+"state": "agents:lastRuns",
+"viewportWidth": 390,
+"viewportHeight": 844
 },
 {
-  "label": "Work — search and filters sheet at phone width",
-  "target": "default",
-  "route": "/work",
-  "highlight": ".mobile-filter-sheet",
-  "steps": [
-    {
-      "click": "[data-testid=mobile-filter-button]"
-    },
-    {
-      "waitFor": "[data-testid=mobile-filter-sheet]"
-    }
-  ],
-  "state": "board:severalWorkingCards",
-  "viewportWidth": 390,
-  "viewportHeight": 844
+"label": "Work — search and filters sheet at phone width",
+"target": "default",
+"route": "/work",
+"highlight": ".mobile-filter-sheet",
+"steps": [
+  {
+    "click": "[data-testid=mobile-filter-button]"
+  },
+  {
+    "waitFor": "[data-testid=mobile-filter-sheet]"
+  }
+],
+"state": "board:severalWorkingCards",
+"viewportWidth": 390,
+"viewportHeight": 844
 },
 {
-  "label": "Task drawer — merge status aligns with quickbar",
-  "target": "default",
-  "route": "/work?task=9999&tab=details",
-  "highlight": ".drawer-status-summary",
-  "steps": [
-    {
-      "waitFor": ".drawer-tabs"
-    },
-    {
-      "waitFor": ".drawer-status-summary"
-    },
-    {
-      "waitMs": 300
-    }
-  ],
-  "state": "drawer:landableNarrow",
-  "viewportWidth": 390,
-  "viewportHeight": 844
+"label": "Task drawer — merge status aligns with quickbar",
+"target": "default",
+"route": "/work?task=9999&tab=details",
+"highlight": ".drawer-status-summary",
+"steps": [
+  {
+    "waitFor": ".drawer-tabs"
+  },
+  {
+    "waitFor": ".drawer-status-summary"
+  },
+  {
+    "waitMs": 300
+  }
+],
+"state": "drawer:landableNarrow",
+"viewportWidth": 390,
+"viewportHeight": 844
 }
 ]
 ```
@@ -198,3 +198,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T15:19:28Z · agent exited with an error (cursor) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
 - 2026-12-10T16:09:35Z · needs_input
 - 2026-12-10T16:17:05Z · body
+- 2026-12-10T16:20:04Z · body
