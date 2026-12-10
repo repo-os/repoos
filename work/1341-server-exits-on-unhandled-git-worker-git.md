@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 979299
-last_close_out_gate_at: "2026-12-10T21:40:26.833Z"
 id: "1341"
 title: Server exits on unhandled 'git worker git-command timed out after 9000ms' rejection
 type: bug
-status: review
+status: done
 priority: p1
 area: core
+merged_commit: facaf6ce9c0583fe15d9502fe7ace8246a8877bc
 assigned_to: ai
 created_by: t@t
 branch: feat/server-exits-on-unhandled-git-worker-git
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T16:33:01Z"
 updated_at: "2026-12-10T21:40:26Z"
+last_close_out_gate_ms: 979299
+last_close_out_gate_at: "2026-12-10T21:40:26.833Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T20:36:42.106Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
