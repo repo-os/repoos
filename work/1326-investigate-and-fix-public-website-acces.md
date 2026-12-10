@@ -3,6 +3,9 @@ id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — `index.md` joins inline text across element boundaries (\"Built withRepoOS\"), and its tests lock that defect in."
 priority: p1
 area: landing
 assigned_to: ai
@@ -337,3 +340,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T07:11:05Z · status active→review
 - 2026-12-10T07:11:07Z · message_queued at 2026-12-10T07:11:07.302Z
 - 2026-12-10T07:13:20Z · note: review pass 4: needs some work
+- 2026-12-10T07:13:20Z · needs_input
