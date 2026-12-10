@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-10T02:03:32Z"
+review_passes: 2
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
@@ -11,11 +13,9 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T02:03:32Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
 review_rounds: 1
-review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T23:17:34.146Z: repoos check failed: user-docs-build — Error: ENOENT: no such file or directory, open '/Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/user-docs/.vitepress/dist/agent-skill.md'"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-09T17:22:05.737Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:28:02.481Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-09T17:34:02.659Z\",\"reason\":\"clean-exit-without-handoff\"}]"
@@ -233,3 +233,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T02:03:29Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
 - 2026-12-10T02:03:31Z · message_queued at 2026-12-10T02:03:31.177Z
 - 2026-12-10T02:03:32Z · note: review pass 2: good to go
+
