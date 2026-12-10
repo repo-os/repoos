@@ -56,3 +56,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T07:23:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T07:43:01Z · status active→review
 - 2026-12-10T07:43:02Z · message_queued at 2026-12-10T07:43:02.236Z
+- 2026-12-10T07:43:02Z · note: shots: skipped — visible change, no screenshots — the diff (7 changed paths) matches no capture target; configure a target or record a manual visual check
