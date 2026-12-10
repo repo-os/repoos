@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T14:35:11Z"
+updated_at: "2026-12-10T15:04:46Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -82,3 +82,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T14:33:23Z · message_delivered: 1 message(s)
 - 2026-12-10T14:34:54Z · orphaned run process stopped · pid 1698 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 5m
 - 2026-12-10T14:35:11Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T15:04:46Z · message_queued at 2026-12-10T15:04:46.920Z
