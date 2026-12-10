@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T03:06:30Z"
+updated_at: "2026-12-10T03:08:36Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -45,3 +45,5 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T03:03:30Z · message_queued at 2026-12-10T03:03:30.483Z
 - 2026-12-10T03:03:31Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T03:06:30Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T03:06:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped check is running again with a 30-minute limit. I'm waiting for it to finish before handing off. · stderr: (empty)
+- 2026-12-10T03:08:36Z · CTO nudge: held — an undelivered message is already queued
