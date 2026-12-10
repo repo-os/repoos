@@ -14,7 +14,6 @@ review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
 updated_at: "2026-12-10T00:24:45Z"
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-09T23:36:27.249Z: repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
 review_rounds: 1
 review_passes: 2
@@ -261,3 +260,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T00:24:41Z · status review→active
 - 2026-12-10T00:24:43Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T00:24:45Z · message_queued at 2026-12-10T00:24:45.112Z
+
