@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T12:36:54Z"
+updated_at: "2026-12-10T12:37:09Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T10:42:29.024Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
@@ -454,3 +454,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T12:36:38Z · orphaned run process stopped · pid 25353 · sleep 60 · cpu 0s · age 18s
 - 2026-12-10T12:36:39Z · orphaned run process stopped · pid 25448 · sleep 60 · cpu 0s · age 16s
 - 2026-12-10T12:36:54Z · orphaned run process stopped · pid 25804 · sleep 60 · cpu 0s · age 25s
+- 2026-12-10T12:37:09Z · orphaned run process stopped · pid 28507 · sleep 60 · cpu 0s · age 15s
