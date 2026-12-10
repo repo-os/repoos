@@ -2,14 +2,14 @@
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
-status: review
+status: active
 priority: p1
 area: general
 assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:42:15Z"
+updated_at: "2026-12-10T08:42:16Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
