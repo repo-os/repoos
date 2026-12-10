@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T08:54:21.366Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -15,7 +17,6 @@ review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
 updated_at: "2026-12-10T08:54:21Z"
 review_passes: 4
-last_check_failure: "repoos check at 2026-12-10T00:47:05.111Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 handoff_signal_retry_count: 2
 dev_error_count: 6
@@ -353,3 +354,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T08:47:27Z · body
 - 2026-12-10T08:54:18Z · message_queued at 2026-12-10T08:54:18.058Z
 - 2026-12-10T08:54:21Z · message_delivered: 1 message(s)
+
