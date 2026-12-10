@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T06:06:43Z"
+updated_at: "2026-12-10T06:06:45Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -68,3 +68,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:05:40Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T06:06:03Z · body
 - 2026-12-10T06:06:43Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T06:06:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped `repoos check` is running. I'll hand off once it passes. · stderr: (empty)
