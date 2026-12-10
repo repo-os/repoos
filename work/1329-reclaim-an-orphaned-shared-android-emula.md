@@ -14,6 +14,7 @@ created_at: "2026-12-10T01:15:19Z"
 updated_at: "2026-12-10T18:43:05Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
+deferred_handoff_resume_count: 1
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
