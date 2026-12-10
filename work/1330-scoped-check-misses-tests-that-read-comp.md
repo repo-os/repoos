@@ -2,7 +2,7 @@
 id: "1330"
 title: "Scoped check misses tests that read component source (found by #1319)"
 type: bug
-status: active
+status: review
 priority: p1
 area: [core, cli]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T02:20:04Z"
+updated_at: "2026-12-10T05:25:37Z"
 ---
 ## Problem
 `repoos check --changed main` selects tests by changed paths. #1318 changed `src/ui-app/src/components/IntegrationStatusBar.vue`, but tests that read that file's text (for example `src/ui-app/tests/mobile-touch-affordances.test.ts`, which regex-matches the component's CSS) were not selected. The task landed, main went red, and every later close-out failed until #1319 repaired three tests.
@@ -34,3 +34,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T02:19:45Z · cli_override, model_override
 - 2026-12-10T02:19:57Z · status inbox→ready
 - 2026-12-10T02:20:04Z · status ready→active, branch
+- 2026-12-10T05:25:37Z · status active→review
