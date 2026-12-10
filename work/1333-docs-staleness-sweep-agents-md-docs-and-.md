@@ -11,7 +11,7 @@ branch: feat/docs-staleness-sweep-agents-md-docs-and-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T09:28:13Z"
+updated_at: "2026-12-10T09:28:16Z"
 ---
 ## Problem
 `repoos check` does not catch docs that drifted from the code. Recent changes (close-out failure retry, `repoos hold`, shared Android host, built-in deploy runner, hand-fix rule) make drift likely. AGENTS.md says broad staleness sweeps are a periodic job whose findings become tasks.
