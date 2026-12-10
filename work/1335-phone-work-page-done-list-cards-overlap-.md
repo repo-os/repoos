@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T09:30:04Z"
+updated_at: "2026-12-10T09:30:06Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
@@ -144,3 +144,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T09:28:23Z · cli_override, model_override
 - 2026-12-10T09:30:02Z · status review→active
 - 2026-12-10T09:30:04Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T09:30:06Z · message_delivered: 1 message(s)
