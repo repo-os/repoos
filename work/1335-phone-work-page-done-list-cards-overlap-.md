@@ -3,9 +3,6 @@ id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
 status: active
-needs_input: true
-needs_input_reason: check-wait
-needs_input_detail: "waiting: swap in/out 15.9 MB/s over 28.403 s (limit 1.0 MB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; additional signals: macOS memory_pressure reports warn (advisory); memory compressor is holding 44% of RAM (10.7 GB of RAM) — not holding on occupancy alone; wait exceeds the handoff deadline for 30m"
 priority: p1
 area: [mobile, web]
 assigned_to: ai
@@ -14,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T05:52:38Z"
+updated_at: "2026-12-10T05:52:40Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -62,3 +59,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T03:49:03Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T04:19:02Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T05:52:38Z · screenshots
+- 2026-12-10T05:52:40Z · needs_input
