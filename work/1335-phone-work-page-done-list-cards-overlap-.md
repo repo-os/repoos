@@ -16,7 +16,6 @@ check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-10T06:40:59.324Z: repoos check failed: ui-smoke — timed out — timed out after 300s"
 handoff_signal_retry_count: 2
 dev_error_count: 1
-engineer_crash_log: "[{\"cli\":\"claude code\",\"model\":\"sonnet\",\"at\":\"2026-12-10T06:48:20.644Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 On the phone Work page, the **Done** list shows cards drawn on top of each other: #1321's card is overlapped by #1312's top row (its "Acknowledge" label shows through the #1312 header), and the card edges collide. Only the Done list does this; the other lists are fine. Seen 2026-12-10 09:38 on the Android Hub after #1309 (Done cards jumping) and #1318 landed.
