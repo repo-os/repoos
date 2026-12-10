@@ -1,7 +1,7 @@
 /**
  * Local check and Playwright caps (#0836): third waiter blocks until a slot frees.
  */
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { existsSync, mkdtempSync, mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -29,7 +29,19 @@ import { currentQueueMarkers, type LocalQueueMarker } from "../../core/local-que
 import { spawnTestProcess } from "./helpers";
 
 const dirs: string[] = [];
+let priorSlotHome: string | undefined;
+// `localCheckLockRoot` resolves to the real host-wide `~/.repoos/local-check-slots`
+// unless this override is set, so slots held by a concurrent `repoos check` on the
+// same machine would make these tests time out. Point every test at a private root.
+beforeEach(() => {
+  priorSlotHome = process.env.REPOOS_LOCAL_CHECK_SLOT_HOME;
+  const home = mkdtempSync(join(tmpdir(), "repoos-slot-home-"));
+  dirs.push(home);
+  process.env.REPOOS_LOCAL_CHECK_SLOT_HOME = home;
+});
 afterEach(() => {
+  if (priorSlotHome === undefined) delete process.env.REPOOS_LOCAL_CHECK_SLOT_HOME;
+  else process.env.REPOOS_LOCAL_CHECK_SLOT_HOME = priorSlotHome;
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
 
@@ -401,6 +413,7 @@ describe("cross-process local check slots", () => {
         slots: localChecksMaxConcurrent(cfg(root)),
         lockRoot,
         waitTimeoutMs: 30_000,
+        pollMs: 10,
       });
       running++;
       peak = Math.max(peak, running);
@@ -426,6 +439,7 @@ describe("cross-process local check slots", () => {
         lockRoot,
         waitTimeoutMs: 20_000,
         meta: { kind: "local-check" },
+        pollMs: 10,
       });
       running++;
       peak = Math.max(peak, running);
@@ -479,6 +493,7 @@ describe("playwright cross-process slots", () => {
         slots: limit,
         lockRoot,
         waitTimeoutMs: 30_000,
+        pollMs: 10,
       });
       running++;
       peak = Math.max(peak, running);
@@ -512,6 +527,7 @@ describe("localFallback serialize", () => {
         slots: 1,
         lockRoot,
         waitTimeoutMs: 30_000,
+        pollMs: 10,
       });
       running++;
       peak = Math.max(peak, running);
