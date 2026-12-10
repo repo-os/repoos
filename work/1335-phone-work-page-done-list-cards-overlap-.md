@@ -167,3 +167,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T11:00:10Z · message_queued at 2026-12-10T11:00:10.853Z
 - 2026-12-10T11:00:11Z · ↻ resuming engineer to read queued message
 - 2026-12-10T11:00:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: **#1335 — Done column spacing** The overlap fix is extended so Done cards keep the same inter-card gap as the other columns (`--board-col-card-gap`, including 12px on clear theme): spacing is baked into each virtual row via `padding-bottom… · stderr: (empty)
+- 2026-12-10T11:00:12Z · message_delivered: 2 message(s)
