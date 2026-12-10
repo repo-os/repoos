@@ -12,7 +12,7 @@ assigned_to: human
 created_by: njachowski@gmail.com
 branch: ""
 created_at: "2026-10-19T10:17:15Z"
-updated_at: "2026-12-10T16:26:02Z"
+updated_at: "2026-12-10T16:26:09Z"
 ---
 ## Intent
 Preserve this deferred human requirement: **repoos.org/for-clients** should eventually include a project showcase so prospective clients can see real software built with RepoOS.
@@ -32,7 +32,11 @@ When the human is ready, feature projects from the **same approved catalogue** a
 Obsolete names from the 2025 draft (Divot, LightingAI, PayoutAudit) are **not** catalogue entries — do not resurrect them unless the human adds new approvals.
 
 ## Timing and scope
-KIV only. The human does not have the showcase content ready yet and explicitly requested that it not be included now. Keep the current For Clients prototype unchanged. Do not implement, publish placeholders, or invent project descriptions, results, testimonials, or claims. Resume only once the human supplies or approves the content.
+KIV only — **For Clients (`/for-clients`) showcase only**.
+
+Do **not** duplicate or re-ship the homepage “Built with RepoOS” grid (#1311, #1315, #1316). Navigation already sends For Clients visitors to `/#built-with-repoos` for the full six-project catalogue until a dedicated For Clients section exists.
+
+The human has not approved For Clients–specific copy (layout, which projects to highlight, client-facing framing, testimonials, or publish timing). Do not implement, publish placeholders, or invent descriptions, results, or claims. Resume only once the human supplies or approves content for **this page**.
 
 ## Later acceptance criteria
 - Add a project showcase to the For Clients page using approved content.
@@ -51,3 +55,4 @@ _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; th
 - 2026-10-19T10:17:15Z · created · njachowski@gmail.com
 - 2026-12-10T16:25:24Z · questions, body: Intent (added 2, removed 1)
 - 2026-12-10T16:26:02Z · body: Candidate projects (added 8, removed 5)
+- 2026-12-10T16:26:09Z · body: Timing and scope (added 3, removed 1)
