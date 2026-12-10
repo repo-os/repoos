@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 id: "1329"
 title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
 type: feature
@@ -81,3 +83,4 @@ The human-applied wrapper part (deploying the starter-file writer on bee's `~/bi
 - 2026-12-10T18:31:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T18:34:18Z · message_queued at 2026-12-10T18:34:18.499Z
 - 2026-12-10T18:34:21Z · message_delivered: 1 message(s)
+
