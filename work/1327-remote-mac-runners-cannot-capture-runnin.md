@@ -62,3 +62,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:43:10Z · status review→active
 - 2026-12-10T08:00:05Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
 - 2026-12-10T08:05:22Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T08:05:22Z · note: handoff requested (cli)
