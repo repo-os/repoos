@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: f3624aa0cde155cb8bb139f79b92016d1f9a2789
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
@@ -13,7 +11,9 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T10:38:59Z"
+updated_at: "2026-12-10T11:00:10Z"
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: f3624aa0cde155cb8bb139f79b92016d1f9a2789
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
@@ -162,4 +162,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T10:19:27Z · note: handoff requested (ui-review)
 - 2026-12-10T10:38:58Z · message_queued at 2026-12-10T10:38:58.266Z
 - 2026-12-10T10:38:59Z · handoff failed · ui-review handoff failed at check · remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate
-
+- 2026-12-10T11:00:10Z · handoff_deferred: 1 queued message(s) must be read before review
