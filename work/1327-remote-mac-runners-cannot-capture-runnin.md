@@ -2,7 +2,7 @@
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
-status: review
+status: active
 priority: p1
 area: general
 assigned_to: ai
@@ -10,6 +10,8 @@ created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
 updated_at: "2026-12-10T07:43:10Z"
+review_rounds: 1
+routing_switches: 1
 review_passes: 1
 handoff_signal_retry_count: 2
 ---
@@ -56,3 +58,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:42:24Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-10T07:43:09Z · note: review pass 1: needs some work
 - 2026-12-10T07:43:10Z · message_delivered: 1 message(s)
+- 2026-12-10T07:43:10Z · status review→active
