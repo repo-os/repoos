@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
+last_handoff_failure_sha: 8c67593b0a3621f618c4e3646fc905539106261f
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -403,3 +405,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T09:44:09Z · body
 - 2026-12-10T09:59:02Z · message_queued at 2026-12-10T09:59:02.273Z
 - 2026-12-10T09:59:05Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
+
