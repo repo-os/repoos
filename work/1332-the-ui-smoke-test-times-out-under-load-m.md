@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-10T17:02:56Z"
+review_passes: 1
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
@@ -11,7 +13,6 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T17:02:55Z"
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
@@ -118,3 +119,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T17:01:37Z · message_queued at 2026-12-10T17:01:37.605Z
 - 2026-12-10T17:01:38Z · note: shots: skipped — visible change, no screenshots — the diff (9 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T17:02:55Z · note: review pass 1: needs some work
+
