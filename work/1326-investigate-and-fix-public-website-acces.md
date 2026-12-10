@@ -285,3 +285,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T01:10:37Z · note: handoff requested (cli)
 - 2026-12-10T01:12:33Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T01:36:04Z · message_queued at 2026-12-10T01:36:04.086Z
+- 2026-12-10T01:36:04Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on thinkpad — fix it in the feature branch and re-run the gate
