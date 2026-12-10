@@ -2,7 +2,7 @@
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: review
+status: active
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T21:41:56Z"
+updated_at: "2026-12-10T21:41:57Z"
 last_close_out_gate_ms: 565779
 last_close_out_gate_at: "2026-12-10T20:05:14.930Z"
 review_passes: 5
