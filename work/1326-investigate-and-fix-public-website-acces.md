@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T10:03:58Z"
+updated_at: "2026-12-10T10:07:02Z"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 8c67593b0a3621f618c4e3646fc905539106261f
 last_check_failure: "repoos check at 2026-12-10T08:54:21.366Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
@@ -411,3 +411,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T10:02:26Z · message_delivered: 1 message(s)
 - 2026-12-10T10:03:58Z · message_queued at 2026-12-10T10:03:58.181Z
 - 2026-12-10T10:03:58Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T10:07:02Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
