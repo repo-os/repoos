@@ -1,0 +1,30 @@
+---
+id: "1329"
+title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
+type: feature
+status: inbox
+priority: p3
+area: infra
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T01:15:19Z"
+updated_at: "2026-12-10T01:15:19Z"
+---
+## Problem
+#1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
+
+## Desired UX
+The `emu` wrapper records its starter (pid + start token + project) when it starts the emulator; RepoOS treats the emulator as orphaned when that starter is dead and no marked check is running, and stops it (or reports it clearly) instead of blocking the host.
+
+## Acceptance criteria
+- [ ] Wrapper change documented in user-docs/shared-android-host.md and the reference script on bee (human-applied; agents must not edit ~/bin/emu on bee)
+- [ ] RepoOS reclaim/report rule with tests: dead starter => orphaned; live starter => untouched
+- [ ] Does not change pressureGuard thresholds
+
+## Notes for AI
+Depends on #1324 landing. See docs/shared-android-accounting.md.
+
+## Activity
+
+- 2026-12-10T01:15:19Z · created · t@t
