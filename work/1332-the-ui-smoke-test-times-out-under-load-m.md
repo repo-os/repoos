@@ -1,0 +1,31 @@
+---
+id: "1332"
+title: "The UI smoke test times out under load: make waits event-based"
+type: bug
+status: inbox
+priority: p2
+area: [core, web]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T02:11:58Z"
+updated_at: "2026-12-10T02:11:58Z"
+---
+## Problem
+`scripts/ui-smoke.mjs` failed with "waitForFunction: Timeout 30000ms exceeded" while the machine ran several checks at once (seen 2026-12-10 on a #1324 scoped check). A smoke test that depends on how busy the machine is makes close-outs flaky.
+
+## Desired UX
+The smoke test waits for a concrete readiness signal (a rendered element or a ready event) and tolerates a loaded machine without a blind 30 s ceiling.
+
+## Acceptance criteria
+- [ ] Identify which `waitForFunction` timed out and why (log it in the report)
+- [ ] Replace the wait with an explicit readiness condition; on timeout the error names what was missing and prints the page console errors
+- [ ] Passes 10 times in a row while another repoos check runs
+- [ ] No change to the page under test unless a readiness hook is needed (then keep it tiny)
+
+## Notes for AI
+Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrome profile). src/commands/ui-smoke.ts and scripts/ui-smoke.mjs.
+
+## Activity
+
+- 2026-12-10T02:11:58Z · created · t@t
