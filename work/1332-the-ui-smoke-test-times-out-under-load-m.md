@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T17:59:05Z"
+updated_at: "2026-12-10T18:01:49Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -128,3 +128,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T17:31:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T17:59:05Z · handoff failed · remote validation failed: test failure: gate exit 1 on thinkpad — fix it in the feature branch and re-run the gate
 - 2026-12-10T17:59:05Z · message_queued at 2026-12-10T17:59:05.691Z
+- 2026-12-10T18:01:49Z · CTO nudge: held — an undelivered message is already queued
