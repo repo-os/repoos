@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T07:07:56Z"
+updated_at: "2026-12-10T07:15:27Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-10T06:40:59.324Z: repoos check failed: ui-smoke — timed out — timed out after 300s"
 handoff_signal_retry_count: 2
@@ -103,3 +103,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:48:35Z · message_delivered: 1 message(s)
 - 2026-12-10T06:53:59Z · body
 - 2026-12-10T07:07:56Z · body
+- 2026-12-10T07:15:27Z · body
