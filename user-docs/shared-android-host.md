@@ -11,8 +11,9 @@ also be adopted by the future native RepoOS Hub mobile testing work (#0300).
 
 The following Linux/Bash setup is a **proposed** wrapper shape, not a verbatim
 copy of what is deployed on bee today (`~/bin/emu` on bee matches the commands
-below but does not write `/tmp/emu.starter.json`). It needs `flock`, an Android
-SDK and an existing AVD. Save it as `~/bin/emu`, make it executable, and adjust
+below but does not write `/tmp/emu.starter.json`). It needs `flock`, `python3`
+(for JSON quoting in the starter file), an Android SDK and an existing AVD.
+Save it as `~/bin/emu`, make it executable, and adjust
 `AVD`, `ADB` and `EMU` for your host. Port 5590 must be available. A concurrent
 start can return “another start is in progress”; wait for the first start to
 finish before using the device. `status` reports ADB registration, not boot

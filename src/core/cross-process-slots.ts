@@ -297,12 +297,10 @@ export function sharedAndroidRunning(
     encoding: "utf8",
     timeout: 2_000,
   });
-  return sharedAndroidCountsTowardBudget(
-    result.status === 0,
-    result.stdout ?? "",
-    wrapper,
-    { ...opts, reclaimOrphan: opts?.reclaimOrphan ?? Boolean(opts?.lockRoot) },
-  );
+  return sharedAndroidCountsTowardBudget(result.status === 0, result.stdout ?? "", wrapper, {
+    ...opts,
+    reclaimOrphan: opts?.reclaimOrphan ?? Boolean(opts?.lockRoot),
+  });
 }
 
 const SHARED_ANDROID_STATS_PROBE_TTL_MS = 5_000;

@@ -226,9 +226,9 @@ esac
       starterPath,
       JSON.stringify({ pid: 2_147_483_647, startToken: "gone", project: "demo" }),
     );
-    expect(
-      sharedAndroidRunning(wrapper, { starterPath, lockRoot, reclaimOrphan: true }),
-    ).toBe(false);
+    expect(sharedAndroidRunning(wrapper, { starterPath, lockRoot, reclaimOrphan: true })).toBe(
+      false,
+    );
     expect(existsSync(stopFlag)).toBe(true);
     expect(existsSync(starterPath)).toBe(false);
   });
@@ -264,9 +264,9 @@ esac
       androidCheck: true,
       androidRunning: () => true,
     });
-    expect(
-      sharedAndroidRunning(wrapper, { starterPath, lockRoot, reclaimOrphan: true }),
-    ).toBe(true);
+    expect(sharedAndroidRunning(wrapper, { starterPath, lockRoot, reclaimOrphan: true })).toBe(
+      true,
+    );
     expect(existsSync(stopFlag)).toBe(false);
     release();
   });
