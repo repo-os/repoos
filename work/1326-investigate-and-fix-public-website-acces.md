@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: active
+status: review
 priority: p1
 area: landing
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T01:39:16Z"
+updated_at: "2026-12-10T01:39:17Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on thinkpad — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: dd8292576e1c980b880dc5f63ffbed53383998c9
 last_check_failure: "repoos check at 2026-12-10T00:47:05.111Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -288,3 +288,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T01:36:04Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on thinkpad — fix it in the feature branch and re-run the gate
 - 2026-12-10T01:37:32Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T01:39:16Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T01:39:17Z · status active→review
