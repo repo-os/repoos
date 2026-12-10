@@ -46,3 +46,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T09:55:46Z · message_queued at 2026-12-10T09:55:46.732Z
 - 2026-12-10T09:59:27Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T10:04:33Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T10:04:34Z · note: handoff requested (cli)
