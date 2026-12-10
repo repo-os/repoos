@@ -2,7 +2,7 @@
 id: "1330"
 title: "Scoped check misses tests that read component source (found by #1319)"
 type: bug
-status: review
+status: active
 priority: p1
 area: [core, cli]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T03:13:47Z"
+updated_at: "2026-12-10T03:13:49Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
