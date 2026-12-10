@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T00:55:41Z"
+updated_at: "2026-12-10T00:55:42Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-09T23:17:34.146Z: repoos check failed: user-docs-build — Error: ENOENT: no such file or directory, open '/Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-runner-one-shared-auto-d/user-docs/.vitepress/dist/agent-skill.md'"
@@ -208,3 +208,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T00:55:39Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T00:55:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Review fixes are in place. Writing the engineering report and running the scoped check. · stderr: (empty)
 - 2026-12-10T00:55:41Z · status active→review
+- 2026-12-10T00:55:42Z · message_delivered: 1 message(s)
