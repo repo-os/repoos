@@ -77,3 +77,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T13:40:08Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T13:44:30Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T13:45:41Z · queued message undelivered for 6m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T13:45:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 0) · last assistant: Retrying verification after the ui-smoke timeout and completing handoff. · stderr: (empty)
