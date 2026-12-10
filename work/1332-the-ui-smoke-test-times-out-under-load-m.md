@@ -2,16 +2,16 @@
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
-status: ready
+status: active
 priority: p2
 area: [core, web]
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T02:21:09Z"
+updated_at: "2026-12-10T02:21:18Z"
 ---
 ## Problem
 `scripts/ui-smoke.mjs` failed with "waitForFunction: Timeout 30000ms exceeded" while the machine ran several checks at once (seen 2026-12-10 on a #1324 scoped check). A smoke test that depends on how busy the machine is makes close-outs flaky.
@@ -33,3 +33,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T02:11:58Z · created · t@t
 - 2026-12-10T02:20:55Z · cli_override, model_override
 - 2026-12-10T02:21:09Z · status inbox→ready
+- 2026-12-10T02:21:18Z · status ready→active, branch
