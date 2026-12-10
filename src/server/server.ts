@@ -82,6 +82,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import {
   closeGitWorker,
+  GitWorkerTimeoutError,
   gitWorkerInFlight,
   getGitWorker,
   sweepAndWarnAsync,
@@ -1162,6 +1163,7 @@ export function isBenignEpipe(err: unknown): boolean {
 export function isRecoverableUnhandledRejection(err: unknown): boolean {
   const e = err as NodeJS.ErrnoException | null | undefined;
   if (!e) return false;
+  if (err instanceof GitWorkerTimeoutError) return true;
   if (e.code === "EPERM" || e.code === "ESRCH") return true;
   return new Set([
     "ECONNRESET",
@@ -1205,7 +1207,11 @@ export function registerFatalHandlersOnce(): void {
     ) {
       // Child stdin churn, transient network errors and process cleanup races
       // are visible operational errors, not control-plane crash conditions.
-      activeLogger?.system("error", message, record);
+      activeLogger?.system(
+        err instanceof GitWorkerTimeoutError ? "warn" : "error",
+        message,
+        record,
+      );
       return;
     }
     activeLogger?.system("fatal", message, record);

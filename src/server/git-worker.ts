@@ -15,6 +15,7 @@ import type {
 import type { GcMode, GcReport } from "../core/worktree-gc.js";
 import { onGitMutation } from "../core/git-activity.js";
 import type { PressureSnapshot } from "../core/pressure-guard.js";
+import { createLogger } from "../core/logger.js";
 import { CommitGraphMaintenance } from "../core/git-maintenance.js";
 import type { ContextPackGitFacts } from "../core/context-pack.js";
 
@@ -54,6 +55,10 @@ export interface GitWorkerResourceSnapshot {
   availableMemBytes: number;
   pressure: PressureSnapshot;
   heavyJobs: { running: number; queued: number };
+}
+
+export class GitWorkerTimeoutError extends Error {
+  override name = "GitWorkerTimeoutError";
 }
 
 interface QueueJob {
@@ -610,7 +615,10 @@ export class GitWorker {
 
   private timeout(job: QueueJob): void {
     if (this.active?.id === job.id) {
-      const error = new Error(`git worker ${job.kind} timed out after ${job.timeoutMs}ms`);
+      const error = new GitWorkerTimeoutError(
+        `git worker ${job.kind} timed out after ${job.timeoutMs}ms`,
+      );
+      createLogger(this.root).system("warn", error.message, { lane: this.lane });
       this.active = null;
       job.reject(error);
       this.killChild();
@@ -620,11 +628,11 @@ export class GitWorker {
     const index = this.queue.indexOf(job);
     if (index !== -1) {
       this.queue.splice(index, 1);
-      job.reject(
-        new Error(
-          `git worker ${job.kind} waited ${this.queueWaitMs}ms in the queue without starting`,
-        ),
+      const error = new GitWorkerTimeoutError(
+        `git worker ${job.kind} waited ${this.queueWaitMs}ms in the queue without starting`,
       );
+      createLogger(this.root).system("warn", error.message, { lane: this.lane });
+      job.reject(error);
     }
   }
 
