@@ -16,9 +16,12 @@ import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  clickWhenReady,
   combineHarnessErrors,
   teardownUiHarness,
+  waitForReady,
   type HarnessCloser,
+  type SmokePage,
 } from "../../commands/ui-harness.js";
 
 vi.mock("../../commands/ui-harness.js", async (importOriginal) => {
@@ -93,6 +96,101 @@ function throwingCloser(label: string): HarnessCloser & { called: number } {
   };
   return closer;
 }
+
+describe("waitForReady (#1332)", () => {
+  it("passes timeout as the third waitForFunction argument", async () => {
+    const waitForFunction = vi.fn().mockResolvedValue(undefined);
+    const page = { waitForFunction } as unknown as SmokePage;
+    await waitForReady(page, "test widget", () => true, 1234);
+    expect(waitForFunction).toHaveBeenCalledWith(expect.any(Function), undefined, {
+      timeout: 1234,
+      polling: 100,
+    });
+  });
+
+  it("names the missing condition and page errors on timeout", async () => {
+    const page = {
+      waitForFunction: vi
+        .fn()
+        .mockRejectedValue(new Error("waitForFunction: Timeout 100ms exceeded.")),
+      evaluate: vi.fn().mockResolvedValue({
+        href: "http://127.0.0.1/work",
+        boardSettled: null,
+        boardError: null,
+        loadError: null,
+        taskCards: 0,
+        loadingShell: true,
+      }),
+    } as unknown as SmokePage;
+    await expect(
+      waitForReady(
+        page,
+        "the board pane",
+        () => false,
+        100,
+        () => ["oops"],
+      ),
+    ).rejects.toThrow(/Timed out after 100ms waiting for the board pane/);
+    await expect(
+      waitForReady(
+        page,
+        "the board pane",
+        () => false,
+        100,
+        () => ["oops"],
+      ),
+    ).rejects.toThrow(/page console errors:\n\s+- oops/);
+    await expect(
+      waitForReady(
+        page,
+        "the board pane",
+        () => false,
+        100,
+        () => ["oops"],
+      ),
+    ).rejects.toThrow(/page state:.*loadingShell":true/);
+  });
+
+  it("reads page errors at timeout, not at call time", async () => {
+    // A long wait must report errors that arrived during it, not the snapshot
+    // taken before it (review round 1 on #1332).
+    const errors: string[] = [];
+    let rejectWait!: (err: Error) => void;
+    const pending = new Promise<void>((_, reject) => {
+      rejectWait = reject;
+    });
+    const page = {
+      waitForFunction: vi.fn().mockImplementation(() => pending),
+      evaluate: vi.fn().mockResolvedValue({ taskCards: 0 }),
+    } as unknown as SmokePage;
+    const waiting = waitForReady(
+      page,
+      "the board pane",
+      () => false,
+      100,
+      () => errors,
+    );
+    errors.push("emitted during the wait");
+    rejectWait(new Error("waitForFunction: Timeout 100ms exceeded."));
+    await expect(waiting).rejects.toThrow(/page console errors:\n\s+- emitted during the wait/);
+  });
+
+  it("clickWhenReady reads page errors at timeout, not at call time", async () => {
+    const errors: string[] = [];
+    let rejectClick!: (err: Error) => void;
+    const pending = new Promise<void>((_, reject) => {
+      rejectClick = reject;
+    });
+    const page = {
+      click: vi.fn().mockImplementation(() => pending),
+      evaluate: vi.fn().mockResolvedValue({ taskCards: 0 }),
+    } as unknown as SmokePage;
+    const clicking = clickWhenReady(page, "the board pane", ".board", () => errors, 100);
+    errors.push("emitted during the wait");
+    rejectClick(new Error("locator.click: Timeout 100ms exceeded."));
+    await expect(clicking).rejects.toThrow(/page console errors:\n\s+- emitted during the wait/);
+  });
+});
 
 describe("UI harness teardown (#0859 E1)", () => {
   it("closes the server and removes the fixture when context.close() throws", async () => {

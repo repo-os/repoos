@@ -2,14 +2,17 @@
 id: "1340"
 title: "Codex 0.175 engineer turns fail under RepoOS: code-mode host BrokenPipe on every command"
 type: bug
-status: inbox
+status: active
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/codex-0-175-engineer-turns-fail-under-re
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-10T15:35:15Z"
-updated_at: "2026-12-10T16:14:13Z"
+updated_at: "2026-12-10T20:26:50Z"
+handoff_signal_retry_count: 1
 ---
 ## Problem
 
@@ -26,11 +29,10 @@ The same binary works outside RepoOS: plain `codex exec`, with RepoOS's flags (`
 Workaround applied on mini: `[features] code_mode_host = false` in `~/.codex/config.toml`.
 
 ## Acceptance criteria
-
-- [ ] Reproduce: codex 0.175 under a RepoOS engineer turn fails with the error above.
-- [ ] Find which spawn difference breaks it, and fix the spawn (or pass `-c features.code_mode_host=false` with a comment and a test), so codex 0.175+ runs tools under RepoOS without the user editing their codex config.
+- [ ] `repoos doctor` warns when the codex code-mode host on PATH does not match the codex binary, or two codex installs are on PATH.
 - [ ] The codex compatibility probe runs at least one real shell tool call, so it catches this class of failure.
-- [ ] Record 0.175 in `src/core/agent-compatibility.json` only once it actually works.
+- [ ] 0.175 is not recorded in `src/core/agent-compatibility.json` until verified live (split to #1343).
+
 
 ## Notes for AI
 Codex args are built in src/server/agents.ts (CODEX_ENGINEERING_ARGS ~line 3492) and the contract probe in src/core/agent-contract.ts (~line 1336). Compare the env and stdin RepoOS gives the child with a plain shell run; the stderr line 'Reading additional input from stdin...' appears in both. Repro host: ssh mini (user nick), project ~/code/squire; remove the code_mode_host workaround from ~/.codex/config.toml only on a scratch copy of CODEX_HOME, never the live one.
@@ -46,3 +48,18 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T15:35:30Z · needs_input
 - 2026-12-10T16:14:12Z · body: Root cause (found 2026-12-11) (added)
 - 2026-12-10T16:14:13Z · priority
+- 2026-12-10T19:54:25Z · status inbox→ready
+- 2026-12-10T19:54:27Z · cli_override, model_override
+- 2026-12-10T19:54:29Z · status ready→active, branch
+- 2026-12-10T20:10:54Z · body
+- 2026-12-10T20:15:56Z · note: Live Codex 0.175 reproduction and certification were not performed in this session; this environment has Codex 0.160. Please split the remaining host-dependent verification into a held human task before treating 0.175 as certified.
+- 2026-12-10T20:15:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Implemented the Codex PATH warning and a compatibility probe that requires a successful shell command event. The scoped `repoos check` passed, including remote tests, local guards, and UI smoke. Codex 0.175 reproduction and certification r… · stderr: Reading additional input from stdin...
+- 2026-12-10T20:21:32Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The worktree is clean and the scoped check passed in the previous turn. The engineering report draft is present. The task is **not fully complete**: live Codex 0.175 reproduction and certification remain unverified, and this environment ha… · stderr: (empty)
+- 2026-12-10T20:24:15Z · body: Acceptance criteria (added 2, removed 3)
+- 2026-12-10T20:24:16Z · message_queued at 2026-12-10T20:24:16.214Z
+- 2026-12-10T20:24:24Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-10T20:24:24Z · message_queued at 2026-12-10T20:24:24.677Z
+- 2026-12-10T20:24:25Z · ↻ resuming engineer to read queued message
+- 2026-12-10T20:24:25Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The worktree is clean and the scoped check passed in the previous turn. The engineering report draft is present. The task is **not fully complete**: live Codex 0.175 reproduction and certification remain unverified, and this environment ha… · stderr: (empty)
+- 2026-12-10T20:24:26Z · message_delivered: 2 message(s)
+- 2026-12-10T20:26:50Z · CTO nudge: held — handoff gate is running

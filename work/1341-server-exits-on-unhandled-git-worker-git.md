@@ -1,15 +1,19 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T20:36:42.106Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 id: "1341"
 title: Server exits on unhandled 'git worker git-command timed out after 9000ms' rejection
 type: bug
-status: inbox
+status: active
 priority: p1
 area: core
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/server-exits-on-unhandled-git-worker-git
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-10T16:33:01Z"
-updated_at: "2026-12-10T16:33:01Z"
+updated_at: "2026-12-10T20:36:41Z"
 ---
 ## Problem
 
@@ -32,3 +36,11 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 ## Activity
 
 - 2026-12-10T16:33:01Z · created · t@t
+- 2026-12-10T19:54:07Z · status inbox→ready
+- 2026-12-10T19:54:09Z · cli_override, model_override
+- 2026-12-10T19:54:11Z · status ready→active, branch
+- 2026-12-10T20:28:11Z · body
+- 2026-12-10T20:34:58Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T20:36:39Z · message_queued at 2026-12-10T20:36:39.343Z
+- 2026-12-10T20:36:41Z · message_delivered: 1 message(s)
+
