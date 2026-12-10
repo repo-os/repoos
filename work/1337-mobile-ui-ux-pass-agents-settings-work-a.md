@@ -181,3 +181,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T14:50:38Z · status active→review
 - 2026-12-10T14:53:21Z · message_queued at 2026-12-10T14:53:21.944Z
 - 2026-12-10T14:53:22Z · note: shots: failed — browser capture cancelled
+- 2026-12-10T14:53:22Z · note: review pass 3: good to go
