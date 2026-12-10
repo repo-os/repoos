@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T14:00:11Z"
+updated_at: "2026-12-10T14:15:09Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-10T12:40:53.067Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 review_rounds: 2
