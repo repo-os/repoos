@@ -396,6 +396,18 @@ kind = "tests"
 alwaysRun = ["**/critical.test.ts"]
 ```
 
+**How scoped selection works, and its limits.** The scoped set is the union of
+(1) tests Vitest's `--changed` finds through the import graph, (2) the
+always-run suites, and (3) tests that *read* a changed file: any test file whose
+text mentions a changed file's basename (for example `IntegrationStatusBar.vue`).
+This catches source-reading tests such as ones that regex-match a component's
+CSS, which the import graph cannot see. For generic basenames (`index`, `types`,
+`style`, `utils`, `config`, `main`, `app`, or stems under four characters) the
+test must mention `parentdir/basename`. Changed tests, `work/`, `docs/` and
+`user-docs/` files never trigger this. It is a cheap text match, so a test that
+builds the path dynamically or reads a file it never names is still missed;
+the full suite at release catches those.
+
 If the merge base, git diff, or changed-test discovery cannot be computed, the
 test wrapper prints a warning and runs the full suite. A failing scoped gate
 also retries once with the full suite. `closeOut.gate = "full"` and matching

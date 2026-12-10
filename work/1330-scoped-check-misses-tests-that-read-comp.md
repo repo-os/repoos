@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 3057691
-last_close_out_gate_at: "2026-12-10T06:30:03.328Z"
 id: "1330"
 title: "Scoped check misses tests that read component source (found by #1319)"
 type: bug
-status: review
+status: done
 priority: p1
 area: [core, cli]
+merged_commit: 9dc7361ba09cb8bb63d29e3b8afba09d9405fe2a
 assigned_to: ai
 created_by: t@t
 branch: feat/scoped-check-misses-tests-that-read-comp
@@ -14,6 +13,8 @@ cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
 updated_at: "2026-12-10T06:30:03Z"
+last_close_out_gate_ms: 3057691
+last_close_out_gate_at: "2026-12-10T06:30:03.328Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T05:03:00.316Z: repoos check failed: tests — ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯"
 handoff_signal_retry_count: 2

@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import * as path from "node:path";
 
 // Small, explicit safety net. Paths are relative to the Vitest project root.
@@ -33,13 +34,60 @@ function matches(file, glob) {
   return parts.some((_, index) => new RegExp(`^${regex}$`).test(parts.slice(index).join("/")));
 }
 
+// Basenames too common to identify a file on their own; a test must mention
+// `parentdir/basename` for these to count as reading the changed file.
+const GENERIC_BASENAMES = new Set(["index", "types", "style", "utils", "config", "main", "app"]);
+const SKIP_PREFIXES = ["work/", "docs/", "user-docs/", "inputs/", "stories/", ".repoos/"];
+const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
+
+/**
+ * Needles a source-reading test would contain for one changed file: the
+ * basename with extension (`IntegrationStatusBar.vue`), or `dir/basename` when
+ * the basename is generic. Cheap by design: a text match, not a dependency graph.
+ */
+export function sourceNeedles(changedPath) {
+  const normalized = changedPath.replaceAll("\\", "/");
+  if (SKIP_PREFIXES.some((p) => normalized.startsWith(p)) || TEST_FILE.test(normalized)) return [];
+  const parts = normalized.split("/");
+  const base = parts[parts.length - 1];
+  if (!base) return [];
+  const stem = base.replace(/\.[^.]+$/, "");
+  if (GENERIC_BASENAMES.has(stem) || stem.length < 4)
+    return parts.length > 1 ? [`${parts[parts.length - 2]}/${base}`] : [base];
+  return [base];
+}
+
+/** Tests whose text mentions a changed file (readFileSync of its path, or its name). */
+export function testsReadingChangedFiles(allTests, changedFiles, readFile = readFileSync) {
+  const needles = [...new Set(changedFiles.flatMap(sourceNeedles))];
+  if (needles.length === 0) return [];
+  return allTests.filter((file) => {
+    let text;
+    try {
+      text = readFile(file, "utf8");
+    } catch {
+      return false;
+    }
+    return needles.some((n) => text.includes(n));
+  });
+}
+
 /** Resolve the UNION before running: --changed plus positional filters is an intersection. */
-export function selectTestFiles({ ref, alwaysRun = DEFAULT_ALWAYS_RUN, list, git }) {
+export function selectTestFiles({
+  ref,
+  alwaysRun = DEFAULT_ALWAYS_RUN,
+  list,
+  git,
+  readFile = readFileSync,
+}) {
   try {
     const base = git(["merge-base", "HEAD", ref]);
     if (!base) throw new Error("no merge base");
     // Vitest can hide git errors as an empty selection; explicitly verify git first.
-    git(["diff", "--name-only", base, "--"]);
+    const changedFiles = (git(["diff", "--name-only", base, "--"]) ?? "")
+      .split("\n")
+      .map((f) => f.trim())
+      .filter(Boolean);
     const changed = list(base);
     const all = list();
     if (
@@ -49,7 +97,13 @@ export function selectTestFiles({ ref, alwaysRun = DEFAULT_ALWAYS_RUN, list, git
     )
       throw new Error("invalid test list");
     return {
-      files: [...new Set([...changed, ...all.filter((f) => alwaysRun.some((g) => matches(f, g)))])],
+      files: [
+        ...new Set([
+          ...changed,
+          ...all.filter((f) => alwaysRun.some((g) => matches(f, g))),
+          ...testsReadingChangedFiles(all, changedFiles, readFile),
+        ]),
+      ],
       base,
     };
   } catch (error) {

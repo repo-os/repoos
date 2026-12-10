@@ -38,6 +38,40 @@ const options = {
   list: (ref) => (ref ? [all[0]] : all),
 };
 
+describe("tests that read changed source files", () => {
+  const tests = [
+    "/repo/tests/touch.test.ts",
+    "/repo/tests/other.test.ts",
+    "/repo/tests/types.test.ts",
+  ];
+  const texts = {
+    [tests[0]]: 'readFileSync("components/IntegrationStatusBar.vue")',
+    [tests[1]]: "nothing relevant",
+    [tests[2]]: "mentions types.ts but not in core",
+  };
+  const run = (diff) =>
+    selectTestFiles({
+      ref: "main",
+      alwaysRun: ["**/always.test.ts"],
+      git: (args) => (args[0] === "merge-base" ? "base" : args[0] === "diff" ? diff : ""),
+      list: (ref) => (ref ? [] : tests),
+      readFile: (f) => texts[f],
+    }).files;
+
+  it("selects a test that mentions a changed component by name", () => {
+    expect(run("src/ui-app/src/components/IntegrationStatusBar.vue\n")).toEqual([tests[0]]);
+  });
+  it("needs dir/basename for generic basenames, and ignores tests and docs", () => {
+    expect(run("src/core/types.ts")).toEqual([]);
+    expect(
+      run("src/ui-app/tests/touch.test.ts\nwork/1-x.md\ndocs/IntegrationStatusBar.vue"),
+    ).toEqual([]);
+  });
+  it("keeps always-run suites unchanged", () => {
+    expect(DEFAULT_ALWAYS_RUN).toContain("**/handoff.test.ts");
+  });
+});
+
 describe("changed tests plus safety suites", () => {
   it("selects and runs the union once, skipping an unrelated suite", () => {
     const selection = selectTestFiles(options);

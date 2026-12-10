@@ -1,0 +1,12 @@
+{
+  "taskId": "1330",
+  "round": 1,
+  "at": "2026-12-10T05:25:36.428Z",
+  "agent": "claude code",
+  "model": "sonnet",
+  "branch": "feat/scoped-check-misses-tests-that-read-comp",
+  "baseSha": "9e436aab0d87009010dc7b02682f2d0ee369dcea",
+  "sourceSha": "c28e5769af0fc28821437090020cc162a9e4734b",
+  "wordCount": 157,
+  "markdown": "## TL;DR\nScoped test selection now also picks tests whose text mentions a changed file, so source-reading tests (like the CSS regex test for IntegrationStatusBar.vue) run under `--changed`.\n\n## Work and rationale\n`scripts/select-test-files.mjs` computed the union of Vitest `--changed` (import graph) and always-run suites. I added a third set: for each changed path from `git diff --name-only <base>`, build needles (the basename with extension, or `parentdir/basename` for generic names like types/index/style), and select every test file whose content includes a needle. Changed tests and work/docs/user-docs paths are excluded. The file reader is injectable so tests need no filesystem.\n\n## Approaches tried\nParsing `readFileSync` calls was rejected as brittle; a plain text match on the basename is cheap and covers regex-over-source tests.\n\n## Challenges and blockers\nGeneric basenames would match too many tests, hence the dir/basename rule.\n\n## Key learnings\nAlways-run suites are unchanged. Limits (dynamic paths) are documented in user-docs/check.md.\n\n## Generated change summary\n\nBase tree: `9e436aab0d87009010dc7b02682f2d0ee369dcea`\nSource tree: `7572173559d0dc4957ac3fcc81ccf074e6f98293`\n\n- M scripts/select-test-files.mjs: +57 / −3\n- M src/ui-app/tests/changed-test-safety.test.ts: +34 / −0\n- M user-docs/check.md: +12 / −0"
+}
