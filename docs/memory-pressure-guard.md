@@ -90,8 +90,9 @@ testing (#0300, not started) can adopt it later.
 The host-wide heavy-slot pool counts the shared emulator once when `~/bin/emu
 status` reports an ADB emulator serial. Allocation is serialized across
 projects, and dead check holders are reclaimed as before. A check plan that
-has a device step gets `REPOOS_SHARED_ANDROID_CHECK=1` set automatically by
-`repoos check` (set it by hand only for ad-hoc commands); at a one-slot limit
+selects a step declaring `sharedAndroidCheck = true` gets
+`REPOOS_SHARED_ANDROID_CHECK=1` set by `repoos check` (set it by hand only for
+ad-hoc commands); at a one-slot limit
 it can run alongside the emulator, one check at a time. The emulator is still
 visible in the running count. See [shared emulator accounting](shared-android-accounting.md)
 for lifecycle and discovery limits. Pressure verdicts and thresholds are unchanged.
