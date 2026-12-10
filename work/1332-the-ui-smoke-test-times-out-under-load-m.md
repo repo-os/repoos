@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T14:34:54Z"
+updated_at: "2026-12-10T14:35:11Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -81,3 +81,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T14:33:22Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Prior check was interrupted mid-run. Re-running verification to completion. · stderr: (empty)
 - 2026-12-10T14:33:23Z · message_delivered: 1 message(s)
 - 2026-12-10T14:34:54Z · orphaned run process stopped · pid 1698 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 5m
+- 2026-12-10T14:35:11Z · CTO nudge: held — handoff gate is running
