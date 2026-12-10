@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on bee — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: 803716c9d22aa572aa31cb7dfa694ec5d6f77040
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
@@ -16,7 +14,9 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T03:55:25Z"
+updated_at: "2026-12-10T04:19:51Z"
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: 803716c9d22aa572aa31cb7dfa694ec5d6f77040
 review_passes: 5
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -212,4 +212,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T03:34:18Z · note: handoff requested (cli)
 - 2026-12-10T03:55:22Z · message_queued at 2026-12-10T03:55:22.744Z
 - 2026-12-10T03:55:25Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on bee — fix it in the feature branch and re-run the gate
-
+- 2026-12-10T04:19:51Z · CTO nudge: held — an undelivered message is already queued
