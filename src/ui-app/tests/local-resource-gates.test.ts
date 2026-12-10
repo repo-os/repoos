@@ -413,7 +413,7 @@ describe("cross-process local check slots", () => {
         slots: localChecksMaxConcurrent(cfg(root)),
         lockRoot,
         waitTimeoutMs: 30_000,
-        pollMs: 10,
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);
@@ -439,7 +439,7 @@ describe("cross-process local check slots", () => {
         lockRoot,
         waitTimeoutMs: 20_000,
         meta: { kind: "local-check" },
-        pollMs: 10,
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);
@@ -493,7 +493,7 @@ describe("playwright cross-process slots", () => {
         slots: limit,
         lockRoot,
         waitTimeoutMs: 30_000,
-        pollMs: 10,
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);
@@ -527,7 +527,7 @@ describe("localFallback serialize", () => {
         slots: 1,
         lockRoot,
         waitTimeoutMs: 30_000,
-        pollMs: 10,
+        pollMs: 50,
       });
       running++;
       peak = Math.max(peak, running);
