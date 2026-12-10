@@ -3,13 +3,16 @@ id: "1338"
 title: Review task card shows stale/contradictory state until the page is refreshed (reviewing vs stale evidence)
 type: bug
 status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Problem, Desired UX, Acceptance criteria"
 priority: p1
 area: web
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T04:07:32Z"
-updated_at: "2026-12-10T04:07:37Z"
+updated_at: "2026-12-10T04:07:45Z"
 ---
 Nick reports a recurring bug (seen on #1322, and on many other RepoOS projects, not just this one): a task card in Review keeps showing old state until the page is manually refreshed.
 
@@ -33,3 +36,4 @@ Start by finding which task fields the card renders (review state, handoff/check
 
 - 2026-12-10T04:07:32Z · created · t@t
 - 2026-12-10T04:07:37Z · screenshots
+- 2026-12-10T04:07:45Z · needs_input
