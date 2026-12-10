@@ -8,8 +8,10 @@ area: core
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-10T15:35:15Z"
-updated_at: "2026-12-10T19:54:25Z"
+updated_at: "2026-12-10T19:54:27Z"
 ---
 ## Problem
 
@@ -47,3 +49,4 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T16:14:12Z · body: Root cause (found 2026-12-11) (added)
 - 2026-12-10T16:14:13Z · priority
 - 2026-12-10T19:54:25Z · status inbox→ready
+- 2026-12-10T19:54:27Z · cli_override, model_override
