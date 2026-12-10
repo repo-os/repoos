@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-10T07:13:20Z"
-review_passes: 4
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — `index.md` joins inline text across element boundaries (\"Built withRepoOS\"), and its tests lock that defect in."
@@ -18,6 +16,8 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
+updated_at: "2026-12-10T07:24:31Z"
+review_passes: 4
 last_check_failure: "repoos check at 2026-12-10T00:47:05.111Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -341,4 +341,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T07:11:07Z · message_queued at 2026-12-10T07:11:07.302Z
 - 2026-12-10T07:13:20Z · note: review pass 4: needs some work
 - 2026-12-10T07:13:20Z · needs_input
-
+- 2026-12-10T07:24:31Z · status review→active
