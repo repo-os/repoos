@@ -12,7 +12,7 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T20:36:13Z"
+updated_at: "2026-12-10T20:36:38Z"
 last_close_out_gate_ms: 1676248
 last_close_out_gate_at: "2026-12-10T20:31:00.881Z"
 review_passes: 1
@@ -107,3 +107,4 @@ Server-side finalization check failed twice with ui-smoke "smoke fixture task ca
 - 2026-12-10T19:54:21Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T20:31:00Z · close-out gate completed in 1676s
 - 2026-12-10T20:36:13Z · status done→done, release:success
+- 2026-12-10T20:36:38Z · message_dropped: 1 queued message(s) discarded — task is done
