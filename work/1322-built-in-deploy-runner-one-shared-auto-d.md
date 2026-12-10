@@ -2,7 +2,7 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: review
+status: active
 priority: p2
 area: [server, core]
 assigned_to: ai
