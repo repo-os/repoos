@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T15:35:15Z"
-updated_at: "2026-12-10T15:35:16Z"
+updated_at: "2026-12-10T15:35:30Z"
 ---
 ## Problem
 
@@ -35,7 +35,11 @@ Workaround applied on mini: `[features] code_mode_host = false` in `~/.codex/con
 - [ ] The codex compatibility probe runs at least one real shell tool call, so it catches this class of failure.
 - [ ] Record 0.175 in `src/core/agent-compatibility.json` only once it actually works.
 
+## Notes for AI
+Codex args are built in src/server/agents.ts (CODEX_ENGINEERING_ARGS ~line 3492) and the contract probe in src/core/agent-contract.ts (~line 1336). Compare the env and stdin RepoOS gives the child with a plain shell run; the stderr line 'Reading additional input from stdin...' appears in both. Repro host: ssh mini (user nick), project ~/code/squire; remove the code_mode_host workaround from ~/.codex/config.toml only on a scratch copy of CODEX_HOME, never the live one.
+
 ## Activity
 
 - 2026-12-10T15:35:15Z · created · t@t
 - 2026-12-10T15:35:16Z · needs_input
+- 2026-12-10T15:35:30Z · body: Notes for AI (added)
