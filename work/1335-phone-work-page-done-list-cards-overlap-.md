@@ -2,16 +2,16 @@
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
-status: ready
+status: active
 priority: p1
 area: [mobile, web]
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T02:23:14Z"
+updated_at: "2026-12-10T02:23:34Z"
 ---
 ## Problem
 On the phone Work page, the **Done** list shows cards drawn on top of each other: #1321's card is overlapped by #1312's top row (its "Acknowledge" label shows through the #1312 header), and the card edges collide. Only the Done list does this; the other lists are fine. Seen 2026-12-10 09:38 on the Android Hub after #1309 (Done cards jumping) and #1318 landed.
@@ -38,3 +38,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T02:22:15Z · screenshots
 - 2026-12-10T02:22:57Z · cli_override, model_override
 - 2026-12-10T02:23:14Z · status inbox→ready
+- 2026-12-10T02:23:34Z · status ready→active, branch
