@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 405bf17e9"
-last_handoff_failure_sha: 967b870e838a8dffef335ceef3f683b850ed3490
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
@@ -14,6 +12,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
 updated_at: "2026-12-10T15:45:47Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 405bf17e9"
+last_handoff_failure_sha: 967b870e838a8dffef335ceef3f683b850ed3490
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
@@ -97,4 +97,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T15:19:57Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T15:45:46Z · message_queued at 2026-12-10T15:45:46.695Z
 - 2026-12-10T15:45:47Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 405bf17e9
-
+- 2026-12-10T15:45:47Z · message_delivered: 2 message(s)
