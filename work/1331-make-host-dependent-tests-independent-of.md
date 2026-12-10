@@ -2,7 +2,7 @@
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
@@ -92,4 +92,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T09:49:34Z · note: handoff requested (cli)
 - 2026-12-10T09:54:10Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T09:55:43Z · message_delivered: 1 message(s)
-- 2026-12-10T10:12:31Z · engineer stopped by request
+- 2026-12-10T10:12:31Z · status active→review
