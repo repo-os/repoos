@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 659170
-last_close_out_gate_at: "2026-12-10T22:20:04.667Z"
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: review
+status: done
 priority: p2
 area: [mobile, web]
+merged_commit: 7a1c50e227ffcb15463c34da91119c8c80c4324a
 assigned_to: ai
 created_by: t@t
 branch: feat/mobile-ui-ux-pass-agents-settings-work-a
@@ -14,6 +13,8 @@ cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
 updated_at: "2026-12-10T22:20:04Z"
+last_close_out_gate_ms: 659170
+last_close_out_gate_at: "2026-12-10T22:20:04.667Z"
 review_passes: 6
 last_check_failure: "repoos check at 2026-12-10T19:15:48.150Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 handoff_signal_retry_count: 2

@@ -391,11 +391,10 @@ describe("phone task detail layout guards (#1137)", () => {
     expect(css).toMatch(/\.drawer-tabs-scroll \.tab-btn\s*\{[^}]*flex:\s*none/s);
   });
 
-  it("wraps the phone tab strip so no tab or the expand control hides off-screen", () => {
+  it("keeps the phone tab strip on one scrollable row (#1337)", () => {
     expect(css).toMatch(
-      /@media \(max-width: 719\.98px\)[\s\S]*?\.drawer-tabs-scroll\s*\{[^}]*flex-wrap:\s*wrap;[^}]*overflow-x:\s*visible/s,
+      /@media \(max-width: 719\.98px\)[\s\S]*?\.drawer-tabs-scroll\s*\{[^}]*flex-wrap:\s*nowrap;[^}]*overflow-x:\s*auto/s,
     );
-    // Labels stay on one line; the strip grows by rows, not by squeezing them.
     expect(css).toMatch(
       /\.drawer-tabs-scroll \.tab-btn\s*\{[^}]*white-space:\s*nowrap;[^}]*flex:\s*none/s,
     );

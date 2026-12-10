@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { Star } from "lucide-vue-next";
 import { useConfigStore, type ModelListNotice } from "../stores/config";
@@ -133,6 +133,32 @@ function onAgentTabKeydown(event: KeyboardEvent, index: number): void {
 // providers tab (provider rows + per-row live usage fetch on first open).
 const playgroundActivated = ref(false);
 const providersActivated = ref(false);
+// #1337: on a phone the tab strip scrolls sideways; keep the active tab visible
+// (deep links, keyboard moves and taps alike). Scrolls the strip only, never the page.
+function revealActiveTab() {
+  const el = document.getElementById(`agents-tab-${activeTab.value}`);
+  const strip = el?.parentElement;
+  if (!el || !strip || strip.scrollWidth <= strip.clientWidth) return;
+  const a = el.getBoundingClientRect();
+  const b = strip.getBoundingClientRect();
+  const target = strip.scrollLeft + (a.left - b.left) - (b.width - a.width) / 2;
+  strip.scrollTo({ left: Math.max(0, target), behavior: "auto" });
+}
+watch(activeTab, () => void nextTick(revealActiveTab), { flush: "post" });
+onMounted(() => void nextTick(revealActiveTab));
+// Tab widths can change after mount (web fonts, late content), which would push
+// the active tab back out of view: reveal it again whenever the strip resizes.
+const tabStrip = ref<HTMLElement | null>(null);
+let tabResize: ResizeObserver | undefined;
+watch(tabStrip, (strip) => {
+  tabResize?.disconnect();
+  if (!strip || typeof ResizeObserver === "undefined") return;
+  tabResize = new ResizeObserver(() => revealActiveTab());
+  for (const node of [strip, ...strip.children]) tabResize.observe(node);
+  void document.fonts?.ready.then(revealActiveTab);
+});
+onUnmounted(() => tabResize?.disconnect());
+
 watch(activeTab, (tab) => {
   if (tab === "playground") playgroundActivated.value = true;
   if (tab === "providers") providersActivated.value = true;
@@ -788,7 +814,7 @@ onUnmounted(() => {
       <Button variant="outline" @click="config.load()">Retry</Button>
     </section>
 
-    <div class="agent-tabs" role="tablist" aria-label="Agent settings">
+    <div ref="tabStrip" class="agent-tabs" role="tablist" aria-label="Agent settings">
       <button
         v-for="(t, index) in AGENT_TABS"
         :id="`agents-tab-${t}`"
@@ -824,12 +850,8 @@ onUnmounted(() => {
         class="agents-tab-content"
         :class="{ 'agents-tab-content--playground': activeTab === 'playground' }"
       >
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'default'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'default'">
+          <div class="sec-label sec-label--with-refresh">
             <span class="live-dot"></span>Default agents
             <!-- <a
             class="model-pricing-link"
@@ -844,7 +866,7 @@ onUnmounted(() => {
             <Button
               variant="outline"
               size="sm"
-              style="margin-left: auto"
+              class="agents-refresh-models"
               :disabled="modelsLoading"
               @click="loadModels(true)"
             >
@@ -892,12 +914,8 @@ onUnmounted(() => {
           />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'default'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'default'">
+          <div class="sec-label">
             <span class="live-dot" style="background: var(--violet, var(--cyan))"></span>Custom
             agents
           </div>
@@ -943,12 +961,8 @@ onUnmounted(() => {
           />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'team'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'team'">
+          <div class="sec-label">
             <span class="live-dot" style="background: var(--green)"></span>Build your team
           </div>
           <div class="agent-desc">
@@ -983,23 +997,15 @@ onUnmounted(() => {
           <BuiltInAgentCard agent="docs-debt" />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'scheduled'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
+        <div class="agent-tab-panel" v-show="activeTab === 'scheduled'">
           <ScheduledTasksPanel />
         </div>
         <div class="agent-tab-panel" v-show="activeTab === 'reminders'">
           <RemindersPanel />
         </div>
 
-        <div
-          class="agent-tab-panel"
-          v-show="activeTab === 'detected'"
-          style="padding: 0 18px 6px; margin-bottom: 16px"
-        >
-          <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
+        <div class="agent-tab-panel" v-show="activeTab === 'detected'">
+          <div class="sec-label">
             <span class="live-dot" style="background: var(--violet, var(--cyan))"></span>
             Detected coding agents
             <Button
