@@ -11,7 +11,7 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T18:31:49Z"
+updated_at: "2026-12-10T18:34:18Z"
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
@@ -79,3 +79,4 @@ The human-applied wrapper part (deploying the starter-file writer on bee's `~/bi
 - 2026-12-10T18:22:08Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: On step 8 of 13 (rendered-contrast audit). Tests passed; only the final audit and smoke steps remain. Waiting for completion. · stderr: (empty)
 - 2026-12-10T18:26:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T18:31:49Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T18:34:18Z · message_queued at 2026-12-10T18:34:18.499Z
