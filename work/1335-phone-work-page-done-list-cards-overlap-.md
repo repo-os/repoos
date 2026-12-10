@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
@@ -40,3 +41,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T02:23:14Z · status inbox→ready
 - 2026-12-10T02:23:34Z · status ready→active, branch
 - 2026-12-10T02:28:53Z · message_queued at 2026-12-10T02:28:53.976Z
+
