@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T02:33:36Z"
+updated_at: "2026-12-10T02:33:38Z"
 ---
 ## Problem
 `scripts/ui-smoke.mjs` failed with "waitForFunction: Timeout 30000ms exceeded" while the machine ran several checks at once (seen 2026-12-10 on a #1324 scoped check). A smoke test that depends on how busy the machine is makes close-outs flaky.
@@ -35,3 +35,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T02:21:09Z · status inbox→ready
 - 2026-12-10T02:21:18Z · status ready→active, branch
 - 2026-12-10T02:33:36Z · note: adopted orphaned engineer pid 20888
+- 2026-12-10T02:33:38Z · orphaned run process stopped · pid 20888 · claude -p Working directory: /Users/nick/code/nick/repoos-worktrees/feat/the-ui-smoke-test-times-out · cpu 33s · age 12m
