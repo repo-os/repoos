@@ -46,11 +46,11 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 ```json
 [
 {
-  "label": "Built-in deploy runner status on Deployments",
-  "target": "default",
-  "route": "/deployments",
-  "highlight": ".dep-runner",
-  "state": "deployments:autoDeploy"
+"label": "Built-in deploy runner status on Deployments",
+"target": "default",
+"route": "/deployments",
+"highlight": ".dep-runner",
+"state": "deployments:autoDeploy"
 }
 ]
 ```
