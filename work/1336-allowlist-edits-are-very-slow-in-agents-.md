@@ -132,3 +132,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T16:21:34Z · orphaned run process stopped · pid 50242 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 6m
 - 2026-12-10T16:46:32Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-10T16:48:51Z · message_queued at 2026-12-10T16:48:51.297Z
+- 2026-12-10T16:48:51Z · handoff failed · task-file handoff failed at review · could not commit finalized engineering report: A check is running; wait for it to finish.
