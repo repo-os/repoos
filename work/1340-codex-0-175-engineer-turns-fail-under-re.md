@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T15:35:15Z"
-updated_at: "2026-12-10T15:35:32Z"
+updated_at: "2026-12-10T16:14:12Z"
 ---
 ## Problem
 
@@ -35,9 +35,13 @@ Workaround applied on mini: `[features] code_mode_host = false` in `~/.codex/con
 ## Notes for AI
 Codex args are built in src/server/agents.ts (CODEX_ENGINEERING_ARGS ~line 3492) and the contract probe in src/core/agent-contract.ts (~line 1336). Compare the env and stdin RepoOS gives the child with a plain shell run; the stderr line 'Reading additional input from stdin...' appears in both. Repro host: ssh mini (user nick), project ~/code/squire; remove the code_mode_host workaround from ~/.codex/config.toml only on a scratch copy of CODEX_HOME, never the live one.
 
+## Root cause (found 2026-12-11)
+Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew codex 0.175 in /opt/homebrew/bin, and an older standalone codex 0.167 whose symlinks (codex, codex-code-mode-host) were in ~/.local/bin. Homebrew does not link codex-code-mode-host into /opt/homebrew/bin, so codex 0.175 found the host binary by PATH. The RepoOS server's PATH contains ~/.local/bin (an interactive ssh shell did not), so under RepoOS codex 0.175 talked to the 0.167 host and the transport broke. Fixed on mini by moving the stale links aside. Remaining RepoOS work: doctor should warn when the code-mode host on PATH does not match the codex binary's own version (or when two codex installs are on PATH), and the probe should run a real tool call. Lower priority now.
+
 ## Activity
 
 - 2026-12-10T15:35:15Z · created · t@t
 - 2026-12-10T15:35:16Z · needs_input
 - 2026-12-10T15:35:30Z · body: Notes for AI (added)
 - 2026-12-10T15:35:30Z · needs_input
+- 2026-12-10T16:14:12Z · body: Root cause (found 2026-12-11) (added)
