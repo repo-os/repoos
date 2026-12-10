@@ -152,8 +152,17 @@ describe("Work board with 1200 tasks (WebKit, generated fixture)", () => {
       expect(doneColumn.expandMs).toBeLessThan(3000);
       expect(doneColumn.maxMountedDoneCards).toBeGreaterThan(0);
       expect(doneColumn.maxMountedDoneCards).toBeLessThanOrEqual(40);
-      // A card that stays mounted across a window shift must not move.
-      expect(doneColumn.maxCardJumpPx).toBe(0);
+      // A card that stays mounted across a window shift must not move on screen
+      // beyond the requested scroll (#1309); sub-pixel rounding is allowed.
+      expect(doneColumn.maxCardJumpPx).toBeLessThanOrEqual(1);
+      // Consecutive Done cards never intersect, even when a card is taller than
+      // the estimated row height (#1335).
+      expect(doneColumn.maxCardOverlapPx).toBeLessThanOrEqual(0);
+      // The gap is uniform whatever each card's height (with or without an
+      // Acknowledge strip), also right after card heights change live.
+      expect(doneColumn.maxGapDeviationPx).toBeLessThanOrEqual(1);
+      expect(doneColumn.overlapAfterResizePx).toBeLessThanOrEqual(0);
+      expect(doneColumn.gapDeviationAfterResizePx).toBeLessThanOrEqual(1);
       // The scroller always moves by what was asked for.
       expect(doneColumn.clampedSteps).toBe(0);
 

@@ -2067,15 +2067,18 @@
   transition: transform 0.15s;
 }
 .col-body {
+  --board-col-card-gap: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--board-col-card-gap);
   overflow-y: auto;
   min-height: 0;
   /* Work columns own their scrollbars inside .main, so the page pane's
      bottom padding cannot protect their final cards from the fixed controls. */
   padding: 4px 8px 0;
   scrollbar-width: none;
+  /* The Done column compensates scrollTop itself (#1335); native anchoring would double it. */
+  overflow-anchor: none;
 }
 /* A flex spacer adds scrollable clearance without imposing the inset as the
    scrollport's minimum physical height (important for wrapped tablet rows). */
@@ -12313,9 +12316,20 @@
 /* Side padding bumped to 9.5px (vs the base theme's 8px) to match clear's
      larger original column-gap (16px vs 13px) now that gap owns none of it. */
 [data-ui-theme="clear"] .col-body {
-  gap: 12px;
+  --board-col-card-gap: 12px;
+  gap: var(--board-col-card-gap);
   padding-left: 9.5px;
   padding-right: 9.5px;
+}
+/* Done windowing bakes inter-card spacing into each row wrapper (#1335) so
+     the gap matches sibling columns and survives ack-strip height changes. */
+.board-col[data-board-column="done"] .col-body {
+  gap: 0;
+}
+.board-col[data-board-column="done"] .col-body > [data-virtual-task] {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding-bottom: var(--board-col-card-gap);
 }
 [data-ui-theme="clear"] .task-card {
   padding: 0;

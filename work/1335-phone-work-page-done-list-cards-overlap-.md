@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T12:20:06Z"
-review_passes: 2
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
@@ -13,6 +11,10 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
+updated_at: "2026-12-10T12:18:09Z"
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: f3624aa0cde155cb8bb139f79b92016d1f9a2789
+review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -181,21 +183,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T11:17:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T11:17:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Investigating the remote gate failure on bee and fixing it on the feature branch. · stderr: (empty)
 - 2026-12-10T11:17:45Z · message_delivered: 1 message(s)
-- 2026-12-10T11:19:30Z · message_queued at 2026-12-10T11:19:30.921Z
-- 2026-12-10T11:19:31Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-12-10T11:23:34Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-10T11:23:35Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Investigating the remote gate failure on bee and fixing it on the feature branch. · stderr: (empty)
-- 2026-12-10T11:23:36Z · message_delivered: 1 message(s)
-- 2026-12-10T11:24:31Z · CTO nudge: held — handoff gate is running
-- 2026-12-10T11:44:47Z · handoff failed · remote validation failed: test failure: tests/handoff.test.ts > trusted server-side handoff > remote pre-review gate (#0520) > sends the runner the COMMITTED tree, including edits that were uncommitted at handoff, tests/work-board-moves-qa-browser.test.ts > Work board move failures at 375/768/1280 (WebKit, fixtures) > a rejected status write leaves a toast, not a half-moved board, at 375px on bee — fix it in the feature branch and re-run the gate
-- 2026-12-10T11:44:49Z · message_queued at 2026-12-10T11:44:49.384Z
-- 2026-12-10T11:44:52Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-10T11:48:00Z · watchdog: restarting engineer because a queued message waited 3m with no live process
-- 2026-12-10T11:48:21Z · message_delivered: 1 message(s)
-- 2026-12-10T11:59:51Z · body
-- 2026-12-10T12:10:06Z · CTO nudge: held — handoff gate is running
-- 2026-12-10T12:18:02Z · note: ui verification passed: 1 of 1 shot captured with clean console
-- 2026-12-10T12:18:10Z · status active→review
-- 2026-12-10T12:18:11Z · message_queued at 2026-12-10T12:18:11.817Z
-- 2026-12-10T12:20:06Z · note: review pass 2: good to go
-
+- 2026-12-10T12:18:09Z · status active→review
