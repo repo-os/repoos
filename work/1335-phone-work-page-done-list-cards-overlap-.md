@@ -3,6 +3,9 @@ id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Claude exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at check: repoos check failed: ui-smoke — timed out — timed out after 300s. The same worktree can be resumed and retried.)"
 priority: p1
 area: [mobile, web]
 assigned_to: ai
@@ -11,10 +14,12 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T06:43:50Z"
+updated_at: "2026-12-10T06:48:20Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-10T06:40:59.324Z: repoos check failed: ui-smoke — timed out — timed out after 300s"
 handoff_signal_retry_count: 2
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"claude code\",\"model\":\"sonnet\",\"at\":\"2026-12-10T06:48:20.644Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 On the phone Work page, the **Done** list shows cards drawn on top of each other: #1321's card is overlapped by #1312's top row (its "Acknowledge" label shows through the #1312 header), and the card edges collide. Only the Done list does this; the other lists are fine. Seen 2026-12-10 09:38 on the Android Hub after #1309 (Done cards jumping) and #1318 landed.
@@ -95,3 +100,5 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:40:56Z · message_delivered: 1 message(s)
 - 2026-12-10T06:43:49Z · message_queued at 2026-12-10T06:43:49.293Z
 - 2026-12-10T06:43:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T06:48:19Z · agent exited with an error (claude) · Claude exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at check: repoos check failed: ui-smoke — timed out — timed out after 300s. The same worktree can be resumed and retried.)
+- 2026-12-10T06:48:20Z · engineer crash recovery: resuming claude code + sonnet (1/3 crashes in 30m) · Claude exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at check: repoos check failed: ui-smoke — timed out — timed out after 300s. The same worktree can be resumed and retried.)
