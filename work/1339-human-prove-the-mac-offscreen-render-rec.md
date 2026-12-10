@@ -9,11 +9,11 @@ needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: general
 depends_on: ["1327"]
-assigned_to: ai
+assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T08:55:53Z"
-updated_at: "2026-12-10T08:55:58Z"
+updated_at: "2026-12-10T08:56:10Z"
 ---
 ## Step-by-step guide
 1. After #1327 lands, read user-docs/mac-runner-evidence.md and examples/mac-offscreen/ in this repo.
@@ -31,3 +31,4 @@ updated_at: "2026-12-10T08:55:58Z"
 
 - 2026-12-10T08:55:53Z · created · t@t
 - 2026-12-10T08:55:58Z · needs_input
+- 2026-12-10T08:56:10Z · assigned_to
