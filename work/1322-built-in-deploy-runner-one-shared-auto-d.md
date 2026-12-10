@@ -2,7 +2,7 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: review
+status: active
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T01:06:03Z"
+updated_at: "2026-12-10T01:06:04Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
 review_rounds: 1
