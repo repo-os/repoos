@@ -149,18 +149,41 @@ export interface PropagateOptions {
   now?: () => number;
   /** Skip login probing (tests, or a caller that only cares about the write). */
   checkLogins?: boolean;
+  /** Called as each member settles, so a caller can show progress (#1336). */
+  onResult?: (result: GroupApplyResult) => void;
+  /** When this returns false, remote members are not contacted (superseded push). */
+  shouldContinue?: () => boolean;
 }
 
 /** Run `fn` for every item with a hard per-item timeout. */
-async function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+async function withTimeout<T>(
+  promise: Promise<T>,
+  ms: number,
+  fallback: T,
+  shouldContinue?: () => boolean,
+): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let pollTimer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<T>((resolve) => {
     timer = setTimeout(() => resolve(fallback), Math.max(0, ms));
   });
+  const superseded =
+    shouldContinue &&
+    new Promise<T>((resolve) => {
+      const tick = (): void => {
+        if (!shouldContinue()) {
+          resolve(fallback);
+          return;
+        }
+        pollTimer = setTimeout(tick, 100);
+      };
+      pollTimer = setTimeout(tick, 100);
+    });
   try {
-    return await Promise.race([promise, timeout]);
+    return await Promise.race(superseded ? [promise, timeout, superseded] : [promise, timeout]);
   } finally {
     if (timer) clearTimeout(timer);
+    if (pollTimer) clearTimeout(pollTimer);
   }
 }
 
@@ -180,46 +203,63 @@ export async function propagateAllowlistGroup(
   const payload: GroupApplyPayload = { group, originHost };
   return Promise.all(
     members.map(async (member): Promise<GroupApplyResult> => {
-      if (member.local) return { ...member, status: "applied" };
-      const hostConfig = hosts.get(member.host) ?? { host: member.host };
-      const user = options.remoteValidation
-        ? remoteHostUser(options.remoteValidation, hostConfig)
-        : hostConfig.user?.trim() || "root";
-      const command = groupApplyCommand(payload, options.checkLogins !== false, member.root);
-      try {
-        const stdout = await withTimeout(
-          options.remoteExec(member.host, user, timeoutMs, command),
-          timeoutMs,
-          "",
-        );
-        const parsed = parseGroupApplyOutput(stdout);
-        if (!parsed) {
-          return {
-            ...member,
-            status: "unreachable",
-            reason: "no response from the remote RepoOS CLI",
-          };
-        }
-        if (parsed.applied) {
-          return {
-            ...member,
-            status: "applied",
-            ...(parsed.notLoggedIn?.length ? { notLoggedIn: parsed.notLoggedIn } : {}),
-          };
-        }
-        return {
-          ...member,
-          status: parsed.status === "unreachable" ? "unreachable" : "refused",
-          reason: parsed.reason ?? "the remote host refused the update",
-        };
-      } catch (error) {
-        const failure = classifyRemoteFailure(error);
-        return {
-          ...member,
-          status: failure.kind === "unknown" ? "refused" : "unreachable",
-          reason: failure.reason,
-        };
-      }
+      const result = await applyToMember(member);
+      options.onResult?.(result);
+      return result;
     }),
   );
+
+  async function applyToMember(member: GroupMember): Promise<GroupApplyResult> {
+    if (member.local) return { ...member, status: "applied" };
+    if (options.shouldContinue && !options.shouldContinue()) {
+      return { ...member, status: "refused", reason: "superseded by a newer group change" };
+    }
+    const hostConfig = hosts.get(member.host) ?? { host: member.host };
+    const user = options.remoteValidation
+      ? remoteHostUser(options.remoteValidation, hostConfig)
+      : hostConfig.user?.trim() || "root";
+    const command = groupApplyCommand(payload, options.checkLogins !== false, member.root);
+    try {
+      const stdout = await withTimeout(
+        options.remoteExec(member.host, user, timeoutMs, command),
+        timeoutMs,
+        "",
+        options.shouldContinue,
+      );
+      if (options.shouldContinue && !options.shouldContinue()) {
+        return {
+          ...member,
+          status: "refused",
+          reason: "superseded by a newer group change",
+        };
+      }
+      const parsed = parseGroupApplyOutput(stdout);
+      if (!parsed) {
+        return {
+          ...member,
+          status: "unreachable",
+          reason: "no response from the remote RepoOS CLI",
+        };
+      }
+      if (parsed.applied) {
+        return {
+          ...member,
+          status: "applied",
+          ...(parsed.notLoggedIn?.length ? { notLoggedIn: parsed.notLoggedIn } : {}),
+        };
+      }
+      return {
+        ...member,
+        status: parsed.status === "unreachable" ? "unreachable" : "refused",
+        reason: parsed.reason ?? "the remote host refused the update",
+      };
+    } catch (error) {
+      const failure = classifyRemoteFailure(error);
+      return {
+        ...member,
+        status: failure.kind === "unknown" ? "refused" : "unreachable",
+        reason: failure.reason,
+      };
+    }
+  }
 }
