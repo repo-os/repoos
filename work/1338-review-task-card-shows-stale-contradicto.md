@@ -1,0 +1,35 @@
+---
+id: "1338"
+title: Review task card shows stale/contradictory state until the page is refreshed (reviewing vs stale evidence)
+type: bug
+status: inbox
+priority: p1
+area: web
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T04:07:32Z"
+updated_at: "2026-12-10T04:07:37Z"
+---
+Nick reports a recurring bug (seen on #1322, and on many other RepoOS projects, not just this one): a task card in Review keeps showing old state until the page is manually refreshed.
+
+## What happened (#1322, 2026-12-10)
+- First look: card said REVIEWING, "Checks · step 8 of 14 · 4m 31s · stale", Move to done greyed out.
+- After a browser refresh: card said "Checks · check · 15m 39s", "waiting for a browser slot #2", a "Stale evidence" label with a Refresh evidence button, file count went 41 -> 42, and Move to done was enabled.
+- Meanwhile the server said handoff `superseded` ("a newer review pass completed") and `repoos landable` said green. So the live card did not follow the server state; the refresh did.
+
+## Expected
+The card follows live server state without a manual refresh (SSE updates for review/check/handoff/evidence state), and never shows contradictory signals at once (Reviewing + stale; enabled Move to done + Stale evidence + a running check).
+
+## Notes for AI
+Start by finding which task fields the card renders (review state, handoff/check progress, evidence staleness, Move to done enabled) and which SSE events update each. Likely one is missed or cached. Add a test that a pushed update changes the card without reload. Also decide what Move to done should do when evidence is stale and a check is still running.
+
+## Screenshots
+
+![Before refresh: Review card shows Reviewing and 'Checks step 8 of 14 ... stale', Move to done disabled](/api/tasks/1338/attachments/att_5387051d-00ae-4fb3-a740-1ccb42fa2b36.png)
+![After refresh: same task shows 'Stale evidence' + Refresh evidence and an enabled Move to done](/api/tasks/1338/attachments/att_a9eae088-7312-4090-9d80-a2706c6f23a4.png)
+
+## Activity
+
+- 2026-12-10T04:07:32Z · created · t@t
+- 2026-12-10T04:07:37Z · screenshots
