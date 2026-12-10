@@ -2,7 +2,7 @@
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,8 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T07:43:51Z"
+updated_at: "2026-12-10T07:43:52Z"
+review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T07:06:17.921Z: repoos check failed: tests (945.8s)"
 handoff_signal_retry_count: 2
@@ -60,3 +61,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T07:43:02Z · note: shots: skipped — visible change, no screenshots — the diff (7 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T07:43:51Z · note: review pass 1: needs some work
 - 2026-12-10T07:43:51Z · message_delivered: 1 message(s)
+- 2026-12-10T07:43:52Z · status review→active
