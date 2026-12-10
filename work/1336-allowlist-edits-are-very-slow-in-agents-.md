@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 2
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
@@ -12,7 +13,6 @@ cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:26Z"
 updated_at: "2026-12-10T02:44:06Z"
-handoff_signal_retry_count: 1
 ---
 ## Problem
 Adding or removing a row in the budget allowlist (Agents > Budget Controls, "Add to allowlist") takes a long time since the allowlist group feature landed. Reported by Nick 2026-12-10 when adding `claude code + sonnet`.
@@ -43,3 +43,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T02:34:50Z · watchdog: restarting engineer because a queued message waited 4m with no live process
 - 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T02:44:06Z · message_queued at 2026-12-10T02:44:06.825Z
+
