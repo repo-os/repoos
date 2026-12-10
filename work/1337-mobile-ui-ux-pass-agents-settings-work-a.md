@@ -55,10 +55,10 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 "highlight": ".mobile-filter-sheet",
 "steps": [
 {
-  "click": "[data-testid=mobile-filter-button]"
+"click": "[data-testid=mobile-filter-button]"
 },
 {
-  "waitFor": "[data-testid=mobile-filter-sheet]"
+"waitFor": "[data-testid=mobile-filter-sheet]"
 }
 ],
 "state": "board:severalWorkingCards",
@@ -139,3 +139,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:50:25Z · body
 - 2026-12-10T13:54:12Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T13:54:12Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T13:54:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Updating shot declarations: use fixture task `9999`, correct Work selectors, and `.drawer-tabs` for the highlight. · stderr: (empty)
