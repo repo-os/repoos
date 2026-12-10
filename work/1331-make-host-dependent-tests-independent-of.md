@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-10T10:14:09Z"
-review_passes: 3
+last_close_out_gate_ms: 649482
+last_close_out_gate_at: "2026-12-10T11:11:15.250Z"
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
@@ -13,6 +13,8 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:52Z"
+updated_at: "2026-12-10T11:11:15Z"
+review_passes: 3
 review_rounds: 2
 last_check_failure: "repoos check at 2026-12-10T09:05:54.711Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 handoff_signal_retry_count: 2
@@ -96,4 +98,5 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T10:12:33Z · message_queued at 2026-12-10T10:12:33.368Z
 - 2026-12-10T10:12:34Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T10:14:08Z · note: review pass 3: good to go
+- 2026-12-10T11:11:15Z · close-out gate completed in 649s
 
