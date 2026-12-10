@@ -2,7 +2,7 @@
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
-status: review
+status: active
 priority: p1
 area: general
 assigned_to: ai
