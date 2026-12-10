@@ -276,3 +276,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T00:51:51Z · message_delivered: 2 message(s)
 - 2026-12-10T00:52:32Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T01:06:55Z · message_queued at 2026-12-10T01:06:55.549Z
+- 2026-12-10T01:06:55Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/landing-clients.test.ts > For Clients landing page > shares navigation and theme links on the deep-link entry, tests/landing-clients.test.ts > For Clients landing page > does not replace the platform home page, tests/landing-clients.test.ts > For Clients landing page > lists the six built projects with their landing page links on bee — fix it in the feature branch and re-run the gate
