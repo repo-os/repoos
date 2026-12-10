@@ -1,3 +1,14 @@
+---
+id: summary
+title: summary
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: ""
+---
 ## TL;DR
 
 Three flaky, host-dependent tests were made hermetic: the servers-command test now injects its registry and service listing, the local slot-pool tests point `REPOOS_LOCAL_CHECK_SLOT_HOME` at a temp directory and poll promptly for an expected rejection, and the debugger test's fake agent is a `/bin/sh` script instead of a Node process. No timeouts were widened and no tests were skipped; the recorded 20× loops passed for all three targets, with one unreproduced miss in a 19/20 tight loop later followed by 30/30. Review pass 3 returned **good to go**, close-out gate passed, and the branch merged as `f8fff48c8024ebe6b7e26c37dd10880f94251ba3`.
@@ -19,11 +30,11 @@ The final status is `done` with `release:success`. Review pass 3 judged it **goo
 - **Review passes:** 3, all cursor / composer-2.5 — pass 1 verdict 07:43:50 (`needs some work`), pass 2 at 09:03:33 (`needs some work`), pass 3 at 10:14:07 (`good to go`).
 - **Close-out gate:** completed in 649 s at 11:11:15.
 - **Sessions (role / agent / model / elapsed / tokens / cost / status):**
-  - Engineer / claude code / sonnet — started 02:20:52.987Z, 9912 s, 13,021 tokens, 3.4416563, errored.
-  - Engineer / cursor / grok-4.7-low — started 02:20:52.987Z, 11,731 s, 14,021 tokens, 3.4416563, errored.
-  - Reviewer / composer-2.5 — 43 s, 5,000 tokens, cost not recorded; 92 s, tokens and cost not recorded; 75 s, tokens and cost not recorded.
-  - Debugger / deepseek-v4.1-flash — 12 s and 11 s, tokens and cost not recorded.
-  - Routing / Model router (jev) / unknown — three sessions of 0 s, tokens and cost not recorded.
+- Engineer / claude code / sonnet — started 02:20:52.987Z, 9912 s, 13,021 tokens, 3.4416563, errored.
+- Engineer / cursor / grok-4.7-low — started 02:20:52.987Z, 11,731 s, 14,021 tokens, 3.4416563, errored.
+- Reviewer / composer-2.5 — 43 s, 5,000 tokens, cost not recorded; 92 s, tokens and cost not recorded; 75 s, tokens and cost not recorded.
+- Debugger / deepseek-v4.1-flash — 12 s and 11 s, tokens and cost not recorded.
+- Routing / Model router (jev) / unknown — three sessions of 0 s, tokens and cost not recorded.
 - **Totals:** a reliable token or cost total is **not recorded**. The two engineer rows share the same start time and the same recorded cost, consistent with one long session whose model was overridden (engineer stopped by request at 09:26:58, overrides at 09:27:02 and 09:28:20), so summing the two cost figures would double-count. Recorded token figures are 13,021 and 14,021 for the engineer rows and 5,000 for review pass 1; everything else is blank.
 
 ## What went wrong

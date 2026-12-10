@@ -1,3 +1,14 @@
+---
+id: summary
+title: summary
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: ""
+---
 ## TL;DR
 
 The marketing landing page was shipping a client-only Vite shell. Without JavaScript, crawlers got a partial generated fallback built from `llms.txt`, not the real page or the “Built with RepoOS” catalogue; `Accept: text/markdown` on `/` also returned the short overview. The docs site, built with VitePress, prerendered fully, which explains the asymmetry. The branch now prerenders the actual Vue landing page at build time, derives `/index.md` from that same render, and serves the agent text files with explicit content types. It merged as `97397a378286249d0a8db887ba048f0303a754eb`. The final review verdict was **good to go** (pass 6), but live post-deploy verification and Cloudflare evidence remained human-gated under #1328.
@@ -27,8 +38,8 @@ Two acceptance areas are not claimed as complete. The ChatGPT-specific failure t
 - **Wall clock, created to done:** 22h 20m 17s, from 2026-12-09T17:51:35Z to 2026-12-10T16:11:52Z.
 - **Close-out gate:** completed in 2,876s.
 - **Engineers:** round 1 on codex / `gpt-6.1-terra`; rounds 2–4 on cursor / `composer-2.5`. Engineer overrides were recorded at 2026-12-09T20:09:01Z and 2026-12-09T20:54:22Z. The two engineer session records both start at 2026-12-09T18:32:37.500Z:
-  - `gpt-6.1-terra`: 3,319s, 18,617,553 tokens, cost not recorded, ended errored.
-  - `composer-2.5`: 18,817s, 3,000 tokens, cost not recorded, finished with a Cursor finalization error.
+- `gpt-6.1-terra`: 3,319s, 18,617,553 tokens, cost not recorded, ended errored.
+- `composer-2.5`: 18,817s, 3,000 tokens, cost not recorded, finished with a Cursor finalization error.
 - **Reviewers:** six sessions, all claude code / `haiku`. Elapsed times 111s, 90s, 88s, 128s, 110s, 90s; tokens 22,468 + 17,967 + 17,694 + 24,340 + 22,196 + 18,980 = 123,645; recorded cost total $0.19972289.
 - **Debuggers:** six sessions on opencode-go / `deepseek-v4.1-flash`, each 3–9s; tokens and cost not recorded.
 - **PM:** one session on opencode-go / `deepseek-v4.1-flash`, 87s, 23,234 tokens, $0.

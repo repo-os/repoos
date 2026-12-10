@@ -1,11 +1,19 @@
 ---
+id: review-3
+title: review-3
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: feat/account-for-shared-android-emulators-in-
 task: "1324"
 pass: 3
 at: "2026-12-09T23:29:21.787Z"
 agent: reviewer
 cli: claude code
 model: haiku
-branch: feat/account-for-shared-android-emulators-in-
 state: ok
 tree_identity: "793b54c6d:"
 ---
@@ -22,13 +30,13 @@ No further findings of this class were found after grepping: `spawnSync`/`execSy
 
 ## Edge cases
 - Round 1 and round 2 items checked:
-  - The marker is set in `cmdCheck` before `acquireLocalCheckSlot` (`check.ts:2699`) and restored in the catch and finally blocks. Its only caller is `runCheckPlan`, so no android step runs unmarked.
-  - Close-out and handoff spawn `repoos check` (`done.ts:452`), which sets the marker itself.
-  - The timeout and queue text name the emulator.
-  - The env-to-`androidCheck` wiring now has a test (`local-resource-gates.test.ts`).
-  - The stale-holder test discriminates: a dead holder with capacity 1 times out if it is not reclaimed.
-  - The `.allocation` directory is not counted, because `slotDirs` matches only numeric names.
-  - `release` and `dev` profiles, and `docsOnly`, derive the same marker that `runCheckPlan` selects, or a harmless one.
+- The marker is set in `cmdCheck` before `acquireLocalCheckSlot` (`check.ts:2699`) and restored in the catch and finally blocks. Its only caller is `runCheckPlan`, so no android step runs unmarked.
+- Close-out and handoff spawn `repoos check` (`done.ts:452`), which sets the marker itself.
+- The timeout and queue text name the emulator.
+- The env-to-`androidCheck` wiring now has a test (`local-resource-gates.test.ts`).
+- The stale-holder test discriminates: a dead holder with capacity 1 times out if it is not reclaimed.
+- The `.allocation` directory is not counted, because `slotDirs` matches only numeric names.
+- `release` and `dev` profiles, and `docsOnly`, derive the same marker that `runCheckPlan` selects, or a harmless one.
 - The probe-then-lock race lets one extra check start if the emulator comes up in between. Documented as best-effort.
 - A forgotten emulator starves unmarked heavy work until timeout. Operator-owned and documented.
 - The round-2 engineering report's source commit is `18ef49e3c`, but HEAD is `793b54c6d`. No report covers HEAD, so I relied on the diff.

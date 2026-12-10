@@ -1,3 +1,14 @@
+---
+id: summary
+title: summary
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: ""
+---
 ## TL;DR
 
 Adding or removing an allowlist row in Agents → Budget Controls was slow because the API handler waited for tailnet SSH propagation to finish, including a 10 s budget per unreachable member. The shipped fix persists the local group write, returns immediately with `propagation.state: "running"`, and pushes to other members in a background job with concurrent SSH; the UI polls status and keeps the existing **Retry** action. With a fake hanging SSH peer, the mutation returned in about 126 ms against a `< 1000 ms` test assertion, versus roughly 10 s or more per dead host before. Review pass 1 found two real defects (premature success toast, overlapping background jobs); both were fixed. Pass 2 returned **good to go**, and the task released successfully at commit `0997d481fbde860f2f4a2986859c9c2249aa1108`.
@@ -25,9 +36,9 @@ Final verdict: review pass 2, **good to go**, carrying a `STALE-EVIDENCE-ONLY` n
 - Development rounds: **1** (Round 1, recorded 2026-12-10T14:44:27.808Z).
 - Review passes: **2** (needs some work, then good to go).
 - Engineer: `composer-2.5` (Round 1 header records `cursor · composer-2.5`). The sessions table has two engineer rows, both starting 2026-12-10T02:26:08.580Z and both recording the same cost, `$2.3458534999999996`:
-  - model `sonnet`, elapsed 707 s, 26,134 tokens, finished;
-  - model `composer-2.5`, elapsed 5,926 s, 29,134 tokens, finished with `RetriableError: Connection stalled repeatedly`.
-  The record does not explain the duplicated start time or why one row is labelled `sonnet`; no aggregate token or cost total is recorded.
+- model `sonnet`, elapsed 707 s, 26,134 tokens, finished;
+- model `composer-2.5`, elapsed 5,926 s, 29,134 tokens, finished with `RetriableError: Connection stalled repeatedly`.
+The record does not explain the duplicated start time or why one row is labelled `sonnet`; no aggregate token or cost total is recorded.
 - Reviewer: `composer-2.5`, pass 1 elapsed 94 s, pass 2 elapsed 57 s. Reviewer tokens and cost are not recorded.
 - Routing: Model router (jev), model unknown, elapsed 0 s, finished.
 - Debugger: `opencode-go/deepseek-v4.1-flash`, recorded elapsed 0 s, errored with “the opencode agent timed out after 180s”.

@@ -1,3 +1,14 @@
+---
+id: summary
+title: summary
+type: feature
+status: inbox
+priority: p2
+area: general
+assigned_to: ai
+created_by: ""
+branch: ""
+---
 ## TL;DR
 
 RepoOS can now tell whether a remote Mac runner is able to capture UI evidence, says so plainly when it cannot, and no longer loops reviewers forever when a runner is genuinely headless. Shipped: a `repoos runners capture-check <host>` SSH probe, an actionable message for the `could not create image from display` failure, one bounded headless reconsideration in the review evidence policy, a runner setup guide, an incident/decision record, and a proven in-repo SwiftUI offscreen render example. The JaiNotes-on-the-mini proof was explicitly split out to a human-held task. Landed 2026-12-10 with review verdict `good to go` (pass 4).
@@ -23,10 +34,10 @@ Final verdict: **good to go** on review pass 4 at `09f09a1`; merged as `fc6c416f
 - **Wall clock:** created 2026-12-09T18:34:30Z, done 2026-12-10T09:28:14Z — 14h 53m from creation. It sat in `ready` until 07:23:58Z, so start-to-done was 2h 4m.
 - **Close-out gate:** 1380s.
 - **Agents and models:**
-  - Engineer: `codex` / `gpt-6.1-terra`. One recorded engineer session from 07:24:08Z, elapsed 2025s, status finished.
-  - Reviewer: `cursor` / `composer-2.5`, all four passes. Recorded reviewer sessions of 39s, 76s, 71s and 91s.
-  - Model router (`jev`): six routing entries, model recorded as `unknown`, all 0s.
-  - Restarts/swaps: no model swaps. One watchdog auto-resume of the engineer (`resume 1/3`, 08:00:05Z) and one crashed/interrupted turn (08:42:15Z). Three watchdog auto-surfacings converted silent exits into review requests (07:38:21Z, 08:05:22Z, 08:42:15Z).
+- Engineer: `codex` / `gpt-6.1-terra`. One recorded engineer session from 07:24:08Z, elapsed 2025s, status finished.
+- Reviewer: `cursor` / `composer-2.5`, all four passes. Recorded reviewer sessions of 39s, 76s, 71s and 91s.
+- Model router (`jev`): six routing entries, model recorded as `unknown`, all 0s.
+- Restarts/swaps: no model swaps. One watchdog auto-resume of the engineer (`resume 1/3`, 08:00:05Z) and one crashed/interrupted turn (08:42:15Z). Three watchdog auto-surfacings converted silent exits into review requests (07:38:21Z, 08:05:22Z, 08:42:15Z).
 - **Tokens and cost:** only one session reports tokens — the engineer session, 70,234,710. Reviewer sessions report either `—` or 0. Cost is not recorded for any session.
 
 ## What went wrong
