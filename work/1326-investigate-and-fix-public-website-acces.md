@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/landing-clients.test.ts > For Clients landing page > shares navigation and theme links on the deep-link entry, tests/landing-clients.test.ts > For Clients landing page > does not replace the platform home page, tests/landing-clients.test.ts > For Clients landing page > lists the six built projects with their landing page links on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: 0e8eea1371f0e537982726a05fa0e2ed8a033c59
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -17,8 +19,6 @@ updated_at: "2026-12-10T01:06:55Z"
 last_check_failure: "repoos check at 2026-12-10T00:47:05.111Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 3
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: fefe08d84c463ba95793fa1ed1c86a969c6a2d65
 handoff_signal_retry_count: 2
 dev_error_count: 6
 ---
@@ -277,3 +277,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T00:52:32Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T01:06:55Z · message_queued at 2026-12-10T01:06:55.549Z
 - 2026-12-10T01:06:55Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/landing-clients.test.ts > For Clients landing page > shares navigation and theme links on the deep-link entry, tests/landing-clients.test.ts > For Clients landing page > does not replace the platform home page, tests/landing-clients.test.ts > For Clients landing page > lists the six built projects with their landing page links on bee — fix it in the feature branch and re-run the gate
+
