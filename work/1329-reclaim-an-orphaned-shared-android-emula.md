@@ -95,3 +95,4 @@ Server-side finalization check failed twice with ui-smoke "smoke fixture task ca
 - 2026-12-10T18:43:04Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-10T18:43:05Z · message_queued at 2026-12-10T18:43:05.333Z
 - 2026-12-10T18:43:06Z · ↻ resuming engineer to read queued message
+- 2026-12-10T18:43:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: This is exactly the known #1332 bug: "scripts/ui-smoke.mjs failed with 'waitForFunction: Timeout … exceeded' while the machine ran several checks at once" — a p2 bug another engineer is actively fixing. My branch has no UI code, and my iso… · stderr: (empty)
