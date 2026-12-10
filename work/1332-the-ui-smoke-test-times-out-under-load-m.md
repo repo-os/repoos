@@ -2,7 +2,7 @@
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
-status: ready
+status: active
 priority: p2
 area: [core, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T13:54:01Z"
+updated_at: "2026-12-10T13:54:03Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -48,3 +48,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T04:18:43Z · note: stopped orphaned engineer pid 73710
 - 2026-12-10T04:19:03Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T09:28:28Z · cli_override, model_override
+- 2026-12-10T13:54:03Z · status ready→active
