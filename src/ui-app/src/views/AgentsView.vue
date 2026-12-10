@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { Star } from "lucide-vue-next";
 import { useConfigStore, type ModelListNotice } from "../stores/config";
@@ -133,6 +133,20 @@ function onAgentTabKeydown(event: KeyboardEvent, index: number): void {
 // providers tab (provider rows + per-row live usage fetch on first open).
 const playgroundActivated = ref(false);
 const providersActivated = ref(false);
+// #1337: on a phone the tab strip scrolls sideways; keep the active tab visible
+// (deep links, keyboard moves and taps alike). Scrolls the strip only, never the page.
+function revealActiveTab() {
+  const el = document.getElementById(`agents-tab-${activeTab.value}`);
+  const strip = el?.parentElement;
+  if (!el || !strip || strip.scrollWidth <= strip.clientWidth) return;
+  const a = el.getBoundingClientRect();
+  const b = strip.getBoundingClientRect();
+  const target = strip.scrollLeft + (a.left - b.left) - (b.width - a.width) / 2;
+  strip.scrollTo({ left: Math.max(0, target), behavior: "auto" });
+}
+watch(activeTab, () => void nextTick(revealActiveTab), { flush: "post" });
+onMounted(() => void nextTick(revealActiveTab));
+
 watch(activeTab, (tab) => {
   if (tab === "playground") playgroundActivated.value = true;
   if (tab === "providers") providersActivated.value = true;

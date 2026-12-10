@@ -8876,7 +8876,28 @@
   }
 }
 @media (max-width: 719.98px) {
-  /* Mobile Agents page: header links and every tab/button reaches 44px (#1139). */
+  /* #1337: on a phone the sub-tab strip is ONE horizontally scrollable row
+     (scrollbar hidden, active tab scrolled into view by the view) instead of
+     wrapping onto three rows with dead gaps. Desktop keeps the wrapping strip. */
+  .agent-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .agent-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .agent-tabs .tab-btn {
+    flex: none;
+    white-space: nowrap;
+  }
+  /* The three header links share one rhythm: 44px tall rows, a single gap. */
+  .agents-page .page-header-actions {
+    gap: 0 16px;
+  }
   .agent-tabs .tab-btn {
     min-width: 44px;
     padding: 10px 12px;
@@ -17881,13 +17902,13 @@
   .drawer-tabs .tab-btn {
     min-height: 44px;
   }
-  /* #1147: horizontal scrolling still left the last tabs and the expand
-     control off-screen with no affordance that they existed. A phone has room
-     for the strip on two or three rows, so wrap it and show every tab at once.
-     Desktop keeps the single scrolling row. */
+  /* #1337: one horizontally scrollable row on a phone (supersedes the #1147
+     wrapped strip, which took three rows). The drawer scrolls the active tab
+     into view, so a tab past the edge is never silently hidden. */
   .drawer-tabs-scroll {
-    flex-wrap: wrap;
-    overflow-x: visible;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
   }
   .drawer-quickbar,
   .drawer-critical {
