@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-10T15:43:21Z"
+review_passes: 6
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -13,10 +15,8 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T15:43:21Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 97397a378286249d0a8db887ba048f0303a754eb
-review_passes: 5
 last_check_failure: "repoos check at 2026-12-10T12:40:53.067Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -507,3 +507,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T15:23:27Z · message_queued at 2026-12-10T15:23:27.583Z
 - 2026-12-10T15:23:28Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-10T15:43:21Z · note: review pass 6: good to go
+
