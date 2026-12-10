@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T14:10:41Z"
+updated_at: "2026-12-10T14:10:43Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -56,3 +56,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T14:05:10Z · body
 - 2026-12-10T14:06:26Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T14:10:41Z · queued message undelivered for 6m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T14:10:43Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Restoring the loading-skeleton readiness gate and direct `/work` navigation — the 10s fixture-card wait was too aggressive under load. · stderr: (empty)
