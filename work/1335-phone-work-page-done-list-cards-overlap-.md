@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T11:19:31Z"
+updated_at: "2026-12-10T11:23:34Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: f3624aa0cde155cb8bb139f79b92016d1f9a2789
 review_passes: 1
@@ -185,3 +185,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T11:17:45Z · message_delivered: 1 message(s)
 - 2026-12-10T11:19:30Z · message_queued at 2026-12-10T11:19:30.921Z
 - 2026-12-10T11:19:31Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T11:23:34Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
