@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 1890481
+last_close_out_gate_at: "2026-12-10T07:14:18.557Z"
 id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
@@ -14,9 +16,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T06:43:45Z"
-last_close_out_gate_ms: 1670911
-last_close_out_gate_at: "2026-12-10T06:19:08.490Z"
+updated_at: "2026-12-10T07:14:18Z"
 review_passes: 6
 last_check_failure: "repoos check at 2026-12-10T04:53:31.866Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
@@ -242,3 +242,5 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T05:43:00Z · message_queued at 2026-12-10T05:43:00.768Z
 - 2026-12-10T06:19:08Z · close-out gate completed in 1671s
 - 2026-12-10T06:43:45Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T07:14:18Z · close-out gate completed in 1890s
+
