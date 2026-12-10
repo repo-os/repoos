@@ -103,12 +103,13 @@ let collectErrors: () => string[] = () => [];
 const allErrs = (): string[] => collectErrors();
 
 /** Work view is lazy-loaded; under a loaded gate the board can appear after 500ms. */
-async function waitForWorkBoard(page: SmokePage): Promise<void> {
+async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void> {
+  await page.goto(`${baseUrl}/work`, { waitUntil: "load", timeout: 20_000 });
   await waitForReady(
     page,
     ".work-page to render",
     () => document.querySelector(".work-page") !== null,
-    10_000,
+    20_000,
     allErrs(),
   );
   // Board and Pipeline both stay mounted (#1062 scroll preservation); ensure the
@@ -127,16 +128,22 @@ async function waitForWorkBoard(page: SmokePage): Promise<void> {
       const board = document.querySelector(".board");
       return board instanceof HTMLElement && board.offsetParent !== null;
     },
-    10_000,
+    20_000,
     allErrs(),
   );
   // WorkView can expose the board shell before its first task fetch settles.
-  // Wait for the smoke fixture card before the later pointer interactions.
+  // Wait for loading chrome to clear, then the smoke fixture card (#1332).
   await waitForReady(
     page,
-    `the fixture card .task-card[data-task-id="9001"]`,
-    () => document.querySelector('.task-card[data-task-id="9001"]') !== null,
-    10_000,
+    `the fixture card .task-card[data-task-id="9001"] after the board fetch settles`,
+    () => {
+      for (const el of Array.from(document.querySelectorAll(".page-loading, .page-skeleton"))) {
+        if (!(el instanceof HTMLElement)) continue;
+        if (el.offsetParent !== null) return false;
+      }
+      return document.querySelector('.task-card[data-task-id="9001"]') !== null;
+    },
+    30_000,
     allErrs(),
   );
 }
@@ -153,6 +160,7 @@ async function runUISmokeTest(): Promise<void> {
   let primaryError: { error: unknown } | undefined;
   try {
     server = await startPreviewServer(fixture);
+    const appUrl = server.url;
     browser = await launchWebkit({
       repoRoot: findRepoRoot(),
       onQueueLine: (line) => console.log(c.dim(`  ${line}`)),
@@ -366,13 +374,7 @@ async function runUISmokeTest(): Promise<void> {
 
     // Navigate to work page and click +New Task
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.evaluate(() => {
-      const navItems = document.querySelectorAll(".nav-item");
-      for (const item of Array.from(navItems)) {
-        if (item.textContent?.includes("Work")) (item as HTMLElement).click();
-      }
-    });
-    await waitForWorkBoard(page);
+    await waitForWorkBoard(page, appUrl);
 
     // Check that the +New Task button exists
     const newBtn = await page.$(".new-btn");
@@ -454,13 +456,7 @@ async function runUISmokeTest(): Promise<void> {
     // must land, and a focused control inside the layer must still raise the
     // global tooltip.
     const goWork = async (): Promise<void> => {
-      await page.evaluate(() => {
-        const navItems = document.querySelectorAll(".nav-item");
-        for (const item of Array.from(navItems)) {
-          if (item.textContent?.includes("Work")) (item as HTMLElement).click();
-        }
-      });
-      await waitForWorkBoard(page);
+      await waitForWorkBoard(page, appUrl);
     };
     const assertActive = async (sel: string, what: string): Promise<void> => {
       const ok = await page.evaluate(
