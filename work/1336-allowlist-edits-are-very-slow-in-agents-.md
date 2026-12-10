@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T13:09:10Z"
+updated_at: "2026-12-10T13:09:16Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -55,3 +55,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T05:39:17Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T09:28:25Z · cli_override, model_override
 - 2026-12-10T13:09:10Z · status ready→active
+- 2026-12-10T13:09:16Z · message_delivered: 1 message(s)
