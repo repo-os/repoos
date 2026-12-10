@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T06:08:29Z"
+updated_at: "2026-12-10T06:10:06Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -74,3 +74,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:07:26Z · orphaned run process stopped · pid 25592 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js run smok · cpu 0s · age 17s
 - 2026-12-10T06:07:38Z · orphaned run process stopped · pid 25599 · /opt/homebrew/bin/bun run smoke · cpu 0s · age 31s
 - 2026-12-10T06:08:29Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T06:10:06Z · message_queued at 2026-12-10T06:10:06.055Z
