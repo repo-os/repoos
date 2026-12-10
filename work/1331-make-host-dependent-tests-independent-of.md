@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
@@ -35,3 +36,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T02:20:33Z · status inbox→ready
 - 2026-12-10T02:20:40Z · status ready→active, branch
 - 2026-12-10T02:26:09Z · message_queued at 2026-12-10T02:26:09.961Z
+
