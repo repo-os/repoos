@@ -11,7 +11,7 @@ branch: feat/review-task-card-shows-stale-contradicto
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T04:07:32Z"
-updated_at: "2026-12-10T05:53:29Z"
+updated_at: "2026-12-10T05:53:30Z"
 ---
 Nick reports a recurring bug (seen on #1322, and on many other RepoOS projects, not just this one): a task card in Review keeps showing old state until the page is manually refreshed.
 
@@ -42,3 +42,4 @@ Start by finding which task fields the card renders (review state, handoff/check
 - 2026-12-10T04:19:47Z · watchdog: auto-surfaced stuck task · status active→ready · agent never started — no session exists for this task · next step: resume the session manually from the task's worktree and check for uncommitted work
 - 2026-12-10T05:39:06Z · status ready→active
 - 2026-12-10T05:53:29Z · message_queued at 2026-12-10T05:53:29.849Z
+- 2026-12-10T05:53:30Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
