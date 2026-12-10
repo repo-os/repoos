@@ -12,7 +12,6 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
 updated_at: "2026-12-10T13:55:10Z"
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T13:49:06.686Z: repoos check failed: ui verification failed (2 issue(s)): [missing-target] Work mobile queue — 44px filter chips (target \"default\"): highlight [data-testid=mobile-work-queue] .mobile-chip-row matched nothing on /work (http://127.0.0.1:37911/work?shotState=board%3AseveralWorkingCards); [missing-target] Task drawer — scrollable tab strip on phone (target \"default\"): highlight .drawer-tabs-scroll matched nothing on /work?task=1252&tab=changes (http://127.0.0.1:37911/work?task=1252&tab=changes&shotS… (truncated)"
 handoff_signal_retry_count: 2
 ---
@@ -144,3 +143,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:54:20Z · message_queued at 2026-12-10T13:54:20.655Z
 - 2026-12-10T13:54:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T13:55:10Z · CTO nudge: held — handoff gate is running
+
