@@ -101,7 +101,9 @@ describe("waitForReady (#1332)", () => {
     const waitForFunction = vi.fn().mockResolvedValue(undefined);
     const page = { waitForFunction } as unknown as SmokePage;
     await waitForReady(page, "test widget", () => true, 1234);
-    expect(waitForFunction).toHaveBeenCalledWith(expect.any(Function), undefined, { timeout: 1234 });
+    expect(waitForFunction).toHaveBeenCalledWith(expect.any(Function), undefined, {
+      timeout: 1234,
+    });
   });
 
   it("names the missing condition and page errors on timeout", async () => {
