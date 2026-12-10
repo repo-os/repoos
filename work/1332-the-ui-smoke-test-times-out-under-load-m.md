@@ -78,3 +78,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T14:30:11Z · message_queued at 2026-12-10T14:30:11.794Z
 - 2026-12-10T14:30:12Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T14:33:22Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T14:33:22Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Prior check was interrupted mid-run. Re-running verification to completion. · stderr: (empty)
