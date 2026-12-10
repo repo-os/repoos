@@ -184,7 +184,7 @@ Recognition:
   REPOOS_BROWSER_CAPTURE_MODE ...`) makes it pass, with no source change.
 
 The fix is in the test worker setup, not in `validate.sh`: `check-env.ts`
-clears `VALIDATE_INJECTED_ENV_KEYS` (`tests/setup/validate-injected-env.ts`)
+clears `VALIDATE_INJECTED_ENV_KEYS` (`src/ui-app/tests/setup/validate-injected-env.ts`)
 once for every file, and `validate-env-isolation.test.ts` fails when
 `validate.sh` gains a `-e REPOOS_*` line that is not in that list. A test that
 deliberately exercises the managed check still saves, clears and restores the
@@ -399,7 +399,7 @@ timing-shaped tests:
 - `agent-review.test.ts` · reviewer chat — local `waitForAsync` / review-running
   polls used a hard **10s** ceiling while the shared helpers use 60s. A slow
   second `opencode` spawn under load missed the reviewer reply. **Pattern:** use
-  `WAIT_FOR_TIMEOUT_MS` / `WAIT_FOR_POLL_MS` from `tests/helpers.ts`.
+  `WAIT_FOR_TIMEOUT_MS` / `WAIT_FOR_POLL_MS` from `src/ui-app/tests/helpers.ts`.
 - `agent-drivers.test.ts` · engineer resource limits — `start()` can return
   `queued: true` for a capacity slot while still `ok: true`; the test only
   waited for the spawn log. **Pattern:** drain `isQueued` before asserting spawn
