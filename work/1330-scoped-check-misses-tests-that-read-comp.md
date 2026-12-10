@@ -12,7 +12,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T06:34:14Z"
+updated_at: "2026-12-10T06:40:42Z"
 last_close_out_gate_ms: 3057691
 last_close_out_gate_at: "2026-12-10T06:30:03.328Z"
 review_passes: 1
@@ -78,3 +78,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T05:27:10Z · note: review pass 1: good to go
 - 2026-12-10T06:30:03Z · close-out gate completed in 3058s
 - 2026-12-10T06:34:14Z · status done→done, release:success
+- 2026-12-10T06:40:42Z · message_dropped: 1 queued message(s) discarded — task is done
