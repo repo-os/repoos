@@ -146,6 +146,18 @@ function revealActiveTab() {
 }
 watch(activeTab, () => void nextTick(revealActiveTab), { flush: "post" });
 onMounted(() => void nextTick(revealActiveTab));
+// Tab widths can change after mount (web fonts, late content), which would push
+// the active tab back out of view: reveal it again whenever the strip resizes.
+const tabStrip = ref<HTMLElement | null>(null);
+let tabResize: ResizeObserver | undefined;
+watch(tabStrip, (strip) => {
+  tabResize?.disconnect();
+  if (!strip || typeof ResizeObserver === "undefined") return;
+  tabResize = new ResizeObserver(() => revealActiveTab());
+  for (const node of [strip, ...strip.children]) tabResize.observe(node);
+  void document.fonts?.ready.then(revealActiveTab);
+});
+onUnmounted(() => tabResize?.disconnect());
 
 watch(activeTab, (tab) => {
   if (tab === "playground") playgroundActivated.value = true;
@@ -802,7 +814,7 @@ onUnmounted(() => {
       <Button variant="outline" @click="config.load()">Retry</Button>
     </section>
 
-    <div class="agent-tabs" role="tablist" aria-label="Agent settings">
+    <div ref="tabStrip" class="agent-tabs" role="tablist" aria-label="Agent settings">
       <button
         v-for="(t, index) in AGENT_TABS"
         :id="`agents-tab-${t}`"
