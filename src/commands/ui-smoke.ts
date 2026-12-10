@@ -191,7 +191,9 @@ function formatSmokeErrors(): string {
   } catch {
     return "";
   }
-  return errors.length ? `\n  page console errors:\n${errors.map((e) => `    - ${e}`).join("\n")}` : "";
+  return errors.length
+    ? `\n  page console errors:\n${errors.map((e) => `    - ${e}`).join("\n")}`
+    : "";
 }
 
 async function runUISmokeTest(): Promise<void> {

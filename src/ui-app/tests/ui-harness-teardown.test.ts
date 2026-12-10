@@ -141,7 +141,13 @@ describe("waitForReady (#1332)", () => {
       ),
     ).rejects.toThrow(/page console errors:\n\s+- oops/);
     await expect(
-      waitForReady(page, "the board pane", () => false, 100, () => ["oops"]),
+      waitForReady(
+        page,
+        "the board pane",
+        () => false,
+        100,
+        () => ["oops"],
+      ),
     ).rejects.toThrow(/page state:.*loadingShell":true/);
   });
 

@@ -323,7 +323,9 @@ export async function waitForReady(
     const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
     const errors = formatPageErrors(pageErrors);
     const state = await formatPageState(page);
-    throw new Error(`Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}${state}`);
+    throw new Error(
+      `Timed out after ${timeout}ms waiting for ${what} (${reason})${errors}${state}`,
+    );
   }
 }
 
