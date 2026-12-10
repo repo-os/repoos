@@ -202,7 +202,10 @@ describe("cross-process local check slots", () => {
     const options = {
       slots: 2,
       lockRoot,
-      waitTimeoutMs: 3_000,
+      // Two expected queue timeouts run back to back; keep each short so the
+      // pair cannot approach the 5s test budget on a loaded host.
+      waitTimeoutMs: 300,
+      pollMs: 20,
       sharedAndroid: true,
       androidRunning: () => running,
     };
@@ -255,7 +258,9 @@ describe("cross-process local check slots", () => {
     const options = {
       slots: 1,
       lockRoot: join(root, "slots"),
-      waitTimeoutMs: 3_000,
+      // Two expected queue timeouts run back to back; keep them short.
+      waitTimeoutMs: 300,
+      pollMs: 20,
       sharedAndroid: true,
       androidRunning: () => true,
     };
