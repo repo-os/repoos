@@ -2,7 +2,7 @@
 id: "1333"
 title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
 type: chore
-status: active
+status: review
 priority: p3
 area: docs
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/docs-staleness-sweep-agents-md-docs-and-
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T12:35:06Z"
+updated_at: "2026-12-10T12:37:19Z"
 last_check_failure: "repoos check at 2026-12-10T10:58:01.441Z: repoos check failed: tests — Test Files 1 failed | 3 passed (4)"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 last_handoff_failure_sha: 132797fab544132a4db7626122ec643c8f3d90a4
@@ -91,3 +91,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T12:26:23Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-10T12:27:46Z · message_delivered: 1 message(s)
 - 2026-12-10T12:35:06Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T12:37:19Z · status active→review
