@@ -85,3 +85,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T09:28:20Z · model_override
 - 2026-12-10T09:28:22Z · message_delivered: 1 message(s)
 - 2026-12-10T09:38:52Z · message_queued at 2026-12-10T09:38:52.104Z
+- 2026-12-10T09:38:52Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
