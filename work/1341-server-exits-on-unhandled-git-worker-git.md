@@ -2,14 +2,14 @@
 id: "1341"
 title: Server exits on unhandled 'git worker git-command timed out after 9000ms' rejection
 type: bug
-status: inbox
+status: ready
 priority: p1
 area: core
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T16:33:01Z"
-updated_at: "2026-12-10T16:33:01Z"
+updated_at: "2026-12-10T19:54:07Z"
 ---
 ## Problem
 
@@ -32,3 +32,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 ## Activity
 
 - 2026-12-10T16:33:01Z · created · t@t
+- 2026-12-10T19:54:07Z · status inbox→ready
