@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T01:02:32Z"
+updated_at: "2026-12-10T01:06:02Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
 review_rounds: 1
@@ -222,3 +222,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T01:01:22Z · message_delivered: 2 message(s)
 - 2026-12-10T01:02:32Z · message_queued at 2026-12-10T01:02:32.532Z
 - 2026-12-10T01:02:32Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T01:06:02Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
