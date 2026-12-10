@@ -3,9 +3,6 @@ id: "1339"
 title: "Human: prove the Mac offscreen render recipe on a JaiNotes Mac view on the mini (follow-up to #1327)"
 type: chore
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: general
 depends_on: ["1327"]
@@ -32,3 +29,4 @@ updated_at: "2026-12-10T08:56:10Z"
 - 2026-12-10T08:55:53Z · created · t@t
 - 2026-12-10T08:55:58Z · needs_input
 - 2026-12-10T08:56:10Z · assigned_to
+- 2026-12-10T08:56:10Z · needs_input
