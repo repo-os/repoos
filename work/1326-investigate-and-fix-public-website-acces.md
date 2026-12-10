@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T01:10:25Z"
+updated_at: "2026-12-10T01:10:31Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/landing-clients.test.ts > For Clients landing page > shares navigation and theme links on the deep-link entry, tests/landing-clients.test.ts > For Clients landing page > does not replace the platform home page, tests/landing-clients.test.ts > For Clients landing page > lists the six built projects with their landing page links on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: 0e8eea1371f0e537982726a05fa0e2ed8a033c59
 last_check_failure: "repoos check at 2026-12-10T00:47:05.111Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -279,3 +279,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T01:06:55Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/landing-clients.test.ts > For Clients landing page > shares navigation and theme links on the deep-link entry, tests/landing-clients.test.ts > For Clients landing page > does not replace the platform home page, tests/landing-clients.test.ts > For Clients landing page > lists the six built projects with their landing page links on bee — fix it in the feature branch and re-run the gate
 - 2026-12-10T01:07:31Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T01:10:25Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T01:10:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Vitest doesn't define `__REPOOS_PRERENDER_FOR_CLIENTS__`, which breaks tests that mount `LandingApp`. Adding the same build-time define the landing client bundle uses. · stderr: (empty)
