@@ -21,6 +21,14 @@ const uiRoot = resolve(__dirname, "..");
 const distDir = resolve(uiRoot, "../../dist/ui");
 const WIDTHS = [375, 768, 1280] as const;
 const board = makeLargeBoard(1200);
+// Medians in docs/qa/2026-11-large-board-perf-qa.md are sub-second; budgets catch stalls,
+// with slack for remote validation hosts (shared CPU on tailnet runners).
+const TIMING = {
+  firstCardMs: 15_000,
+  filterPaintMs: 2500,
+  doneExpandMs: 6000,
+  idleFrameGapMs: 5000,
+} as const;
 
 describe("Work board with 1200 tasks (WebKit, generated fixture)", () => {
   let browser: Browser;
@@ -135,20 +143,22 @@ describe("Work board with 1200 tasks (WebKit, generated fixture)", () => {
 
   for (const width of WIDTHS) {
     it(`opens, filters, and scrolls at ${width}px within budget`, async () => {
-      const opts: MeasureOptions = { width, board, distDir, openRuns: 1 };
+      const opts: MeasureOptions = { width, board, distDir, openRuns: 3 };
       const { open, filters, doneColumn, idle } = await measureWidth(browser, opts);
 
       // Open: the first card paints, and the initial mount stays bounded.
-      expect(open.firstCardMs).toBeLessThan(15_000);
+      expect(open.firstCardMs, `first card at ${width}px`).toBeLessThan(TIMING.firstCardMs);
       // Since #1307 a phone mounts the same columns as the desktop board.
       expect(open.mountedCards).toBeLessThan(300);
 
       // Filters: each input reaches the next painted frame quickly.
-      for (const f of filters) expect(f.paintMs, f.action).toBeLessThan(1500);
+      for (const f of filters) {
+        expect(f.paintMs, `${f.action} at ${width}px`).toBeLessThan(TIMING.filterPaintMs);
+      }
 
       // Done column is windowed at every width: only a bounded slice of its
       // 980 cards is mounted at any point.
-      expect(doneColumn.expandMs).toBeLessThan(3000);
+      expect(doneColumn.expandMs, `Done expand at ${width}px`).toBeLessThan(TIMING.doneExpandMs);
       expect(doneColumn.maxMountedDoneCards).toBeGreaterThan(0);
       expect(doneColumn.maxMountedDoneCards).toBeLessThanOrEqual(40);
       // A card that stays mounted across a window shift must not move.
@@ -157,7 +167,9 @@ describe("Work board with 1200 tasks (WebKit, generated fixture)", () => {
       expect(doneColumn.clampedSteps).toBe(0);
 
       // Idle: no long stall while nothing is happening.
-      expect(idle.maxFrameGapMs).toBeLessThan(2000);
-    }, 240_000);
+      expect(idle.maxFrameGapMs, `idle frame gap at ${width}px`).toBeLessThan(
+        TIMING.idleFrameGapMs,
+      );
+    }, 360_000);
   }
 });
