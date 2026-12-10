@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T07:51:48Z"
+updated_at: "2026-12-10T07:52:07Z"
 last_check_failure: "repoos check at 2026-12-10T06:40:59.324Z: repoos check failed: ui-smoke — timed out — timed out after 300s"
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -30,6 +30,17 @@ Done cards stack with a consistent gap, never overlap, at any scroll position, i
 
 ## Notes for AI
 Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue and the card list component) and what changed in #1309/#1318 (git log -p on those files). Fix defects only; no new UI.
+
+## Shots
+```json
+[
+{
+  "label": "Work board Done column cards stacked without overlap",
+  "target": "default",
+  "route": "/work"
+}
+]
+```
 
 ## Screenshots
 
@@ -110,3 +121,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T07:48:46Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T07:50:47Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-10T07:51:48Z · message_delivered: 1 message(s)
+- 2026-12-10T07:52:07Z · body
