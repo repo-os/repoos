@@ -3,16 +3,13 @@ id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — Acceptance criterion 3 still lacks the JaiNotes Mac offscreen proof; SwiftUI in-repo proof was added after pass 2.
 priority: p1
 area: general
 assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:55:45Z"
+updated_at: "2026-12-10T08:56:15Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -96,3 +93,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:48:53Z · message_delivered: 1 message(s)
 - 2026-12-10T08:49:57Z · message_delivered: 1 message(s)
 - 2026-12-10T08:55:45Z · body: Acceptance criteria (added 1, removed 1)
+- 2026-12-10T08:56:15Z · needs_input (review-rounds-exhausted) cleared for review again by human
