@@ -17,7 +17,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T00:13:08Z"
+updated_at: "2026-12-10T00:28:11Z"
 review_passes: 3
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/core/cross-process-slots.ts, src/ui-app/tests/local-resource-gates.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 793b54c6d7134202d6952db119e7d9f3eb94f847
