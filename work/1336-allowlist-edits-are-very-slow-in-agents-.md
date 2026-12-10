@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T02:49:29Z"
+updated_at: "2026-12-10T03:26:28Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -44,3 +44,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T02:44:06Z · message_queued at 2026-12-10T02:44:06.825Z
 - 2026-12-10T02:49:29Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:26:28Z · message_delivered: 1 message(s)
