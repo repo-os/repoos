@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T07:47:43Z"
+updated_at: "2026-12-10T07:47:44Z"
 last_check_failure: "repoos check at 2026-12-10T06:40:59.324Z: repoos check failed: ui-smoke — timed out — timed out after 300s"
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -105,3 +105,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T07:21:59Z · body
 - 2026-12-10T07:23:44Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T07:47:43Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:39221/work) (http://127.0.0.1:39221/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:39221/work) (http://127.0.0.1:39221/work)
+- 2026-12-10T07:47:44Z · handoff failed · check failed after 2 automatic retries · ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:39221/work) (http://127.0.0.1:39221/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:39221/work) (http://127.0.0.1:39221/work)
