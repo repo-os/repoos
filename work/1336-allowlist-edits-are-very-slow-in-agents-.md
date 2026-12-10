@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T13:30:09Z"
+updated_at: "2026-12-10T13:33:09Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -65,3 +65,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T13:27:40Z · message_delivered: 1 message(s)
 - 2026-12-10T13:30:08Z · message_queued at 2026-12-10T13:30:08.839Z
 - 2026-12-10T13:30:09Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T13:33:09Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
