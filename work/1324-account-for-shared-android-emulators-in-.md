@@ -16,8 +16,6 @@ review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
 updated_at: "2026-12-10T04:54:44Z"
 last_check_failure: "repoos check at 2026-12-10T04:53:31.866Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > opens, filters, and scrolls at 1280px within budget on bee — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: 803716c9d22aa572aa31cb7dfa694ec5d6f77040
 review_passes: 5
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -223,3 +221,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T04:53:21Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T04:53:29Z · message_delivered: 1 message(s)
 - 2026-12-10T04:54:44Z · note: handoff requested (cli)
+
