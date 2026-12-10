@@ -11,7 +11,7 @@ branch: feat/server-exits-on-unhandled-git-worker-git
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T16:33:01Z"
-updated_at: "2026-12-10T21:01:39Z"
+updated_at: "2026-12-10T21:06:50Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T20:36:42.106Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
@@ -44,3 +44,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 - 2026-12-10T20:36:39Z · message_queued at 2026-12-10T20:36:39.343Z
 - 2026-12-10T20:36:41Z · message_delivered: 1 message(s)
 - 2026-12-10T21:01:39Z · body
+- 2026-12-10T21:06:50Z · CTO nudge: held — handoff gate is running
