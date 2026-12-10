@@ -690,8 +690,8 @@ function openTask(task: Task): void {
 }
 .mobile-search-clear {
   display: inline-grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
   border: 0;
@@ -798,7 +798,7 @@ function openTask(task: Task): void {
 }
 .mobile-chip {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   flex: 0 0 auto;
   align-items: center;
   padding: 0 11px;
@@ -823,7 +823,7 @@ function openTask(task: Task): void {
 .mobile-chip-select {
   width: auto;
   max-width: 170px;
-  min-height: 40px;
+  min-height: 44px;
   flex: 0 0 auto;
   padding: 0 11px;
   border-radius: 999px;
@@ -863,7 +863,7 @@ function openTask(task: Task): void {
   letter-spacing: 0;
 }
 .mobile-section-more {
-  min-height: 34px;
+  min-height: 44px;
   padding: 0 6px;
   border: 0;
   background: transparent;

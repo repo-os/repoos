@@ -1448,6 +1448,23 @@ function adjustFreeformHeight(): void {
 
 watch(freeformText, adjustFreeformHeight, { flush: "post" });
 
+// #1337: the phone tab strip is one scrolling row; keep the active tab visible.
+const drawerTabsEl = ref<HTMLElement | null>(null);
+function revealActiveDrawerTab() {
+  const strip = drawerTabsEl.value;
+  const el = strip?.querySelector<HTMLElement>(".tab-btn.active");
+  if (!strip || !el || strip.scrollWidth <= strip.clientWidth) return;
+  const a = el.getBoundingClientRect();
+  const b = strip.getBoundingClientRect();
+  const target = strip.scrollLeft + (a.left - b.left) - (b.width - a.width) / 2;
+  strip.scrollTo({ left: Math.max(0, target), behavior: "auto" });
+}
+watch(
+  () => [ui.activeTab, ui.active?.id],
+  () => revealActiveDrawerTab(),
+  { flush: "post" },
+);
+
 function clearFreeformDraft(): void {
   freeformText.value = "";
   ui.clearResolvedScreenshots();
@@ -6399,11 +6416,10 @@ watch(
             </div>
           </div>
         </div>
-        <!-- #1137/#1147: on a phone the seven tabs cannot shrink to fit. The
-             scroll modifier keeps them reachable at intermediate widths; the
-             phone stylesheet wraps the strip so every tab is visible at once
-             instead of hiding the last ones off-screen. -->
-        <div class="drawer-tabs" :class="{ 'drawer-tabs-scroll': isNarrow }">
+        <!-- #1137/#1337: on a phone the tab strip is one horizontally scrollable
+             row; the drawer scrolls the active tab into view so nothing hides
+             off-screen without an affordance. -->
+        <div ref="drawerTabsEl" class="drawer-tabs" :class="{ 'drawer-tabs-scroll': isNarrow }">
           <button
             type="button"
             class="tab-btn"

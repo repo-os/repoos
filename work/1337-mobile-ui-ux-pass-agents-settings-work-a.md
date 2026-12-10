@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T22:05:49Z"
-review_passes: 6
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
@@ -13,8 +11,10 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
+updated_at: "2026-12-10T22:04:59Z"
 last_close_out_gate_ms: 565779
 last_close_out_gate_at: "2026-12-10T20:05:14.930Z"
+review_passes: 5
 last_check_failure: "repoos check at 2026-12-10T19:15:48.150Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -239,19 +239,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T20:36:39Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T20:39:03Z · status review→active
 - 2026-12-10T20:39:05Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-10T20:54:12Z · note: handoff requested (cli)
-- 2026-12-10T21:19:05Z · note: ui verification passed: 3 of 3 shots captured with clean console
-- 2026-12-10T21:19:06Z · message_queued at 2026-12-10T21:19:06.893Z
-- 2026-12-10T21:19:07Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1337.md
-- 2026-12-10T21:19:07Z · message_delivered: 2 message(s)
-- 2026-12-10T21:24:08Z · engineer stopped by request
-- 2026-12-10T21:24:11Z · orphaned run process stopped · pid 29543 · sleep 40 · cpu 0s · age 10s
-- 2026-12-10T21:24:14Z · note: handoff requested (cli)
-- 2026-12-10T21:41:56Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — remote validation failed: test failure: tests/mobile-touch-affordances.test.ts > mobile web polish (#1139) > fits landscape phones and 768px tablets without clipping on thinkpad — fix it in the feature branch and re-run the gate · next step: the agent turn was interrupted — open the task and resume the session in its worktree to finish and hand off
-- 2026-12-10T21:41:58Z · note: handoff requested (cli)
-- 2026-12-10T21:46:38Z · CTO nudge: held — handoff gate is running
-- 2026-12-10T22:04:56Z · note: ui verification passed: 3 of 3 shots captured with clean console
 - 2026-12-10T22:04:59Z · status active→review
-- 2026-12-10T22:05:00Z · message_queued at 2026-12-10T22:05:00.954Z
-- 2026-12-10T22:05:48Z · note: review pass 6: good to go
-

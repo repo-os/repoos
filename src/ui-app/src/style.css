@@ -8879,7 +8879,55 @@
   }
 }
 @media (max-width: 719.98px) {
-  /* Mobile Agents page: header links and every tab/button reaches 44px (#1139). */
+  /* #1337: on a phone the sub-tab strip is ONE horizontally scrollable row
+     (scrollbar hidden, active tab scrolled into view by the view) instead of
+     wrapping onto three rows with dead gaps. Desktop keeps the wrapping strip. */
+  .agent-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .agent-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .agent-tabs .tab-btn {
+    flex: none;
+    white-space: nowrap;
+  }
+  /* Header help links: wrapped group with even gaps — flex-end on the base
+     toolbar leaves a lone link hugging the right edge on its own row (#1337). */
+  .agents-page .page-header .page-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+    align-content: flex-start;
+    gap: 10px;
+    row-gap: 10px;
+  }
+  .agents-page .page-header-actions .page-help-link {
+    margin-left: 0;
+  }
+  /* Tab strip and panels share the same 16px edge as .main / the page title. */
+  .agents-page .agent-tabs {
+    padding: 0;
+  }
+  .agents-page .agent-tab-panel {
+    padding: 0 0 6px;
+  }
+  .agents-page .sec-label--with-refresh {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .agents-page .sec-label--with-refresh .agents-refresh-models {
+    flex: 0 0 100%;
+    margin-left: 0;
+    width: auto;
+    align-self: flex-start;
+    justify-content: flex-start;
+  }
   .agent-tabs .tab-btn {
     min-width: 44px;
     padding: 10px 12px;
@@ -8897,6 +8945,37 @@
   .agents-page a {
     display: inline-flex;
     align-items: center;
+  }
+  /* Programmatic and keyboard focus must change the element's own outline.
+     Several controls in these panels only painted :focus-visible, which a
+     headless WebKit focus() does not always match, so the phone QA audit
+     reported no visible focus. */
+  .agents-page button:focus,
+  .agents-page a:focus,
+  .agents-page input:focus,
+  .agents-page select:focus,
+  .agents-page textarea:focus,
+  .agents-page [role="switch"]:focus {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+  /* Role chips and budget rows are inline rows with a 44px control inside.
+     Let them wrap inside the page gutter instead of sticking past the viewport. */
+  .agents-page .mr-role-chips,
+  .agents-page .budget-group-head,
+  .agents-page .budget-list,
+  .agents-page .budget-row {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .agents-page .mr-role-chip {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .agents-page .model-routing-panel,
+  .agents-page .budget-controls {
+    min-width: 0;
+    max-width: 100%;
   }
   /* Section eyebrows ("Default agents" + pricing link + Refresh models) are a
      tight desktop row; let them wrap on a phone instead of squeezing a control
@@ -11338,6 +11417,15 @@
 .agent-tab-panel {
   background: transparent;
   border: none;
+  padding: 0 18px 6px;
+  margin-bottom: 16px;
+}
+.agents-page .agent-tab-panel .sec-label {
+  padding-top: 16px;
+  margin-bottom: 4px;
+}
+.agents-page .agents-refresh-models {
+  margin-left: auto;
 }
 .agent-card {
   border: 1px solid var(--border);
@@ -17895,17 +17983,27 @@
   .drawer-tabs .tab-btn {
     min-height: 44px;
   }
-  /* #1147: horizontal scrolling still left the last tabs and the expand
-     control off-screen with no affordance that they existed. A phone has room
-     for the strip on two or three rows, so wrap it and show every tab at once.
-     Desktop keeps the single scrolling row. */
+  /* #1337: one horizontally scrollable row on a phone (supersedes the #1147
+     wrapped strip, which took three rows). The drawer scrolls the active tab
+     into view, so a tab past the edge is never silently hidden. */
   .drawer-tabs-scroll {
-    flex-wrap: wrap;
-    overflow-x: visible;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
   }
-  .drawer-quickbar,
-  .drawer-critical {
+  /* One 16px gutter for quickbar controls and merge-status cards (#1337). */
+  .drawer-pre-tabs {
     padding-inline: 16px;
+  }
+  .drawer-pre-tabs .drawer-quickbar,
+  .drawer-pre-tabs .drawer-critical {
+    padding-inline: 0;
+  }
+  .drawer-pre-tabs .drawer-status-summary,
+  .drawer-pre-tabs .drawer-done-error {
+    width: 100%;
+    margin-inline: 0;
+    box-sizing: border-box;
   }
   .drawer-quickbar .task-status-select {
     flex: 1 1 100%;
@@ -17920,8 +18018,6 @@
     min-width: 0;
     max-width: 52ch;
   }
-  /* The status card / done-error keep their own 22px gutter (scoped rules in
-     TaskDrawer beat a global override, and 22px already fits a 360px phone). */
   .drawer-body {
     padding: 16px;
     overflow-x: hidden;
