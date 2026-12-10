@@ -86,3 +86,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:43:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T08:44:51Z · status active→review
 - 2026-12-10T08:44:52Z · message_queued at 2026-12-10T08:44:52.416Z
+- 2026-12-10T08:44:52Z · note: shots: skipped — Docs site skipped: no docs shot declared
