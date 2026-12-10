@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T03:42:43Z"
+updated_at: "2026-12-10T03:42:58Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
 last_handoff_failure_sha: c28e5769af0fc28821437090020cc162a9e4734b
 handoff_signal_retry_count: 2
@@ -56,3 +56,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T03:42:39Z · message_queued at 2026-12-10T03:42:39.998Z
 - 2026-12-10T03:42:40Z · handoff failed · task-file handoff failed at check · repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed
 - 2026-12-10T03:42:43Z · orphaned run process stopped · pid 16944 · bun run --bun test -- --changed 55be96d2c · cpu 0s · age 9s
+- 2026-12-10T03:42:58Z · orphaned run process stopped · pid 16964 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos-worktrees/feat/scoped-check-miss · cpu 30s · age 23s
