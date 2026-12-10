@@ -66,3 +66,4 @@ Start by finding which task fields the card renders (review state, handoff/check
 - 2026-12-10T06:05:33Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-10T06:05:37Z · status active→review
 - 2026-12-10T06:05:37Z · note: Task body is underspecified: missing sections: Problem, Desired UX, Acceptance criteria
+- 2026-12-10T06:05:37Z · message_queued at 2026-12-10T06:05:37.770Z
