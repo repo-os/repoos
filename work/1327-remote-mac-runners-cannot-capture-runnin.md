@@ -1,20 +1,21 @@
 ---
-updated_at: "2026-12-10T08:19:41Z"
-review_passes: 2
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
-status: review
+status: active
 priority: p1
 area: general
 assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
+updated_at: "2026-12-10T08:19:42Z"
+review_rounds: 2
+routing_switches: 1
+routing_escalations: 1
+review_passes: 2
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/invented-evidence-prompts.test.ts > invented evidence defaults (#0698) > includes invented-evidence checks in the built-in review mission on mini — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: f7c2ca7fdd8d0bf011d64126894ad07f07d3f053
-review_rounds: 1
-routing_switches: 1
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-10T08:00:05.342Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -72,4 +73,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T08:19:36Z · message_queued at 2026-12-10T08:19:36.099Z
 - 2026-12-10T08:19:36Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/invented-evidence-prompts.test.ts > invented evidence defaults (#0698) > includes invented-evidence checks in the built-in review mission on mini — fix it in the feature branch and re-run the gate
 - 2026-12-10T08:19:40Z · note: review pass 2: needs some work
-
+- 2026-12-10T08:19:42Z · status review→active
