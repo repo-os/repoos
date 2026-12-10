@@ -156,15 +156,36 @@ export interface PropagateOptions {
 }
 
 /** Run `fn` for every item with a hard per-item timeout. */
-async function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+async function withTimeout<T>(
+  promise: Promise<T>,
+  ms: number,
+  fallback: T,
+  shouldContinue?: () => boolean,
+): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let pollTimer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<T>((resolve) => {
     timer = setTimeout(() => resolve(fallback), Math.max(0, ms));
   });
+  const superseded =
+    shouldContinue &&
+    new Promise<T>((resolve) => {
+      const tick = (): void => {
+        if (!shouldContinue()) {
+          resolve(fallback);
+          return;
+        }
+        pollTimer = setTimeout(tick, 100);
+      };
+      pollTimer = setTimeout(tick, 100);
+    });
   try {
-    return await Promise.race([promise, timeout]);
+    return await Promise.race(
+      superseded ? [promise, timeout, superseded] : [promise, timeout],
+    );
   } finally {
     if (timer) clearTimeout(timer);
+    if (pollTimer) clearTimeout(pollTimer);
   }
 }
 
@@ -205,7 +226,15 @@ export async function propagateAllowlistGroup(
         options.remoteExec(member.host, user, timeoutMs, command),
         timeoutMs,
         "",
+        options.shouldContinue,
       );
+      if (options.shouldContinue && !options.shouldContinue()) {
+        return {
+          ...member,
+          status: "refused",
+          reason: "superseded by a newer group change",
+        };
+      }
       const parsed = parseGroupApplyOutput(stdout);
       if (!parsed) {
         return {

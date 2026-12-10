@@ -32,6 +32,7 @@ import {
   propagateAllowlistGroup,
 } from "../../core/allowlist-group-sync.js";
 import {
+  buildAllowlistGroupState,
   getAllowlistGroupPropagation,
   mutateAllowlistGroup,
   propagationDeps,
@@ -789,7 +790,10 @@ models = ["gpt-6", "gpt-6.1-terra"]
           root?: string;
         }>;
       }>;
-      propagationDeps.buildState = (async (_cfg, opts) => {
+      propagationDeps.buildState = (async (
+        _cfg: Parameters<typeof buildAllowlistGroupState>[0],
+        opts: Parameters<typeof buildAllowlistGroupState>[1],
+      ) => {
         const state = await loadMembers();
         if (opts?.discoverRemote === false) return state;
         remoteDiscovers += 1;
@@ -819,6 +823,48 @@ models = ["gpt-6", "gpt-6.1-terra"]
         expect(polled.propagation.state).toBe("done");
       });
       expect(sshCalls).toBe(1);
+      expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toEqual([
+        "gpt-6",
+        "gpt-6.2",
+        "gpt-6.3",
+      ]);
+    });
+
+    it("aborts an in-flight SSH when a newer mutation supersedes it", async () => {
+      writeAllowlistGroup({
+        name: "acme",
+        version: 1,
+        updatedAt: "2026-11-16T10:00:00Z",
+        allowlist: [{ cli: "codex", models: ["gpt-6"] }],
+      });
+      writeRepo('budget.allowlistGroup = "acme"\n');
+      let releaseSsh: (v: string) => void = () => {};
+      let sshCalls = 0;
+      propagationDeps.buildState = fakeMembers();
+      propagationDeps.probeLogins = false;
+      propagationDeps.remoteExec = (() => {
+        sshCalls += 1;
+        if (sshCalls === 1) {
+          return new Promise<string>((resolve) => {
+            releaseSsh = resolve;
+          });
+        }
+        return Promise.resolve(JSON.stringify({ applied: true, status: "applied" }));
+      }) as never;
+
+      const first = mutate({ action: "add", cli: "codex", model: "gpt-6.2" });
+      await vi.waitFor(() => expect(sshCalls).toBe(1));
+      const t0 = Date.now();
+      await mutate({ action: "add", cli: "codex", model: "gpt-6.3" });
+      expect(Date.now() - t0).toBeLessThan(1500);
+      await vi.waitFor(async () => {
+        const polled = (await call(getAllowlistGroupPropagation)).payload;
+        expect(polled.propagation.state).toBe("done");
+        expect(polled.results.every((r: { status: string }) => r.status === "applied")).toBe(true);
+      });
+      expect(sshCalls).toBe(2);
+      releaseSsh(JSON.stringify({ applied: true, status: "applied" }));
+      await first;
       expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toEqual([
         "gpt-6",
         "gpt-6.2",

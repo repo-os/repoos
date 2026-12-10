@@ -125,6 +125,38 @@ function trackPropagation(res: {
   }, 1000);
 }
 
+function isPropagationStillRunning(
+  res: { propagation?: PropagationView | null; results?: GroupApplyView[] },
+  propagate: boolean,
+): boolean {
+  if (!propagate) return false;
+  if (res.propagation?.state === "running") return true;
+  return (res.results ?? []).some((result) => !result.local && result.status === "pending");
+}
+
+/** Never claim every member is updated until background propagation has finished. */
+function toastGroupPropagationOutcome(
+  headline: string,
+  res: { propagation?: PropagationView | null; results?: GroupApplyView[] },
+  propagate: boolean,
+): void {
+  if (isPropagationStillRunning(res, propagate)) {
+    repo.pushToast(`${headline} on this machine; updating other machines…`, "success");
+    return;
+  }
+  const remotes = (res.results ?? []).filter((result) => !result.local);
+  const failed = remotes.filter((result) => result.status !== "applied").length;
+  if (failed) {
+    repo.pushToast(`${headline}; ${failed} member(s) need attention`, "info");
+    return;
+  }
+  if (propagate && remotes.length > 0) {
+    repo.pushToast(`${headline} for every group member`, "success");
+    return;
+  }
+  repo.pushToast(headline, "success");
+}
+
 async function retryPropagation(): Promise<void> {
   try {
     trackPropagation(
@@ -334,19 +366,7 @@ async function runGroupMutation(
     await Promise.all([refreshGroup(), config.load()]);
     const target = model ? `${cli} + ${modelLabel(model, cli)}` : cli;
     const verb = action === "pause" ? "Paused" : "Resumed";
-    const stillPushing =
-      res.propagation?.state === "running" ||
-      lastResults.value.some((result) => result.status === "pending");
-    const failed = lastResults.value.filter(
-      (result) => result.status !== "applied" && result.status !== "pending",
-    ).length;
-    if (stillPushing) {
-      repo.pushToast(`${verb} ${target} on this machine; updating other machines…`, "success");
-    } else if (failed) {
-      repo.pushToast(`${verb} ${target}; ${failed} member(s) need attention`, "info");
-    } else {
-      repo.pushToast(`${verb} ${target} for every group member`, "success");
-    }
+    toastGroupPropagationOutcome(`${verb} ${target}`, res, propagateToMembers.value);
     return true;
   } catch (error) {
     groupError.value = error instanceof Error ? error.message : String(error);
@@ -453,6 +473,14 @@ async function mutateGroupEntry(
     // The local change is live; other machines update in the background.
     trackPropagation(res);
     await Promise.all([config.load(), refreshGroup()]);
+    const target = model
+      ? `${cli} + ${modelLabel(model, cli)}`
+      : cli;
+    const headline =
+      action === "add"
+        ? `Added ${target} to the allowlist group`
+        : `Removed ${target} from the allowlist group`;
+    toastGroupPropagationOutcome(headline, res, true);
     return true;
   } catch (error) {
     groupError.value = error instanceof Error ? error.message : String(error);
@@ -480,7 +508,6 @@ async function confirmAdd(): Promise<void> {
     }
     addDialog.open = false;
     flashAdded(cli, model);
-    repo.pushToast(`Added ${cli} + ${modelLabel(model, cli)} to the allowlist group`, "success");
     return;
   }
   const existing = rows.value.find((r) => r.cli === cli);
