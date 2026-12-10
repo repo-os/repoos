@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T15:19:56Z"
+updated_at: "2026-12-10T15:19:57Z"
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
@@ -92,3 +92,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T15:19:53Z · message_queued at 2026-12-10T15:19:53.873Z
 - 2026-12-10T15:19:54Z · handoff failed · task-file handoff failed at commit · git commit failed: fatal: Unable to create '/Users/nick/code/nick/repoos/.git/worktrees/the-ui-smoke-test-times-out-under-load-m/index.lock': File exists. · Another git process seems to be running in this repository, or the lock file may be stale
 - 2026-12-10T15:19:56Z · note: handoff requested (cli)
+- 2026-12-10T15:19:57Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
