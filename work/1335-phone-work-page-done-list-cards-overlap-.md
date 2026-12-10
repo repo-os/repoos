@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T10:12:36Z"
+updated_at: "2026-12-10T10:19:27Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
@@ -41,9 +41,9 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 "route": "/work",
 "highlight": "[data-mobile-column=\"done\"] .col-body",
 "steps": [
-  {
-    "click": ".mobile-column-position button[aria-label^=\"Done,\"]"
-  }
+{
+  "click": ".mobile-column-position button[aria-label^=\"Done,\"]"
+}
 ],
 "viewportWidth": 390,
 "viewportHeight": 844,
@@ -157,3 +157,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T10:08:34Z · body
 - 2026-12-10T10:11:56Z · body
 - 2026-12-10T10:12:36Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T10:19:27Z · note: handoff requested (ui-review)
