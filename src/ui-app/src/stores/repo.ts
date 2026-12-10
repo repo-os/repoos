@@ -1881,6 +1881,10 @@ export const useRepoStore = defineStore("repo", () => {
       flash(e.task.id);
       if (statusChanged) {
         startTransition(e.task.id, prevStatus!, e.task.status);
+        // #1338: entering or leaving review replaces the handoff record.
+        if (e.task.status === "review" || prevStatus === "review") {
+          void refreshHandoffStatus(e.task.id);
+        }
       }
       if (
         (statusChanged && (prevStatus === "done" || e.task.status === "done")) ||
@@ -2078,7 +2082,10 @@ export const useRepoStore = defineStore("repo", () => {
           pushToast(`#${e.id} stayed active — ${detail}`, "error");
         } else if (stage === "done") {
           setHandoffError(e.id, null);
-        } else if (stage === "superseded") {
+        }
+        // #1338: every terminal stage rewrites the server's handoff record, so
+        // re-read it; otherwise the store keeps a stale `running` snapshot.
+        if (["done", "failed", "superseded", "deferred", "review"].includes(stage)) {
           void refreshHandoffStatus(e.id);
         }
       } else if (e.step.startsWith("checkpoint-recovery")) {
@@ -2301,6 +2308,9 @@ export const useRepoStore = defineStore("repo", () => {
         run.scope = e.scope;
         run.machine = e.machine;
       }
+      // #1338: a finished check changes the handoff record (running → passed /
+      // superseded); without a re-read the card kept "Reviewing … stale".
+      void refreshHandoffStatus(e.taskId);
     }
   }
 

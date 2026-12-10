@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1164643
-last_close_out_gate_at: "2026-12-10T07:35:44.092Z"
 id: "1338"
 title: Review task card shows stale/contradictory state until the page is refreshed (reviewing vs stale evidence)
 type: bug
-status: review
+status: done
 priority: p1
 area: web
+merged_commit: 85fa239bd7c5fe11ba7b5272e6ffaa0c17bd28f8
 assigned_to: ai
 created_by: t@t
 branch: feat/review-task-card-shows-stale-contradicto
@@ -14,6 +13,8 @@ cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T04:07:32Z"
 updated_at: "2026-12-10T07:35:44Z"
+last_close_out_gate_ms: 1164643
+last_close_out_gate_at: "2026-12-10T07:35:44.092Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T06:01:23.329Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:46117/work) (http://127.0.0.1:46117/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:46117/work) (http://127.0.0.1:46117/work)"
 ---
