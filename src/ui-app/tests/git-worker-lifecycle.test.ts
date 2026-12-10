@@ -1,8 +1,8 @@
 import { EventEmitter } from "node:events";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { spawn } from "node:child_process";
@@ -55,11 +55,14 @@ describe("Git worker lifecycle", () => {
   it("keeps the server alive for a detached timed-out git call and logs a warning", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-git-timeout-"));
     try {
+      const repoRoot = existsSync(resolve("src/server/git-worker.ts"))
+        ? resolve(".")
+        : resolve("../..");
       const script = `
         import { EventEmitter } from "node:events";
         import { PassThrough } from "node:stream";
-        import { GitWorker } from ${JSON.stringify(new URL("../../server/git-worker.ts", import.meta.url).href)};
-        import { registerFatalHandlersOnce } from ${JSON.stringify(new URL("../../server/server.ts", import.meta.url).href)};
+        import { GitWorker } from ${JSON.stringify(join(repoRoot, "src/server/git-worker.ts"))};
+        import { registerFatalHandlersOnce } from ${JSON.stringify(join(repoRoot, "src/server/server.ts"))};
         registerFatalHandlersOnce();
         const child = new EventEmitter();
         Object.assign(child, { stdin: new PassThrough(), stdout: new PassThrough(), stderr: new PassThrough(),
