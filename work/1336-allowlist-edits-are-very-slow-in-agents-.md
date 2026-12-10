@@ -2,7 +2,7 @@
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
-status: review
+status: active
 priority: p2
 area: [web, server]
 assigned_to: ai
