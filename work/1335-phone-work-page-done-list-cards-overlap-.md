@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T06:28:30Z"
+updated_at: "2026-12-10T06:40:45Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T06:10:09.141Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
@@ -91,3 +91,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:26:38Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped check is running in the background and I'll be notified when it finishes. I'm not handing off yet because the last finalization run failed on ui-smoke. I want a green local result first. · stderr: (empty)
 - 2026-12-10T06:26:40Z · message_delivered: 1 message(s)
 - 2026-12-10T06:28:30Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T06:40:45Z · message_queued at 2026-12-10T06:40:45.635Z
