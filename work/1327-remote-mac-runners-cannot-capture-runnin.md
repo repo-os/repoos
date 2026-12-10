@@ -80,3 +80,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:19:45Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T08:22:02Z · message_delivered: 1 message(s)
 - 2026-12-10T08:23:07Z · body: Evidence blocker (added)
+- 2026-12-10T08:23:07Z · message_queued at 2026-12-10T08:23:07.877Z
