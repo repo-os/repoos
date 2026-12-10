@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T02:03:32Z"
-review_passes: 2
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
@@ -13,6 +11,8 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
+updated_at: "2026-12-10T02:03:34Z"
+review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
 review_rounds: 1
@@ -233,4 +233,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T02:03:29Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
 - 2026-12-10T02:03:31Z · message_queued at 2026-12-10T02:03:31.177Z
 - 2026-12-10T02:03:32Z · note: review pass 2: good to go
-
+- 2026-12-10T02:03:34Z · watchdog: restarting engineer because a queued message waited 9m with no live process
