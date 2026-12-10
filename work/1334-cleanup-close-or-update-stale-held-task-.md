@@ -2,16 +2,16 @@
 id: "1334"
 title: "Cleanup: close or update stale held task #0848 (For Clients project showcase)"
 type: chore
-status: ready
+status: active
 priority: p3
 area: docs
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/cleanup-close-or-update-stale-held-task-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:13Z"
-updated_at: "2026-12-10T16:24:27Z"
+updated_at: "2026-12-10T16:24:30Z"
 ---
 ## Problem
 #0848 is a human-held KIV task ("add a Built with RepoOS project showcase to For Clients when content is ready"). Since then the repoos.org homepage shipped a Built with RepoOS section with six approved projects (#1315, #1316). The task text lists different candidates and may mislead the next driver.
@@ -32,3 +32,4 @@ Tiny task: a task-metadata edit plus a report. Leave it `held` and assigned to t
 - 2026-12-10T02:12:13Z · created · t@t
 - 2026-12-10T16:24:24Z · cli_override, model_override
 - 2026-12-10T16:24:27Z · status inbox→ready
+- 2026-12-10T16:24:30Z · status ready→active, branch
