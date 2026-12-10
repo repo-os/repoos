@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T09:44:09Z"
+updated_at: "2026-12-10T09:59:02Z"
 last_check_failure: "repoos check at 2026-12-10T08:54:21.366Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 review_passes: 4
 review_rounds: 2
@@ -116,15 +116,15 @@ Out of scope: redesigning or rewriting landing copy, changing the docs site's ow
 ```json
 [
 {
-  "label": "Built with RepoOS catalogue (SSR in HTML)",
-  "target": "Landing page",
-  "route": "/",
-  "highlight": "#built-with-repoos",
-  "steps": [
-    {
-      "waitFor": "#built-with-repoos"
-    }
-  ]
+"label": "Built with RepoOS catalogue (SSR in HTML)",
+"target": "Landing page",
+"route": "/",
+"highlight": "#built-with-repoos",
+"steps": [
+  {
+    "waitFor": "#built-with-repoos"
+  }
+]
 }
 ]
 ```
@@ -401,3 +401,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T09:38:50Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T09:42:42Z · message_delivered: 1 message(s)
 - 2026-12-10T09:44:09Z · body
+- 2026-12-10T09:59:02Z · message_queued at 2026-12-10T09:59:02.273Z
