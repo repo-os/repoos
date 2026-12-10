@@ -88,16 +88,52 @@ export function makeSmokeFixture(): string {
   return root;
 }
 
+/** Looser waits during handoff `repoos check` when the host is already running tests. */
+const SMOKE_WAIT_WORK_MS = 25_000;
+/** Board shell can paint before the index fetch exposes the smoke fixture card. */
+const SMOKE_WAIT_FIXTURE_TASK_MS = 40_000;
+const SMOKE_WAIT_LAYOUT_MS = 15_000;
+const SMOKE_WAIT_QUICK_MS = 10_000;
+
+type PlaywrightWaitFor = {
+  waitForFunction: (
+    fn: () => boolean,
+    arg?: unknown,
+    options?: { timeout?: number },
+  ) => Promise<unknown>;
+};
+
+async function smokeWaitFor(
+  page: SmokePage,
+  label: string,
+  fn: () => boolean,
+  timeoutMs: number,
+): Promise<void> {
+  const waiter = page as unknown as PlaywrightWaitFor;
+  try {
+    // Third-arg options: some Playwright builds treat a lone `{ timeout }` object as the
+    // pageFunction argument and fall back to the 30s default — handoff flakes (#1322).
+    await waiter.waitForFunction(fn, undefined, { timeout: timeoutMs });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    throw new Error(`${label}: ${msg}`);
+  }
+}
+
 /**
  * Start the dev server, run Playwright WebKit smoke tests, then stop.
  * Exports failures as thrown errors. Server startup + webkit launch share the
  * harness in ui-harness.ts with the screenshot script (#0213).
  */
 /** Work view is lazy-loaded; under a loaded gate the board can appear after 500ms. */
-async function waitForWorkBoard(page: SmokePage): Promise<void> {
-  await page.waitForFunction(() => document.querySelector(".work-page") !== null, {
-    timeout: 10_000,
-  });
+async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void> {
+  await page.goto(`${baseUrl}/work`, { waitUntil: "load", timeout: 20_000 });
+  await smokeWaitFor(
+    page,
+    "work page mount",
+    () => document.querySelector(".work-page") !== null,
+    SMOKE_WAIT_WORK_MS,
+  );
   // Board and Pipeline both stay mounted (#1062 scroll preservation); ensure the
   // board is the active pane before smoke clicks task cards on it.
   await page.evaluate(() => {
@@ -107,18 +143,28 @@ async function waitForWorkBoard(page: SmokePage): Promise<void> {
       }
     }
   });
-  await page.waitForFunction(
+  await smokeWaitFor(
+    page,
+    "work board visible",
     () => {
       const board = document.querySelector(".board");
       return board instanceof HTMLElement && board.offsetParent !== null;
     },
-    { timeout: 10_000 },
+    SMOKE_WAIT_WORK_MS,
   );
   // WorkView can expose the board shell before its first task fetch settles.
   // Wait for the smoke fixture card before the later pointer interactions.
-  await page.waitForFunction(
-    () => document.querySelector('.task-card[data-task-id="9001"]') !== null,
-    { timeout: 10_000 },
+  await smokeWaitFor(
+    page,
+    "smoke fixture task card",
+    () => {
+      for (const el of Array.from(document.querySelectorAll(".page-loading, .page-skeleton"))) {
+        if (!(el instanceof HTMLElement)) continue;
+        if (el.offsetParent !== null) return false;
+      }
+      return document.querySelector('.task-card[data-task-id="9001"]') !== null;
+    },
+    SMOKE_WAIT_FIXTURE_TASK_MS,
   );
 }
 
@@ -134,6 +180,7 @@ async function runUISmokeTest(): Promise<void> {
   let primaryError: { error: unknown } | undefined;
   try {
     server = await startPreviewServer(fixture);
+    const appUrl = server.url;
     browser = await launchWebkit({
       repoRoot: findRepoRoot(),
       onQueueLine: (line) => console.log(c.dim(`  ${line}`)),
@@ -212,11 +259,13 @@ async function runUISmokeTest(): Promise<void> {
     ): Promise<void> => {
       await page.setViewportSize({ width, height: width < 600 ? 812 : 900 });
       await page.goto(url, { waitUntil: "load", timeout: 20_000 });
-      await page.waitForFunction(
+      await smokeWaitFor(
+        page,
+        `${label} app ready`,
         () =>
           document.readyState === "complete" &&
           Boolean(document.querySelector("#app")?.textContent?.trim()),
-        { timeout: 5_000 },
+        SMOKE_WAIT_QUICK_MS,
       );
       const dims = await page.evaluate(() => ({
         scrollWidth: document.body.scrollWidth,
@@ -246,9 +295,11 @@ async function runUISmokeTest(): Promise<void> {
           timeout: 20_000,
         },
       );
-      await page.waitForFunction(
+      await smokeWaitFor(
+        page,
+        `${label} shot fixture ready`,
         () => Boolean(document.querySelector("#app")?.textContent?.trim()),
-        { timeout: 8_000 },
+        SMOKE_WAIT_LAYOUT_MS,
       );
       const result = await page.evaluate(() => {
         const width = window.innerWidth;
@@ -340,13 +391,7 @@ async function runUISmokeTest(): Promise<void> {
 
     // Navigate to work page and click +New Task
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.evaluate(() => {
-      const navItems = document.querySelectorAll(".nav-item");
-      for (const item of Array.from(navItems)) {
-        if (item.textContent?.includes("Work")) (item as HTMLElement).click();
-      }
-    });
-    await waitForWorkBoard(page);
+    await waitForWorkBoard(page, appUrl);
 
     // Check that the +New Task button exists
     const newBtn = await page.$(".new-btn");
@@ -428,13 +473,7 @@ async function runUISmokeTest(): Promise<void> {
     // must land, and a focused control inside the layer must still raise the
     // global tooltip.
     const goWork = async (): Promise<void> => {
-      await page.evaluate(() => {
-        const navItems = document.querySelectorAll(".nav-item");
-        for (const item of Array.from(navItems)) {
-          if (item.textContent?.includes("Work")) (item as HTMLElement).click();
-        }
-      });
-      await waitForWorkBoard(page);
+      await waitForWorkBoard(page, appUrl);
     };
     const assertActive = async (sel: string, what: string): Promise<void> => {
       const ok = await page.evaluate(
@@ -497,14 +536,16 @@ async function runUISmokeTest(): Promise<void> {
     await goWork();
     await page.click('.task-card[data-task-id="9001"]');
     await page.waitForTimeout(600); // drawer opens on the Review tab
-    await page.waitForFunction(
+    await smokeWaitFor(
+      page,
+      "send-to-engineer control enabled",
       () => {
         const btn = Array.from(document.querySelectorAll("button")).find((b) =>
           (b.textContent ?? "").includes("Send engineer"),
         );
         return Boolean(btn && !btn.hasAttribute("disabled"));
       },
-      { timeout: 5_000 },
+      SMOKE_WAIT_QUICK_MS,
     );
     await page.evaluate(() => {
       const btn = Array.from(document.querySelectorAll("button")).find((b) =>
@@ -548,7 +589,9 @@ async function runUISmokeTest(): Promise<void> {
         waitUntil: "load",
         timeout: 20_000,
       });
-      await page.waitForFunction(
+      await smokeWaitFor(
+        page,
+        "phone drawer settled",
         () => {
           const drawer = document.querySelector(".drawer");
           if (!(drawer instanceof HTMLElement)) return false;
@@ -560,7 +603,7 @@ async function runUISmokeTest(): Promise<void> {
           // (#1137). Wait for the transform to settle before measuring.
           return getComputedStyle(drawer).transform === "none";
         },
-        { timeout: 10_000 },
+        SMOKE_WAIT_WORK_MS,
       );
       await page.waitForTimeout(250);
 
@@ -723,11 +766,13 @@ async function runUISmokeTest(): Promise<void> {
             }
           }
         });
-        await recovPage.waitForFunction(
+        await smokeWaitFor(
+          recovPage,
+          "stale-ui recovery banner",
           () =>
             document.querySelector(".ui-recovery-banner") !== null ||
             document.body.innerText.includes("RepoOS was updated"),
-          { timeout: 5_000 },
+          SMOKE_WAIT_QUICK_MS,
         );
       } finally {
         await recovPage.close();
@@ -767,11 +812,13 @@ async function runUISmokeTest(): Promise<void> {
               waitUntil: "load",
               timeout: 20_000,
             });
-            await checksPage.waitForFunction(
+            await smokeWaitFor(
+              checksPage,
+              `checks page at ${width}px (${appearance})`,
               () =>
                 document.querySelector(".ck-title") !== null &&
                 document.querySelector('[role="tab"][aria-selected="true"]') !== null,
-              { timeout: 10_000 },
+              SMOKE_WAIT_WORK_MS,
             );
 
             const renderedAppearance = await checksPage.evaluate(
