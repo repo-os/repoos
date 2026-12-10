@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T09:28:25Z"
+updated_at: "2026-12-10T13:09:06Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
