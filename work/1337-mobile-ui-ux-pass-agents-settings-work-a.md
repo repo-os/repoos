@@ -1,9 +1,8 @@
 ---
-handoff_signal_retry_count: 2
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: active
+status: ready
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -12,7 +11,8 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T02:49:49Z"
+updated_at: "2026-12-10T02:56:04Z"
+handoff_signal_retry_count: 2
 ---
 ## Problem
 Several RepoOS screens look desktop-shaped on a phone (Nick, 2026-12-10, Android Hub). In the attached Agents page: the three header links wrap loosely, the tab bar wraps into three rows of text-only tabs with big gaps, spacing between sections is uneven, and content is far from the edges in some places and flush in others. The same kind of issues were reported on the Work page (#1318).
@@ -52,4 +52,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T02:44:31Z · message_queued at 2026-12-10T02:44:31.039Z
 - 2026-12-10T02:49:49Z · message_queued at 2026-12-10T02:49:49.285Z
-
+- 2026-12-10T02:56:04Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
