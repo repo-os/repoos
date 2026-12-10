@@ -20,7 +20,7 @@ describe("handoff status follows live events (#1338)", () => {
   it.each(["done", "failed", "superseded", "deferred"])(
     "re-reads handoff status on handoff:%s",
     async (stage) => {
-      const fetchMock = vi.fn(async () =>
+      const fetchMock = vi.fn(async (_url: string) =>
         json({ state: "superseded", step: null, updatedAt: null, attempt: 1 }),
       );
       vi.stubGlobal("fetch", fetchMock);
