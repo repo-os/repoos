@@ -3,6 +3,12 @@ id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
 status: ready
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: the agent process exited with an error — open the task to see the full output
+debug_tldr: "The scoped repoos check was killed with exit 137, likely memory pressure from the parallel test loops — rerun it on an idle machine."
+debug_tldr_at: "2026-12-10T03:47:21Z"
+debug_tldr_key: dev-error|the agent process exited with an error — open the task to see the full output
 priority: p2
 area: core
 assigned_to: ai
@@ -11,8 +17,9 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T03:12:03Z"
+updated_at: "2026-12-10T03:47:21Z"
 handoff_signal_retry_count: 2
+dev_error_count: 1
 ---
 ## Problem
 Several tests pass or fail depending on the live state of the host, which makes close-outs flaky: `tests/servers-command.test.ts` > "groups running, inactive, and stale entries, deduplicates roots, and omits removed roots" failed on a host with real RepoOS servers registered; `tests/debugger-integration.test.ts` > "does not re-broadcast a turn the panel already drew optimistically (#0443)" failed under load; `src/ui-app/tests/local-resource-gates.test.ts` cases for the slot pool fail with slot timeouts when other checks hold real slots in `~/.repoos/local-check-slots`.
@@ -42,3 +49,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T02:38:32Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T02:44:00Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-10T03:12:03Z · message_delivered: 2 message(s)
+- 2026-12-10T03:47:09Z · agent exited with an error (claude) · the agent process exited with an error — open the task to see the full output
