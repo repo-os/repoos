@@ -122,3 +122,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T15:17:31Z · agent exited with an error (cursor) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
 - 2026-12-10T16:09:21Z · needs_input
 - 2026-12-10T16:16:46Z · message_queued at 2026-12-10T16:16:46.385Z
+- 2026-12-10T16:16:46Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
