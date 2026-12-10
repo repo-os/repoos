@@ -142,3 +142,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:54:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Updating shot declarations: use fixture task `9999`, correct Work selectors, and `.drawer-tabs` for the highlight. · stderr: (empty)
 - 2026-12-10T13:54:13Z · message_delivered: 1 message(s)
 - 2026-12-10T13:54:20Z · message_queued at 2026-12-10T13:54:20.655Z
+- 2026-12-10T13:54:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
