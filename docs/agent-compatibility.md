@@ -85,7 +85,7 @@ Two modes: **fixture** (deterministic, against a fake binary that exercises the
 same argument shapes — what the test suite runs) and **live** (the same seats
 against the real installed binary — `repoos doctor --probe`). The one-shot,
 resume, and cancellation seams each start a real harness run in live mode, so
-all three can consume provider tokens.
+all three can consume provider tokens. The Codex one-shot additionally requires a successful shell command event with the expected output, using the engineer permission flag. Plain doctor warns when distinct Codex installations are found on PATH, since an older code-mode host can break a newer CLI.
 
 Where a seam's output is opencode-specific (`--format json` events), the
 validator lives in the same module: `parseEventStream` /
