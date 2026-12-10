@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T01:01:20Z"
+updated_at: "2026-12-10T01:01:21Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
 review_rounds: 1
@@ -216,3 +216,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T01:00:17Z · message_queued at 2026-12-10T01:00:17.399Z
 - 2026-12-10T01:00:17Z · handoff failed · task-file handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded.
 - 2026-12-10T01:01:20Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-10T01:01:21Z · message_queued at 2026-12-10T01:01:21.181Z
