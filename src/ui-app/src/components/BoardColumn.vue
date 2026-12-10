@@ -143,7 +143,11 @@ function recordHeight(el: HTMLElement): boolean {
   if (actualHeights.get(id) === height) return false;
   actualHeights.set(id, height);
   const body = bodyEl.value;
-  if (body && height !== previous && el.getBoundingClientRect().top < body.getBoundingClientRect().top) {
+  if (
+    body &&
+    height !== previous &&
+    el.getBoundingClientRect().top < body.getBoundingClientRect().top
+  ) {
     body.scrollTop += height - previous;
   }
   return true;
