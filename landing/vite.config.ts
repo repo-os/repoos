@@ -3,6 +3,7 @@ import vue from "@vitejs/plugin-vue";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import { themeBootPlugin } from "./vite-plugin-theme-boot.js";
+import { prerenderPlugin } from "./vite-plugin-prerender.js";
 import { llmsTxtPlugin } from "./vite-plugin-llms-txt.js";
 
 // repoos.org marketing app. Static pages plus a separate Worker for enquiries.
@@ -16,9 +17,13 @@ const sharedRoot = fileURLToPath(new URL("../shared", import.meta.url));
 
 export default defineConfig({
   root: appRoot,
+  define: {
+    __REPOOS_PRERENDER_FOR_CLIENTS__: JSON.stringify(false),
+  },
   plugins: [
     themeBootPlugin(),
     llmsTxtPlugin(),
+    prerenderPlugin(),
     vue(),
     tailwindcss(),
     {

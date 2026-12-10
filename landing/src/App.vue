@@ -22,13 +22,25 @@ import {
   appendThemeToUrl,
 } from "./theme-resolve";
 
-const isForClients = /^\/for-clients(?:\/(?:index\.html)?)?$/.test(window.location.pathname);
+function prerenderForClientsFlag(): boolean {
+  try {
+    return __REPOOS_PRERENDER_FOR_CLIENTS__;
+  } catch {
+    return false;
+  }
+}
+
+const isForClients =
+  prerenderForClientsFlag() ||
+  (typeof window !== "undefined" &&
+    /^\/for-clients(?:\/(?:index\.html)?)?$/.test(window.location.pathname));
 const releaseVersion = `v${CURRENT_RELEASE.version}`;
 const releaseDate = formatReleaseDate();
 function siteLink(path: string): string {
   const url = new URL(
     appendThemeToUrl(
-      new URL(path, window.location.origin).href,
+      new URL(path, typeof window === "undefined" ? "https://repoos.org" : window.location.origin)
+        .href,
       designTheme.value,
       appearance.value,
     ),

@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 2876124
-last_close_out_gate_at: "2026-12-10T16:09:38.291Z"
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: review
+status: done
 priority: p1
 area: landing
+merged_commit: 97397a378286249d0a8db887ba048f0303a754eb
 assigned_to: ai
 created_by: hello@repoos.org
 branch: feat/landing-page-must-be-readable-without-ja
@@ -16,6 +15,8 @@ review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
 updated_at: "2026-12-10T16:09:38Z"
+last_close_out_gate_ms: 2876124
+last_close_out_gate_at: "2026-12-10T16:09:38.291Z"
 review_passes: 6
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 97397a378286249d0a8db887ba048f0303a754eb

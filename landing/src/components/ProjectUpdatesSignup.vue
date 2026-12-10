@@ -35,7 +35,9 @@ function parseEndpointOrigin(value: string | undefined): string {
 }
 
 function readConfirmationState(): ConfirmationState | "" {
-  const value = new URLSearchParams(window.location.search).get("updates");
+  const value = new URLSearchParams(
+    typeof window === "undefined" ? "" : window.location.search,
+  ).get("updates");
   return value === "confirmed" || value === "expired" || value === "used" || value === "failed"
     ? value
     : "";
