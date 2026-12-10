@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T19:05:32Z"
-review_passes: 2
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
@@ -10,11 +8,13 @@ area: [core, web]
 assigned_to: ai
 created_by: t@t
 branch: feat/the-ui-smoke-test-times-out-under-load-m
-cli_override: cursor
-model_override: grok-4.7-low
+cli_override: opencode
+model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:11:58Z"
-last_check_failure: "repoos check at 2026-12-10T18:43:54.923Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work)"
+updated_at: "2026-12-10T19:04:16Z"
 review_rounds: 1
+review_passes: 1
+last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -31,18 +31,6 @@ The smoke test waits for a concrete readiness signal (a rendered element or a re
 
 ## Notes for AI
 Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrome profile). src/commands/ui-smoke.ts and scripts/ui-smoke.mjs.
-
-## Shots
-```json
-[
-{
-"label": "Work board after the board fetch settles",
-"target": "default",
-"route": "/work",
-"highlight": ".work-page"
-}
-]
-```
 
 ## Activity
 
@@ -134,32 +122,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T17:02:55Z · note: review pass 1: needs some work
 - 2026-12-10T17:02:57Z · message_delivered: 1 message(s)
 - 2026-12-10T17:02:58Z · status review→active
-- 2026-12-10T17:09:22Z · engineer stopped by request
-- 2026-12-10T17:09:23Z · cli_override, model_override
-- 2026-12-10T17:16:24Z · body
-- 2026-12-10T17:31:49Z · CTO nudge: held — handoff gate is running
-- 2026-12-10T17:59:05Z · handoff failed · remote validation failed: test failure: gate exit 1 on thinkpad — fix it in the feature branch and re-run the gate
-- 2026-12-10T17:59:05Z · message_queued at 2026-12-10T17:59:05.691Z
-- 2026-12-10T18:01:49Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-10T18:02:13Z · watchdog: restarting engineer because a queued message waited 3m with no live process
-- 2026-12-10T18:02:18Z · message_delivered: 1 message(s)
-- 2026-12-10T18:11:50Z · message_queued at 2026-12-10T18:11:50.056Z
-- 2026-12-10T18:11:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-12-10T18:14:55Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-10T18:14:55Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The card wait used `requestAnimationFrame` polling. After the board went idle, WebKit stopped firing frames, so the fixture card could be on the page and the wait still ran out the full 120s. I'll wait on a board-settled signal and poll on… · stderr: (empty)
-- 2026-12-10T18:14:55Z · message_delivered: 1 message(s)
-- 2026-12-10T18:16:49Z · message_queued at 2026-12-10T18:16:49.987Z
-- 2026-12-10T18:16:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-12-10T18:17:11Z · orphaned run process stopped · pid 85355 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 9m
-- 2026-12-10T18:21:49Z · CTO nudge: held — handoff gate is running
-- 2026-12-10T18:43:50Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work)
-- 2026-12-10T18:43:51Z · message_queued at 2026-12-10T18:43:51.629Z
-- 2026-12-10T18:43:54Z · message_delivered: 1 message(s)
-- 2026-12-10T18:44:43Z · body
-- 2026-12-10T18:53:22Z · body
-- 2026-12-10T19:01:49Z · CTO nudge: held — handoff gate is running
-- 2026-12-10T19:04:13Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-10T19:04:16Z · status active→review
-- 2026-12-10T19:04:16Z · message_queued at 2026-12-10T19:04:16.642Z
-- 2026-12-10T19:05:32Z · note: review pass 2: good to go
-
