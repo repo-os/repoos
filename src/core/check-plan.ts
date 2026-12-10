@@ -135,6 +135,8 @@ export interface CheckStep {
    */
   runsOn: string[];
   dependsOn: string[];
+  /** Uses the host shared Android emulator; sets `REPOOS_SHARED_ANDROID_CHECK`. */
+  sharedAndroidCheck: boolean;
 }
 
 export type PlanSource = "declared" | "legacy" | "inferred" | "empty";
@@ -222,6 +224,9 @@ function parseStepRow(raw: unknown): CheckStepConfig | null {
   if (runsOn) step.runsOn = runsOn;
   const dependsOn = strList(r.dependsOn ?? r.depends_on);
   if (dependsOn) step.dependsOn = dependsOn;
+  if (r.sharedAndroidCheck === true || r.shared_android_check === true) {
+    step.sharedAndroidCheck = true;
+  }
   return step;
 }
 
@@ -304,6 +309,7 @@ function resolveStep(row: CheckStepConfig, index: number, warnings: string[]): C
     requires: row.requires ?? [],
     runsOn: row.runsOn ?? [],
     dependsOn: row.dependsOn ?? [],
+    sharedAndroidCheck: row.sharedAndroidCheck === true,
   };
 }
 
@@ -350,6 +356,7 @@ export function legacyPlan(bunRunner: boolean): CheckStep[] {
     requires: [runner],
     runsOn: [],
     dependsOn: [],
+    sharedAndroidCheck: false,
   };
   const lint: CheckStep = { ...fmt, name: "check-lint", kind: "lint" };
   const gate = ["check-fmt:check", "check-lint"];
@@ -367,6 +374,7 @@ export function legacyPlan(bunRunner: boolean): CheckStep[] {
     requires: [],
     runsOn: [],
     dependsOn: [],
+    sharedAndroidCheck: false,
     ...extra,
   });
 
@@ -496,6 +504,7 @@ export function inferPlan(markers: RepoMarkers): CheckStep[] {
       requires,
       runsOn: [],
       dependsOn: [],
+      sharedAndroidCheck: false,
       ...extra,
     });
   };
@@ -510,6 +519,7 @@ export function inferPlan(markers: RepoMarkers): CheckStep[] {
       requires: [],
       runsOn: [],
       dependsOn: [],
+      sharedAndroidCheck: false,
       ...extra,
     });
   };
@@ -598,6 +608,7 @@ export function inferPlan(markers: RepoMarkers): CheckStep[] {
     requires: [],
     runsOn: [],
     dependsOn: [],
+    sharedAndroidCheck: false,
   });
   if (markers.hasPackageJson && markers.hasBunLock) {
     steps.splice(1, 0, {
@@ -610,6 +621,7 @@ export function inferPlan(markers: RepoMarkers): CheckStep[] {
       requires: ["bun"],
       runsOn: [],
       dependsOn: [],
+      sharedAndroidCheck: false,
     });
   }
   steps.push({
@@ -622,6 +634,7 @@ export function inferPlan(markers: RepoMarkers): CheckStep[] {
     requires: [],
     runsOn: [],
     dependsOn: [],
+    sharedAndroidCheck: false,
   });
   steps.push({
     name: "task-assets",
@@ -633,6 +646,7 @@ export function inferPlan(markers: RepoMarkers): CheckStep[] {
     requires: [],
     runsOn: [],
     dependsOn: [],
+    sharedAndroidCheck: false,
   });
 
   return steps;
@@ -652,6 +666,7 @@ function crossCuttingBuiltinStep(
     requires: [],
     runsOn: [],
     dependsOn: [],
+    sharedAndroidCheck: false,
   };
 }
 
@@ -919,6 +934,24 @@ export function blockingFailures(step: CheckStep, failedNames: Set<string>): str
  * non-running step with why. Selection never silently drops coverage: a step
  * excluded by profile or by changed paths is reported as skipped.
  */
+/** Env marker for a check run that uses the host shared Android emulator. */
+export const REPOOS_SHARED_ANDROID_CHECK_ENV = "REPOOS_SHARED_ANDROID_CHECK";
+
+/**
+ * When any step selected for this invocation declares `sharedAndroidCheck`,
+ * the check process must opt into emulator-aware slot admission.
+ */
+export function sharedAndroidCheckEnvForPlan(
+  plan: CheckPlan,
+  opts: SelectOptions = {},
+): NodeJS.ProcessEnv {
+  const selected = selectSteps(plan, opts).filter((row) => !row.skip);
+  if (selected.some((row) => row.step.sharedAndroidCheck)) {
+    return { [REPOOS_SHARED_ANDROID_CHECK_ENV]: "1" };
+  }
+  return {};
+}
+
 export function selectSteps(plan: CheckPlan, opts: SelectOptions = {}): SelectedStep[] {
   const profile = opts.profile?.trim() || plan.defaultProfile || DEFAULT_PROFILE;
   return plan.steps.map((step) => {
@@ -1012,6 +1045,7 @@ export function formatPlanToml(plan: CheckPlan, check?: CheckConfig): string {
     if (s.requires.length) lines.push(`requires = ${tomlList(s.requires)}`);
     if (s.runsOn.length) lines.push(`runsOn = ${tomlList(s.runsOn)}`);
     if (s.dependsOn.length) lines.push(`dependsOn = ${tomlList(s.dependsOn)}`);
+    if (s.sharedAndroidCheck) lines.push("sharedAndroidCheck = true");
   }
 
   // Token vocabulary: arrays of tables, so they come after the steps (the

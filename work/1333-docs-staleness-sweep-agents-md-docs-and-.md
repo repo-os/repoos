@@ -1,0 +1,31 @@
+---
+id: "1333"
+title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
+type: chore
+status: inbox
+priority: p3
+area: docs
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T02:12:05Z"
+updated_at: "2026-12-10T02:12:05Z"
+---
+## Problem
+`repoos check` does not catch docs that drifted from the code. Recent changes (close-out failure retry, `repoos hold`, shared Android host, built-in deploy runner, hand-fix rule) make drift likely. AGENTS.md says broad staleness sweeps are a periodic job whose findings become tasks.
+
+## Desired UX
+A short report of confirmed stale statements, each fixed or filed.
+
+## Acceptance criteria
+- [ ] Compare `user-docs/cli.md` with `repoos --help` and each subcommand's `--help`; fix any missing, renamed or removed command/flag
+- [ ] Compare `AGENTS.md` rules that cite paths, commands or task numbers with the repo; fix moved paths and dead references (AGENTS.md must stay under 30 KB, see src/core/agents-md-size.test.ts)
+- [ ] Spot-check 10 pages in `docs/` that name functions or files and fix wrong ones
+- [ ] Write the findings to docs/ as a dated note (what was checked, what was fixed, what was left); file a task for anything too big
+
+## Notes for AI
+Only fix statements you can prove wrong against the code. Do not rewrite style. Do not edit work/*.md.
+
+## Activity
+
+- 2026-12-10T02:12:05Z · created · t@t

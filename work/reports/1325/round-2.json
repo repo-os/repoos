@@ -1,0 +1,12 @@
+{
+  "taskId": "1325",
+  "round": 2,
+  "at": "2026-12-09T19:24:58.761Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/failed-close-out-state-is-confusing-stra",
+  "baseSha": "8cfaa45d72893fc2f9c527c8196e5de84f86437b",
+  "sourceSha": "b692f5df3e6b2fd0603acccb697b872a06186c43",
+  "wordCount": 192,
+  "markdown": "## TL;DR\n\nAdjusted the failed close-out card and drawer to use consistent padding, muted explanatory text, and one action row with Retry first and Fix second. The existing actions and their eligibility are unchanged.\n\n## Work and rationale\n\nThe card's explanatory text uses the existing muted hint style and aligns with the message row. Both buttons use shared button styles and the same spacing utilities. The drawer shows the hint before the support-bundle action, within the banner's existing content padding. The two actions share a row and matching dimensions in both modes.\n\n## Approaches tried\n\nThe original layout used a compact red uppercase subheading style for explanatory prose and separate support and Fix button rules. Reusing the existing hint and shared button styles provides the requested hierarchy without changing the close-out workflow.\n\n## Challenges and blockers\n\nThe banner also supports stale failures, collapsed details, and separate support actions. The layout preserves their existing visibility and handlers while changing the presentation of Retry and Fix.\n\n## Key learnings\n\nStatus labels and explanatory copy need different visual treatments. A shared action row keeps the two choices legible as peers while the primary button indicates the recommended retry path.\n\n## Generated change summary\n\nBase tree: `8cfaa45d72893fc2f9c527c8196e5de84f86437b`\nSource tree: `e3420c9dea167f24ac47bff7716c614d9e992c73`\n\n- M src/ui-app/src/components/DoneErrorCard.vue: +48 / −31\n- M src/ui-app/src/style.css: +0 / −38"
+}

@@ -919,6 +919,18 @@ async function retryStalledPipeline(): Promise<void> {
   }
 }
 
+async function retryDone(): Promise<void> {
+  if (!reviewReady.value || busy.value) return;
+  busy.value = true;
+  try {
+    await repo.completeTask(props.task);
+  } catch (err) {
+    repo.onError(err);
+  } finally {
+    busy.value = false;
+  }
+}
+
 async function keepReviewAndMerge(): Promise<void> {
   try {
     await repo.keepReviewAndMerge(props.task);
@@ -2193,6 +2205,8 @@ async function openDebuggerFromError(): Promise<void> {
         :tldr-diagnosing="!cardDoneError.tldr && repo.debugTldrWorkingFor(task.id)"
         :retry-hint="doneErrorRetryHint"
         :stale="doneErrorStale"
+        :can-retry="reviewReady && !busy"
+        :main-changed-since-failure="cardDoneError.mainChangedSinceFailure"
         :fix-disabled="inPipeline"
         :fix-disabled-title="FIX_DISABLED_WHILE_CLOSE_OUT"
         :task-id="task.id"
@@ -2202,6 +2216,7 @@ async function openDebuggerFromError(): Promise<void> {
         @dismiss="repo.dismissDoneError(task.id)"
         @refresh-install-retry="repo.refreshInstallAndRetryIntegration(task.id)"
         @keep-review-and-merge="keepReviewAndMerge"
+        @retry="retryDone"
         @click.stop
       />
     </div>

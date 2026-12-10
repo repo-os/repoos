@@ -1,0 +1,61 @@
+---
+id: "1337"
+title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
+type: chore
+status: ready
+priority: p2
+area: [mobile, web]
+assigned_to: ai
+created_by: t@t
+branch: feat/mobile-ui-ux-pass-agents-settings-work-a
+cli_override: claude code
+model_override: sonnet
+created_at: "2026-12-10T02:22:39Z"
+updated_at: "2026-12-10T04:19:02Z"
+handoff_signal_retry_count: 2
+---
+## Problem
+Several RepoOS screens look desktop-shaped on a phone (Nick, 2026-12-10, Android Hub). In the attached Agents page: the three header links wrap loosely, the tab bar wraps into three rows of text-only tabs with big gaps, spacing between sections is uneven, and content is far from the edges in some places and flush in others. The same kind of issues were reported on the Work page (#1318).
+
+## Desired UX
+At 390px wide, each screen below has one consistent spacing rhythm, no wrapped tab bars (one horizontally scrollable row with the active tab visible), tap targets at least 44px, no clipped or overlapping text, and nothing hidden behind the bottom nav or the + button.
+
+## Scope (fix these screens only)
+Agents (all its tabs), Settings (top level and the two or three most used tabs), Work (Queue, Review, Done lists), the task drawer, the Search and filters sheet.
+
+## Acceptance criteria
+- [ ] For each screen in scope: a before and an after phone-width (390x844) screenshot attached to the report; call out what changed
+- [ ] Tab bars: one row, horizontally scrollable, active tab scrolled into view; no multi-row wrapping
+- [ ] Spacing uses the existing tokens/shared classes in `src/ui-app/src/style.css` (page padding, section gaps); no one-off pixel values
+- [ ] Tap targets >= 44px on primary controls; bottom content never hidden behind the bottom nav or the + button (`--page-bottom-inset`)
+- [ ] No new features, no new pages, no renamed labels: polish only. Desktop layout unchanged (assert at 1280px)
+- [ ] Browser tests at phone width for the tab bar and the bottom inset
+
+## Notes for AI
+Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for overlays, `data-overlay-layer`). Declare 1-3 `## Shots` for review. Do the Agents tab bar and the Work lists first; stop and report if a screen needs a redesign rather than polish.
+
+## Screenshots
+
+![Agents page on phone: header links wrap, the tab bar wraps into three rows, large dead gaps](/api/tasks/1337/attachments/att_bbb07df2-71ad-4b2e-96e8-b497030a81e0.png)
+
+## Activity
+
+- 2026-12-10T02:22:39Z · created · t@t
+- 2026-12-10T02:22:44Z · screenshots
+- 2026-12-10T02:26:15Z · cli_override, model_override
+- 2026-12-10T02:26:37Z · status inbox→ready
+- 2026-12-10T02:27:01Z · status ready→active, branch
+- 2026-12-10T02:27:10Z · status active→ready
+- 2026-12-10T02:27:33Z · status ready→active
+- 2026-12-10T02:27:46Z · message_queued at 2026-12-10T02:27:46.852Z
+- 2026-12-10T02:35:01Z · watchdog: restarting engineer because a queued message waited 7m with no live process
+- 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:44:31Z · message_queued at 2026-12-10T02:44:31.039Z
+- 2026-12-10T02:49:49Z · message_queued at 2026-12-10T02:49:49.285Z
+- 2026-12-10T02:56:04Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:28:53Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T03:49:16Z · message_delivered: 1 message(s)
+- 2026-12-10T03:54:32Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:18:35Z · note: stopped orphaned engineer pid 73569
+- 2026-12-10T04:18:42Z · orphaned run process stopped · pid 84551 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun --experimental-import-meta-resolve --require /Users/nick/code · cpu 24s · age 3m
+- 2026-12-10T04:19:02Z · message_overdue: still queued after 60m without being delivered

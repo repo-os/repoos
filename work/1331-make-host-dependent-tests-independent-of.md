@@ -1,0 +1,57 @@
+---
+id: "1331"
+title: Make host-dependent tests independent of the machine they run on
+type: bug
+status: active
+priority: p2
+area: core
+assigned_to: ai
+created_by: t@t
+branch: feat/make-host-dependent-tests-independent-of
+cli_override: claude code
+model_override: sonnet
+created_at: "2026-12-10T02:11:52Z"
+updated_at: "2026-12-10T07:23:45Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T07:06:17.921Z: repoos check failed: tests (945.8s)"
+handoff_signal_retry_count: 2
+dev_error_count: 1
+---
+## Problem
+Several tests pass or fail depending on the live state of the host, which makes close-outs flaky: `tests/servers-command.test.ts` > "groups running, inactive, and stale entries, deduplicates roots, and omits removed roots" failed on a host with real RepoOS servers registered; `tests/debugger-integration.test.ts` > "does not re-broadcast a turn the panel already drew optimistically (#0443)" failed under load; `src/ui-app/tests/local-resource-gates.test.ts` cases for the slot pool fail with slot timeouts when other checks hold real slots in `~/.repoos/local-check-slots`.
+
+## Desired UX
+These tests use temporary state (temp registry dir, temp slot root, deterministic waits) and give the same result on an idle and a busy machine.
+
+## Acceptance criteria
+- [ ] The three tests above pass repeatedly while another `repoos check` and a registered server run on the same host
+- [ ] No test reads the real `~/.repoos` registry or slot directories; use the existing env overrides (`REPOOS_LOCAL_CHECK_SLOT_HOME`, registry dir override) and add one where missing
+- [ ] Replace fixed sleeps with event waits where the failure was a timing assertion
+- [ ] Run each fixed test 20 times in a loop and record the result in the report
+
+## Notes for AI
+Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts. If a test cannot be isolated, say why in the report instead of skipping it.
+
+## Activity
+
+- 2026-12-10T02:11:52Z · created · t@t
+- 2026-12-10T02:20:19Z · cli_override, model_override
+- 2026-12-10T02:20:33Z · status inbox→ready
+- 2026-12-10T02:20:40Z · status ready→active, branch
+- 2026-12-10T02:26:09Z · message_queued at 2026-12-10T02:26:09.961Z
+- 2026-12-10T02:26:45Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:31:54Z · message_queued at 2026-12-10T02:31:54.696Z
+- 2026-12-10T02:34:34Z · watchdog: restarting engineer because a queued message waited 8m with no live process
+- 2026-12-10T02:38:32Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:44:00Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:12:03Z · message_delivered: 2 message(s)
+- 2026-12-10T03:47:09Z · agent exited with an error (claude) · the agent process exited with an error — open the task to see the full output
+- 2026-12-10T05:39:22Z · status ready→active, needs_input
+- 2026-12-10T06:16:55Z · watchdog: check wait escalated · waiting: waiting for a local check slot (1 ahead, position 2); waiting behind #1324 check (pid 46851, alive); slot holder 83382 is dead for 5s · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T06:17:10Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-10T06:38:43Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T07:06:14Z · message_queued at 2026-12-10T07:06:14.955Z
+- 2026-12-10T07:06:17Z · message_delivered: 1 message(s)
+- 2026-12-10T07:06:18Z · orphaned run process stopped · pid 54987 · bun run smoke · cpu 0s · age 8s
+- 2026-12-10T07:17:40Z · body
+- 2026-12-10T07:23:45Z · CTO nudge: held — handoff gate is running

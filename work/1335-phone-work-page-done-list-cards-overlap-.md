@@ -1,0 +1,107 @@
+---
+id: "1335"
+title: "Phone Work page: Done list cards overlap each other (one list only)"
+type: bug
+status: active
+priority: p1
+area: [mobile, web]
+assigned_to: ai
+created_by: t@t
+branch: feat/phone-work-page-done-list-cards-overlap-
+cli_override: claude code
+model_override: sonnet
+created_at: "2026-12-10T02:22:10Z"
+updated_at: "2026-12-10T07:23:44Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-10T06:40:59.324Z: repoos check failed: ui-smoke — timed out — timed out after 300s"
+handoff_signal_retry_count: 2
+dev_error_count: 1
+---
+## Problem
+On the phone Work page, the **Done** list shows cards drawn on top of each other: #1321's card is overlapped by #1312's top row (its "Acknowledge" label shows through the #1312 header), and the card edges collide. Only the Done list does this; the other lists are fine. Seen 2026-12-10 09:38 on the Android Hub after #1309 (Done cards jumping) and #1318 landed.
+
+## Desired UX
+Done cards stack with a consistent gap, never overlap, at any scroll position, including right after new tasks land or an Acknowledge changes a card's height.
+
+## Acceptance criteria
+- [ ] Reproduce at ~390px width with a long Done list (the live board has 1229 done tasks) and fix the cause (likely a virtualized list with stale or estimated card heights, or an absolutely positioned card whose measured height changed when its Acknowledge row appeared)
+- [ ] No two cards overlap while scrolling, after Acknowledge, and after a card list update
+- [ ] A browser test at phone width asserts consecutive card boxes do not intersect for the Done list
+- [ ] Do not regress #1309 (Done cards must not jump) or #1318 (Parked column scroll)
+
+## Notes for AI
+Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue and the card list component) and what changed in #1309/#1318 (git log -p on those files). Fix defects only; no new UI.
+
+## Screenshots
+
+![Done list on phone: #1321 card overlaps #1312's header, cards drawn on top of each other](/api/tasks/1335/attachments/att_38e87a5b-7c29-46c4-b96b-58df55e37ebb.png)
+![Phone Done list before refresh: #1322 card still shows its old Review progress (Checks step 12 of 14) so card heights are wrong and #1325 overlaps it](/api/tasks/1335/attachments/att_5cc11db4-1ee5-4028-9e49-b9502a793f07.png)
+![After refresh: Acknowledge strips overlap the next card's top edge; #1321 has no strip so a gap appears below it](/api/tasks/1335/attachments/att_355d6947-cf33-4f1d-8c51-f7cc8c7cc91a.png)
+
+## Activity
+
+- 2026-12-10T02:22:10Z · created · t@t
+- 2026-12-10T02:22:15Z · screenshots
+- 2026-12-10T02:22:57Z · cli_override, model_override
+- 2026-12-10T02:23:14Z · status inbox→ready
+- 2026-12-10T02:23:34Z · status ready→active, branch
+- 2026-12-10T02:28:53Z · message_queued at 2026-12-10T02:28:53.976Z
+- 2026-12-10T02:32:48Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:34:15Z · watchdog: restarting engineer because a queued message waited 5m with no live process
+- 2026-12-10T02:38:31Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T02:43:50Z · message_queued at 2026-12-10T02:43:50.317Z
+- 2026-12-10T02:47:35Z · message_delivered: 1 message(s)
+- 2026-12-10T03:16:02Z · queued message undelivered for 32m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T03:16:04Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Formatting is fixed and the scoped check is running again. I'm waiting on its result. · stderr: (empty)
+- 2026-12-10T03:16:08Z · orphaned run process stopped · pid 73230 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js /Users/n · cpu 1s · age 5m
+- 2026-12-10T03:21:39Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:21:44Z · note: handoff requested (cli)
+- 2026-12-10T03:23:22Z · message_queued at 2026-12-10T03:23:22.809Z
+- 2026-12-10T03:23:23Z · handoff failed · task-file handoff failed at commit · could not snapshot the worktree before the gate (could not determine the dirty state of the checkout: git status exceeded its time budget)
+- 2026-12-10T03:46:11Z · watchdog: check wait escalated · waiting: swap in/out 15.9 MB/s over 28.403 s (limit 1.0 MB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; additional signals: macOS memory_pressure reports warn (advisory); memory compressor is holding 44% of RAM (10.7 GB of RAM) — not holding on occupancy alone; wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T03:49:03Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T04:19:02Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T05:52:38Z · screenshots
+- 2026-12-10T05:52:40Z · needs_input
+- 2026-12-10T05:52:40Z · message_delivered: 2 message(s)
+- 2026-12-10T05:52:46Z · watchdog: check wait escalated · waiting: swap in/out 15.9 MB/s over 28.403 s (limit 1.0 MB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; additional signals: macOS memory_pressure reports warn (advisory); memory compressor is holding 44% of RAM (10.7 GB of RAM) — not holding on occupancy alone; wait exceeds the handoff deadline for 2h 36m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T05:53:48Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-10T06:03:29Z · message_queued at 2026-12-10T06:03:29.681Z
+- 2026-12-10T06:03:30Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T06:05:40Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T06:06:03Z · body
+- 2026-12-10T06:06:43Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T06:06:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped `repoos check` is running. I'll hand off once it passes. · stderr: (empty)
+- 2026-12-10T06:06:45Z · message_delivered: 1 message(s)
+- 2026-12-10T06:07:09Z · orphaned run process stopped · pid 93015 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 5s · age 10m
+- 2026-12-10T06:07:26Z · orphaned run process stopped · pid 25592 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js run smok · cpu 0s · age 17s
+- 2026-12-10T06:07:38Z · orphaned run process stopped · pid 25599 · /opt/homebrew/bin/bun run smoke · cpu 0s · age 31s
+- 2026-12-10T06:08:29Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T06:10:06Z · message_queued at 2026-12-10T06:10:06.055Z
+- 2026-12-10T06:10:15Z · message_delivered: 1 message(s)
+- 2026-12-10T06:13:29Z · message_queued at 2026-12-10T06:13:29.769Z
+- 2026-12-10T06:13:30Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T06:16:40Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T06:16:42Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: I'm re-running the full scoped check to see whether the ui-smoke timeout reproduces. It passed in my earlier run, so I think it was a load-related flake. I'm not claiming that until this run finishes. · stderr: (empty)
+- 2026-12-10T06:16:43Z · message_delivered: 1 message(s)
+- 2026-12-10T06:18:00Z · watchdog: check wait escalated · waiting: waiting for a local check slot (2 ahead, position 3); waiting behind #1331 check (pid 50205, alive); slot holder 83382 is dead for 13s · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T06:21:38Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-10T06:23:30Z · message_queued at 2026-12-10T06:23:30.366Z
+- 2026-12-10T06:23:30Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T06:26:33Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T06:26:38Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped check is running in the background and I'll be notified when it finishes. I'm not handing off yet because the last finalization run failed on ui-smoke. I want a green local result first. · stderr: (empty)
+- 2026-12-10T06:26:40Z · message_delivered: 1 message(s)
+- 2026-12-10T06:28:30Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T06:40:45Z · message_queued at 2026-12-10T06:40:45.635Z
+- 2026-12-10T06:40:56Z · message_delivered: 1 message(s)
+- 2026-12-10T06:43:49Z · message_queued at 2026-12-10T06:43:49.293Z
+- 2026-12-10T06:43:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T06:48:19Z · agent exited with an error (claude) · Claude exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at check: repoos check failed: ui-smoke — timed out — timed out after 300s. The same worktree can be resumed and retried.)
+- 2026-12-10T06:48:20Z · engineer crash recovery: resuming claude code + sonnet (1/3 crashes in 30m) · Claude exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at check: repoos check failed: ui-smoke — timed out — timed out after 300s. The same worktree can be resumed and retried.)
+- 2026-12-10T06:48:35Z · needs_input
+- 2026-12-10T06:48:35Z · message_delivered: 1 message(s)
+- 2026-12-10T06:53:59Z · body
+- 2026-12-10T07:07:56Z · body
+- 2026-12-10T07:15:27Z · body
+- 2026-12-10T07:21:59Z · body
+- 2026-12-10T07:23:44Z · CTO nudge: held — handoff gate is running

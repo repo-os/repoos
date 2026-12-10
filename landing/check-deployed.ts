@@ -1,14 +1,13 @@
 /** Run after deploy: bun run check-deployed [origin]. Build first. */
 import { readFileSync } from "node:fs";
+import { builtProjects } from "../shared/projects.js";
 import { CURRENT_RELEASE } from "../shared/release.js";
+import { indexMdInlineSpacingFailures } from "./ssr-markdown.js";
 
 const origin = process.argv[2] || "https://repoos.org";
 const CLIENTS_MARKER = "Custom software · Personally led";
-const source = readFileSync(new URL("./src/App.vue", import.meta.url), "utf8");
-const catalogue = source.match(/const builtProjects = \[([\s\S]*?)\n\];/)?.[1];
-if (!catalogue) throw new Error("Project catalogue missing");
-const projects = [...catalogue.matchAll(/name: "([^"]+)"[\s\S]*?url: "([^"]+)"/g)];
-if (!projects.length) throw new Error("Project catalogue empty");
+if (!builtProjects.length) throw new Error("Project catalogue empty");
+const projects = builtProjects.map((p) => [p.name, p.url] as const);
 
 const paths = [
   ["/", "text/html"],
@@ -49,11 +48,15 @@ for (const ua of ["Mozilla/5.0", "GPTBot/1.2 (+https://openai.com/gptbot)"]) {
   for (const [path, type] of paths) {
     const body = await probe(path, type, ua);
     if (path === "/" || path === "/index.md") {
-      for (const [, name, url] of projects)
+      for (const [name, url] of projects)
         if (!body.includes(name) || !body.includes(url))
           throw new Error(`${path}: missing ${name} or link`);
       if (!body.includes(CURRENT_RELEASE.version) || !body.includes("https://docs.repoos.org"))
         throw new Error(`${path}: missing release or docs`);
+      if (path === "/index.md") {
+        const spacing = indexMdInlineSpacingFailures(body);
+        if (spacing.length) throw new Error(`${path}: ${spacing[0]}`);
+      }
     }
     if (path === "/for-clients" && !body.includes(CLIENTS_MARKER))
       throw new Error("/for-clients: missing prerendered client page content");

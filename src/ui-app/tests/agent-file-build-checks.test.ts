@@ -91,6 +91,9 @@ function landingFixture(): string {
     "user-docs/getting-started.md",
     `# Getting started\n\n\`\`\`bash\n${installBlock}\n\`\`\`\n`,
   );
+  for (const file of ["README.md", "user-docs/built-with-repoos.md"]) {
+    write(root, file, readFileSync(join(repoRoot, file), "utf8"));
+  }
   write(root, "user-docs/ai-agents.md", "# Agent guide\n");
   write(root, "user-docs/index.md", "# Home\n");
   write(
@@ -217,6 +220,17 @@ describe("shared install commands", () => {
 });
 
 describe("landing agent-file build check", () => {
+  it.each(["README.md", "user-docs/built-with-repoos.md"])(
+    "rejects project list drift in %s",
+    (file) => {
+      const root = landingFixture();
+      write(root, file, read(root, file).replace("DivotBar", "Changed"));
+      expect(collectLandingAgentFileFailures(root)).toContain(
+        `${file} project list differs from shared/projects.ts`,
+      );
+    },
+  );
+
   it("passes when the generated file, install copies, and shared prompt agree", () => {
     expect(collectLandingAgentFileFailures(landingFixture())).toEqual([]);
   });

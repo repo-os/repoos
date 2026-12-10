@@ -9,6 +9,7 @@ coverage/
 
 # local scratch (diagnostic logs) — never commit
 var/
+.repoos-check-*.log
 
 # user docs site (docs.repoos.org) build cache — .vitepress/dist is covered by dist/
 user-docs/.vitepress/cache/

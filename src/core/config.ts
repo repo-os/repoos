@@ -92,6 +92,7 @@ import {
   MIN_CTO_NUDGE_IDLE_MS,
 } from "./cto-idle-nudge.js";
 import { parseDevServices, parseDevTargets, devTargetServiceErrors } from "./dev-targets.js";
+import { parseDeployConfig } from "./deploy-targets.js";
 import { parseTailscaleHosts } from "./remote-hosts.js";
 import { DEFAULT_STORAGE_PROVIDER_ID } from "./storage/registry.js";
 import {
@@ -1695,6 +1696,9 @@ export function loadConfig(rootArg?: string, options: LoadConfigOptions = {}): R
     const serviceErrors = devTargetServiceErrors(devTargets.targets, devServices.services);
     if (serviceErrors.length)
       cfg.devTargetErrors = [...(cfg.devTargetErrors ?? []), ...serviceErrors];
+    const deployParsed = parseDeployConfig(parsed);
+    if (deployParsed.deploy) cfg.deploy = deployParsed.deploy;
+    if (deployParsed.errors.length) cfg.deployTargetErrors = deployParsed.errors;
     if (typeof get("ntfyEnabled") === "boolean") cfg.ntfyEnabled = get("ntfyEnabled") as boolean;
     if (typeof get("ntfyTopic") === "string") cfg.ntfyTopic = get("ntfyTopic") as string;
     if (typeof get("ntfyBaseUrl") === "string") cfg.ntfyBaseUrl = get("ntfyBaseUrl") as string;
@@ -5070,6 +5074,35 @@ export const SUPPORTED_TOML_KEYS: readonly string[] = [
   "deployments.url",
   "deployments.dashboard_url",
   "deployments.subdir",
+  // Built-in deploy runner (#1322) — TOML-only until a Settings editor exists
+  // (documented exception in docs/deploy-runner.md).
+  "deploy.enabled",
+  "deploy.branch",
+  "deploy.worktree",
+  "deploy.stateDir",
+  "deploy.buildCommand",
+  "deploy.apk",
+  "deploy.lockWaitSeconds",
+  "deploy.lockNoticeSeconds",
+  "deploy.queueCap",
+  "deploy.skipPathPatterns",
+  "deploy.targets.name",
+  "deploy.targets.type",
+  "deploy.targets.packageId",
+  "deploy.targets.activity",
+  "deploy.targets.addressFile",
+  "deploy.targets.defaultIp",
+  "deploy.targets.scanFrom",
+  "deploy.targets.scanTo",
+  "deploy.targets.tokenEnv",
+  "deploy.targets.tokenFile",
+  "deploy.targets.stageDir",
+  "deploy.targets.publicCacheDir",
+  "deploy.targets.publicSiteUrl",
+  "deploy.targets.stageSiteCommand",
+  "deploy.targets.publishCommand",
+  "deploy.targets.siteRoot",
+  "deploy.targets.downloadPath",
   // Stories
   "stories.enabled",
   // Attachment storage (#0659) — which provider holds attachment bytes.

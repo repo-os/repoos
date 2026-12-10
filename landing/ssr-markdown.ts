@@ -2,6 +2,22 @@ import { parse, NodeTypes, type ElementNode, type TemplateChildNode } from "@vue
 
 const SITE_ORIGIN = "https://repoos.org";
 
+/** Substrings that should never appear when inline spacing is serialized correctly. */
+export function indexMdInlineSpacingFailures(markdown: string): string[] {
+  const failures: string[] = [];
+  const glued: Array<[string, string]> = [
+    ["Built withRepoOS", "Built with / RepoOS"],
+    ["RepoOS.The", "RepoOS / The"],
+    ["QWhere", "FAQ Q / question"],
+    ["Coming soon[Read the guide", "Coming soon / Read the guide"],
+    ["merge.RepoOS", "merge / RepoOS"],
+  ];
+  for (const [needle, label] of glued) {
+    if (markdown.includes(needle)) failures.push(`index.md glued inline spacing (${label})`);
+  }
+  return failures;
+}
+
 /** Collapse HTML-ish inter-tag whitespace the Vue templates leave in SSR output. */
 export function collapseInlineText(text: string): string {
   return text.replace(/\s+/g, " ").trim();
@@ -58,6 +74,12 @@ const BLOCK_TAGS = new Set([
   "article",
   "aside",
   "blockquote",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
   "div",
   "dl",
   "figure",
@@ -68,15 +90,17 @@ const BLOCK_TAGS = new Set([
   "main",
   "nav",
   "ol",
+  "p",
   "section",
   "table",
   "ul",
 ]);
 
-const INLINE_CONTAINER_TAGS = new Set(["p", "span", "strong", "em", "label", "dt", "dd"]);
+const INLINE_CONTAINER_TAGS = new Set(["span", "em", "label", "dt", "dd", "summary"]);
 
 interface VisitContext {
   inPre: boolean;
+  inline?: boolean;
   list: "ol" | "ul" | null;
   listIndex: number;
 }
@@ -91,6 +115,45 @@ function joinBlockParts(parts: string[]): string {
 /** Turn prerendered landing HTML into agent-facing Markdown. */
 export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
   const root = parse(html);
+
+  function joinInlineParts(parts: string[]): string {
+    let out = "";
+    for (const part of parts) {
+      const trimmed = part.replace(/^\s+/, "");
+      if (!trimmed) continue;
+      if (!out) out = trimmed;
+      else if (/^[,;:.!?)\]}]/.test(trimmed)) out += trimmed;
+      else out += ` ${trimmed}`;
+    }
+    return collapseInlineText(out);
+  }
+
+  function visitInlineChildren(nodes: TemplateChildNode[], context: VisitContext): string {
+    const parts: string[] = [];
+    for (const child of nodes) {
+      const piece = visit(child, { ...context, inline: true });
+      if (piece) parts.push(piece);
+    }
+    return joinInlineParts(parts);
+  }
+
+  function visitListItemBody(nodes: TemplateChildNode[], context: VisitContext): string {
+    const lines: string[] = [];
+    for (const child of nodes) {
+      if (child.type !== NodeTypes.ELEMENT) continue;
+      const tag = child.tag.toLowerCase();
+      if (tag === "span" || tag === "p" || /^h[1-6]$/.test(tag)) {
+        const text = visitInlineChildren(child.children, context);
+        if (text) lines.push(text);
+      } else {
+        const block = visit(child, context).trim();
+        if (block) lines.push(block.replace(/^#+\s*/, ""));
+      }
+    }
+    if (!lines.length) return "";
+    const [head, ...rest] = lines;
+    return rest.length ? `${head}\n${rest.map((line) => `   ${line}`).join("\n")}` : head!;
+  }
 
   function visitChildren(nodes: TemplateChildNode[], context: VisitContext): string {
     return nodes.map((child) => visit(child, context)).join("");
@@ -115,6 +178,7 @@ export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
   function visit(node: TemplateChildNode, context: VisitContext): string {
     if (node.type === NodeTypes.TEXT) {
       if (context.inPre) return node.content;
+      if (context.inline) return node.content.replace(/\s+/g, " ");
       return node.content.trim() ? collapseInlineText(node.content) : "";
     }
     if (node.type !== NodeTypes.ELEMENT) return "";
@@ -134,7 +198,7 @@ export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
     }
 
     if (tag === "code" && !context.inPre) {
-      const inner = collapseInlineText(visitChildren(node.children, context));
+      const inner = collapseInlineText(visitInlineChildren(node.children, context));
       return inner ? `\`${inner}\`` : "";
     }
 
@@ -154,12 +218,8 @@ export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
           child.type === NodeTypes.ELEMENT && child.tag.toLowerCase() === "li",
       );
       const lines = items.map((li, index) => {
-        const body = visitChildrenBlocks(li.children, {
-          ...context,
-          list: "ol",
-          listIndex: index + 1,
-        });
-        return body ? `${index + 1}. ${body.replace(/\n\n/g, "\n   ")}` : "";
+        const body = visitListItemBody(li.children, context);
+        return body ? `${index + 1}. ${body}` : "";
       });
       return lines.length ? `\n\n${lines.join("\n\n")}\n\n` : "";
     }
@@ -170,33 +230,47 @@ export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
           child.type === NodeTypes.ELEMENT && child.tag.toLowerCase() === "li",
       );
       const lines = items.map((li) => {
-        const body = visitChildrenBlocks(li.children, { ...context, list: "ul", listIndex: 0 });
-        return body ? `- ${body.replace(/\n\n/g, "\n  ")}` : "";
+        const body = visitListItemBody(li.children, context);
+        return body ? `- ${body.replace(/\n/g, "\n  ")}` : "";
       });
       return lines.length ? `\n\n${lines.join("\n\n")}\n\n` : "";
     }
 
     if (tag === "li" && !context.list) {
-      const body = visitChildrenBlocks(node.children, context);
-      return body ? `\n- ${body.replace(/\n\n/g, "\n  ")}\n` : "";
+      const body = visitListItemBody(node.children, context);
+      return body ? `\n- ${body.replace(/\n/g, "\n  ")}\n` : "";
     }
 
     if (tag === "div" && findFirstTag(node, "dt")) return visitStatGroup(node, context);
 
     if (/^h[1-6]$/.test(tag)) {
-      const heading = collapseInlineText(visitChildren(node.children, context));
+      const heading = visitInlineChildren(node.children, context);
       return heading ? `\n\n${"#".repeat(Number(tag[1]))} ${heading}\n\n` : "";
+    }
+
+    if (tag === "strong") {
+      const inner = visitInlineChildren(node.children, context);
+      return inner ? `**${inner}**` : "";
     }
 
     if (tag === "a") {
       const url = resolveMarkdownHref(attr(node, "href"), origin);
-      const label = collapseInlineText(visitChildren(node.children, context));
+      const label = visitInlineChildren(node.children, context);
       return label && url ? `[${label}](${url})` : label;
     }
 
     if (tag === "p") {
-      const block = collapseInlineText(visitChildren(node.children, context));
+      const block = visitInlineChildren(node.children, context);
       return block ? `\n\n${block}\n\n` : "";
+    }
+
+    if (tag === "summary") {
+      const text = visitInlineChildren(node.children, context);
+      return text ? `\n\n${text}\n\n` : "";
+    }
+
+    if (tag === "details") {
+      return visitChildrenBlocks(node.children, context);
     }
 
     if (BLOCK_TAGS.has(tag)) {
@@ -204,7 +278,7 @@ export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
     }
 
     if (INLINE_CONTAINER_TAGS.has(tag)) {
-      return visitChildren(node.children, context);
+      return visitInlineChildren(node.children, context);
     }
 
     return visitChildren(node.children, context);

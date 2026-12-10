@@ -57,6 +57,8 @@ export const SHOT_PREVIEW_FIXTURE_IDS = [
   // behind both, so the pipeline shows "Also running" and a publish-order position.
   "pipeline:parallelValidations",
   "card:doneError",
+  "card:closeOutFailedLandable",
+  "drawer:closeOutFailedLandableNarrow",
   "board:withReviewTask",
   // #1183 — first-run Work queue with no task cards.
   "work:empty",
@@ -216,6 +218,8 @@ export const SHOT_PREVIEW_FIXTURE_IDS = [
   "deployments:deployFailure",
   // #0950 — pin the Deployments first-load skeleton for deterministic shots.
   "deployments:loading",
+  // #1322 — built-in deploy runner status grid (fake targets only).
+  "deployments:autoDeploy",
   // #0805 — clears the configured editor so the fallback "Set editor in
   // Settings → General" hint renders instead of the "Open in editor" button.
   "editor:unconfigured",

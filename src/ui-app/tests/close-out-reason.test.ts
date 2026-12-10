@@ -12,6 +12,9 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execSync } from "node:child_process";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import type { RouteContext } from "../../server/routes/types.js";
+import { getIntegrationJobs } from "../../server/routes/tasks.js";
 import { createJobCoordinator } from "../../server/integration-job.js";
 import {
   CloseOutOrchestrator,
@@ -126,6 +129,32 @@ describe("failing phase recording (0215)", () => {
       expect(job?.phase).toBe("failed");
       expect(job?.failedPhase).toBe("validating");
       expect(job?.reason).toContain("check failed: TypeError: boom");
+      const failureSha = execSync(`git -C ${repo} rev-parse HEAD`, { encoding: "utf8" }).trim();
+      expect(job?.failureMainSha).toBe(failureSha);
+      const list = async () => {
+        let body = "";
+        const response = {
+          writeHead() {
+            return this;
+          },
+          end(value: string) {
+            body = value;
+            return this;
+          },
+        } as unknown as ServerResponse;
+        await getIntegrationJobs(
+          { config: { root: repo }, jobCoordinator: coordinator } as unknown as RouteContext,
+          {} as IncomingMessage,
+          response,
+          {},
+        );
+        return JSON.parse(body).jobs[0] as { mainChangedSinceFailure: boolean };
+      };
+      expect((await list()).mainChangedSinceFailure).toBe(false);
+      execSync(`git -C ${repo} commit --allow-empty -m advance`, { stdio: "ignore" });
+      expect((await list()).mainChangedSinceFailure).toBe(true);
+      coordinator.updateJob("0001", { failureMainSha: undefined });
+      expect((await list()).mainChangedSinceFailure).toBe(false);
     } finally {
       cleanup();
     }

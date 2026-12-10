@@ -143,6 +143,7 @@ describe("Work board with 1200 tasks (WebKit, generated fixture)", () => {
 
   for (const width of WIDTHS) {
     it(`opens, filters, and scrolls at ${width}px within budget`, async () => {
+      // Median of three opens — one sample flakes on loaded remote runners (bee/mini).
       const opts: MeasureOptions = { width, board, distDir, openRuns: 3 };
       const { open, filters, doneColumn, idle } = await measureWidth(browser, opts);
 

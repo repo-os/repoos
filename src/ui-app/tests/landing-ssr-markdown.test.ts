@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { htmlToMarkdown, resolveMarkdownHref } from "../../../landing/ssr-markdown.js";
+import {
+  htmlToMarkdown,
+  indexMdInlineSpacingFailures,
+  resolveMarkdownHref,
+} from "../../../landing/ssr-markdown.js";
 
 describe("landing SSR markdown", () => {
   it.each([
@@ -31,20 +35,43 @@ describe("landing SSR markdown", () => {
     ],
     [
       `<ol><li><span>01</span><h3>Write the task</h3><p>Spec body.</p></li></ol>`,
-      "1. 01\n   ### Write the task\n   Spec body.",
+      "1. 01\n   Write the task\n   Spec body.",
     ],
     [
       "<p>We build RepoOS with RepoOS.</p><p>The board above is this repo.</p>",
       "We build RepoOS with RepoOS.\n\nThe board above is this repo.",
     ],
+    ["<p>Built with <strong>RepoOS</strong>, shipped.</p>", "Built with **RepoOS**, shipped."],
+    [
+      '<p><span class="text-[var(--txt)]">We build RepoOS with RepoOS.</span> The board above is this repo.</p>',
+      "We build RepoOS with RepoOS. The board above is this repo.",
+    ],
+    [
+      '<p>merge.<span class="text-[var(--txt)]">RepoOS puts that process in the repo.</span></p>',
+      "merge. RepoOS puts that process in the repo.",
+    ],
+    [
+      "<summary><span>Q</span>Where does the data live?</summary><p>In your repo.</p>",
+      "Q Where does the data live?",
+    ],
+    [
+      '<p>Coming soon <a href="https://docs.repoos.org/guide">Read the guide →</a></p>',
+      "Coming soon [Read the guide →](https://docs.repoos.org/guide)",
+    ],
   ])("serializes %j", (html, expected) => {
     const md = htmlToMarkdown(html);
     expect(md).toContain(expected);
+    expect(indexMdInlineSpacingFailures(md)).toEqual([]);
   });
 
   it("keeps dotted acronyms such as Node.JS intact", () => {
     const md = htmlToMarkdown("<p>We run on Node.JS today.</p>");
     expect(md).toContain("Node.JS");
     expect(md).not.toMatch(/Node\.\n\nJS/);
+  });
+
+  it("flags glued inline spacing in index-style output", () => {
+    expect(indexMdInlineSpacingFailures("Built withRepoOS")).not.toEqual([]);
+    expect(indexMdInlineSpacingFailures("Built with RepoOS")).toEqual([]);
   });
 });

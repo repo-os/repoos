@@ -5,7 +5,7 @@
  * board" verdict, e.g. once auto-bounce hit its round cap. Both now check
  * the actual verdict via reviewVerdict.ts.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import TaskCard from "../src/components/TaskCard.vue";
@@ -162,6 +162,45 @@ describe("TaskCard review-passed hint reflects the actual verdict", () => {
       });
       expect(wrapper.find('[data-test-id="task-card-refresh-evidence"]').exists()).toBe(true);
     });
+  });
+
+  it("retries a failed close-out only when the review task is landable", async () => {
+    const pinia = createPinia();
+    setActivePinia(pinia);
+    const repo = useRepoStore();
+    repo.reviews = {
+      "0001": {
+        running: false,
+        enabled: true,
+        lines: [],
+        report: report("## Verdict\ngood to go."),
+      },
+    };
+    repo.doneErrors = { "0001": { message: "failed", conflicts: [], step: "check" } };
+    const readiness = {
+      taskId: "0001",
+      branch: "feat/x",
+      headSha: "abc",
+      lockSha: "abc",
+      landable: true,
+      checks: [],
+      summary: { pass: 6, warn: 0, fail: 0 },
+    };
+    repo.seedLandable("0001", readiness);
+    const complete = vi
+      .spyOn(repo, "completeTask")
+      .mockResolvedValue({ ok: true, merged: false, conflicts: [], ff: false });
+    const wrapper = mountCard(makeTask());
+    const retry = wrapper
+      .findAll("button")
+      .find((button) => button.text() === "Retry Move to done");
+    expect(retry).toBeDefined();
+    await retry!.trigger("click");
+    expect(complete).toHaveBeenCalledOnce();
+    repo.seedLandable("0001", { ...readiness, landable: false });
+    await wrapper.vm.$nextTick();
+    expect(wrapper.text()).not.toContain("Retry Move to done");
+    wrapper.unmount();
   });
 
   it("shows the green ready hint and glow when the verdict is 'good to go'", () => {

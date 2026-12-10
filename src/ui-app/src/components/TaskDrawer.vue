@@ -784,7 +784,7 @@ const drawerHeaderChip = computed(() => {
     // duplicate of the task's current `review` lifecycle status.
     reviewFailed: "Reviewer failed",
     notLandable: "Blocked",
-    handoffFailed: "Handoff failed",
+    handoffFailed: handoffError.value ? "Handoff failed" : "Close-out failed",
     checksFailedAfterRetries: "Checks failed",
   };
   return {
@@ -980,7 +980,7 @@ const drawerStatusSummary = computed(() => {
     waitingForYou: "Needs input",
     reviewFailed: review.value?.report?.timedOut ? "Review timed out" : "Review failed",
     notLandable: "Not ready to merge",
-    handoffFailed: "Handoff failed",
+    handoffFailed: handoffError.value ? "Handoff failed" : "Close-out failed",
     checksRunning: "Checks running",
     integrating: "Integrating",
     confirmingHandoff: "Confirming handoff",
@@ -1025,7 +1025,9 @@ const drawerStatusSummary = computed(() => {
     reviewFailed:
       "Read the latest review report, then send the task to the engineer or use Review again. The Review tab keeps the full report and retry action.",
     notLandable: mergeReadinessChecklist || "This task is not ready to merge into main yet.",
-    handoffFailed: `${handoffError.value ?? repo.doneErrorFor(task.id)?.message ?? "The handoff did not finish."}\nFix it and click Review again.`,
+    handoffFailed: handoffError.value
+      ? `${handoffError.value}\nFix it and click Review again.`
+      : (repo.doneErrorFor(task.id)?.message ?? "Close-out failed."),
     checksFailedAfterRetries: checkChip.value?.title ?? "Checks failed after retries.",
     checksRunning: localCheckWait.value
       ? `${localCheckWait.value.title}. Queued checks are normal; keep waiting.`
@@ -1143,7 +1145,7 @@ const drawerStatusSummary = computed(() => {
       failing.length ? failing.join(", ") : shortDetails.notLandable,
     );
   } else if (key === "handoffFailed") {
-    lines = compactStatusLines("Handoff failed", shortDetails.handoffFailed);
+    lines = compactStatusLines(labels.handoffFailed, shortDetails.handoffFailed);
   } else {
     lines = compactStatusLines(labels[key], shortDetails[key] || "Status", "Open Status details");
   }
@@ -5825,12 +5827,6 @@ watch(
                 <RotateCcw class="size-3.5" />
                 Reopen
               </Button>
-              <p
-                v-if="ui.active.status === 'review' && lastCloseOutGateLabel"
-                class="ff-notice close-out-gate-hint"
-              >
-                Last successful close-out gate: {{ lastCloseOutGateLabel }}
-              </p>
               <Button
                 v-if="!isHumanTask && ui.active.status === 'review' && !inPipeline"
                 variant="status"
@@ -5894,6 +5890,12 @@ watch(
                 {{ stoppingDone ? "Stopping…" : "Stop MTD" }}
               </Button>
             </div>
+            <p
+              v-if="ui.active.status === 'review' && lastCloseOutGateLabel"
+              class="ff-notice close-out-gate-hint"
+            >
+              Last successful close-out gate: {{ lastCloseOutGateLabel }}
+            </p>
             <div
               v-if="false && ui.active.status === 'review' && landable"
               class="ff-notice landable-checks"
@@ -6219,9 +6221,25 @@ watch(
             :tldr-diagnosing="
               !repo.doneErrorFor(ui.active.id)!.tldr && repo.debugTldrWorkingFor(ui.active.id)
             "
+            :can-retry="
+              Boolean(
+                landable?.landable &&
+                !inPipeline &&
+                !ui.saving &&
+                !review?.running &&
+                !awaitingFreshReview &&
+                !repo.isRunning(ui.active.id) &&
+                !activeCheckRun &&
+                !localCheckWait &&
+                !localCheckSlot &&
+                !handoffBusy,
+              )
+            "
+            :main-changed-since-failure="repo.doneErrorFor(ui.active.id)!.mainChangedSinceFailure"
             :retry-hint="autoRepairRetryHint"
             :task-id="ui.active.id"
             :task-title="ui.active.title"
+            @retry="moveToDone()"
             @open-debugger="openDebuggerFromError"
             @keep-review-and-merge="keepReviewAndMerge"
             @open-status-details="

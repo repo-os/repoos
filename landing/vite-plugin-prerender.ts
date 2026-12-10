@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import vue from "@vitejs/plugin-vue";
 import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { htmlToMarkdown } from "./ssr-markdown.js";
+import { builtProjects } from "../shared/projects.js";
+import { htmlToMarkdown, indexMdInlineSpacingFailures } from "./ssr-markdown.js";
 
 const CLIENTS_MARKER = "Custom software · Personally led";
 
@@ -75,16 +76,13 @@ export function prerenderPlugin(): Plugin {
       );
       if (!clientsOutput.includes(clientsHtml) || !clientsOutput.includes(CLIENTS_MARKER))
         throw new Error("for-clients HTML did not contain the complete prerender");
-      const source = readFileSync(new URL("./src/App.vue", import.meta.url), "utf8");
-      const catalogue = source.match(/const builtProjects = \[([\s\S]*?)\n\];/)?.[1];
-      const projects = [...(catalogue || "").matchAll(/name: "([^"]+)"[\s\S]*?url: "([^"]+)"/g)];
       if (
-        !projects.length ||
+        !builtProjects.length ||
         !homeHtml.includes("Built with RepoOS") ||
         !markdown.includes("Built with RepoOS")
       )
         throw new Error("Landing prerender missing catalogue");
-      for (const [, name, url] of projects) {
+      for (const { name, url } of builtProjects) {
         if (![homeHtml, markdown].every((output) => output.includes(name) && output.includes(url)))
           throw new Error(`Landing prerender missing ${name} or link`);
       }
@@ -115,10 +113,14 @@ export function prerenderPlugin(): Plugin {
       if (/tasks completed550/i.test(builtMarkdown) || /\]\([^)]+\)\[/.test(builtMarkdown)) {
         throw new Error("dist/index.md glues adjacent blocks or links");
       }
+      const spacingFailures = indexMdInlineSpacingFailures(builtMarkdown);
+      if (spacingFailures.length) {
+        throw new Error(`dist/index.md ${spacingFailures[0]}`);
+      }
       if (!builtMarkdown.includes("https://repoos.org/#why")) {
         throw new Error("dist/index.md nav links are not absolute");
       }
-      if (!/\n1\. .+\n   ### /s.test(builtMarkdown)) {
+      if (!/\n1\. \d{2}\n   [^\n]+\n   /s.test(builtMarkdown)) {
         throw new Error("dist/index.md workflow steps are not structured");
       }
     },

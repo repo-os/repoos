@@ -11,7 +11,7 @@ import {
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { randomBytes } from "node:crypto";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 export const STALE_MS = 75 * 1000;
 export const WEDGED_AFTER_MS = STALE_MS;
 export const WEDGED_RECLAIM_AFTER_MS = 150 * 1000;
@@ -165,11 +165,93 @@ export interface SlotAcquireOptions {
   waitTimeoutMs: number;
   /** Written into the slot dir for debugging and stale recovery. */
   meta?: Record<string, unknown>;
-  onQueued?: (ahead: number, position: number) => void;
+  onQueued?: (ahead: number, position: number, blockedByEmulator?: boolean) => void;
   onWaiterCleared?: () => void;
   onHeartbeat?: () => void;
   staleAfterMs?: number;
   reclaimGraceMs?: number;
+  /** Account for the host's shared Android emulator in this pool. */
+  sharedAndroid?: boolean;
+  /** This job uses the shared emulator and may run alongside it at limit one. */
+  androidCheck?: boolean;
+  /** Injectable for deterministic tests. */
+  androidRunning?: () => boolean;
+}
+
+const SHARED_ANDROID_EMULATOR_LINE = /^emulator-\d+\s+\S+/m;
+
+function sharedAndroidReportedInStatus(stdout: string): boolean {
+  return SHARED_ANDROID_EMULATOR_LINE.test(stdout);
+}
+
+/** The reference host wrapper reports its single configured emulator via ADB. */
+export function sharedAndroidRunning(wrapper = join(homedir(), "bin", "emu")): boolean {
+  const result = spawnSync(wrapper, ["status"], {
+    encoding: "utf8",
+    timeout: 2_000,
+  });
+  return result.status === 0 && sharedAndroidReportedInStatus(result.stdout ?? "");
+}
+
+const SHARED_ANDROID_STATS_PROBE_TTL_MS = 5_000;
+let sharedAndroidProbeCache: { at: number; value: boolean } | null = null;
+let sharedAndroidProbeInFlight = false;
+let sharedAndroidAdmissionCache: { at: number; value: boolean } | null = null;
+
+function probeSharedAndroidForAdmission(probe: () => boolean): boolean {
+  const now = Date.now();
+  if (
+    sharedAndroidAdmissionCache &&
+    now - sharedAndroidAdmissionCache.at < SHARED_ANDROID_STATS_PROBE_TTL_MS
+  ) {
+    return sharedAndroidAdmissionCache.value;
+  }
+  const value = probe();
+  sharedAndroidAdmissionCache = { at: now, value };
+  return value;
+}
+
+/**
+ * Cached host probe for stats and other read-mostly callers (avoids adb per
+ * SSE tick). With no injected probe it NEVER blocks: stats run on the git
+ * worker, where a hung adb would stall every response (#0962). A stale cache
+ * returns the last known value at once and refreshes in the background with an
+ * async spawn; before the first refresh completes it reports "not running".
+ * An injected probe (tests) is called synchronously.
+ */
+export function probeSharedAndroidForStats(probe?: () => boolean): boolean {
+  const now = Date.now();
+  const fresh =
+    sharedAndroidProbeCache && now - sharedAndroidProbeCache.at < SHARED_ANDROID_STATS_PROBE_TTL_MS;
+  if (fresh) return sharedAndroidProbeCache!.value;
+  if (probe) {
+    const value = probe();
+    sharedAndroidProbeCache = { at: now, value };
+    return value;
+  }
+  if (!sharedAndroidProbeInFlight) {
+    sharedAndroidProbeInFlight = true;
+    const wrapper = join(homedir(), "bin", "emu");
+    const done = (value: boolean): void => {
+      sharedAndroidProbeCache = { at: Date.now(), value };
+      sharedAndroidProbeInFlight = false;
+    };
+    try {
+      execFile(wrapper, ["status"], { encoding: "utf8", timeout: 2_000 }, (err, stdout) =>
+        done(!err && sharedAndroidReportedInStatus(stdout ?? "")),
+      );
+    } catch {
+      done(false);
+    }
+  }
+  return sharedAndroidProbeCache?.value ?? false;
+}
+
+/** Clear the stats probe cache (unit tests). */
+export function clearSharedAndroidProbeCache(): void {
+  sharedAndroidProbeCache = null;
+  sharedAndroidProbeInFlight = false;
+  sharedAndroidAdmissionCache = null;
 }
 
 function slotDirs(lockRoot: string): string[] {
@@ -486,8 +568,48 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
     }
   };
 
+  const androidProbe = opts.androidRunning ?? sharedAndroidRunning;
   while (!held) {
-    held = tryTakeSlot(opts.lockRoot, slots, opts.meta, opts.staleAfterMs, opts.reclaimGraceMs);
+    const observedEmulator =
+      opts.sharedAndroid === true
+        ? opts.androidRunning
+          ? androidProbe()
+          : probeSharedAndroidForAdmission(androidProbe)
+        : false;
+    const emulatorBlocks = Boolean(observedEmulator && !opts.androidCheck);
+    if (opts.sharedAndroid) {
+      // Serialize the capacity check and allocation across checkouts. The guard
+      // is itself a recoverable process-owned slot in a separate directory.
+      // Probe the emulator outside the allocation lock so slow status checks
+      // do not hold the global admission mutex.
+      let unlock: (() => void) | undefined;
+      try {
+        unlock = await acquireCrossProcessSlot({
+          lockRoot: join(opts.lockRoot, ".allocation"),
+          slots: 1,
+          waitTimeoutMs: Math.max(0, Math.min(1000, deadline - Date.now())),
+        });
+        const capacity = Math.max(
+          observedEmulator && opts.androidCheck ? 1 : 0,
+          slots - Number(observedEmulator),
+        );
+        if (countActiveSlots(opts.lockRoot, opts.staleAfterMs, opts.reclaimGraceMs) < capacity) {
+          held = tryTakeSlot(
+            opts.lockRoot,
+            slots,
+            opts.meta,
+            opts.staleAfterMs,
+            opts.reclaimGraceMs,
+          );
+        }
+      } catch (error) {
+        if (!(error instanceof SlotQueueTimeoutError)) throw error;
+      } finally {
+        unlock?.();
+      }
+    } else {
+      held = tryTakeSlot(opts.lockRoot, slots, opts.meta, opts.staleAfterMs, opts.reclaimGraceMs);
+    }
     if (held) {
       clearWaiter();
       for (const [signal, handler] of signalHandlers) process.off(signal, handler);
@@ -524,14 +646,17 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
     }
     markWaiting();
     const active = countActiveSlots(opts.lockRoot, opts.staleAfterMs, opts.reclaimGraceMs);
-    const ahead = Math.max(0, active);
+    const ahead = Math.max(0, active) + (emulatorBlocks ? 1 : 0);
     const position = ahead + 1;
-    opts.onQueued?.(ahead, position);
+    opts.onQueued?.(ahead, position, emulatorBlocks);
     if (Date.now() >= deadline) {
       clearWaiter();
+      const emulatorHint = emulatorBlocks
+        ? " — the shared Android emulator is running and counts toward the host heavy-job limit"
+        : "";
       throw new SlotQueueTimeoutError(
         `timed out after ${Math.round((Date.now() - started) / 1000)}s waiting for a free slot ` +
-          `(limit ${slots}) — another check or Playwright run may be stuck. ` +
+          `(limit ${slots})${emulatorHint} — another check or Playwright run may be stuck. ` +
           "Inspect running `repoos check` / Playwright processes, or raise localChecks / playwright limits in Settings.",
       );
     }
@@ -567,10 +692,13 @@ export function listSlotWaiterPids(lockRoot: string): number[] {
   return pids;
 }
 
-export function heavyJobCounts(lockRoot: string): { running: number; queued: number } {
+export function heavyJobCounts(
+  lockRoot: string,
+  androidRunning: () => boolean = () => probeSharedAndroidForStats(),
+): { running: number; queued: number } {
   const holders = inspectCrossProcessSlots(lockRoot);
   return {
-    running: holders.filter((h) => h.pid && !h.dead).length,
+    running: holders.filter((h) => h.pid && !h.dead).length + Number(androidRunning()),
     queued: countSlotWaiters(lockRoot),
   };
 }
