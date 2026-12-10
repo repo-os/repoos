@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:05:22Z"
+updated_at: "2026-12-10T08:08:45Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -63,3 +63,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T08:00:05Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
 - 2026-12-10T08:05:22Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-10T08:05:22Z · note: handoff requested (cli)
+- 2026-12-10T08:08:45Z · CTO nudge: held — handoff gate is running
