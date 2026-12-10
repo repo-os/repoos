@@ -2,7 +2,7 @@
 id: "1340"
 title: "Codex 0.175 engineer turns fail under RepoOS: code-mode host BrokenPipe on every command"
 type: bug
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/codex-0-175-engineer-turns-fail-under-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T15:35:15Z"
-updated_at: "2026-12-10T19:54:29Z"
+updated_at: "2026-12-10T20:41:48Z"
 ---
 ## Problem
 
@@ -51,3 +51,4 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T19:54:25Z · status inbox→ready
 - 2026-12-10T19:54:27Z · cli_override, model_override
 - 2026-12-10T19:54:29Z · status ready→active, branch
+- 2026-12-10T20:41:48Z · status active→review
