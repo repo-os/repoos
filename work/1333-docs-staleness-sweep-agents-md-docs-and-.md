@@ -2,7 +2,7 @@
 id: "1333"
 title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
 type: chore
-status: inbox
+status: ready
 priority: p3
 area: docs
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: ""
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T09:09:08Z"
+updated_at: "2026-12-10T09:09:26Z"
 ---
 ## Problem
 `repoos check` does not catch docs that drifted from the code. Recent changes (close-out failure retry, `repoos hold`, shared Android host, built-in deploy runner, hand-fix rule) make drift likely. AGENTS.md says broad staleness sweeps are a periodic job whose findings become tasks.
@@ -32,3 +32,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 
 - 2026-12-10T02:12:05Z · created · t@t
 - 2026-12-10T09:09:08Z · cli_override, model_override
+- 2026-12-10T09:09:26Z · status inbox→ready
