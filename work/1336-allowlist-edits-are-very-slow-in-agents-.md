@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
@@ -39,3 +40,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T02:24:48Z · status inbox→ready
 - 2026-12-10T02:25:08Z · status ready→active, branch
 - 2026-12-10T02:30:23Z · message_queued at 2026-12-10T02:30:23.053Z
+
