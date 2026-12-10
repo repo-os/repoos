@@ -60,3 +60,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T04:19:02Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T05:52:38Z · screenshots
 - 2026-12-10T05:52:40Z · needs_input
+- 2026-12-10T05:52:40Z · message_delivered: 2 message(s)
