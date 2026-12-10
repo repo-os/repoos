@@ -6,6 +6,9 @@ status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Cursor exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at review: Engineering report draft is missing: .repoos/engineering-report-drafts/1322.md. The same worktree can be resumed and retried.)"
+debug_tldr: Review stopped because .repoos/engineering-report-drafts/1322.md was missing — resume the same worktree and retry.
+debug_tldr_at: "2026-12-10T02:19:24Z"
+debug_tldr_key: "dev-error|Cursor exited with an error. Open Raw CLI error for details. (CLI: ✗ Server finalization stopped at review: Engineering report draft is missing: .repoos/engineering-report-drafts/1322.md. The same worktree can be resumed and retried.)"
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -14,7 +17,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T02:19:21Z"
+updated_at: "2026-12-10T02:19:24Z"
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
