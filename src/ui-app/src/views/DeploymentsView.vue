@@ -918,6 +918,9 @@ onBeforeUnmount(() => {
   border-radius: 14px;
   padding: 18px;
 }
+.dep-runner {
+  margin-bottom: 16px;
+}
 
 /* One card per distinct branch — pushes are shared state, so the deploy
    controls live here, once, not duplicated per service row. Each card carries
