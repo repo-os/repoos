@@ -621,10 +621,10 @@ hooks install` installs the `reference-transaction` git hook (and sets
 the deploy branch moves. See [docs/deploy-runner.md](https://github.com/repo-os/repoos/blob/main/docs/deploy-runner.md)
 and [Deploy targets](/deploy-targets).
 
-### `repoos uninstall [--yes]`
+### `repoos uninstall`
 
 Removes a **standalone** install created by the curl installer (`install.sh`);
-`--yes` skips the confirmation prompt.
+pass `--yes` to skip the confirmation prompt.
 Does not remove source checkouts or package-manager installs; those are
 uninstalled through npm, Homebrew, or your package manager. Project data and
 user configuration are left in place.

@@ -51,7 +51,7 @@ proposal in its own words, were left as written.
 | `user-docs/cli.md` | `shot --env`, `--glob`, `--base` missing | added |
 | `user-docs/cli.md` | `shot --task` missing | added |
 | `user-docs/cli.md` | `bundle add --test` missing | added, described as the item's `- Test:` line |
-| `user-docs/cli.md` | `uninstall` omitted `--yes` | added to the heading and body |
+| `user-docs/cli.md` | `uninstall` omitted `--yes` | added to the body (the heading is pinned by `easter-eggs-1026.test.ts`) |
 | `user-docs/cli.md` | `handoff-status` states omitted `superseded` | added |
 | `user-docs/cli.md` | no `deploy`, `reminder` or `split` sections | short sections added, pointing at their detail pages |
 | `docs/debugging-check-failures.md` | `tests/helpers.ts`, `tests/setup/validate-injected-env.ts` | now under `src/ui-app/tests/` |
