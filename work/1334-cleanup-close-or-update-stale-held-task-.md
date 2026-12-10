@@ -3,6 +3,7 @@ id: "1334"
 title: "Cleanup: close or update stale held task #0848 (For Clients project showcase)"
 type: chore
 status: active
+no_source_change: true
 priority: p3
 area: docs
 assigned_to: ai
@@ -11,7 +12,7 @@ branch: feat/cleanup-close-or-update-stale-held-task-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:13Z"
-updated_at: "2026-12-10T16:44:16Z"
+updated_at: "2026-12-10T16:46:37Z"
 ---
 ## Problem
 #0848 is a human-held KIV task ("add a Built with RepoOS project showcase to For Clients when content is ready"). Since then the repoos.org homepage shipped a Built with RepoOS section with six approved projects (#1315, #1316). The task text lists different candidates and may mislead the next driver.
@@ -55,3 +56,4 @@ Cleanup completed 2026-12-11 (task #1334).
 - 2026-12-10T16:43:09Z · ↻ resuming engineer to read queued message
 - 2026-12-10T16:43:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS updated the main checkout instead of the worktree — checking the worktree state and fixing it. · stderr: (empty)
 - 2026-12-10T16:43:10Z · message_delivered: 3 message(s)
+- 2026-12-10T16:46:37Z · no_source_change
