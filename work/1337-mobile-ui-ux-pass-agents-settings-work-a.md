@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
-model_override: composer-2.5
+model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
 updated_at: "2026-12-10T16:24:07Z"
 check_retry_count: 1
@@ -200,3 +200,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T16:17:05Z · body
 - 2026-12-10T16:20:04Z · body
 - 2026-12-10T16:24:06Z · engineer stopped by request
+- 2026-12-10T16:24:07Z · model_override
