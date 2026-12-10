@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
@@ -39,3 +40,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T02:33:38Z · orphaned run process stopped · pid 32476 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js /Users/n · cpu 1s · age 6m
 - 2026-12-10T02:33:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: The browser tests have the same mis-ordered argument. I'll list every occurrence. · stderr: (empty)
 - 2026-12-10T02:33:54Z · orphaned run process stopped · pid 32603 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 5s · age 6m
+
