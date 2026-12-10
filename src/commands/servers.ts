@@ -90,6 +90,8 @@ export interface ServersCommandDeps {
   /** Test seams for installed service discovery and live status. */
   listServices?: typeof listServices;
   getServiceStatus?: typeof getServiceStatus;
+  /** Test seam: replace the (host-global) local server registry listing. */
+  listRegistry?: typeof listValidatedServerRegistry;
 }
 
 export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}): Promise<void> {
@@ -103,7 +105,7 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
 
   let pruned: number | undefined;
   if (prune) pruned = await pruneStaleServerRegistryEntries();
-  const localRows = await listValidatedServerRegistry();
+  const localRows = await (deps.listRegistry ?? listValidatedServerRegistry)();
   const activeRows = localRows.filter((row) => row.valid);
   const inactiveServices: { name: string; port: number; root: string }[] = [];
   let staleCount = localRows.filter((row) => !row.valid).length;
@@ -155,7 +157,10 @@ export async function cmdServers(argv: string[], deps: ServersCommandDeps = {}):
         {
           servers: tailscale
             ? result.servers
-            : registeredServiceRows(localRows.map(localJsonRow) as ListedServer[]),
+            : registeredServiceRows(
+                localRows.map(localJsonRow) as ListedServer[],
+                (deps.listServices ?? listServices)().services,
+              ),
           ...(pruned !== undefined ? { pruned } : {}),
           ...(result.tailscaleUnavailable ? { tailscaleUnavailable: true } : {}),
           ...(tailscale && result.source ? { discoverySource: result.source } : {}),

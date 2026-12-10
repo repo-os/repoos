@@ -18,6 +18,8 @@ import {
   validateEnvironmentRegistry,
 } from "../core/project-environments.js";
 import type { DeploymentConfig, RepoOSConfig } from "../core/types.js";
+import { deployRunnerEnabled } from "../core/deploy-targets.js";
+import { buildDeployRunnerStatus, type DeployRunnerStatusSnapshot } from "../core/deploy-state.js";
 
 export interface DeploymentRow {
   name: string;
@@ -98,6 +100,8 @@ export interface DeploymentsStatus {
   dirty: boolean;
   /** Branch the main checkout is currently on (informational). */
   currentBranch: string | null;
+  /** Built-in auto-deploy runner status when `[deploy] enabled` (#1322). */
+  runner: DeployRunnerStatusSnapshot | null;
 }
 
 export interface DeployResult {
@@ -384,14 +388,24 @@ export async function getDeploymentsStatus(
   exec: DeployCommandRunner = run,
 ): Promise<DeploymentsStatus> {
   const rows = configuredDeployments(config);
+  const runnerEnabled = deployRunnerEnabled(config.deploy);
+  const runner = runnerEnabled
+    ? await buildDeployRunnerStatus(
+        true,
+        join(config.root, config.deploy?.stateDir?.trim() || ".repoos/deploy"),
+        config.deploy?.targets ?? [],
+        join(config.root, config.deploy?.stateDir?.trim() || ".repoos/deploy", "deploy.log"),
+      )
+    : null;
   if (!rows.length) {
     return {
-      enabled: false,
+      enabled: runnerEnabled,
       rows: [],
       branches: [],
-      root: null,
+      root: runnerEnabled ? deployRoot(config) : null,
       dirty: false,
       currentBranch: null,
+      runner,
     };
   }
   const cwd = deployRoot(config);
@@ -457,6 +471,7 @@ export async function getDeploymentsStatus(
     root: cwd,
     dirty: dirtRes.code === 0 ? dirtRes.stdout.trim() !== "" : true,
     currentBranch: currentRes.code === 0 ? currentRes.stdout.trim() || null : null,
+    runner,
   };
 }
 

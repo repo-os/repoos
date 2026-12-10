@@ -31,6 +31,20 @@ describe("landing llms.txt caching", () => {
     expect(await res.text()).toBe("# RepoOS");
   });
 
+  it.each([
+    ["/llms.txt", "text/plain; charset=utf-8"],
+    ["/robots.txt", "text/plain; charset=utf-8"],
+    ["/sitemap.xml", "application/xml; charset=utf-8"],
+    ["/index.md", "text/markdown; charset=utf-8"],
+  ])("serves %s directly with its content type and does not cache misses", async (path, type) => {
+    const response = await worker.fetch(new Request(`https://repoos.org${path}`), env(200));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe(type);
+    const missing = await worker.fetch(new Request(`https://repoos.org${path}`), env(404));
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get("cache-control")).toBe("no-store");
+  });
+
   it("redirects llms-full.txt to the docs site instead of caching a landing miss", async () => {
     const res = await worker.fetch(new Request("https://repoos.org/llms-full.txt"), env(404));
     expect(res.status).toBe(308);
@@ -43,12 +57,12 @@ describe("landing llms.txt caching", () => {
     expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
 
-  it("serves / as llms.txt when Accept prefers Markdown, and HTML otherwise", async () => {
+  it("serves / as index.md when Accept prefers Markdown, and HTML otherwise", async () => {
     expect(prefersMarkdown("text/markdown")).toBe(true);
     expect(prefersMarkdown(null)).toBe(false);
     const assets = vi.fn(async (request: Request) => {
       const path = new URL(request.url).pathname;
-      if (path === "/llms.txt") return new Response("# RepoOS");
+      if (path === "/index.md" || path === "/llms.txt") return new Response("# RepoOS");
       return new Response("<html></html>", {
         headers: { "Content-Type": "text/html; charset=utf-8" },
       });
@@ -65,6 +79,7 @@ describe("landing llms.txt caching", () => {
 
     const html = await worker.fetch(new Request("https://repoos.org/"), site);
     expect(html.headers.get("Content-Type")).toContain("text/html");
+    expect(html.headers.get("Vary")).toBe("Accept");
     expect(await html.text()).toBe("<html></html>");
 
     const direct = await worker.fetch(new Request("https://repoos.org/llms.txt"), site);
@@ -80,6 +95,8 @@ describe("landing llms.txt caching", () => {
     expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/llms\.txt"/);
     expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/llms-full\.txt"/);
     expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/AGENTS\.md"/);
+    expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/index\.html"/);
+    expect(wrangler).toMatch(/"run_worker_first": \[[^\]]*"\/for-clients"/);
     const headers = readFileSync(
       new URL("../../../user-docs/public/_headers", import.meta.url),
       "utf8",

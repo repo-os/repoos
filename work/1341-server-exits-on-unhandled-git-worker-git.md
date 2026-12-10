@@ -1,0 +1,34 @@
+---
+id: "1341"
+title: Server exits on unhandled 'git worker git-command timed out after 9000ms' rejection
+type: bug
+status: inbox
+priority: p1
+area: core
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T16:33:01Z"
+updated_at: "2026-12-10T16:33:01Z"
+---
+## Problem
+
+The squire control plane (nick@mini, macOS, RepoOS 0.5.100, Bun 1.4.4) exited at 2026-12-10T16:32:23Z, about 4 minutes after a restart, with:
+
+`level: fatal · Unhandled promise rejection · Error: git worker git-command timed out after 9000ms · at timeout (server/git-worker.js:426:31)`
+
+No caller caught the git worker's timeout rejection, so the whole server died. The host was under memory pressure (pressureGuard at "warning", Gradle and Xcode builds running), which made one git command slow. A hand-run server has no supervisor, so the project stayed down until someone noticed.
+
+## Acceptance criteria
+
+- [ ] Every caller of the git worker handles its timeout rejection; a slow git command fails that operation (with a logged warning), never the process.
+- [ ] A regression test: a git-worker call that times out with no `.catch` at the call site does not trigger the unhandledRejection fatal path.
+- [ ] Consider whether `unhandledRejection` should be fatal at all for the control plane, or log and continue.
+
+## Notes for AI
+
+Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js:426) and find which call sites fire-and-forget a git-worker promise. Check the unhandledRejection handler in the server entry.
+
+## Activity
+
+- 2026-12-10T16:33:01Z · created · t@t

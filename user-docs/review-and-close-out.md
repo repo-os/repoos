@@ -556,3 +556,10 @@ target from the task's changed files (`[[preview.targets]].paths`, plus the
 default target's own `[preview] paths` for app diffs; test files are not UI
 evidence), and the drawer warns if the task's `area` disagrees — pick the
 right target from the preview dropdown if so.
+
+For native Mac tasks, a reviewer can record `HEADLESS-RUNNER` in the Evidence
+section with a concrete runner diagnosis. After one failed evidence repair,
+RepoOS starts one review that can consider labelled offscreen renders and test
+results for the behaviour they actually demonstrate. A missing screenshot alone
+is not a diagnosis. Real window behaviour still requires appropriate evidence
+or a human-approved scope change. See [UI evidence on a remote Mac](/mac-runner-evidence).

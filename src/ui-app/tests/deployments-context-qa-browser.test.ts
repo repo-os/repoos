@@ -123,6 +123,7 @@ function deploymentsStatus(overrides: Record<string, unknown> = {}) {
       },
     ],
     environments: [{ id: "dev" }, { id: "staging-eu-west-prod-with-a-long-environment-name" }],
+    runner: null,
     ...overrides,
   };
 }
@@ -363,7 +364,7 @@ describe.skipIf(!existsSync(webkit.executablePath()))(
         "an unconfigured repo says how to turn deployments on at %spx",
         async (width) => {
           const markup = await captureDeployments(
-            deployRoutes({ enabled: false, rows: [], branches: [] }),
+            deployRoutes({ enabled: false, rows: [], branches: [], runner: null }),
           );
           const page = await openFixturePage(
             "deployments-unconfigured",
@@ -390,6 +391,7 @@ describe.skipIf(!existsSync(webkit.executablePath()))(
             rows: [],
             branches: [],
             environments: [],
+            runner: null,
           }),
         );
         const page = await openFixturePage(

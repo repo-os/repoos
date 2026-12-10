@@ -2,14 +2,16 @@
 id: "1329"
 title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
 type: feature
-status: inbox
+status: active
 priority: p3
 area: infra
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/reclaim-an-orphaned-shared-android-emula
+cli_override: opencode
+model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T01:15:19Z"
+updated_at: "2026-12-10T17:54:23Z"
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
@@ -25,6 +27,39 @@ The `emu` wrapper records its starter (pid + start token + project) when it star
 ## Notes for AI
 Depends on #1324 landing. See docs/shared-android-accounting.md.
 
+The human-applied wrapper part (deploying the starter-file writer on bee's `~/bin/emu`) is split into #1342 (human task, depends on this one); agents must not edit ~/bin/emu on bee.
+
 ## Activity
 
 - 2026-12-10T01:15:19Z · created · t@t
+- 2026-12-10T17:09:48Z · cli_override, model_override
+- 2026-12-10T17:09:55Z · status inbox→ready
+- 2026-12-10T17:10:17Z · status ready→active, branch
+- 2026-12-10T17:10:47Z · message_queued at 2026-12-10T17:10:47.577Z
+- 2026-12-10T17:11:49Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T17:18:04Z · queued message undelivered for 7m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T17:18:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Implementing starter JSON reclaim logic and updating docs and tests. · stderr: (empty)
+- 2026-12-10T17:18:07Z · message_delivered: 1 message(s)
+- 2026-12-10T17:26:51Z · message_queued at 2026-12-10T17:26:51.635Z
+- 2026-12-10T17:26:52Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T17:29:52Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T17:29:54Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Continuing RepoOS-only implementation with fake wrappers in tests—no changes on bee. · stderr: (empty)
+- 2026-12-10T17:29:56Z · message_delivered: 1 message(s)
+- 2026-12-10T17:31:51Z · message_queued at 2026-12-10T17:31:51.297Z
+- 2026-12-10T17:31:51Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T17:34:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T17:34:54Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Continuing RepoOS-only implementation with fake wrappers in tests—no changes on bee. · stderr: (empty)
+- 2026-12-10T17:34:55Z · message_delivered: 1 message(s)
+- 2026-12-10T17:36:50Z · message_queued at 2026-12-10T17:36:50.023Z
+- 2026-12-10T17:36:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T17:39:08Z · engineer stopped by request
+- 2026-12-10T17:39:11Z · cli_override, model_override
+- 2026-12-10T17:39:12Z · orphaned run process stopped · pid 49355 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 2s · age 3m
+- 2026-12-10T17:39:22Z · message_delivered: 1 message(s)
+- 2026-12-10T17:52:42Z · body: Notes for AI (added 1)
+- 2026-12-10T17:52:43Z · message_queued at 2026-12-10T17:52:43.089Z
+- 2026-12-10T17:53:33Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: All remaining work is done pending the check: - **Code** (from the prior session's WIP checkpoint, reviewed and verified this session): `src/core/cross-process-slots.ts` implements the starter-file contract — `readSharedAndroidStarter` par… · stderr: (empty)
+- 2026-12-10T17:53:34Z · message_delivered: 1 message(s)
+- 2026-12-10T17:54:01Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: My `repoos check` is still running: it passed the local install/build stage and is now queued for a validation slot on the shared check host (my self-check at priority 30 is waiting alongside task #1332's pre-review validation). The proces… · stderr: (empty)
+- 2026-12-10T17:54:11Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T17:54:23Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The scoped check is still running — it's mid-UI-build (4497 modules transformed, rendering chunks). This is the normal slow part of `repoos check` after the slot wait; no blocker, just progress. The process is alive and will finish on its … · stderr: (empty)

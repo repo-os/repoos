@@ -1355,6 +1355,10 @@ export async function cmdConfig(args: string[]): Promise<number> {
 }
 
 export async function cmdRunners(args: string[]): Promise<number> {
+  if (args[0] === "capture-check") {
+    const { cmdRunnersCaptureCheck } = await import("./runner-engineer.js");
+    return cmdRunnersCaptureCheck(args);
+  }
   if (args[0] === "check") {
     const { cmdRunnersCheck } = await import("./runner-engineer.js");
     return cmdRunnersCheck(args);
@@ -1694,7 +1698,7 @@ async function runAllowlistPauseResume(
       ...(target.model ? { model: target.model } : {}),
       ...(mode === "pause" && target.until ? { until: target.until } : {}),
       ...(target.reason ? { reason: target.reason } : {}),
-      ...(target.noPropagate ? { propagate: false } : {}),
+      ...(target.noPropagate ? { propagate: false } : { wait: true }),
     };
     const data = (await api.requestOk(
       "POST",

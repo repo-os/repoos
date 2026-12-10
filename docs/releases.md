@@ -121,7 +121,7 @@ the public surfaces cannot lag a release:
   GitHub API fetch), because the docs build can run before the GitHub Release
   exists. The page and the generated `llms.txt` / `llms-full.txt` /
   `llms-essentials.txt` each carry the current version and date;
-  `scripts/check-llms.ts` fails the docs build if that stamp is missing.
+  `user-docs/scripts/check-llms.ts` fails the docs build if that stamp is missing.
 - **repoos.org** reads the same history for its version/date stat, and its
   `/llms.txt` carries the same stamp.
 - **GitHub release body**: `.github/workflows/release.yml` runs
