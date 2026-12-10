@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-10T17:01:02Z"
-review_passes: 1
+last_close_out_gate_ms: 282068
+last_close_out_gate_at: "2026-12-10T17:19:02.725Z"
 id: "1334"
 title: "Cleanup: close or update stale held task #0848 (For Clients project showcase)"
 type: chore
@@ -14,6 +14,8 @@ branch: feat/cleanup-close-or-update-stale-held-task-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:13Z"
+updated_at: "2026-12-10T17:19:02Z"
+review_passes: 1
 ---
 ## Problem
 #0848 is a human-held KIV task ("add a Built with RepoOS project showcase to For Clients when content is ready"). Since then the repoos.org homepage shipped a Built with RepoOS section with six approved projects (#1315, #1316). The task text lists different candidates and may mislead the next driver.
@@ -65,4 +67,5 @@ Cleanup completed 2026-12-11 (task #1334).
 - 2026-12-10T17:00:07Z · message_queued at 2026-12-10T17:00:07.125Z
 - 2026-12-10T17:00:08Z · note: shots: skipped — visible change, no screenshots — the diff (3 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T17:01:01Z · note: review pass 1: good to go
+- 2026-12-10T17:19:02Z · close-out gate completed in 282s
 
