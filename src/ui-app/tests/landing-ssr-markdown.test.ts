@@ -41,4 +41,10 @@ describe("landing SSR markdown", () => {
     const md = htmlToMarkdown(html);
     expect(md).toContain(expected);
   });
+
+  it("keeps dotted acronyms such as Node.JS intact", () => {
+    const md = htmlToMarkdown("<p>We run on Node.JS today.</p>");
+    expect(md).toContain("Node.JS");
+    expect(md).not.toMatch(/Node\.\n\nJS/);
+  });
 });

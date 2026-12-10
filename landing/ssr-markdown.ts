@@ -216,7 +216,6 @@ export function htmlToMarkdown(html: string, origin = SITE_ORIGIN): string {
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .replace(/\]\(([^)]+)\)\[/g, "]($1) [")
-    .replace(/\.([A-Z])/g, ".\n\n$1")
     .trim();
 
   return `${markdown}\n`;
