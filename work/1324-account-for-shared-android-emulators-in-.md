@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T05:23:22Z"
+updated_at: "2026-12-10T05:25:44Z"
 last_check_failure: "repoos check at 2026-12-10T04:53:31.866Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_passes: 5
 review_rounds: 2
@@ -228,3 +228,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T05:14:40Z · message_delivered: 1 message(s)
 - 2026-12-10T05:23:21Z · message_queued at 2026-12-10T05:23:21.638Z
 - 2026-12-10T05:23:22Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-10T05:25:44Z · CTO nudge: held — an undelivered message is already queued
