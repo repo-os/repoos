@@ -214,7 +214,7 @@ export async function handleEnquiry(request: Request, env: LandingEnv): Promise<
  * A miss is never cacheable; a hit is cached briefly and revalidated, so a new
  * deploy shows up within minutes without a manual purge.
  */
-const AGENT_TEXT_PATHS = new Set(["/llms.txt"]);
+const AGENT_TEXT_PATHS = new Set(["/llms.txt", "/index.md", "/robots.txt", "/sitemap.xml"]);
 export const AGENT_TEXT_CACHE_CONTROL = "public, max-age=300, must-revalidate";
 
 /**
@@ -260,6 +260,17 @@ export async function serveAgentText(request: Request, env: LandingEnv): Promise
   const asset = await env.ASSETS.fetch(request);
   const headers = new Headers(asset.headers);
   headers.set("Cache-Control", asset.ok ? AGENT_TEXT_CACHE_CONTROL : "no-store");
+  if (asset.ok) {
+    const pathname = new URL(request.url).pathname;
+    headers.set(
+      "Content-Type",
+      pathname === "/index.md"
+        ? "text/markdown; charset=utf-8"
+        : pathname === "/sitemap.xml"
+          ? "application/xml; charset=utf-8"
+          : "text/plain; charset=utf-8",
+    );
+  }
   return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
 }
 
@@ -279,7 +290,7 @@ export default {
       prefersMarkdown(request.headers.get("Accept"))
     ) {
       const markdownUrl = new URL(request.url);
-      markdownUrl.pathname = "/llms.txt";
+      markdownUrl.pathname = "/index.md";
       const markdown = await env.ASSETS.fetch(new Request(markdownUrl, request));
       if (markdown.ok) {
         const headers = new Headers(markdown.headers);
@@ -299,8 +310,23 @@ export default {
     if (url.pathname === "/api/enquiry") return handleEnquiry(request, env);
     if (url.pathname.startsWith("/api/")) return json(404, false);
     if (/^\/for-clients\/?$/.test(url.pathname)) {
-      url.pathname = "/for-clients/index.html";
+      // The trailing-slash form: ASSETS answers an explicit index.html path with a 307.
+      url.pathname = "/for-clients/";
       return env.ASSETS.fetch(new Request(url, request));
+    }
+    if (
+      (url.pathname === "/" || url.pathname === "/index.html") &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      const asset = await env.ASSETS.fetch(request);
+      const headers = new Headers(asset.headers);
+      const existing = headers.get("Vary");
+      headers.set("Vary", existing ? `${existing}, Accept` : "Accept");
+      return new Response(asset.body, {
+        status: asset.status,
+        statusText: asset.statusText,
+        headers,
+      });
     }
     return env.ASSETS.fetch(request);
   },

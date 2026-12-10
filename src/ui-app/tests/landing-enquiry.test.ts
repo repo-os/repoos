@@ -165,7 +165,7 @@ describe("landing project enquiries", () => {
     for (const path of ["/for-clients", "/for-clients/"]) {
       await worker.fetch(new Request(`https://repoos.org${path}?theme=gruvbox`), env);
       const forwarded = vi.mocked(env.ASSETS.fetch).mock.lastCall![0];
-      expect(new URL(forwarded.url).pathname).toBe("/for-clients/index.html");
+      expect(new URL(forwarded.url).pathname).toBe("/for-clients/");
       expect(new URL(forwarded.url).search).toBe("?theme=gruvbox");
     }
     await worker.fetch(new Request("https://repoos.org/favicon.svg"), env);
