@@ -2,7 +2,7 @@
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
-status: active
+status: review
 priority: p2
 area: [core, web]
 assigned_to: ai
@@ -112,3 +112,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T16:00:11Z · message_delivered: 1 message(s)
 - 2026-12-10T16:08:44Z · body
 - 2026-12-10T16:09:10Z · engineer stopped by request
+- 2026-12-10T16:09:11Z · status active→review
