@@ -12,7 +12,7 @@ branch: feat/docs-staleness-sweep-agents-md-docs-and-
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T13:19:15Z"
+updated_at: "2026-12-10T13:19:19Z"
 last_close_out_gate_ms: 232009
 last_close_out_gate_at: "2026-12-10T13:18:57.930Z"
 review_passes: 1
@@ -99,3 +99,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T12:39:24Z · note: review pass 1: good to go
 - 2026-12-10T13:18:57Z · close-out gate completed in 232s
 - 2026-12-10T13:19:15Z · message_dropped: 1 queued message(s) discarded — task is done
+- 2026-12-10T13:19:19Z · status done→done, release:success
