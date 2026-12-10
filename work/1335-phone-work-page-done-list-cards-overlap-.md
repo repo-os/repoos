@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T10:08:34Z"
+updated_at: "2026-12-10T10:11:56Z"
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
@@ -36,9 +36,18 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 ```json
 [
 {
-"label": "Work board Done column cards stacked without overlap",
-"target": "default",
-"route": "/work"
+  "label": "Phone Done column card spacing",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-mobile-column=\"done\"] .col-body",
+  "steps": [
+    {
+      "click": ".mobile-column-position button[aria-label^=\"Done,\"]"
+    }
+  ],
+  "viewportWidth": 390,
+  "viewportHeight": 844,
+  "viewport": "phone"
 }
 ]
 ```
@@ -146,3 +155,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T09:30:04Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T09:30:06Z · message_delivered: 1 message(s)
 - 2026-12-10T10:08:34Z · body
+- 2026-12-10T10:11:56Z · body
