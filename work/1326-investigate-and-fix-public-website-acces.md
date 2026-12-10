@@ -2,7 +2,7 @@
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
-status: active
+status: review
 priority: p1
 area: landing
 assigned_to: ai
@@ -336,4 +336,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T06:51:55Z · note: handoff requested (cli)
 - 2026-12-10T06:53:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T07:11:02Z · note: ui verification passed: 2 shots captured with clean console
-- 2026-12-10T07:11:05Z · engineer stopped by request
+- 2026-12-10T07:11:05Z · status active→review
