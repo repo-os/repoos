@@ -36,3 +36,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T02:21:18Z · status ready→active, branch
 - 2026-12-10T02:33:36Z · note: adopted orphaned engineer pid 20888
 - 2026-12-10T02:33:38Z · orphaned run process stopped · pid 20888 · claude -p Working directory: /Users/nick/code/nick/repoos-worktrees/feat/the-ui-smoke-test-times-out · cpu 33s · age 12m
+- 2026-12-10T02:33:38Z · orphaned run process stopped · pid 32476 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js /Users/n · cpu 1s · age 6m
