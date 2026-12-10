@@ -2,7 +2,7 @@
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
-status: review
+status: active
 priority: p1
 area: [mobile, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T03:21:39Z"
+updated_at: "2026-12-10T03:21:41Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
