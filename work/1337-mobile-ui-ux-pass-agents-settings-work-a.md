@@ -106,3 +106,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:35:09Z · message_queued at 2026-12-10T13:35:09.534Z
 - 2026-12-10T13:35:09Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T13:38:21Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T13:38:21Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and completing handoff after the interrupted check. · stderr: (empty)
