@@ -99,6 +99,45 @@ describe("mobile tab strips and bottom inset (#1337)", () => {
     expect(m.minHeight).toBeGreaterThanOrEqual(44);
   });
 
+  it("Agents title and tab panel share the same side inset at 390px", async (ctx) => {
+    if (!browser) return ctx.skip();
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.setContent(
+      `<meta name="viewport" content="width=device-width"><style>${css}</style>` +
+        `<div class="app-shell"><div class="body"><div class="main">` +
+        `<div class="agents-page"><header class="page-header"><div class="page-title">Agents</div></header>` +
+        `${tabs("agent-tabs")}<div class="agents-tab-content"><div class="agent-tab-panel">` +
+        `<div class="agent-card" style="height:40px"></div></div></div></div></div></div></div>`,
+    );
+    const edges = await page.evaluate(() => {
+      const title = document.querySelector(".page-title")!.getBoundingClientRect().left;
+      const card = document.querySelector(".agent-card")!.getBoundingClientRect().left;
+      const advanced = document.querySelector(".page-header-actions");
+      return { title, card, delta: Math.abs(title - card) };
+    });
+    await page.close();
+    expect(edges.delta).toBeLessThanOrEqual(1);
+  });
+
+  it("drawer merge-status card aligns with quickbar controls at 390px", async (ctx) => {
+    if (!browser) return ctx.skip();
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.setContent(
+      `<meta name="viewport" content="width=device-width"><style>${css}</style>` +
+        `<div class="drawer"><div class="drawer-pre-tabs">` +
+        `<div class="drawer-quickbar"><div class="quickbar-row"><button type="button" class="task-status-select" style="min-height:44px;flex:1">Status</button></div></div>` +
+        `<button type="button" class="drawer-status-summary is-fail"><span>Not ready to merge</span></button>` +
+        `</div></div>`,
+    );
+    const delta = await page.evaluate(() => {
+      const btn = document.querySelector(".task-status-select")!.getBoundingClientRect().left;
+      const box = document.querySelector(".drawer-status-summary")!.getBoundingClientRect().left;
+      return Math.abs(btn - box);
+    });
+    await page.close();
+    expect(delta).toBeLessThanOrEqual(1);
+  });
+
   it("--page-bottom-inset is defined so scrollports can clear the bottom nav", async (ctx) => {
     if (!browser) return ctx.skip();
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

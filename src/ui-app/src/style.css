@@ -8894,15 +8894,24 @@
     flex: none;
     white-space: nowrap;
   }
-  /* Header help links: one wrapped row group with even gaps (#1337). */
-  .agents-page .page-header-actions {
+  /* Header help links: wrapped group with even gaps — flex-end on the base
+     toolbar leaves a lone link hugging the right edge on its own row (#1337). */
+  .agents-page .page-header .page-header-actions {
     width: 100%;
     justify-content: flex-start;
+    align-content: flex-start;
     gap: 10px;
+    row-gap: 10px;
   }
-  .agents-page .agent-tabs,
+  .agents-page .page-header-actions .page-help-link {
+    margin-left: 0;
+  }
+  /* Tab strip and panels share the same 16px edge as .main / the page title. */
+  .agents-page .agent-tabs {
+    padding: 0;
+  }
   .agents-page .agent-tab-panel {
-    padding-inline: 0;
+    padding: 0 0 6px;
   }
   .agents-page .sec-label--with-refresh {
     flex-wrap: wrap;
@@ -8912,8 +8921,9 @@
   .agents-page .sec-label--with-refresh .agents-refresh-models {
     flex: 0 0 100%;
     margin-left: 0;
-    width: 100%;
-    justify-content: center;
+    width: auto;
+    align-self: flex-start;
+    justify-content: flex-start;
   }
   .agent-tabs .tab-btn {
     min-width: 44px;
@@ -17936,9 +17946,19 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
   }
-  .drawer-quickbar,
-  .drawer-critical {
+  /* One 16px gutter for quickbar controls and merge-status cards (#1337). */
+  .drawer-pre-tabs {
     padding-inline: 16px;
+  }
+  .drawer-pre-tabs .drawer-quickbar,
+  .drawer-pre-tabs .drawer-critical {
+    padding-inline: 0;
+  }
+  .drawer-pre-tabs .drawer-status-summary,
+  .drawer-pre-tabs .drawer-done-error {
+    width: 100%;
+    margin-inline: 0;
+    box-sizing: border-box;
   }
   .drawer-quickbar .task-status-select {
     flex: 1 1 100%;
