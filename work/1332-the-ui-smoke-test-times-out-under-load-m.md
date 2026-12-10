@@ -160,3 +160,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T19:01:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T19:04:13Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-10T19:04:16Z · status active→review
+- 2026-12-10T19:04:16Z · message_queued at 2026-12-10T19:04:16.642Z
