@@ -104,3 +104,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T15:54:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T15:54:54Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Investigating the lock file and the failing check. · stderr: (empty)
 - 2026-12-10T15:54:55Z · status active→review
+- 2026-12-10T15:54:55Z · message_delivered: 1 message(s)
