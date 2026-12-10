@@ -11,7 +11,7 @@ branch: feat/cleanup-close-or-update-stale-held-task-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:13Z"
-updated_at: "2026-12-10T16:39:43Z"
+updated_at: "2026-12-10T16:41:59Z"
 ---
 ## Problem
 #0848 is a human-held KIV task ("add a Built with RepoOS project showcase to For Clients when content is ready"). Since then the repoos.org homepage shipped a Built with RepoOS section with six approved projects (#1315, #1316). The task text lists different candidates and may mislead the next driver.
@@ -27,6 +27,15 @@ The board shows an accurate record: #0848 either updated to what is still deferr
 ## Notes for AI
 Tiny task: a task-metadata edit plus a report. Leave it `held` and assigned to the human.
 
+## Report
+Cleanup completed 2026-12-11 (task #1334).
+
+**Decision:** **Update #0848, do not close.** The homepage “Built with RepoOS” section (six projects in `shared/projects.ts`, tasks #1311/#1315/#1316) is live and out of scope for #0848. The remaining deferral is a **For Clients–only** showcase on `/for-clients` when the human approves copy, layout, screenshots, and publish permission.
+
+**#0848 changes (via `repoos update`, left `hold: true` / `assigned_to: human`):** Intent and scope narrowed to `/for-clients`; candidate list replaced with the six catalogue entries (DivotBar, Tiao, Neung, Laisen, JaiNotes, WifiPic); obsolete 2025 names called out as non-catalogue; prototype context notes nav to `/#built-with-repoos` until a dedicated For Clients grid exists; human step-by-step guide added.
+
+**No code or deploy** in this task. When ready, the human unholds or spawns an engineer task citing #0848 with approved For Clients content only.
+
 ## Activity
 
 - 2026-12-10T02:12:13Z · created · t@t
@@ -39,3 +48,4 @@ Tiny task: a task-metadata edit plus a report. Leave it `held` and assigned to t
 - 2026-12-10T16:38:57Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-10T16:39:01Z · message_delivered: 1 message(s)
 - 2026-12-10T16:39:43Z · message_queued at 2026-12-10T16:39:43.009Z
+- 2026-12-10T16:41:59Z · body: Report (added)
