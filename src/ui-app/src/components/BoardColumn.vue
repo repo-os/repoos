@@ -84,7 +84,8 @@ const scrollable = ref(false);
 // cards so long titles and different card contents retain a useful scroll range.
 const WINDOW_SIZE = 40;
 const ESTIMATED_HEIGHT = 150;
-const GAP = 10;
+/** Matches `.col-body { --board-col-card-gap }` — read live for clear's 12px. */
+const colGap = ref(10);
 const scrollTop = ref(0);
 const heightVersion = ref(0);
 const actualHeights = new Map<string, number>();
@@ -95,11 +96,27 @@ const columnTasks = computed(() => {
     ? sortTasks(tasks, "recent", "done")
     : tasks;
 });
+function refreshColGap(): void {
+  const el = bodyEl.value;
+  if (!el) return;
+  const raw = getComputedStyle(el).getPropertyValue("--board-col-card-gap").trim();
+  const parsed = parseFloat(raw);
+  const next = Number.isFinite(parsed) && parsed > 0 ? parsed : 10;
+  if (next !== colGap.value) {
+    colGap.value = next;
+    heightVersion.value++;
+  }
+}
+const virtualRowStride = (id: string) => {
+  const measured = actualHeights.get(id);
+  if (measured !== undefined) return measured;
+  return ESTIMATED_HEIGHT + colGap.value;
+};
 const offsets = computed(() => {
   void heightVersion.value;
   const result = [0];
   for (const task of columnTasks.value)
-    result.push(result[result.length - 1] + (actualHeights.get(task.id) ?? ESTIMATED_HEIGHT) + GAP);
+    result.push(result[result.length - 1] + virtualRowStride(task.id));
   return result;
 });
 const windowStart = computed(() => {
@@ -128,6 +145,22 @@ const topSpace = computed(() => offsets.value[windowStart.value]);
 const bottomSpace = computed(
   () => offsets.value[columnTasks.value.length] - offsets.value[windowEnd.value],
 );
+const topSpacerStyle = computed(() => {
+  const space = topSpace.value;
+  if (!space) return undefined;
+  return {
+    height: `${Math.max(0, space)}px`,
+    flexShrink: 0,
+  };
+});
+const bottomSpacerStyle = computed(() => {
+  const space = bottomSpace.value;
+  if (!space) return undefined;
+  return {
+    height: `${Math.max(0, space)}px`,
+    flexShrink: 0,
+  };
+});
 /**
  * Rows keep their real height (#1335): an earlier fixed-stride scheme forced
  * every row to 150px with a negative bottom margin, so any taller card was
@@ -139,7 +172,7 @@ function recordHeight(el: HTMLElement): boolean {
   const id = el.dataset.virtualTask;
   const height = el.getBoundingClientRect().height;
   if (!id || height <= 0) return false;
-  const previous = actualHeights.get(id) ?? ESTIMATED_HEIGHT;
+  const previous = actualHeights.get(id) ?? ESTIMATED_HEIGHT + colGap.value;
   if (actualHeights.get(id) === height) return false;
   actualHeights.set(id, height);
   const body = bodyEl.value;
@@ -157,6 +190,7 @@ function observeCards() {
   cardObserver.disconnect();
   let changed = false;
   bodyEl.value.querySelectorAll<HTMLElement>("[data-virtual-task]").forEach((el) => {
+    el.style.marginBottom = "";
     if (recordHeight(el)) changed = true;
     cardObserver!.observe(el);
   });
@@ -183,6 +217,7 @@ onMounted(() => {
     toggleColumnCollapsed("done");
   const el = bodyEl.value;
   if (!el) return;
+  if (props.col.id === "done") refreshColGap();
   checkScroll();
   if ("ResizeObserver" in window) {
     cardObserver = new ResizeObserver((entries) => {
@@ -526,8 +561,8 @@ const unackedBadge = computed(() =>
         Moved to {{ repo.transitionState?.to }}
       </div>
       <div
-        v-if="col.id === 'done' && !collapsed && topSpace"
-        :style="{ height: `${Math.max(0, topSpace - 10)}px`, flexShrink: 0 }"
+        v-if="col.id === 'done' && !collapsed && topSpacerStyle"
+        :style="topSpacerStyle"
         aria-hidden="true"
       ></div>
       <div
@@ -539,8 +574,8 @@ const unackedBadge = computed(() =>
         <TaskCard :task="t" :drag-enabled="dragEnabled" :highlighted="props.highlightId === t.id" />
       </div>
       <div
-        v-if="col.id === 'done' && !collapsed && bottomSpace"
-        :style="{ height: `${Math.max(0, bottomSpace - 10)}px`, flexShrink: 0 }"
+        v-if="col.id === 'done' && !collapsed && bottomSpacerStyle"
+        :style="bottomSpacerStyle"
         aria-hidden="true"
       ></div>
       <div v-if="!taskCount" class="col-empty">{{ displayEmpty }}</div>

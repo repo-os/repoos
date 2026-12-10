@@ -196,6 +196,17 @@ export async function measureDoneScroll(
         ?.closest<HTMLElement>(".col-body");
       if (!body) throw new Error("Done column body was not rendered");
 
+      const readColGap = () => {
+        const raw = getComputedStyle(body).getPropertyValue("--board-col-card-gap").trim();
+        const parsed = parseFloat(raw);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : 10;
+      };
+      const colGapPx = readColGap();
+      const doneCardBoxes = () =>
+        [...body.querySelectorAll<HTMLElement>("[data-virtual-task] .task-card")].map((el) =>
+          el.getBoundingClientRect(),
+        );
+
       // Card content-space positions before each step, so a card that stays
       // mounted can be checked for jumps across the window shift.
       const viewportY = () => {
@@ -237,13 +248,14 @@ export async function measureDoneScroll(
           if (next !== undefined) maxJump = Math.max(maxJump, Math.abs(next - y + stepPx));
         }
         maxMounted = Math.max(maxMounted, after.size);
-        const boxes = [...body.querySelectorAll<HTMLElement>("[data-virtual-task]")].map((el) =>
-          el.getBoundingClientRect(),
-        );
+        const boxes = doneCardBoxes();
         for (let k = 1; k < boxes.length; k++)
           maxOverlap = Math.max(maxOverlap, boxes[k - 1]!.bottom - boxes[k]!.top);
         for (let k = 1; k < boxes.length; k++)
-          maxGapDev = Math.max(maxGapDev, Math.abs(boxes[k]!.top - boxes[k - 1]!.bottom - 10));
+          maxGapDev = Math.max(
+            maxGapDev,
+            Math.abs(boxes[k]!.top - boxes[k - 1]!.bottom - colGapPx),
+          );
         if (Math.abs(body.scrollTop - requested) > 1) clamped++;
         if (body.scrollTop + body.clientHeight >= body.scrollHeight - 1) break;
       }
@@ -264,16 +276,14 @@ export async function measureDoneScroll(
       probes.forEach((extra, i) => (extra.style.height = i % 2 === 0 ? "0px" : "55px"));
       await nextPaint();
       await nextPaint();
-      const liveBoxes = [...body.querySelectorAll<HTMLElement>("[data-virtual-task]")].map((el) =>
-        el.getBoundingClientRect(),
-      );
+      const liveBoxes = doneCardBoxes();
       let liveOverlap = -Infinity;
       let liveGapDev = 0;
       for (let k = 1; k < liveBoxes.length; k++) {
         liveOverlap = Math.max(liveOverlap, liveBoxes[k - 1]!.bottom - liveBoxes[k]!.top);
         liveGapDev = Math.max(
           liveGapDev,
-          Math.abs(liveBoxes[k]!.top - liveBoxes[k - 1]!.bottom - 10),
+          Math.abs(liveBoxes[k]!.top - liveBoxes[k - 1]!.bottom - colGapPx),
         );
       }
       probes.forEach((extra) => extra.remove());
