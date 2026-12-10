@@ -8,10 +8,10 @@ area: infra
 assigned_to: ai
 created_by: t@t
 branch: feat/reclaim-an-orphaned-shared-android-emula
-cli_override: cursor
-model_override: composer-2.5
+cli_override: opencode
+model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T17:39:09Z"
+updated_at: "2026-12-10T17:39:11Z"
 ---
 ## Problem
 #1324 counts the host's shared emulator once in the heavy-job budget by observing `~/bin/emu status`. If the project that started it crashes, the emulator keeps running and counting (it is real memory load) until an operator runs `emu stop`; at a one-slot limit every unmarked heavy check then waits or times out. `emu status` records no starter, so RepoOS cannot tell the emulator is orphaned.
@@ -51,3 +51,4 @@ Depends on #1324 landing. See docs/shared-android-accounting.md.
 - 2026-12-10T17:36:50Z · message_queued at 2026-12-10T17:36:50.023Z
 - 2026-12-10T17:36:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T17:39:08Z · engineer stopped by request
+- 2026-12-10T17:39:11Z · cli_override, model_override
