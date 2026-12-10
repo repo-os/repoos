@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T11:24:31Z"
+updated_at: "2026-12-10T11:44:47Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: f3624aa0cde155cb8bb139f79b92016d1f9a2789
 review_passes: 1
@@ -189,3 +189,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T11:23:35Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Investigating the remote gate failure on bee and fixing it on the feature branch. · stderr: (empty)
 - 2026-12-10T11:23:36Z · message_delivered: 1 message(s)
 - 2026-12-10T11:24:31Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T11:44:47Z · handoff failed · remote validation failed: test failure: tests/handoff.test.ts > trusted server-side handoff > remote pre-review gate (#0520) > sends the runner the COMMITTED tree, including edits that were uncommitted at handoff, tests/work-board-moves-qa-browser.test.ts > Work board move failures at 375/768/1280 (WebKit, fixtures) > a rejected status write leaves a toast, not a half-moved board, at 375px on bee — fix it in the feature branch and re-run the gate
