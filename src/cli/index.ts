@@ -68,6 +68,7 @@ import {
 } from "../commands/control-api.js";
 import { cmdWatch } from "../commands/watch.js";
 import { cmdDriver } from "../commands/driver.js";
+import { cmdDeploy } from "../commands/deploy.js";
 import { cmdBundle } from "../commands/bundle.js";
 import { checkBuild } from "../core/build.js";
 import { loadConfig } from "../core/config.js";
@@ -470,6 +471,11 @@ function main(): void {
       break;
     case "upgrade":
       void cmdUpgrade(rest);
+      break;
+    case "deploy":
+      void cmdDeploy(rest).then((code) => {
+        if (code !== 0) process.exitCode = code;
+      });
       break;
     case "release":
       void cmdRelease(rest).then((code) => {
