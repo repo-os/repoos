@@ -134,3 +134,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T18:11:50Z · message_queued at 2026-12-10T18:11:50.056Z
 - 2026-12-10T18:11:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T18:14:55Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T18:14:55Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The card wait used `requestAnimationFrame` polling. After the board went idle, WebKit stopped firing frames, so the fixture card could be on the page and the wait still ran out the full 120s. I'll wait on a board-settled signal and poll on… · stderr: (empty)
