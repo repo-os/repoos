@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T09:28:17.249Z: repoos check failed: build — timed out — timed out after 120s"
 id: "1333"
 title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
 type: chore
@@ -37,3 +39,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T09:18:57Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T09:27:24Z · cli_override, model_override
 - 2026-12-10T09:28:13Z · message_queued at 2026-12-10T09:28:13.827Z
+
