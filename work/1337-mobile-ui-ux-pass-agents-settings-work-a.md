@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
@@ -50,3 +51,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T02:35:01Z · watchdog: restarting engineer because a queued message waited 7m with no live process
 - 2026-12-10T02:38:33Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T02:44:31Z · message_queued at 2026-12-10T02:44:31.039Z
+
