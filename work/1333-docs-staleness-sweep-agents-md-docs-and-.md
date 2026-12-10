@@ -11,7 +11,7 @@ branch: feat/docs-staleness-sweep-agents-md-docs-and-
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T09:55:46Z"
+updated_at: "2026-12-10T09:59:27Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T09:28:17.249Z: repoos check failed: build — timed out — timed out after 120s"
 ---
@@ -44,3 +44,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T09:28:58Z · engineer stopped by request
 - 2026-12-10T09:54:12Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T09:55:46Z · message_queued at 2026-12-10T09:55:46.732Z
+- 2026-12-10T09:59:27Z · CTO nudge: held — an undelivered message is already queued
