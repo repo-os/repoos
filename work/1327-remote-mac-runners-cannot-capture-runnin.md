@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T09:23:07Z"
+updated_at: "2026-12-10T09:28:14Z"
 last_close_out_gate_ms: 1379865
 last_close_out_gate_at: "2026-12-10T09:23:07.435Z"
 review_passes: 4
@@ -99,4 +99,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:56:15Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-10T08:57:54Z · note: review pass 4: good to go
 - 2026-12-10T09:23:07Z · close-out gate completed in 1380s
-
+- 2026-12-10T09:28:14Z · status done→done, release:success
