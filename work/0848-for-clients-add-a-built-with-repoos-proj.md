@@ -12,7 +12,7 @@ assigned_to: human
 created_by: njachowski@gmail.com
 branch: ""
 created_at: "2026-10-19T10:17:15Z"
-updated_at: "2026-12-10T16:26:09Z"
+updated_at: "2026-12-10T16:26:15Z"
 ---
 ## Intent
 Preserve this deferred human requirement: **repoos.org/for-clients** should eventually include a project showcase so prospective clients can see real software built with RepoOS.
@@ -39,9 +39,9 @@ Do **not** duplicate or re-ship the homepage “Built with RepoOS” grid (#1311
 The human has not approved For Clients–specific copy (layout, which projects to highlight, client-facing framing, testimonials, or publish timing). Do not implement, publish placeholders, or invent descriptions, results, or claims. Resume only once the human supplies or approves content for **this page**.
 
 ## Later acceptance criteria
-- Add a project showcase to the For Clients page using approved content.
-- Confirm the final selection, spelling, links, screenshots, descriptions, and permission to publish each project.
-- Match the established RepoOS page design and explain what each featured project does and how RepoOS was used, using verified information.
+- Add a project showcase **on `/for-clients`** using human-approved content (may reuse facts from `shared/projects.ts`).
+- Confirm the final selection, spelling, links, screenshots, descriptions, and permission to publish each project **in the For Clients context**.
+- Match the established For Clients and RepoOS marketing design; explain what each featured project does using **verified** information only.
 
 ## Prototype context
 The concept uses For Clients after Docs in the top navigation, with the heading Your software. Built with RepoOS. It positions the service as personally led custom software development supported by RepoOS. The current prototype is separate from the live site.
@@ -56,3 +56,4 @@ _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; th
 - 2026-12-10T16:25:24Z · questions, body: Intent (added 2, removed 1)
 - 2026-12-10T16:26:02Z · body: Candidate projects (added 8, removed 5)
 - 2026-12-10T16:26:09Z · body: Timing and scope (added 3, removed 1)
+- 2026-12-10T16:26:15Z · body: Later acceptance criteria (added 3, removed 3)
