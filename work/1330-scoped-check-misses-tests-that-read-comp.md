@@ -1,0 +1,31 @@
+---
+id: "1330"
+title: "Scoped check misses tests that read component source (found by #1319)"
+type: bug
+status: inbox
+priority: p1
+area: [core, cli]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T02:11:46Z"
+updated_at: "2026-12-10T02:11:46Z"
+---
+## Problem
+`repoos check --changed main` selects tests by changed paths. #1318 changed `src/ui-app/src/components/IntegrationStatusBar.vue`, but tests that read that file's text (for example `src/ui-app/tests/mobile-touch-affordances.test.ts`, which regex-matches the component's CSS) were not selected. The task landed, main went red, and every later close-out failed until #1319 repaired three tests.
+
+## Desired UX
+A scoped check also runs tests that read a changed file by path or by content, not only tests that import it.
+
+## Acceptance criteria
+- [ ] Reproduce: change a component's CSS that a source-reading test pins; `repoos check --changed main` selects that test
+- [ ] Selection covers tests that `readFileSync` a changed path, or a cheap documented fallback (for example run all `src/ui-app/tests/*` that mention the changed file's basename)
+- [ ] A test proves the selection; the always-run safety suites are unchanged
+- [ ] `user-docs/check.md` states how scoped selection works and its limits
+
+## Notes for AI
+Look at how `--changed` computes the test set (src/commands/check.ts, scripts/run-tests.mjs). Do not widen to "run everything". Keep it fast.
+
+## Activity
+
+- 2026-12-10T02:11:46Z · created · t@t
