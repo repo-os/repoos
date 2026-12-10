@@ -2,7 +2,7 @@
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: active
+status: review
 priority: p2
 area: [server, core]
 assigned_to: ai
@@ -219,3 +219,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T01:01:20Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-10T01:01:21Z · message_queued at 2026-12-10T01:01:21.181Z
 - 2026-12-10T01:01:21Z · ↻ resuming engineer to read queued message
+- 2026-12-10T01:01:21Z · status active→review
