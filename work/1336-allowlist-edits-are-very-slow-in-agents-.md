@@ -2,7 +2,7 @@
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
-status: active
+status: review
 priority: p2
 area: [web, server]
 assigned_to: ai
@@ -125,3 +125,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T16:16:46Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T16:19:47Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T16:19:48Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Fixing conservative propagation toasts and aborting superseded SSH. Implementing now. · stderr: RetriableError: Connection stalled repeatedly
+- 2026-12-10T16:19:48Z · status active→review
