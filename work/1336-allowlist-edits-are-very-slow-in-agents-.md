@@ -13,7 +13,6 @@ model_override: sonnet
 created_at: "2026-12-10T02:22:26Z"
 updated_at: "2026-12-10T04:30:01Z"
 handoff_signal_retry_count: 2
-deferred_handoff_resume_count: 1
 ---
 ## Problem
 Adding or removing a row in the budget allowlist (Agents > Budget Controls, "Add to allowlist") takes a long time since the allowlist group feature landed. Reported by Nick 2026-12-10 when adding `claude code + sonnet`.
