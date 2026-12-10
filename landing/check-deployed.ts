@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { CURRENT_RELEASE } from "../shared/release.js";
 
 const origin = process.argv[2] || "https://repoos.org";
+const CLIENTS_MARKER = "Custom software · Personally led";
 const source = readFileSync(new URL("./src/App.vue", import.meta.url), "utf8");
 const catalogue = source.match(/const builtProjects = \[([\s\S]*?)\n\];/)?.[1];
 if (!catalogue) throw new Error("Project catalogue missing");
@@ -11,6 +12,7 @@ if (!projects.length) throw new Error("Project catalogue empty");
 
 const paths = [
   ["/", "text/html"],
+  ["/for-clients", "text/html"],
   ["/index.md", "text/markdown"],
   ["/llms.txt", "text/plain"],
   ["/robots.txt", "text/plain"],
@@ -23,10 +25,14 @@ async function probe(
   ua: string,
   init: RequestInit = {},
 ): Promise<string> {
+  const { headers: extraHeaders, ...rest } = init;
   const response = await fetch(new URL(path, origin), {
     redirect: "manual",
-    headers: { "User-Agent": ua, ...(init.headers as Record<string, string>) },
-    ...init,
+    ...rest,
+    headers: {
+      "User-Agent": ua,
+      ...(extraHeaders as Record<string, string> | undefined),
+    },
   });
   const body = await response.text();
   if (
@@ -49,6 +55,8 @@ for (const ua of ["Mozilla/5.0", "GPTBot/1.2 (+https://openai.com/gptbot)"]) {
       if (!body.includes(CURRENT_RELEASE.version) || !body.includes("https://docs.repoos.org"))
         throw new Error(`${path}: missing release or docs`);
     }
+    if (path === "/for-clients" && !body.includes(CLIENTS_MARKER))
+      throw new Error("/for-clients: missing prerendered client page content");
     if (
       path === "/llms.txt" &&
       (!body.startsWith("# RepoOS") || !body.includes(CURRENT_RELEASE.version))
@@ -56,7 +64,7 @@ for (const ua of ["Mozilla/5.0", "GPTBot/1.2 (+https://openai.com/gptbot)"]) {
       throw new Error("llms.txt is not the current overview");
     if (path === "/robots.txt" && !body.includes("Sitemap:"))
       throw new Error("robots.txt is not robots content");
-    if (path === "/sitemap.xml" && !body.includes("<urlset"))
+    if (path === "/sitemap.xml" && (!body.includes("<urlset") || !body.includes("/for-clients")))
       throw new Error("sitemap is incomplete");
   }
 

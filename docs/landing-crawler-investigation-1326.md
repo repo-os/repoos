@@ -361,7 +361,7 @@ Record screenshots or exported rule JSON in a follow-up note. If a rule blocks l
 
 **Catalogue size:** the live Vue source lists six “Built with RepoOS” projects (including WifiPic); task #1311’s “five approved entries” predates that page — prerender and `index.md` must keep every entry in `builtProjects`, not truncate to five.
 
-**`/for-clients`:** still a client-only Vue shell (no prerender). It is **not** listed in `sitemap.xml` until a prerender or static deliverable exists; `index.md` links to it with an absolute `https://repoos.org/for-clients` URL for agents that read the Markdown overview.
+**`/for-clients`:** SSR-prerendered at build time (`__REPOOS_PRERENDER_FOR_CLIENTS__` + the same `App.vue` path as `/`), listed in `sitemap.xml`, and probed by `check-deployed.ts` for the “Custom software · Personally led” copy (no empty `#app` shell).
 
 **Cloudflare (human):** #1328 filed for a human with zone access to inspect AI Crawl Control, managed robots, WAF, bot protection and cache rules using the dashboard table below, record evidence (screenshots or exported rules), and report ruled-in/out before any narrow allowlist change. No setting or value is changed by this branch.
 

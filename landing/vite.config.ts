@@ -17,6 +17,9 @@ const sharedRoot = fileURLToPath(new URL("../shared", import.meta.url));
 
 export default defineConfig({
   root: appRoot,
+  define: {
+    __REPOOS_PRERENDER_FOR_CLIENTS__: JSON.stringify(false),
+  },
   plugins: [
     themeBootPlugin(),
     llmsTxtPlugin(),

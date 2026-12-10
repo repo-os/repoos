@@ -22,8 +22,9 @@ import {
 } from "./theme-resolve";
 
 const isForClients =
-  typeof window !== "undefined" &&
-  /^\/for-clients(?:\/(?:index\.html)?)?$/.test(window.location.pathname);
+  __REPOOS_PRERENDER_FOR_CLIENTS__ ||
+  (typeof window !== "undefined" &&
+    /^\/for-clients(?:\/(?:index\.html)?)?$/.test(window.location.pathname));
 const releaseVersion = `v${CURRENT_RELEASE.version}`;
 const releaseDate = formatReleaseDate();
 function siteLink(path: string): string {
