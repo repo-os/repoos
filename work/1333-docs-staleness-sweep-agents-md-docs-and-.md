@@ -12,7 +12,6 @@ cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
 updated_at: "2026-12-10T11:59:53Z"
-check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-10T10:58:01.441Z: repoos check failed: tests — Test Files 1 failed | 3 passed (4)"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 last_handoff_failure_sha: 132797fab544132a4db7626122ec643c8f3d90a4
@@ -82,3 +81,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T11:57:09Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-10T11:59:50Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-10T11:59:53Z · CTO nudge: held — handoff gate is running
+
