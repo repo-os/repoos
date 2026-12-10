@@ -212,3 +212,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T17:54:12Z · message_delivered: 1 message(s)
 - 2026-12-10T18:01:50Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T18:11:36Z · handoff failed · remote validation failed: test failure: tests/settings-agents-budget-qa-browser.test.ts > Settings General, Agents and Budget Controls QA (#1263) > Agents → Model routing at 375px: no overflow, named controls, visible focus, tests/settings-agents-budget-qa-browser.test.ts > Settings General, Agents and Budget Controls QA (#1263) > Agents → Budget Controls at 375px: no overflow, named controls, visible focus on bee — fix it in the feature branch and re-run the gate
+- 2026-12-10T18:11:36Z · message_queued at 2026-12-10T18:11:36.652Z
