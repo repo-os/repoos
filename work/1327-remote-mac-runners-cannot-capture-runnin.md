@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 2
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
@@ -10,7 +11,6 @@ created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
 updated_at: "2026-12-10T07:32:53Z"
-handoff_signal_retry_count: 1
 ---
 ## Problem
 A remote Mac runner (the Mac mini used for JaiNotes Mac builds, reached over SSH) cannot produce screenshots of a running Mac app, so reviewers keep returning 'EVIDENCE-GAP-ONLY: running-app screenshots missing' and tasks loop for hours (JaiNotes #0189, #0191, #0201, #0203 on 2026-12-09/10, dozens of rounds). Diagnosed on the mini on 2026-12-10: (1) the user logged in at the console is a different account from the one the runner uses (peckjachowski vs nick) and its screen is locked, so the SSH account has no GUI session; (2) screencapture fails with 'could not create image from display' and the machine reports no display, i.e. it looks headless with no monitor or virtual display; (3) once those are fixed, macOS also needs a Screen Recording permission grant for the capturing process. Engineers reported 'no capturable display session' and could not get past it. On a developer's own Mac the same capture works only after the user approves a screen-recording prompt. Any RepoOS project with a native Mac or iOS app on a remote runner hits this.
@@ -46,3 +46,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:23:58Z · status ready→active, branch
 - 2026-12-10T07:26:34Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1327 remains active and is **not ready for handoff**. I added a [remote Mac evidence guide](/Users/nick/code/nick/repoos-worktrees/feat/remote-mac-runners-cannot-capture-runnin/user-docs/mac-runner-evidence.md) covering desktop setup… · stderr: Reading additional input from stdin...
 - 2026-12-10T07:32:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The task is still incomplete, so I have not requested handoff. The documentation and incident record are in place, and the scoped check passed for those changes. I also ran the SwiftUI rendering recipe locally and produced a 240 × 80 PNG; … · stderr: Reading additional input from stdin...
+
