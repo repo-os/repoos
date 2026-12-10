@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T08:55:17Z"
+updated_at: "2026-12-10T08:58:46Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
@@ -135,3 +135,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T08:54:46Z · message_queued at 2026-12-10T08:54:46.104Z
 - 2026-12-10T08:54:55Z · message_delivered: 1 message(s)
 - 2026-12-10T08:55:17Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I'm not emitting the handoff signal. This is a blocker outside my change, and I've used up what I can do from this worktree. - **What fails:** The ui-smoke step times out in `waitForWorkBoard`, waiting for the Work board's fixture card. Se… · stderr: (empty)
+- 2026-12-10T08:58:46Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
