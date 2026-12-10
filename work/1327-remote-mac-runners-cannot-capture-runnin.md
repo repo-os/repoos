@@ -2,7 +2,7 @@
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
-status: active
+status: review
 priority: p1
 area: general
 assigned_to: ai
@@ -65,3 +65,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T08:05:22Z · note: handoff requested (cli)
 - 2026-12-10T08:08:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T08:13:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The branch contains the capture probe, headless-review handling, capture failure guidance, and setup documentation. **The task is not ready for handoff:** the required offscreen proof for a real JaiNotes Mac view is still missing. The avai… · stderr: Reading additional input from stdin...
+- 2026-12-10T08:13:05Z · status active→review
