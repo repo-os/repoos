@@ -102,14 +102,22 @@ export function makeSmokeFixture(): string {
 let collectErrors: () => string[] = () => [];
 const allErrs = (): string[] => collectErrors();
 
-/** Work view is lazy-loaded; under a loaded gate the board can appear after 500ms. */
+/** Work view is lazy-loaded; under a contended gate the first board fetch can take >30s. */
 async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void> {
-  await page.goto(`${baseUrl}/work`, { waitUntil: "load", timeout: 20_000 });
+  await page.goto(`${baseUrl}/work`, { waitUntil: "load", timeout: 60_000 });
+  await waitForReady(
+    page,
+    "the app loading shell to clear on /work",
+    () => !document.querySelector(".main-route.page-loading"),
+    120_000,
+    allErrs(),
+    "raf",
+  );
   await waitForReady(
     page,
     ".work-page to render",
     () => document.querySelector(".work-page") !== null,
-    20_000,
+    30_000,
     allErrs(),
   );
   // Board and Pipeline both stay mounted (#1062 scroll preservation); ensure the
@@ -123,28 +131,39 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
   });
   await waitForReady(
     page,
+    "the Board view toggle to become active",
+    () => {
+      const btn = Array.from(document.querySelectorAll(".view-toggle-btn")).find((b) =>
+        (b.textContent ?? "").includes("Board"),
+      );
+      return Boolean(btn?.classList.contains("active"));
+    },
+    30_000,
+    allErrs(),
+  );
+  await waitForReady(
+    page,
     "the Board pane to become visible",
     () => {
       const board = document.querySelector(".board");
       return board instanceof HTMLElement && board.offsetParent !== null;
     },
-    20_000,
-    allErrs(),
-  );
-  // WorkView can expose the board shell before its first task fetch settles.
-  // Wait for loading chrome to clear, then the smoke fixture card (#1332).
-  await waitForReady(
-    page,
-    `the fixture card .task-card[data-task-id="9001"] after the board fetch settles`,
-    () => {
-      for (const el of Array.from(document.querySelectorAll(".page-loading, .page-skeleton"))) {
-        if (!(el instanceof HTMLElement)) continue;
-        if (el.offsetParent !== null) return false;
-      }
-      return document.querySelector('.task-card[data-task-id="9001"]') !== null;
-    },
     30_000,
     allErrs(),
+  );
+  await waitForReady(
+    page,
+    `a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles`,
+    () => {
+      if (document.querySelector('[data-testid="work-load-error"]')) return false;
+      const card = document.querySelector('.task-card[data-task-id="9001"]');
+      if (!(card instanceof HTMLElement)) return false;
+      const r = card.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    },
+    120_000,
+    allErrs(),
+    "raf",
   );
 }
 

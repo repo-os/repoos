@@ -79,7 +79,7 @@ export interface SmokePage {
   waitForFunction(
     fn: () => unknown,
     arg: undefined,
-    options?: { timeout?: number },
+    options?: { timeout?: number; polling?: number | "raf" },
   ): Promise<unknown>;
   waitForTimeout(ms: number): Promise<void>;
   /**
@@ -268,9 +268,14 @@ export async function waitForReady(
   fn: () => unknown,
   timeout: number,
   pageErrors: readonly string[] = [],
+  polling?: number | "raf",
 ): Promise<void> {
   try {
-    await page.waitForFunction(fn, undefined, { timeout });
+    await page.waitForFunction(
+      fn,
+      undefined,
+      polling === undefined ? { timeout } : { timeout, polling },
+    );
   } catch (err) {
     const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
     const errors = pageErrors.length
