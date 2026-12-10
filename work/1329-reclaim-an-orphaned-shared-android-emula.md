@@ -11,7 +11,7 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T18:42:48Z"
+updated_at: "2026-12-10T18:43:04Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
@@ -91,3 +91,4 @@ Server-side finalization check failed twice with ui-smoke "smoke fixture task ca
 - 2026-12-10T18:41:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T18:42:48Z · body: Notes for AI (added 1)
 - 2026-12-10T18:42:48Z · message_queued at 2026-12-10T18:42:48.861Z
+- 2026-12-10T18:43:04Z · handoff_deferred: 1 queued message(s) must be read before review
