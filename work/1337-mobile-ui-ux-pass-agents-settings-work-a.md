@@ -2,7 +2,10 @@
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: active
+status: review
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)"
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -11,11 +14,12 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T15:11:27Z"
+updated_at: "2026-12-10T15:19:28Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
 handoff_signal_retry_count: 2
+dev_error_count: 1
 ---
 ## Problem
 Several RepoOS screens look desktop-shaped on a phone (Nick, 2026-12-10, Android Hub). In the attached Agents page: the three header links wrap loosely, the tab bar wraps into three rows of text-only tabs with big gaps, spacing between sections is uneven, and content is far from the edges in some places and flush in others. The same kind of issues were reported on the Work page (#1318).
@@ -194,3 +198,5 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T15:03:51Z · orphaned run process stopped · pid 38730 · rg -n reused check|validation (PASSED|FAILED)|gate exit|ui verification|Failed Tests|M-bM^\M^T check · cpu 0s · age 10m
 - 2026-12-10T15:05:13Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T15:11:27Z · message_delivered: 1 message(s)
+- 2026-12-10T15:19:28Z · agent exited with an error (cursor) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
+- 2026-12-10T15:19:28Z · status active→review
