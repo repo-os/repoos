@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T20:36:42.106Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 id: "1341"
 title: Server exits on unhandled 'git worker git-command timed out after 9000ms' rejection
 type: bug
@@ -41,3 +43,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 - 2026-12-10T20:34:58Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T20:36:39Z · message_queued at 2026-12-10T20:36:39.343Z
 - 2026-12-10T20:36:41Z · message_delivered: 1 message(s)
+
