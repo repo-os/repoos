@@ -451,11 +451,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div
-    class="agent-tab-panel model-routing-panel"
-    style="padding: 0 18px 6px; margin-bottom: 16px"
-    data-testid="model-routing-panel"
-  >
+  <div class="agent-tab-panel model-routing-panel" data-testid="model-routing-panel">
     <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
       <span class="live-dot"></span>Model routing
     </div>

@@ -8946,6 +8946,37 @@
     display: inline-flex;
     align-items: center;
   }
+  /* Programmatic and keyboard focus must change the element's own outline.
+     Several controls in these panels only painted :focus-visible, which a
+     headless WebKit focus() does not always match, so the phone QA audit
+     reported no visible focus. */
+  .agents-page button:focus,
+  .agents-page a:focus,
+  .agents-page input:focus,
+  .agents-page select:focus,
+  .agents-page textarea:focus,
+  .agents-page [role="switch"]:focus {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+  /* Role chips and budget rows are inline rows with a 44px control inside.
+     Let them wrap inside the page gutter instead of sticking past the viewport. */
+  .agents-page .mr-role-chips,
+  .agents-page .budget-group-head,
+  .agents-page .budget-list,
+  .agents-page .budget-row {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .agents-page .mr-role-chip {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .agents-page .model-routing-panel,
+  .agents-page .budget-controls {
+    min-width: 0;
+    max-width: 100%;
+  }
   /* Section eyebrows ("Default agents" + pricing link + Refresh models) are a
      tight desktop row; let them wrap on a phone instead of squeezing a control
      under another one's text. */

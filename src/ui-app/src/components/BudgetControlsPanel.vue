@@ -624,7 +624,7 @@ async function resumeModel(cli: string, model: string): Promise<void> {
 </script>
 
 <template>
-  <div class="agent-tab-panel budget-controls" style="padding: 0 18px 6px; margin-bottom: 16px">
+  <div class="agent-tab-panel budget-controls">
     <div class="sec-label" style="padding-top: 16px; margin-bottom: 4px">
       <span class="live-dot"></span>Agent+Models Allowlists for Agent Drivers
     </div>
