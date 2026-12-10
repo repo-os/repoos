@@ -55,3 +55,6 @@ The remote gate reports runner selection, progress, failures, and queued work
 through the Checks and task views. Runner unavailability follows the configured
 remote-validation fallback policy; it does not move the engineer session to a
 runner.
+
+For native Mac and iOS visual evidence, see [UI evidence on a remote Mac](/mac-runner-evidence).
+A remote SSH connection alone does not establish a usable desktop.

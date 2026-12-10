@@ -2,6 +2,7 @@
  * `repoos runners check` and `repoos runners setup` (#0915).
  */
 import { spawn } from "node:child_process";
+import { MAC_CAPTURE_PROBE, parseMacCaptureProbe } from "../core/mac-capture-probe.js";
 import { existsSync } from "node:fs";
 import { findRepoRoot, loadConfig } from "../core/config.js";
 import { resolveRemoteHosts, remoteHostUser } from "../core/remote-hosts.js";
@@ -305,4 +306,48 @@ export async function cmdRunnersSetup(args: string[]): Promise<number> {
   });
   if (opts.json) printJson({ host, loginCli: loginCli ?? null, exitCode: code });
   return code;
+}
+
+/** Probe in the SSH process context; permission must also be checked on the helper. */
+export async function cmdRunnersCaptureCheck(args: string[]): Promise<number> {
+  const { rest, opts, error } = parseCommonFlags(args.slice(1));
+  if (error || rest.length !== 1) {
+    printErr(error ?? "Usage: repoos runners capture-check <host> [--json]");
+    return 1;
+  }
+  const rv = loadConfig(findRepoRoot()).remoteValidation;
+  const spec = rv && resolveRemoteHosts(rv).find((host) => host.host === rest[0]);
+  if (!rv || !spec) {
+    printErr("Host is not in the remote validation pool");
+    return 1;
+  }
+  const key = process.env.REPOOS_REMOTE_SSH_KEY;
+  const result = await defaultRunRemote()(
+    sshHostFor(rv, spec, key && existsSync(key) ? key : undefined),
+    MAC_CAPTURE_PROBE,
+    PROBE_TIMEOUT_MS,
+  );
+  if (result.code !== 0 || result.timedOut) {
+    printErr(
+      `Capture probe failed or timed out; check SSH, macOS and Swift availability. ${result.output.trim()}`,
+    );
+    return 1;
+  }
+  const report = parseMacCaptureProbe(result.output);
+  if (opts.json) printJson(report);
+  else {
+    for (const check of report.checks) {
+      console.log(
+        `  ${check.name}: ${check.status}${check.status === "pass" ? "" : ` — ${check.detail}`}`,
+      );
+    }
+    console.log(
+      "  Permission and session are for the SSH probe process, not the capture helper. Verify the actual helper in the GUI session; unknown is not ready.",
+    );
+    if (!report.ready)
+      console.log(
+        "  Capture is not confirmed. Do not keep retrying: use labelled offscreen evidence or ask the owner for a desktop capture. See user-docs/mac-runner-evidence.md.",
+      );
+  }
+  return report.ready ? 0 : 1;
 }

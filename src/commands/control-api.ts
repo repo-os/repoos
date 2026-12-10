@@ -1355,6 +1355,10 @@ export async function cmdConfig(args: string[]): Promise<number> {
 }
 
 export async function cmdRunners(args: string[]): Promise<number> {
+  if (args[0] === "capture-check") {
+    const { cmdRunnersCaptureCheck } = await import("./runner-engineer.js");
+    return cmdRunnersCaptureCheck(args);
+  }
   if (args[0] === "check") {
     const { cmdRunnersCheck } = await import("./runner-engineer.js");
     return cmdRunnersCheck(args);
