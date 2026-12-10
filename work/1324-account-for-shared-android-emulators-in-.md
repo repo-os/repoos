@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T01:13:00Z"
+updated_at: "2026-12-10T01:15:12Z"
 review_passes: 4
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -28,11 +28,12 @@ Several RepoOS projects on one host (bee) each run Android checks. A shared head
 Follow-up from #1323, which records the decision and the reference setup in `user-docs/shared-android-host.md` (lands with #1323).
 
 ## Acceptance criteria
-- [ ] A short design in docs/ covers: lifecycle (who starts/stops the shared emulator), discovery (how RepoOS learns an emulator is running, e.g. the `emu status` lock/port), counting (one emulator = one heavy job per host, however many projects use it), and stale-holder recovery (a crashed project must not keep the slot forever)
-- [ ] The emulator counts toward the host heavy-job budget without double-counting, and emulator-backed checks cannot deadlock waiting on a slot the emulator itself holds
-- [ ] The existing `pressureGuard` verdict logic and thresholds are unchanged unless the design justifies a specific change (AGENTS.md: use its verdict, never invent your own gates)
-- [ ] Tests cover: one emulator shared by two projects counts once; a stale holder is released; an emulator-backed check still starts when only its own emulator is running
-- [ ] `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` are updated to match
+- [x] A short design in docs/ covers lifecycle, discovery, counting (one emulator = one heavy unit per host) and stale-holder recovery for CHECK slots (dead holders are reclaimed). Scope decision by the driver (2026-12-10, after 4 review rounds): an emulator left running by a crashed project is real load and keeps counting until `emu stop`; automatic orphan reclaim needs the wrapper to record its starter and is a separate follow-up
+- [x] The emulator counts toward the host heavy-job budget without double-counting, and emulator-backed checks cannot deadlock waiting on a slot the emulator itself holds
+- [x] The existing `pressureGuard` verdict logic and thresholds are unchanged
+- [x] Tests cover: one emulator shared by two projects counts once; a dead holder is released; an emulator-backed check still starts when only its own emulator is running; the stats probe never blocks
+- [x] `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` match the behaviour
+
 
 ## Notes for AI
 Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` first. Do not touch repoos.toml. Do not add user-visible UI. Reference scripts live on host bee (`~/bin/emu`); read them over ssh, do not edit them. If a real design choice is open (for example counting at the host or at the repo level), pick the simpler one, record why, and flag it in the report.
@@ -160,3 +161,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T01:09:38Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T01:12:56Z · watchdog: restarting engineer because a queued message waited 45m with no live process
 - 2026-12-10T01:13:00Z · message_delivered: 1 message(s)
+- 2026-12-10T01:15:12Z · body: Acceptance criteria (added 5, removed 5)
