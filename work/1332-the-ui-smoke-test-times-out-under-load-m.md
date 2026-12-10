@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-10T19:05:32Z"
-review_passes: 2
+last_close_out_gate_ms: 396323
+last_close_out_gate_at: "2026-12-10T20:01:25.024Z"
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
@@ -13,6 +13,8 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
+updated_at: "2026-12-10T20:01:25Z"
+review_passes: 2
 last_check_failure: "repoos check at 2026-12-10T18:43:54.923Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:37853/work) (http://127.0.0.1:37853/work)"
 review_rounds: 1
 handoff_signal_retry_count: 2
@@ -162,4 +164,5 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T19:04:16Z · status active→review
 - 2026-12-10T19:04:16Z · message_queued at 2026-12-10T19:04:16.642Z
 - 2026-12-10T19:05:32Z · note: review pass 2: good to go
+- 2026-12-10T20:01:25Z · close-out gate completed in 396s
 
