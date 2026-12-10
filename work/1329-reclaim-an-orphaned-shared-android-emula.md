@@ -97,3 +97,4 @@ Server-side finalization check failed twice with ui-smoke "smoke fixture task ca
 - 2026-12-10T18:43:07Z · message_delivered: 2 message(s)
 - 2026-12-10T18:46:50Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T18:48:45Z · status active→review
+- 2026-12-10T18:48:45Z · message_queued at 2026-12-10T18:48:45.942Z
