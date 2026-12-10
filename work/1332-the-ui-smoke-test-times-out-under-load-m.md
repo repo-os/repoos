@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1332"
 title: "The UI smoke test times out under load: make waits event-based"
 type: bug
@@ -83,3 +85,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T14:34:54Z · orphaned run process stopped · pid 1698 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 5m
 - 2026-12-10T14:35:11Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T15:04:46Z · message_queued at 2026-12-10T15:04:46.920Z
+
