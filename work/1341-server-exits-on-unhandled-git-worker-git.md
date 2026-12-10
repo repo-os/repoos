@@ -8,8 +8,10 @@ area: core
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-10T16:33:01Z"
-updated_at: "2026-12-10T19:54:07Z"
+updated_at: "2026-12-10T19:54:09Z"
 ---
 ## Problem
 
@@ -33,3 +35,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 
 - 2026-12-10T16:33:01Z · created · t@t
 - 2026-12-10T19:54:07Z · status inbox→ready
+- 2026-12-10T19:54:09Z · cli_override, model_override
