@@ -12,7 +12,7 @@ branch: feat/codex-0-175-engineer-turns-fail-under-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T15:35:15Z"
-updated_at: "2026-12-10T21:10:55Z"
+updated_at: "2026-12-10T21:19:06Z"
 last_close_out_gate_ms: 870559
 last_close_out_gate_at: "2026-12-10T21:08:59.416Z"
 review_passes: 1
@@ -73,3 +73,4 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T20:42:39Z · note: review pass 1: good to go
 - 2026-12-10T21:08:59Z · close-out gate completed in 871s
 - 2026-12-10T21:10:55Z · status done→done, release:success
+- 2026-12-10T21:19:06Z · message_dropped: 1 queued message(s) discarded — task is done
