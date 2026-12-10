@@ -4,7 +4,7 @@ title: "For Clients: add a Built with RepoOS project showcase when content is re
 type: feature
 status: inbox
 needs_input: true
-questions: ["Provide approved project descriptions, screenshots, links, and permission to feature each project when ready."]
+questions: ["When ready for For Clients: approve which catalogue projects to feature on /for-clients, any client-facing framing (beyond the homepage copy), screenshots, and permission to publish there."]
 hold: true
 priority: p3
 area: landing
@@ -12,10 +12,12 @@ assigned_to: human
 created_by: njachowski@gmail.com
 branch: ""
 created_at: "2026-10-19T10:17:15Z"
-updated_at: "2026-10-19T10:17:15Z"
+updated_at: "2026-12-10T16:25:24Z"
 ---
 ## Intent
-Preserve this deferred requirement from the human: the proposed repoos.org/for-clients page should eventually highlight other projects built with RepoOS.
+Preserve this deferred human requirement: **repoos.org/for-clients** should eventually include a project showcase so prospective clients can see real software built with RepoOS.
+
+The **repoos.org homepage** already ships a “Built with RepoOS” section with six approved projects (tasks #1311, #1315, #1316). Canonical names, links, and descriptions live in `shared/projects.ts` and appear in docs/README agent catalogues. That homepage work is **complete** and is **out of scope** here.
 
 ## Candidate projects
 - Divot
@@ -42,3 +44,4 @@ _Assigned to a human, not an AI agent. No `## Notes for AI` is required here; th
 ## Activity
 
 - 2026-10-19T10:17:15Z · created · njachowski@gmail.com
+- 2026-12-10T16:25:24Z · questions, body: Intent (added 2, removed 1)
