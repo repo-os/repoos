@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T14:44:29Z"
+updated_at: "2026-12-10T14:46:11Z"
 last_check_failure: "repoos check at 2026-12-10T14:11:04.468Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:40727/work) (http://127.0.0.1:40727/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:40727/work) (http://127.0.0.1:40727/work)"
 handoff_signal_retry_count: 2
 ---
@@ -107,3 +107,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T14:44:25Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-10T14:44:28Z · status active→review
 - 2026-12-10T14:44:29Z · message_queued at 2026-12-10T14:44:29.142Z
+- 2026-12-10T14:46:11Z · note: review pass 1: needs some work
