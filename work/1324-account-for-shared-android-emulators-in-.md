@@ -14,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T05:27:05Z"
+updated_at: "2026-12-10T05:27:08Z"
 last_check_failure: "repoos check at 2026-12-10T04:53:31.866Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_passes: 5
 review_rounds: 2
@@ -235,3 +235,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T05:26:34Z · message_delivered: 1 message(s)
 - 2026-12-10T05:26:38Z · note: handoff requested (cli)
 - 2026-12-10T05:27:05Z · status active→review
+- 2026-12-10T05:27:08Z · note: shots: skipped — Docs site skipped: no docs shot declared
