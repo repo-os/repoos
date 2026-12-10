@@ -163,3 +163,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T10:38:58Z · message_queued at 2026-12-10T10:38:58.266Z
 - 2026-12-10T10:38:59Z · handoff failed · ui-review handoff failed at check · remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate
 - 2026-12-10T11:00:10Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-10T11:00:10Z · message_queued at 2026-12-10T11:00:10.853Z
