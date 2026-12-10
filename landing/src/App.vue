@@ -21,8 +21,16 @@ import {
   appendThemeToUrl,
 } from "./theme-resolve";
 
+function prerenderForClientsFlag(): boolean {
+  try {
+    return __REPOOS_PRERENDER_FOR_CLIENTS__;
+  } catch {
+    return false;
+  }
+}
+
 const isForClients =
-  __REPOOS_PRERENDER_FOR_CLIENTS__ ||
+  prerenderForClientsFlag() ||
   (typeof window !== "undefined" &&
     /^\/for-clients(?:\/(?:index\.html)?)?$/.test(window.location.pathname));
 const releaseVersion = `v${CURRENT_RELEASE.version}`;

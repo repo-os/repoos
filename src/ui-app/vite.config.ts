@@ -41,8 +41,6 @@ export default defineConfig({
   root: appRoot,
   define: {
     __REPOOS_COPY_INSPECTOR__: JSON.stringify(copyInspectorBuild),
-    // Landing unit tests import landing/src/App.vue; keep in sync with landing/vite.config.ts.
-    __REPOOS_PRERENDER_FOR_CLIENTS__: JSON.stringify(false),
   },
   plugins: [
     vue(
