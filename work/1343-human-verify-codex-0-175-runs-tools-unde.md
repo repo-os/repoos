@@ -9,11 +9,11 @@ needs_input_detail: "empty sections: Problem, Acceptance criteria, Notes for AI;
 priority: p2
 area: general
 depends_on: ["1340"]
-assigned_to: ai
+assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T20:24:07Z"
-updated_at: "2026-12-10T20:24:08Z"
+updated_at: "2026-12-10T20:24:11Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ _Constraints, files to touch, things NOT to do._
 
 - 2026-12-10T20:24:07Z · created · t@t
 - 2026-12-10T20:24:08Z · needs_input
+- 2026-12-10T20:24:11Z · assigned_to
