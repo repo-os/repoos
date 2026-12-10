@@ -52,3 +52,4 @@ Changing the JaiNotes app itself; buying hardware; disabling macOS security feat
 - 2026-12-10T07:38:46Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T07:42:23Z · status active→review
 - 2026-12-10T07:42:24Z · message_queued at 2026-12-10T07:42:24.070Z
+- 2026-12-10T07:42:24Z · note: shots: skipped — Docs site skipped: no docs shot declared
