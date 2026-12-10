@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1967104
-last_close_out_gate_at: "2026-12-10T04:58:15.094Z"
 id: "1322"
 title: "Built-in deploy runner: one shared auto-deploy for phone, dev channel and Cloudflare targets"
 type: feature
-status: review
+status: done
 priority: p2
 area: [server, core]
+merged_commit: 66120295a425a688e2e30ffcaed5657a02e61a78
 assigned_to: ai
 created_by: t@t
 branch: feat/built-in-deploy-runner-one-shared-auto-d
@@ -14,6 +13,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
 updated_at: "2026-12-10T04:58:15Z"
+last_close_out_gate_ms: 1967104
+last_close_out_gate_at: "2026-12-10T04:58:15.094Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 66120295a425a688e2e30ffcaed5657a02e61a78
 review_passes: 2
