@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T03:23:22Z"
+updated_at: "2026-12-10T03:23:23Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -52,3 +52,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T03:21:39Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-10T03:21:44Z · note: handoff requested (cli)
 - 2026-12-10T03:23:22Z · message_queued at 2026-12-10T03:23:22.809Z
+- 2026-12-10T03:23:23Z · handoff failed · task-file handoff failed at commit · could not snapshot the worktree before the gate (could not determine the dirty state of the checkout: git status exceeded its time budget)
