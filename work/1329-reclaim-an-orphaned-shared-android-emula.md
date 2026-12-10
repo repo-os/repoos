@@ -2,7 +2,7 @@
 id: "1329"
 title: Reclaim an orphaned shared Android emulator when the project that started it has crashed
 type: feature
-status: active
+status: review
 priority: p3
 area: infra
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/reclaim-an-orphaned-shared-android-emula
 cli_override: opencode
 model_override: opencode-go/glm-5.3-flash
 created_at: "2026-12-10T01:15:19Z"
-updated_at: "2026-12-10T18:46:50Z"
+updated_at: "2026-12-10T18:48:45Z"
 last_check_failure: "repoos check at 2026-12-10T18:34:21.818Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 ---
 ## Problem
@@ -96,4 +96,4 @@ Server-side finalization check failed twice with ui-smoke "smoke fixture task ca
 - 2026-12-10T18:43:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: This is exactly the known #1332 bug: "scripts/ui-smoke.mjs failed with 'waitForFunction: Timeout … exceeded' while the machine ran several checks at once" — a p2 bug another engineer is actively fixing. My branch has no UI code, and my iso… · stderr: (empty)
 - 2026-12-10T18:43:07Z · message_delivered: 2 message(s)
 - 2026-12-10T18:46:50Z · CTO nudge: held — handoff gate is running
-
+- 2026-12-10T18:48:45Z · status active→review
