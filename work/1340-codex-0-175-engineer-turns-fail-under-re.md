@@ -3,9 +3,6 @@ id: "1340"
 title: "Codex 0.175 engineer turns fail under RepoOS: code-mode host BrokenPipe on every command"
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p1
 area: core
 assigned_to: ai
@@ -43,3 +40,4 @@ Codex args are built in src/server/agents.ts (CODEX_ENGINEERING_ARGS ~line 3492)
 - 2026-12-10T15:35:15Z · created · t@t
 - 2026-12-10T15:35:16Z · needs_input
 - 2026-12-10T15:35:30Z · body: Notes for AI (added)
+- 2026-12-10T15:35:30Z · needs_input
