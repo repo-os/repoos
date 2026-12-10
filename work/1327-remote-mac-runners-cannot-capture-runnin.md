@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:49:57Z"
+updated_at: "2026-12-10T08:55:45Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -29,10 +29,11 @@ RepoOS gives reviewers and engineers a supported way to get UI evidence from a r
 ## Acceptance criteria
 - [ ] A runner capability check (for example repoos runners ... or a doctor command) reports whether the runner can capture a screenshot: console session present and unlocked, a display attached, screen-recording permitted, with the exact fix for each failure
 - [ ] Runner setup guide in user-docs for option A, including the one-time steps that need the admin password
-- [ ] Offscreen rendering helper or documented recipe for option B, proven on one JaiNotes Mac view and one SwiftUI view, with the limits stated
+- [ ] Offscreen rendering helper or documented recipe for option B, proven on one SwiftUI view in this repo, with the limits stated. The JaiNotes Mac view proof is split into a held human task (needs the mini and the JaiNotes repo); the guide must say it is not yet proven on JaiNotes
 - [ ] The reviewer/handoff evidence rules know a runner can be 'headless': they stop demanding running-app screenshots after one failed repair and accept the labelled alternative, instead of looping
 - [ ] Engineers get a clear message when capture is impossible, so they stop retrying
 - [ ] docs/ records the incident (the loop on JaiNotes Mac tasks) and the decision
+
 
 ## Notes for AI
 Do not edit repoos.toml. Read the existing EVIDENCE-GAP-ONLY handling in user-docs/review-and-close-out.md and the shots code before changing it. The diagnosis above came from read-only commands on nick@mini (stat -f%Su /dev/console, who, ioreg CGSSessionScreenIsLocked, screencapture, system_profiler). Do not change login or privacy settings on the mini yourself; those need the owner. Related: #1323 (shared Android emulator guidance) for the same class of runner-environment guidance.
@@ -94,3 +95,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:46:09Z · needs_input
 - 2026-12-10T08:48:53Z · message_delivered: 1 message(s)
 - 2026-12-10T08:49:57Z · message_delivered: 1 message(s)
+- 2026-12-10T08:55:45Z · body: Acceptance criteria (added 1, removed 1)
