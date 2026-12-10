@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T18:11:50Z"
+updated_at: "2026-12-10T18:14:40Z"
 review_passes: 4
 last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 handoff_signal_retry_count: 2
@@ -214,3 +214,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T18:11:36Z · handoff failed · remote validation failed: test failure: tests/settings-agents-budget-qa-browser.test.ts > Settings General, Agents and Budget Controls QA (#1263) > Agents → Model routing at 375px: no overflow, named controls, visible focus, tests/settings-agents-budget-qa-browser.test.ts > Settings General, Agents and Budget Controls QA (#1263) > Agents → Budget Controls at 375px: no overflow, named controls, visible focus on bee — fix it in the feature branch and re-run the gate
 - 2026-12-10T18:11:36Z · message_queued at 2026-12-10T18:11:36.652Z
 - 2026-12-10T18:11:50Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T18:14:40Z · watchdog: restarting engineer because a queued message waited 3m with no live process
