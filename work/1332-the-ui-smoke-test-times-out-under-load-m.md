@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T18:14:55Z"
+updated_at: "2026-12-10T18:16:49Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -136,3 +136,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T18:14:55Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T18:14:55Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The card wait used `requestAnimationFrame` polling. After the board went idle, WebKit stopped firing frames, so the fixture card could be on the page and the wait still ran out the full 120s. I'll wait on a board-settled signal and poll on… · stderr: (empty)
 - 2026-12-10T18:14:55Z · message_delivered: 1 message(s)
+- 2026-12-10T18:16:49Z · message_queued at 2026-12-10T18:16:49.987Z
