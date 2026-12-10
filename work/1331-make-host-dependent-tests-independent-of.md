@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 2
 id: "1331"
 title: Make host-dependent tests independent of the machine they run on
 type: bug
@@ -12,7 +11,8 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T02:31:54Z"
+updated_at: "2026-12-10T02:34:34Z"
+handoff_signal_retry_count: 2
 ---
 ## Problem
 Several tests pass or fail depending on the live state of the host, which makes close-outs flaky: `tests/servers-command.test.ts` > "groups running, inactive, and stale entries, deduplicates roots, and omits removed roots" failed on a host with real RepoOS servers registered; `tests/debugger-integration.test.ts` > "does not re-broadcast a turn the panel already drew optimistically (#0443)" failed under load; `src/ui-app/tests/local-resource-gates.test.ts` cases for the slot pool fail with slot timeouts when other checks hold real slots in `~/.repoos/local-check-slots`.
@@ -38,4 +38,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T02:26:09Z · message_queued at 2026-12-10T02:26:09.961Z
 - 2026-12-10T02:26:45Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T02:31:54Z · message_queued at 2026-12-10T02:31:54.696Z
-
+- 2026-12-10T02:34:34Z · watchdog: restarting engineer because a queued message waited 8m with no live process
