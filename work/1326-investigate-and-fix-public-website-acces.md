@@ -1,10 +1,11 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: vite v8.2.0 building client environment for production..."
-last_handoff_failure_sha: 88421f2588da330474a42ba0f5b4105044e2009f
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
 status: active
+needs_input: true
+needs_input_reason: check-wait
+needs_input_detail: "waiting: swap in/out 3.1 MB/s over 29.246 s (limit 1.0 MB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; wait exceeds the handoff deadline for 30m"
 priority: p1
 area: landing
 assigned_to: ai
@@ -15,7 +16,9 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T03:08:29Z"
+updated_at: "2026-12-10T04:11:04Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: vite v8.2.0 building client environment for production..."
+last_handoff_failure_sha: 88421f2588da330474a42ba0f5b4105044e2009f
 last_check_failure: "repoos check at 2026-12-10T00:47:05.111Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 3
@@ -313,4 +316,5 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T02:54:56Z · orphaned run process stopped · pid 66867 · sleep 60 · cpu 0s · age 8s
 - 2026-12-10T03:08:27Z · message_queued at 2026-12-10T03:08:27.882Z
 - 2026-12-10T03:08:29Z · handoff failed · task-file handoff failed at check · repoos check failed: vite v8.2.0 building client environment for production...
-
+- 2026-12-10T03:38:39Z · watchdog: check wait escalated · waiting: swap in/out 3.1 MB/s over 29.246 s (limit 1.0 MB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T04:11:04Z · message_overdue: still queued after 60m without being delivered
