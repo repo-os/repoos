@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-10T14:37:07Z"
+review_passes: 2
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
@@ -11,8 +13,6 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T14:37:07Z"
-review_passes: 1
 last_check_failure: "repoos check at 2026-12-10T14:01:30.560Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Task drawer — scrollable tab strip on phone (target \"default\"): loading state detected: loading text \"Loading full diff… this may take a momen\" on /work?task=9999&tab=changes (http://127.0.0.1:35679/work?task=9999&tab=changes&shotState=drawer%3AlandableNarrow)"
 handoff_signal_retry_count: 2
 ---
@@ -176,3 +176,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T14:37:05Z · message_queued at 2026-12-10T14:37:05.732Z
 - 2026-12-10T14:37:07Z · watchdog: restarting engineer because a queued message waited 13m with no live process
 - 2026-12-10T14:37:07Z · note: review pass 2: good to go
+
