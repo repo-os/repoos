@@ -13,7 +13,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T12:13:07Z"
+updated_at: "2026-12-10T12:15:04Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T10:42:29.024Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 3a3efd79c"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
@@ -449,3 +449,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T12:13:05Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T12:13:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Identifying the failure: the gate was SIGTERM'd at 19/838 tests during handoff finalization (resource pressure), not a code failure. Re-running the check on the stable tree. · stderr: (empty)
 - 2026-12-10T12:13:07Z · message_delivered: 1 message(s)
+- 2026-12-10T12:15:04Z · CTO nudge: held — handoff gate is running
