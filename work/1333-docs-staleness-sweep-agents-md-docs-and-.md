@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-10T09:28:17.249Z: repoos check failed: build — timed out — timed out after 120s"
 id: "1333"
 title: "Docs staleness sweep: AGENTS.md, docs/ and user-docs/ vs current CLI and behaviour"
 type: chore
@@ -10,10 +8,12 @@ area: docs
 assigned_to: ai
 created_by: t@t
 branch: feat/docs-staleness-sweep-agents-md-docs-and-
-cli_override: cursor
-model_override: composer-2.5
+cli_override: opencode
+model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:12:05Z"
-updated_at: "2026-12-10T09:28:16Z"
+updated_at: "2026-12-10T09:28:21Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T09:28:17.249Z: repoos check failed: build — timed out — timed out after 120s"
 ---
 ## Problem
 `repoos check` does not catch docs that drifted from the code. Recent changes (close-out failure retry, `repoos hold`, shared Android host, built-in deploy runner, hand-fix rule) make drift likely. AGENTS.md says broad staleness sweeps are a periodic job whose findings become tasks.
@@ -39,4 +39,4 @@ Only fix statements you can prove wrong against the code. Do not rewrite style. 
 - 2026-12-10T09:18:57Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T09:27:24Z · cli_override, model_override
 - 2026-12-10T09:28:13Z · message_queued at 2026-12-10T09:28:13.827Z
-
+- 2026-12-10T09:28:21Z · cli_override, model_override
