@@ -725,11 +725,18 @@ models = ["gpt-6", "gpt-6.1-terra"]
       }) as never;
 
       const t0 = Date.now();
-      const { status, payload } = await mutate({ action: "add", cli: "codex", model: "gpt-6.2" });
+      const { status, payload: raw } = await mutate({
+        action: "add",
+        cli: "codex",
+        model: "gpt-6.2",
+      });
+      const payload = raw as Record<string, any>;
       expect(Date.now() - t0).toBeLessThan(1000);
       expect(status).toBe(200);
       expect(payload.propagation.state).toBe("running");
-      expect(readAllowlistGroup("acme")!.allowlist[0]!.models).toContain("gpt-6.2");
+      expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toContain(
+        "gpt-6.2",
+      );
       // Group rows never land in the committed project file.
       expect(readFileSync(join(root, "repoos.toml"), "utf8")).not.toContain("gpt-6.2");
 
@@ -770,12 +777,13 @@ models = ["gpt-6", "gpt-6.1-terra"]
       propagationDeps.remoteExec = (async () => {
         throw new Error("ssh: connect to host bee port 22: Operation timed out");
       }) as never;
-      const { payload } = await mutate({
+      const { payload: raw } = await mutate({
         action: "add",
         cli: "codex",
         model: "gpt-6.2",
         wait: true,
       });
+      const payload = raw as Record<string, any>;
       expect(payload.propagation.state).toBe("done");
       expect(payload.results.map((r: { status: string }) => r.status)).toEqual([
         "applied",
