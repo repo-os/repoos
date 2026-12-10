@@ -90,3 +90,4 @@ Server-side finalization check failed twice with ui-smoke "smoke fixture task ca
 - 2026-12-10T18:37:02Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The isolated `ui-smoke` re-run is still going — it escalated to remote validation via Tailscale (the local check host had a problem, retrying on another host). That's the gate working as designed; I'll wait for its verdict and re-emit the … · stderr: (empty)
 - 2026-12-10T18:41:50Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T18:42:48Z · body: Notes for AI (added 1)
+- 2026-12-10T18:42:48Z · message_queued at 2026-12-10T18:42:48.861Z
