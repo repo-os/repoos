@@ -2,7 +2,7 @@
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
-status: active
+status: review
 priority: p2
 area: [web, server]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T02:25:08Z"
+updated_at: "2026-12-10T14:44:28Z"
 ---
 ## Problem
 Adding or removing a row in the budget allowlist (Agents > Budget Controls, "Add to allowlist") takes a long time since the allowlist group feature landed. Reported by Nick 2026-12-10 when adding `claude code + sonnet`.
@@ -32,9 +32,24 @@ Adding or removing an allowlist row feels instant (under about a second). Propag
 ## Notes for AI
 Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SSH; never contact real hosts in tests.
 
+## Shots
+
+```json
+[
+{
+  "label": "Budget Controls allowlist panel",
+  "target": "default",
+  "route": "/agents?tab=budget-controls",
+  "highlight": "[data-testid=\"budget-add-open\"]",
+  "state": "budget:paused"
+}
+]
+```
+
 ## Activity
 
 - 2026-12-10T02:22:26Z · created · t@t
 - 2026-12-10T02:24:26Z · cli_override, model_override
 - 2026-12-10T02:24:48Z · status inbox→ready
 - 2026-12-10T02:25:08Z · status ready→active, branch
+- 2026-12-10T14:44:28Z · status active→review
