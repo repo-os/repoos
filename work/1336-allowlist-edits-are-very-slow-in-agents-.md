@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T14:11:00Z"
+updated_at: "2026-12-10T14:11:01Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -81,3 +81,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T13:45:42Z · message_delivered: 1 message(s)
 - 2026-12-10T13:50:08Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T14:11:00Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:40727/work) (http://127.0.0.1:40727/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:40727/work) (http://127.0.0.1:40727/work)
+- 2026-12-10T14:11:01Z · message_queued at 2026-12-10T14:11:01.445Z
