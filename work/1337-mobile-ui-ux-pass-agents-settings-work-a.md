@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
@@ -13,7 +15,6 @@ model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
 updated_at: "2026-12-10T14:53:25Z"
 review_passes: 3
-last_check_failure: "repoos check at 2026-12-10T14:01:30.560Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Task drawer — scrollable tab strip on phone (target \"default\"): loading state detected: loading text \"Loading full diff… this may take a momen\" on /work?task=9999&tab=changes (http://127.0.0.1:35679/work?task=9999&tab=changes&shotState=drawer%3AlandableNarrow)"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -183,3 +184,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T14:53:22Z · note: shots: failed — browser capture cancelled
 - 2026-12-10T14:53:22Z · note: review pass 3: good to go
 - 2026-12-10T14:53:25Z · message_delivered: 1 message(s)
+
