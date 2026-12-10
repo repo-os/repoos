@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T13:33:13Z"
+updated_at: "2026-12-10T13:33:53Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -33,6 +33,33 @@ Agents (all its tabs), Settings (top level and the two or three most used tabs),
 
 ## Notes for AI
 Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for overlays, `data-overlay-layer`). Declare 1-3 `## Shots` for review. Do the Agents tab bar and the Work lists first; stop and report if a screen needs a redesign rather than polish.
+
+## Shots
+```json
+[
+{
+  "label": "Agents — one scrollable tab row at phone width",
+  "target": "default",
+  "route": "/agents",
+  "highlight": ".agent-tabs",
+  "state": "agents:lastRuns"
+},
+{
+  "label": "Work mobile queue — 44px filter chips",
+  "target": "default",
+  "route": "/work",
+  "highlight": "[data-testid=mobile-work-queue] .mobile-chip-row",
+  "state": "board:severalWorkingCards"
+},
+{
+  "label": "Task drawer — scrollable tab strip on phone",
+  "target": "default",
+  "route": "/work?task=1252&tab=changes",
+  "highlight": ".drawer-tabs-scroll",
+  "state": "drawer:landableNarrow"
+}
+]
+```
 
 ## Screenshots
 
@@ -75,3 +102,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:33:10Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T13:33:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and completing handoff after the interrupted check. · stderr: (empty)
 - 2026-12-10T13:33:13Z · message_delivered: 1 message(s)
+- 2026-12-10T13:33:53Z · body
