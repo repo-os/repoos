@@ -11,7 +11,7 @@ branch: feat/built-in-deploy-runner-one-shared-auto-d
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-09T13:15:26Z"
-updated_at: "2026-12-10T03:47:30Z"
+updated_at: "2026-12-10T04:01:27Z"
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 last_handoff_failure_sha: c8e5b1f4a200f2760188e055ed3485f8b54daa27
@@ -250,3 +250,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T03:47:19Z · orphaned run process stopped · pid 31535 · tee /tmp/check-1322-3.log · cpu 0s · age 4m
 - 2026-12-10T03:47:20Z · orphaned run process stopped · pid 31536 · rg -n Check (passed|failed)|M-bM^\M^T All|M-bM^\M^V|tests.*failed|passed in|exit code · cpu 0s · age 4m
 - 2026-12-10T03:47:30Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — remote validation failed: test failure: tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 375px, tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 768px, tests/deployments-context-qa-browser.test.ts > Deployments and Context QA at 375/768/1280 (WebKit, fixtures) > Deployments > a configured repo with no targets says so at 1280px on thinkpad — fix it in the feature branch and re-run the gate · next step: the agent turn was interrupted — open the task and resume the session in its worktree to finish and hand off
+- 2026-12-10T04:01:27Z · orphaned run process stopped · pid 37965 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos-worktrees/feat/built-in-deploy-r · cpu 1s · age 1m
