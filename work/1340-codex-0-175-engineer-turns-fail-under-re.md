@@ -3,13 +3,13 @@ id: "1340"
 title: "Codex 0.175 engineer turns fail under RepoOS: code-mode host BrokenPipe on every command"
 type: bug
 status: inbox
-priority: p1
+priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-10T15:35:15Z"
-updated_at: "2026-12-10T16:14:12Z"
+updated_at: "2026-12-10T16:14:13Z"
 ---
 ## Problem
 
@@ -45,3 +45,4 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T15:35:30Z · body: Notes for AI (added)
 - 2026-12-10T15:35:30Z · needs_input
 - 2026-12-10T16:14:12Z · body: Root cause (found 2026-12-11) (added)
+- 2026-12-10T16:14:13Z · priority
