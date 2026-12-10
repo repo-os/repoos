@@ -12,7 +12,7 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T11:11:15Z"
+updated_at: "2026-12-10T11:12:24Z"
 last_close_out_gate_ms: 649482
 last_close_out_gate_at: "2026-12-10T11:11:15.250Z"
 review_passes: 3
@@ -100,4 +100,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T10:12:34Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T10:14:08Z · note: review pass 3: good to go
 - 2026-12-10T11:11:15Z · close-out gate completed in 649s
-
+- 2026-12-10T11:12:24Z · message_dropped: 1 queued message(s) discarded — task is done
