@@ -61,3 +61,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T13:20:08Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T13:22:33Z · body
 - 2026-12-10T13:27:39Z · queued message undelivered for 8m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T13:27:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: no assistant message · stderr: (empty)
