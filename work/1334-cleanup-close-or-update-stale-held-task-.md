@@ -1,13 +1,12 @@
 ---
-last_close_out_gate_ms: 282068
-last_close_out_gate_at: "2026-12-10T17:19:02.725Z"
 id: "1334"
 title: "Cleanup: close or update stale held task #0848 (For Clients project showcase)"
 type: chore
-status: review
+status: done
 no_source_change: true
 priority: p3
 area: docs
+merged_commit: d10b0248e606cece642ddb08eaec139b3b7d8c49
 assigned_to: ai
 created_by: t@t
 branch: feat/cleanup-close-or-update-stale-held-task-
@@ -15,6 +14,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:13Z"
 updated_at: "2026-12-10T17:19:02Z"
+last_close_out_gate_ms: 282068
+last_close_out_gate_at: "2026-12-10T17:19:02.725Z"
 review_passes: 1
 ---
 ## Problem
