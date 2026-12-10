@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T03:42:39Z"
+updated_at: "2026-12-10T03:42:40Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -52,3 +52,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T03:17:47Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-10T03:40:56Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-10T03:42:39Z · message_queued at 2026-12-10T03:42:39.998Z
+- 2026-12-10T03:42:40Z · handoff failed · task-file handoff failed at check · repoos check failed: rendered contrast audit errored: evaluate: Target page, context or browser has been closed
