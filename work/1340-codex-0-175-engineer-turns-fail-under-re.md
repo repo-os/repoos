@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-10T20:42:39Z"
-review_passes: 1
+last_close_out_gate_ms: 870559
+last_close_out_gate_at: "2026-12-10T21:08:59.416Z"
 id: "1340"
 title: "Codex 0.175 engineer turns fail under RepoOS: code-mode host BrokenPipe on every command"
 type: bug
@@ -13,6 +13,8 @@ branch: feat/codex-0-175-engineer-turns-fail-under-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T15:35:15Z"
+updated_at: "2026-12-10T21:08:59Z"
+review_passes: 1
 handoff_signal_retry_count: 1
 ---
 ## Problem
@@ -68,4 +70,5 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T20:41:48Z · message_queued at 2026-12-10T20:41:48.889Z
 - 2026-12-10T20:41:49Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-10T20:42:39Z · note: review pass 1: good to go
+- 2026-12-10T21:08:59Z · close-out gate completed in 871s
 
