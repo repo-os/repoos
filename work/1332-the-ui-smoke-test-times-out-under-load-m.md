@@ -12,8 +12,6 @@ cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:11:58Z"
 updated_at: "2026-12-10T17:01:36Z"
-last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 405bf17e9"
-last_handoff_failure_sha: 967b870e838a8dffef335ceef3f683b850ed3490
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 ---
@@ -117,3 +115,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T16:39:12Z · note: handoff requested (cli)
 - 2026-12-10T16:39:13Z · cli_override, model_override
 - 2026-12-10T17:01:36Z · status active→review
+
