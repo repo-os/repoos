@@ -2,7 +2,7 @@
 id: "1336"
 title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
 type: bug
-status: done
+status: review
 priority: p2
 area: [web, server]
 merged_commit: 0997d481fbde860f2f4a2986859c9c2249aa1108
@@ -138,3 +138,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T16:48:51Z · handoff failed · task-file handoff failed at review · could not commit finalized engineering report: A check is running; wait for it to finish.
 - 2026-12-10T17:02:19Z · close-out gate completed in 1368s
 - 2026-12-10T17:02:21Z · note: review pass 2: good to go
+- 2026-12-10T17:02:21Z · status done→review
