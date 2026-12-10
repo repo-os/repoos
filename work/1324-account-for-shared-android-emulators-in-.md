@@ -3,9 +3,6 @@ id: "1324"
 title: Account for shared Android emulators in host heavy-job scheduling
 type: chore
 status: active
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — the new orphan-reclaim path runs `emu stop` automatically, which the driver's scope decision excludes and which can kil…"
 priority: p2
 area: infra
 depends_on: ["1323"]
@@ -17,7 +14,7 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T15:48:03Z"
-updated_at: "2026-12-10T01:57:32Z"
+updated_at: "2026-12-10T01:58:49Z"
 review_passes: 5
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/local-resource-gates.test.ts > cross-process local check slots > accounts for one shared emulator across projects and recovers dead holders, tests/local-resource-gates.test.ts > cross-process local check slots > reports the shared emulator in queue ahead counts and timeout errors, tests/local-resource-gates.test.ts > cross-process local check slots > allows one marked emulator check alongside its emulator at limit one on mini — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: bfea57f0630fb9c0d644733935d312696b5f775f
@@ -186,3 +183,4 @@ Read `docs/memory-pressure-guard.md` and `user-docs/shared-android-host.md` firs
 - 2026-12-10T01:55:48Z · note: review pass 5: needs some work
 - 2026-12-10T01:55:49Z · needs_input
 - 2026-12-10T01:57:32Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T01:58:49Z · watchdog: restarting engineer because a queued message waited 19m with no live process
