@@ -149,6 +149,13 @@ describe("cross-process local check slots", () => {
     expect(probe).toHaveBeenCalledTimes(1);
   });
 
+  it("never blocks on the default probe: a cold cache answers false at once (#1324)", () => {
+    clearSharedAndroidProbeCache();
+    const started = Date.now();
+    expect(probeSharedAndroidForStats()).toBe(false);
+    expect(Date.now() - started).toBeLessThan(500);
+  });
+
   it("discovers the wrapper's emulator status and ignores failed or absent probes", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-android-status-"));
     dirs.push(root);

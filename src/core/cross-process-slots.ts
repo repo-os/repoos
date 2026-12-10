@@ -11,7 +11,7 @@ import {
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { randomBytes } from "node:crypto";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 export const STALE_MS = 75 * 1000;
 export const WEDGED_AFTER_MS = STALE_MS;
 export const WEDGED_RECLAIM_AFTER_MS = 150 * 1000;
@@ -189,24 +189,50 @@ export function sharedAndroidRunning(wrapper = join(homedir(), "bin", "emu")): b
 
 const SHARED_ANDROID_STATS_PROBE_TTL_MS = 5_000;
 let sharedAndroidProbeCache: { at: number; value: boolean } | null = null;
+let sharedAndroidProbeInFlight = false;
 
-/** Cached host probe for stats and other read-mostly callers (avoids adb per SSE tick). */
-export function probeSharedAndroidForStats(probe: () => boolean = sharedAndroidRunning): boolean {
+/**
+ * Cached host probe for stats and other read-mostly callers (avoids adb per
+ * SSE tick). With no injected probe it NEVER blocks: stats run on the git
+ * worker, where a hung adb would stall every response (#0962). A stale cache
+ * returns the last known value at once and refreshes in the background with an
+ * async spawn; before the first refresh completes it reports "not running".
+ * An injected probe (tests) is called synchronously.
+ */
+export function probeSharedAndroidForStats(probe?: () => boolean): boolean {
   const now = Date.now();
-  if (
-    sharedAndroidProbeCache &&
-    now - sharedAndroidProbeCache.at < SHARED_ANDROID_STATS_PROBE_TTL_MS
-  ) {
-    return sharedAndroidProbeCache.value;
+  const fresh =
+    sharedAndroidProbeCache && now - sharedAndroidProbeCache.at < SHARED_ANDROID_STATS_PROBE_TTL_MS;
+  if (fresh) return sharedAndroidProbeCache!.value;
+  if (probe) {
+    const value = probe();
+    sharedAndroidProbeCache = { at: now, value };
+    return value;
   }
-  const value = probe();
-  sharedAndroidProbeCache = { at: now, value };
-  return value;
+  if (!sharedAndroidProbeInFlight) {
+    sharedAndroidProbeInFlight = true;
+    const done = (value: boolean): void => {
+      sharedAndroidProbeCache = { at: Date.now(), value };
+      sharedAndroidProbeInFlight = false;
+    };
+    try {
+      execFile(
+        join(homedir(), "bin", "emu"),
+        ["status"],
+        { encoding: "utf8", timeout: 2_000 },
+        (err, stdout) => done(!err && /^emulator-\d+\s+\S+/m.test(stdout ?? "")),
+      );
+    } catch {
+      done(false);
+    }
+  }
+  return sharedAndroidProbeCache?.value ?? false;
 }
 
 /** Clear the stats probe cache (unit tests). */
 export function clearSharedAndroidProbeCache(): void {
   sharedAndroidProbeCache = null;
+  sharedAndroidProbeInFlight = false;
 }
 
 function slotDirs(lockRoot: string): string[] {
