@@ -58,3 +58,4 @@ Not a RepoOS spawn bug as first thought: mini had TWO codex installs: Homebrew c
 - 2026-12-10T20:24:15Z · body: Acceptance criteria (added 2, removed 3)
 - 2026-12-10T20:24:16Z · message_queued at 2026-12-10T20:24:16.214Z
 - 2026-12-10T20:24:24Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-10T20:24:24Z · message_queued at 2026-12-10T20:24:24.677Z
