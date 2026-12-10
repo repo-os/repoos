@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 295308
-last_close_out_gate_at: "2026-12-10T12:29:19.799Z"
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
-status: review
+status: done
 priority: p1
 area: [mobile, web]
+merged_commit: 8419bc71e76d84d7c3ccb2ecd3b446050ba97fa7
 assigned_to: ai
 created_by: t@t
 branch: feat/phone-work-page-done-list-cards-overlap-
@@ -14,6 +13,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:22:10Z"
 updated_at: "2026-12-10T12:29:19Z"
+last_close_out_gate_ms: 295308
+last_close_out_gate_at: "2026-12-10T12:29:19.799Z"
 review_passes: 2
 last_check_failure: "repoos check at 2026-12-10T08:54:49.223Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
