@@ -11,7 +11,7 @@ branch: feat/allowlist-edits-are-very-slow-in-agents-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:26Z"
-updated_at: "2026-12-10T02:25:08Z"
+updated_at: "2026-12-10T02:30:23Z"
 ---
 ## Problem
 Adding or removing a row in the budget allowlist (Agents > Budget Controls, "Add to allowlist") takes a long time since the allowlist group feature landed. Reported by Nick 2026-12-10 when adding `claude code + sonnet`.
@@ -38,3 +38,4 @@ Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SS
 - 2026-12-10T02:24:26Z · cli_override, model_override
 - 2026-12-10T02:24:48Z · status inbox→ready
 - 2026-12-10T02:25:08Z · status ready→active, branch
+- 2026-12-10T02:30:23Z · message_queued at 2026-12-10T02:30:23.053Z
