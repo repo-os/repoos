@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T06:06:03Z"
+updated_at: "2026-12-10T06:06:43Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -67,3 +67,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T06:03:30Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T06:05:40Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T06:06:03Z · body
+- 2026-12-10T06:06:43Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
