@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 1379865
-last_close_out_gate_at: "2026-12-10T09:23:07.435Z"
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
-status: review
+status: done
 priority: p1
 area: general
+merged_commit: fc6c416ff7aaec86628b12aec86cd5286021ae86
 assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
 updated_at: "2026-12-10T09:23:07Z"
+last_close_out_gate_ms: 1379865
+last_close_out_gate_at: "2026-12-10T09:23:07.435Z"
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
