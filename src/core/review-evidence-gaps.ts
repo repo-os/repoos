@@ -32,6 +32,11 @@ export function reviewEvidenceSection(markdown: string): string | null {
   return markdown.slice((heading.index ?? 0) + heading[0].length).split(/^#{1,6}\s+/m, 1)[0];
 }
 
+/** A reviewer flags a diagnosed native runner in the evidence section. */
+export function hasHeadlessRunnerEvidence(report: string): boolean {
+  return /\bHEADLESS-RUNNER\b/.test(reviewEvidenceSection(report) ?? "");
+}
+
 /**
  * Human-readable summary of missing or bad shots for needs_input detail and logs.
  * Falls back to the first non-empty line of ## Evidence, then a generic line.

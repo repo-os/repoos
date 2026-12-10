@@ -94,3 +94,10 @@ the artifact. For an AppKit view, size and lay it out, use
 the bitmap as PNG. Some views require a window server or a host window even
 when rendered offscreen. Confirm this on the actual runner; this recipe does not
 establish that a particular app or view supports offscreen rendering.
+
+Run `repoos runners capture-check <configured-host>` to probe the configured
+host. It checks the console account, session lock state, active displays and
+Screen Recording preflight in the SSH probe's process context. Unknown is not
+ready. Permission and session results do not prove the actual helper can
+capture: verify that helper in its GUI session as described above. With `--json`
+the checks are machine-readable; a failed or unknown check exits nonzero.
