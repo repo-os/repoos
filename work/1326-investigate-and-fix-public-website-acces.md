@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-10T00:28:51Z"
-review_passes: 3
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -15,6 +13,8 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
+updated_at: "2026-12-10T00:28:52Z"
+review_passes: 3
 last_check_failure: "repoos check at 2026-12-09T23:36:27.249Z: repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
 review_rounds: 1
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
@@ -262,4 +262,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T00:24:45Z · message_queued at 2026-12-10T00:24:45.112Z
 - 2026-12-10T00:28:50Z · note: ui verification passed: 2 shots captured with clean console
 - 2026-12-10T00:28:51Z · note: review pass 3: needs some work
-
+- 2026-12-10T00:28:52Z · message_queued at 2026-12-10T00:28:52.043Z
