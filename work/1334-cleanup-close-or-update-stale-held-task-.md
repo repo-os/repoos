@@ -13,7 +13,7 @@ branch: feat/cleanup-close-or-update-stale-held-task-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:12:13Z"
-updated_at: "2026-12-10T17:19:02Z"
+updated_at: "2026-12-10T17:19:31Z"
 last_close_out_gate_ms: 282068
 last_close_out_gate_at: "2026-12-10T17:19:02.725Z"
 review_passes: 1
@@ -69,4 +69,4 @@ Cleanup completed 2026-12-11 (task #1334).
 - 2026-12-10T17:00:08Z · note: shots: skipped — visible change, no screenshots — the diff (3 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-10T17:01:01Z · note: review pass 1: good to go
 - 2026-12-10T17:19:02Z · close-out gate completed in 282s
-
+- 2026-12-10T17:19:31Z · status done→done, release:success
