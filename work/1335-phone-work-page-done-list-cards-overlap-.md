@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T08:53:45Z"
+updated_at: "2026-12-10T08:54:46Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T08:15:47.602Z: repoos check failed: ui-smoke — UI smoke test failed: waitForFunction: Timeout 30000ms exceeded."
 handoff_signal_retry_count: 2
@@ -132,3 +132,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T08:23:45Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-10T08:47:57Z · body
 - 2026-12-10T08:53:45Z · CTO nudge: held — handoff gate is running
+- 2026-12-10T08:54:46Z · message_queued at 2026-12-10T08:54:46.104Z
