@@ -8,10 +8,10 @@ area: [core, web]
 assigned_to: ai
 created_by: t@t
 branch: feat/the-ui-smoke-test-times-out-under-load-m
-cli_override: cursor
-model_override: composer-2.5
+cli_override: opencode
+model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T16:39:12Z"
+updated_at: "2026-12-10T16:39:13Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 405bf17e9"
 last_handoff_failure_sha: 967b870e838a8dffef335ceef3f683b850ed3490
 last_check_failure: "repoos check at 2026-12-10T15:04:51.683Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -115,3 +115,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T16:22:28Z · body
 - 2026-12-10T16:39:09Z · engineer stopped by request
 - 2026-12-10T16:39:12Z · note: handoff requested (cli)
+- 2026-12-10T16:39:13Z · cli_override, model_override
