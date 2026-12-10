@@ -247,3 +247,4 @@ Use Tiao's `scripts/auto-deploy.sh` (as fixed by Tiao #0204) as the reference, p
 - 2026-12-10T03:47:11Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: Handoff failed earlier due to a missing engineering report; that's fixed. Re-running the check now that machine pressure has eased — previous failures looked like load-related flakes in unrelated tests. · stderr: (empty)
 - 2026-12-10T03:47:17Z · note: handoff requested (cli)
 - 2026-12-10T03:47:19Z · orphaned run process stopped · pid 31534 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check · cpu 2s · age 4m
+- 2026-12-10T03:47:19Z · orphaned run process stopped · pid 31535 · tee /tmp/check-1322-3.log · cpu 0s · age 4m
