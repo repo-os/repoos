@@ -12,7 +12,7 @@ branch: feat/server-exits-on-unhandled-git-worker-git
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-10T16:33:01Z"
-updated_at: "2026-12-10T21:40:26Z"
+updated_at: "2026-12-10T21:41:35Z"
 last_close_out_gate_ms: 979299
 last_close_out_gate_at: "2026-12-10T21:40:26.833Z"
 review_passes: 1
@@ -53,4 +53,4 @@ Start at `src/server/git-worker*.ts` (timeout at the compiled line git-worker.js
 - 2026-12-10T21:08:47Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-10T21:10:58Z · note: review pass 1: good to go
 - 2026-12-10T21:40:26Z · close-out gate completed in 979s
-
+- 2026-12-10T21:41:35Z · status done→done, release:success
