@@ -11,7 +11,7 @@ branch: feat/the-ui-smoke-test-times-out-under-load-m
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:58Z"
-updated_at: "2026-12-10T02:49:05Z"
+updated_at: "2026-12-10T03:42:39Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -43,3 +43,4 @@ Respect the headless-browser rule in AGENTS.md (no headed browser, no user Chrom
 - 2026-12-10T02:39:32Z · message_queued at 2026-12-10T02:39:32.802Z
 - 2026-12-10T02:43:30Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T02:49:05Z · watchdog: auto-surfaced stuck task · status active→ready · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-10T03:42:39Z · message_overdue: still queued after 60m without being delivered
