@@ -11,7 +11,7 @@ branch: feat/phone-work-page-done-list-cards-overlap-
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:22:10Z"
-updated_at: "2026-12-10T03:16:02Z"
+updated_at: "2026-12-10T03:16:04Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -47,3 +47,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T02:43:50Z · message_queued at 2026-12-10T02:43:50.317Z
 - 2026-12-10T02:47:35Z · message_delivered: 1 message(s)
 - 2026-12-10T03:16:02Z · queued message undelivered for 32m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-10T03:16:04Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Formatting is fixed and the scoped check is running again. I'm waiting on its result. · stderr: (empty)
