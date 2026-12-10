@@ -2,7 +2,7 @@
 id: "1337"
 title: "Mobile UI/UX pass: Agents, Settings, Work and task drawer screens at phone width"
 type: chore
-status: active
+status: review
 priority: p2
 area: [mobile, web]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/mobile-ui-ux-pass-agents-settings-work-a
 cli_override: cursor
 model_override: grok-4.7-low
 created_at: "2026-12-10T02:22:39Z"
-updated_at: "2026-12-10T17:02:41Z"
+updated_at: "2026-12-10T17:02:45Z"
 last_check_failure: "repoos check at 2026-12-10T14:53:25.646Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
 handoff_signal_retry_count: 2
@@ -204,3 +204,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T16:31:32Z · body
 - 2026-12-10T16:36:46Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T17:02:41Z · note: ui verification passed: 3 of 3 shots captured with clean console
+- 2026-12-10T17:02:45Z · status active→review
