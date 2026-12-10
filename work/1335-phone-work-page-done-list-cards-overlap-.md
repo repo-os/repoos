@@ -35,6 +35,8 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 ## Screenshots
 
 ![Done list on phone: #1321 card overlaps #1312's header, cards drawn on top of each other](/api/tasks/1335/attachments/att_38e87a5b-7c29-46c4-b96b-58df55e37ebb.png)
+![Phone Done list before refresh: #1322 card still shows its old Review progress (Checks step 12 of 14) so card heights are wrong and #1325 overlaps it](/api/tasks/1335/attachments/att_5cc11db4-1ee5-4028-9e49-b9502a793f07.png)
+![After refresh: Acknowledge strips overlap the next card's top edge; #1321 has no strip so a gap appears below it](/api/tasks/1335/attachments/att_355d6947-cf33-4f1d-8c51-f7cc8c7cc91a.png)
 
 ## Activity
 
@@ -59,3 +61,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T03:46:11Z · watchdog: check wait escalated · waiting: swap in/out 15.9 MB/s over 28.403 s (limit 1.0 MB/s) — holding new work until paging eases. Check Activity Monitor (Memory tab), `vm_stat 1`, or `memory_pressure -Q` on macOS; `/proc/pressure/memory` and `vmstat 1` on Linux.; additional signals: macOS memory_pressure reports warn (advisory); memory compressor is holding 44% of RAM (10.7 GB of RAM) — not holding on occupancy alone; wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-10T03:49:03Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-10T04:19:02Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-10T05:52:38Z · screenshots
