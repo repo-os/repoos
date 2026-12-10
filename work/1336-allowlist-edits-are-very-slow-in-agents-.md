@@ -1,0 +1,35 @@
+---
+id: "1336"
+title: Allowlist edits are very slow in Agents > Budget Controls since the allowlist group feature
+type: bug
+status: inbox
+priority: p2
+area: [web, server]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-10T02:22:26Z"
+updated_at: "2026-12-10T02:22:26Z"
+---
+## Problem
+Adding or removing a row in the budget allowlist (Agents > Budget Controls, "Add to allowlist") takes a long time since the allowlist group feature landed. Reported by Nick 2026-12-10 when adding `claude code + sonnet`.
+
+## Likely cause (verify, do not assume)
+In `src/ui-app/src/components/BudgetControlsPanel.vue`, `save()` calls `config.setConfigValues({"budget.allowlist": next})` and then `refreshGroup()`; the add flow also posts to `/api/budget/allowlist-group/pause`. In `src/server/routes/budget-allowlist-groups.ts` an edit propagates to every group member over SSH (`propagateAllowlistGroup`, 10 s timeout per member). If members are contacted one after another, and a host is unreachable (bee timed out on SSH earlier today), the user waits for each timeout before the modal returns. The members list also rediscovers the tailnet.
+
+## Desired UX
+Adding or removing an allowlist row feels instant (under about a second). Propagation to other group members happens in the background; the UI shows each member's status (applied, pending, unreachable) when it arrives, and a retry for unreachable ones.
+
+## Acceptance criteria
+- [ ] Measure first: record the time of one add and one remove with and without group members, and where the time goes (log timings in the report)
+- [ ] The local save returns without waiting for remote members; remote propagation is concurrent (not sequential) and non-blocking for the request that the UI awaits
+- [ ] An unreachable member never delays the local change by more than a second and is reported clearly, with a retry action that already exists or is the smallest possible addition
+- [ ] Tests: add with an unreachable fake member returns fast; propagation status is reported; allowlist group semantics (group rows never copied into repoos.toml) unchanged
+- [ ] No change to who can edit the allowlist
+
+## Notes for AI
+Do not weaken the rule that group rows stay out of repoos.toml. Use fakes for SSH; never contact real hosts in tests.
+
+## Activity
+
+- 2026-12-10T02:22:26Z · created · t@t
