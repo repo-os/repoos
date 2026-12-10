@@ -734,6 +734,10 @@ models = ["gpt-6", "gpt-6.1-terra"]
       expect(Date.now() - t0).toBeLessThan(1000);
       expect(status).toBe(200);
       expect(payload.propagation.state).toBe("running");
+      expect(payload.results.map((r: { status: string }) => r.status)).toEqual([
+        "applied",
+        "pending",
+      ]);
       expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toContain(
         "gpt-6.2",
       );
@@ -762,6 +766,56 @@ models = ["gpt-6", "gpt-6.1-terra"]
         expect(polled.results.every((r: { status: string }) => r.status === "applied")).toBe(true);
       });
       expect(calls).toBe(2);
+    });
+
+    it("supersedes an in-flight propagation so only the latest group state is pushed", async () => {
+      writeAllowlistGroup({
+        name: "acme",
+        version: 1,
+        updatedAt: "2026-11-16T10:00:00Z",
+        allowlist: [{ cli: "codex", models: ["gpt-6"] }],
+      });
+      writeRepo('budget.allowlistGroup = "acme"\n');
+      let remoteDiscovers = 0;
+      let gate: Promise<void> | undefined;
+      let releaseGate: () => void = () => {};
+      let sshCalls = 0;
+      const members = fakeMembers();
+      propagationDeps.buildState = (async (_cfg, opts) => {
+        const state = await members();
+        if (opts?.discoverRemote === false) return state;
+        remoteDiscovers += 1;
+        if (remoteDiscovers === 1) {
+          gate = new Promise<void>((resolve) => {
+            releaseGate = resolve;
+          });
+          await gate;
+        }
+        return state;
+      }) as never;
+      propagationDeps.probeLogins = false;
+      propagationDeps.remoteExec = (() => {
+        sshCalls += 1;
+        return Promise.resolve(JSON.stringify({ applied: true, status: "applied" }));
+      }) as never;
+
+      const first = mutate({ action: "add", cli: "codex", model: "gpt-6.2" });
+      await vi.waitFor(() => {
+        expect(remoteDiscovers).toBe(1);
+      });
+      await mutate({ action: "add", cli: "codex", model: "gpt-6.3" });
+      releaseGate();
+      await first;
+      await vi.waitFor(async () => {
+        const polled = (await call(getAllowlistGroupPropagation)).payload;
+        expect(polled.propagation.state).toBe("done");
+      });
+      expect(sshCalls).toBe(1);
+      expect((readAllowlistGroup("acme") as AllowlistGroup).allowlist[0]!.models).toEqual([
+        "gpt-6",
+        "gpt-6.2",
+        "gpt-6.3",
+      ]);
     });
 
     it("wait:true holds the response until every member answered", async () => {

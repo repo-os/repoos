@@ -332,16 +332,21 @@ async function runGroupMutation(
     );
     trackPropagation(res);
     await Promise.all([refreshGroup(), config.load()]);
+    const target = model ? `${cli} + ${modelLabel(model, cli)}` : cli;
+    const verb = action === "pause" ? "Paused" : "Resumed";
+    const stillPushing =
+      res.propagation?.state === "running" ||
+      lastResults.value.some((result) => result.status === "pending");
     const failed = lastResults.value.filter(
       (result) => result.status !== "applied" && result.status !== "pending",
     ).length;
-    const target = model ? `${cli} + ${modelLabel(model, cli)}` : cli;
-    repo.pushToast(
-      failed
-        ? `${action === "pause" ? "Paused" : "Resumed"} ${target}; ${failed} member(s) need attention`
-        : `${action === "pause" ? "Paused" : "Resumed"} ${target} for every group member`,
-      failed ? "info" : "success",
-    );
+    if (stillPushing) {
+      repo.pushToast(`${verb} ${target} on this machine; updating other machines…`, "success");
+    } else if (failed) {
+      repo.pushToast(`${verb} ${target}; ${failed} member(s) need attention`, "info");
+    } else {
+      repo.pushToast(`${verb} ${target} for every group member`, "success");
+    }
     return true;
   } catch (error) {
     groupError.value = error instanceof Error ? error.message : String(error);

@@ -151,6 +151,8 @@ export interface PropagateOptions {
   checkLogins?: boolean;
   /** Called as each member settles, so a caller can show progress (#1336). */
   onResult?: (result: GroupApplyResult) => void;
+  /** When this returns false, remote members are not contacted (superseded push). */
+  shouldContinue?: () => boolean;
 }
 
 /** Run `fn` for every item with a hard per-item timeout. */
@@ -190,6 +192,9 @@ export async function propagateAllowlistGroup(
 
   async function applyToMember(member: GroupMember): Promise<GroupApplyResult> {
     if (member.local) return { ...member, status: "applied" };
+    if (options.shouldContinue && !options.shouldContinue()) {
+      return { ...member, status: "refused", reason: "superseded by a newer group change" };
+    }
     const hostConfig = hosts.get(member.host) ?? { host: member.host };
     const user = options.remoteValidation
       ? remoteHostUser(options.remoteValidation, hostConfig)

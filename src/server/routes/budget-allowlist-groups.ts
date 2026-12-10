@@ -302,6 +302,8 @@ export const mutateAllowlistGroup: RouteHandler = async (ctx, req, res) => {
       timings: { ...timings, totalMs: Date.now() - startedAt },
     });
   }
+  // Seed local members before answering so callers are not looking at `results: []`.
+  await job.ready;
   return json(res, 200, {
     ok: true,
     group: next,
@@ -354,17 +356,35 @@ function memberKey(member: GroupMember): string {
   return `${member.host}\u0000${member.root ?? ""}\u0000${member.projectName ?? ""}`;
 }
 
+function memberResultRows(
+  members: GroupMember[],
+  skip: Set<string>,
+  carry: PropagationRecord["results"],
+): PropagationRecord["results"] {
+  const carried = new Map(carry.map((row) => [memberKey(row), row]));
+  return members
+    .filter((member) => !skip.has(member.host))
+    .map(
+      (member) =>
+        carried.get(memberKey(member)) ??
+        (member.local
+          ? { ...member, status: "applied" as const }
+          : { ...member, status: "pending" as const }),
+    );
+}
+
 /**
  * Start (or restart) a background push of `group` to every other member. Never
  * throws: a failure lands in `record.error`. Hosts push concurrently, each with
  * its own 10 s budget, and results are visible per member as they arrive.
+ * A newer start for the same group supersedes any in-flight job.
  */
 function startPropagation(
   config: RepoOSConfig,
   group: AllowlistGroup,
   skip: Set<string>,
   carry: PropagationRecord["results"] = [],
-): { record: PropagationRecord; done: Promise<void> } {
+): { record: PropagationRecord; ready: Promise<void>; done: Promise<void> } {
   const record: PropagationRecord = {
     id: ++propagationSeq,
     group: group.name,
@@ -373,38 +393,70 @@ function startPropagation(
     results: [],
   };
   propagations.set(group.name, record);
+  const runId = record.id;
+  const isCurrent = (): boolean => propagations.get(group.name)?.id === runId;
+  let resolveReady!: () => void;
+  const ready = new Promise<void>((resolve) => {
+    resolveReady = resolve;
+  });
   const t0 = Date.now();
   const done = (async () => {
+    let readySent = false;
+    const signalReady = (): void => {
+      if (readySent) return;
+      readySent = true;
+      resolveReady();
+    };
     try {
+      const localState = await propagationDeps.buildState(config, { discoverRemote: false });
+      if (isCurrent()) {
+        record.results = memberResultRows(localState.members, skip, carry);
+      }
+      signalReady();
+      if (!isCurrent()) return;
+
       const state = await propagationDeps.buildState(config, { discoverRemote: true });
-      let members = state.members.filter((member) => !skip.has(member.host));
-      // Members that already applied (a retry) are kept as-is, not contacted again.
+      if (!isCurrent()) return;
+      const members = state.members.filter((member) => !skip.has(member.host));
       const carried = new Map(carry.map((row) => [memberKey(row), row]));
-      const toContact = members.filter((member) => member.local || !carried.has(memberKey(member)));
-      record.results = members.map(
-        (member) =>
-          carried.get(memberKey(member)) ??
+      const settled = new Map(record.results.map((row) => [memberKey(row), row]));
+      record.results = members.map((member) => {
+        const key = memberKey(member);
+        const row = settled.get(key) ?? carried.get(key);
+        if (row && row.status !== "pending") return row;
+        return (
+          carried.get(key) ??
           (member.local
             ? { ...member, status: "applied" as const }
-            : { ...member, status: "pending" as const }),
-      );
+            : { ...member, status: "pending" as const })
+        );
+      });
+      const toContact = members.filter((member) => member.local || !carried.has(memberKey(member)));
+      if (!isCurrent()) return;
+      const latest = loadAllowlistGroup(group.name)?.group ?? group;
       const settle = (result: GroupApplyResult): void => {
+        if (!isCurrent()) return;
         const key = memberKey(result);
         record.results = record.results.map((row) => (memberKey(row) === key ? result : row));
       };
-      const results = await propagateAllowlistGroup(group, toContact, "local", {
+      const results = await propagateAllowlistGroup(latest, toContact, "local", {
         remoteExec: propagationDeps.remoteExec,
         remoteValidation: config.remoteValidation,
         remoteHosts: resolveRemoteHosts(config.remoteValidation),
         timeoutMs: propagationDeps.timeoutMs,
         onResult: settle,
+        shouldContinue: isCurrent,
       });
-      const settled = new Map(results.map((row) => [memberKey(row), row]));
+      if (!isCurrent()) return;
+      const outcome = new Map(results.map((row) => [memberKey(row), row]));
       const merged = record.results.map(
-        (row) => settled.get(memberKey(row)) ?? row,
+        (row) => outcome.get(memberKey(row)) ?? row,
       ) as GroupApplyResult[];
-      record.results = propagationDeps.probeLogins ? await annotateLogins(merged, group) : merged;
+      record.results = propagationDeps.probeLogins
+        ? await annotateLogins(merged, latest)
+        : merged;
     } catch (error) {
+      if (!isCurrent()) return;
       record.error = error instanceof Error ? error.message : String(error);
       record.results = record.results.map((row) =>
         row.status === "pending"
@@ -412,12 +464,14 @@ function startPropagation(
           : row,
       );
     } finally {
+      signalReady();
+      if (!isCurrent()) return;
       record.state = "done";
       record.finishedAt = new Date().toISOString();
       record.durationMs = Date.now() - t0;
     }
   })();
-  return { record, done };
+  return { record, ready, done };
 }
 
 /** Latest background propagation for this project's group (the UI polls this). */
@@ -450,6 +504,7 @@ export const retryAllowlistGroupPropagation: RouteHandler = async (ctx, _req, re
   }
   const applied = (previous?.results ?? []).filter((row) => !row.local && row.status === "applied");
   const job = startPropagation(config, loaded.group, new Set(), applied);
+  await job.ready;
   return json(res, 200, {
     ok: true,
     propagation: publicPropagation(job.record),
