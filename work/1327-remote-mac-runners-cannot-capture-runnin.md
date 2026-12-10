@@ -2,14 +2,14 @@
 id: "1327"
 title: Remote Mac runners cannot capture running-app screenshots; make UI evidence possible without a desktop session
 type: feature
-status: active
+status: review
 priority: p1
 area: general
 assigned_to: ai
 created_by: t@t
 branch: feat/remote-mac-runners-cannot-capture-runnin
 created_at: "2026-12-09T18:34:30Z"
-updated_at: "2026-12-10T08:37:09Z"
+updated_at: "2026-12-10T08:42:15Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -83,3 +83,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:23:07Z · message_queued at 2026-12-10T08:23:07.877Z
 - 2026-12-10T08:32:15Z · body
 - 2026-12-10T08:37:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The review-prompt failure is fixed: the focused tests pass, and the remote validation suite passed. I also added and inspected a reproducible SwiftUI render at [swiftui.png](/Users/nick/code/nick/repoos-worktrees/feat/remote-mac-runners-ca… · stderr: (empty)
+- 2026-12-10T08:42:15Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at check · remote validation failed: test failure: tests/invented-evidence-prompts.test.ts > invented evidence defaults (#0698) > includes invented-evidence checks in the built-in review mission on mini — fix it in the feature branch and re-run the gate · next step: check the transcript for an unanswered permission/approval prompt — see docs/adr/0005-agents-use-repoos-apis-for-privileged-operations.md
