@@ -13,7 +13,6 @@ model_override: grok-4.7-low
 created_at: "2026-12-10T02:11:52Z"
 updated_at: "2026-12-10T09:55:43Z"
 review_rounds: 2
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T09:05:54.711Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
 handoff_signal_retry_count: 2
@@ -93,3 +92,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T09:49:34Z · note: handoff requested (cli)
 - 2026-12-10T09:54:10Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T09:55:43Z · message_delivered: 1 message(s)
+
