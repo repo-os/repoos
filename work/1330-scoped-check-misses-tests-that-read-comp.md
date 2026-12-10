@@ -5,11 +5,13 @@ type: bug
 status: inbox
 priority: p1
 area: [core, cli]
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: claude code
+model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T02:11:46Z"
+updated_at: "2026-12-10T02:19:45Z"
 ---
 ## Problem
 `repoos check --changed main` selects tests by changed paths. #1318 changed `src/ui-app/src/components/IntegrationStatusBar.vue`, but tests that read that file's text (for example `src/ui-app/tests/mobile-touch-affordances.test.ts`, which regex-matches the component's CSS) were not selected. The task landed, main went red, and every later close-out failed until #1319 repaired three tests.
@@ -29,3 +31,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 ## Activity
 
 - 2026-12-10T02:11:46Z · created · t@t
+- 2026-12-10T02:19:45Z · cli_override, model_override
