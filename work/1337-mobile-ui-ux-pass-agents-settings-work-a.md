@@ -52,12 +52,12 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 "route": "/work",
 "highlight": ".mobile-filter-sheet",
 "steps": [
-  {
-    "click": "[data-testid=mobile-filter-button]"
-  },
-  {
-    "waitFor": "[data-testid=mobile-filter-sheet]"
-  }
+{
+  "click": "[data-testid=mobile-filter-button]"
+},
+{
+  "waitFor": "[data-testid=mobile-filter-sheet]"
+}
 ],
 "state": "board:severalWorkingCards"
 },
@@ -129,3 +129,4 @@ Follow AGENTS.md conventions (no native dialogs, styled dropdowns, Teleport for 
 - 2026-12-10T13:49:06Z · message_delivered: 1 message(s)
 - 2026-12-10T13:50:04Z · body
 - 2026-12-10T13:50:09Z · message_queued at 2026-12-10T13:50:09.403Z
+- 2026-12-10T13:50:09Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
