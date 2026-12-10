@@ -11,7 +11,7 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T05:39:22Z"
+updated_at: "2026-12-10T06:17:10Z"
 handoff_signal_retry_count: 2
 dev_error_count: 1
 ---
@@ -45,3 +45,5 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T03:12:03Z · message_delivered: 2 message(s)
 - 2026-12-10T03:47:09Z · agent exited with an error (claude) · the agent process exited with an error — open the task to see the full output
 - 2026-12-10T05:39:22Z · status ready→active, needs_input
+- 2026-12-10T06:16:55Z · watchdog: check wait escalated · waiting: waiting for a local check slot (1 ahead, position 2); waiting behind #1324 check (pid 46851, alive); slot holder 83382 is dead for 5s · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-10T06:17:10Z · watchdog: check wait ended or recovered — cleared needs_input
