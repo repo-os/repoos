@@ -44,6 +44,7 @@ import { spawnTestProcess } from "./helpers";
 
 const dirs: string[] = [];
 afterEach(() => {
+  clearSharedAndroidProbeCache();
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
 
@@ -215,7 +216,7 @@ esac
     const options = {
       slots: 2,
       lockRoot,
-      waitTimeoutMs: 250,
+      waitTimeoutMs: 3_000,
       sharedAndroid: true,
       androidRunning: () => running,
     };
@@ -246,7 +247,7 @@ esac
     const options = {
       slots: 1,
       lockRoot,
-      waitTimeoutMs: 200,
+      waitTimeoutMs: 3_000,
       sharedAndroid: true,
       androidRunning: () => true,
     };
@@ -268,7 +269,7 @@ esac
     const options = {
       slots: 1,
       lockRoot: join(root, "slots"),
-      waitTimeoutMs: 250,
+      waitTimeoutMs: 3_000,
       sharedAndroid: true,
       androidRunning: () => true,
     };

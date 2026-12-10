@@ -632,7 +632,11 @@ export async function acquireCrossProcessSlot(opts: SlotAcquireOptions): Promise
   const androidProbe = opts.androidRunning ?? sharedAndroidRunning;
   while (!held) {
     const observedEmulator =
-      opts.sharedAndroid === true ? probeSharedAndroidForAdmission(androidProbe) : false;
+      opts.sharedAndroid === true
+        ? opts.androidRunning
+          ? androidProbe()
+          : probeSharedAndroidForAdmission(androidProbe)
+        : false;
     const emulatorBlocks = Boolean(observedEmulator && !opts.androidCheck);
     if (opts.sharedAndroid) {
       // Serialize the capacity check and allocation across checkouts. The guard
