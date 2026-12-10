@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: f3624aa0cde155cb8bb139f79b92016d1f9a2789
 id: "1335"
 title: "Phone Work page: Done list cards overlap each other (one list only)"
 type: bug
@@ -160,3 +162,4 @@ Look at how the Done column renders on phone (src/ui-app/src/views/WorkView.vue 
 - 2026-12-10T10:19:27Z · note: handoff requested (ui-review)
 - 2026-12-10T10:38:58Z · message_queued at 2026-12-10T10:38:58.266Z
 - 2026-12-10T10:38:59Z · handoff failed · ui-review handoff failed at check · remote validation failed: test failure: gate exit 1 on bee — fix it in the feature branch and re-run the gate
+
