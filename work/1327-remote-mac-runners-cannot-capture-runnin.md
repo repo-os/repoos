@@ -14,8 +14,6 @@ review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
 review_passes: 2
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/invented-evidence-prompts.test.ts > invented evidence defaults (#0698) > includes invented-evidence checks in the built-in review mission on mini — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: f7c2ca7fdd8d0bf011d64126894ad07f07d3f053
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-10T08:00:05.342Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -87,3 +85,4 @@ The SwiftUI example in examples/mac-offscreen has been rendered locally. The Jai
 - 2026-12-10T08:42:16Z · note: handoff requested (cli)
 - 2026-12-10T08:43:45Z · CTO nudge: held — handoff gate is running
 - 2026-12-10T08:44:51Z · status active→review
+
