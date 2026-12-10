@@ -11,7 +11,7 @@ branch: feat/make-host-dependent-tests-independent-of
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-10T02:11:52Z"
-updated_at: "2026-12-10T09:27:02Z"
+updated_at: "2026-12-10T09:27:09Z"
 review_rounds: 2
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-10T09:05:54.711Z: repoos check failed: reused check inputs changed during handoff — run the check again"
@@ -81,3 +81,4 @@ Read docs/debugging-check-failures.md first. Remove races, do not widen timeouts
 - 2026-12-10T09:05:59Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-10T09:26:58Z · engineer stopped by request
 - 2026-12-10T09:27:02Z · cli_override, model_override
+- 2026-12-10T09:27:09Z · orphaned run process stopped · pid 83794 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos/dist/core/heavy-wrap.js vitest r · cpu 0s · age 1m
