@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
-last_handoff_failure_sha: 8c67593b0a3621f618c4e3646fc905539106261f
 id: "1326"
 title: Landing page must be readable without JavaScript for AI crawlers and search
 type: bug
@@ -15,7 +13,9 @@ model_override: composer-2.5
 review_cli_override: claude code
 review_model_override: haiku
 created_at: "2026-12-09T17:51:35Z"
-updated_at: "2026-12-10T09:59:05Z"
+updated_at: "2026-12-10T09:59:11Z"
+last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
+last_handoff_failure_sha: 8c67593b0a3621f618c4e3646fc905539106261f
 last_check_failure: "repoos check at 2026-12-10T08:54:21.366Z: repoos check failed: ui-smoke — UI smoke test failed: smoke fixture task card: waitForFunction: Timeout 40000ms exceeded."
 review_passes: 4
 review_rounds: 2
@@ -124,7 +124,7 @@ Out of scope: redesigning or rewriting landing copy, changing the docs site's ow
 "highlight": "#built-with-repoos",
 "steps": [
 {
-  "waitFor": "#built-with-repoos"
+"waitFor": "#built-with-repoos"
 }
 ]
 }
@@ -405,4 +405,4 @@ Do not mark this task complete solely because the website works in a normal Java
 - 2026-12-10T09:44:09Z · body
 - 2026-12-10T09:59:02Z · message_queued at 2026-12-10T09:59:02.273Z
 - 2026-12-10T09:59:05Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: src/ui-app/tests/landing-llms-cache.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
-
+- 2026-12-10T09:59:11Z · CTO nudge: held — an undelivered message is already queued
