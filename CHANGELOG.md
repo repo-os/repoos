@@ -5,6 +5,20 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.101] - 2026-12-10
+
+- Server stability: a slow git command no longer shuts down the RepoOS server.
+- Phones: tidier Agents, Settings, Work and task detail layouts, and the selected Agents tab stays in view.
+- Agents > Budget Controls: editing the allowlist is much faster.
+- Codex: RepoOS warns about mismatched Codex installs, and the compatibility probe now runs a real shell command.
+- Checks: the UI smoke test copes better with a busy machine.
+- Shared Android emulators left orphaned can be reclaimed.
+- The landing page is readable without JavaScript.
+- Docs brought up to date.
+- This Mac Hub build is not Developer ID signed or notarized, so Open Anyway may still be needed.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.101)
+
 ## [v0.5.100] - 2026-12-10
 
 - Work page on phones: the Done list cards no longer overlap, the status bar no longer covers the + button, and the Review and Done cards follow live state without a refresh.

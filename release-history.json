@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "version": "0.5.101",
+      "tag": "v0.5.101",
+      "date": "2026-12-10",
+      "notes": "- Server stability: a slow git command no longer shuts down the RepoOS server.\n- Phones: tidier Agents, Settings, Work and task detail layouts, and the selected Agents tab stays in view.\n- Agents > Budget Controls: editing the allowlist is much faster.\n- Codex: RepoOS warns about mismatched Codex installs, and the compatibility probe now runs a real shell command.\n- Checks: the UI smoke test copes better with a busy machine.\n- Shared Android emulators left orphaned can be reclaimed.\n- The landing page is readable without JavaScript.\n- Docs brought up to date.\n- This Mac Hub build is not Developer ID signed or notarized, so Open Anyway may still be needed."
+    },
+    {
       "version": "0.5.100",
       "tag": "v0.5.100",
       "date": "2026-12-10",
