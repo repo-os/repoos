@@ -2,7 +2,7 @@
 id: "1330"
 title: "Scoped check misses tests that read component source (found by #1319)"
 type: bug
-status: active
+status: review
 priority: p1
 area: [core, cli]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/scoped-check-misses-tests-that-read-comp
 cli_override: claude code
 model_override: sonnet
 created_at: "2026-12-10T02:11:46Z"
-updated_at: "2026-12-10T03:08:36Z"
+updated_at: "2026-12-10T03:13:47Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -47,3 +47,4 @@ Look at how `--changed` computes the test set (src/commands/check.ts, scripts/ru
 - 2026-12-10T03:06:30Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-10T03:06:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped check is running again with a 30-minute limit. I'm waiting for it to finish before handing off. · stderr: (empty)
 - 2026-12-10T03:08:36Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-10T03:13:47Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
