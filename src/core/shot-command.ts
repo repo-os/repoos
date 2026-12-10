@@ -268,7 +268,10 @@ export function runShotCommand(
       status: "failed",
       reason:
         `capture command for "${target.name}" exited ${run.status ?? "without a status"}` +
-        (outputTail ? `\n${outputTail}` : ""),
+        (outputTail ? `\n${outputTail}` : "") +
+        (/could not create image from display/i.test(outputTail)
+          ? "\nNo capturable display was available. Stop retrying; run repoos runners capture-check <host>, then use labelled offscreen evidence or ask the owner for a desktop capture. See user-docs/mac-runner-evidence.md."
+          : ""),
       exitStatus: run.status,
       outputTail,
       timedOut: false,
