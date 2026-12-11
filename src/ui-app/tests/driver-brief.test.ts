@@ -94,6 +94,50 @@ describe("buildDriverBrief — board grouping", () => {
     expect(taskCause(taskInput({ id: "4", needsMerge: true, status: "review" }))).toBe(
       "Branch has drifted from main",
     );
+    // A done task's historical needs-input flag is not a live cause (#1351).
+    expect(
+      taskCause(
+        taskInput({ id: "5", status: "done", needsInput: true, needsInputReason: "dev-error" }),
+      ),
+    ).toBeNull();
+  });
+
+  it("omits stale needsInputReason from tasksByStatus entries for finished work (#1351)", () => {
+    const brief = buildDriverBrief(
+      baseInput({
+        tasks: [
+          taskInput({
+            id: "0151",
+            status: "done",
+            needsInput: true,
+            needsInputReason: "dev-error",
+          }),
+          taskInput({
+            id: "0200",
+            status: "active",
+            needsInput: true,
+            needsInputReason: "check-failed-after-retries",
+          }),
+        ],
+      }),
+    );
+    const doneEntry = brief.tasksByStatus
+      .find((g) => g.status === "done")
+      ?.tasks.find((t) => t.id === "0151");
+    expect(doneEntry?.cause).toBeNull();
+    expect(doneEntry?.needsInputReason).toBeUndefined();
+
+    const activeEntry = brief.tasksByStatus
+      .find((g) => g.status === "active")
+      ?.tasks.find((t) => t.id === "0200");
+    expect(activeEntry?.needsInputReason).toBe("check-failed-after-retries");
+
+    const serialized = JSON.parse(JSON.stringify(brief)) as typeof brief;
+    const serializedDone = serialized.tasksByStatus
+      .flatMap((g) => g.tasks)
+      .find((t) => t.id === "0151");
+    expect(serializedDone?.needsInputReason).toBeUndefined();
+    expect(JSON.stringify(serializedDone)).not.toContain("dev-error");
   });
 });
 
@@ -195,6 +239,79 @@ describe("recommendActions", () => {
     const approve = actions.find((a) => a.id === "approve:0021");
     expect(handoff?.owner).toBe("human");
     expect(approve?.owner).toBe("cto");
+  });
+
+  it("never flags a needs-input task that is already done or archived", () => {
+    const actions = recommendActions(
+      baseInput({
+        tasks: [
+          taskInput({
+            id: "0100",
+            status: "done",
+            needsInput: true,
+            needsInputReason: "dev-error",
+          }),
+          taskInput({ id: "0101", status: "active", needsInput: true, isArchived: true }),
+        ],
+      }),
+    );
+    expect(actions.some((a) => a.id.startsWith("handoff-failed:"))).toBe(false);
+  });
+
+  it("does not flag human-assigned, held, or unstarted needs-input tasks", () => {
+    const actions = recommendActions(
+      baseInput({
+        tasks: [
+          taskInput({ id: "0110", status: "active", needsInput: true, assignee: "human" }),
+          taskInput({ id: "0111", status: "active", needsInput: true, isHeld: true }),
+          taskInput({ id: "0112", status: "inbox", needsInput: true }),
+          taskInput({ id: "0113", status: "ready", needsInput: true }),
+        ],
+      }),
+    );
+    expect(actions.some((a) => a.id.startsWith("handoff-failed:"))).toBe(false);
+  });
+
+  it("still flags a needs-input task whose engineer is waiting during active or review work", () => {
+    const actions = recommendActions(
+      baseInput({
+        tasks: [
+          taskInput({
+            id: "0120",
+            status: "active",
+            needsInput: true,
+            needsInputReason: "dev-error",
+          }),
+          taskInput({
+            id: "0121",
+            status: "review",
+            needsInput: true,
+            needsInputReason: "review-failed",
+          }),
+        ],
+      }),
+    );
+    expect(actions.filter((a) => a.id.startsWith("handoff-failed:")).map((a) => a.taskId)).toEqual([
+      "0120",
+      "0121",
+    ]);
+  });
+
+  it("flags an active needs-input task once its hold has expired", () => {
+    const actions = recommendActions(
+      baseInput({
+        tasks: [
+          taskInput({
+            id: "0130",
+            status: "active",
+            needsInput: true,
+            isHeld: true,
+            holdUntil: "2000-01-01T00:00:00Z",
+          }),
+        ],
+      }),
+    );
+    expect(actions.some((a) => a.id === "handoff-failed:0130")).toBe(true);
   });
 
   it("asks a human to approve when auto-approval is off", () => {
