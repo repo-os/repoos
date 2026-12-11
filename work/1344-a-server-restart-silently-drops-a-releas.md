@@ -12,7 +12,7 @@ branch: feat/a-server-restart-silently-drops-a-releas
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T02:52:33Z"
-updated_at: "2026-12-11T04:42:15Z"
+updated_at: "2026-12-11T04:45:23Z"
 last_close_out_gate_ms: 1060908
 last_close_out_gate_at: "2026-12-11T04:41:57.342Z"
 review_passes: 1
@@ -59,3 +59,4 @@ Start at src/server/release-email.ts (deliverCutReleaseEmail, getReleaseEmailRec
 - 2026-12-11T03:44:25Z · note: review pass 1: good to go
 - 2026-12-11T04:41:57Z · close-out gate completed in 1061s
 - 2026-12-11T04:42:15Z · status done→done, release:success
+- 2026-12-11T04:45:23Z · message_dropped: 1 queued message(s) discarded — task is done
