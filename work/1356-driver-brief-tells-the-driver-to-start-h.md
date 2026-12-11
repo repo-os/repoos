@@ -34,3 +34,4 @@ See `src/core/driver-brief.ts`.
 - 2026-12-11T19:40:21Z · body
 - 2026-12-11T19:41:53Z · status active→review
 - 2026-12-11T19:41:53Z · message_queued at 2026-12-11T19:41:53.183Z
+- 2026-12-11T19:41:53Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
