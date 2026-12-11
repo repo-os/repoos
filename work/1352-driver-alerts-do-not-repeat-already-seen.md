@@ -63,3 +63,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T14:29:36Z · body
 - 2026-12-11T14:31:08Z · status active→review
 - 2026-12-11T14:31:08Z · message_queued at 2026-12-11T14:31:08.544Z
+- 2026-12-11T14:31:08Z · note: shots: skipped — Docs site skipped: no docs shot declared
