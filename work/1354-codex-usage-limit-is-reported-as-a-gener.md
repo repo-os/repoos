@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-11T11:19:21Z"
-review_passes: 1
 id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
@@ -13,6 +11,8 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
+updated_at: "2026-12-11T11:19:23Z"
+review_passes: 1
 ---
 ## Problem
 
@@ -82,4 +82,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T11:17:40Z · message_queued at 2026-12-11T11:17:40.554Z
 - 2026-12-11T11:17:44Z · note: shots: skipped — the diff (7 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-11T11:19:20Z · note: review pass 1: needs some work
-
+- 2026-12-11T11:19:23Z · message_delivered: 1 message(s)
