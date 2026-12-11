@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-carry-cto-escalation-and-r
 created_at: "2026-12-11T18:43:51Z"
-updated_at: "2026-12-11T20:55:32Z"
+updated_at: "2026-12-11T20:56:23Z"
 ---
 ## Summary
 Needs-input alerts from `repoos watch --needs-driver` show only the machine reason for `cto-escalation` and `identical-handoff-failures`. The detail exists only in the activity log (`src/server/cto.ts`, `src/server/handoff-failure-loop.ts`). Record it where the driver brief can carry it (e.g. set `needsInputDetail`) so alerts say what is wrong.
@@ -38,3 +38,4 @@ Follow-up from #1352 review. Keep it small: set the detail where the needs-input
 - 2026-12-11T20:55:31Z · status active→review
 - 2026-12-11T20:55:31Z · message_queued at 2026-12-11T20:55:31.779Z
 - 2026-12-11T20:55:32Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-11T20:56:23Z · note: review pass 1: good to go
