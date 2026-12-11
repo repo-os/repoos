@@ -53,3 +53,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T10:16:36Z · message_queued at 2026-12-11T10:16:36.455Z
 - 2026-12-11T10:16:36Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-11T10:19:45Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-11T10:19:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 130) · last assistant: Focused tests pass. Now running the scoped check. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
