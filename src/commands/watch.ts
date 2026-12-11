@@ -92,15 +92,19 @@ class DriverWatchStateError extends Error {
 export async function driverItems(api: RepoOsApi, taskId?: string): Promise<BoardWatchEvent[]> {
   const brief = (await api.requestOk("GET", "/api/driver/brief")) as unknown as DriverBrief;
   const items: BoardWatchEvent[] = [];
-  const add = (type: string, id: string, cause: string) => {
+  // `occurrence` tells a recurrence apart from the same condition still waiting,
+  // even when the cause text is identical and no watcher saw it clear.
+  const add = (type: string, id: string, cause: string, occurrence?: string | null) => {
     if (taskId && taskId !== id) return;
-    items.push({
+    const item: BoardWatchEvent = {
       type,
       taskId: id,
       cause,
       at: brief.generatedAt,
       evidence: { task: `/work?task=${id}` },
-    });
+    };
+    if (occurrence) occurrenceIds.set(item, occurrence);
+    items.push(item);
   };
   // The watchdog owns recovery of live, silent engineers. Its escalation is
   // surfaced below instead of recommending a premature restart.
@@ -115,29 +119,31 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
             ? "handoff-failed"
             : "needs-input";
       const detail = task.needsInputDetail?.replace(/\s+/g, " ").trim();
-      add(type, task.id, `${reason}${detail ? `: ${detail.slice(0, 300)}` : ""}`);
-      // A retry followed by the same failure must be a new occurrence even if
-      // no watcher observed the intervening clear state.
-      if (items.length && items[items.length - 1].taskId === task.id)
-        occurrenceIds.set(items[items.length - 1], task.needsInputOccurrence ?? "");
+      const cause = `${reason}${detail ? `: ${detail.slice(0, 300)}` : ""}`;
+      add(type, task.id, cause, task.needsInputOccurrence);
     }
   }
   for (const crash of brief.crashedEngineers ?? []) {
-    add("engineer-crashed", crash.taskId, crash.reason);
-    if (items.length && items[items.length - 1].taskId === crash.taskId)
-      occurrenceIds.set(items[items.length - 1], crash.occurrence);
+    add("engineer-crashed", crash.taskId, crash.reason, crash.occurrence);
   }
   for (const job of brief.failedCloseOuts)
-    add("close-out-failed", job.taskId, job.reason || "close-out failed");
+    add("close-out-failed", job.taskId, job.reason || "close-out failed", job.failedAt);
   const review = brief.tasksByStatus.find((g) => g.status === "review")?.tasks ?? [];
   for (const task of review) {
     if (taskId && task.id !== taskId) continue;
     const result = await api.requestOk("GET", `/api/tasks/${encodeURIComponent(task.id)}/landable`);
-    if (result.landable === true) add("landable", task.id, "review ready to land");
+    if (result.landable === true)
+      add("landable", task.id, "review ready to land", result.lockSha as string | undefined);
   }
   if (brief.runningAgents.length === 0 && brief.queuedCloseOuts.length === 0) {
+    const ready = brief.tasksByStatus.find((g) => g.status === "ready")?.tasks ?? [];
     for (const id of brief.eligibleReadyTaskIds ?? [])
-      add("start", id, "eligible work can start; nothing running");
+      add(
+        "start",
+        id,
+        "eligible work can start; nothing running",
+        ready.find((t) => t.id === id)?.at,
+      );
   }
   return items;
 }
@@ -171,10 +177,7 @@ export async function runDriverWatchLoop(
   const refresh = async () => {
     const items = await driverItems(api, opts.taskId);
     const key = (item: BoardWatchEvent) => `${item.type}:${item.taskId}`;
-    const identity = (item: BoardWatchEvent) =>
-      ["needs-input", "engineer-crashed", "handoff-failed"].includes(item.type)
-        ? (occurrenceIds.get(item) ?? "")
-        : item.cause;
+    const identity = (item: BoardWatchEvent) => occurrenceIds.get(item) ?? item.cause;
     const next = new Map(items.map((item) => [key(item), identity(item)]));
     const fresh = items.filter((item) => opts.all || seen.get(key(item)) !== identity(item));
     for (const item of fresh) onEvent(item);

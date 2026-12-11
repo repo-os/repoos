@@ -415,3 +415,59 @@ it.each(["mkdir", "write", "rename"])(
     }
   },
 );
+
+it.each(["close-out-failed", "landable", "start"])(
+  "reports %s again when it recurs with the same cause while no watcher was running",
+  async (type) => {
+    const dir = await mkdtemp(join(tmpdir(), "repoos-recur-watch-"));
+    try {
+      let occurrence = "first";
+      let streams = 0;
+      const api = {
+        requestOk: async (_method: string, path: string) => {
+          if (path.includes("landable")) return { landable: true, lockSha: occurrence };
+          const brief = fixture();
+          return {
+            ...brief,
+            failedCloseOuts:
+              type === "close-out-failed"
+                ? [{ taskId: "4", reason: "timed out", failedAt: occurrence }]
+                : [],
+            tasksByStatus:
+              type === "landable"
+                ? [{ status: "review", tasks: [{ id: "4" }] }]
+                : [{ status: "ready", tasks: [{ id: "4", at: occurrence }] }],
+            eligibleReadyTaskIds: type === "start" ? ["4"] : [],
+          };
+        },
+        fetchEventStream: async () => {
+          streams++;
+          return new Response(
+            new ReadableStream({
+              start(c) {
+                c.close();
+              },
+            }),
+          );
+        },
+      } as unknown as RepoOsApi;
+      const events: string[] = [];
+      const run = async () => {
+        streams = 0;
+        await runDriverWatchLoop(
+          api,
+          { json: true, statePath: join(dir, "state.json"), shouldContinue: () => streams < 1 },
+          (item) => events.push(item.type),
+        );
+      };
+      await run();
+      await run();
+      expect(events).toEqual([type]);
+      occurrence = "second";
+      await run();
+      expect(events).toEqual([type, type]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  },
+);
