@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T09:46:35Z"
+updated_at: "2026-12-11T09:54:25Z"
 last_close_out_gate_ms: 713144
 last_close_out_gate_at: "2026-12-11T09:46:15.467Z"
 review_passes: 3
@@ -76,3 +76,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T09:24:20Z · note: review pass 3: good to go
 - 2026-12-11T09:46:15Z · close-out gate completed in 713s
 - 2026-12-11T09:46:35Z · status done→done, release:success
+- 2026-12-11T09:54:25Z · message_dropped: 1 queued message(s) discarded — task is done
