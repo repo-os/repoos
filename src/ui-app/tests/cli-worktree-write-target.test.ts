@@ -27,6 +27,7 @@ import { join } from "node:path";
 import { rmFixture } from "./helpers";
 import { ensureWorktree } from "../../core/git";
 import { cmdMv, cmdUpdate, cmdNew, cmdRm } from "../../commands/tasks";
+import { parseTask } from "../../core/task";
 import { parseShotPlan } from "../../core/shot-plan";
 
 function git(root: string, args: string[]): string {
@@ -63,6 +64,34 @@ async function withCwd<T>(dir: string, fn: () => Promise<T> | T): Promise<T> {
 }
 
 describe("board-write commands resolve to the main checkout, not cwd (#0202)", () => {
+  it.each([
+    ["escaped newline", "Q1\\nQ2", ["Q1", "Q2"]],
+    ["real newline", "Q1\nQ2", ["Q1", "Q2"]],
+    ["JSON array", JSON.stringify(["Q1\nDetail", "Q2"]), ["Q1\nDetail", "Q2"]],
+  ])("parses %s questions in new and update", async (_label, input, expected) => {
+    const { root, taskPath, clean } = makeRepoWithTask();
+    const questions = (path: string) =>
+      parseTask({
+        content: readFileSync(path, "utf8"),
+        absPath: path,
+        root,
+        defaultStatus: "inbox",
+        defaultAssignee: "unassigned",
+      }).questions;
+    try {
+      await withCwd(root, () => cmdUpdate(["0001", "--questions", input]));
+      expect(questions(taskPath)).toEqual(expected);
+      await withCwd(root, () => cmdNew(["Question test", "--questions", input]));
+      const created = readdirSync(join(root, "work")).find((name) =>
+        name.includes("question-test"),
+      );
+      expect(created).toBeDefined();
+      expect(questions(join(root, "work", created!))).toEqual(expected);
+    } finally {
+      clean();
+    }
+  });
+
   it("reassesses needs_input after body edits just like the API update route", async () => {
     const { root, taskPath, clean } = makeRepoWithTask();
     try {

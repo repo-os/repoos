@@ -470,6 +470,35 @@ describe("agent questions needs_input (#0566)", () => {
     expect(wrapper.find(".drawer-status-summary").exists()).toBe(false);
   });
 
+  it("renders legacy separators and preserves multiline questions in both surfaces", async () => {
+    const pinia = createPinia();
+    setActivePinia(pinia);
+    const task = makeTask({
+      status: "active",
+      needsInput: true,
+      questions: ["First?\\nSecond?", "Third?\nMore detail"],
+    });
+    stubDrawerApi(task);
+    const wrapper = await mountDrawer(pinia, task);
+    const texts = (selector: string) =>
+      wrapper.findAll(selector).map((item) => item.element.textContent?.trim());
+    expect(texts(".questions-for-you-list li")).toEqual([
+      "First?",
+      "Second?",
+      "Third?\nMore detail",
+    ]);
+    await wrapper
+      .findAll("button")
+      .find((button) => button.text().includes("Answer in PM"))!
+      .trigger("click");
+    await flush();
+    expect(texts(".pm-open-questions-list li")).toEqual([
+      "First?",
+      "Second?",
+      "Third?\nMore detail",
+    ]);
+  });
+
   it("routes to PM without prefilling the compose box and sends question context", async () => {
     const pinia = createPinia();
     setActivePinia(pinia);

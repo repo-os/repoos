@@ -1073,7 +1073,7 @@ function parseQuestions(raw: string): string[] {
     // Newline-delimited questions are the convenient CLI form.
   }
   return raw
-    .split(/\r?\n/)
+    .split(/\r?\n|\\n/)
     .map((q) => q.trim())
     .filter(Boolean);
 }
