@@ -15,7 +15,6 @@ updated_at: "2026-12-11T12:29:57Z"
 handoff_signal_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ## Problem
