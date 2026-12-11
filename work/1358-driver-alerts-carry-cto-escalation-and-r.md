@@ -11,7 +11,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-carry-cto-escalation-and-r
 created_at: "2026-12-11T18:43:51Z"
-updated_at: "2026-12-11T21:12:40Z"
+updated_at: "2026-12-11T21:12:57Z"
 last_close_out_gate_ms: 963085
 last_close_out_gate_at: "2026-12-11T21:12:40.285Z"
 review_passes: 1
@@ -44,4 +44,4 @@ Follow-up from #1352 review. Keep it small: set the detail where the needs-input
 - 2026-12-11T20:55:32Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-11T20:56:23Z · note: review pass 1: good to go
 - 2026-12-11T21:12:40Z · close-out gate completed in 963s
-
+- 2026-12-11T21:12:57Z · status done→done, release:success
