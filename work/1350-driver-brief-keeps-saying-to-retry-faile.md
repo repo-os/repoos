@@ -109,3 +109,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T11:54:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: No further work is needed on your side. The earlier handoff failure was a server-side check timeout; a later finalization **passed** at 11:52 UTC (`repoos handoff-status 1350` shows `step: done`). **#1350 is already in review** with the me… · stderr: (empty)
 - 2026-12-11T11:54:59Z · status active→review
 - 2026-12-11T11:54:59Z · message_delivered: 2 message(s)
+- 2026-12-11T11:54:59Z · engineer stopped by request
