@@ -37,3 +37,4 @@ Look at the merge in `src/core/allowlist-groups.ts`.
 - 2026-12-11T04:45:20Z · status ready→active, branch
 - 2026-12-11T05:00:56Z · body
 - 2026-12-11T05:04:43Z · status active→review
+- 2026-12-11T05:04:43Z · message_queued at 2026-12-11T05:04:43.372Z
