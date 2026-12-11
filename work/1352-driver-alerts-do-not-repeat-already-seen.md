@@ -118,3 +118,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T18:13:36Z · status review→active
 - 2026-12-11T18:13:38Z · note: handoff requested (ui-review)
 - 2026-12-11T18:30:50Z · message_queued at 2026-12-11T18:30:50.181Z
+- 2026-12-11T18:30:50Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1352.md
