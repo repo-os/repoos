@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T16:42:59Z"
+updated_at: "2026-12-11T17:02:23Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 246785413adfaaf8f9103f16cc306aac1e992e57
 review_passes: 3
@@ -95,3 +95,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T16:33:35Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-11T16:33:35Z · message_delivered: 1 message(s)
 - 2026-12-11T16:42:15Z · body
+- 2026-12-11T17:02:23Z · message_queued at 2026-12-11T17:02:23.698Z
