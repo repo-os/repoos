@@ -2,7 +2,7 @@
 id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -104,4 +104,3 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T13:01:41Z · message_delivered: 1 message(s)
 - 2026-12-11T13:07:59Z · cli_override, model_override
 - 2026-12-11T13:08:00Z · engineer stopped by request
-- 2026-12-11T13:08:00Z · status active→review
