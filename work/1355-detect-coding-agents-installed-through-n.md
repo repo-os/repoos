@@ -2,7 +2,7 @@
 id: "1355"
 title: Detect coding agents installed through nvm (and other Node version managers)
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -10,6 +10,8 @@ created_by: t@t
 branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
 updated_at: "2026-12-11T16:10:16Z"
+review_rounds: 1
+routing_switches: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-11T15:52:16.033Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:33357/work) (http://127.0.0.1:33357/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:33357/work) (http://127.0.0.1:33357/work)"
 dev_error_count: 1
@@ -71,3 +73,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T16:09:07Z · message_queued at 2026-12-11T16:09:07.294Z
 - 2026-12-11T16:10:15Z · note: review pass 1: needs some work
 - 2026-12-11T16:10:16Z · message_delivered: 1 message(s)
+- 2026-12-11T16:10:16Z · status review→active
