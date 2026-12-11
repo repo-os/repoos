@@ -2,7 +2,7 @@
 id: "1344"
 title: A server restart silently drops a release email that is waiting for GitHub to publish
 type: bug
-status: active
+status: review
 priority: p2
 area: server
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/a-server-restart-silently-drops-a-releas
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T02:52:33Z"
-updated_at: "2026-12-11T03:00:28Z"
+updated_at: "2026-12-11T03:41:50Z"
 ---
 ## Problem
 v0.5.101 was released at 2026-12-10T22:44:30Z and the server was restarted about a minute later. The release email never arrived: the wait for GitHub to publish assets runs only in memory (startCutReleaseEmail / waitForPublishedRelease in src/server/release-email.ts), so the restart dropped it. The record in .repoos/release-emails.json stayed `pending`, and `repoos restart` reported no in-flight work. It was sent by hand with POST /api/release/email/send.
@@ -47,3 +47,4 @@ Start at src/server/release-email.ts (deliverCutReleaseEmail, getReleaseEmailRec
 - 2026-12-11T03:00:26Z · status inbox→ready
 - 2026-12-11T03:00:27Z · cli_override, model_override
 - 2026-12-11T03:00:28Z · status ready→active, branch
+- 2026-12-11T03:41:50Z · status active→review
