@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:37:36Z"
+updated_at: "2026-12-11T08:37:37Z"
 handoff_signal_retry_count: 2
 deferred_handoff_resume_count: 1
 ---
@@ -42,3 +42,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:36:36Z · body
 - 2026-12-11T08:37:36Z · handoff_deferred: 2 queued message(s) must be read before review
 - 2026-12-11T08:37:36Z · message_queued at 2026-12-11T08:37:36.946Z
+- 2026-12-11T08:37:37Z · ↻ resuming engineer to read queued message
