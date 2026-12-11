@@ -156,8 +156,18 @@ function scanFrontmatterLines(lines: string[], mode: "closed" | "unclosed"): Fro
       const items: unknown[] = [];
       let j = i + 1;
       while (j < lines.length && /^\s*-\s+/.test(lines[j])) {
-        items.push(coerceScalar(lines[j].replace(/^\s*-\s+/, "")));
+        const item = lines[j].replace(/^\s*-\s+/, "");
         j++;
+        if (item === "|-" && j < lines.length && /^    /.test(lines[j])) {
+          const parts: string[] = [];
+          while (j < lines.length && /^    /.test(lines[j])) {
+            parts.push(lines[j].slice(4));
+            j++;
+          }
+          items.push(parts.join("\n"));
+        } else {
+          items.push(coerceScalar(item));
+        }
       }
       if (items.length > 0) {
         data[key] = items;
@@ -271,8 +281,20 @@ export function serializeDocument(
     seen.add(key);
     const v = data[key];
     if (Array.isArray(v)) {
-      const inline = v.map((x) => serializeScalar(x)).join(", ");
-      lines.push(`${key}: [${inline}]`);
+      if (v.some((x) => typeof x === "string" && x.includes("\n"))) {
+        lines.push(`${key}:`);
+        for (const item of v) {
+          if (typeof item === "string" && item.includes("\n")) {
+            lines.push("  - |-");
+            lines.push(...item.split("\n").map((line) => `    ${line}`));
+          } else {
+            lines.push(`  - ${serializeScalar(item)}`);
+          }
+        }
+      } else {
+        const inline = v.map((x) => serializeScalar(x)).join(", ");
+        lines.push(`${key}: [${inline}]`);
+      }
     } else {
       lines.push(`${key}: ${serializeScalar(v)}`);
     }

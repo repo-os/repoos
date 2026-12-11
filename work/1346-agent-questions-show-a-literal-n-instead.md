@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 76998
-last_close_out_gate_at: "2026-12-11T07:55:42.987Z"
 id: "1346"
 title: Agent questions show a literal \n instead of line breaks
 type: bug
-status: review
+status: done
 priority: p2
 area: [core, web]
+merged_commit: a12186aecde273370067177cf6c016d419a36d1d
 assigned_to: ai
 created_by: t@t
 branch: feat/agent-questions-show-a-literal-n-instead
 created_at: "2026-12-11T07:28:47Z"
 updated_at: "2026-12-11T07:55:42Z"
+last_close_out_gate_ms: 76998
+last_close_out_gate_at: "2026-12-11T07:55:42.987Z"
 review_passes: 1
 ---
 ## Problem

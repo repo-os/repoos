@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { displayQuestions } from "../lib/display-questions";
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from "vue";
 import { randomId } from "../lib/random-id";
 import { humanTaskGuideWarning } from "../../../core/task-underspecified.js";
@@ -6288,7 +6289,7 @@ watch(
                 }}</span>
               </div>
               <ol class="questions-for-you-list">
-                <li v-for="(question, index) in ui.active.questions" :key="index">
+                <li v-for="(question, index) in displayQuestions(ui.active.questions)" :key="index">
                   {{ question }}
                 </li>
               </ol>
