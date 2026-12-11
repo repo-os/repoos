@@ -52,3 +52,16 @@ repoos watch [--json] [--task <id>] [--port N]
 
 Reconnects after server reloads and re-authenticates on HTTP 401 (#0723). Exits
 non-zero when the control plane is unreachable.
+
+
+### Driver wake-up watch
+
+`repoos watch --needs-driver` subscribes to board changes and prints actionable
+items already waiting at startup and when new ones arise: landable reviews,
+stalled or crashed engineers, tasks needing input, failed close-outs (including timeouts),
+and eligible ready work when nothing is running. It reconciles against the
+driver brief and the landability check; ordinary progress and repeated events do
+not produce output. A resolved item can be reported again if it recurs.
+Use `--once` to exit after the first batch, `--json` for one JSON object per
+line, and `--task <id>` to restrict output. Re-read live board state before
+taking action.

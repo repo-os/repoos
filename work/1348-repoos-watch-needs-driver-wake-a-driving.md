@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 713144
-last_close_out_gate_at: "2026-12-11T09:46:15.467Z"
 id: "1348"
 title: "repoos watch --needs-driver: wake a driving agent only when the board needs action"
 type: feature
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: 7b8e0bc5de588a056d7cb8ceb8796b06abc635ee
 assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
 updated_at: "2026-12-11T09:46:15Z"
+last_close_out_gate_ms: 713144
+last_close_out_gate_at: "2026-12-11T09:46:15.467Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
