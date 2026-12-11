@@ -75,3 +75,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T17:39:47Z · body
 - 2026-12-11T17:40:39Z · status active→review
 - 2026-12-11T17:40:39Z · message_queued at 2026-12-11T17:40:39.419Z
+- 2026-12-11T17:40:39Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
