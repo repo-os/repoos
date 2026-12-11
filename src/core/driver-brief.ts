@@ -184,6 +184,9 @@ export interface BriefRecommendation {
 }
 
 export interface DriverBrief {
+  /** Ready tasks passing the dispatch selector and dependency checks. */
+  eligibleReadyTaskIds?: string[];
+  crashedEngineers?: { taskId: string; reason: string }[];
   generatedAt: string;
   /** Root the brief was produced from. */
   root: string;
@@ -321,6 +324,18 @@ function activeJobTaskIds(input: DriverBriefInput): Set<string> {
   return new Set(input.closeOutJobs.map((j) => j.taskId));
 }
 
+export function unresolvedFailedCloseOuts(input: DriverBriefInput): BriefCloseOutJob[] {
+  return input.closeOutJobs.filter((job) => {
+    if (job.phase !== "failed") return false;
+    const task = input.tasks.find((t) => t.id === job.taskId);
+    if (!task || task.isArchived || task.status === "done") return false;
+    const latest = input.closeOutOutcomes
+      .filter((o) => o.taskId === job.taskId)
+      .sort((a, b) => b.at.localeCompare(a.at))[0];
+    return !(latest?.outcome === "succeeded" && (!job.failedAt || latest.at >= job.failedAt));
+  });
+}
+
 /**
  * The board's next moves: prefer what only policy/CTO can take (clears the
  * routine), then what needs a human. Kept short and deduped by id.
@@ -379,8 +394,7 @@ export function recommendActions(input: DriverBriefInput): BriefRecommendation[]
   }
 
   // Failed close-outs: retry (CTO for env failures, otherwise a human).
-  for (const job of input.closeOutJobs) {
-    if (job.phase !== "failed") continue;
+  for (const job of unresolvedFailedCloseOuts(input)) {
     push({
       id: `retry-close-out:${job.taskId}`,
       owner: "cto",
@@ -466,7 +480,7 @@ export function buildDriverBrief(input: DriverBriefInput): DriverBrief {
   const queuedCloseOuts = input.closeOutJobs.filter(
     (j) => j.phase !== "failed" && j.phase !== "done",
   );
-  const failedCloseOuts = input.closeOutJobs.filter((j) => j.phase === "failed");
+  const failedCloseOuts = unresolvedFailedCloseOuts(input);
 
   return {
     generatedAt,

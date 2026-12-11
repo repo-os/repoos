@@ -1,3 +1,8 @@
+import { selectReadyTasks } from "../core/task-selection.js";
+import { getGitWorker } from "./git-worker.js";
+import { getRepoOSDb, type SessionRecord } from "../core/db.js";
+import { lastStatusTransitionTime } from "./task-watchdog.js";
+import { isHoldActive } from "../core/task-selection.js";
 /**
  * Assemble the CTO board brief (#0731) from live server state.
  *
@@ -56,6 +61,23 @@ export interface DriverBriefDeps {
   taskChecks?: {
     getRuns(taskId: string): { running: boolean; lastProgressAt: string | null }[];
   };
+}
+
+/** Latest completed engineer turn determines whether an active episode crashed. */
+export function latestEngineerCrash(
+  sessions: Pick<SessionRecord, "sessionType" | "status" | "endedAt" | "errorReason">[],
+  activeSince: number | null,
+): string | null {
+  const latest = sessions
+    .filter((s) => (s.sessionType === "engineer" || s.sessionType === "task") && s.endedAt)
+    .sort((a, b) => b.endedAt!.localeCompare(a.endedAt!))[0];
+  if (
+    !latest ||
+    latest.status !== "errored" ||
+    (activeSince !== null && Date.parse(latest.endedAt!) < activeSince)
+  )
+    return null;
+  return latest.errorReason || "engineer crashed";
 }
 
 /** Silence stall after a live check heartbeat is taken into account. */
@@ -371,7 +393,16 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
 
   const sinceTag = await latestTag(root);
 
-  const tasks = index.getTasks().map((t) => ({
+  const allTasks = index.getTasks();
+  const blockers = await getGitWorker(root).dependencyBlockers(root, allTasks);
+  const blockedIds = new Set(
+    allTasks.filter((t) => (blockers.get(t.id)?.length ?? 0) > 0).map((t) => t.id),
+  );
+  const eligibleReadyTaskIds = selectReadyTasks(allTasks, {
+    availableSlots: 1,
+    blockedIds,
+  }).eligible;
+  const tasks = allTasks.map((t) => ({
     id: t.id,
     title: t.title,
     status: t.status,
@@ -421,7 +452,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     failedAt: job.failedAt ?? null,
   }));
 
-  const closeOutOutcomes = (deps.closeOutOutcomes?.list() ?? []).slice(0, 15).map((o) => ({
+  const closeOutOutcomes = (deps.closeOutOutcomes?.list() ?? []).map((o) => ({
     taskId: o.taskId,
     outcome: o.outcome,
     at: o.finishedAt,
@@ -437,7 +468,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
   const blockedValidations = collectBlockedValidations(remoteValidator);
   const runs = collectRuns(deps);
 
-  return buildDriverBrief({
+  const brief = buildDriverBrief({
     root,
     sinceTag,
     automationPaused: config.automation?.paused === true,
@@ -465,4 +496,24 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     },
     generatedAt: new Date().toISOString(),
   });
+  const db = getRepoOSDb(root);
+  const runningIds = new Set(runningAgents.map((agent) => agent.taskId));
+  const crashedEngineers = allTasks.flatMap((task) => {
+    if (
+      task.status !== "active" ||
+      task.isArchived ||
+      task.assignee === "human" ||
+      task.needsInput ||
+      isHoldActive(task) ||
+      runningIds.has(task.id) ||
+      runner.isPaused(task.id)
+    )
+      return [];
+    const reason = latestEngineerCrash(
+      db?.getTaskSessions(task.id) ?? [],
+      lastStatusTransitionTime(task.body, "active"),
+    );
+    return reason ? [{ taskId: task.id, reason }] : [];
+  });
+  return { ...brief, eligibleReadyTaskIds, crashedEngineers };
 }
