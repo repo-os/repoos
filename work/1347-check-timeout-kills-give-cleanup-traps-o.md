@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/check-timeout-kills-give-cleanup-traps-o
 created_at: "2026-12-11T07:46:10Z"
-updated_at: "2026-12-11T09:30:12Z"
+updated_at: "2026-12-11T09:30:35Z"
 last_close_out_gate_ms: 997228
 last_close_out_gate_at: "2026-12-11T09:30:12.316Z"
 review_passes: 1
@@ -46,4 +46,4 @@ Check each caller of `terminateProcessGroupAndWait`; interactive cancel paths ma
 - 2026-12-11T08:50:52Z · note: review pass 1: good to go
 - 2026-12-11T09:13:29Z · close-out gate completed in 1137s
 - 2026-12-11T09:30:12Z · close-out gate completed in 997s
-
+- 2026-12-11T09:30:35Z · status done→done, release:success
