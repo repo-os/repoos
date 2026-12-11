@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T13:17:52Z"
+updated_at: "2026-12-11T13:17:53Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -138,3 +138,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T13:17:09Z · body
 - 2026-12-11T13:17:52Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-11T13:17:52Z · message_queued at 2026-12-11T13:17:52.988Z
+- 2026-12-11T13:17:53Z · ↻ resuming engineer to read queued message
