@@ -1,0 +1,31 @@
+---
+id: "1356"
+title: Driver brief tells the driver to start human-only tasks
+type: bug
+status: inbox
+priority: p2
+area: core
+depends_on: ["1352"]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T13:41:07Z"
+updated_at: "2026-12-11T13:41:07Z"
+---
+## Problem
+
+`repoos driver brief` on 2026-12-11 listed "CTO Start #0794 / #0852 / #0887 / #1095 — Ready and not running" under Next actions, while the same brief shows them as "Assigned to you" and three as Held. A driving agent following it would try to start human-only work.
+
+## Acceptance criteria
+
+- Next actions never suggests starting a task that is `assigned_to: human`, held, or has unmet dependencies.
+- `repoos watch --needs-driver` follows the same rule.
+- Tests cover each case.
+
+## Notes for AI
+
+See `src/core/driver-brief.ts`.
+
+## Activity
+
+- 2026-12-11T13:41:07Z · created · t@t

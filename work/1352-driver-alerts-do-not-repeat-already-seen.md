@@ -2,7 +2,10 @@
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
-status: review
+status: active
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — repeated same-reason failures can still be suppressed, and driver notes describe alerts the watch no longer emits."
 priority: p2
 area: core
 depends_on: ["1351"]
@@ -10,7 +13,15 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T14:08:29Z"
+updated_at: "2026-12-11T15:46:33Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: e83b0bd516ff120102cb728f309de3f265d345b2
+review_passes: 3
+last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
+review_rounds: 2
+routing_switches: 1
+routing_escalations: 1
+dev_error_count: 1
 ---
 ## Problem
 
@@ -41,11 +52,41 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - Do not alert that an engineer is stuck while its process is alive with a running child command or remote check, or until the existing watchdog has had its chance to recover it.
 - A test covers a quiet engineer that is running a long command.
 
-
 ## Activity
 
 - 2026-12-11T09:57:58Z · created · t@t
 - 2026-12-11T10:05:51Z · body: False stuck alerts (added)
 - 2026-12-11T13:39:10Z · status inbox→ready
 - 2026-12-11T13:39:11Z · status ready→active, branch
+- 2026-12-11T13:49:00Z · body
+- 2026-12-11T13:53:44Z · note: adopted orphaned engineer pid 86350
+- 2026-12-11T13:58:30Z · body
+- 2026-12-11T14:06:48Z · body
 - 2026-12-11T14:08:29Z · status active→review
+- 2026-12-11T14:08:30Z · message_queued at 2026-12-11T14:08:30.339Z
+- 2026-12-11T14:08:30Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-11T14:09:53Z · note: review pass 1: needs some work
+- 2026-12-11T14:09:53Z · message_delivered: 1 message(s)
+- 2026-12-11T14:09:53Z · status review→active
+- 2026-12-11T14:29:36Z · body
+- 2026-12-11T14:31:08Z · status active→review
+- 2026-12-11T14:31:08Z · message_queued at 2026-12-11T14:31:08.544Z
+- 2026-12-11T14:31:08Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-11T14:32:37Z · note: review pass 2: needs some work
+- 2026-12-11T14:32:38Z · message_delivered: 1 message(s)
+- 2026-12-11T14:32:39Z · status review→active
+- 2026-12-11T14:43:27Z · body
+- 2026-12-11T14:48:43Z · CTO nudge: held — handoff gate is running
+- 2026-12-11T14:48:55Z · message_queued at 2026-12-11T14:48:55.657Z
+- 2026-12-11T14:48:58Z · message_delivered: 1 message(s)
+- 2026-12-11T14:59:01Z · body
+- 2026-12-11T15:00:31Z · status active→review
+- 2026-12-11T15:00:31Z · message_queued at 2026-12-11T15:00:31.514Z
+- 2026-12-11T15:00:31Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-11T15:03:08Z · note: review pass 3: needs some work
+- 2026-12-11T15:03:08Z · needs_input
+- 2026-12-11T15:03:50Z · status review→active
+- 2026-12-11T15:16:03Z · note: handoff requested (cli)
+- 2026-12-11T15:46:03Z · message_queued at 2026-12-11T15:46:03.632Z
+- 2026-12-11T15:46:03Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+- 2026-12-11T15:46:03Z · message_delivered: 2 message(s)

@@ -1,0 +1,31 @@
+---
+id: "1357"
+title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
+type: feature
+status: inbox
+priority: p2
+area: [core, docs]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T14:46:03Z"
+updated_at: "2026-12-11T14:46:03Z"
+---
+## Problem
+
+#1323 / #1324 made projects on one host share a single Android emulator, but left iOS simulators out. On 2026-12-11 the squire project on the Mac mini (10 cores, 16 GB) created a new simulator for every iOS check and deleted it afterwards. First boot starts hundreds of processes; load average passed 100 and the pressure guard held all new work. JaiNotes on the same host already reuses a persistent test simulator.
+
+## Acceptance criteria
+
+- [ ] The shared-host guide (user-docs, next to `shared-android-host.md`) says: reuse one persistent simulator per project or host, never create one per run, only one user at a time, reset app state rather than recreate the device, never touch another project's simulators.
+- [ ] It includes a reference wrapper (like `~/bin/emu`) with start/stop/status and a lock that is released if the holder dies.
+- [ ] Heavy-job accounting counts a booted shared simulator the way it counts the shared emulator, or the task records why not.
+- [ ] Agent instructions that RepoOS gives iOS projects point at the guide.
+
+## Notes for AI
+
+Squire's project-side change is its own task (squire #0028). JaiNotes notes that a reused simulator once needed `simctl erase` before a full UI test run (`repoos/docs/ios-app.md` there); cover that case.
+
+## Activity
+
+- 2026-12-11T14:46:03Z · created · t@t

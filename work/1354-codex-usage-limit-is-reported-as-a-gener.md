@@ -2,20 +2,20 @@
 id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
-status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — EVIDENCE-GAP-ONLY: no visual check or capture for the changed task and pause notices."
+status: done
 priority: p2
 area: core
+merged_commit: 2023a9731e48cdb4c816db7fa73fc55afd428d2e
 assigned_to: ai
 created_by: t@t
 branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T13:38:50Z"
-review_passes: 3
+updated_at: "2026-12-11T14:08:30Z"
+last_close_out_gate_ms: 745785
+last_close_out_gate_at: "2026-12-11T13:53:26.256Z"
+review_passes: 4
 review_rounds: 2
 ---
 ## Problem
@@ -35,6 +35,10 @@ A usage limit is named as such, the CLI + model is paused until the reset time, 
 ## Notes for AI
 
 Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-usage-limit.ts` and `src/core/agent-failure.ts`. codex-cli 0.160.0.
+
+## Visual evidence
+Driver note (2026-12-11), not a visual check: this branch changes no file under src/ui-app/src (only two tests there), so there is no new or restyled screen. The task drawer detail and the Agents page pause notice are existing components showing a different text string, which the new tests in provider-usage-limit.test.ts and engineer-crash-recovery.test.ts cover. A handoff capture cannot produce this state without a real provider quota error.
+
 
 ## Activity
 
@@ -114,3 +118,9 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T13:29:53Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-11T13:31:32Z · note: review pass 3: needs some work
 - 2026-12-11T13:38:50Z · needs_input
+- 2026-12-11T13:39:31Z · body: Visual evidence (added)
+- 2026-12-11T13:39:31Z · needs_input (review-rounds-exhausted) cleared for review again by human
+- 2026-12-11T13:40:44Z · note: review pass 4: good to go
+- 2026-12-11T13:53:26Z · close-out gate completed in 746s
+- 2026-12-11T13:53:42Z · status done→done, release:success
+- 2026-12-11T14:08:30Z · message_dropped: 2 queued message(s) discarded — task is done
