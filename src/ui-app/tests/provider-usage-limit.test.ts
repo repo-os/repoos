@@ -2,7 +2,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { detectProviderUsageLimit } from "../../core/provider-usage-limit.js";
+import {
+  detectProviderUsageLimit,
+  findProviderUsageLimitInAgentOutput,
+} from "../../core/provider-usage-limit.js";
 import { DEFAULT_CONFIG } from "../../core/config.js";
 import { RepoOSDb } from "../../core/db.js";
 import type { AgentModelAllowRow, RepoOSConfig } from "../../core/types.js";
@@ -80,6 +83,61 @@ describe("detectProviderUsageLimit", () => {
 
   it("does not classify ordinary failures", () => {
     expect(detectProviderUsageLimit("connection reset by peer")).toBeNull();
+  });
+
+  it("finds a codex usage limit before a misleading stdin stderr tail (#1354)", () => {
+    const now = Date.now;
+    const base = new Date(2026, 11, 11, 9, 0, 0, 0).getTime();
+    Date.now = () => base;
+    try {
+      const stderr = [
+        "2026-12-11T09:56:55.123Z ERROR codex: You've hit your usage limit. Try again at 6:53 PM.",
+        "2026-12-11T09:56:57.456Z ERROR codex_core::session: failed to record rollout items: thread 01a26486-7f4e-7140-a370-e28aae7523ce not found",
+        "Reading additional input from stdin...",
+      ].join("\n");
+      const hit = findProviderUsageLimitInAgentOutput(
+        stderr,
+        "Reading additional input from stdin...",
+      );
+      expect(hit).not.toBeNull();
+      expect(hit?.reason).toContain("hit your usage limit");
+      expect(hit?.retryAt).toBe(new Date(2026, 11, 11, 18, 53, 0, 0).toISOString());
+    } finally {
+      Date.now = now;
+    }
+  });
+
+  it("returns the matching quota line, not the first 500 characters of a long log", () => {
+    const prefix = "INFO ".repeat(200);
+    const blob = `${prefix}\nERROR: You've hit your usage limit. Try again at 6:53 PM.\nReading additional input from stdin...`;
+    for (const detect of [findProviderUsageLimitInAgentOutput, detectProviderUsageLimit]) {
+      const hit = detect(blob);
+      expect(hit?.reason).toContain("hit your usage limit");
+      expect(hit?.reason.startsWith("INFO")).toBe(false);
+    }
+  });
+
+  it("finds a codex usage limit in stdout JSON when stderr only shows stdin", () => {
+    const stdout = JSON.stringify({
+      type: "error",
+      message: "You've hit your usage limit. Try again at 9:07 PM.",
+    });
+    expect(
+      findProviderUsageLimitInAgentOutput("Reading additional input from stdin...", stdout),
+    ).not.toBeNull();
+  });
+
+  it("does not treat quota mentions inside a codex item.completed as provider exhaustion (#1354 r3)", () => {
+    const stdout = JSON.stringify({
+      type: "item.completed",
+      item: {
+        type: "agent_message",
+        text: "Stopping: you have hit your usage limit for today.",
+      },
+    });
+    expect(
+      findProviderUsageLimitInAgentOutput(stdout, "Reading additional input from stdin..."),
+    ).toBeNull();
   });
 
   const PAST = "2026-10-22T10:00:00.000Z";

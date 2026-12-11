@@ -38,7 +38,10 @@ import {
 import type { Logger } from "../core/logger.js";
 import { stripNulBytes } from "../core/spawn-args.js";
 import { pauseAllowlistEntry, pairPauseInfo } from "../core/budget-allowlist.js";
-import { detectProviderUsageLimit } from "../core/provider-usage-limit.js";
+import {
+  detectProviderUsageLimit,
+  findProviderUsageLimitInAgentOutput,
+} from "../core/provider-usage-limit.js";
 import { formatAgentFailure } from "../core/agent-failure.js";
 import { recordAutomaticAllowlist } from "../core/budget-runtime-state.js";
 import { notifyAttentionProviderUsageLimit } from "./attention-notify.js";
@@ -193,8 +196,9 @@ export async function recoverEngineerAfterCrash(
     // activity line, and one NUL in argv makes `spawn` throw, so strip it once
     // here and name the change in the activity entry.
     const rawReason = stripNulBytes(info.reason);
-    const reason = formatAgentFailure(rawReason, info.cli ?? pair.cli);
-    const detectedLimit = detectProviderUsageLimit(reason);
+    const detectedLimit = findProviderUsageLimitInAgentOutput(info.outputForLimit, rawReason);
+    const displayReason = detectedLimit?.reason ?? rawReason;
+    const reason = formatAgentFailure(displayReason, info.cli ?? pair.cli);
     const usageLimit = config.watchdog?.autoPauseOnUsageLimit === false ? null : detectedLimit;
     const nulNote = rawReason === info.reason ? "" : " · stripped NUL bytes from the crash detail";
 
