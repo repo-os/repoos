@@ -1,0 +1,35 @@
+---
+id: "1347"
+title: "Check timeout kills give cleanup traps only 1.5s, leaking things like iOS simulators"
+type: bug
+status: inbox
+priority: p2
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T07:46:10Z"
+updated_at: "2026-12-11T07:46:10Z"
+---
+## Problem
+
+When a check or shot command times out, RepoOS sends SIGTERM to its process group and follows with SIGKILL after a 1.5 s grace period (`terminateProcessGroupAndWait`, `src/core/process-group.ts`). A script's cleanup trap often needs longer (shutting down and deleting an iOS simulator takes many seconds on a loaded host), so it is killed half way. The simulator belongs to CoreSimulator, not the process group, so nothing else reaps it.
+
+Seen 2026-12-11 on the mini: simulators for two finished squire tasks were still booted, with load average over 200. The kill grace is the likely cause, not a proven one; the squire script also sets its trap only after the simulator has booted (squire #0023).
+
+## Desired UX
+
+A timed-out command gets a realistic chance to clean up before it is force-killed.
+
+## Acceptance criteria
+
+- Check, shot and preview command timeouts allow a longer grace (default around 30 s, ending as soon as the group exits) before SIGKILL.
+- A test proves a SIGTERM trap taking a few seconds completes, and a command ignoring SIGTERM is still killed.
+
+## Notes for AI
+
+Check each caller of `terminateProcessGroupAndWait`; interactive cancel paths may want to keep a short grace.
+
+## Activity
+
+- 2026-12-11T07:46:10Z · created · t@t
