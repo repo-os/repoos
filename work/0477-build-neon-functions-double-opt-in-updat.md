@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "0477"
 title: Build Neon Functions double-opt-in updates service
 type: feature
@@ -53,3 +54,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T14:42:43Z · status inbox→ready
 - 2026-12-11T14:42:45Z · status ready→active, branch
 - 2026-12-11T14:46:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0477 remains incomplete and active. I removed the preliminary implementation because its consent and provider-failure handling was not ready for review; the worktree is clean. The investigation confirmed that the landing page already… · stderr: Reading additional input from stdin... 2026-12-11T14:43:58.947603Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" } 2026-12-11T14:45:56.629537Z ERROR codex_core::tools::router: error=exec…
+
