@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/agent-questions-show-a-literal-n-instead
 created_at: "2026-12-11T07:28:47Z"
-updated_at: "2026-12-11T07:47:23Z"
+updated_at: "2026-12-11T07:49:00Z"
 ---
 ## Problem
 
@@ -48,7 +48,7 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 "highlight": ".pm-open-questions-list",
 "steps": [
 {
-  "click": ".questions-for-you-answer"
+"click": ".questions-for-you-answer"
 }
 ],
 "state": "drawer:questions"
@@ -69,3 +69,4 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 - 2026-12-11T07:31:30Z · body
 - 2026-12-11T07:45:24Z · body
 - 2026-12-11T07:47:23Z · CTO nudge: held — handoff gate is running
+- 2026-12-11T07:49:00Z · note: ui verification passed: 2 of 2 shots captured with clean console
