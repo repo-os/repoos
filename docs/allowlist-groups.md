@@ -18,8 +18,9 @@ leak CLIs, models or pause state into each other.
   breaks ties. The file is never committed, never pushed, and its parser only
   keeps the five allowlist fields, so a credential cannot ride along.
 - `[[budget.allowlist]]` rows in the project are overrides on top of the group:
-  models union, a pause on either side stays a pause, per-model pauses merge
-  with the project's entry winning for the same model. Project-only rows append.
+  models union, and the longest active pause on either side wins, both for
+  whole CLIs and individual models. An indefinite pause takes precedence; an
+  expired pause does not override an active one. Project-only rows append.
 - Budget Controls shows the group name, a `group` / `project` badge per row, a
   drift warning when the effective list differs from the group, and
   **Re-sync from group** (drops project rows for CLIs the group defines; keeps

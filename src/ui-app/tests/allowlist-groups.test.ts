@@ -119,6 +119,79 @@ describe("merge group + project allowlists (#1132)", () => {
     expect(mergeAllowlistRows(group, project)).toEqual(expected);
   });
 
+  it.each([
+    {
+      name: "expired project",
+      group: "2999-01-01T00:00:00Z",
+      project: "2000-01-01T00:00:00Z",
+      winner: "group",
+    },
+    {
+      name: "expired group",
+      group: "2000-01-01T00:00:00Z",
+      project: "2999-01-01T00:00:00Z",
+      winner: "project",
+    },
+    {
+      name: "later group deadline",
+      group: "2999-02-01T00:00:00Z",
+      project: "2999-01-01T00:00:00Z",
+      winner: "group",
+    },
+    {
+      name: "later project deadline",
+      group: "2999-01-01T00:00:00Z",
+      project: "2999-02-01T00:00:00Z",
+      winner: "project",
+    },
+    {
+      name: "indefinite group",
+      group: undefined,
+      project: "2999-01-01T00:00:00Z",
+      winner: "group",
+    },
+    {
+      name: "indefinite project",
+      group: "2999-01-01T00:00:00Z",
+      project: undefined,
+      winner: "project",
+    },
+    {
+      name: "both expired",
+      group: "2000-01-01T00:00:00Z",
+      project: "2001-01-01T00:00:00Z",
+      winner: undefined,
+    },
+    {
+      name: "invalid deadline fails closed",
+      group: "invalid",
+      project: "2999-01-01T00:00:00Z",
+      winner: "group",
+    },
+  ])("selects the active pause for $name", ({ group, project, winner }) => {
+    const row = (until: string | undefined, reason: string): AgentModelAllowRow => ({
+      cli: "codex",
+      models: ["gpt-6"],
+      paused: true,
+      pausedUntil: until,
+      pausedReason: reason,
+      pausedModels: [{ model: "gpt-6", pausedUntil: until, pausedReason: reason }],
+    });
+    const deadline = winner === "group" ? group : project;
+    const expected: AgentModelAllowRow = { cli: "codex", models: ["gpt-6"] };
+    if (winner) {
+      expected.paused = true;
+      if (deadline) expected.pausedUntil = deadline;
+      expected.pausedReason = winner;
+      expected.pausedModels = [
+        { model: "gpt-6", ...(deadline ? { pausedUntil: deadline } : {}), pausedReason: winner },
+      ];
+    }
+    expect(mergeAllowlistRows([row(group, "group")], [row(project, "project")])).toEqual([
+      expected,
+    ]);
+  });
+
   it("reports where each entry came from", () => {
     const sources = allowlistSources(GROUP, [
       { cli: "codex", models: ["gpt-6"] },
