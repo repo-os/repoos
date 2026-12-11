@@ -3,9 +3,6 @@ id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — EVIDENCE-GAP-ONLY: no visual check or capture for the changed task and pause notices."
 priority: p2
 area: core
 assigned_to: ai
@@ -119,3 +116,4 @@ Driver note (2026-12-11), not a visual check: this branch changes no file under 
 - 2026-12-11T13:31:32Z · note: review pass 3: needs some work
 - 2026-12-11T13:38:50Z · needs_input
 - 2026-12-11T13:39:31Z · body: Visual evidence (added)
+- 2026-12-11T13:39:31Z · needs_input (review-rounds-exhausted) cleared for review again by human
