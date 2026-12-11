@@ -246,6 +246,8 @@ export interface DriverBriefInput {
     needsInput: boolean;
     needsInputReason?: string;
     needsInputDetail?: string;
+    /** Blocking questions; used as the alert detail when no detail is set. */
+    questions?: string[];
     needsInputOccurrence?: string;
     needsMerge: boolean;
     assignee: string;
@@ -338,7 +340,9 @@ function groupTasks(input: DriverBriefInput): BriefStatusGroup[] {
         needsInputReason: actionableNeedsInput(t)
           ? (t.needsInputReason ?? "needs-input")
           : undefined,
-        needsInputDetail: actionableNeedsInput(t) ? t.needsInputDetail : undefined,
+        needsInputDetail: actionableNeedsInput(t)
+          ? t.needsInputDetail || t.questions?.filter(Boolean).join(" / ") || undefined
+          : undefined,
         needsInputOccurrence: actionableNeedsInput(t) ? t.needsInputOccurrence : undefined,
         at: t.updatedAt,
       })),

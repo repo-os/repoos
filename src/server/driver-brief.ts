@@ -415,6 +415,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     needsInput: t.needsInput,
     needsInputReason: t.needsInputReason,
     needsInputDetail: t.needsInputDetail,
+    questions: t.questions,
     needsInputOccurrence: [
       ...(db?.getTaskSessions(t.id) ?? [])
         .filter((s) => s.sessionType === "engineer" || s.sessionType === "task")

@@ -768,3 +768,17 @@ describe("driver wake-up state", () => {
     expect(latestEngineerCrash([{ ...failed, sessionType: "reviewer" }], null)).toBeNull();
   });
 });
+
+describe("buildDriverBrief — needs-input questions", () => {
+  it("uses blocking questions as the detail when no detail is set", () => {
+    const brief = buildDriverBrief(
+      baseInput({
+        tasks: [
+          taskInput({ id: "7", needsInput: true, questions: ["Which API?", "Keep old flag?"] }),
+        ],
+      }),
+    );
+    const t = brief.tasksByStatus.flatMap((g) => g.tasks).find((x) => x.id === "7");
+    expect(t?.needsInputDetail).toBe("Which API? / Keep old flag?");
+  });
+});
