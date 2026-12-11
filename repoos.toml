@@ -138,10 +138,6 @@ maxConcurrent = 3
 host = "bee"
 user = "nick"
 maxConcurrent = 4
-[[remoteValidation.tailscaleHosts]]
-host = "mini"
-user = "peckjachowski"
-maxConcurrent = 2
 [board.columns]
 
   draft = "Draft"
