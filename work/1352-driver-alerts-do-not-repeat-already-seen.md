@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T15:46:07Z"
+updated_at: "2026-12-11T15:46:33Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: e83b0bd516ff120102cb728f309de3f265d345b2
 review_passes: 3
