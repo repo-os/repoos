@@ -12,7 +12,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T13:53:42Z"
+updated_at: "2026-12-11T14:08:30Z"
 last_close_out_gate_ms: 745785
 last_close_out_gate_at: "2026-12-11T13:53:26.256Z"
 review_passes: 4
@@ -123,3 +123,4 @@ Driver note (2026-12-11), not a visual check: this branch changes no file under 
 - 2026-12-11T13:40:44Z · note: review pass 4: good to go
 - 2026-12-11T13:53:26Z · close-out gate completed in 746s
 - 2026-12-11T13:53:42Z · status done→done, release:success
+- 2026-12-11T14:08:30Z · message_dropped: 2 queued message(s) discarded — task is done
