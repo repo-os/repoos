@@ -2,14 +2,14 @@
 id: "1349"
 title: "repoos done reports \"Timed out\" while the close-out is still running and later succeeds"
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: core
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T08:10:10Z"
-updated_at: "2026-12-11T08:10:10Z"
+updated_at: "2026-12-11T08:10:26Z"
 ---
 ## Problem
 
@@ -33,3 +33,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 ## Activity
 
 - 2026-12-11T08:10:10Z · created · t@t
+- 2026-12-11T08:10:26Z · status inbox→ready
