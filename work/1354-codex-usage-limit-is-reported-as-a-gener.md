@@ -11,7 +11,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T12:32:39Z"
+updated_at: "2026-12-11T12:32:40Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -92,3 +92,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T12:26:41Z · CTO nudge: held — machine under pressure (CPU idle is 0% (below 5%) — holding new work until the machine has idle CPU)
 - 2026-12-11T12:31:58Z · body
 - 2026-12-11T12:32:39Z · status active→review
+- 2026-12-11T12:32:40Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
