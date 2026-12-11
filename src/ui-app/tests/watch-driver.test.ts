@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -10,7 +10,7 @@ function fixture() {
   return {
     generatedAt: "2026-01-01T00:00:00Z",
     recommendations: [] as { id: string; title: string; taskId: string }[],
-    crashedEngineers: [] as { taskId: string; reason: string }[],
+    crashedEngineers: [] as { taskId: string; reason: string; occurrence: string }[],
     failedCloseOuts: [] as { taskId: string; reason: string }[],
     tasksByStatus: [] as { status: string; tasks: { id: string }[] }[],
     runningAgents: [] as object[],
@@ -75,7 +75,7 @@ describe("driver watch snapshots", () => {
       { id: "handoff-failed:2", title: "needs input", taskId: "2" },
       { id: "approve:3", title: "review", taskId: "3" },
     ];
-    brief.crashedEngineers = [{ taskId: "6", reason: "crashed" }];
+    brief.crashedEngineers = [{ taskId: "6", reason: "crashed", occurrence: "session-1" }];
     brief.failedCloseOuts = [{ taskId: "4", reason: "timed out" }];
     brief.tasksByStatus = [{ status: "review", tasks: [{ id: "3" }] }];
     brief.eligibleReadyTaskIds = ["5"];
@@ -333,3 +333,85 @@ it("does not alert on a quiet live engineer running a long command", async () =>
   brief.runningAgents = [{ taskId: "1", stalled: true }];
   expect(await driverItems(apiFor(brief))).toEqual([]);
 });
+
+it("reports a new standalone crash after retry even when the task update time is unchanged", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "repoos-crash-watch-"));
+  try {
+    const brief = fixture();
+    brief.tasksByStatus = [{ status: "active", tasks: [{ id: "10" }] }];
+    brief.crashedEngineers = [{ taskId: "10", reason: "CLI crashed", occurrence: "session-1" }];
+    let streams = 0;
+    const api = {
+      ...apiFor(brief),
+      fetchEventStream: async () => {
+        streams++;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.close();
+            },
+          }),
+        );
+      },
+    } as unknown as RepoOsApi;
+    const events: string[] = [];
+    const run = async () => {
+      streams = 0;
+      await runDriverWatchLoop(
+        api,
+        { json: true, statePath: join(dir, "state.json"), shouldContinue: () => streams < 1 },
+        (item) => events.push(item.cause),
+      );
+    };
+    await run();
+    await run();
+    expect(events).toEqual(["CLI crashed"]);
+    brief.crashedEngineers[0].occurrence = "session-2";
+    await run();
+    expect(events).toEqual(["CLI crashed", "CLI crashed"]);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+it.each(["mkdir", "write", "rename"])(
+  "surfaces a %s persistence failure without reconnecting or repeating",
+  async (failure) => {
+    const dir = await mkdtemp(join(tmpdir(), "repoos-watch-error-"));
+    try {
+      const brief = fixture();
+      brief.eligibleReadyTaskIds = ["5"];
+      const statePath =
+        failure === "mkdir" ? join(dir, "file", "state.json") : join(dir, "state.json");
+      let streams = 0;
+      const api = {
+        ...apiFor(brief),
+        fetchEventStream: async () => {
+          streams++;
+          if (failure === "mkdir") await writeFile(join(dir, "file"), "block");
+          if (failure === "write") await mkdir(`${statePath}.${process.pid}.tmp`);
+          if (failure === "rename") await mkdir(statePath);
+          return new Response(
+            new ReadableStream({
+              start(c) {
+                c.close();
+              },
+            }),
+          );
+        },
+      } as unknown as RepoOsApi;
+      const events: string[] = [];
+      await expect(
+        runDriverWatchLoop(
+          api,
+          { json: true, once: true, statePath, reconnectMs: 0, shouldContinue: () => streams < 3 },
+          (item) => events.push(item.type),
+        ),
+      ).rejects.toThrow("Could not save driver watch state");
+      expect(events).toEqual(["start"]);
+      expect(streams).toBe(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  },
+);

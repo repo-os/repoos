@@ -79,6 +79,15 @@ export async function runBoardWatchLoop(
 
 const occurrenceIds = new WeakMap<BoardWatchEvent, string>();
 
+class DriverWatchStateError extends Error {
+  constructor(path: string, cause: unknown) {
+    super(
+      `Could not save driver watch state at ${path}: ${cause instanceof Error ? cause.message : String(cause)}`,
+      { cause },
+    );
+  }
+}
+
 /** Snapshot items are keyed by condition so a resolved condition can wake again. */
 export async function driverItems(api: RepoOsApi, taskId?: string): Promise<BoardWatchEvent[]> {
   const brief = (await api.requestOk("GET", "/api/driver/brief")) as unknown as DriverBrief;
@@ -115,11 +124,8 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
   }
   for (const crash of brief.crashedEngineers ?? []) {
     add("engineer-crashed", crash.taskId, crash.reason);
-    const task = brief.tasksByStatus
-      .flatMap((group) => group.tasks)
-      .find((t) => t.id === crash.taskId);
     if (items.length && items[items.length - 1].taskId === crash.taskId)
-      occurrenceIds.set(items[items.length - 1], task?.at ?? "");
+      occurrenceIds.set(items[items.length - 1], crash.occurrence);
   }
   for (const job of brief.failedCloseOuts)
     add("close-out-failed", job.taskId, job.reason || "close-out failed");
@@ -173,10 +179,14 @@ export async function runDriverWatchLoop(
     const fresh = items.filter((item) => opts.all || seen.get(key(item)) !== identity(item));
     for (const item of fresh) onEvent(item);
     if (opts.statePath) {
-      await mkdir(dirname(opts.statePath), { recursive: true });
-      const temp = `${opts.statePath}.${process.pid}.tmp`;
-      await writeFile(temp, JSON.stringify(Object.fromEntries(next)));
-      await rename(temp, opts.statePath);
+      try {
+        await mkdir(dirname(opts.statePath), { recursive: true });
+        const temp = `${opts.statePath}.${process.pid}.tmp`;
+        await writeFile(temp, JSON.stringify(Object.fromEntries(next)));
+        await rename(temp, opts.statePath);
+      } catch (err) {
+        throw new DriverWatchStateError(opts.statePath, err);
+      }
     }
     seen = next;
     opts.all = false;
@@ -219,6 +229,7 @@ export async function runDriverWatchLoop(
     } catch (err) {
       // A failed snapshot is not a clear snapshot: keep the dedupe state and
       // reconnect so events arriving during the outage are reconciled.
+      if (err instanceof DriverWatchStateError) throw err;
       if (!opts.shouldContinue()) return;
       if (err instanceof RepoOsApiError && err.status === 401) {
         if (!(await api.reauthenticate())) throw err;

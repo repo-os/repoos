@@ -65,9 +65,12 @@ export interface DriverBriefDeps {
 
 /** Latest completed engineer turn determines whether an active episode crashed. */
 export function latestEngineerCrash(
-  sessions: Pick<SessionRecord, "sessionType" | "status" | "endedAt" | "errorReason">[],
+  sessions: Pick<
+    SessionRecord,
+    "sessionType" | "status" | "endedAt" | "errorReason" | "sessionId"
+  >[],
   activeSince: number | null,
-): string | null {
+): { reason: string; occurrence: string } | null {
   const latest = sessions
     .filter((s) => (s.sessionType === "engineer" || s.sessionType === "task") && s.endedAt)
     .sort((a, b) => b.endedAt!.localeCompare(a.endedAt!))[0];
@@ -77,7 +80,7 @@ export function latestEngineerCrash(
     (activeSince !== null && Date.parse(latest.endedAt!) < activeSince)
   )
     return null;
-  return latest.errorReason || "engineer crashed";
+  return { reason: latest.errorReason || "engineer crashed", occurrence: latest.sessionId };
 }
 
 /** Silence stall after a live check heartbeat is taken into account. */
@@ -521,11 +524,11 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
       runner.isPaused(task.id)
     )
       return [];
-    const reason = latestEngineerCrash(
+    const crash = latestEngineerCrash(
       db?.getTaskSessions(task.id) ?? [],
       lastStatusTransitionTime(task.body, "active"),
     );
-    return reason ? [{ taskId: task.id, reason }] : [];
+    return crash ? [{ taskId: task.id, ...crash }] : [];
   });
   return { ...brief, eligibleReadyTaskIds, crashedEngineers };
 }
