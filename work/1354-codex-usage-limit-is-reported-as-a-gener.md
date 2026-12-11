@@ -1,0 +1,34 @@
+---
+id: "1354"
+title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
+type: bug
+status: inbox
+priority: p2
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T09:58:06Z"
+updated_at: "2026-12-11T09:58:06Z"
+---
+## Problem
+
+On 2026-12-11 around 09:57Z Codex hit its usage limit. Engineers on #1350 and #1351 failed with needs-input `dev-error`, detail `Reading additional input from stdin...` (#1351) or `failed to record rollout items: thread ... not found` (#1350). Crash recovery kept resuming the same model, and nothing paused it. Running `codex exec` by hand showed the real error: `ERROR: You've hit your usage limit ... try again at 6:53 PM.`
+
+## Desired UX
+
+A usage limit is named as such, the CLI + model is paused until the reset time, and work is not retried on it.
+
+## Acceptance criteria
+
+- When a Codex run fails because of a usage limit, it is classified as a usage limit even if the visible message is the stdin line or the rollout error. Check both stdout JSON events and stderr.
+- The existing usage-limit pause applies, using the reset time when Codex gives one.
+- Tests use captured, sanitised output.
+
+## Notes for AI
+
+Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-usage-limit.ts` and `src/core/agent-failure.ts`. codex-cli 0.160.0.
+
+## Activity
+
+- 2026-12-11T09:58:06Z · created · t@t
