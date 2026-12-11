@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
@@ -12,7 +10,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T14:48:58Z"
+updated_at: "2026-12-11T14:59:01Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -74,4 +74,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T14:48:43Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T14:48:55Z · message_queued at 2026-12-11T14:48:55.657Z
 - 2026-12-11T14:48:58Z · message_delivered: 1 message(s)
-
+- 2026-12-11T14:59:01Z · body
