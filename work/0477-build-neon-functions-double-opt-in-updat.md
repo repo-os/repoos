@@ -1,10 +1,8 @@
 ---
-last_close_out_gate_ms: 682719
-last_close_out_gate_at: "2026-12-11T17:53:50.534Z"
 id: "0477"
 title: Build Neon Functions double-opt-in updates service
 type: feature
-status: review
+status: done
 human_step_decision: human
 human_step_decision_key: ff3c7440
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -12,11 +10,14 @@ human_step_override_key: ff3c7440
 priority: p2
 area: infra
 story: Email subscriber list
+merged_commit: 62b9b304afd0ab3e3179816a104ff60450e31cb5
 assigned_to: ai
 created_by: ""
 branch: feat/build-neon-functions-double-opt-in-updat
 created_at: "2026-09-21T12:07:13Z"
 updated_at: "2026-12-11T17:53:50Z"
+last_close_out_gate_ms: 682719
+last_close_out_gate_at: "2026-12-11T17:53:50.534Z"
 review_passes: 2
 review_rounds: 1
 routing_switches: 1

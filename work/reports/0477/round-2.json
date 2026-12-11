@@ -1,0 +1,12 @@
+{
+  "taskId": "0477",
+  "round": 2,
+  "at": "2026-12-11T17:40:38.961Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/build-neon-functions-double-opt-in-updat",
+  "baseSha": "78528e191031634c0b13e94095ccd5793f537cab",
+  "sourceSha": "aa672e6cbb7a52b24d936a9cbd63f8532cd9be66",
+  "wordCount": 241,
+  "markdown": "## TL;DR\n\nFixed the review finding that an already-active subscriber received a pending response even though no confirmation email was sent. The endpoint now returns the duplicate-active response understood by the landing page.\n\n## Work and rationale\n\nThe subscription transaction now returns its actual outcome. An active address receives HTTP 409 with `ok: false` and `status: already_active`, allowing the existing landing page to show that it is already subscribed. A pending address still receives a new confirmation email and the existing successful pending response. The status is determined while the subscriber row is locked, preserving the existing concurrency behavior. The response continues to carry the configured CORS headers.\n\n## Approaches tried\n\nThe existing landing page already supports the duplicate-active response, so the service contract was corrected without changing the static page. A table-driven integration test covers both repeated pending and active requests, including response body, status, CORS and whether another confirmation email is sent.\n\n## Challenges and blockers\n\nReturning a distinct duplicate-active response reveals that an address is active; this matches the established landing contract and review finding. The existing global and per-address throttles remain in place. Production account provisioning and live verification remain in human launch task #0479.\n\n## Key learnings\n\nA generic pending response was not neutral in the actual caller: the landing page interprets it as an instruction to check for a newly sent email. Response semantics need to be checked against the user-visible behavior of the caller, not only the server operation.\n\n## Generated change summary\n\nBase tree: `78528e191031634c0b13e94095ccd5793f537cab`\nSource tree: `9d270288db927760c00edd0a3d52e143c81b8726`\n\n- M updates-service/functions/service.test.ts: +28 / −0\n- M updates-service/functions/service.ts: +6 / −3"
+}
