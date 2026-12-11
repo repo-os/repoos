@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-tells-the-driver-to-start-h
 created_at: "2026-12-11T13:41:07Z"
-updated_at: "2026-12-11T19:19:42Z"
+updated_at: "2026-12-11T19:40:21Z"
 ---
 ## Problem
 
@@ -31,3 +31,4 @@ See `src/core/driver-brief.ts`.
 - 2026-12-11T13:41:07Z · created · t@t
 - 2026-12-11T19:19:39Z · status inbox→ready
 - 2026-12-11T19:19:42Z · status ready→active, branch
+- 2026-12-11T19:40:21Z · body
