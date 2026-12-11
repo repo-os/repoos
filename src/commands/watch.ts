@@ -1,6 +1,8 @@
 /**
  * `repoos watch` — stream board events over SSE (#0728).
  */
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { c } from "../cli/colors.js";
 import { cancelReaderOnAbort, consumeSseResponse, parseSseChunk } from "../cli/sse-client.js";
 import { RepoOsApi, RepoOsApiError } from "../cli/repoos-api.js";
@@ -18,6 +20,8 @@ export interface WatchOptions {
   port?: number;
   needsDriver?: boolean;
   once?: boolean;
+  all?: boolean;
+  statePath?: string;
 }
 
 function sleep(ms: number): Promise<void> {
@@ -73,42 +77,79 @@ export async function runBoardWatchLoop(
   }
 }
 
+const occurrenceIds = new WeakMap<BoardWatchEvent, string>();
+
+class DriverWatchStateError extends Error {
+  constructor(path: string, cause: unknown) {
+    super(
+      `Could not save driver watch state at ${path}: ${cause instanceof Error ? cause.message : String(cause)}`,
+      { cause },
+    );
+  }
+}
+
 /** Snapshot items are keyed by condition so a resolved condition can wake again. */
 export async function driverItems(api: RepoOsApi, taskId?: string): Promise<BoardWatchEvent[]> {
   const brief = (await api.requestOk("GET", "/api/driver/brief")) as unknown as DriverBrief;
   const items: BoardWatchEvent[] = [];
-  const add = (type: string, id: string, cause: string) => {
+  // `occurrence` tells a recurrence apart from the same condition still waiting,
+  // even when the cause text is identical and no watcher saw it clear.
+  const add = (type: string, id: string, cause: string, occurrence?: string | null) => {
     if (taskId && taskId !== id) return;
-    items.push({
+    const item: BoardWatchEvent = {
       type,
       taskId: id,
       cause,
       at: brief.generatedAt,
       evidence: { task: `/work?task=${id}` },
-    });
+    };
+    if (occurrence) occurrenceIds.set(item, occurrence);
+    items.push(item);
   };
-  for (const recommendation of brief.recommendations) {
-    if (!recommendation.taskId) continue;
-    if (
-      recommendation.id.startsWith("restart-stalled:") ||
-      recommendation.id.startsWith("handoff-failed:")
-    ) {
-      add(recommendation.id.split(":")[0], recommendation.taskId, recommendation.title);
+  // The watchdog owns recovery of live, silent engineers. Its escalation is
+  // surfaced below instead of recommending a premature restart.
+  for (const group of brief.tasksByStatus) {
+    for (const task of group.tasks) {
+      if (!task.needsInputReason) continue;
+      const reason = task.needsInputReason;
+      const type =
+        reason === "dev-error"
+          ? "engineer-crashed"
+          : reason.includes("handoff")
+            ? "handoff-failed"
+            : "needs-input";
+      const detail = task.needsInputDetail?.replace(/\s+/g, " ").trim();
+      const cause = `${reason}${detail ? `: ${detail.slice(0, 300)}` : ""}`;
+      add(type, task.id, cause, task.needsInputOccurrence);
     }
   }
-  for (const crash of brief.crashedEngineers ?? [])
-    add("engineer-crashed", crash.taskId, crash.reason);
+  for (const crash of brief.crashedEngineers ?? []) {
+    add("engineer-crashed", crash.taskId, crash.reason, crash.occurrence);
+  }
   for (const job of brief.failedCloseOuts)
-    add("close-out-failed", job.taskId, job.reason || "close-out failed");
+    add("close-out-failed", job.taskId, job.reason || "close-out failed", job.failedAt);
   const review = brief.tasksByStatus.find((g) => g.status === "review")?.tasks ?? [];
   for (const task of review) {
     if (taskId && task.id !== taskId) continue;
     const result = await api.requestOk("GET", `/api/tasks/${encodeURIComponent(task.id)}/landable`);
-    if (result.landable === true) add("landable", task.id, "review ready to land");
+    if (result.landable === true)
+      add(
+        "landable",
+        task.id,
+        "review ready to land",
+        // Same commit can become landable again after leaving review; updatedAt tells those apart.
+        `${(result.lockSha as string | undefined) ?? ""}@${task.at ?? ""}`,
+      );
   }
   if (brief.runningAgents.length === 0 && brief.queuedCloseOuts.length === 0) {
+    const ready = brief.tasksByStatus.find((g) => g.status === "ready")?.tasks ?? [];
     for (const id of brief.eligibleReadyTaskIds ?? [])
-      add("start", id, "eligible work can start; nothing running");
+      add(
+        "start",
+        id,
+        "eligible work can start; nothing running",
+        ready.find((t) => t.id === id)?.at,
+      );
   }
   return items;
 }
@@ -123,14 +164,41 @@ export async function runDriverWatchLoop(
   },
   onEvent: (ev: BoardWatchEvent) => void,
 ): Promise<void> {
-  let seen = new Set<string>();
+  let seen = new Map<string, string>();
+  if (opts.statePath) {
+    try {
+      const saved = JSON.parse(await readFile(opts.statePath, "utf8"));
+      if (saved && typeof saved === "object" && !Array.isArray(saved))
+        seen = new Map(
+          Object.entries(saved).filter(
+            (entry): entry is [string, string] => typeof entry[1] === "string",
+          ),
+        );
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT" && !(err instanceof SyntaxError))
+        throw err;
+    }
+  }
   let finished = false;
   const refresh = async () => {
     const items = await driverItems(api, opts.taskId);
-    const next = new Set(items.map((item) => `${item.type}:${item.taskId}`));
-    const fresh = items.filter((item) => !seen.has(`${item.type}:${item.taskId}`));
-    seen = next;
+    const key = (item: BoardWatchEvent) => `${item.type}:${item.taskId}`;
+    const identity = (item: BoardWatchEvent) => occurrenceIds.get(item) ?? item.cause;
+    const next = new Map(items.map((item) => [key(item), identity(item)]));
+    const fresh = items.filter((item) => opts.all || seen.get(key(item)) !== identity(item));
     for (const item of fresh) onEvent(item);
+    if (opts.statePath) {
+      try {
+        await mkdir(dirname(opts.statePath), { recursive: true });
+        const temp = `${opts.statePath}.${process.pid}.tmp`;
+        await writeFile(temp, JSON.stringify(Object.fromEntries(next)));
+        await rename(temp, opts.statePath);
+      } catch (err) {
+        throw new DriverWatchStateError(opts.statePath, err);
+      }
+    }
+    seen = next;
+    opts.all = false;
     if (opts.once && fresh.length) finished = true;
   };
   while (opts.shouldContinue() && !finished) {
@@ -170,6 +238,7 @@ export async function runDriverWatchLoop(
     } catch (err) {
       // A failed snapshot is not a clear snapshot: keep the dedupe state and
       // reconnect so events arriving during the outage are reconciled.
+      if (err instanceof DriverWatchStateError) throw err;
       if (!opts.shouldContinue()) return;
       if (err instanceof RepoOsApiError && err.status === 401) {
         if (!(await api.reauthenticate())) throw err;
@@ -192,6 +261,7 @@ export async function cmdWatch(args: string[]): Promise<number> {
     if (a === "--json") opts.json = true;
     else if (a === "--needs-driver") opts.needsDriver = true;
     else if (a === "--once") opts.once = true;
+    else if (a === "--all") opts.all = true;
     else if (a === "--task") opts.taskId = args[++i]?.trim();
     else if (a === "--port") {
       const p = Number(args[++i]);
@@ -202,7 +272,7 @@ export async function cmdWatch(args: string[]): Promise<number> {
       opts.port = p;
     } else if (a === "--help" || a === "-h") {
       console.log(
-        "Usage: repoos watch [--needs-driver] [--once] [--json] [--task <id>] [--port N]",
+        "Usage: repoos watch [--needs-driver] [--once] [--all] [--json] [--task <id>] [--port N]",
       );
       return 0;
     } else rest.push(a);
@@ -213,14 +283,6 @@ export async function cmdWatch(args: string[]): Promise<number> {
   }
 
   const api = new RepoOsApi({ port: opts.port });
-  if (!(await api.health())) {
-    console.error(
-      c.red("  ✗ ") +
-        `Can't reach the RepoOS server at ${api.base}. Start it with \`repoos serve\`.`,
-    );
-    return 1;
-  }
-
   let running = true;
   const controller = new AbortController();
   const onSig = (): void => {
@@ -231,6 +293,23 @@ export async function cmdWatch(args: string[]): Promise<number> {
   process.on("SIGTERM", onSig);
 
   try {
+    if (!(await api.health())) {
+      console.error(
+        c.red("  ✗ ") +
+          `Can't reach the RepoOS server at ${api.base}. Start it with \`repoos serve\`.`,
+      );
+      return 1;
+    }
+
+    if (opts.needsDriver) {
+      const brief = (await api.requestOk("GET", "/api/driver/brief")) as unknown as DriverBrief;
+      opts.statePath = join(
+        brief.root,
+        ".repoos",
+        `driver-watch${opts.taskId ? `-${encodeURIComponent(opts.taskId)}` : ""}.json`,
+      );
+    }
+
     const loop = opts.needsDriver ? runDriverWatchLoop : runBoardWatchLoop;
     await loop(api, { ...opts, shouldContinue: () => running, signal: controller.signal }, (ev) => {
       if (opts.json) console.log(JSON.stringify(ev));

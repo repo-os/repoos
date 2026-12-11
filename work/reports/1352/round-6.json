@@ -1,0 +1,12 @@
+{
+  "taskId": "1352",
+  "round": 6,
+  "at": "2026-12-11T18:39:26.774Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/driver-alerts-do-not-repeat-already-seen",
+  "baseSha": "78518a3fcd5987796b9d601563f228b1629c6d5c",
+  "sourceSha": "2ea52bdb73ae51e4b2609c199a790744894914f9",
+  "wordCount": 239,
+  "markdown": "## TL;DR\n\nDriver watch remembers reported conditions across runs, describes needs-input alerts, and avoids premature stuck-engineer alerts.\n\n## Work and rationale\n\nThe watch command persists condition identities under `.repoos/` so restarted `--once` watchers wait for new occurrences. Cleared conditions are removed from the stored snapshot, and lifecycle timestamps distinguish retries and renewed review readiness between runs. `--all` prints the current snapshot. Needs-input alerts include the reason and short detail, with types for engineer crashes, handoff failures, and other input requests. Live quiet engineers are left to the watchdog rather than being flagged solely for lack of output. CLI and board-events documentation describe the behavior.\n\n## Approaches tried\n\nCondition keys are paired with occurrence identities from session and task data. Review feedback led to identifying standalone crashes by session and distinguishing a task returning to review on the same commit. Atomic state replacement failures propagate to the caller, and startup API failures use the command's error path. Tests cover restart, recurrence, retries, details, quiet engineers, and error handling.\n\n## Challenges and blockers\n\nAn earlier smoke timeout did not recur during subsequent checks. A server-side finalization deadline also occurred without a diagnostic identifying its cause. Later handoffs reported a missing draft; successful report finalization consumes the draft, so it has been restored for this request.\n\n## Key learnings\n\nStable condition keys need lifecycle occurrence signals to distinguish events that resolve between watcher runs. Persistence failures must be surfaced rather than retried after printing an alert.\n\n## Generated change summary\n\nBase tree: `78518a3fcd5987796b9d601563f228b1629c6d5c`\nSource tree: `128aff8ffa31974a8360f6674af13b80ccc82ff4`\n\n- M src/commands/watch.ts: +7 / −1\n- M src/core/driver-brief.ts: +5 / −1\n- M src/server/driver-brief.ts: +1 / −0\n- M src/ui-app/tests/driver-brief.test.ts: +14 / −0"
+}

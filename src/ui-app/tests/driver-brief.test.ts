@@ -744,12 +744,20 @@ describe("driver wake-up state", () => {
     const failed = {
       sessionType: "engineer",
       status: "errored",
+      sessionId: "crashed-session",
       endedAt: "2026-10-07T10:00:00Z",
       errorReason: "process crashed",
     };
-    expect(latestEngineerCrash([failed], Date.parse("2026-10-07T09:00:00Z"))).toBe(
-      "process crashed",
-    );
+    expect(latestEngineerCrash([failed], Date.parse("2026-10-07T09:00:00Z"))).toEqual({
+      reason: "process crashed",
+      occurrence: "crashed-session",
+    });
+    expect(
+      latestEngineerCrash(
+        [failed, { ...failed, sessionId: "retried-session", endedAt: "2026-10-07T10:01:00Z" }],
+        null,
+      ),
+    ).toEqual({ reason: "process crashed", occurrence: "retried-session" });
     expect(latestEngineerCrash([failed], Date.parse("2026-10-07T11:00:00Z"))).toBeNull();
     expect(
       latestEngineerCrash(
@@ -758,5 +766,19 @@ describe("driver wake-up state", () => {
       ),
     ).toBeNull();
     expect(latestEngineerCrash([{ ...failed, sessionType: "reviewer" }], null)).toBeNull();
+  });
+});
+
+describe("buildDriverBrief — needs-input questions", () => {
+  it("uses blocking questions as the detail when no detail is set", () => {
+    const brief = buildDriverBrief(
+      baseInput({
+        tasks: [
+          taskInput({ id: "7", needsInput: true, questions: ["Which API?", "Keep old flag?"] }),
+        ],
+      }),
+    );
+    const t = brief.tasksByStatus.flatMap((g) => g.tasks).find((x) => x.id === "7");
+    expect(t?.needsInputDetail).toBe("Which API? / Keep old flag?");
   });
 });

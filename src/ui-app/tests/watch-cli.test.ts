@@ -1,8 +1,8 @@
 /**
  * #0728 — `repoos watch` reconnect and auth behavior.
  */
-import { describe, expect, it } from "vitest";
-import { runBoardWatchLoop } from "../../commands/watch.js";
+import { describe, expect, it, vi } from "vitest";
+import { cmdWatch, runBoardWatchLoop } from "../../commands/watch.js";
 import { RepoOsApi, RepoOsApiError } from "../../cli/repoos-api.js";
 
 function sseBody(frames: string[]): ReadableStream<Uint8Array> {
@@ -96,3 +96,28 @@ describe("runBoardWatchLoop", () => {
     ).rejects.toMatchObject({ status: 0 });
   });
 });
+
+it.each([401, 403, 500])(
+  "reports a startup brief HTTP %s error and exits cleanly",
+  async (status) => {
+    const health = vi.spyOn(RepoOsApi.prototype, "health").mockResolvedValue(true);
+    const request = vi
+      .spyOn(RepoOsApi.prototype, "requestOk")
+      .mockRejectedValue(new RepoOsApiError(`brief failed: ${status}`, status));
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const beforeInt = process.listenerCount("SIGINT");
+    const beforeTerm = process.listenerCount("SIGTERM");
+    try {
+      await expect(cmdWatch(["--needs-driver", "--once"])).resolves.toBe(1);
+      expect(error).toHaveBeenCalledOnce();
+      expect(error.mock.calls[0][0]).toContain(`brief failed: ${status}`);
+      expect(request).toHaveBeenCalledWith("GET", "/api/driver/brief");
+      expect(process.listenerCount("SIGINT")).toBe(beforeInt);
+      expect(process.listenerCount("SIGTERM")).toBe(beforeTerm);
+    } finally {
+      health.mockRestore();
+      request.mockRestore();
+      error.mockRestore();
+    }
+  },
+);

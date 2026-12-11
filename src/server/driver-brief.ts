@@ -65,9 +65,12 @@ export interface DriverBriefDeps {
 
 /** Latest completed engineer turn determines whether an active episode crashed. */
 export function latestEngineerCrash(
-  sessions: Pick<SessionRecord, "sessionType" | "status" | "endedAt" | "errorReason">[],
+  sessions: Pick<
+    SessionRecord,
+    "sessionType" | "status" | "endedAt" | "errorReason" | "sessionId"
+  >[],
   activeSince: number | null,
-): string | null {
+): { reason: string; occurrence: string } | null {
   const latest = sessions
     .filter((s) => (s.sessionType === "engineer" || s.sessionType === "task") && s.endedAt)
     .sort((a, b) => b.endedAt!.localeCompare(a.endedAt!))[0];
@@ -77,7 +80,7 @@ export function latestEngineerCrash(
     (activeSince !== null && Date.parse(latest.endedAt!) < activeSince)
   )
     return null;
-  return latest.errorReason || "engineer crashed";
+  return { reason: latest.errorReason || "engineer crashed", occurrence: latest.sessionId };
 }
 
 /** Silence stall after a live check heartbeat is taken into account. */
@@ -402,6 +405,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     availableSlots: 1,
     blockedIds,
   }).eligible;
+  const db = getRepoOSDb(root);
   const tasks = allTasks.map((t) => ({
     id: t.id,
     title: t.title,
@@ -410,6 +414,19 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     area: t.area ?? "",
     needsInput: t.needsInput,
     needsInputReason: t.needsInputReason,
+    needsInputDetail: t.needsInputDetail,
+    questions: t.questions,
+    needsInputOccurrence: [
+      ...(db?.getTaskSessions(t.id) ?? [])
+        .filter((s) => s.sessionType === "engineer" || s.sessionType === "task")
+        .map((s) => s.startedAt),
+      ...Array.from(
+        t.body.matchAll(/^- (\S+) · needs_input(?: \([^)]+\))? (?:dismissed|cleared)/gm),
+        (m) => m[1],
+      ),
+    ]
+      .sort()
+      .at(-1),
     needsMerge: t.needsMerge,
     assignee: t.assignee,
     isArchived: t.isArchived === true,
@@ -496,7 +513,6 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     },
     generatedAt: new Date().toISOString(),
   });
-  const db = getRepoOSDb(root);
   const runningIds = new Set(runningAgents.map((agent) => agent.taskId));
   const crashedEngineers = allTasks.flatMap((task) => {
     if (
@@ -509,11 +525,11 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
       runner.isPaused(task.id)
     )
       return [];
-    const reason = latestEngineerCrash(
+    const crash = latestEngineerCrash(
       db?.getTaskSessions(task.id) ?? [],
       lastStatusTransitionTime(task.body, "active"),
     );
-    return reason ? [{ taskId: task.id, reason }] : [];
+    return crash ? [{ taskId: task.id, ...crash }] : [];
   });
   return { ...brief, eligibleReadyTaskIds, crashedEngineers };
 }

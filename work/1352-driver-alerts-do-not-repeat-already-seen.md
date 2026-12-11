@@ -1,10 +1,11 @@
 ---
-updated_at: "2026-12-11T18:45:17Z"
-review_passes: 7
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — repeated same-reason failures can still be suppressed, and driver notes describe alerts the watch no longer emits."
 priority: p2
 area: core
 depends_on: ["1351"]
@@ -12,6 +13,10 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
+updated_at: "2026-12-11T17:36:01Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: e83b0bd516ff120102cb728f309de3f265d345b2
+review_passes: 3
 last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 review_rounds: 2
 routing_switches: 1
@@ -46,10 +51,6 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 
 - Do not alert that an engineer is stuck while its process is alive with a running child command or remote check, or until the existing watchdog has had its chance to recover it.
 - A test covers a quiet engineer that is running a long command.
-
-## Scope note
-Alert detail is carried for needs-input details, blocking questions, crash reasons and close-out failures. Detail for CTO escalations and repeated handoff failures lives only in the activity log; that is a separate change in the CTO and handoff-loop code, filed as a follow-up task, and is out of scope here. Alerts for those cases still report the machine reason and the task id.
-
 
 ## Activity
 
@@ -89,46 +90,4 @@ Alert detail is carried for needs-input details, blocking questions, crash reaso
 - 2026-12-11T15:46:03Z · message_queued at 2026-12-11T15:46:03.632Z
 - 2026-12-11T15:46:03Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-11T15:46:03Z · message_delivered: 2 message(s)
-- 2026-12-11T16:03:34Z · note: handoff requested (ui-review)
-- 2026-12-11T16:33:34Z · message_queued at 2026-12-11T16:33:34.924Z
-- 2026-12-11T16:33:35Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
-- 2026-12-11T16:33:35Z · message_delivered: 1 message(s)
-- 2026-12-11T16:42:15Z · body
-- 2026-12-11T17:02:23Z · message_queued at 2026-12-11T17:02:23.698Z
-- 2026-12-11T17:02:23Z · handoff failed · handoff recovery attempted · finalization failed
-- 2026-12-11T17:11:17Z · note: handoff requested (ui-review)
 - 2026-12-11T17:36:01Z · status active→review
-- 2026-12-11T17:36:01Z · message_queued at 2026-12-11T17:36:01.626Z
-- 2026-12-11T17:36:01Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-11T17:37:59Z · note: review pass 4: needs some work
-- 2026-12-11T17:37:59Z · needs_input
-- 2026-12-11T17:37:59Z · needs_input
-- 2026-12-11T17:42:52Z · status review→active
-- 2026-12-11T17:42:58Z · note: handoff requested (ui-review)
-- 2026-12-11T17:42:58Z · orphaned run process stopped · pid 58528 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos done 0477 · cpu 1s · age 13s
-- 2026-12-11T18:02:09Z · message_queued at 2026-12-11T18:02:09.326Z
-- 2026-12-11T18:02:09Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1352.md
-- 2026-12-11T18:02:09Z · message_delivered: 3 message(s)
-- 2026-12-11T18:09:16Z · body
-- 2026-12-11T18:10:03Z · status active→review
-- 2026-12-11T18:10:04Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-11T18:10:56Z · message_queued at 2026-12-11T18:10:56.046Z
-- 2026-12-11T18:11:43Z · note: review pass 5: needs some work
-- 2026-12-11T18:11:43Z · needs_input
-- 2026-12-11T18:11:43Z · needs_input
-- 2026-12-11T18:13:36Z · status review→active
-- 2026-12-11T18:13:38Z · note: handoff requested (ui-review)
-- 2026-12-11T18:30:50Z · message_queued at 2026-12-11T18:30:50.181Z
-- 2026-12-11T18:30:50Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1352.md
-- 2026-12-11T18:30:50Z · message_delivered: 2 message(s)
-- 2026-12-11T18:37:51Z · body
-- 2026-12-11T18:38:38Z · status active→review
-- 2026-12-11T18:38:39Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-11T18:39:27Z · message_queued at 2026-12-11T18:39:27.167Z
-- 2026-12-11T18:40:22Z · note: review pass 6: needs some work
-- 2026-12-11T18:40:23Z · needs_input
-- 2026-12-11T18:40:23Z · needs_input
-- 2026-12-11T18:43:53Z · body: Scope note (added)
-- 2026-12-11T18:43:53Z · needs_input (review-rounds-exhausted) cleared for review again by human
-- 2026-12-11T18:45:17Z · note: review pass 7: good to go
-

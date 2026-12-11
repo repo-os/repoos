@@ -33,6 +33,8 @@ export interface BriefTaskEntry {
   cause: string | null;
   /** Machine reason for a needs-input task, when set. */
   needsInputReason?: string;
+  needsInputDetail?: string;
+  needsInputOccurrence?: string;
   /** ISO timestamp of the task's last update. */
   at: string | null;
 }
@@ -187,7 +189,7 @@ export interface BriefRecommendation {
 export interface DriverBrief {
   /** Ready tasks passing the dispatch selector and dependency checks. */
   eligibleReadyTaskIds?: string[];
-  crashedEngineers?: { taskId: string; reason: string }[];
+  crashedEngineers?: { taskId: string; reason: string; occurrence: string }[];
   generatedAt: string;
   /** Root the brief was produced from. */
   root: string;
@@ -243,6 +245,10 @@ export interface DriverBriefInput {
     area: string;
     needsInput: boolean;
     needsInputReason?: string;
+    needsInputDetail?: string;
+    /** Blocking questions; used as the alert detail when no detail is set. */
+    questions?: string[];
+    needsInputOccurrence?: string;
     needsMerge: boolean;
     assignee: string;
     isArchived: boolean;
@@ -331,7 +337,13 @@ function groupTasks(input: DriverBriefInput): BriefStatusGroup[] {
         priority: t.priority,
         area: t.area,
         cause: taskCause(t),
-        needsInputReason: actionableNeedsInput(t) ? t.needsInputReason : undefined,
+        needsInputReason: actionableNeedsInput(t)
+          ? (t.needsInputReason ?? "needs-input")
+          : undefined,
+        needsInputDetail: actionableNeedsInput(t)
+          ? t.needsInputDetail || t.questions?.filter(Boolean).join(" / ") || undefined
+          : undefined,
+        needsInputOccurrence: actionableNeedsInput(t) ? t.needsInputOccurrence : undefined,
         at: t.updatedAt,
       })),
     });
