@@ -3,13 +3,16 @@ id: "1344"
 title: A server restart silently drops a release email that is waiting for GitHub to publish
 type: bug
 status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "empty sections: Problem, Acceptance criteria, Notes for AI; body under 400 characters (excluding original prompt)"
 priority: p2
 area: server
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T02:52:33Z"
-updated_at: "2026-12-11T02:52:34Z"
+updated_at: "2026-12-11T02:52:35Z"
 ---
 ## Problem
 
@@ -35,3 +38,4 @@ _Constraints, files to touch, things NOT to do._
 
 - 2026-12-11T02:52:33Z · created · t@t
 - 2026-12-11T02:52:34Z · screenshots
+- 2026-12-11T02:52:35Z · needs_input
