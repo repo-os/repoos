@@ -2,14 +2,14 @@
 id: "1348"
 title: "repoos watch --needs-driver: wake a driving agent only when the board needs action"
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: core
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:10:08Z"
+updated_at: "2026-12-11T08:10:18Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 ## Activity
 
 - 2026-12-11T08:10:08Z · created · t@t
+- 2026-12-11T08:10:18Z · status inbox→ready
