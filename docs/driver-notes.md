@@ -284,3 +284,16 @@ ran in order. The machine's load, not click timing, sets the pace. A failed job
 drops out of the queue and the others keep going: fix it on the branch or retry
 it, then queue it again. The full procedure is in
 [Queueing several close-outs](close-out-pipeline.md#queueing-several-close-outs).
+
+
+### Driver wake-up watch
+
+`repoos watch --needs-driver` subscribes to board changes and prints actionable
+items already waiting at startup and when new ones arise: landable reviews,
+stalled engineers or tasks needing input, failed close-outs (including timeouts),
+and eligible ready work when nothing is running. It reconciles against the
+driver brief and the landability check; ordinary progress and repeated events do
+not produce output. A resolved item can be reported again if it recurs.
+Use `--once` to exit after the first batch, `--json` for one JSON object per
+line, and `--task <id>` to restrict output. Re-read live board state before
+taking action.

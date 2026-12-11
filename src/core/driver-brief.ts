@@ -184,6 +184,8 @@ export interface BriefRecommendation {
 }
 
 export interface DriverBrief {
+  /** Ready tasks passing the dispatch selector and dependency checks. */
+  eligibleReadyTaskIds?: string[];
   generatedAt: string;
   /** Root the brief was produced from. */
   root: string;

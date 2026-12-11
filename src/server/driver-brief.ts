@@ -1,3 +1,5 @@
+import { selectReadyTasks } from "../core/task-selection.js";
+import { getGitWorker } from "./git-worker.js";
 /**
  * Assemble the CTO board brief (#0731) from live server state.
  *
@@ -371,7 +373,16 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
 
   const sinceTag = await latestTag(root);
 
-  const tasks = index.getTasks().map((t) => ({
+  const allTasks = index.getTasks();
+  const blockers = await getGitWorker(root).dependencyBlockers(root, allTasks);
+  const blockedIds = new Set(
+    allTasks.filter((t) => (blockers.get(t.id)?.length ?? 0) > 0).map((t) => t.id),
+  );
+  const eligibleReadyTaskIds = selectReadyTasks(allTasks, {
+    availableSlots: 1,
+    blockedIds,
+  }).eligible;
+  const tasks = allTasks.map((t) => ({
     id: t.id,
     title: t.title,
     status: t.status,
@@ -437,7 +448,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
   const blockedValidations = collectBlockedValidations(remoteValidator);
   const runs = collectRuns(deps);
 
-  return buildDriverBrief({
+  const brief = buildDriverBrief({
     root,
     sinceTag,
     automationPaused: config.automation?.paused === true,
@@ -465,4 +476,5 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     },
     generatedAt: new Date().toISOString(),
   });
+  return { ...brief, eligibleReadyTaskIds };
 }

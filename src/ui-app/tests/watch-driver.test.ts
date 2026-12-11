@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { driverItems, runDriverWatchLoop } from "../../commands/watch.js";
+import type { RepoOsApi } from "../../cli/repoos-api.js";
+
+function fixture() {
+  return {
+    generatedAt: "2026-01-01T00:00:00Z",
+    recommendations: [] as { id: string; title: string; taskId: string }[],
+    failedCloseOuts: [] as { taskId: string; reason: string }[],
+    tasksByStatus: [] as { status: string; tasks: { id: string }[] }[],
+    runningAgents: [] as object[],
+    queuedCloseOuts: [] as object[],
+    eligibleReadyTaskIds: [] as string[],
+  };
+}
+function apiFor(brief: ReturnType<typeof fixture>, landable = false): RepoOsApi {
+  return {
+    requestOk: async (_method: string, path: string) =>
+      path.includes("landable") ? { landable } : brief,
+  } as unknown as RepoOsApi;
+}
+
+describe("driver watch snapshots", () => {
+  it("selects stalled and input recommendations, failed close-outs, landable reviews and eligible idle work", async () => {
+    const brief = fixture();
+    brief.recommendations = [
+      { id: "restart-stalled:1", title: "stuck", taskId: "1" },
+      { id: "handoff-failed:2", title: "needs input", taskId: "2" },
+      { id: "approve:3", title: "review", taskId: "3" },
+    ];
+    brief.failedCloseOuts = [{ taskId: "4", reason: "timed out" }];
+    brief.tasksByStatus = [{ status: "review", tasks: [{ id: "3" }] }];
+    brief.eligibleReadyTaskIds = ["5"];
+    expect((await driverItems(apiFor(brief, true))).map((i) => i.type)).toEqual([
+      "restart-stalled",
+      "handoff-failed",
+      "close-out-failed",
+      "landable",
+      "start",
+    ]);
+    expect((await driverItems(apiFor(brief, false))).map((i) => i.type)).not.toContain("landable");
+    brief.runningAgents = [{}];
+    expect((await driverItems(apiFor(brief, true))).map((i) => i.type)).not.toContain("start");
+    expect(await driverItems(apiFor(fixture()))).toEqual([]);
+  });
+  it("prints a waiting item once across events and exits once on an initial batch", async () => {
+    const brief = fixture();
+    brief.eligibleReadyTaskIds = ["5"];
+    const encoder = new TextEncoder();
+    let streams = 0;
+    const api = {
+      ...apiFor(brief),
+      fetchEventStream: async () => {
+        streams++;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.enqueue(
+                encoder.encode('data: {"type":"task.updated"}\n\ndata: {"type":"agent.stats"}\n\n'),
+              );
+              c.close();
+            },
+          }),
+        );
+      },
+    } as unknown as RepoOsApi;
+    const seen: string[] = [];
+    await runDriverWatchLoop(api, { json: false, shouldContinue: () => streams < 2 }, (item) =>
+      seen.push(item.type),
+    );
+    expect(seen).toEqual(["start"]);
+    streams = 0;
+    await runDriverWatchLoop(api, { json: true, once: true, shouldContinue: () => true }, (item) =>
+      seen.push(item.type),
+    );
+    expect(streams).toBe(1);
+    expect(seen).toEqual(["start", "start"]);
+  });
+});
