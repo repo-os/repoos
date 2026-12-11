@@ -104,3 +104,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T12:11:41Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-11T12:14:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T12:14:51Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Running the check locally with `--local-tests` to avoid remote validation queueing and finish verification. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... RetriableError: Connection stalled
+- 2026-12-11T12:14:51Z · message_delivered: 1 message(s)
