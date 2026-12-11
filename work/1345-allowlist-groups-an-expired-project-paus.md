@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-11T05:07:04Z"
-review_passes: 1
+last_close_out_gate_ms: 1153390
+last_close_out_gate_at: "2026-12-11T05:33:55.116Z"
 id: "1345"
 title: "Allowlist groups: an expired project pause masks an active group pause"
 type: bug
@@ -11,6 +11,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/allowlist-groups-an-expired-project-paus
 created_at: "2026-12-11T03:38:16Z"
+updated_at: "2026-12-11T05:33:55Z"
+review_passes: 1
 ---
 ## Problem
 
@@ -41,4 +43,5 @@ Look at the merge in `src/core/allowlist-groups.ts`.
 - 2026-12-11T05:04:43Z · message_queued at 2026-12-11T05:04:43.372Z
 - 2026-12-11T05:04:43Z · note: shots: skipped — visible change, no screenshots — the diff (6 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-11T05:07:03Z · note: review pass 1: good to go
+- 2026-12-11T05:33:55Z · close-out gate completed in 1153s
 
