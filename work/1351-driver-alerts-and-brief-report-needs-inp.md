@@ -6,13 +6,16 @@ status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
+debug_tldr: "Codex agent hit its OpenAI usage limit — add credits or wait until 6:53 PM, then retry the task."
+debug_tldr_at: "2026-12-11T09:57:03Z"
+debug_tldr_key: "dev-error|Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-and-brief-report-needs-inp
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T09:56:57Z"
+updated_at: "2026-12-11T09:57:03Z"
 dev_error_count: 1
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"}]"
 ---
