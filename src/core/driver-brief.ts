@@ -324,15 +324,35 @@ function activeJobTaskIds(input: DriverBriefInput): Set<string> {
   return new Set(input.closeOutJobs.map((j) => j.taskId));
 }
 
+/** Parsed failure time for ordering outcomes; falls back to enqueue when `failedAt` is missing. */
+function closeOutFailureAnchorMs(job: BriefCloseOutJob): number {
+  if (job.failedAt) {
+    const failedAtMs = Date.parse(job.failedAt);
+    if (Number.isFinite(failedAtMs)) return failedAtMs;
+  }
+  if (job.enqueuedAt) {
+    const enqueuedAtMs = Date.parse(job.enqueuedAt);
+    if (Number.isFinite(enqueuedAtMs)) return enqueuedAtMs;
+  }
+  return NaN;
+}
+
 export function unresolvedFailedCloseOuts(input: DriverBriefInput): BriefCloseOutJob[] {
   return input.closeOutJobs.filter((job) => {
     if (job.phase !== "failed") return false;
     const task = input.tasks.find((t) => t.id === job.taskId);
-    if (!task || task.isArchived || task.status === "done") return false;
-    const latest = input.closeOutOutcomes
-      .filter((o) => o.taskId === job.taskId)
-      .sort((a, b) => b.at.localeCompare(a.at))[0];
-    return !(latest?.outcome === "succeeded" && (!job.failedAt || latest.at >= job.failedAt));
+    if (!task || task.isArchived || task.status !== "review") return false;
+    const anchorMs = closeOutFailureAnchorMs(job);
+    if (
+      input.closeOutOutcomes.some((outcome) => {
+        if (outcome.taskId !== job.taskId || outcome.outcome !== "succeeded") return false;
+        if (!Number.isFinite(anchorMs)) return false;
+        const outcomeAtMs = Date.parse(outcome.at);
+        return Number.isFinite(outcomeAtMs) && outcomeAtMs > anchorMs;
+      })
+    )
+      return false;
+    return true;
   });
 }
 
@@ -493,7 +513,7 @@ export function buildDriverBrief(input: DriverBriefInput): DriverBrief {
     runningAgents: input.runningAgents,
     queuedCloseOuts,
     failedCloseOuts,
-    recentCloseOutOutcomes: input.closeOutOutcomes,
+    recentCloseOutOutcomes: input.closeOutOutcomes.slice(0, 15),
     hosts: input.hosts,
     blockedValidations: input.blockedValidations ?? [],
     heldTasks: input.tasks

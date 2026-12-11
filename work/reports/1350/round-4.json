@@ -1,0 +1,12 @@
+{
+  "taskId": "1350",
+  "round": 4,
+  "at": "2026-12-11T13:12:24.251Z",
+  "agent": "cursor",
+  "model": "composer-2.5",
+  "branch": "feat/driver-brief-keeps-saying-to-retry-faile",
+  "baseSha": "7cbe3bb6e296dec4aa0c9975ea396324f4e6c261",
+  "sourceSha": "4d566dad7683d7e47de08fc403711bfffa2a3c36",
+  "wordCount": 150,
+  "markdown": "## TL;DR\n\nStale failed close-out retries are filtered via `unresolvedFailedCloseOuts`. Unknown `failedAt` values use `enqueuedAt` to decide whether a success actually followed the failed attempt.\n\n## Work and rationale\n\nReview-only tasks with failed jobs can still show retry actions unless a later success is provable. Parsed `failedAt` drives suppression; when it is missing, `closeOutFailureAnchorMs` falls back to `enqueuedAt`. Without any anchor, outcomes cannot prove a later success, so the retry remains. Tests cover earlier vs later success with null/invalid `failedAt` and no anchor times.\n\n## Approaches tried\n\nAn interim fix treated any success as decisive without `failedAt`; review correctly rejected that for predating successes. Enqueue fallback matches how the server always supplies job timing when failure timestamps are absent.\n\n## Challenges and blockers\n\nConcurrent changes on `driver-brief.ts` from #1348 required merging helpers while tightening filters.\n\n## Key learnings\n\nNullable failure timestamps need a secondary anchor, not unconditional suppression on any historical success.\n\n## Generated change summary\n\nBase tree: `7cbe3bb6e296dec4aa0c9975ea396324f4e6c261`\nSource tree: `668d338715486c9a400033d204b27f6648994008`\n\n- M src/core/driver-brief.ts: +16 / −3\n- M src/ui-app/tests/driver-brief.test.ts: +10 / −14"
+}

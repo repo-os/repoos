@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 510413
-last_close_out_gate_at: "2026-12-11T13:21:58.275Z"
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: 34cdc2a2cb0f12999eef23d034e218868bb6620f
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
@@ -14,6 +13,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
 updated_at: "2026-12-11T13:21:58Z"
+last_close_out_gate_ms: 510413
+last_close_out_gate_at: "2026-12-11T13:21:58.275Z"
 review_passes: 4
 review_rounds: 2
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
