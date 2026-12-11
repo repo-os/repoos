@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { driverItems, runBoardWatchLoop, runDriverWatchLoop } from "../../commands/watch.js";
 import { RepoOsApiError, type RepoOsApi } from "../../cli/repoos-api.js";
 import { buildDriverBrief, type DriverBriefInput } from "../../core/driver-brief.js";
+import { selectReadyTasks } from "../../core/task-selection.js";
+import type { Task } from "../../core/types.js";
 
 function fixture() {
   return {
@@ -26,7 +28,7 @@ function apiFor(brief: unknown, landable = false): RepoOsApi {
 }
 
 /** Minimal brief input for exercising needs-input filtering end to end (#1351). */
-function needsInputBrief(tasks: DriverBriefInput["tasks"]) {
+function needsInputBrief(tasks: DriverBriefInput["tasks"], eligibleReadyTaskIds: string[] = []) {
   const input: DriverBriefInput = {
     root: "/tmp/repoos-watch",
     generatedAt: "2026-01-01T00:00:00Z",
@@ -34,6 +36,7 @@ function needsInputBrief(tasks: DriverBriefInput["tasks"]) {
     automationPaused: false,
     approvalEnabled: true,
     mergedSinceTag: [],
+    eligibleReadyTaskIds,
     tasks,
     runningAgents: [],
     closeOutJobs: [],
@@ -90,6 +93,32 @@ describe("driver watch snapshots", () => {
     expect((await driverItems(apiFor(brief, true))).map((i) => i.type)).not.toContain("start");
     expect(await driverItems(apiFor(fixture()))).toEqual([]);
   });
+
+  it.each([
+    ["human assignment", { assignee: "human" }, false],
+    ["active hold", { isHeld: true }, false],
+    ["hold tag", { tags: ["hold"] }, false],
+    ["unmet dependency", {}, true],
+    ["eligible task", {}, false],
+    ["expired hold", { isHeld: true, holdUntil: "2000-01-01T00:00:00Z" }, false],
+  ])(
+    "shares start eligibility for %s between brief and watch",
+    async (label, overrides, blocked) => {
+      const task = needsInputTask("1", { status: "ready", needsInput: false, ...overrides });
+      const eligible = selectReadyTasks([task as unknown as Task], {
+        availableSlots: 1,
+        blockedIds: new Set(blocked ? [task.id] : []),
+      }).eligible;
+      const brief = needsInputBrief([task], eligible);
+      const shouldStart = label === "eligible task" || label === "expired hold";
+      expect(brief.recommendations.filter((r) => r.id === "start:1").length).toBe(
+        shouldStart ? 1 : 0,
+      );
+      expect(
+        (await driverItems(apiFor(brief))).filter((item) => item.type === "start").length,
+      ).toBe(shouldStart ? 1 : 0);
+    },
+  );
 
   it("does not alert for needs-input tasks a driver cannot act on (#1351)", async () => {
     const brief = needsInputBrief([

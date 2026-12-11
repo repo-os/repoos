@@ -237,6 +237,8 @@ export interface DriverBriefInput {
   automationPaused: boolean;
   approvalEnabled: boolean;
   mergedSinceTag: BriefMergedTask[];
+  /** Ready task IDs from the dependency-aware dispatch selector. */
+  eligibleReadyTaskIds: string[];
   tasks: {
     id: string;
     title: string;
@@ -488,9 +490,10 @@ export function recommendActions(input: DriverBriefInput): BriefRecommendation[]
     });
   }
 
-  // Ready tasks with no engineer and nothing queued — start work.
+  // Use the same dependency-aware eligibility as dispatch and driver watch.
+  const eligibleReady = new Set(input.eligibleReadyTaskIds);
   for (const t of input.tasks) {
-    if (t.isArchived || t.status !== "ready") continue;
+    if (!eligibleReady.has(t.id)) continue;
     if (running.has(t.id) || inCloseOut.has(t.id)) continue;
     push({
       id: `start:${t.id}`,
@@ -547,6 +550,7 @@ export function buildDriverBrief(input: DriverBriefInput): DriverBrief {
     approvalEnabled: input.approvalEnabled,
     mergedSinceTag: input.mergedSinceTag,
     tasksByStatus,
+    eligibleReadyTaskIds: input.eligibleReadyTaskIds,
     runningAgents: input.runningAgents,
     queuedCloseOuts,
     failedCloseOuts,
