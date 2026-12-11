@@ -25,6 +25,7 @@ import {
   buildProjectConsumerEnv,
   projectEnvironmentConsumer,
 } from "../core/project-environments.js";
+import { TIMEOUT_CLEANUP_GRACE_MS, terminateProcessGroupAndWait } from "../core/process-group.js";
 import { parseTaskAreas } from "../core/areas.js";
 import { readPreviewOverlayKeys } from "../core/config.js";
 import { servicePortToken, expandServiceRefs } from "../core/dev-targets.js";
@@ -341,22 +342,22 @@ async function runNativeCommand(
     }
     let tail = "";
     let finished = false;
-    const killTree = (): void => {
-      try {
-        if (processGroup && child.pid) process.kill(-child.pid, "SIGTERM");
-        else child.kill("SIGTERM");
-      } catch {
-        /* already gone */
-      }
-    };
     const timer = setTimeout(() => {
-      if (!finished) {
-        finished = true;
-        killTree();
+      if (finished) return;
+      finished = true;
+      const finishTimeout = () =>
         resolveResult({
           ok: false,
           error: `build timed out after ${timeoutMs}ms${tail ? ` — ${tail}` : ""}`,
         });
+      if (processGroup && child.pid) {
+        void terminateProcessGroupAndWait(child.pid, { graceMs: TIMEOUT_CLEANUP_GRACE_MS }).then(
+          finishTimeout,
+          finishTimeout,
+        );
+      } else {
+        child.kill("SIGKILL");
+        finishTimeout();
       }
     }, timeoutMs);
     onSpawn?.(child);

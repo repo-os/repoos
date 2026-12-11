@@ -2,14 +2,18 @@
 id: "1347"
 title: "Check timeout kills give cleanup traps only 1.5s, leaking things like iOS simulators"
 type: bug
-status: active
+status: done
 priority: p2
 area: core
+merged_commit: ef975e299c1d1ca3ce9cfc2e40499f1459734140
 assigned_to: ai
 created_by: t@t
 branch: feat/check-timeout-kills-give-cleanup-traps-o
 created_at: "2026-12-11T07:46:10Z"
-updated_at: "2026-12-11T08:07:12Z"
+updated_at: "2026-12-11T09:54:25Z"
+last_close_out_gate_ms: 997228
+last_close_out_gate_at: "2026-12-11T09:30:12.316Z"
+review_passes: 1
 ---
 ## Problem
 
@@ -35,3 +39,12 @@ Check each caller of `terminateProcessGroupAndWait`; interactive cancel paths ma
 - 2026-12-11T07:46:10Z · created · t@t
 - 2026-12-11T08:07:11Z · status inbox→ready
 - 2026-12-11T08:07:12Z · status ready→active, branch
+- 2026-12-11T08:48:16Z · body
+- 2026-12-11T08:49:49Z · status active→review
+- 2026-12-11T08:49:49Z · message_queued at 2026-12-11T08:49:49.903Z
+- 2026-12-11T08:49:50Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-11T08:50:52Z · note: review pass 1: good to go
+- 2026-12-11T09:13:29Z · close-out gate completed in 1137s
+- 2026-12-11T09:30:12Z · close-out gate completed in 997s
+- 2026-12-11T09:30:35Z · status done→done, release:success
+- 2026-12-11T09:54:25Z · message_dropped: 1 queued message(s) discarded — task is done

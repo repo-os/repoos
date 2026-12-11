@@ -15,13 +15,27 @@ export function parseSseChunk(buffer: string, onData: (jsonText: string) => void
   return rest;
 }
 
+export function cancelReaderOnAbort(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  signal?: AbortSignal,
+): () => void {
+  const cancel = () => {
+    void reader.cancel().catch(() => {});
+  };
+  if (signal?.aborted) cancel();
+  else signal?.addEventListener("abort", cancel, { once: true });
+  return () => signal?.removeEventListener("abort", cancel);
+}
+
 export async function consumeSseResponse(
   res: Response,
   onJson: (data: unknown) => void,
   shouldContinue: () => boolean,
+  signal?: AbortSignal,
 ): Promise<void> {
   if (!res.body) return;
   const reader = res.body.getReader();
+  const removeAbort = cancelReaderOnAbort(reader, signal);
   const decoder = new TextDecoder();
   let buffer = "";
   try {
@@ -38,6 +52,7 @@ export async function consumeSseResponse(
       });
     }
   } finally {
+    removeAbort();
     await reader.cancel().catch(() => {});
   }
 }

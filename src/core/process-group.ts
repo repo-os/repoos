@@ -76,6 +76,8 @@ export function processGroupAlive(leaderPid: number): boolean {
   }
 }
 
+export const TIMEOUT_CLEANUP_GRACE_MS = 30_000;
+
 /**
  * Terminate a spawned check's detached process group and wait until the group
  * is gone. SIGKILL is repeated while any member survives SIGTERM; callers can

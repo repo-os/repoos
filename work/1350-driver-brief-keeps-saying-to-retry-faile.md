@@ -2,14 +2,19 @@
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:43:24Z"
+updated_at: "2026-12-11T09:59:41Z"
+review_passes: 1
+handoff_signal_retry_count: 2
+dev_error_count: 1
 ---
 ## Problem
 
@@ -34,4 +39,29 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:10:12Z · created · t@t
 - 2026-12-11T08:10:33Z · status inbox→ready
 - 2026-12-11T08:10:35Z · status ready→active, branch
+- 2026-12-11T08:15:40Z · message_queued at 2026-12-11T08:15:40.638Z
+- 2026-12-11T08:16:00Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-11T08:21:10Z · message_queued at 2026-12-11T08:21:10.770Z
+- 2026-12-11T08:36:36Z · body
+- 2026-12-11T08:37:36Z · handoff_deferred: 2 queued message(s) must be read before review
+- 2026-12-11T08:37:36Z · message_queued at 2026-12-11T08:37:36.946Z
+- 2026-12-11T08:37:37Z · ↻ resuming engineer to read queued message
+- 2026-12-11T08:37:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: no assistant message · stderr: Reading additional input from stdin...
+- 2026-12-11T08:42:38Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-11T08:42:38Z · note: handoff requested (cli)
+- 2026-12-11T08:43:11Z · message_delivered: 3 message(s)
 - 2026-12-11T08:43:24Z · status active→review
+- 2026-12-11T08:43:25Z · message_queued at 2026-12-11T08:43:25.644Z
+- 2026-12-11T08:43:25Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-11T08:44:29Z · note: review pass 1: good to go
+- 2026-12-11T09:54:22Z · status review→active
+- 2026-12-11T09:54:22Z · note: send-back — returned to active for engineer follow-up
+- 2026-12-11T09:54:25Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-11T09:54:25Z · message_delivered: 1 message(s)
+- 2026-12-11T09:54:26Z · message_queued at 2026-12-11T09:54:26.109Z
+- 2026-12-11T09:56:35Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-11T09:57:03Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-11T09:57:02.745598Z ERROR codex_core::session: failed to record rollout items: thread 01a26486-7f4e-7140-a370-e28aae7523ce not found)
+- 2026-12-11T09:57:26Z · cli_override, model_override
+- 2026-12-11T09:57:27Z · needs_input
+- 2026-12-11T09:57:39Z · message_queued at 2026-12-11T09:57:39.986Z
+- 2026-12-11T09:59:41Z · message_delivered: 1 message(s)

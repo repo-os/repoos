@@ -20,6 +20,7 @@ import {
   BLOCKED_VALIDATION_THRESHOLD_MS,
   collectBlockedValidations,
   runningAgentIsStalled,
+  latestEngineerCrash,
 } from "../../server/driver-brief.js";
 import { DEFAULT_CHECK_STALL_MS } from "../../core/active-task-card.js";
 import type { RemoteValidator } from "../../server/remote-validation.js";
@@ -281,6 +282,7 @@ describe("buildDriverBrief — close-out split", () => {
   it("splits queued jobs from failed ones", () => {
     const brief = buildDriverBrief(
       baseInput({
+        tasks: [taskInput({ id: "0041", status: "review" })],
         closeOutJobs: [
           {
             taskId: "0040",
@@ -559,5 +561,55 @@ describe("buildDriverBrief — held tasks (#0960)", () => {
     );
     expect(brief.heldTasks.map((t) => t.id)).toEqual(["0005"]);
     expect(brief.heldTasks[0]).toMatchObject({ id: "0005", reason: null, until: null });
+  });
+});
+
+describe("driver wake-up state", () => {
+  it.each([
+    ["active failed", "review", false, "failed", "2026-10-07T08:05:00Z", true],
+    ["done", "done", false, "failed", "2026-10-07T08:05:00Z", false],
+    ["archived", "review", true, "failed", "2026-10-07T08:05:00Z", false],
+    ["later success", "review", false, "succeeded", "2026-10-07T09:00:00Z", false],
+    ["older success", "review", false, "succeeded", "2026-10-07T08:00:00Z", true],
+    ["timeout", "review", false, "timedOut", "2026-10-07T08:05:00Z", true],
+  ] as const)("filters %s close-out", (_label, status, isArchived, outcome, at, expected) => {
+    const brief = buildDriverBrief(
+      baseInput({
+        tasks: [taskInput({ id: "1", status, isArchived })],
+        closeOutJobs: [
+          {
+            taskId: "1",
+            title: "x",
+            phase: "failed",
+            enqueuedAt: null,
+            queuePosition: -1,
+            reason: "failed",
+            failedAt: "2026-10-07T08:05:00Z",
+          },
+        ],
+        closeOutOutcomes: [{ taskId: "1", outcome, at, reason: "" }],
+      }),
+    );
+    expect(brief.failedCloseOuts.length > 0).toBe(expected);
+    expect(brief.recommendations.some((r) => r.id === "retry-close-out:1")).toBe(expected);
+  });
+  it("reports only the latest crashed engineer in the current active episode", () => {
+    const failed = {
+      sessionType: "engineer",
+      status: "errored",
+      endedAt: "2026-10-07T10:00:00Z",
+      errorReason: "process crashed",
+    };
+    expect(latestEngineerCrash([failed], Date.parse("2026-10-07T09:00:00Z"))).toBe(
+      "process crashed",
+    );
+    expect(latestEngineerCrash([failed], Date.parse("2026-10-07T11:00:00Z"))).toBeNull();
+    expect(
+      latestEngineerCrash(
+        [failed, { ...failed, status: "finished", endedAt: "2026-10-07T11:00:00Z" }],
+        null,
+      ),
+    ).toBeNull();
+    expect(latestEngineerCrash([{ ...failed, sessionType: "reviewer" }], null)).toBeNull();
   });
 });

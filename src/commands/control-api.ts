@@ -947,7 +947,10 @@ export async function cmdDone(args: string[]): Promise<number> {
         }
         return null;
       },
-      { label: `close-out for #${id}`, timeoutMs: 900_000, intervalMs: 500 },
+      // Close-out runs on the server and can legitimately take longer than any
+      // CLI deadline. Keep waiting for its terminal result instead of reporting
+      // a timeout while it may still land the task.
+      { label: `close-out for #${id}`, timeoutMs: Infinity, intervalMs: 500 },
     );
     const phase = (jobResult.job as { phase?: string } | undefined)?.phase ?? "done";
     if (phase === "failed") {

@@ -759,6 +759,40 @@ describe("control API CLI", () => {
     request.mockRestore();
   });
 
+  it.each([
+    ["done", 0],
+    ["failed", 1],
+  ])("waits beyond the old close-out deadline and reports %s", async (phase, expected) => {
+    vi.useFakeTimers();
+    const health = vi.spyOn(RepoOsApi.prototype, "health").mockResolvedValue(true);
+    const request = vi.spyOn(RepoOsApi.prototype, "request");
+    request.mockResolvedValueOnce({ status: 200, body: { ok: true } });
+    request.mockImplementationOnce(async () => {
+      vi.setSystemTime(Date.now() + 900_001);
+      return { status: 200, body: { job: { phase: "validating" } } };
+    });
+    request.mockResolvedValueOnce({
+      status: 200,
+      body: { job: { phase, reason: "validation failed" } },
+    });
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const result = cmdDone(["--json", "--wait", "1009"]);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(await result).toBe(expected);
+      expect(request).toHaveBeenCalledTimes(3);
+      if (phase === "failed")
+        expect(err.mock.calls.flat().join(" ")).toContain("validation failed");
+    } finally {
+      vi.useRealTimers();
+      health.mockRestore();
+      request.mockRestore();
+      log.mockRestore();
+      err.mockRestore();
+    }
+  });
+
   it("landable API serves the checklist for a task", async () => {
     const fx = makeFixture(false);
     await withServer(fx.root, async (s) => {

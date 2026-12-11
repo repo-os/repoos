@@ -1154,3 +1154,16 @@ Publishes local apps through Cloudflare Tunnel + Zero Trust:
 or `--no-access` (requires `auth.enabled`).
 
 Both `message` and `send-back` accept one message source: inline words, `--message`, `--file`, `--message-file`, or stdin via `-`. With no text argument, piped stdin is read automatically; file options also accept `-` for stdin. Empty messages and conflicting sources are rejected. Successful non-JSON output shows the character count and first line.
+
+
+### Driver wake-up watch
+
+`repoos watch --needs-driver` subscribes to board changes and prints actionable
+items already waiting at startup and when new ones arise: landable reviews,
+stalled or crashed engineers, tasks needing input, failed close-outs (including timeouts),
+and eligible ready work when nothing is running. It reconciles against the
+driver brief and the landability check; ordinary progress and repeated events do
+not produce output. A resolved item can be reported again if it recurs.
+Use `--once` to exit after the first batch, `--json` for one JSON object per
+line, and `--task <id>` to restrict output. Re-read live board state before
+taking action.

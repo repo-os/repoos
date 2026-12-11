@@ -54,7 +54,7 @@ definition of done. Only a step you mark `required = false` is advisory.
 | `kind` | — | A built-in guard instead of a command (see below). |
 | `fix` | derived for `format` | Command that fixes what the step checks, run by `repoos check --fix` and at handoff. A `kind = "format"` step defaults to the package.json `fmt` script; a raw command step has none unless declared. Never weakens close-out — see below. |
 | `cwd` | repo root | Repo-relative directory to run in — a monorepo step can target `backend/`. |
-| `timeoutMs` | `600000` | Kill the step after this long. |
+| `timeoutMs` | `600000` | Start terminating the step after this long. On POSIX, cleanup gets up to 30 seconds before a forced kill. |
 | `required` | `true` | `false` makes a failure advisory instead of gating. |
 | `profiles` | every profile | Which profiles include this step. `["full"]` keeps a slow step out of a routine run. |
 | `alwaysRun` | safety suites | Test-file globs unioned with changed tests for `kind = "tests"`. Overrides `[check] alwaysRun`; an empty array disables the safety set. |

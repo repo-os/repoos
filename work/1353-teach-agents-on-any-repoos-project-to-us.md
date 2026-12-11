@@ -1,0 +1,36 @@
+---
+id: "1353"
+title: Teach agents on any RepoOS project to use driver alerts (init template and docs)
+type: chore
+status: inbox
+priority: p2
+area: [core, docs]
+depends_on: ["1352"]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T09:58:03Z"
+updated_at: "2026-12-11T09:58:12Z"
+---
+## Problem
+
+`repoos watch --needs-driver` (#1348) is only described in the CLI reference. The AGENTS.md that `repoos init` creates does not mention it, so an agent driving another project will keep polling the board.
+
+## Desired UX
+
+An agent or human driving any RepoOS project learns that they can wait for alerts and how to do it.
+
+## Acceptance criteria
+
+- The AGENTS.md template in `src/commands/init.ts` has a short line telling a driving agent to use `repoos watch --needs-driver --once` instead of polling, as of the behaviour shipped by the alerts follow-up this task depends on.
+- user-docs has a short how-to (run it in the background, act, run it again), reachable from the docs navigation so it appears in llms.txt and llms-full.txt.
+- This repo's AGENTS.md driving section mentions it and stays under the size limit.
+
+## Notes for AI
+
+Keep it brief. Verify every flag against `repoos watch --help`.
+
+## Activity
+
+- 2026-12-11T09:58:03Z · created · t@t
+- 2026-12-11T09:58:12Z · depends_on
