@@ -56,6 +56,8 @@ section is Nick's standing order: **keep 3 engineers running at all times**, sta
 moment one lands, and fix broken things instead of idling. It applies to every agent.
 Re-read a task's live state (`repoos list`, `repoos landable <id>`) before every
 action on it; never act on memory, summaries or loop prompts (#0879).
+Instead of polling, run `repoos watch --needs-driver --once` in the background;
+act on the alert, then run it again.
 
 ## Operating loop (managed task-runner agents)
 
