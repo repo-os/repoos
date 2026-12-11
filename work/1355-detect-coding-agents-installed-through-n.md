@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-11T15:33:10.366Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 id: "1355"
 title: Detect coding agents installed through nvm (and other Node version managers)
 type: bug
@@ -45,3 +47,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T15:30:37Z · body
 - 2026-12-11T15:33:07Z · message_queued at 2026-12-11T15:33:07.240Z
 - 2026-12-11T15:33:10Z · message_delivered: 1 message(s)
+
