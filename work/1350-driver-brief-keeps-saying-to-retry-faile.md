@@ -12,7 +12,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T13:21:58Z"
+updated_at: "2026-12-11T13:22:16Z"
 last_close_out_gate_ms: 510413
 last_close_out_gate_at: "2026-12-11T13:21:58.275Z"
 review_passes: 4
@@ -138,4 +138,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T13:12:24Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-11T13:13:10Z · note: review pass 4: good to go
 - 2026-12-11T13:21:58Z · close-out gate completed in 510s
-
+- 2026-12-11T13:22:16Z · status done→done, release:success
