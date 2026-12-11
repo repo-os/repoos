@@ -96,3 +96,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T16:33:35Z · message_delivered: 1 message(s)
 - 2026-12-11T16:42:15Z · body
 - 2026-12-11T17:02:23Z · message_queued at 2026-12-11T17:02:23.698Z
+- 2026-12-11T17:02:23Z · handoff failed · handoff recovery attempted · finalization failed
