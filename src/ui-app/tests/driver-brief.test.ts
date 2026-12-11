@@ -96,7 +96,9 @@ describe("buildDriverBrief — board grouping", () => {
     );
     // A done task's historical needs-input flag is not a live cause (#1351).
     expect(
-      taskCause(taskInput({ id: "5", status: "done", needsInput: true, needsInputReason: "dev-error" })),
+      taskCause(
+        taskInput({ id: "5", status: "done", needsInput: true, needsInputReason: "dev-error" }),
+      ),
     ).toBeNull();
   });
 });
@@ -205,7 +207,12 @@ describe("recommendActions", () => {
     const actions = recommendActions(
       baseInput({
         tasks: [
-          taskInput({ id: "0100", status: "done", needsInput: true, needsInputReason: "dev-error" }),
+          taskInput({
+            id: "0100",
+            status: "done",
+            needsInput: true,
+            needsInputReason: "dev-error",
+          }),
           taskInput({ id: "0101", status: "active", needsInput: true, isArchived: true }),
         ],
       }),
@@ -246,9 +253,10 @@ describe("recommendActions", () => {
         ],
       }),
     );
-    expect(
-      actions.filter((a) => a.id.startsWith("handoff-failed:")).map((a) => a.taskId),
-    ).toEqual(["0120", "0121"]);
+    expect(actions.filter((a) => a.id.startsWith("handoff-failed:")).map((a) => a.taskId)).toEqual([
+      "0120",
+      "0121",
+    ]);
   });
 
   it("flags an active needs-input task once its hold has expired", () => {
