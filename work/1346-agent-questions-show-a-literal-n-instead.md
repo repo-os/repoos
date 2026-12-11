@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/agent-questions-show-a-literal-n-instead
 created_at: "2026-12-11T07:28:47Z"
-updated_at: "2026-12-11T07:28:55Z"
+updated_at: "2026-12-11T07:31:30Z"
 ---
 ## Problem
 
@@ -31,6 +31,31 @@ Each question shows as its own numbered item, and any line breaks inside a quest
 
 Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `TaskDrawer.vue` and `PmChatSurface.vue`, and their styles in `style.css`. Keep plain-text Q&A as is; no new UI.
 
+## Shots
+```json
+[
+{
+  "label": "Questions with separate items and preserved line breaks",
+  "target": "default",
+  "route": "/work?task=9999",
+  "highlight": ".questions-for-you-list",
+  "state": "drawer:questions"
+},
+{
+  "label": "Questions in the PM tab",
+  "target": "default",
+  "route": "/work?task=9999",
+  "highlight": ".pm-open-questions-list",
+  "steps": [
+    {
+      "click": ".questions-for-you-answer"
+    }
+  ],
+  "state": "drawer:questions"
+}
+]
+```
+
 ## Screenshots
 
 ![Four questions run together with literal \n in the banner and PM tab](/api/tasks/1346/attachments/att_f8c94bfc-0c14-4f2c-83dc-bc02aa5a5e8e.webp)
@@ -41,3 +66,4 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 - 2026-12-11T07:28:48Z · screenshots
 - 2026-12-11T07:28:54Z · status inbox→ready
 - 2026-12-11T07:28:55Z · status ready→active, branch
+- 2026-12-11T07:31:30Z · body
