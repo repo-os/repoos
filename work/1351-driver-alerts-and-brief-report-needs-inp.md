@@ -3,19 +3,13 @@ id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
-debug_tldr: "Codex agent hit its OpenAI usage limit — add credits or wait until 6:53 PM, then retry the task."
-debug_tldr_at: "2026-12-11T09:57:03Z"
-debug_tldr_key: "dev-error|Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-and-brief-report-needs-inp
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T09:57:03Z"
+updated_at: "2026-12-11T09:57:07Z"
 dev_error_count: 1
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"}]"
 ---
@@ -45,3 +39,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T09:56:31Z · status ready→active, branch
 - 2026-12-11T09:56:57Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-11T09:56:57Z · engineer crash recovery: resuming codex + gpt-6.1-terra (1/3 crashes in 30m) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
+- 2026-12-11T09:57:07Z · needs_input
