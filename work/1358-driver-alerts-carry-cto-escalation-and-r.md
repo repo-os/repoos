@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T18:43:51Z"
-updated_at: "2026-12-11T18:43:51Z"
+updated_at: "2026-12-11T18:43:57Z"
 ---
 ## Summary
 Needs-input alerts from `repoos watch --needs-driver` show only the machine reason for `cto-escalation` and `identical-handoff-failures`. The detail exists only in the activity log (`src/server/cto.ts`, `src/server/handoff-failure-loop.ts`). Record it where the driver brief can carry it (e.g. set `needsInputDetail`) so alerts say what is wrong.
@@ -22,7 +22,12 @@ Needs-input alerts from `repoos watch --needs-driver` show only the machine reas
 - A cto-escalation alert and an identical-handoff-failures alert include the escalation reason / failure detail.
 - Tests cover both.
 
+## Problem
+Drivers see only a machine reason for these two alerts and must dig through the activity log to learn what is wrong.
+
+
 ## Activity
 
 - 2026-12-11T18:43:51Z · created · t@t
 - 2026-12-11T18:43:51Z · needs_input
+- 2026-12-11T18:43:57Z · body: Problem (added)
