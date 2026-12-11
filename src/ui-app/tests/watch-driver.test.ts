@@ -299,6 +299,7 @@ it("persists seen alerts across restarts, detects retries, and allows --all", as
     };
     await run();
     expect(events).toEqual(["engineer-crashed: dev-error: CLI crashed during check"]);
+    expect((await driverItems(api))[0].at).toBe("2026-01-01T00:00:00Z");
     await run();
     expect(events).toHaveLength(1);
     await run(true);
