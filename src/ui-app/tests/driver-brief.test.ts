@@ -229,6 +229,78 @@ describe("recommendActions", () => {
     expect(actions.find((a) => a.id === "hosts:recent-hung")?.owner).toBe("human");
   });
 
+  it.each([
+    ["done", "done", false, [], false],
+    ["archived", "review", true, [], false],
+    [
+      "later success",
+      "review",
+      false,
+      [{ taskId: "0030", outcome: "succeeded", at: "2026-10-07T11:00:00Z", reason: "" }],
+      false,
+    ],
+    [
+      "earlier success",
+      "review",
+      false,
+      [{ taskId: "0030", outcome: "succeeded", at: "2026-10-07T09:00:00Z", reason: "" }],
+      true,
+    ],
+    ["review failure", "review", false, [], true],
+  ] as const)(
+    "handles a failed close-out with %s",
+    (_label, status, isArchived, outcomes, expected) => {
+      const actions = recommendActions(
+        baseInput({
+          tasks: [taskInput({ id: "0030", status, isArchived })],
+          closeOutJobs: [
+            {
+              taskId: "0030",
+              title: "Task",
+              phase: "failed",
+              enqueuedAt: null,
+              queuePosition: -1,
+              reason: null,
+              failedAt: "2026-10-07T10:00:00Z",
+            },
+          ],
+          closeOutOutcomes: [...outcomes],
+        }),
+      );
+      expect(actions.some((a) => a.id === "retry-close-out:0030")).toBe(expected);
+    },
+  );
+
+  it.each([
+    ["null failedAt", null, "2026-10-07T09:00:00Z", true],
+    ["null failedAt", null, "2026-10-07T11:00:00Z", false],
+    ["invalid failedAt", "not-a-timestamp", "2026-10-07T09:00:00Z", true],
+    ["invalid failedAt", "not-a-timestamp", "2026-10-07T11:00:00Z", false],
+    ["no anchor times", null, "2026-10-07T11:00:00Z", true],
+  ] as const)(
+    "orders outcomes against enqueue when failedAt is unknown (%s, success %s)",
+    (_label, failedAt, successAt, expectRetry) => {
+      const actions = recommendActions(
+        baseInput({
+          tasks: [taskInput({ id: "0030", status: "review" })],
+          closeOutJobs: [
+            {
+              taskId: "0030",
+              title: "Task",
+              phase: "failed",
+              enqueuedAt: _label === "no anchor times" ? null : "2026-10-07T10:00:00Z",
+              queuePosition: -1,
+              reason: null,
+              failedAt,
+            },
+          ],
+          closeOutOutcomes: [{ taskId: "0030", outcome: "succeeded", at: successAt, reason: "" }],
+        }),
+      );
+      expect(actions.some((a) => a.id === "retry-close-out:0030")).toBe(expectRetry);
+    },
+  );
+
   it("says the board is clear when nothing is waiting", () => {
     const actions = recommendActions(baseInput());
     expect(actions).toHaveLength(1);

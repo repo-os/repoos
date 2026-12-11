@@ -1,0 +1,12 @@
+{
+  "taskId": "1350",
+  "round": 3,
+  "at": "2026-12-11T12:38:04.499Z",
+  "agent": "cursor",
+  "model": "composer-2.5",
+  "branch": "feat/driver-brief-keeps-saying-to-retry-faile",
+  "baseSha": "60fa4c32e2218cfbd74f576e9d2a79843dd33361",
+  "sourceSha": "525d2f67ffec86ddd8e863aaeb13c44dbffb951f",
+  "wordCount": 198,
+  "markdown": "## TL;DR\n\nDriver brief no longer recommends retrying failed close-outs for done, archived, or already-succeeded tasks. `unresolvedFailedCloseOuts` centralises that logic for Next actions and the failed close-outs list. Review round 2 added a fallback when `failedAt` is missing or invalid so a recorded success still clears the stale retry.\n\n## Work and rationale\n\nIntegration jobs can stay in `failed` phase while the task moves on. Recommendations must join job rows to live task status and the close-out outcome history. Only `review` tasks are retry candidates; succeeded outcomes after `failedAt` suppress the row.\n\nWhen `failedAt` is null (as the server often passes through), comparing with `NaN` meant successes never suppressed the retry. If the failure time is unknown, any succeeded outcome for that task now suppresses the recommendation; when it is known, ordering still uses parsed timestamps.\n\n## Approaches tried\n\nMerged main’s `unresolvedFailedCloseOuts` helper with review-only filtering. Round 2 tightened outcome matching with `Number.isFinite` guards instead of relying on `> NaN`.\n\n## Challenges and blockers\n\nMerge with #1348 on `driver-brief.ts`. Handoff once timed out server-side; a later finalization passed before round-2 send-back.\n\n## Key learnings\n\nNullable job timestamps need explicit fallbacks in comparisons. One helper keeps watch, brief, and Next actions aligned.\n\n## Generated change summary\n\nBase tree: `60fa4c32e2218cfbd74f576e9d2a79843dd33361`\nSource tree: `7cbe3bb6e296dec4aa0c9975ea396324f4e6c261`\n\n- M src/core/driver-brief.ts: +7 / −7\n- M src/ui-app/tests/driver-brief.test.ts: +34 / −0"
+}
