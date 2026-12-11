@@ -11,7 +11,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T10:02:47Z"
+updated_at: "2026-12-11T10:02:49Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -68,3 +68,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T10:01:46Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T10:02:46Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T10:02:47Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Merging #1348's helper with #1350's stricter review-only filter and resolving conflicts. · stderr: Reading additional input from stdin... 2026-12-11T09:57:02.745598Z ERROR codex_core::session: failed to record rollout items: thread 01a26486-7f4e-7140-a370-e28aae7523ce not found
+- 2026-12-11T10:02:49Z · message_delivered: 1 message(s)
