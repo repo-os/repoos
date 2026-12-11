@@ -1,0 +1,12 @@
+{
+  "taskId": "1353",
+  "round": 1,
+  "at": "2026-12-11T19:18:38.172Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/teach-agents-on-any-repoos-project-to-us",
+  "baseSha": "31d085d5c59a52a7370acfbf873f244175ba5347",
+  "sourceSha": "fc0f46c6653be44208d799cadfb541be8139cd27",
+  "wordCount": 259,
+  "markdown": "## TL;DR\n\nAdded a short driver-alert workflow to the generated agent instructions, this repository's driver guidance, and the existing user guide.\n\n## Work and rationale\n\nThe init template now tells board drivers to run `repoos watch --needs-driver --once` in the background, act on the alert, and run it again. The optional RepoOS instructions for existing agent files carry the same guidance, so both initialization paths teach the workflow. This repository's AGENTS.md includes the same reminder next to its existing driver instructions and remains below the size limit.\n\nThe user guide places a brief how-to next to the driver brief. That page is already in the documentation navigation and therefore included in the generated agent indexes. It also explains that previously reported conditions are suppressed until they clear and recur, points to `--all` for conditions already waiting, and links to the CLI reference for details. The instructions tell drivers to re-read live state before acting.\n\n## Approaches tried\n\nUsed the existing navigable guide instead of adding a separate page and navigation entry. Verified the documented flags with `repoos watch --help` and checked the CLI reference for the watch's persistence and startup behavior.\n\n## Challenges and blockers\n\nNo blocker arose. The watch records reported conditions, so the how-to distinguishes a new alert batch from previously reported conditions and calls out the startup override.\n\n## Key learnings\n\nA one-shot background watch fits the driver loop: after acting on a batch, start a new watch and consult live board state before each action. The generated documentation indexes already include the selected guide through the documentation build.\n\n## Generated change summary\n\nBase tree: `31d085d5c59a52a7370acfbf873f244175ba5347`\nSource tree: `454c00d7eb9398dfc0bac759dea9479dd7d91584`\n\n- M AGENTS.md: +2 / −0\n- M src/commands/init.ts: +5 / −0\n- M user-docs/running-with-agents.md: +13 / −0"
+}

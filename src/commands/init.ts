@@ -221,6 +221,9 @@ hand off with \`repoos mv <id> review\`; see the operating loop below.
 
 ## Operating loop
 
+Driving the board? Run \`repoos watch --needs-driver --once\` in the background
+instead of polling; act on the alert, then run it again.
+
 For a RepoOS-managed task runner:
 
 1. Read this file, your assigned task under \`${workDir}/\`, and relevant
@@ -407,6 +410,8 @@ tasks; do not hand-edit task files. Read the relevant project docs before
 starting work, run \`repoos check\` before handoff, and await human approval
 through RepoOS's **Move to done**. The reviewer is advisory. A Git remote does
 not require a PR; close-out validates and merges through RepoOS.
+Driving the board? Run \`repoos watch --needs-driver --once\` in the background
+instead of polling; act on the alert, then run it again.
 `;
 
 /**
