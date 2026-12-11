@@ -6,11 +6,12 @@
  * trigger/error recording, and the Settings/`repoos.toml` contract.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CTOMonitor } from "../../server/cto-monitor.js";
 import { CTOManager } from "../../server/cto.js";
+import { parseTask } from "../../core/task.js";
 import { getConfigSchema, loadConfig } from "../../core/config.js";
 import { getRepoOSDb, resetDbInstance } from "../../core/db.js";
 import type { Agent, RepoOSConfig, Task } from "../../core/types.js";
@@ -438,6 +439,26 @@ describe("CTO monitor skip-when-healthy (#0649)", () => {
 
     await monitor.checkNow("timer");
     expect(runs).toHaveLength(1);
+  });
+});
+
+describe("CTO escalation detail", () => {
+  it("persists the escalation reason for driver alerts", () => {
+    const root = tempRoot();
+    const config = configFor(root);
+    const absPath = join(root, "0001-task.md");
+    writeFileSync(absPath, '---\nid: "0001"\ntitle: Task\nstatus: active\n---\n');
+    const manager = new CTOManager(config, () => {});
+    expect(manager.setNeedsInput(absPath, "Review stalled after repeated failures")).toBe(true);
+    const task = parseTask({
+      content: readFileSync(absPath, "utf8"),
+      absPath,
+      root,
+      defaultStatus: config.defaultStatus,
+      defaultAssignee: config.defaultAssignee,
+    });
+    expect(task.needsInputReason).toBe("cto-escalation");
+    expect(task.needsInputDetail).toBe("Review stalled after repeated failures");
   });
 });
 

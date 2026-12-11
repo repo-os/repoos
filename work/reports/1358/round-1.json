@@ -1,0 +1,12 @@
+{
+  "taskId": "1358",
+  "round": 1,
+  "at": "2026-12-11T20:55:31.361Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/driver-alerts-carry-cto-escalation-and-r",
+  "baseSha": "06bafbef3d5ece225a042d69a4fb87121f285ba9",
+  "sourceSha": "acc203706348f6b78ed64aaef79f9f4d7eae40f2",
+  "wordCount": 217,
+  "markdown": "## TL;DR\n\nCTO escalations and repeated handoff failures now persist their diagnostic text in the needs-input detail field, allowing the existing driver brief and watch alert formatting to show it.\n\n## Work and rationale\n\nThe CTO escalation path already receives a reason and records it in activity; it now also stores that reason as needs-input detail. The watchdog parking path likewise stores the failure detail it already receives. Both retain their existing machine-readable reasons and activity entries. This uses the existing task serialization and driver brief handling rather than introducing another alert format.\n\nThe CTO test writes an escalation to a temporary task and parses it back, checking the machine reason and detail. The existing watchdog integration test now checks the persisted failure detail after the repeated-failure parking flow.\n\n## Approaches tried\n\nThe change was made at the two flag-writing sites identified in the task. Existing brief and watch handling already carries the detail, so no changes to their formatting were necessary.\n\n## Challenges and blockers\n\nNo implementation blockers were encountered. Existing needs-input flags retain their established idempotent behavior; this change applies when these paths raise the flag.\n\n## Key learnings\n\nThe activity log held the diagnostic information already, but driver alerts consume the structured needs-input detail field. Writing both at the source keeps those views consistent for newly raised alerts.\n\n## Generated change summary\n\nBase tree: `06bafbef3d5ece225a042d69a4fb87121f285ba9`\nSource tree: `aec78903987e23764212d9b5fc72382e227b330c`\n\n- M src/server/cto.ts: +1 / −0\n- M src/server/handoff-failure-loop.ts: +1 / −0\n- M src/ui-app/tests/cto-monitor-skip.test.ts: +22 / −1\n- M src/ui-app/tests/task-watchdog.test.ts: +1 / −0"
+}
