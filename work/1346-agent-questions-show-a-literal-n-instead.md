@@ -71,3 +71,4 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 - 2026-12-11T07:47:23Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T07:49:00Z · note: ui verification passed: 2 of 2 shots captured with clean console
 - 2026-12-11T07:49:01Z · status active→review
+- 2026-12-11T07:49:01Z · message_queued at 2026-12-11T07:49:01.918Z
