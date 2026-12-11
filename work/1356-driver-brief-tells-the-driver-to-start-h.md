@@ -1,18 +1,19 @@
 ---
-last_close_out_gate_ms: 940828
-last_close_out_gate_at: "2026-12-11T19:59:41.185Z"
 id: "1356"
 title: Driver brief tells the driver to start human-only tasks
 type: bug
-status: review
+status: done
 priority: p2
 area: core
 depends_on: ["1352"]
+merged_commit: 7968534efd74e28075e83d37b1c042e2361a6d92
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-tells-the-driver-to-start-h
 created_at: "2026-12-11T13:41:07Z"
 updated_at: "2026-12-11T19:59:41Z"
+last_close_out_gate_ms: 940828
+last_close_out_gate_at: "2026-12-11T19:59:41.185Z"
 review_passes: 1
 ---
 ## Problem
