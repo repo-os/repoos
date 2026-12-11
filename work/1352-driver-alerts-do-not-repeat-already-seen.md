@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T13:39:11Z"
+updated_at: "2026-12-11T13:49:00Z"
 ---
 ## Problem
 
@@ -41,10 +41,10 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - Do not alert that an engineer is stuck while its process is alive with a running child command or remote check, or until the existing watchdog has had its chance to recover it.
 - A test covers a quiet engineer that is running a long command.
 
-
 ## Activity
 
 - 2026-12-11T09:57:58Z · created · t@t
 - 2026-12-11T10:05:51Z · body: False stuck alerts (added)
 - 2026-12-11T13:39:10Z · status inbox→ready
 - 2026-12-11T13:39:11Z · status ready→active, branch
+- 2026-12-11T13:49:00Z · body
