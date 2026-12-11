@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/allowlist-groups-an-expired-project-paus
 created_at: "2026-12-11T03:38:16Z"
-updated_at: "2026-12-11T04:45:20Z"
+updated_at: "2026-12-11T05:00:56Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ Look at the merge in `src/core/allowlist-groups.ts`.
 - 2026-12-11T03:38:16Z · created · t@t
 - 2026-12-11T04:45:17Z · status inbox→ready
 - 2026-12-11T04:45:20Z · status ready→active, branch
+- 2026-12-11T05:00:56Z · body
