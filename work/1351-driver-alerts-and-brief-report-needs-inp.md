@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 588874
-last_close_out_gate_at: "2026-12-11T13:38:32.155Z"
 id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: 49a7656fec4603eb4a8cb3476ef5d4aa1f249822
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-and-brief-report-needs-inp
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:56:24Z"
 updated_at: "2026-12-11T13:38:32Z"
+last_close_out_gate_ms: 588874
+last_close_out_gate_at: "2026-12-11T13:38:32.155Z"
 review_passes: 2
 review_rounds: 1
 handoff_signal_retry_count: 1
