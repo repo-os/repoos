@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
-updated_at: "2026-12-11T16:10:18Z"
+updated_at: "2026-12-11T16:33:31Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -75,3 +75,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T16:10:16Z · message_delivered: 1 message(s)
 - 2026-12-11T16:10:16Z · status review→active
 - 2026-12-11T16:10:18Z · CTO nudge: held — remote validation is running
+- 2026-12-11T16:33:31Z · body
