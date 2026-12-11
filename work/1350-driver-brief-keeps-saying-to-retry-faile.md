@@ -122,3 +122,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:39:07Z · message_delivered: 1 message(s)
 - 2026-12-11T12:39:08Z · status review→active
 - 2026-12-11T12:46:39Z · message_queued at 2026-12-11T12:46:39.006Z
+- 2026-12-11T12:46:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
