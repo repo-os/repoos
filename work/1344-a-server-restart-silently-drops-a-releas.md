@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T02:52:33Z"
-updated_at: "2026-12-11T02:52:37Z"
+updated_at: "2026-12-11T02:52:38Z"
 ---
 ## Problem
 v0.5.101 was released at 2026-12-10T22:44:30Z and the server was restarted about a minute later. The release email never arrived: the wait for GitHub to publish assets runs only in memory (startCutReleaseEmail / waitForPublishedRelease in src/server/release-email.ts), so the restart dropped it. The record in .repoos/release-emails.json stayed `pending`, and `repoos restart` reported no in-flight work. It was sent by hand with POST /api/release/email/send.
@@ -28,10 +28,9 @@ _What should the end experience be?_
 - [ ] `repoos restart` lists a waiting release email as in-flight work.
 - [ ] A test covers a restart between the release and GitHub publishing.
 
-
 ## Notes for AI
+Start at src/server/release-email.ts (deliverCutReleaseEmail, getReleaseEmailRecord treats an orphaned pending record as failed on read, resendReleaseEmail). Use fake recipients and a fake sender in tests; never send real mail.
 
-_Constraints, files to touch, things NOT to do._
 
 ## Screenshots
 
@@ -44,3 +43,4 @@ _Constraints, files to touch, things NOT to do._
 - 2026-12-11T02:52:35Z · needs_input
 - 2026-12-11T02:52:36Z · body: Problem (added 1, removed 1)
 - 2026-12-11T02:52:37Z · body: Acceptance criteria (added 4, removed 1)
+- 2026-12-11T02:52:38Z · body: Notes for AI (added 1, removed 1)
