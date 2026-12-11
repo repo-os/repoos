@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T09:54:25Z"
+updated_at: "2026-12-11T09:54:26Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 ---
@@ -55,3 +55,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T09:54:22Z · note: send-back — returned to active for engineer follow-up
 - 2026-12-11T09:54:25Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-11T09:54:25Z · message_delivered: 1 message(s)
+- 2026-12-11T09:54:26Z · message_queued at 2026-12-11T09:54:26.109Z
