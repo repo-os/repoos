@@ -17,7 +17,7 @@ import {
 } from "../core/agent-run-tmpdir.js";
 import { agentSilenceCountsAsStalled } from "../core/active-task-card.js";
 import { agentSpawnErrorMessage } from "../core/agent-spawn-error.js";
-import { agentBinaryEnv, resolveAgentBinary } from "../core/detect.js";
+import { agentBinaryEnv, resolveAgentBinary, resolveBinary } from "../core/detect.js";
 import { CURSOR_LOGIN_COMMAND } from "../core/cursor-auth.js";
 import { copilotAutoTierModelArgs, enrichAgentFailureDetail } from "../core/copilot-auto-tier.js";
 import { copilotNamedModelArgs } from "../core/copilot-models.js";
@@ -8063,6 +8063,10 @@ export class AgentRunner {
       // Per-harness env (e.g. CRUSH_CLIENT_SERVER=0) applied last so it cannot
       // be clobbered by the lifecycle bookkeeping above.
       harnessChildEnv(cmd, agentEnv);
+      const resolvedCmd = resolveAgentBinary(cmd, agentEnv);
+      if (resolvedCmd && !resolveBinary(cmd, agentEnv.PATH)) {
+        Object.assign(agentEnv, agentBinaryEnv(resolvedCmd, agentEnv));
+      }
       if (!opts.review) {
         applyEngineerResourceEnv(agentEnv, this.config);
         const shimDir = installEngineerPathShims(
@@ -8078,8 +8082,6 @@ export class AgentRunner {
         runId,
       );
       applyAgentRunTmpEnv(agentEnv, runTmp.dir);
-      const resolvedCmd = resolveAgentBinary(cmd, agentEnv);
-      if (resolvedCmd) Object.assign(agentEnv, agentBinaryEnv(resolvedCmd, agentEnv));
       proc = spawn(resolvedCmd ?? cmd, args, {
         cwd,
         stdio: ["ignore", outFd, errFd],
