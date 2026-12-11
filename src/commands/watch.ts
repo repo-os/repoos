@@ -91,6 +91,8 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
       add(recommendation.id.split(":")[0], recommendation.taskId, recommendation.title);
     }
   }
+  for (const crash of brief.crashedEngineers ?? [])
+    add("engineer-crashed", crash.taskId, crash.reason);
   for (const job of brief.failedCloseOuts)
     add("close-out-failed", job.taskId, job.reason || "close-out failed");
   const review = brief.tasksByStatus.find((g) => g.status === "review")?.tasks ?? [];
@@ -129,7 +131,8 @@ export async function runDriverWatchLoop(
       if (res.status === 401 && (await api.reauthenticate())) continue;
       if (!res.ok) throw new RepoOsApiError(`SSE failed: HTTP ${res.status}`, res.status);
     } catch (err) {
-      if (err instanceof RepoOsApiError && err.status === 0) throw err;
+      if (!opts.shouldContinue()) return;
+      if (err instanceof RepoOsApiError && (err.status === 401 || err.status === 403)) throw err;
       await sleep(opts.reconnectMs ?? 2000);
       continue;
     }
@@ -154,6 +157,12 @@ export async function runDriverWatchLoop(
         });
         if (changed) await refresh();
       }
+    } catch (err) {
+      // A failed snapshot is not a clear snapshot: keep the dedupe state and
+      // reconnect so events arriving during the outage are reconciled.
+      if (!opts.shouldContinue()) return;
+      if (err instanceof RepoOsApiError && (err.status === 401 || err.status === 403)) throw err;
+      await sleep(opts.reconnectMs ?? 2000);
     } finally {
       await reader?.cancel().catch(() => {});
     }

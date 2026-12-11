@@ -277,7 +277,7 @@ export const GROUPS: readonly CommandGroup[] = [
         name: "watch",
         usage: "watch [--needs-driver] [--once] [--json] [--task <id>] [--port N]",
         desc: "Stream board SSE events for external driver sessions (GET /api/events)",
-        flags: "--json · --task · --port",
+        flags: "--needs-driver · --once · --json · --task · --port",
       },
       {
         name: "driver",

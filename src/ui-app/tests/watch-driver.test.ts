@@ -6,6 +6,7 @@ function fixture() {
   return {
     generatedAt: "2026-01-01T00:00:00Z",
     recommendations: [] as { id: string; title: string; taskId: string }[],
+    crashedEngineers: [] as { taskId: string; reason: string }[],
     failedCloseOuts: [] as { taskId: string; reason: string }[],
     tasksByStatus: [] as { status: string; tasks: { id: string }[] }[],
     runningAgents: [] as object[],
@@ -28,12 +29,14 @@ describe("driver watch snapshots", () => {
       { id: "handoff-failed:2", title: "needs input", taskId: "2" },
       { id: "approve:3", title: "review", taskId: "3" },
     ];
+    brief.crashedEngineers = [{ taskId: "6", reason: "crashed" }];
     brief.failedCloseOuts = [{ taskId: "4", reason: "timed out" }];
     brief.tasksByStatus = [{ status: "review", tasks: [{ id: "3" }] }];
     brief.eligibleReadyTaskIds = ["5"];
     expect((await driverItems(apiFor(brief, true))).map((i) => i.type)).toEqual([
       "restart-stalled",
       "handoff-failed",
+      "engineer-crashed",
       "close-out-failed",
       "landable",
       "start",
@@ -77,3 +80,43 @@ describe("driver watch snapshots", () => {
     expect(seen).toEqual(["start", "start"]);
   });
 });
+
+it.each(["brief", "landable"])(
+  "reconnects after a transient %s snapshot error without losing deduplication",
+  async (failure) => {
+    const brief = fixture();
+    brief.eligibleReadyTaskIds = ["5"];
+    if (failure === "landable") brief.tasksByStatus = [{ status: "review", tasks: [{ id: "3" }] }];
+    let streams = 0;
+    let attempts = 0;
+    const api = {
+      fetchEventStream: async () => {
+        streams++;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.enqueue(new TextEncoder().encode('data: {"type":"task.updated"}\n\n'));
+              c.close();
+            },
+          }),
+        );
+      },
+      requestOk: async (_method: string, path: string) => {
+        if (
+          (failure === "brief" ? path.includes("brief") : path.includes("landable")) &&
+          ++attempts === 2
+        )
+          throw new Error("transient");
+        return path.includes("landable") ? { landable: false } : brief;
+      },
+    } as unknown as RepoOsApi;
+    const seen: string[] = [];
+    await runDriverWatchLoop(
+      api,
+      { json: false, reconnectMs: 0, shouldContinue: () => streams < 3 },
+      (item) => seen.push(item.type),
+    );
+    expect(streams).toBe(3);
+    expect(seen).toEqual(["start"]);
+  },
+);

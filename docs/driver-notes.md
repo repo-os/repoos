@@ -290,7 +290,7 @@ it, then queue it again. The full procedure is in
 
 `repoos watch --needs-driver` subscribes to board changes and prints actionable
 items already waiting at startup and when new ones arise: landable reviews,
-stalled engineers or tasks needing input, failed close-outs (including timeouts),
+stalled or crashed engineers, tasks needing input, failed close-outs (including timeouts),
 and eligible ready work when nothing is running. It reconciles against the
 driver brief and the landability check; ordinary progress and repeated events do
 not produce output. A resolved item can be reported again if it recurs.
