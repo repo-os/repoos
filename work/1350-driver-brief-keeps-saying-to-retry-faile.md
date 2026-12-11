@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:10:35Z"
+updated_at: "2026-12-11T08:15:40Z"
 ---
 ## Problem
 
@@ -34,3 +34,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:10:12Z · created · t@t
 - 2026-12-11T08:10:33Z · status inbox→ready
 - 2026-12-11T08:10:35Z · status ready→active, branch
+- 2026-12-11T08:15:40Z · message_queued at 2026-12-11T08:15:40.638Z
