@@ -2,14 +2,14 @@
 id: "1346"
 title: Agent questions show a literal \n instead of line breaks
 type: bug
-status: active
+status: review
 priority: p2
 area: [core, web]
 assigned_to: ai
 created_by: t@t
 branch: feat/agent-questions-show-a-literal-n-instead
 created_at: "2026-12-11T07:28:47Z"
-updated_at: "2026-12-11T07:28:55Z"
+updated_at: "2026-12-11T07:49:01Z"
 ---
 ## Problem
 
@@ -41,3 +41,4 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 - 2026-12-11T07:28:48Z · screenshots
 - 2026-12-11T07:28:54Z · status inbox→ready
 - 2026-12-11T07:28:55Z · status ready→active, branch
+- 2026-12-11T07:49:01Z · status active→review
