@@ -3,6 +3,9 @@ id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)"
 priority: p2
 area: core
 assigned_to: ai
@@ -11,12 +14,13 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T10:42:42Z"
+updated_at: "2026-12-11T10:48:05Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_passes: 1
 handoff_signal_retry_count: 2
-dev_error_count: 1
+dev_error_count: 2
+engineer_crash_log: "[{\"cli\":\"cursor\",\"model\":\"composer-2.5\",\"at\":\"2026-12-11T10:47:35.966Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -75,3 +79,5 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T10:41:32Z · message_queued at 2026-12-11T10:41:32.973Z
 - 2026-12-11T10:41:36Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T10:42:42Z · message_delivered: 1 message(s)
+- 2026-12-11T10:47:35Z · agent exited with an error (cursor) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
+- 2026-12-11T10:48:05Z · engineer crash recovery: resuming cursor + composer-2.5 (1/12 crashes in 30m) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
