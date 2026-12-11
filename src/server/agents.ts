@@ -17,6 +17,7 @@ import {
 } from "../core/agent-run-tmpdir.js";
 import { agentSilenceCountsAsStalled } from "../core/active-task-card.js";
 import { agentSpawnErrorMessage } from "../core/agent-spawn-error.js";
+import { agentBinaryEnv, resolveAgentBinary } from "../core/detect.js";
 import { CURSOR_LOGIN_COMMAND } from "../core/cursor-auth.js";
 import { copilotAutoTierModelArgs, enrichAgentFailureDetail } from "../core/copilot-auto-tier.js";
 import { copilotNamedModelArgs } from "../core/copilot-models.js";
@@ -1519,9 +1520,16 @@ function execFileOutput(
   env?: NodeJS.ProcessEnv,
 ): Promise<string | null> {
   return new Promise((resolve) => {
-    execFile(command, args, { cwd, encoding: "utf8", timeout, env }, (error, stdout) => {
-      resolve(error ? null : stdout);
-    });
+    const resolved = resolveAgentBinary(command, env ?? process.env, cwd);
+    const childEnv = resolved ? agentBinaryEnv(resolved, env ?? process.env) : env;
+    execFile(
+      resolved ?? command,
+      args,
+      { cwd, encoding: "utf8", timeout, env: childEnv },
+      (error, stdout) => {
+        resolve(error ? null : stdout);
+      },
+    );
   });
 }
 
@@ -5236,7 +5244,9 @@ export function runPrompt(
     }
     let proc: ChildProcess;
     const startedAt = Date.now();
-    const childEnv = harnessChildEnv(cmd, { ...process.env });
+    let childEnv = harnessChildEnv(cmd, { ...process.env });
+    const resolvedCmd = resolveAgentBinary(cmd, childEnv, cwd);
+    if (resolvedCmd) childEnv = agentBinaryEnv(resolvedCmd, childEnv);
     let runTmpId: string | undefined;
     if (opts.repoRoot && opts.cacheDir) {
       runTmpId = opts.runId ?? randomUUID();
@@ -5245,7 +5255,7 @@ export function runPrompt(
       applyAgentRunTmpEnv(childEnv, handle.dir);
     }
     try {
-      proc = spawn(cmd, args, {
+      proc = spawn(resolvedCmd ?? cmd, args, {
         cwd,
         stdio: ["ignore", "pipe", "pipe"],
         // Inherit the server env (minus the per-harness override below): a
@@ -8060,6 +8070,10 @@ export class AgentRunner {
       // Per-harness env (e.g. CRUSH_CLIENT_SERVER=0) applied last so it cannot
       // be clobbered by the lifecycle bookkeeping above.
       harnessChildEnv(cmd, agentEnv);
+      const resolvedCmd = resolveAgentBinary(cmd, agentEnv, cwd);
+      if (resolvedCmd) {
+        Object.assign(agentEnv, agentBinaryEnv(resolvedCmd, agentEnv));
+      }
       if (!opts.review) {
         applyEngineerResourceEnv(agentEnv, this.config);
         const shimDir = installEngineerPathShims(
@@ -8075,7 +8089,7 @@ export class AgentRunner {
         runId,
       );
       applyAgentRunTmpEnv(agentEnv, runTmp.dir);
-      proc = spawn(cmd, args, {
+      proc = spawn(resolvedCmd ?? cmd, args, {
         cwd,
         stdio: ["ignore", outFd, errFd],
         env: agentEnv,
@@ -10491,11 +10505,13 @@ export class AgentRunner {
         this.config.cacheDir ?? ".repoos",
         `kiro-list-${randomUUID()}`,
       );
-      const listEnv = { ...process.env };
+      let listEnv = { ...process.env };
+      const listBinary = resolveAgentBinary("kiro-cli", listEnv, cwd);
+      if (listBinary) listEnv = agentBinaryEnv(listBinary, listEnv);
       applyAgentRunTmpEnv(listEnv, listTmp.dir);
       const cleanupListTmp = (): void => listTmp.cleanup();
       try {
-        proc = spawn("kiro-cli", ["chat", "--list-sessions", "--format", "json"], {
+        proc = spawn(listBinary ?? "kiro-cli", ["chat", "--list-sessions", "--format", "json"], {
           cwd,
           stdio: ["ignore", "pipe", "pipe"],
           env: listEnv,

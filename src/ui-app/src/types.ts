@@ -1557,6 +1557,7 @@ export interface DetectedBinary {
 }
 
 export interface DetectedAgent {
+  outsidePath?: boolean;
   id: string;
   name: string;
   /** Canonical configured CLI id, when this detector row is drivable. */

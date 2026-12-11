@@ -1,0 +1,12 @@
+{
+  "taskId": "1355",
+  "round": 2,
+  "at": "2026-12-11T16:38:24.502Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/detect-coding-agents-installed-through-n",
+  "baseSha": "35068319bb76ee0bd84988b33523161f79dd0ac0",
+  "sourceSha": "d0cc0782f52b4010c65ed8194e7de175761207f7",
+  "wordCount": 222,
+  "markdown": "## TL;DR\n\nAddressed review findings by sharing agent resolution across launches and probes, selecting managed Node where needed, and correcting version and relative PATH handling.\n\n## Work and rationale\n\nThe resolver now considers known aliases for launches and searches version manager directories consistently with detection. Model discovery, model tests, certification and Crush/Kiro session probes use the same resolution and child environment. Relative PATH entries are resolved against the child's working directory. The child environment includes a managed Node directory when the executable and inherited PATH do not provide Node. Version ordering normalizes the v prefix and places final versions above prereleases.\n\n## Approaches tried\n\nKept existing PATH precedence and retained engineer resource shim precedence. Added regression cases using fake home directories for cross-manager versions, aliases, npm prefixes and relative paths. Ran the detection and driver suites and exercised the existing model and certification suites.\n\n## Challenges and blockers\n\nA local model suite server test sets PATH to an empty directory and its server index build cannot find bun in that environment; the remaining model tests passed in isolation. The required scoped check determines the final gate result.\n\n## Key learnings\n\nFinding an executable is only part of the workflow: each independent probe and launch must choose the same binary and provide its interpreter. Relative PATH entries must be interpreted in the child process working directory.\n\n## Generated change summary\n\nBase tree: `35068319bb76ee0bd84988b33523161f79dd0ac0`\nSource tree: `27c084f842d5f507ae9dd9aecc716c3bfd04a9c3`\n\n- M src/commands/certify.ts: +7 / −3\n- M src/core/agent-contract.ts: +11 / −4\n- M src/core/detect.ts: +45 / −13\n- M src/core/models.ts: +10 / −8\n- M src/server/agents.ts: +16 / −7\n- M src/server/model-test.ts: +5 / −2\n- M src/ui-app/tests/detect.test.ts: +27 / −0"
+}
