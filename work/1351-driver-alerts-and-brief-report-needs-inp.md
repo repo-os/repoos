@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T12:04:49Z"
+updated_at: "2026-12-11T12:06:38Z"
 handoff_signal_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
@@ -95,3 +95,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T12:04:49Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T12:04:49Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Running verification in smaller steps, then requesting handoff — full `repoos check` has been timing out on the server. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... RetriableError: Connection stalled
 - 2026-12-11T12:04:49Z · message_delivered: 1 message(s)
+- 2026-12-11T12:06:38Z · message_queued at 2026-12-11T12:06:38.666Z
