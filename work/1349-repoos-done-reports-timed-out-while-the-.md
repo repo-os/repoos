@@ -2,7 +2,7 @@
 id: "1349"
 title: "repoos done reports \"Timed out\" while the close-out is still running and later succeeds"
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
