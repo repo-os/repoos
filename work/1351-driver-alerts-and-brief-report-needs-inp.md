@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T12:48:28Z"
+updated_at: "2026-12-11T12:51:39Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -128,3 +128,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T12:48:28Z · note: review pass 1: needs some work
 - 2026-12-11T12:48:28Z · message_delivered: 1 message(s)
 - 2026-12-11T12:48:28Z · status review→active
+- 2026-12-11T12:51:39Z · CTO nudge: held — handoff gate is running
