@@ -48,3 +48,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:43:11Z · message_delivered: 3 message(s)
 - 2026-12-11T08:43:24Z · status active→review
 - 2026-12-11T08:43:25Z · message_queued at 2026-12-11T08:43:25.644Z
+- 2026-12-11T08:43:25Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
