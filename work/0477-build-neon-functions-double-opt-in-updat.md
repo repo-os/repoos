@@ -2,7 +2,7 @@
 id: "0477"
 title: Build Neon Functions double-opt-in updates service
 type: feature
-status: inbox
+status: ready
 human_step_decision: human
 human_step_decision_key: ff3c7440
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -14,7 +14,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-21T12:07:13Z"
-updated_at: "2026-10-22T07:47:34Z"
+updated_at: "2026-12-11T14:42:43Z"
 ---
 ## Problem
 
@@ -50,3 +50,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-09-21T20:11:12Z · story
 - 2026-10-06T23:48:10Z · needs_input
 - 2026-10-22T07:47:34Z · needs_input
+- 2026-12-11T14:42:43Z · status inbox→ready
