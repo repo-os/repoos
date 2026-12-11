@@ -2,14 +2,14 @@
 id: "1355"
 title: Detect coding agents installed through nvm (and other Node version managers)
 type: bug
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
-updated_at: "2026-12-11T16:38:23Z"
+updated_at: "2026-12-11T16:38:24Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -77,3 +77,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T16:10:18Z · CTO nudge: held — remote validation is running
 - 2026-12-11T16:33:31Z · body
 - 2026-12-11T16:38:23Z · note: ui verification passed: 1 of 1 shot captured with clean console
+- 2026-12-11T16:38:24Z · status active→review
