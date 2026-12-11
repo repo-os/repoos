@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-11T17:42:09Z"
+review_passes: 2
 id: "0477"
 title: Build Neon Functions double-opt-in updates service
 type: feature
@@ -14,10 +16,8 @@ assigned_to: ai
 created_by: ""
 branch: feat/build-neon-functions-double-opt-in-updat
 created_at: "2026-09-21T12:07:13Z"
-updated_at: "2026-12-11T17:42:09Z"
 review_rounds: 1
 routing_switches: 1
-review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 1
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -77,3 +77,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T17:40:39Z · message_queued at 2026-12-11T17:40:39.419Z
 - 2026-12-11T17:40:39Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-11T17:42:09Z · note: review pass 2: good to go
+
