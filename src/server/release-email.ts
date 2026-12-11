@@ -844,7 +844,17 @@ export async function resumePendingReleaseEmails(
       .filter((record) => record.status === "pending")
       .map(async (record) => {
         if (inFlight.has(record.version)) return;
-        const entry = findHistoryEntry(config, record.version);
+        let entry: ReleaseHistoryEntry | null;
+        try {
+          entry = findHistoryEntry(config, record.version);
+        } catch (err) {
+          notifyAttentionReleaseEmail({
+            version: record.version,
+            tag: record.tag,
+            reason: `Cannot recover release email: ${err instanceof Error ? err.message : String(err)}`,
+          });
+          return;
+        }
         const reason = !entry
           ? "Release notes are missing; the email cannot resume automatically."
           : !config.release?.email?.enabled
@@ -869,14 +879,25 @@ export async function resumePendingReleaseEmails(
         // Honor the delivery policy recorded at the cut, even if settings changed.
         const recoveryConfig = {
           ...config,
-          release: { ...config.release, email: { ...config.release!.email!, when: record.when } },
+          release: {
+            ...config.release,
+            email: { ...config.release!.email!, when: record.when, includePrereleases: true },
+          },
         };
-        await deliverCutReleaseEmail(
-          recoveryConfig,
-          entry,
-          {},
-          { ...deps, waitOnInitialUnreachable: record.when === "published" },
-        );
+        try {
+          await deliverCutReleaseEmail(
+            recoveryConfig,
+            entry,
+            {},
+            { ...deps, waitOnInitialUnreachable: record.when === "published" },
+          );
+        } catch (err) {
+          notifyAttentionReleaseEmail({
+            version: record.version,
+            tag: record.tag,
+            reason: `Cannot recover release email: ${err instanceof Error ? err.message : String(err)}`,
+          });
+        }
       }),
   );
 }
