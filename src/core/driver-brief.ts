@@ -288,7 +288,7 @@ export function taskCause(t: DriverBriefInput["tasks"][number]): string | null {
   if (t.needsMerge) return "Branch has drifted from main";
   if (t.status === "review") return "Awaiting sign-off";
   if (t.status === "active") return "In progress";
-  if (t.assignee === "human" && t.status !== "done") return "Assigned to you";
+  if (t.assignee === "human") return "Assigned to you";
   if (t.status === "ready") return "Ready to start";
   if (t.status === "inbox") return "In the inbox, not yet triaged";
   return null;
