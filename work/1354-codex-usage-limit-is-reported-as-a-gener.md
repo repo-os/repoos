@@ -107,3 +107,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T13:08:01Z · note: handoff requested (cli)
 - 2026-12-11T13:08:07Z · message_queued at 2026-12-11T13:08:07.988Z
 - 2026-12-11T13:29:53Z · status active→review
+- 2026-12-11T13:29:53Z · message_queued at 2026-12-11T13:29:53.783Z
