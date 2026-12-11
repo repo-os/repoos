@@ -50,3 +50,4 @@ Start at src/server/release-email.ts (deliverCutReleaseEmail, getReleaseEmailRec
 - 2026-12-11T03:18:14Z · body
 - 2026-12-11T03:40:16Z · body
 - 2026-12-11T03:41:51Z · status active→review
+- 2026-12-11T03:41:51Z · message_queued at 2026-12-11T03:41:51.156Z
