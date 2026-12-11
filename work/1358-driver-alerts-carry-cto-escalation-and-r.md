@@ -36,3 +36,4 @@ Follow-up from #1352 review. Keep it small: set the detail where the needs-input
 - 2026-12-11T20:46:59Z · status ready→active, branch
 - 2026-12-11T20:53:56Z · body
 - 2026-12-11T20:55:31Z · status active→review
+- 2026-12-11T20:55:31Z · message_queued at 2026-12-11T20:55:31.779Z
