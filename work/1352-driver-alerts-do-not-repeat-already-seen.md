@@ -3,9 +3,6 @@ id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — question-based needs-input alerts omit the blocking question detail.
 priority: p2
 area: core
 depends_on: ["1351"]
@@ -13,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T18:40:22Z"
+updated_at: "2026-12-11T18:40:23Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 review_rounds: 2
@@ -125,3 +122,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T18:38:39Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T18:39:27Z · message_queued at 2026-12-11T18:39:27.167Z
 - 2026-12-11T18:40:22Z · note: review pass 6: needs some work
+- 2026-12-11T18:40:23Z · needs_input
