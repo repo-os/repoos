@@ -2,15 +2,15 @@
 id: "1356"
 title: Driver brief tells the driver to start human-only tasks
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: core
 depends_on: ["1352"]
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T13:41:07Z"
-updated_at: "2026-12-11T13:41:07Z"
+updated_at: "2026-12-11T19:19:39Z"
 ---
 ## Problem
 
@@ -29,3 +29,4 @@ See `src/core/driver-brief.ts`.
 ## Activity
 
 - 2026-12-11T13:41:07Z · created · t@t
+- 2026-12-11T19:19:39Z · status inbox→ready
