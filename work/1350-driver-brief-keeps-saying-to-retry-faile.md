@@ -116,3 +116,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:12:05Z · body
 - 2026-12-11T12:16:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T12:38:04Z · status active→review
+- 2026-12-11T12:38:04Z · message_queued at 2026-12-11T12:38:04.881Z
