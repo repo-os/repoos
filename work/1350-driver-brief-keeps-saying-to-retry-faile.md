@@ -11,7 +11,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T10:01:46Z"
+updated_at: "2026-12-11T10:02:46Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -66,3 +66,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T09:57:39Z · message_queued at 2026-12-11T09:57:39.986Z
 - 2026-12-11T09:59:41Z · message_delivered: 1 message(s)
 - 2026-12-11T10:01:46Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-11T10:02:46Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
