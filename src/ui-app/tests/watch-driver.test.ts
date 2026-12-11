@@ -1,3 +1,6 @@
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { driverItems, runBoardWatchLoop, runDriverWatchLoop } from "../../commands/watch.js";
 import { RepoOsApiError, type RepoOsApi } from "../../cli/repoos-api.js";
@@ -7,7 +10,7 @@ function fixture() {
   return {
     generatedAt: "2026-01-01T00:00:00Z",
     recommendations: [] as { id: string; title: string; taskId: string }[],
-    crashedEngineers: [] as { taskId: string; reason: string }[],
+    crashedEngineers: [] as { taskId: string; reason: string; occurrence: string }[],
     failedCloseOuts: [] as { taskId: string; reason: string }[],
     tasksByStatus: [] as { status: string; tasks: { id: string }[] }[],
     runningAgents: [] as object[],
@@ -72,13 +75,11 @@ describe("driver watch snapshots", () => {
       { id: "handoff-failed:2", title: "needs input", taskId: "2" },
       { id: "approve:3", title: "review", taskId: "3" },
     ];
-    brief.crashedEngineers = [{ taskId: "6", reason: "crashed" }];
+    brief.crashedEngineers = [{ taskId: "6", reason: "crashed", occurrence: "session-1" }];
     brief.failedCloseOuts = [{ taskId: "4", reason: "timed out" }];
     brief.tasksByStatus = [{ status: "review", tasks: [{ id: "3" }] }];
     brief.eligibleReadyTaskIds = ["5"];
     expect((await driverItems(apiFor(brief, true))).map((i) => i.type)).toEqual([
-      "restart-stalled",
-      "handoff-failed",
       "engineer-crashed",
       "close-out-failed",
       "landable",
@@ -108,9 +109,9 @@ describe("driver watch snapshots", () => {
       needsInputTask("11", { status: "review", needsInputReason: "review-failed" }),
     ]);
     const items = await driverItems(apiFor(brief));
-    expect(items.filter((i) => i.type === "handoff-failed").map((i) => i.taskId)).toEqual([
-      "10",
-      "11",
+    expect(items.map((i) => [i.type, i.taskId])).toEqual([
+      ["engineer-crashed", "10"],
+      ["needs-input", "11"],
     ]);
   });
   it("prints a waiting item once across events and exits once on an initial batch", async () => {
@@ -263,5 +264,210 @@ it.each(["brief", "landable"])(
     );
     expect(relogins).toBe(1);
     expect(seen).toEqual(["start"]);
+  },
+);
+
+it("persists seen alerts across restarts, detects retries, and allows --all", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "repoos-watch-"));
+  try {
+    const statePath = join(dir, "seen.json");
+    let brief = needsInputBrief([
+      needsInputTask("10", { needsInputDetail: "CLI crashed during check" }),
+    ]);
+    let streams = 0;
+    const api = {
+      requestOk: async () => brief,
+      fetchEventStream: async () => {
+        streams++;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.close();
+            },
+          }),
+        );
+      },
+    } as unknown as RepoOsApi;
+    const events: string[] = [];
+    const run = async (all = false) => {
+      streams = 0;
+      await runDriverWatchLoop(
+        api,
+        { json: true, statePath, all, shouldContinue: () => streams < 1 },
+        (item) => events.push(`${item.type}: ${item.cause}`),
+      );
+    };
+    await run();
+    expect(events).toEqual(["engineer-crashed: dev-error: CLI crashed during check"]);
+    expect((await driverItems(api))[0].at).toBe("2026-01-01T00:00:00Z");
+    await run();
+    expect(events).toHaveLength(1);
+    await run(true);
+    expect(events).toHaveLength(2);
+    brief = needsInputBrief([
+      needsInputTask("10", {
+        needsInputDetail: "CLI crashed during check",
+        needsInputOccurrence: "2026-01-02T00:00:00Z",
+      }),
+    ]);
+    await run();
+    expect(events).toHaveLength(3);
+    brief = needsInputBrief([]);
+    await run();
+    expect(JSON.parse(await readFile(statePath, "utf8"))).toEqual({});
+    brief = needsInputBrief([
+      needsInputTask("10", { needsInputDetail: "CLI crashed during check" }),
+    ]);
+    await run();
+    expect(events).toHaveLength(4);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+it("does not alert on a quiet live engineer running a long command", async () => {
+  const brief = fixture();
+  brief.recommendations = [
+    { id: "restart-stalled:1", title: "Restart the stuck engineer", taskId: "1" },
+  ];
+  brief.runningAgents = [{ taskId: "1", stalled: true }];
+  expect(await driverItems(apiFor(brief))).toEqual([]);
+});
+
+it("reports a new standalone crash after retry even when the task update time is unchanged", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "repoos-crash-watch-"));
+  try {
+    const brief = fixture();
+    brief.tasksByStatus = [{ status: "active", tasks: [{ id: "10" }] }];
+    brief.crashedEngineers = [{ taskId: "10", reason: "CLI crashed", occurrence: "session-1" }];
+    let streams = 0;
+    const api = {
+      ...apiFor(brief),
+      fetchEventStream: async () => {
+        streams++;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.close();
+            },
+          }),
+        );
+      },
+    } as unknown as RepoOsApi;
+    const events: string[] = [];
+    const run = async () => {
+      streams = 0;
+      await runDriverWatchLoop(
+        api,
+        { json: true, statePath: join(dir, "state.json"), shouldContinue: () => streams < 1 },
+        (item) => events.push(item.cause),
+      );
+    };
+    await run();
+    await run();
+    expect(events).toEqual(["CLI crashed"]);
+    brief.crashedEngineers[0].occurrence = "session-2";
+    await run();
+    expect(events).toEqual(["CLI crashed", "CLI crashed"]);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+it.each(["mkdir", "write", "rename"])(
+  "surfaces a %s persistence failure without reconnecting or repeating",
+  async (failure) => {
+    const dir = await mkdtemp(join(tmpdir(), "repoos-watch-error-"));
+    try {
+      const brief = fixture();
+      brief.eligibleReadyTaskIds = ["5"];
+      const statePath =
+        failure === "mkdir" ? join(dir, "file", "state.json") : join(dir, "state.json");
+      let streams = 0;
+      const api = {
+        ...apiFor(brief),
+        fetchEventStream: async () => {
+          streams++;
+          if (failure === "mkdir") await writeFile(join(dir, "file"), "block");
+          if (failure === "write") await mkdir(`${statePath}.${process.pid}.tmp`);
+          if (failure === "rename") await mkdir(statePath);
+          return new Response(
+            new ReadableStream({
+              start(c) {
+                c.close();
+              },
+            }),
+          );
+        },
+      } as unknown as RepoOsApi;
+      const events: string[] = [];
+      await expect(
+        runDriverWatchLoop(
+          api,
+          { json: true, once: true, statePath, reconnectMs: 0, shouldContinue: () => streams < 3 },
+          (item) => events.push(item.type),
+        ),
+      ).rejects.toThrow("Could not save driver watch state");
+      expect(events).toEqual(["start"]);
+      expect(streams).toBe(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  },
+);
+
+it.each(["close-out-failed", "landable", "start"])(
+  "reports %s again when it recurs with the same cause while no watcher was running",
+  async (type) => {
+    const dir = await mkdtemp(join(tmpdir(), "repoos-recur-watch-"));
+    try {
+      let occurrence = "first";
+      let streams = 0;
+      const api = {
+        requestOk: async (_method: string, path: string) => {
+          if (path.includes("landable")) return { landable: true, lockSha: occurrence };
+          const brief = fixture();
+          return {
+            ...brief,
+            failedCloseOuts:
+              type === "close-out-failed"
+                ? [{ taskId: "4", reason: "timed out", failedAt: occurrence }]
+                : [],
+            tasksByStatus:
+              type === "landable"
+                ? [{ status: "review", tasks: [{ id: "4" }] }]
+                : [{ status: "ready", tasks: [{ id: "4", at: occurrence }] }],
+            eligibleReadyTaskIds: type === "start" ? ["4"] : [],
+          };
+        },
+        fetchEventStream: async () => {
+          streams++;
+          return new Response(
+            new ReadableStream({
+              start(c) {
+                c.close();
+              },
+            }),
+          );
+        },
+      } as unknown as RepoOsApi;
+      const events: string[] = [];
+      const run = async () => {
+        streams = 0;
+        await runDriverWatchLoop(
+          api,
+          { json: true, statePath: join(dir, "state.json"), shouldContinue: () => streams < 1 },
+          (item) => events.push(item.type),
+        );
+      };
+      await run();
+      await run();
+      expect(events).toEqual([type]);
+      occurrence = "second";
+      await run();
+      expect(events).toEqual([type, type]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   },
 );

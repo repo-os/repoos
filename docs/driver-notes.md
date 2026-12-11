@@ -290,9 +290,10 @@ it, then queue it again. The full procedure is in
 
 `repoos watch --needs-driver` subscribes to board changes and prints actionable
 items already waiting at startup and when new ones arise: landable reviews,
-stalled or crashed engineers, active or review work whose engineer is waiting on
-input, failed close-outs (including timeouts),
-and eligible ready work when nothing is running. It reconciles against the
+crashed engineers, active or review work whose engineer is waiting on input,
+failed close-outs (including timeouts), and eligible ready work when nothing is
+running. A live but quiet engineer is not reported; the watchdog handles it and
+escalates if it cannot. It reconciles against the
 driver brief and the landability check; ordinary progress and repeated events do
 not produce output. A resolved item can be reported again if it recurs.
 Use `--once` to exit after the first batch, `--json` for one JSON object per
