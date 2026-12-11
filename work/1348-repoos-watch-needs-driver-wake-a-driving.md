@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:26:31Z"
+updated_at: "2026-12-11T08:27:55Z"
 ---
 ## Problem
 
@@ -42,3 +42,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:26:31Z · status active→review
 - 2026-12-11T08:26:31Z · message_queued at 2026-12-11T08:26:31.483Z
 - 2026-12-11T08:26:31Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-11T08:27:55Z · note: review pass 1: needs some work
