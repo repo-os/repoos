@@ -11,7 +11,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/teach-agents-on-any-repoos-project-to-us
 created_at: "2026-12-11T09:58:03Z"
-updated_at: "2026-12-11T19:42:42Z"
+updated_at: "2026-12-11T19:43:04Z"
 last_close_out_gate_ms: 1382825
 last_close_out_gate_at: "2026-12-11T19:42:42.885Z"
 review_passes: 1
@@ -46,4 +46,4 @@ Keep it brief. Verify every flag against `repoos watch --help`.
 - 2026-12-11T19:18:38Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T19:19:25Z · note: review pass 1: good to go
 - 2026-12-11T19:42:42Z · close-out gate completed in 1383s
-
+- 2026-12-11T19:43:04Z · status done→done, release:success
