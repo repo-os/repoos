@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-done-reports-timed-out-while-the-
 created_at: "2026-12-11T08:10:10Z"
-updated_at: "2026-12-11T08:43:12Z"
+updated_at: "2026-12-11T08:43:24Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 deferred_handoff_resume_count: 2
@@ -57,3 +57,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:43:12Z · handoff_deferred: 2 queued message(s) must be read before review
 - 2026-12-11T08:43:12Z · message_queued at 2026-12-11T08:43:12.196Z
 - 2026-12-11T08:43:12Z · ↻ resuming engineer to read queued message
+- 2026-12-11T08:43:24Z · message_delivered: 3 message(s)
