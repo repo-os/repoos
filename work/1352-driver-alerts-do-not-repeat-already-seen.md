@@ -6,11 +6,11 @@ status: inbox
 priority: p2
 area: core
 depends_on: ["1351"]
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T09:57:58Z"
+updated_at: "2026-12-11T10:05:51Z"
 ---
 ## Problem
 
@@ -35,6 +35,14 @@ A driver can run `repoos watch --needs-driver --once` in a loop and is woken onl
 
 Start at `src/commands/watch.ts`. The task has `needs_input_reason` and `needs_input_detail`.
 
+## False stuck alerts
+On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for #1354 and #1351 while both engineer processes were alive and working (one waiting on a remote check over ssh), a few minutes after their last output.
+
+- Do not alert that an engineer is stuck while its process is alive with a running child command or remote check, or until the existing watchdog has had its chance to recover it.
+- A test covers a quiet engineer that is running a long command.
+
+
 ## Activity
 
 - 2026-12-11T09:57:58Z · created · t@t
+- 2026-12-11T10:05:51Z · body: False stuck alerts (added)
