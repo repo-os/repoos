@@ -98,3 +98,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T17:11:17Z · note: handoff requested (ui-review)
 - 2026-12-11T17:36:01Z · status active→review
 - 2026-12-11T17:36:01Z · message_queued at 2026-12-11T17:36:01.626Z
+- 2026-12-11T17:36:01Z · note: shots: skipped — Docs site skipped: no docs shot declared
