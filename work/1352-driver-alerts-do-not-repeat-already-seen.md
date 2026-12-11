@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T13:49:00Z"
+updated_at: "2026-12-11T13:53:44Z"
 ---
 ## Problem
 
@@ -48,3 +48,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T13:39:10Z · status inbox→ready
 - 2026-12-11T13:39:11Z · status ready→active, branch
 - 2026-12-11T13:49:00Z · body
+- 2026-12-11T13:53:44Z · note: adopted orphaned engineer pid 86350
