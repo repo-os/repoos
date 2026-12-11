@@ -149,6 +149,19 @@ belong in the repo, not in a private memory store: append them to the driver
 notes file (see `AGENTS.md` → "Where project knowledge goes"), so the next
 session inherits them.
 
+### Wait for driver alerts
+
+Instead of polling the board, run this in the background while you work:
+
+```bash
+repoos watch --needs-driver --once &
+```
+
+The watch exits after an alert batch. Re-read the live board state, act on the
+alerts, then run the command again. Previously reported conditions are suppressed
+until they clear and recur; use `--all` to include conditions already waiting at
+startup. See the [CLI reference](cli.md#driver-wake-up-watch) for details.
+
 ### When an engineer ends a turn without handing off
 
 A turn that exits cleanly but never requests review is **resumed

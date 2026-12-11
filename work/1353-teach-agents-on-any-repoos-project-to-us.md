@@ -1,18 +1,19 @@
 ---
-last_close_out_gate_ms: 1382825
-last_close_out_gate_at: "2026-12-11T19:42:42.885Z"
 id: "1353"
 title: Teach agents on any RepoOS project to use driver alerts (init template and docs)
 type: chore
-status: review
+status: done
 priority: p2
 area: [core, docs]
 depends_on: ["1352"]
+merged_commit: e15ad6b95799d59e59b66bde5ec574f49b7277d6
 assigned_to: ai
 created_by: t@t
 branch: feat/teach-agents-on-any-repoos-project-to-us
 created_at: "2026-12-11T09:58:03Z"
 updated_at: "2026-12-11T19:42:42Z"
+last_close_out_gate_ms: 1382825
+last_close_out_gate_at: "2026-12-11T19:42:42.885Z"
 review_passes: 1
 ---
 ## Problem
