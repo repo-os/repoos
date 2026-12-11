@@ -8,8 +8,8 @@
  * must never throw — callers (the HTTP endpoint, the UI) always get a row.
  */
 import { spawn, type ChildProcess } from "node:child_process";
-import { accessSync, constants, readdirSync } from "node:fs";
-import { basename, delimiter, join } from "node:path";
+import { accessSync, constants, readdirSync, readFileSync } from "node:fs";
+import { basename, delimiter, dirname, join, isAbsolute } from "node:path";
 import { AGENT_CLIS } from "./config.js";
 import { compatibilityForAgent, type AgentCompatibility } from "./agent-compatibility.js";
 import { CURSOR_LOGIN_COMMAND } from "./cursor-auth.js";
@@ -97,6 +97,8 @@ export interface DetectedAgent extends KnownAgent {
   auth: boolean | null;
   /** Version-contract result; this is advisory and does not replace capability checks. */
   compatibility?: AgentCompatibility;
+  /** Found outside the server PATH. */
+  outsidePath?: boolean;
   /**
    * All copies of this binary found across PATH directories, in PATH order.
    * Only populated when more than one distinct path is found. `path`/`version`
@@ -282,6 +284,67 @@ export function resolveBinary(
   return null;
 }
 
+/** Search common Node manager installations after the inherited PATH. */
+export function nodeManagerBins(env: NodeJS.ProcessEnv = process.env): string[] {
+  const home = env.HOME || env.USERPROFILE;
+  if (!home) return [];
+  const data = env.XDG_DATA_HOME || join(home, ".local", "share");
+  const versions = [
+    join(env.NVM_DIR || join(home, ".nvm"), "versions", "node"),
+    join(env.FNM_DIR || join(data, "fnm"), "node-versions"),
+    join(env.MISE_DATA_DIR || join(data, "mise"), "installs", "node"),
+  ];
+  const versioned: Array<{ version: string; dir: string }> = [];
+  for (const root of versions) {
+    try {
+      for (const version of readdirSync(root)) {
+        if (!/^v?\d+\.\d+\.\d+(?:[-+].*)?$/.test(version)) continue;
+        versioned.push({
+          version,
+          dir: join(root, version, root.includes("node-versions") ? "installation/bin" : "bin"),
+        });
+      }
+    } catch {
+      /* manager not installed */
+    }
+  }
+  versioned.sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
+  let prefix = env.npm_config_prefix || env.NPM_CONFIG_PREFIX;
+  if (!prefix) {
+    try {
+      prefix = readFileSync(join(home, ".npmrc"), "utf8").match(
+        /^\s*prefix\s*=\s*["']?([^\s"']+)/m,
+      )?.[1];
+    } catch {
+      /* no user npm configuration */
+    }
+  }
+  if (prefix?.startsWith("~/")) prefix = join(home, prefix.slice(2));
+  return [
+    ...versioned.map((v) => v.dir),
+    join(env.VOLTA_HOME || join(home, ".volta"), "bin"),
+    join(env.MISE_DATA_DIR || join(data, "mise"), "shims"),
+    ...(prefix && isAbsolute(prefix) ? [join(prefix, "bin")] : []),
+  ];
+}
+
+/** Resolve a command consistently for detection and launching. */
+export function resolveAgentBinary(
+  binary: string,
+  env: NodeJS.ProcessEnv = process.env,
+): string | null {
+  if (binary.includes("/") || binary.includes("\\")) return null;
+  return (
+    resolveBinary(binary, env.PATH ?? "") ??
+    resolveBinary(binary, nodeManagerBins(env).join(delimiter))
+  );
+}
+
+/** Put the executable's directory first so env-based Node shebangs find its Node. */
+export function agentBinaryEnv(binaryPath: string, env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  return { ...env, PATH: [dirname(binaryPath), env.PATH ?? ""].join(delimiter) };
+}
+
 /**
  * Like {@link resolveBinary} but returns every distinct path found across all
  * PATH directories, in PATH order (highest priority first). Deduplicates by
@@ -360,6 +423,7 @@ export function captureVersion(binaryPath: string, timeoutMs: number): Promise<s
       proc = spawn(binaryPath, ["--version"], {
         stdio: ["ignore", "pipe", "pipe"],
         shell: needsShell,
+        env: agentBinaryEnv(binaryPath, process.env),
       });
     } catch {
       resolve(null);
@@ -476,6 +540,7 @@ export function captureAuthState(
       proc = spawn(binaryPath, args, {
         stdio: ["ignore", "pipe", "pipe"],
         shell: needsShell,
+        env: agentBinaryEnv(binaryPath, process.env),
       });
     } catch {
       resolve(null);
@@ -541,6 +606,7 @@ async function probeBinary(
  */
 export async function detectAgents(opts: DetectOptions = {}): Promise<DetectedAgent[]> {
   const pathEnv = opts.pathEnv ?? process.env.PATH ?? "";
+  const fallbackPath = nodeManagerBins().join(delimiter);
   const timeoutMs = opts.versionTimeoutMs ?? VERSION_TIMEOUT_MS;
   const list = opts.agents ?? KNOWN_AGENTS;
   const probeAuth = opts.probeAuth ?? true;
@@ -566,6 +632,16 @@ export async function detectAgents(opts: DetectOptions = {}): Promise<DetectedAg
           if (!seen.has(p)) {
             seen.add(p);
             namedPaths.push({ name, path: p });
+          }
+        }
+      }
+
+      if (!namedPaths.length) {
+        for (const bin of [agent.binary, ...(agent.binaryAliases ?? [])]) {
+          const p = resolveBinary(bin, fallbackPath);
+          if (p) {
+            namedPaths.push({ name: bin, path: p });
+            break;
           }
         }
       }
@@ -619,6 +695,7 @@ export async function detectAgents(opts: DetectOptions = {}): Promise<DetectedAg
         ...agent,
         installed: true,
         path: primary.path,
+        outsidePath: !resolveAllBinaries(primary.name, pathEnv).includes(primary.path),
         version: primary.version,
         headless: primary.headless,
         auth,

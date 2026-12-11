@@ -1146,6 +1146,10 @@ onUnmounted(() => {
                       </button>
                     </span>
                   </details>
+                  <span v-if="r.agent.outsidePath" class="detect-hint-inline">
+                    Found at <code class="detect-hint-code">{{ r.agent.path }}</code
+                    >. Add its directory to the server PATH to make it available to other commands.
+                  </span>
                   <span v-if="r.status === 'auth'" class="detect-hint-inline">
                     <code class="detect-hint-code">{{
                       r.agent.authHint || "sign in with the CLI"

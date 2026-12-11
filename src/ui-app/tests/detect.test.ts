@@ -8,6 +8,8 @@ import {
   isDesktopOutputSignature,
   KNOWN_AGENTS,
   resolveBinary,
+  resolveAgentBinary,
+  agentBinaryEnv,
   type KnownAgent,
 } from "../../core/detect";
 import { AGENT_CLIS } from "../../core/config";
@@ -49,6 +51,7 @@ afterEach(() => {
   for (const r of tmpRoots) rmSync(r, { recursive: true, force: true });
   tmpRoots.length = 0;
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 function tmpDir(): string {
@@ -82,6 +85,42 @@ describe("resolveBinary", () => {
 
   it("returns null when the binary is not on PATH", () => {
     expect(resolveBinary("does-not-exist-xyz", tmpDir())).toBeNull();
+  });
+});
+
+describe("Node manager discovery", () => {
+  it("uses the newest nvm version containing the agent and runs its node", async () => {
+    const home = tmpDir();
+    const old = join(home, ".nvm/versions/node/v20.9.0/bin");
+    const latest = join(home, ".nvm/versions/node/v22.10.0/bin");
+    makeBin(old, "copilot");
+    makeBin(latest, "node", "#!/bin/sh\necho matching-node\n");
+    const binary = makeBin(latest, "copilot", "#!/usr/bin/env node\n");
+    mkdirSync(join(home, ".nvm/versions/node/v24.0.0/bin"), { recursive: true });
+    vi.stubEnv("HOME", home);
+    vi.stubEnv("PATH", "/usr/bin:/bin");
+    vi.stubEnv("NVM_DIR", join(home, ".nvm"));
+    expect(resolveAgentBinary("copilot")).toBe(binary);
+    expect(agentBinaryEnv(binary, process.env).PATH?.split(delimiter)[0]).toBe(latest);
+    const [result] = await detectAgents({ agents: [FIXTURE_AGENTS[3]], probeAuth: false });
+    expect(result).toMatchObject({
+      installed: true,
+      path: binary,
+      version: "matching-node",
+      outsidePath: true,
+    });
+  });
+
+  it.each([
+    ["fnm", ".local/share/fnm/node-versions/v22.1.0/installation/bin"],
+    ["mise", ".local/share/mise/installs/node/22.1.0/bin"],
+    ["volta", ".volta/bin"],
+    ["npm prefix", "custom/bin"],
+  ])("finds %s installations", (_manager, dir) => {
+    const home = tmpDir();
+    const binary = makeBin(join(home, dir), "copilot");
+    const env = { HOME: home, PATH: "/usr/bin:/bin", npm_config_prefix: join(home, "custom") };
+    expect(resolveAgentBinary("copilot", env)).toBe(binary);
   });
 });
 

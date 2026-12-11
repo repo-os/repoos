@@ -17,6 +17,7 @@ import {
 } from "../core/agent-run-tmpdir.js";
 import { agentSilenceCountsAsStalled } from "../core/active-task-card.js";
 import { agentSpawnErrorMessage } from "../core/agent-spawn-error.js";
+import { agentBinaryEnv, resolveAgentBinary } from "../core/detect.js";
 import { CURSOR_LOGIN_COMMAND } from "../core/cursor-auth.js";
 import { copilotAutoTierModelArgs, enrichAgentFailureDetail } from "../core/copilot-auto-tier.js";
 import { copilotNamedModelArgs } from "../core/copilot-models.js";
@@ -5236,7 +5237,9 @@ export function runPrompt(
     }
     let proc: ChildProcess;
     const startedAt = Date.now();
-    const childEnv = harnessChildEnv(cmd, { ...process.env });
+    let childEnv = harnessChildEnv(cmd, { ...process.env });
+    const resolvedCmd = resolveAgentBinary(cmd, childEnv);
+    if (resolvedCmd) childEnv = agentBinaryEnv(resolvedCmd, childEnv);
     let runTmpId: string | undefined;
     if (opts.repoRoot && opts.cacheDir) {
       runTmpId = opts.runId ?? randomUUID();
@@ -5245,7 +5248,7 @@ export function runPrompt(
       applyAgentRunTmpEnv(childEnv, handle.dir);
     }
     try {
-      proc = spawn(cmd, args, {
+      proc = spawn(resolvedCmd ?? cmd, args, {
         cwd,
         stdio: ["ignore", "pipe", "pipe"],
         // Inherit the server env (minus the per-harness override below): a
@@ -8075,7 +8078,9 @@ export class AgentRunner {
         runId,
       );
       applyAgentRunTmpEnv(agentEnv, runTmp.dir);
-      proc = spawn(cmd, args, {
+      const resolvedCmd = resolveAgentBinary(cmd, agentEnv);
+      if (resolvedCmd) Object.assign(agentEnv, agentBinaryEnv(resolvedCmd, agentEnv));
+      proc = spawn(resolvedCmd ?? cmd, args, {
         cwd,
         stdio: ["ignore", outFd, errFd],
         env: agentEnv,
