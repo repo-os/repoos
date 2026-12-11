@@ -2,14 +2,14 @@
 id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: core
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T09:56:24Z"
+updated_at: "2026-12-11T09:56:29Z"
 ---
 ## Problem
 
@@ -33,3 +33,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 ## Activity
 
 - 2026-12-11T09:56:24Z · created · t@t
+- 2026-12-11T09:56:29Z · status inbox→ready
