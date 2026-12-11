@@ -120,7 +120,7 @@ export function createService(pool: Pool, settings: Settings, fetcher: typeof fe
     if (body.website) return json(200, { ok: true, status: "pending" });
     if (!(await limit("global", 300)) || !(await limit(`email:${digest(email)}`, 3)))
       return json(429, { ok: false });
-    await transaction(async (client) => {
+    const status = await transaction(async (client) => {
       await client.query(
         "INSERT INTO updates_subscribers(email, status) VALUES ($1, 'pending') ON CONFLICT DO NOTHING",
         [email],
@@ -129,7 +129,7 @@ export function createService(pool: Pool, settings: Settings, fetcher: typeof fe
         "SELECT status FROM updates_subscribers WHERE email=$1 FOR UPDATE",
         [email],
       );
-      if (subscriber.rows[0].status === "active") return;
+      if (subscriber.rows[0].status === "active") return "already_active";
       await client.query(
         "UPDATE updates_subscribers SET status='pending', updated_at=now() WHERE email=$1",
         [email],
@@ -150,8 +150,11 @@ export function createService(pool: Pool, settings: Settings, fetcher: typeof fe
         subject: "Confirm RepoOS project updates",
         text: `Confirm your subscription: ${url.href}\n\nThis link expires in 24 hours. If you did not request this, ignore this email.`,
       });
+      return "pending";
     });
-    return json(200, { ok: true, status: "pending" });
+    return status === "already_active"
+      ? json(409, { ok: false, status })
+      : json(200, { ok: true, status });
   }
   async function confirm(req: Request) {
     const redirect = (status: string) => {

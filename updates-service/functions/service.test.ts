@@ -98,6 +98,34 @@ describe("updates service", () => {
       1,
     );
   });
+  it.each([
+    {
+      confirmed: false,
+      expectedStatus: 200,
+      outcome: { ok: true, status: "pending" },
+      extraEmails: 1,
+    },
+    {
+      confirmed: true,
+      expectedStatus: 409,
+      outcome: { ok: false, status: "already_active" },
+      extraEmails: 0,
+    },
+  ])(
+    "returns the correct repeated-subscription outcome when confirmed=$confirmed",
+    async ({ confirmed, expectedStatus, outcome, extraEmails }) => {
+      await subscribe();
+      if (confirmed) await confirm();
+      const before = fetcher.mock.calls.filter(([url]) => String(url).endsWith("/emails")).length;
+      const result = await subscribe();
+      expect(result.status).toBe(expectedStatus);
+      expect(await result.json()).toEqual(outcome);
+      expect(result.headers.get("access-control-allow-origin")).toBe(settings.landingOrigin);
+      expect(fetcher.mock.calls.filter(([url]) => String(url).endsWith("/emails"))).toHaveLength(
+        before + extraEmails,
+      );
+    },
+  );
   it("retries a failed delivery without creating a contact", async () => {
     fetcher.mockImplementationOnce(async () => new Response("failure", { status: 500 }));
     expect((await subscribe()).status).toBe(500);
