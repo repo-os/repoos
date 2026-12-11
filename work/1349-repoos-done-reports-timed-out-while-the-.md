@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-done-reports-timed-out-while-the-
 created_at: "2026-12-11T08:10:10Z"
-updated_at: "2026-12-11T09:11:36Z"
+updated_at: "2026-12-11T09:12:04Z"
 last_close_out_gate_ms: 1024967
 last_close_out_gate_at: "2026-12-11T09:11:36.543Z"
 review_passes: 1
@@ -62,4 +62,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:43:24Z · message_delivered: 3 message(s)
 - 2026-12-11T08:43:42Z · message_queued at 2026-12-11T08:43:42.684Z
 - 2026-12-11T09:11:36Z · close-out gate completed in 1025s
-
+- 2026-12-11T09:12:04Z · status done→done, release:success
