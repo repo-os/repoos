@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-11T03:44:25Z"
-review_passes: 1
 id: "1344"
 title: A server restart silently drops a release email that is waiting for GitHub to publish
 type: bug
@@ -13,6 +11,7 @@ branch: feat/a-server-restart-silently-drops-a-releas
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T02:52:33Z"
+updated_at: "2026-12-11T03:41:50Z"
 ---
 ## Problem
 v0.5.101 was released at 2026-12-10T22:44:30Z and the server was restarted about a minute later. The release email never arrived: the wait for GitHub to publish assets runs only in memory (startCutReleaseEmail / waitForPublishedRelease in src/server/release-email.ts), so the restart dropped it. The record in .repoos/release-emails.json stayed `pending`, and `repoos restart` reported no in-flight work. It was sent by hand with POST /api/release/email/send.
@@ -31,6 +30,7 @@ _What should the end experience be?_
 ## Notes for AI
 Start at src/server/release-email.ts (deliverCutReleaseEmail, getReleaseEmailRecord treats an orphaned pending record as failed on read, resendReleaseEmail). Use fake recipients and a fake sender in tests; never send real mail.
 
+
 ## Screenshots
 
 ![Inbox: npm mail for 0.5.101 arrived, no RepoOS release email](/api/tasks/1344/attachments/att_d281a81e-8d65-4953-9780-4ce5a616134d.png)
@@ -47,11 +47,4 @@ Start at src/server/release-email.ts (deliverCutReleaseEmail, getReleaseEmailRec
 - 2026-12-11T03:00:26Z · status inbox→ready
 - 2026-12-11T03:00:27Z · cli_override, model_override
 - 2026-12-11T03:00:28Z · status ready→active, branch
-- 2026-12-11T03:08:56Z · body
-- 2026-12-11T03:18:14Z · body
-- 2026-12-11T03:40:16Z · body
-- 2026-12-11T03:41:51Z · status active→review
-- 2026-12-11T03:41:51Z · message_queued at 2026-12-11T03:41:51.156Z
-- 2026-12-11T03:41:51Z · note: shots: skipped — the diff (8 changed paths) touches no capture target's globs — no UI change to capture
-- 2026-12-11T03:44:25Z · note: review pass 1: good to go
-
+- 2026-12-11T03:41:50Z · status active→review

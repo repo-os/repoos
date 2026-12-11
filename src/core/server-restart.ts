@@ -44,6 +44,7 @@ export interface CancelledWork {
   devTargets: number;
   /** Active previews — stopped by a real shutdown, then restarted on demand. */
   previews: number;
+  releaseEmails?: number;
 }
 
 /** Read what a stop will cancel from `/api/health`; zeros when the server is silent. */
@@ -54,6 +55,7 @@ export async function fetchCancelledWork(host: string, port: number): Promise<Ca
     freeformRuns: 0,
     devTargets: 0,
     previews: 0,
+    releaseEmails: 0,
   };
   const probeHost = host === "0.0.0.0" ? "127.0.0.1" : host;
   return new Promise((resolve) => {
@@ -68,6 +70,7 @@ export async function fetchCancelledWork(host: string, port: number): Promise<Ca
             activeFreeformRuns?: unknown;
             activeDevTargets?: unknown;
             activePreviews?: unknown;
+            activeReleaseEmails?: unknown;
           };
           const n = (v: unknown): number => (typeof v === "number" && v > 0 ? v : 0);
           resolve({
@@ -76,6 +79,7 @@ export async function fetchCancelledWork(host: string, port: number): Promise<Ca
             freeformRuns: n(body.activeFreeformRuns),
             devTargets: n(body.activeDevTargets),
             previews: n(body.activePreviews),
+            releaseEmails: n(body.activeReleaseEmails),
           });
         } catch {
           resolve(zero);

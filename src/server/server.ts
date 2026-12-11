@@ -1,3 +1,4 @@
+import { resumePendingReleaseEmails } from "./release-email.js";
 /**
  * The RepoOS local server. Dependency-free: built on the Node/Bun `http`
  * module (Bun implements the same API, so this runs unchanged on both).
@@ -1626,6 +1627,30 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
     }
   });
   wireAttentionNotifications(attentionEvents, bumpAttention);
+  if (!isPreviewChild) {
+    const recoverEmails = (): void => {
+      void resumePendingReleaseEmails(config).catch((err) => {
+        logger.system(
+          "warn",
+          `release email recovery failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
+    };
+    if (process.env.REPOOS_RELOAD === "1") {
+      // During reload both servers overlap until the replacement is healthy.
+      // The old process owns its waiter until it exits; do not send twice.
+      const parent = process.ppid;
+      const timer = setInterval(() => {
+        try {
+          process.kill(parent, 0);
+        } catch {
+          clearInterval(timer);
+          recoverEmails();
+        }
+      }, 1000);
+      timer.unref?.();
+    } else recoverEmails();
+  }
   // Resume a pending "publish automatically when the notes are ready" promise
   // (#1126) after a restart. The draft run itself is in-memory, so this either
   // recovers the cached draft or fails the promise closed with a notification.

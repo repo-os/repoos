@@ -115,6 +115,8 @@ export interface ReleaseEmailSummary {
 /** Injected seams so tests never touch the network or the clock. */
 export interface ReleaseEmailDeps {
   fetchImpl?: typeof fetch;
+  /** Recovery must not announce a release when publication cannot be verified. */
+  waitOnInitialUnreachable?: boolean;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
   /** How long to wait for GitHub to publish before giving up. Default one hour. */
@@ -531,7 +533,7 @@ export async function waitForPublishedRelease(
   for (;;) {
     const probe = await probeRelease(repository, tag, fetchImpl);
     if (probe.state === "published") return { state: "published" };
-    if (first && probe.state === "unreachable") {
+    if (first && probe.state === "unreachable" && !deps.waitOnInitialUnreachable) {
       return { state: "unavailable", reason: probe.reason };
     }
     first = false;
@@ -819,6 +821,90 @@ export async function deliverCutReleaseEmail(
   } finally {
     inFlight.delete(entry.version);
   }
+}
+
+/** Resume pending deliveries after startup, or surface why recovery cannot proceed. */
+export async function resumePendingReleaseEmails(
+  config: RepoOSConfig,
+  deps: ReleaseEmailDeps = {},
+): Promise<void> {
+  let records: Record<string, ReleaseEmailRecord>;
+  try {
+    records = readReleaseEmailLog(config);
+  } catch (err) {
+    notifyAttentionReleaseEmail({
+      version: "unknown",
+      tag: "Release",
+      reason: `Cannot recover release emails: ${err instanceof Error ? err.message : String(err)}`,
+    });
+    return;
+  }
+  await Promise.all(
+    Object.values(records)
+      .filter((record) => record.status === "pending")
+      .map(async (record) => {
+        if (inFlight.has(record.version)) return;
+        let entry: ReleaseHistoryEntry | null;
+        try {
+          entry = findHistoryEntry(config, record.version);
+        } catch (err) {
+          notifyAttentionReleaseEmail({
+            version: record.version,
+            tag: record.tag,
+            reason: `Cannot recover release email: ${err instanceof Error ? err.message : String(err)}`,
+          });
+          return;
+        }
+        const reason = !entry
+          ? "Release notes are missing; the email cannot resume automatically."
+          : !config.release?.email?.enabled
+            ? "Release emails are disabled; enable them and resend."
+            : !(config.release.email.to ?? []).length
+              ? "Release email recipients are missing; configure them and resend."
+              : !emailProviderConfigured(config)
+                ? "The email provider is not configured; configure it and resend."
+                : record.when === "published" && !githubRepository(config)
+                  ? "The GitHub repository is not configured; configure it and resend."
+                  : null;
+        if (reason || !entry) {
+          const failed = writeRecord(config, {
+            ...record,
+            status: "failed",
+            reason: reason ?? "Release notes are missing.",
+            at: new Date().toISOString(),
+          });
+          surfaceRecord(config, failed);
+          return;
+        }
+        // Honor the delivery policy recorded at the cut, even if settings changed.
+        const recoveryConfig = {
+          ...config,
+          release: {
+            ...config.release,
+            email: { ...config.release!.email!, when: record.when, includePrereleases: true },
+          },
+        };
+        try {
+          await deliverCutReleaseEmail(
+            recoveryConfig,
+            entry,
+            {},
+            { ...deps, waitOnInitialUnreachable: record.when === "published" },
+          );
+        } catch (err) {
+          notifyAttentionReleaseEmail({
+            version: record.version,
+            tag: record.tag,
+            reason: `Cannot recover release email: ${err instanceof Error ? err.message : String(err)}`,
+          });
+        }
+      }),
+  );
+}
+
+/** Number of release emails currently waiting or sending in this process. */
+export function activeReleaseEmailCount(): number {
+  return inFlight.size;
 }
 
 /** Start the automatic path after a cut without holding the release on it. */
