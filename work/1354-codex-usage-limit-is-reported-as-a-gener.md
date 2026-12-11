@@ -108,3 +108,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T13:08:07Z · message_queued at 2026-12-11T13:08:07.988Z
 - 2026-12-11T13:29:53Z · status active→review
 - 2026-12-11T13:29:53Z · message_queued at 2026-12-11T13:29:53.783Z
+- 2026-12-11T13:29:53Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
