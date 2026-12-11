@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T11:23:46Z"
+updated_at: "2026-12-11T11:24:21Z"
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
@@ -76,3 +76,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:17:47Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T11:23:44Z · queued message undelivered for 7m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T11:23:46Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Investigating handoff failure and running verification. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... RetriableError: Connection stalled
+- 2026-12-11T11:24:21Z · message_delivered: 1 message(s)
