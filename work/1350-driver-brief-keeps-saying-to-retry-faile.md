@@ -40,3 +40,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:21:10Z · message_queued at 2026-12-11T08:21:10.770Z
 - 2026-12-11T08:36:36Z · body
 - 2026-12-11T08:37:36Z · handoff_deferred: 2 queued message(s) must be read before review
+- 2026-12-11T08:37:36Z · message_queued at 2026-12-11T08:37:36.946Z
