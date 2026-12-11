@@ -95,7 +95,10 @@ describe("detectProviderUsageLimit", () => {
         "2026-12-11T09:56:57.456Z ERROR codex_core::session: failed to record rollout items: thread 01a26486-7f4e-7140-a370-e28aae7523ce not found",
         "Reading additional input from stdin...",
       ].join("\n");
-      const hit = findProviderUsageLimitInAgentOutput(stderr, "Reading additional input from stdin...");
+      const hit = findProviderUsageLimitInAgentOutput(
+        stderr,
+        "Reading additional input from stdin...",
+      );
       expect(hit).not.toBeNull();
       expect(hit?.reason).toContain("hit your usage limit");
       expect(hit?.retryAt).toBe(new Date(2026, 11, 11, 18, 53, 0, 0).toISOString());
@@ -109,7 +112,9 @@ describe("detectProviderUsageLimit", () => {
       type: "error",
       message: "You've hit your usage limit. Try again at 9:07 PM.",
     });
-    expect(findProviderUsageLimitInAgentOutput("Reading additional input from stdin...", stdout)).not.toBeNull();
+    expect(
+      findProviderUsageLimitInAgentOutput("Reading additional input from stdin...", stdout),
+    ).not.toBeNull();
   });
 
   const PAST = "2026-10-22T10:00:00.000Z";
