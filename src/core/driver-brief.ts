@@ -381,6 +381,18 @@ export function recommendActions(input: DriverBriefInput): BriefRecommendation[]
   // Failed close-outs: retry (CTO for env failures, otherwise a human).
   for (const job of input.closeOutJobs) {
     if (job.phase !== "failed") continue;
+    const task = input.tasks.find((t) => t.id === job.taskId);
+    if (!task || task.isArchived || task.status !== "review") continue;
+    const failedAt = job.failedAt ? Date.parse(job.failedAt) : NaN;
+    if (
+      input.closeOutOutcomes.some(
+        (outcome) =>
+          outcome.taskId === job.taskId &&
+          outcome.outcome === "succeeded" &&
+          Date.parse(outcome.at) > failedAt,
+      )
+    )
+      continue;
     push({
       id: `retry-close-out:${job.taskId}`,
       owner: "cto",
@@ -479,7 +491,7 @@ export function buildDriverBrief(input: DriverBriefInput): DriverBrief {
     runningAgents: input.runningAgents,
     queuedCloseOuts,
     failedCloseOuts,
-    recentCloseOutOutcomes: input.closeOutOutcomes,
+    recentCloseOutOutcomes: input.closeOutOutcomes.slice(0, 15),
     hosts: input.hosts,
     blockedValidations: input.blockedValidations ?? [],
     heldTasks: input.tasks

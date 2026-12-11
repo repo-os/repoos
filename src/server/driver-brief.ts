@@ -421,7 +421,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     failedAt: job.failedAt ?? null,
   }));
 
-  const closeOutOutcomes = (deps.closeOutOutcomes?.list() ?? []).slice(0, 15).map((o) => ({
+  const closeOutOutcomes = (deps.closeOutOutcomes?.list() ?? []).map((o) => ({
     taskId: o.taskId,
     outcome: o.outcome,
     at: o.finishedAt,
