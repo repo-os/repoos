@@ -11,7 +11,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T10:51:25Z"
+updated_at: "2026-12-11T10:51:36Z"
 ---
 ## Problem
 
@@ -74,3 +74,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T10:51:23Z · queued message undelivered for 10m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T10:51:24Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation is still running on thinkpad. Starting a fresh scoped check and monitoring it to completion. · stderr: (empty)
 - 2026-12-11T10:51:25Z · message_delivered: 1 message(s)
+- 2026-12-11T10:51:36Z · message_queued at 2026-12-11T10:51:36.531Z
