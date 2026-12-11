@@ -7573,6 +7573,10 @@
   line-height: 1.5;
   color: var(--txt);
 }
+.questions-for-you-list li,
+.pm-open-questions-list li {
+  white-space: pre-line;
+}
 .questions-for-you-actions {
   display: flex;
   flex-wrap: wrap;

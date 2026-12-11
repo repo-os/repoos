@@ -2870,6 +2870,16 @@ export function applyShotPreviewFixture(repo: RepoStore, fixture: ShotPreviewFix
       setShotPreviewAppliedAttr("drawer:taskDetailsSummary");
       break;
     }
+    case "drawer:questions": {
+      ensureFixtureTask(repo, "active", {
+        needsInput: true,
+        questions: [
+          "Which approach?\\nWhat is the timeline?",
+          "Any constraints?\nPlease include details.",
+        ],
+      });
+      break;
+    }
     case "drawer:activeRequirements": {
       // #0817 — show Update requirements on an active task without mutating
       // board status on main. Prefer the real task from `?task=` so capture

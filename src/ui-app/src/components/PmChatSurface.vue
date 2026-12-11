@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { displayQuestions } from "../lib/display-questions";
 /**
  * The PM conversation surface (#0515) — one component, rendered by both the
  * task panel's PM tab and the story panel's PM tab.
@@ -230,7 +231,9 @@ defineExpose({ focusDraft });
         <span class="pm-open-questions-badge">Questions for you</span>
       </div>
       <ol class="pm-open-questions-list">
-        <li v-for="(question, index) in openQuestions" :key="index">{{ question }}</li>
+        <li v-for="(question, index) in displayQuestions(openQuestions)" :key="index">
+          {{ question }}
+        </li>
       </ol>
     </div>
 
