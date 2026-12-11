@@ -11,7 +11,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T11:46:38Z"
+updated_at: "2026-12-11T12:13:10Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -86,3 +86,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T11:19:23Z · message_delivered: 1 message(s)
 - 2026-12-11T11:19:25Z · status review→active
 - 2026-12-11T11:46:38Z · CTO nudge: held — handoff gate is running
+- 2026-12-11T12:13:10Z · message_queued at 2026-12-11T12:13:10.702Z
