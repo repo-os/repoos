@@ -200,7 +200,7 @@ const NOT_PAUSED: PairPause = { paused: false };
  * an indefinite pause; an unparseable one is treated as indefinite (fail
  * closed) rather than silently un-pausing an entry a human meant to stop.
  */
-function pauseIsActive(until: string | undefined, now: number): boolean {
+export function pauseIsActive(until: string | undefined, now: number): boolean {
   if (!until) return true;
   const at = Date.parse(until);
   return !Number.isFinite(at) || at > now;
