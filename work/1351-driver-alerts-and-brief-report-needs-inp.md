@@ -18,7 +18,6 @@ handoff_signal_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
-deferred_handoff_resume_count: 1
 ---
 ## Problem
 
