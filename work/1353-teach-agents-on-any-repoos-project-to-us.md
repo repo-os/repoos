@@ -5,11 +5,12 @@ type: chore
 status: inbox
 priority: p2
 area: [core, docs]
-assigned_to: ""
+depends_on: ["1352"]
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T09:58:03Z"
-updated_at: "2026-12-11T09:58:03Z"
+updated_at: "2026-12-11T09:58:12Z"
 ---
 ## Problem
 
@@ -32,3 +33,4 @@ Keep it brief. Verify every flag against `repoos watch --help`.
 ## Activity
 
 - 2026-12-11T09:58:03Z · created · t@t
+- 2026-12-11T09:58:12Z · depends_on
