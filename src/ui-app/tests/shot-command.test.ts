@@ -274,10 +274,10 @@ describe("runShotCommand (#0761)", () => {
   // A command that writes a real PNG into REPOOS_SHOT_DIR.
   const writePng = `printf '%s' '${Buffer.from(PNG_1PX, "base64").toString("base64")}' | base64 -d > "$REPOOS_SHOT_DIR/shot.png"`;
 
-  it("runs the command in the worktree and collects the images it wrote", () => {
+  it("runs the command in the worktree and collects the images it wrote", async () => {
     const worktree = tmp("repoos-shot-cmd-wt-");
     const out = tmp("repoos-shot-cmd-out-");
-    const outcome = runShotCommand(target({ command: writePng }), worktree, out);
+    const outcome = await runShotCommand(target({ command: writePng }), worktree, out);
     expect(outcome.status).toBe("captured");
     if (outcome.status !== "captured") return;
     expect(outcome.files).toHaveLength(1);
@@ -286,7 +286,7 @@ describe("runShotCommand (#0761)", () => {
     expect(outcome.files[0].data.length).toBeGreaterThan(0);
   });
 
-  it("honors outputGlob and collapses a nested directory walk", () => {
+  it("honors outputGlob and collapses a nested directory walk", async () => {
     const worktree = tmp("repoos-shot-cmd-glob-");
     const out = tmp("repoos-shot-cmd-out-");
     const cmd =
@@ -295,7 +295,7 @@ describe("runShotCommand (#0761)", () => {
       `printf 'x' > "$REPOOS_SHOT_DIR/nested/a.png"; ` +
       `printf 'x' > "$REPOOS_SHOT_DIR/nested/b.txt"; ` +
       `printf 'x' > "$REPOOS_SHOT_DIR/top.png"`;
-    const outcome = runShotCommand(
+    const outcome = await runShotCommand(
       target({ command: cmd, outputGlob: ["nested/*.png"] }),
       worktree,
       out,
@@ -305,12 +305,12 @@ describe("runShotCommand (#0761)", () => {
     expect(outcome.files.map((f) => f.name)).toEqual(["nested/a.png"]);
   });
 
-  it("skips cleanly when the required binary is missing, without running the command", () => {
+  it("skips cleanly when the required binary is missing, without running the command", async () => {
     const worktree = tmp("repoos-shot-cmd-req-");
     const out = tmp("repoos-shot-cmd-out-");
     // Marker file proves the command did NOT run.
     const marker = join(worktree, "ran.txt");
-    const outcome = runShotCommand(
+    const outcome = await runShotCommand(
       target({ command: `echo hi > ${marker}`, requires: "definitely-not-a-real-binary-0761" }),
       worktree,
       out,
@@ -321,10 +321,10 @@ describe("runShotCommand (#0761)", () => {
     expect(() => readFileSync(marker)).toThrow();
   });
 
-  it("times out a hung command and records the output tail", () => {
+  it("times out a hung command and records the output tail", async () => {
     const worktree = tmp("repoos-shot-cmd-timeout-");
     const out = tmp("repoos-shot-cmd-out-");
-    const outcome = runShotCommand(
+    const outcome = await runShotCommand(
       target({ command: "echo starting; sleep 5", timeoutMs: 300 }),
       worktree,
       out,
@@ -334,27 +334,31 @@ describe("runShotCommand (#0761)", () => {
     expect(outcome.reason).toMatch(/timed out after 300ms/);
   });
 
-  it("skips visibly when the command produces no image files", () => {
+  it("skips visibly when the command produces no image files", async () => {
     const worktree = tmp("repoos-shot-cmd-none-");
     const out = tmp("repoos-shot-cmd-out-");
-    const outcome = runShotCommand(target({ command: "echo nothing here" }), worktree, out);
+    const outcome = await runShotCommand(target({ command: "echo nothing here" }), worktree, out);
     expect(outcome.status).toBe("skipped");
     if (outcome.status !== "skipped") return;
     expect(outcome.reason).toMatch(/produced no image files/);
   });
 
-  it("fails with the stdout/stderr tail when the command exits non-zero with no files", () => {
+  it("fails with the stdout/stderr tail when the command exits non-zero with no files", async () => {
     const worktree = tmp("repoos-shot-cmd-fail-");
     const out = tmp("repoos-shot-cmd-out-");
-    const outcome = runShotCommand(target({ command: "echo boom >&2; exit 3" }), worktree, out);
+    const outcome = await runShotCommand(
+      target({ command: "echo boom >&2; exit 3" }),
+      worktree,
+      out,
+    );
     expect(outcome.status).toBe("failed");
     if (outcome.status !== "failed") return;
     expect(outcome.reason).toMatch(/exited 3/);
     expect(outcome.reason).toMatch(/boom/);
   });
 
-  it("explains a macOS display capture failure", () => {
-    const outcome = runShotCommand(
+  it("explains a macOS display capture failure", async () => {
+    const outcome = await runShotCommand(
       target({ command: "echo 'could not create image from display' >&2; exit 1" }),
       tmp("repoos-shot-wt-"),
       tmp("repoos-shot-out-"),
@@ -363,29 +367,33 @@ describe("runShotCommand (#0761)", () => {
     if (outcome.status === "failed") expect(outcome.reason).toContain("Stop retrying");
   });
 
-  it("collects files even when the command exits non-zero, with a warning", () => {
+  it("collects files even when the command exits non-zero, with a warning", async () => {
     const worktree = tmp("repoos-shot-cmd-partial-");
     const out = tmp("repoos-shot-cmd-out-");
-    const outcome = runShotCommand(target({ command: `${writePng}; exit 1` }), worktree, out);
+    const outcome = await runShotCommand(target({ command: `${writePng}; exit 1` }), worktree, out);
     expect(outcome.status).toBe("captured");
     if (outcome.status !== "captured") return;
     expect(outcome.files).toHaveLength(1);
     expect(outcome.warnings[0]).toMatch(/exited 1/);
   });
 
-  it("never writes outside the injected REPOOS_SHOT_DIR by default", () => {
+  it("never writes outside the injected REPOOS_SHOT_DIR by default", async () => {
     const worktree = tmp("repoos-shot-cmd-tracked-");
     const out = tmp("repoos-shot-cmd-out-");
-    const outcome = runShotCommand(target({ command: writePng }), worktree, out);
+    const outcome = await runShotCommand(target({ command: writePng }), worktree, out);
     expect(outcome.status).toBe("captured");
     // The command wrote only under `out`; nothing landed in the worktree.
     expect(collectShotFiles(worktree, ["**/*.png"])).toEqual([]);
   });
 
-  it("rejects cwd that escapes the worktree via traversal", () => {
+  it("rejects cwd that escapes the worktree via traversal", async () => {
     const worktree = tmp("repoos-shot-cmd-escape-");
     const out = tmp("repoos-shot-cmd-out-");
-    const outcome = runShotCommand(target({ command: writePng, cwd: "../../../" }), worktree, out);
+    const outcome = await runShotCommand(
+      target({ command: writePng, cwd: "../../../" }),
+      worktree,
+      out,
+    );
     expect(outcome.status).toBe("failed");
     if (outcome.status === "failed") {
       expect(outcome.reason).toContain("escapes the worktree");
@@ -393,12 +401,12 @@ describe("runShotCommand (#0761)", () => {
     expect(collectShotFiles(out, ["**/*.png"])).toEqual([]);
   });
 
-  it("runs with cwd set to the target's subdirectory", () => {
+  it("runs with cwd set to the target's subdirectory", async () => {
     const worktree = tmp("repoos-shot-cmd-cwd-");
     mkdirSync(join(worktree, "app"), { recursive: true });
     const out = tmp("repoos-shot-cmd-out-");
     const cmd = `pwd > "$REPOOS_SHOT_DIR/where.txt"; ${writePng}`;
-    const outcome = runShotCommand(target({ command: cmd, cwd: "app" }), worktree, out);
+    const outcome = await runShotCommand(target({ command: cmd, cwd: "app" }), worktree, out);
     expect(outcome.status).toBe("captured");
     if (outcome.status !== "captured") return;
     // The `where.txt` is not an image, so read it directly.

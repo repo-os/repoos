@@ -35,7 +35,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
-import { processGroupAlive, terminateProcessGroupAndWait } from "../core/process-group.js";
+import {
+  TIMEOUT_CLEANUP_GRACE_MS,
+  processGroupAlive,
+  terminateProcessGroupAndWait,
+} from "../core/process-group.js";
 import type { RepoOSConfig, Status, Task } from "../core/types.js";
 import type { LogLevel } from "../core/logger.js";
 import type { PreviewManager } from "./preview.js";
@@ -276,7 +280,11 @@ export function runHandoffCommand(
       timedOut = true;
       if (!child.pid) return;
       if (process.platform === "win32") child.kill("SIGKILL");
-      else termination ??= terminateProcessGroupAndWait(child.pid, { taskId });
+      else
+        termination ??= terminateProcessGroupAndWait(child.pid, {
+          taskId,
+          graceMs: TIMEOUT_CLEANUP_GRACE_MS,
+        });
     }, timeoutMs);
   });
 }

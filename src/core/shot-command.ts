@@ -25,6 +25,7 @@
  * (Bun first) as a shell string, exactly like a preview command.
  */
 import { spawnSync } from "node:child_process";
+import { runCommand } from "./check-runner.js";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import type { ShotTargetConfig } from "./types.js";
@@ -174,7 +175,7 @@ export function collectShotFiles(dir: string, globs: string[]): string[] {
  * never interpolated) and `outputGlob` (a per-entry narrowing of which produced
  * files are collected — falls back to the target's own `outputGlob`).
  */
-export function runShotCommand(
+export async function runShotCommand(
   target: ShotTargetConfig,
   worktreeRoot: string,
   outputDir: string,
@@ -186,7 +187,7 @@ export function runShotCommand(
     /** Per-entry glob(s) narrowing the collected files; overrides the target's `outputGlob`. */
     outputGlob?: string[];
   } = {},
-): ShotCommandOutcome {
+): Promise<ShotCommandOutcome> {
   if (target.requires && !binaryAvailable(target.requires)) {
     return {
       status: "skipped",
@@ -226,53 +227,44 @@ export function runShotCommand(
   // declared value is DATA on the command line, never re-parsed as shell.
   const appended = (options.args ?? []).map((a) => shellQuote(a)).join(" ");
   const command = appended ? `${target.command} ${appended}` : target.command;
-  const run = spawnSync("sh", ["-c", command], {
+  const run = await runCommand({
+    command,
     cwd,
-    encoding: "utf8",
-    timeout,
-    maxBuffer: 16 * 1024 * 1024,
+    timeoutMs: timeout,
+    ignoreCheckTimeoutOverride: true,
+    echo: false,
     env: {
       ...process.env,
-      // The documented contract: a capture command writes into this directory.
       REPOOS_SHOT_DIR: outputDir,
       REPOOS_WORKTREE: worktreeRoot,
-      // Declared env, values passed through unchanged — a select variable lets
-      // the project's own command render only the one view under review (#0769).
       ...(options.env ?? {}),
     },
   });
-  const stdout = run.stdout ?? "";
-  const stderr = run.stderr ?? (run.error ? `${run.error.message}\n` : "");
-  const outputTail = tailLines(`${stdout}\n${stderr}`);
-  // A timeout makes `spawnSync` set `error.code === "ETIMEDOUT"` (or signal it
-  // killed the child with) and no status. Say so plainly rather than reporting a
-  // generic non-zero exit.
-  const timedOut =
-    run.error !== undefined &&
-    (run.error as NodeJS.ErrnoException).code === "ETIMEDOUT" &&
-    run.status === null;
+  const outputTail = tailLines(run.output + (run.error ? `\n${run.error}` : ""));
+  const timedOut = run.status === "timeout";
+  const exitStatus = run.exitCode;
   if (timedOut) {
     return {
       status: "failed",
       reason:
         `capture command for "${target.name}" timed out after ${timeout}ms` +
         (outputTail ? `\n${outputTail}` : ""),
-      exitStatus: run.status,
+      exitStatus,
       outputTail,
       timedOut: true,
     };
   }
   const files = collectShotFiles(outputDir, options.outputGlob ?? target.outputGlob ?? []);
-  if (run.status !== 0 && files.length === 0) {
+  if (exitStatus !== 0 && files.length === 0) {
     return {
       status: "failed",
       reason:
-        `capture command for "${target.name}" exited ${run.status ?? "without a status"}` +
+        `capture command for "${target.name}" exited ${exitStatus ?? "without a status"}` +
         (outputTail ? `\n${outputTail}` : "") +
         (/could not create image from display/i.test(outputTail)
           ? "\nNo capturable display was available. Stop retrying; run repoos runners capture-check <host>, then use labelled offscreen evidence or ask the owner for a desktop capture. See user-docs/mac-runner-evidence.md."
           : ""),
-      exitStatus: run.status,
+      exitStatus,
       outputTail,
       timedOut: false,
     };
@@ -284,17 +276,17 @@ export function runShotCommand(
       reason:
         `capture command for "${target.name}" produced no image files` +
         (globs?.length ? ` matching ${globs.join(", ")}` : " in REPOOS_SHOT_DIR") +
-        (run.status !== 0 ? ` (exit ${run.status})` : "") +
+        (exitStatus !== 0 ? ` (exit ${exitStatus})` : "") +
         (outputTail ? `\n${outputTail}` : ""),
-      exitStatus: run.status,
+      exitStatus,
       outputTail,
       timedOut: false,
     };
   }
   const warnings: string[] = [];
-  if (run.status !== 0) {
+  if (exitStatus !== 0) {
     warnings.push(
-      `capture command for "${target.name}" exited ${run.status} but produced ${files.length} file(s) — collected anyway`,
+      `capture command for "${target.name}" exited ${exitStatus} but produced ${files.length} file(s) — collected anyway`,
     );
   }
   const captured: CapturedShotFile[] = [];
@@ -313,7 +305,7 @@ export function runShotCommand(
     return {
       status: "failed",
       reason: `no captured file under ${outputDir} could be read`,
-      exitStatus: run.status,
+      exitStatus,
       outputTail,
       timedOut: false,
     };
@@ -322,7 +314,7 @@ export function runShotCommand(
     status: "captured",
     files: captured,
     warnings,
-    exitStatus: run.status,
+    exitStatus,
     outputTail,
     timedOut: false,
   };
