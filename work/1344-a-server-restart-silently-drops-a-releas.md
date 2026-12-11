@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T02:52:33Z"
-updated_at: "2026-12-11T02:52:39Z"
+updated_at: "2026-12-11T02:52:40Z"
 ---
 ## Problem
 v0.5.101 was released at 2026-12-10T22:44:30Z and the server was restarted about a minute later. The release email never arrived: the wait for GitHub to publish assets runs only in memory (startCutReleaseEmail / waitForPublishedRelease in src/server/release-email.ts), so the restart dropped it. The record in .repoos/release-emails.json stayed `pending`, and `repoos restart` reported no in-flight work. It was sent by hand with POST /api/release/email/send.
