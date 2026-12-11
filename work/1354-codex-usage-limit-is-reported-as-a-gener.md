@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-11T13:31:32Z"
+review_passes: 3
 id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
@@ -11,9 +13,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T13:31:32Z"
 review_rounds: 2
-review_passes: 2
 ---
 ## Problem
 
@@ -110,3 +110,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T13:29:53Z · message_queued at 2026-12-11T13:29:53.783Z
 - 2026-12-11T13:29:53Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-11T13:31:32Z · note: review pass 3: needs some work
+
