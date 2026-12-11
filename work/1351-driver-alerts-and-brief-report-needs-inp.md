@@ -82,3 +82,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:29:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T11:29:51Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Running verification in smaller steps, then requesting handoff — full `repoos check` has been timing out on the server. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin... RetriableError: Connection stalled
 - 2026-12-11T11:29:57Z · orphaned run process stopped · pid 13332 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 37s · age 2m
+- 2026-12-11T11:29:57Z · orphaned run process stopped · pid 18785 · sleep 60 · cpu 0s · age 25s
