@@ -402,6 +402,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     availableSlots: 1,
     blockedIds,
   }).eligible;
+  const db = getRepoOSDb(root);
   const tasks = allTasks.map((t) => ({
     id: t.id,
     title: t.title,
@@ -411,6 +412,17 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     needsInput: t.needsInput,
     needsInputReason: t.needsInputReason,
     needsInputDetail: t.needsInputDetail,
+    needsInputOccurrence: [
+      ...(db?.getTaskSessions(t.id) ?? [])
+        .filter((s) => s.sessionType === "engineer" || s.sessionType === "task")
+        .map((s) => s.startedAt),
+      ...Array.from(
+        t.body.matchAll(/^- (\S+) · needs_input(?: \([^)]+\))? (?:dismissed|cleared)/gm),
+        (m) => m[1],
+      ),
+    ]
+      .sort()
+      .at(-1),
     needsMerge: t.needsMerge,
     assignee: t.assignee,
     isArchived: t.isArchived === true,
@@ -497,7 +509,6 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     },
     generatedAt: new Date().toISOString(),
   });
-  const db = getRepoOSDb(root);
   const runningIds = new Set(runningAgents.map((agent) => agent.taskId));
   const crashedEngineers = allTasks.flatMap((task) => {
     if (

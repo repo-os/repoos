@@ -306,7 +306,7 @@ it("persists seen alerts across restarts, detects retries, and allows --all", as
     brief = needsInputBrief([
       needsInputTask("10", {
         needsInputDetail: "CLI crashed during check",
-        updatedAt: "2026-01-02T00:00:00Z",
+        needsInputOccurrence: "2026-01-02T00:00:00Z",
       }),
     ]);
     await run();

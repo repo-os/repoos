@@ -108,7 +108,7 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
       // A retry followed by the same failure must be a new occurrence even if
       // no watcher observed the intervening clear state.
       if (items.length && items[items.length - 1].taskId === task.id)
-        items[items.length - 1].at = task.at ?? brief.generatedAt;
+        items[items.length - 1].at = task.needsInputOccurrence ?? "1970-01-01T00:00:00Z";
     }
   }
   for (const crash of brief.crashedEngineers ?? []) {
@@ -117,7 +117,7 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
       .flatMap((group) => group.tasks)
       .find((t) => t.id === crash.taskId);
     if (items.length && items[items.length - 1].taskId === crash.taskId)
-      items[items.length - 1].at = task?.at ?? "";
+      items[items.length - 1].at = task?.at ?? "1970-01-01T00:00:00Z";
   }
   for (const job of brief.failedCloseOuts)
     add("close-out-failed", job.taskId, job.reason || "close-out failed");
@@ -165,7 +165,7 @@ export async function runDriverWatchLoop(
     const key = (item: BoardWatchEvent) => `${item.type}:${item.taskId}`;
     const identity = (item: BoardWatchEvent) =>
       ["needs-input", "engineer-crashed", "handoff-failed"].includes(item.type)
-        ? `${item.at}:${item.cause}`
+        ? item.at
         : item.cause;
     const next = new Map(items.map((item) => [key(item), identity(item)]));
     const fresh = items.filter((item) => opts.all || seen.get(key(item)) !== identity(item));
