@@ -11,7 +11,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T12:49:39Z"
+updated_at: "2026-12-11T12:49:56Z"
 review_rounds: 2
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -126,3 +126,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:47:27Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T12:49:39Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T12:49:39Z · message_delivered: 1 message(s)
+- 2026-12-11T12:49:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Already set. **Handoff passed** at 12:38 UTC (`repoos handoff-status 1350` → `step: done`). The worktree is clean. The round 3 fix is on the branch: `closeOutFailureAnchorMs` uses `failedAt` when parseable, otherwise **`enqueuedAt`**, so o… · stderr: (empty)
