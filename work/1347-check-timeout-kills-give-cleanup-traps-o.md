@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 997228
-last_close_out_gate_at: "2026-12-11T09:30:12.316Z"
 id: "1347"
 title: "Check timeout kills give cleanup traps only 1.5s, leaking things like iOS simulators"
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: ef975e299c1d1ca3ce9cfc2e40499f1459734140
 assigned_to: ai
 created_by: t@t
 branch: feat/check-timeout-kills-give-cleanup-traps-o
 created_at: "2026-12-11T07:46:10Z"
 updated_at: "2026-12-11T09:30:12Z"
+last_close_out_gate_ms: 997228
+last_close_out_gate_at: "2026-12-11T09:30:12.316Z"
 review_passes: 1
 ---
 ## Problem

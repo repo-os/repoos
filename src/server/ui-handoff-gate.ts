@@ -1116,7 +1116,7 @@ export async function runUiHandoffGate(
   }
   if (commandEntries.length > 0) {
     try {
-      const batch = captureCommandEntries({
+      const batch = await captureCommandEntries({
         config,
         task,
         entries: commandEntries,

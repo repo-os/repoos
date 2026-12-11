@@ -19,7 +19,11 @@
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
-import { processGroupAlive, terminateProcessGroupAndWait } from "./process-group.js";
+import {
+  TIMEOUT_CLEANUP_GRACE_MS,
+  processGroupAlive,
+  terminateProcessGroupAndWait,
+} from "./process-group.js";
 
 import type { CheckStep } from "./check-plan.js";
 import { EMPTY_MARKERS, type RepoMarkers } from "./check-plan.js";
@@ -60,6 +64,9 @@ export interface RunCommandOptions {
   command: string;
   cwd?: string;
   timeoutMs?: number;
+  ignoreCheckTimeoutOverride?: boolean;
+  /** Override the timeout cleanup grace, e.g. for subprocess tests. */
+  timeoutGraceMs?: number;
   env?: NodeJS.ProcessEnv;
   /** Echo the child's output as it arrives (default true). */
   echo?: boolean;
@@ -86,7 +93,7 @@ export interface CommandResult {
 export function runCommand(opts: RunCommandOptions): Promise<CommandResult> {
   const started = Date.now();
   const timeoutMs =
-    process.env.REPOOS_CHECK_NO_TIMEOUTS === "1"
+    !opts.ignoreCheckTimeoutOverride && process.env.REPOOS_CHECK_NO_TIMEOUTS === "1"
       ? undefined
       : opts.timeoutMs && opts.timeoutMs > 0
         ? opts.timeoutMs
@@ -137,7 +144,9 @@ export function runCommand(opts: RunCommandOptions): Promise<CommandResult> {
       timer = setTimeout(() => {
         killed = true;
         if (child.pid && process.platform !== "win32") {
-          termination ??= terminateProcessGroupAndWait(child.pid);
+          termination ??= terminateProcessGroupAndWait(child.pid, {
+            graceMs: opts.timeoutGraceMs ?? TIMEOUT_CLEANUP_GRACE_MS,
+          });
         } else {
           child.kill("SIGKILL");
         }

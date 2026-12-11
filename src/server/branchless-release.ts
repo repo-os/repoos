@@ -15,7 +15,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { terminateProcessGroupAndWait } from "../core/process-group.js";
+import { TIMEOUT_CLEANUP_GRACE_MS, terminateProcessGroupAndWait } from "../core/process-group.js";
 import type { RepoOSConfig, Task } from "../core/types.js";
 import { loadConfig } from "../core/config.js";
 import { spawnedRepoosCheckArgs } from "./pre-review-remote-gate.js";
@@ -87,7 +87,10 @@ function runCandidate(
       timeoutMs > 0
         ? setTimeout(() => {
             timedOut = true;
-            if (child.pid) termination = terminateProcessGroupAndWait(child.pid);
+            if (child.pid)
+              termination = terminateProcessGroupAndWait(child.pid, {
+                graceMs: TIMEOUT_CLEANUP_GRACE_MS,
+              });
           }, timeoutMs)
         : undefined;
     timer?.unref?.();
