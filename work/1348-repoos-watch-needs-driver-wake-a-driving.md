@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:10:19Z"
+updated_at: "2026-12-11T08:21:12Z"
 ---
 ## Problem
 
@@ -37,3 +37,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:10:08Z · created · t@t
 - 2026-12-11T08:10:18Z · status inbox→ready
 - 2026-12-11T08:10:19Z · status ready→active, branch
+- 2026-12-11T08:21:12Z · body
