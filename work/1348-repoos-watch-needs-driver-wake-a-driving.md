@@ -2,14 +2,14 @@
 id: "1348"
 title: "repoos watch --needs-driver: wake a driving agent only when the board needs action"
 type: feature
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:26:00Z"
+updated_at: "2026-12-11T08:26:31Z"
 ---
 ## Problem
 
@@ -39,3 +39,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:10:19Z · status ready→active, branch
 - 2026-12-11T08:21:12Z · body
 - 2026-12-11T08:26:00Z · CTO nudge: held — handoff gate is running
+- 2026-12-11T08:26:31Z · status active→review
