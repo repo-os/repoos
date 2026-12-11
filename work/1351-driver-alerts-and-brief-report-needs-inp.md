@@ -6,6 +6,9 @@ status: active
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
+debug_tldr: "Engineer hit its Codex usage limit — switch to another agent or wait for the limit reset, then resume the task."
+debug_tldr_at: "2026-12-11T09:57:23Z"
+debug_tldr_key: "dev-error|Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)"
 priority: p2
 area: core
 assigned_to: ai
@@ -14,7 +17,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T09:57:18Z"
+updated_at: "2026-12-11T09:57:23Z"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
