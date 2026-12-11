@@ -1,0 +1,28 @@
+---
+id: "1358"
+title: "Driver alerts: carry CTO-escalation and repeated-handoff-failure detail"
+type: feature
+status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Problem, Notes for AI"
+priority: p3
+area: core
+depends_on: ["1352"]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T18:43:51Z"
+updated_at: "2026-12-11T18:43:51Z"
+---
+## Summary
+Needs-input alerts from `repoos watch --needs-driver` show only the machine reason for `cto-escalation` and `identical-handoff-failures`. The detail exists only in the activity log (`src/server/cto.ts`, `src/server/handoff-failure-loop.ts`). Record it where the driver brief can carry it (e.g. set `needsInputDetail`) so alerts say what is wrong.
+
+## Acceptance criteria
+- A cto-escalation alert and an identical-handoff-failures alert include the escalation reason / failure detail.
+- Tests cover both.
+
+## Activity
+
+- 2026-12-11T18:43:51Z · created · t@t
+- 2026-12-11T18:43:51Z · needs_input
