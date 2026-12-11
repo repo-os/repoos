@@ -17,7 +17,6 @@ created_at: "2026-09-21T12:07:13Z"
 updated_at: "2026-12-11T15:59:58Z"
 handoff_signal_retry_count: 1
 dev_error_count: 1
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T15:08:09.024Z\",\"kind\":\"usage-limit\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ## Problem
