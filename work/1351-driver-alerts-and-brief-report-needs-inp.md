@@ -64,3 +64,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T10:26:36Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-11T10:29:45Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T10:29:46Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Running verification and reviewing the implementation for completeness. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
+- 2026-12-11T10:29:46Z · message_delivered: 1 message(s)
