@@ -2,7 +2,7 @@
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: core
 depends_on: ["1351"]
@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T10:05:51Z"
+updated_at: "2026-12-11T13:39:10Z"
 ---
 ## Problem
 
@@ -46,3 +46,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 
 - 2026-12-11T09:57:58Z · created · t@t
 - 2026-12-11T10:05:51Z · body: False stuck alerts (added)
+- 2026-12-11T13:39:10Z · status inbox→ready
