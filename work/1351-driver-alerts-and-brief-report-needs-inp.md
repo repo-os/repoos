@@ -73,3 +73,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:15:33Z · message_queued at 2026-12-11T11:15:33.055Z
 - 2026-12-11T11:15:36Z · message_delivered: 1 message(s)
 - 2026-12-11T11:16:39Z · message_queued at 2026-12-11T11:16:39.160Z
+- 2026-12-11T11:16:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
