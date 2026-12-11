@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-done-reports-timed-out-while-the-
 created_at: "2026-12-11T08:10:10Z"
-updated_at: "2026-12-11T08:10:27Z"
+updated_at: "2026-12-11T08:15:40Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:10:10Z · created · t@t
 - 2026-12-11T08:10:26Z · status inbox→ready
 - 2026-12-11T08:10:27Z · status ready→active, branch
+- 2026-12-11T08:15:40Z · message_queued at 2026-12-11T08:15:40.395Z
