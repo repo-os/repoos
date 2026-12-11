@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
@@ -85,3 +86,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:29:57Z · orphaned run process stopped · pid 18785 · sleep 60 · cpu 0s · age 25s
 - 2026-12-11T11:31:38Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T11:36:54Z · message_queued at 2026-12-11T11:36:54.679Z
+
