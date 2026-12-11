@@ -11,7 +11,6 @@ branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
 updated_at: "2026-12-11T15:30:37Z"
 dev_error_count: 1
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T15:08:16.920Z\",\"kind\":\"usage-limit\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ## Problem
