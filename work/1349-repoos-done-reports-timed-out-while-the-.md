@@ -12,7 +12,6 @@ created_at: "2026-12-11T08:10:10Z"
 updated_at: "2026-12-11T08:43:24Z"
 review_passes: 1
 handoff_signal_retry_count: 2
-deferred_handoff_resume_count: 2
 ---
 ## Problem
 
