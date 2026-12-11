@@ -11,7 +11,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T10:12:20Z"
+updated_at: "2026-12-11T10:15:00Z"
 ---
 ## Problem
 
@@ -40,3 +40,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T10:11:36Z · message_queued at 2026-12-11T10:11:36.814Z
 - 2026-12-11T10:11:37Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-11T10:12:20Z · body
+- 2026-12-11T10:15:00Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
