@@ -271,6 +271,39 @@ describe("recommendActions", () => {
     },
   );
 
+  it.each([
+    ["null failedAt", null],
+    ["invalid failedAt", "not-a-timestamp"],
+  ] as const)(
+    "suppresses retry when close-out succeeded but failedAt is %s",
+  (_label, failedAt) => {
+    const actions = recommendActions(
+      baseInput({
+        tasks: [taskInput({ id: "0030", status: "review" })],
+        closeOutJobs: [
+          {
+            taskId: "0030",
+            title: "Task",
+            phase: "failed",
+            enqueuedAt: null,
+            queuePosition: -1,
+            reason: null,
+            failedAt,
+          },
+        ],
+        closeOutOutcomes: [
+          {
+            taskId: "0030",
+            outcome: "succeeded",
+            at: "2026-10-07T11:00:00Z",
+            reason: "",
+          },
+        ],
+      }),
+    );
+    expect(actions.some((a) => a.id === "retry-close-out:0030")).toBe(false);
+  });
+
   it("says the board is clear when nothing is waiting", () => {
     const actions = recommendActions(baseInput());
     expect(actions).toHaveLength(1);

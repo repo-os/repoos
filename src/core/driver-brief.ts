@@ -329,14 +329,14 @@ export function unresolvedFailedCloseOuts(input: DriverBriefInput): BriefCloseOu
     if (job.phase !== "failed") return false;
     const task = input.tasks.find((t) => t.id === job.taskId);
     if (!task || task.isArchived || task.status !== "review") return false;
-    const failedAt = job.failedAt ? Date.parse(job.failedAt) : NaN;
+    const failedAtMs = job.failedAt ? Date.parse(job.failedAt) : NaN;
     if (
-      input.closeOutOutcomes.some(
-        (outcome) =>
-          outcome.taskId === job.taskId &&
-          outcome.outcome === "succeeded" &&
-          Date.parse(outcome.at) > failedAt,
-      )
+      input.closeOutOutcomes.some((outcome) => {
+        if (outcome.taskId !== job.taskId || outcome.outcome !== "succeeded") return false;
+        if (!Number.isFinite(failedAtMs)) return true;
+        const outcomeAtMs = Date.parse(outcome.at);
+        return Number.isFinite(outcomeAtMs) && outcomeAtMs > failedAtMs;
+      })
     )
       return false;
     return true;
