@@ -12,7 +12,6 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
 updated_at: "2026-12-11T11:17:47Z"
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
@@ -75,3 +74,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:16:39Z · message_queued at 2026-12-11T11:16:39.160Z
 - 2026-12-11T11:16:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-11T11:17:47Z · CTO nudge: held — an undelivered message is already queued
+
