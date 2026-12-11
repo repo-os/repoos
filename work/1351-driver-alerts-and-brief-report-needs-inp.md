@@ -8,10 +8,10 @@ area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-and-brief-report-needs-inp
-cli_override: cursor
-model_override: composer-2.5
+cli_override: codex
+model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T13:06:38Z"
+updated_at: "2026-12-11T13:07:52Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -131,3 +131,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T12:51:39Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T13:06:15Z · message_queued at 2026-12-11T13:06:15.111Z
 - 2026-12-11T13:06:38Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-11T13:07:52Z · cli_override, model_override
