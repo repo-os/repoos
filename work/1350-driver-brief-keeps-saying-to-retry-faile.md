@@ -1,0 +1,34 @@
+---
+id: "1350"
+title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
+type: bug
+status: inbox
+priority: p2
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T08:10:12Z"
+updated_at: "2026-12-11T08:10:12Z"
+---
+## Problem
+
+`repoos driver brief` lists "Retry the failed close-out on #NNNN" for tasks that finished long ago (for example #0210, #0195 and #0960, all `done`). These fill the top of "Next actions" and hide real work.
+
+## Desired UX
+
+Next actions only contains things that can still be acted on.
+
+## Acceptance criteria
+
+- A failed close-out job is not listed when its task is done or archived, or a later close-out of that task succeeded.
+- A failed close-out on a task still in review is still listed.
+- Tests cover both.
+
+## Notes for AI
+
+See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
+
+## Activity
+
+- 2026-12-11T08:10:12Z · created · t@t
