@@ -274,23 +274,6 @@ export async function cmdWatch(args: string[]): Promise<number> {
   }
 
   const api = new RepoOsApi({ port: opts.port });
-  if (!(await api.health())) {
-    console.error(
-      c.red("  ✗ ") +
-        `Can't reach the RepoOS server at ${api.base}. Start it with \`repoos serve\`.`,
-    );
-    return 1;
-  }
-
-  if (opts.needsDriver) {
-    const brief = (await api.requestOk("GET", "/api/driver/brief")) as unknown as DriverBrief;
-    opts.statePath = join(
-      brief.root,
-      ".repoos",
-      `driver-watch${opts.taskId ? `-${encodeURIComponent(opts.taskId)}` : ""}.json`,
-    );
-  }
-
   let running = true;
   const controller = new AbortController();
   const onSig = (): void => {
@@ -301,6 +284,23 @@ export async function cmdWatch(args: string[]): Promise<number> {
   process.on("SIGTERM", onSig);
 
   try {
+    if (!(await api.health())) {
+      console.error(
+        c.red("  ✗ ") +
+          `Can't reach the RepoOS server at ${api.base}. Start it with \`repoos serve\`.`,
+      );
+      return 1;
+    }
+
+    if (opts.needsDriver) {
+      const brief = (await api.requestOk("GET", "/api/driver/brief")) as unknown as DriverBrief;
+      opts.statePath = join(
+        brief.root,
+        ".repoos",
+        `driver-watch${opts.taskId ? `-${encodeURIComponent(opts.taskId)}` : ""}.json`,
+      );
+    }
+
     const loop = opts.needsDriver ? runDriverWatchLoop : runBoardWatchLoop;
     await loop(api, { ...opts, shouldContinue: () => running, signal: controller.signal }, (ev) => {
       if (opts.json) console.log(JSON.stringify(ev));
