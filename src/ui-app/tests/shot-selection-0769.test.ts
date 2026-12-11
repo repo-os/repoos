@@ -176,12 +176,12 @@ describe("runShotCommand — env/args/glob selection (#0769)", () => {
       .join("; ");
   }
 
-  it("passes declared env through to the command, unchanged", () => {
+  it("passes declared env through to the command, unchanged", async () => {
     const worktree = tmp("repoos-0769-env-wt-");
     const out = tmp("repoos-0769-env-out-");
     // The command writes a text file naming the env value it saw; a text file
     // is not an image, so it is read directly rather than collected.
-    const outcome = runShotCommand(
+    const outcome = await runShotCommand(
       target({
         command: `printf '%s' "$DIVOT_SNAPSHOT_ONLY" > "$REPOOS_SHOT_DIR/seen.txt"; ${writePngs(["a.png"])}`,
       }),
@@ -193,14 +193,14 @@ describe("runShotCommand — env/args/glob selection (#0769)", () => {
     expect(readFileSync(join(out, "seen.txt"), "utf8")).toBe("worldclock");
   });
 
-  it("passes declared args as quoted tokens, not interpolated shell", () => {
+  it("passes declared args as quoted tokens, not interpolated shell", async () => {
     const worktree = tmp("repoos-0769-args-wt-");
     const out = tmp("repoos-0769-args-out-");
     // A declared value with a `;` must arrive as DATA (one shell-quoted token),
     // never be re-parsed as a command separator. The appended token is argv for
     // the command, so the arg-reading `sh` must be the LAST thing on the line.
     // `$1` is the token; `_` stands in as `$0`.
-    const outcome = runShotCommand(
+    const outcome = await runShotCommand(
       target({
         command: `${writePngs(["a.png"])}; sh -c 'printf "%s" "$1" > "$REPOOS_SHOT_DIR/arg.txt"' _`,
       }),
@@ -212,10 +212,10 @@ describe("runShotCommand — env/args/glob selection (#0769)", () => {
     expect(readFileSync(join(out, "arg.txt"), "utf8")).toBe("--only; rm -rf /");
   });
 
-  it("narrows the collected files to the per-entry glob", () => {
+  it("narrows the collected files to the per-entry glob", async () => {
     const worktree = tmp("repoos-0769-glob-wt-");
     const out = tmp("repoos-0769-glob-out-");
-    const outcome = runShotCommand(
+    const outcome = await runShotCommand(
       target({
         command: writePngs(["bar.png", "worldclock.png", "battery.png"]),
         outputGlob: ["*.png"],
@@ -229,10 +229,10 @@ describe("runShotCommand — env/args/glob selection (#0769)", () => {
     expect(outcome.files.map((f: CapturedShotFile) => f.name)).toEqual(["worldclock.png"]);
   });
 
-  it("skips visibly when the narrowing glob matches nothing", () => {
+  it("skips visibly when the narrowing glob matches nothing", async () => {
     const worktree = tmp("repoos-0769-glob-none-wt-");
     const out = tmp("repoos-0769-glob-none-out-");
-    const outcome = runShotCommand(
+    const outcome = await runShotCommand(
       target({ command: writePngs(["bar.png"]), outputGlob: ["*.png"] }),
       worktree,
       out,
@@ -312,7 +312,7 @@ describe("automatic command capture cap (#0769)", () => {
       targets: [{ name: "Divot bar", areas: ["mac"], command, outputGlob: ["*.png"] }],
     };
     const store = localShotStore(config, "0769cap");
-    const batch = captureCommandEntries({
+    const batch = await captureCommandEntries({
       config,
       task: { id: "0769cap" } as unknown as import("../../core/types").Task,
       entries: [
@@ -348,7 +348,7 @@ describe("automatic command capture cap (#0769)", () => {
       targets: [{ name: "Divot bar", areas: ["mac"], command, outputGlob: ["*.png"] }],
     };
     const store = localShotStore(config, "0769dec");
-    const batch = captureCommandEntries({
+    const batch = await captureCommandEntries({
       config,
       task: { id: "0769dec" } as unknown as import("../../core/types").Task,
       entries: [

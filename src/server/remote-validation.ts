@@ -37,7 +37,11 @@ import { TestCaseTimingCollector, pushTimingOutputChunk } from "../core/test-cas
  */
 
 import { spawn } from "node:child_process";
-import { processGroupAlive, terminateProcessGroupAndWait } from "../core/process-group.js";
+import {
+  TIMEOUT_CLEANUP_GRACE_MS,
+  processGroupAlive,
+  terminateProcessGroupAndWait,
+} from "../core/process-group.js";
 import { writeChildStdin } from "../core/child-stdin.js";
 import {
   bundleUploadLimitsFromConfig,
@@ -2928,7 +2932,10 @@ function runLocal(
     const stopProcess = (): void => {
       timedOut = true;
       if (child.pid && process.platform !== "win32") {
-        termination ??= terminateProcessGroupAndWait(child.pid, { taskId: opts.taskId });
+        termination ??= terminateProcessGroupAndWait(child.pid, {
+          taskId: opts.taskId,
+          graceMs: TIMEOUT_CLEANUP_GRACE_MS,
+        });
       } else {
         child.kill("SIGKILL");
       }

@@ -616,6 +616,20 @@ describe("runCommand — the subprocess primitive", () => {
     expect(res.status).toBe("timeout");
   });
 
+  it.skipIf(process.platform === "win32")(
+    "waits for a timed-out command's slow cleanup trap",
+    async () => {
+      const res = await runCommand({
+        command: "trap 'sleep 2; echo cleanup-complete; exit 0' TERM; while :; do sleep 1; done",
+        timeoutMs: 300,
+        echo: false,
+      });
+      expect(res.status).toBe("timeout");
+      expect(res.output).toContain("cleanup-complete");
+    },
+    10_000,
+  );
+
   it("honors the internal no-timeouts override for CLI release checks", async () => {
     const previous = process.env.REPOOS_CHECK_NO_TIMEOUTS;
     process.env.REPOOS_CHECK_NO_TIMEOUTS = "1";

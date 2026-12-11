@@ -508,7 +508,7 @@ export interface CommandCaptureBatch {
  * means. `ensureCleared` lets the caller drop prior automatic captures exactly
  * once, just before the first new image is stored.
  */
-export function captureCommandEntries(input: {
+export async function captureCommandEntries(input: {
   config: RepoOSConfig;
   task: Task;
   entries: CaptureEntry[];
@@ -519,7 +519,7 @@ export function captureCommandEntries(input: {
   ensureCleared: () => void;
   /** On an explicit refresh, drop prior shots when a command entry is skipped. */
   clearPriorOnCommandSkip?: boolean;
-}): CommandCaptureBatch {
+}): Promise<CommandCaptureBatch> {
   const {
     config,
     task,
@@ -550,7 +550,7 @@ export function captureCommandEntries(input: {
     // #0769: a declared entry can pass env/args to the command and narrow the
     // collected files with its own glob; both are pure selection, never
     // interpolated into the command string.
-    const outcome = runShotCommand(target, commandRoot, outputDir, {
+    const outcome = await runShotCommand(target, commandRoot, outputDir, {
       ...(entry.env ? { env: entry.env } : {}),
       ...(entry.args ? { args: entry.args } : {}),
       ...(entry.glob ? { outputGlob: [entry.glob] } : {}),
@@ -948,7 +948,7 @@ export async function runAutoShotCapture(
       captured++;
     }
     if (commandEntries.length > 0) {
-      const batch = captureCommandEntries({
+      const batch = await captureCommandEntries({
         config,
         task,
         entries: commandEntries,

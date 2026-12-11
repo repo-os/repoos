@@ -960,7 +960,7 @@ export async function cmdShot(args: string[]): Promise<number> {
         "cmd",
         slugName(entry.target),
       );
-      const outcome = runShotCommand(target, worktreeRoot, outputDir, {
+      const outcome = await runShotCommand(target, worktreeRoot, outputDir, {
         ...(entry.env ? { env: entry.env } : {}),
         ...(entry.args ? { args: entry.args } : {}),
         ...(entry.glob ? { outputGlob: [entry.glob] } : {}),

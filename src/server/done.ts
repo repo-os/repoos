@@ -24,7 +24,11 @@
 import { spawn } from "node:child_process";
 import { existsSync, rmSync } from "node:fs";
 import { join, relative } from "node:path";
-import { processGroupAlive, terminateProcessGroupAndWait } from "../core/process-group.js";
+import {
+  TIMEOUT_CLEANUP_GRACE_MS,
+  processGroupAlive,
+  terminateProcessGroupAndWait,
+} from "../core/process-group.js";
 import type { RepoOSConfig, Task } from "../core/types.js";
 import {
   mergeBranch,
@@ -291,7 +295,10 @@ function runProcess(
     timer = setTimeout(() => {
       timedOut = true;
       if (child.pid && process.platform !== "win32") {
-        termination ??= terminateProcessGroupAndWait(child.pid, { taskId: opts.taskId });
+        termination ??= terminateProcessGroupAndWait(child.pid, {
+          taskId: opts.taskId,
+          graceMs: TIMEOUT_CLEANUP_GRACE_MS,
+        });
       } else {
         child.kill("SIGKILL");
       }
