@@ -38,3 +38,4 @@ Keep it brief. Verify every flag against `repoos watch --help`.
 - 2026-12-11T19:15:34Z · status ready→active, branch
 - 2026-12-11T19:17:34Z · body
 - 2026-12-11T19:18:38Z · status active→review
+- 2026-12-11T19:18:38Z · message_queued at 2026-12-11T19:18:38.591Z
