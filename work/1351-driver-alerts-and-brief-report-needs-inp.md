@@ -2,7 +2,7 @@
 id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T13:17:53Z"
+updated_at: "2026-12-11T13:17:54Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
