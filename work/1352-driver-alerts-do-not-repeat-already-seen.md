@@ -2,7 +2,7 @@
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — a landable condition can recur on the same commit and stay suppressed.
@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T18:09:16Z"
+updated_at: "2026-12-11T18:10:03Z"
 review_passes: 4
 last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 review_rounds: 2
@@ -109,3 +109,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T18:02:09Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1352.md
 - 2026-12-11T18:02:09Z · message_delivered: 3 message(s)
 - 2026-12-11T18:09:16Z · body
+- 2026-12-11T18:10:03Z · status active→review
