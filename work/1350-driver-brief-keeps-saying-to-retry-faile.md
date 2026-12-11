@@ -11,6 +11,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
 updated_at: "2026-12-11T08:37:36Z"
 handoff_signal_retry_count: 2
+deferred_handoff_resume_count: 1
 ---
 ## Problem
 
