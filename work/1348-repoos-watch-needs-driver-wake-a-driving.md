@@ -2,14 +2,14 @@
 id: "1348"
 title: "repoos watch --needs-driver: wake a driving agent only when the board needs action"
 type: feature
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:54:49Z"
+updated_at: "2026-12-11T08:55:37Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -56,3 +56,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:47:07Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-11T08:47:08Z · message_delivered: 1 message(s)
 - 2026-12-11T08:54:49Z · body
+- 2026-12-11T08:55:37Z · status active→review
