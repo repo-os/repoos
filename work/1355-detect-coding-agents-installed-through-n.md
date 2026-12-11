@@ -48,3 +48,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T15:33:10Z · message_delivered: 1 message(s)
 - 2026-12-11T15:48:18Z · body
 - 2026-12-11T15:52:12Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:33357/work) (http://127.0.0.1:33357/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:33357/work) (http://127.0.0.1:33357/work)
+- 2026-12-11T15:52:12Z · message_queued at 2026-12-11T15:52:12.886Z
