@@ -2,14 +2,14 @@
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:10:35Z"
+updated_at: "2026-12-11T08:43:24Z"
 ---
 ## Problem
 
@@ -34,3 +34,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:10:12Z · created · t@t
 - 2026-12-11T08:10:33Z · status inbox→ready
 - 2026-12-11T08:10:35Z · status ready→active, branch
+- 2026-12-11T08:43:24Z · status active→review
