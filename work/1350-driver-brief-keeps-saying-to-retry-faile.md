@@ -2,16 +2,20 @@
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
-status: active
+status: review
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-11T09:57:02.745598Z ERROR codex_core::session: failed to record rollout items: thread 01a26486-7f4e-7140-a370-e28aae7523ce not found)"
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T09:56:35Z"
+updated_at: "2026-12-11T09:57:03Z"
 review_passes: 1
 handoff_signal_retry_count: 2
+dev_error_count: 1
 ---
 ## Problem
 
@@ -57,3 +61,5 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T09:54:25Z · message_delivered: 1 message(s)
 - 2026-12-11T09:54:26Z · message_queued at 2026-12-11T09:54:26.109Z
 - 2026-12-11T09:56:35Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-11T09:57:03Z · agent exited with an error (codex) · Codex exited with an error. Open Raw CLI error for details. (CLI: 2026-12-11T09:57:02.745598Z ERROR codex_core::session: failed to record rollout items: thread 01a26486-7f4e-7140-a370-e28aae7523ce not found)
+- 2026-12-11T09:57:03Z · status active→review
