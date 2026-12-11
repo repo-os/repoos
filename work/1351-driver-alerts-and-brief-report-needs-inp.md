@@ -14,10 +14,10 @@ area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-and-brief-report-needs-inp
-cli_override: opencode
-model_override: opencode-go/deepseek-v4.1-flash
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T09:57:23Z"
+updated_at: "2026-12-11T09:57:33Z"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -54,3 +54,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T09:57:13Z · needs_input
 - 2026-12-11T09:57:18Z · agent exited with an error (codex) · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
 - 2026-12-11T09:57:18Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 3/3 crashes in 30m · Reading additional input from stdin... Open Raw CLI error for details. (CLI: Reading additional input from stdin...)
+- 2026-12-11T09:57:33Z · cli_override, model_override
