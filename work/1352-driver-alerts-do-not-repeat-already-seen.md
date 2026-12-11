@@ -3,6 +3,9 @@ id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — a landable condition can recur on the same commit and stay suppressed.
 priority: p2
 area: core
 depends_on: ["1351"]
@@ -97,4 +100,5 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T17:36:01Z · message_queued at 2026-12-11T17:36:01.626Z
 - 2026-12-11T17:36:01Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T17:37:59Z · note: review pass 4: needs some work
+- 2026-12-11T17:37:59Z · needs_input
 - 2026-12-11T17:37:59Z · needs_input
