@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 1153390
-last_close_out_gate_at: "2026-12-11T05:33:55.116Z"
 id: "1345"
 title: "Allowlist groups: an expired project pause masks an active group pause"
 type: bug
-status: review
+status: done
 priority: p1
 area: core
+merged_commit: 22b07061737f745ab2ec861a4a24c64abe037c15
 assigned_to: ai
 created_by: t@t
 branch: feat/allowlist-groups-an-expired-project-paus
 created_at: "2026-12-11T03:38:16Z"
 updated_at: "2026-12-11T05:33:55Z"
+last_close_out_gate_ms: 1153390
+last_close_out_gate_at: "2026-12-11T05:33:55.116Z"
 review_passes: 1
 ---
 ## Problem

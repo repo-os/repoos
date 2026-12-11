@@ -14,8 +14,8 @@
  * drops everything else.
  *
  * Merge rule: group rows are the base; a project row for the same CLI layers on
- * top (model lists union, pause wins, per-model pauses merge with the project
- * value winning). Project-only rows are appended. A project without a group
+ * top (model lists union and the longest active pause wins). Project-only rows
+ * are appended. A project without a group
  * keeps the exact project-only behaviour it had before groups existed.
  *
  * This module is pure/node-free where it matters for the browser: the merge and
@@ -24,7 +24,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { agentModelAllowRows, normalizeAllowlistRows } from "./budget-allowlist.js";
+import { agentModelAllowRows, normalizeAllowlistRows, pauseIsActive } from "./budget-allowlist.js";
 import { stripTomlComment } from "./toml-line.js";
 import type { AgentModelAllowRow, AgentModelPause } from "./types.js";
 
@@ -89,37 +89,58 @@ export function emptyAllowlistGroup(
   };
 }
 
-function pauseKey(pause: AgentModelPause): string {
-  return pause.model;
+// Invalid deadlines are indefinite, matching pauseIsActive's fail-closed behavior.
+function pauseDeadline(until: string | undefined): number {
+  const parsed = until ? Date.parse(until) : NaN;
+  return Number.isFinite(parsed) ? parsed : Infinity;
+}
+
+function choosePause<T extends { pausedUntil?: string }>(
+  group: T | undefined,
+  project: T | undefined,
+  now: number,
+): T | undefined {
+  const activeGroup = group && pauseIsActive(group.pausedUntil, now) ? group : undefined;
+  const activeProject = project && pauseIsActive(project.pausedUntil, now) ? project : undefined;
+  if (!activeGroup) return activeProject;
+  if (!activeProject) return activeGroup;
+  return pauseDeadline(activeProject.pausedUntil) >= pauseDeadline(activeGroup.pausedUntil)
+    ? activeProject
+    : activeGroup;
 }
 
 function mergePausedModels(
   group: AgentModelPause[] | undefined,
   project: AgentModelPause[] | undefined,
+  now: number,
 ): AgentModelPause[] | undefined {
-  if (!group?.length) return project?.length ? project.map((p) => ({ ...p })) : undefined;
-  if (!project?.length) return group.map((p) => ({ ...p }));
   const byModel = new Map<string, AgentModelPause>();
-  for (const pause of group) byModel.set(pauseKey(pause), { ...pause });
-  for (const pause of project) byModel.set(pauseKey(pause), { ...pause });
-  return [...byModel.values()];
+  for (const pause of [...(group ?? []), ...(project ?? [])]) {
+    const selected = choosePause(byModel.get(pause.model), pause, now);
+    if (selected) byModel.set(pause.model, { ...selected });
+  }
+  return byModel.size ? [...byModel.values()] : undefined;
 }
 
-function mergeRow(group: AgentModelAllowRow, project: AgentModelAllowRow): AgentModelAllowRow {
+function mergeRow(
+  group: AgentModelAllowRow,
+  project: AgentModelAllowRow,
+  now: number,
+): AgentModelAllowRow {
   const models = [...group.models];
   for (const model of project.models) if (!models.includes(model)) models.push(model);
   const merged: AgentModelAllowRow = { cli: group.cli, models };
-  // A pause on either side stays a pause. The project can add or shorten a
-  // pause, but cannot silently un-pause an agent the group paused — that is
-  // exactly the "a pause in any member updates every member" guarantee.
-  if (group.paused || project.paused) {
+  const pause = choosePause(
+    group.paused ? group : undefined,
+    project.paused ? project : undefined,
+    now,
+  );
+  if (pause) {
     merged.paused = true;
-    const until = project.pausedUntil ?? group.pausedUntil;
-    const reason = project.pausedReason ?? group.pausedReason;
-    if (until) merged.pausedUntil = until;
-    if (reason) merged.pausedReason = reason;
+    if (pause.pausedUntil) merged.pausedUntil = pause.pausedUntil;
+    if (pause.pausedReason) merged.pausedReason = pause.pausedReason;
   }
-  const pausedModels = mergePausedModels(group.pausedModels, project.pausedModels);
+  const pausedModels = mergePausedModels(group.pausedModels, project.pausedModels, now);
   if (pausedModels?.length) merged.pausedModels = pausedModels;
   return merged;
 }
@@ -136,12 +157,13 @@ export function mergeAllowlistRows(
   projectRows: AgentModelAllowRow[],
 ): AgentModelAllowRow[] {
   if (!groupRows.length) return projectRows.map((row) => ({ ...row }));
+  const now = Date.now();
   const byCli = new Map<string, AgentModelAllowRow>();
   for (const row of groupRows) byCli.set(row.cli, { ...row, models: [...row.models] });
   const merged: AgentModelAllowRow[] = [];
   for (const row of groupRows) {
     const project = projectRows.find((candidate) => candidate.cli === row.cli);
-    merged.push(project ? mergeRow(row, project) : byCli.get(row.cli)!);
+    merged.push(project ? mergeRow(row, project, now) : byCli.get(row.cli)!);
   }
   for (const row of projectRows) {
     if (!byCli.has(row.cli)) merged.push({ ...row, models: [...row.models] });

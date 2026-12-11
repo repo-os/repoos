@@ -1,0 +1,12 @@
+{
+  "taskId": "1345",
+  "round": 1,
+  "at": "2026-12-11T05:04:42.952Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/allowlist-groups-an-expired-project-paus",
+  "baseSha": "78e4d9ab4b65325d47637c679c336de88217cc18",
+  "sourceSha": "d9e6c9508c0be2446c02887b47cfbdec1a265c14",
+  "wordCount": 252,
+  "markdown": "## TL;DR\n\nThe group and project allowlist merge now retains the longest active pause for each CLI and model. An expired pause can no longer conceal an active pause from the other source.\n\n## Work and rationale\n\nThe merge evaluates both sources at one captured time, discards expired candidates, and selects the later deadline. A missing or invalid deadline is treated as indefinite, consistent with the existing fail-closed selection logic. The selected pause carries its own reason, so the explanation corresponds to the effective deadline. Equal deadlines retain the existing preference for the project entry. Rows present on only one side retain their existing behavior.\n\nThe same selection applies to per-model pauses. The merge table covers expired pauses on either side, both orders of differing active deadlines, indefinite pauses on either side, two expired pauses, and an invalid deadline. Each case exercises both whole-CLI and model pauses. The allowlist group documentation now describes the actual precedence.\n\n## Approaches tried\n\nThe existing pause activity predicate is shared with the merge, avoiding a separate interpretation of expired and invalid deadlines. A single selection helper handles both row and model pauses.\n\n## Challenges and blockers\n\nThere were no external blockers. The previous merge combined fields from different sources, so selecting the pause as a unit was necessary to keep its reason aligned with its deadline.\n\n## Key learnings\n\nCombining pause flags without first evaluating deadlines can turn a restrictive group policy into an effective unpause. Indefinite and malformed deadlines also need the same fail-closed interpretation across merging and selection.\n\n## Generated change summary\n\nBase tree: `78e4d9ab4b65325d47637c679c336de88217cc18`\nSource tree: `1bd420bcd3b3a0c9428e65385f0b803a25b13439`\n\n- M docs/allowlist-groups.md: +3 / −2\n- M src/core/allowlist-groups.ts: +43 / −21\n- M src/core/budget-allowlist.ts: +1 / −1\n- M src/ui-app/tests/allowlist-groups.test.ts: +73 / −0"
+}
