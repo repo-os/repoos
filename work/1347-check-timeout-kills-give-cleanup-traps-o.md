@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/check-timeout-kills-give-cleanup-traps-o
 created_at: "2026-12-11T07:46:10Z"
-updated_at: "2026-12-11T08:07:12Z"
+updated_at: "2026-12-11T08:48:16Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ Check each caller of `terminateProcessGroupAndWait`; interactive cancel paths ma
 - 2026-12-11T07:46:10Z · created · t@t
 - 2026-12-11T08:07:11Z · status inbox→ready
 - 2026-12-11T08:07:12Z · status ready→active, branch
+- 2026-12-11T08:48:16Z · body
