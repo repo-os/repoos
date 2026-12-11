@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { driverItems, runDriverWatchLoop } from "../../commands/watch.js";
-import type { RepoOsApi } from "../../cli/repoos-api.js";
+import { driverItems, runBoardWatchLoop, runDriverWatchLoop } from "../../commands/watch.js";
+import { RepoOsApiError, type RepoOsApi } from "../../cli/repoos-api.js";
 
 function fixture() {
   return {
@@ -117,6 +117,84 @@ it.each(["brief", "landable"])(
       (item) => seen.push(item.type),
     );
     expect(streams).toBe(3);
+    expect(seen).toEqual(["start"]);
+  },
+);
+
+it.each(["board", "driver"])("cancels a blocked %s stream on abort", async (mode) => {
+  const controller = new AbortController();
+  let cancelled = false;
+  let ready!: () => void;
+  const reading = new Promise<void>((resolve) => {
+    ready = resolve;
+  });
+  const api = {
+    ...apiFor(fixture()),
+    fetchEventStream: async () =>
+      new Response(
+        new ReadableStream({
+          pull() {
+            ready();
+          },
+          cancel() {
+            cancelled = true;
+          },
+        }),
+      ),
+  } as unknown as RepoOsApi;
+  const loop = mode === "board" ? runBoardWatchLoop : runDriverWatchLoop;
+  const done = loop(
+    api,
+    { json: false, signal: controller.signal, shouldContinue: () => !controller.signal.aborted },
+    () => {},
+  );
+  await reading;
+  controller.abort();
+  await done;
+  expect(cancelled).toBe(true);
+});
+
+it.each(["brief", "landable"])(
+  "reauthenticates after a %s snapshot 401 and preserves deduplication",
+  async (failure) => {
+    const brief = fixture();
+    brief.eligibleReadyTaskIds = ["5"];
+    if (failure === "landable") brief.tasksByStatus = [{ status: "review", tasks: [{ id: "3" }] }];
+    let streams = 0;
+    let attempts = 0;
+    let relogins = 0;
+    const api = {
+      fetchEventStream: async () => {
+        streams++;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.enqueue(new TextEncoder().encode('data: {"type":"task.updated"}\n\n'));
+              c.close();
+            },
+          }),
+        );
+      },
+      reauthenticate: async () => {
+        relogins++;
+        return true;
+      },
+      requestOk: async (_method: string, path: string) => {
+        if (
+          (failure === "brief" ? path.includes("brief") : path.includes("landable")) &&
+          ++attempts === 2
+        )
+          throw new RepoOsApiError("expired", 401);
+        return path.includes("landable") ? { landable: false } : brief;
+      },
+    } as unknown as RepoOsApi;
+    const seen: string[] = [];
+    await runDriverWatchLoop(
+      api,
+      { json: false, reconnectMs: 0, shouldContinue: () => streams < 3 },
+      (item) => seen.push(item.type),
+    );
+    expect(relogins).toBe(1);
     expect(seen).toEqual(["start"]);
   },
 );

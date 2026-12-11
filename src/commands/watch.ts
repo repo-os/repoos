@@ -2,7 +2,7 @@
  * `repoos watch` — stream board events over SSE (#0728).
  */
 import { c } from "../cli/colors.js";
-import { consumeSseResponse, parseSseChunk } from "../cli/sse-client.js";
+import { cancelReaderOnAbort, consumeSseResponse, parseSseChunk } from "../cli/sse-client.js";
 import { RepoOsApi, RepoOsApiError } from "../cli/repoos-api.js";
 import type { DriverBrief } from "../core/driver-brief.js";
 import type { RepoEvent } from "../server/live-index.js";
@@ -35,7 +35,11 @@ function printHuman(ev: BoardWatchEvent): void {
  */
 export async function runBoardWatchLoop(
   api: RepoOsApi,
-  opts: WatchOptions & { shouldContinue: () => boolean; reconnectMs?: number },
+  opts: WatchOptions & {
+    shouldContinue: () => boolean;
+    reconnectMs?: number;
+    signal?: AbortSignal;
+  },
   onEvent: (ev: BoardWatchEvent) => void,
 ): Promise<void> {
   const reconnectMs = opts.reconnectMs ?? 2000;
@@ -59,6 +63,7 @@ export async function runBoardWatchLoop(
           onEvent(projected);
         },
         opts.shouldContinue,
+        opts.signal,
       );
     } catch (err) {
       if (!opts.shouldContinue()) return;
@@ -111,7 +116,11 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
 /** Subscribe before reading the initial snapshot, then reconcile after each board change. */
 export async function runDriverWatchLoop(
   api: RepoOsApi,
-  opts: WatchOptions & { shouldContinue: () => boolean; reconnectMs?: number },
+  opts: WatchOptions & {
+    shouldContinue: () => boolean;
+    reconnectMs?: number;
+    signal?: AbortSignal;
+  },
   onEvent: (ev: BoardWatchEvent) => void,
 ): Promise<void> {
   let seen = new Set<string>();
@@ -137,6 +146,7 @@ export async function runDriverWatchLoop(
       continue;
     }
     const reader = res.body?.getReader();
+    const removeAbort = reader ? cancelReaderOnAbort(reader, opts.signal) : () => {};
     try {
       await refresh();
       if (!reader) continue;
@@ -161,9 +171,14 @@ export async function runDriverWatchLoop(
       // A failed snapshot is not a clear snapshot: keep the dedupe state and
       // reconnect so events arriving during the outage are reconciled.
       if (!opts.shouldContinue()) return;
-      if (err instanceof RepoOsApiError && (err.status === 401 || err.status === 403)) throw err;
+      if (err instanceof RepoOsApiError && err.status === 401) {
+        if (!(await api.reauthenticate())) throw err;
+        continue;
+      }
+      if (err instanceof RepoOsApiError && err.status === 403) throw err;
       await sleep(opts.reconnectMs ?? 2000);
     } finally {
+      removeAbort();
       await reader?.cancel().catch(() => {});
     }
   }
@@ -207,15 +222,17 @@ export async function cmdWatch(args: string[]): Promise<number> {
   }
 
   let running = true;
+  const controller = new AbortController();
   const onSig = (): void => {
     running = false;
+    controller.abort();
   };
   process.on("SIGINT", onSig);
   process.on("SIGTERM", onSig);
 
   try {
     const loop = opts.needsDriver ? runDriverWatchLoop : runBoardWatchLoop;
-    await loop(api, { ...opts, shouldContinue: () => running }, (ev) => {
+    await loop(api, { ...opts, shouldContinue: () => running, signal: controller.signal }, (ev) => {
       if (opts.json) console.log(JSON.stringify(ev));
       else printHuman(ev);
       if (opts.once && !opts.needsDriver) running = false;
