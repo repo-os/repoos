@@ -47,3 +47,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:31:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The remote build has passed, and the first test pass is green. The remaining scoped validation is still running. · stderr: Reading additional input from stdin...
 - 2026-12-11T08:34:33Z · message_queued at 2026-12-11T08:34:33.733Z
 - 2026-12-11T08:39:38Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-11T08:39:38Z · note: handoff requested (cli)
