@@ -11,7 +11,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T11:17:40Z"
+updated_at: "2026-12-11T11:17:44Z"
 ---
 ## Problem
 
@@ -79,3 +79,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T10:56:36Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T11:17:39Z · status active→review
 - 2026-12-11T11:17:40Z · message_queued at 2026-12-11T11:17:40.554Z
+- 2026-12-11T11:17:44Z · note: shots: skipped — the diff (7 changed paths) touches no capture target's globs — no UI change to capture
