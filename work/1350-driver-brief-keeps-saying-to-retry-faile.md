@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
@@ -71,3 +73,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T10:02:49Z · message_delivered: 1 message(s)
 - 2026-12-11T10:11:36Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T10:41:32Z · message_queued at 2026-12-11T10:41:32.973Z
+
