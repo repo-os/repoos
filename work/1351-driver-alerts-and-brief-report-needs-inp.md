@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-11T12:48:28Z"
-review_passes: 1
 id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
@@ -13,6 +11,8 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
+updated_at: "2026-12-11T12:48:28Z"
+review_passes: 1
 handoff_signal_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
@@ -125,4 +125,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T12:47:25Z · message_queued at 2026-12-11T12:47:25.227Z
 - 2026-12-11T12:47:25Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T12:48:28Z · note: review pass 1: needs some work
-
+- 2026-12-11T12:48:28Z · message_delivered: 1 message(s)
