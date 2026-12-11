@@ -1,5 +1,4 @@
 ---
-handoff_signal_retry_count: 1
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
@@ -10,7 +9,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:15:40Z"
+updated_at: "2026-12-11T08:16:00Z"
+handoff_signal_retry_count: 1
 ---
 ## Problem
 
@@ -36,4 +36,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:10:33Z · status inbox→ready
 - 2026-12-11T08:10:35Z · status ready→active, branch
 - 2026-12-11T08:15:40Z · message_queued at 2026-12-11T08:15:40.638Z
-
+- 2026-12-11T08:16:00Z · CTO nudge: held — an undelivered message is already queued
