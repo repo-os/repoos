@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
-updated_at: "2026-12-11T16:38:24Z"
+updated_at: "2026-12-11T16:40:39Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -79,3 +79,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T16:38:23Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-11T16:38:24Z · status active→review
 - 2026-12-11T16:38:24Z · message_queued at 2026-12-11T16:38:24.885Z
+- 2026-12-11T16:40:39Z · note: review pass 2: good to go
