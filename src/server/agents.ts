@@ -10842,7 +10842,9 @@ export class AgentRunner {
     session: Session | undefined,
   ): string {
     const parts: string[] = [];
-    const stderr = this.stderrTail(taskId, entry, wasReview, session);
+    const stderr =
+      this.readDurableAgentLog(taskId, entry, wasReview, "err") ??
+      this.sessionTranscriptErr(session);
     if (stderr) parts.push(stderr);
     const stdout = this.stdoutTail(taskId, entry, wasReview, session);
     if (stdout) parts.push(stdout);
@@ -10872,23 +10874,46 @@ export class AgentRunner {
    * to replayed `err` transcript lines when the file is missing (adopted turns
    * after a reload may not have a file this process wrote).
    */
-  private stderrTail(
+  /** Full stderr transcript replay when durable logs are missing (#1354 review). */
+  private sessionTranscriptErr(session: Session | undefined): string | undefined {
+    if (!session) return undefined;
+    const lines: string[] = [];
+    for (const line of session.lines) {
+      if ("s" in line && line.s === "err" && line.d.trim()) lines.push(line.d.trim());
+    }
+    return lines.length ? lines.join("\n") : undefined;
+  }
+
+  private readDurableAgentLog(
     taskId: string,
     entry: Entry,
     wasReview: boolean,
-    session: Session | undefined,
+    stream: "err" | "out",
   ): string | undefined {
     const stems = wasReview
       ? [`${taskId}.${entry.runId}`, taskId]
       : [taskId, `${taskId}.${entry.runId}`];
     for (const stem of stems) {
       try {
-        const raw = stripAnsi(readFileSync(join(this.logDir, `${stem}.err.log`), "utf8")).trim();
+        const raw = stripAnsi(
+          readFileSync(join(this.logDir, `${stem}.${stream}.log`), "utf8"),
+        ).trim();
         if (raw) return raw;
       } catch {
         /* no durable file for this turn */
       }
     }
+    return undefined;
+  }
+
+  private stderrTail(
+    taskId: string,
+    entry: Entry,
+    wasReview: boolean,
+    session: Session | undefined,
+  ): string | undefined {
+    const file = this.readDurableAgentLog(taskId, entry, wasReview, "err");
+    if (file) return file;
     if (!session) return undefined;
     const lines: string[] = [];
     for (let i = session.lines.length - 1; i >= 0 && lines.length < 8; i--) {
@@ -10904,17 +10929,8 @@ export class AgentRunner {
     wasReview: boolean,
     session: Session | undefined,
   ): string | undefined {
-    const stems = wasReview
-      ? [`${taskId}.${entry.runId}`, taskId]
-      : [taskId, `${taskId}.${entry.runId}`];
-    for (const stem of stems) {
-      try {
-        const raw = stripAnsi(readFileSync(join(this.logDir, `${stem}.out.log`), "utf8")).trim();
-        if (raw) return raw;
-      } catch {
-        /* no durable file for this turn */
-      }
-    }
+    const file = this.readDurableAgentLog(taskId, entry, wasReview, "out");
+    if (file) return file;
     if (!session) return undefined;
     const lines: string[] = [];
     for (let i = session.lines.length - 1; i >= 0 && lines.length < 16; i--) {

@@ -100,8 +100,6 @@ export function findProviderUsageLimitInAgentOutput(
 ): ProviderUsageLimit | null {
   for (const part of parts) {
     if (!part?.trim()) continue;
-    const whole = detectProviderUsageLimit(part);
-    if (whole) return whole;
     for (const line of part.split(/\r?\n/)) {
       const hit = usageLimitFromTextLine(line);
       if (hit) return hit;
