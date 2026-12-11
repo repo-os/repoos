@@ -11,7 +11,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T12:47:27Z"
+updated_at: "2026-12-11T12:49:39Z"
 review_rounds: 2
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -124,3 +124,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:46:39Z · message_queued at 2026-12-11T12:46:39.006Z
 - 2026-12-11T12:46:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-11T12:47:27Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-11T12:49:39Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
