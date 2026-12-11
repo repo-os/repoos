@@ -104,10 +104,7 @@ import { getGitWorker } from "./git-worker.js";
 import { unresolvedReviewFindingsBlock } from "../core/review-findings.js";
 import { needsInputClearsOnNewEngineerRun } from "../core/needs-input.js";
 import { ENGINEER_STOPPED_ACTIVITY } from "../core/engineer-crash-recovery.js";
-import {
-  detectProviderUsageLimit,
-  findProviderUsageLimitInAgentOutput,
-} from "../core/provider-usage-limit.js";
+import { findProviderUsageLimitInAgentOutput } from "../core/provider-usage-limit.js";
 import { patchTaskFile, type TaskPatch } from "./write.js";
 import { stripAnsi } from "./done.js";
 import type { Logger } from "../core/logger.js";
