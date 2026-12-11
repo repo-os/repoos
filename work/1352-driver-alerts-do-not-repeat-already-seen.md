@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-11T14:09:53Z"
+review_passes: 1
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
@@ -10,7 +12,6 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T14:09:53Z"
 ---
 ## Problem
 
@@ -55,3 +56,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T14:08:30Z · message_queued at 2026-12-11T14:08:30.339Z
 - 2026-12-11T14:08:30Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T14:09:53Z · note: review pass 1: needs some work
+
