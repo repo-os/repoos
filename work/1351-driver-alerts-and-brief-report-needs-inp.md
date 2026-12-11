@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T10:19:46Z"
+updated_at: "2026-12-11T10:21:36Z"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -55,3 +55,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T10:19:45Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T10:19:45Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 130) · last assistant: Focused tests pass. Now running the scoped check. · stderr: Reading additional input from stdin... Reading additional input from stdin... Reading additional input from stdin...
 - 2026-12-11T10:19:46Z · message_delivered: 1 message(s)
+- 2026-12-11T10:21:36Z · message_queued at 2026-12-11T10:21:36.510Z
