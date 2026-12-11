@@ -11,7 +11,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T10:51:36Z"
+updated_at: "2026-12-11T10:56:36Z"
 ---
 ## Problem
 
@@ -76,3 +76,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T10:51:25Z · message_delivered: 1 message(s)
 - 2026-12-11T10:51:36Z · message_queued at 2026-12-11T10:51:36.531Z
 - 2026-12-11T10:51:36Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-11T10:56:36Z · CTO nudge: held — handoff gate is running
