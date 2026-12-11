@@ -1,0 +1,41 @@
+---
+id: "1346"
+title: Agent questions show a literal \n instead of line breaks
+type: bug
+status: inbox
+priority: p2
+area: [core, web]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T07:28:47Z"
+updated_at: "2026-12-11T07:28:48Z"
+---
+## Problem
+
+An agent asked four questions on a task and they rendered as one run-on item with literal `\n` between them, in both the drawer's "Questions for you" banner and the PM tab.
+
+Cause: the CLI help suggests `--questions "Q1\nQ2"`, but inside shell double quotes `\n` stays a backslash and an `n`. `parseQuestions` in `src/commands/tasks.ts` only splits on real newlines.
+
+## Desired UX
+
+Each question shows as its own numbered item, and any line breaks inside a question are preserved.
+
+## Acceptance criteria
+
+- `--questions "Q1\nQ2"` (literal backslash-n) and a real newline both produce two questions, in `repoos new` and `repoos update`. Test both.
+- A JSON array still works, and line breaks inside one of its entries are kept and rendered (banner and PM tab).
+- Tasks that already stored a literal `\n` in `questions` display as separate lines without a manual edit.
+
+## Notes for AI
+
+Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `TaskDrawer.vue` and `PmChatSurface.vue`, and their styles in `style.css`. Keep plain-text Q&A as is; no new UI.
+
+## Screenshots
+
+![Four questions run together with literal \n in the banner and PM tab](/api/tasks/1346/attachments/att_f8c94bfc-0c14-4f2c-83dc-bc02aa5a5e8e.webp)
+
+## Activity
+
+- 2026-12-11T07:28:47Z · created · t@t
+- 2026-12-11T07:28:48Z · screenshots
