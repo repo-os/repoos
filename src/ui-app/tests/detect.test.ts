@@ -8,6 +8,8 @@ import {
   isDesktopOutputSignature,
   KNOWN_AGENTS,
   resolveBinary,
+  resolveAgentBinary,
+  agentBinaryEnv,
   type KnownAgent,
 } from "../../core/detect";
 import { AGENT_CLIS } from "../../core/config";
@@ -49,6 +51,7 @@ afterEach(() => {
   for (const r of tmpRoots) rmSync(r, { recursive: true, force: true });
   tmpRoots.length = 0;
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 function tmpDir(): string {
@@ -82,6 +85,69 @@ describe("resolveBinary", () => {
 
   it("returns null when the binary is not on PATH", () => {
     expect(resolveBinary("does-not-exist-xyz", tmpDir())).toBeNull();
+  });
+});
+
+describe("Node manager discovery", () => {
+  it("uses the newest nvm version containing the agent and runs its node", async () => {
+    const home = tmpDir();
+    const old = join(home, ".nvm/versions/node/v20.9.0/bin");
+    const latest = join(home, ".nvm/versions/node/v22.10.0/bin");
+    makeBin(old, "copilot");
+    makeBin(latest, "node", "#!/bin/sh\necho matching-node\n");
+    const binary = makeBin(latest, "copilot", "#!/usr/bin/env node\n");
+    mkdirSync(join(home, ".nvm/versions/node/v24.0.0/bin"), { recursive: true });
+    vi.stubEnv("HOME", home);
+    vi.stubEnv("PATH", "/usr/bin:/bin");
+    vi.stubEnv("NVM_DIR", join(home, ".nvm"));
+    expect(resolveAgentBinary("copilot")).toBe(binary);
+    expect(agentBinaryEnv(binary, process.env).PATH?.split(delimiter)[0]).toBe(latest);
+    const [result] = await detectAgents({ agents: [FIXTURE_AGENTS[3]], probeAuth: false });
+    expect(result).toMatchObject({
+      installed: true,
+      path: binary,
+      version: "matching-node",
+      outsidePath: true,
+    });
+  });
+
+  it.each([
+    ["fnm", ".local/share/fnm/node-versions/v22.1.0/installation/bin"],
+    ["mise", ".local/share/mise/installs/node/22.1.0/bin"],
+    ["volta", ".volta/bin"],
+    ["npm prefix", "custom/bin"],
+  ])("finds %s installations", (_manager, dir) => {
+    const home = tmpDir();
+    const binary = makeBin(join(home, dir), "copilot");
+    const env = { HOME: home, PATH: "/usr/bin:/bin", npm_config_prefix: join(home, "custom") };
+    expect(resolveAgentBinary("copilot", env)).toBe(binary);
+  });
+});
+
+describe("shared agent resolution regressions", () => {
+  it("orders versions across managers and prefers releases to prereleases", () => {
+    const home = tmpDir();
+    makeBin(join(home, ".nvm/versions/node/v20.0.0/bin"), "opencode");
+    makeBin(join(home, ".local/share/mise/installs/node/22.0.0-rc.1/bin"), "opencode");
+    const newest = makeBin(join(home, ".local/share/mise/installs/node/22.0.0/bin"), "opencode2");
+    const env = { HOME: home, PATH: "/usr/bin:/bin" };
+    expect(resolveAgentBinary("opencode", env)).toBe(newest);
+  });
+
+  it("uses a managed node for a prefix binary and respects child-relative PATH", async () => {
+    const home = tmpDir();
+    const nodeDir = join(home, ".nvm/versions/node/v22.0.0/bin");
+    makeBin(nodeDir, "node", "#!/bin/sh\necho prefix-node\n");
+    const prefix = join(home, "prefix/bin");
+    const binary = makeBin(prefix, "copilot", "#!/usr/bin/env node\n");
+    const env = { HOME: home, PATH: "/usr/bin:/bin", npm_config_prefix: join(home, "prefix") };
+    // A restricted PATH with no node selects the managed interpreter.
+    const restricted = { ...env, PATH: join(home, "empty") };
+    expect(agentBinaryEnv(binary, restricted).PATH?.split(delimiter)).toContain(nodeDir);
+    const relative = makeBin(join(home, "child/bin"), "copilot");
+    expect(resolveAgentBinary("copilot", { ...env, PATH: "bin" }, join(home, "child"))).toBe(
+      relative,
+    );
   });
 });
 

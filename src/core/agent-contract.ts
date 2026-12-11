@@ -32,7 +32,7 @@ import {
   type AgentCompatibilityContract,
   AGENT_COMPATIBILITY_MANIFEST,
 } from "./agent-compatibility.js";
-import { KNOWN_AGENTS, resolveBinary } from "./detect.js";
+import { KNOWN_AGENTS, resolveAgentBinary, agentBinaryEnv } from "./detect.js";
 import { sanitizeSpawnArgs } from "./spawn-args.js";
 
 export type ContractCapabilityId =
@@ -388,7 +388,11 @@ const OPENCODE_V2_CONTRACT: ContractCommandTemplates = {
  */
 function opencodeContract(binary: string): ContractCommandTemplates {
   try {
-    const result = spawnSync(binary, ["--version"], { encoding: "utf8", timeout: 5000 });
+    const result = spawnSync(binary, ["--version"], {
+      encoding: "utf8",
+      timeout: 5000,
+      env: agentBinaryEnv(binary, process.env),
+    });
     const ver = parseAgentVersion(result.stdout ?? "");
     if (ver && ver[0] < 2) return OPENCODE_V1_CONTRACT;
   } catch {
@@ -987,6 +991,7 @@ function spawnCapture(
     let proc;
     try {
       proc = spawn(binary, sanitizeSpawnArgs(args).args, {
+        env: agentBinaryEnv(binary, process.env),
         cwd: opts.cwd,
         stdio: ["ignore", "pipe", "pipe"],
         shell: needsShell,
@@ -1213,7 +1218,9 @@ export async function runAdapterContract(
       `No contract command templates are registered for cli "${cli}" yet; the framework is opencode-first (#0466).`,
     );
   }
-  const binary = opts.bin ?? (binaryForCli(cli) ? resolveBinary(binaryForCli(cli)!) : null);
+  const binary =
+    opts.bin ??
+    (binaryForCli(cli) ? resolveAgentBinary(binaryForCli(cli)!, process.env, opts.workDir) : null);
   if (!binary || !existsSync(binary)) {
     return fail(
       `Binary for "${cli}" was not found on PATH (looked for ${binaryForCli(cli) ?? "the configured binary"}). Install the harness first.`,
@@ -1451,7 +1458,7 @@ export async function runAdapterContract(
     try {
       const cancelProc = spawn(binary, sanitizeSpawnArgs(runArgs).args, {
         cwd: workDir,
-        env: { ...process.env, REPOOS_AGENT_CONTRACT_CANCEL_PROBE: "1" },
+        env: agentBinaryEnv(binary, { ...process.env, REPOOS_AGENT_CONTRACT_CANCEL_PROBE: "1" }),
         stdio: ["ignore", "pipe", "pipe"],
         shell: needsShell,
       });

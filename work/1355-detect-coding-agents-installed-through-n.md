@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 148550
-last_close_out_gate_at: "2026-12-11T16:43:29.171Z"
 id: "1355"
 title: Detect coding agents installed through nvm (and other Node version managers)
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: a651c2277ee399a9ad6c18286e8aac770405b5db
 assigned_to: ai
 created_by: t@t
 branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
 updated_at: "2026-12-11T16:43:29Z"
+last_close_out_gate_ms: 148550
+last_close_out_gate_at: "2026-12-11T16:43:29.171Z"
 review_passes: 2
 review_rounds: 1
 routing_switches: 1
