@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-11T18:40:23Z"
-review_passes: 6
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
@@ -15,6 +13,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
+updated_at: "2026-12-11T18:43:53Z"
+review_passes: 6
 last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 review_rounds: 2
 routing_switches: 1
@@ -49,6 +49,10 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 
 - Do not alert that an engineer is stuck while its process is alive with a running child command or remote check, or until the existing watchdog has had its chance to recover it.
 - A test covers a quiet engineer that is running a long command.
+
+## Scope note
+Alert detail is carried for needs-input details, blocking questions, crash reasons and close-out failures. Detail for CTO escalations and repeated handoff failures lives only in the activity log; that is a separate change in the CTO and handoff-loop code, filed as a follow-up task, and is out of scope here. Alerts for those cases still report the machine reason and the task id.
+
 
 ## Activity
 
@@ -127,4 +131,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T18:40:22Z · note: review pass 6: needs some work
 - 2026-12-11T18:40:23Z · needs_input
 - 2026-12-11T18:40:23Z · needs_input
-
+- 2026-12-11T18:43:53Z · body: Scope note (added)
