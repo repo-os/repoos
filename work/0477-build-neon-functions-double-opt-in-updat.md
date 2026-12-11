@@ -2,7 +2,7 @@
 id: "0477"
 title: Build Neon Functions double-opt-in updates service
 type: feature
-status: review
+status: active
 human_step_decision: human
 human_step_decision_key: ff3c7440
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -15,6 +15,8 @@ created_by: ""
 branch: feat/build-neon-functions-double-opt-in-updat
 created_at: "2026-09-21T12:07:13Z"
 updated_at: "2026-12-11T17:13:33Z"
+review_rounds: 1
+routing_switches: 1
 review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 1
@@ -69,3 +71,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T17:11:33Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-11T17:13:33Z · note: review pass 1: needs some work
 - 2026-12-11T17:13:33Z · message_delivered: 1 message(s)
+- 2026-12-11T17:13:33Z · status review→active
