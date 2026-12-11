@@ -11,6 +11,7 @@
  * Pure — callers (the server assembler) supply every input. Machine-readable
  * via `--json`; the human renderer lives in the CLI.
  */
+import { isHoldActive } from "./task-selection.js";
 import type { Status } from "./types.js";
 
 export interface BriefMergedTask {
@@ -278,6 +279,8 @@ const STATUS_ORDER: Status[] = ["draft", "inbox", "ready", "active", "review", "
 
 /** Human cause for a task, from the layered flags. */
 export function taskCause(t: DriverBriefInput["tasks"][number]): string | null {
+  // A finished task's stale `needsInput` flag is history, not a live cause.
+  if (t.status === "done") return null;
   if (t.needsInput) {
     const reason = t.needsInputReason?.replace(/-/g, " ") ?? "needs input";
     return `Waiting on a human: ${reason}`;
@@ -289,6 +292,26 @@ export function taskCause(t: DriverBriefInput["tasks"][number]): string | null {
   if (t.status === "ready") return "Ready to start";
   if (t.status === "inbox") return "In the inbox, not yet triaged";
   return null;
+}
+
+/**
+ * Whether a `needsInput` flag is a live request a driver can act on (#1351).
+ *
+ * Finished/archived tasks keep historical flags; human-assigned and held tasks
+ * are already someone else's to move; inbox/ready tasks have no engineer waiting
+ * yet. Only active or review work with an engineer blocked on input qualifies.
+ * This gates the brief recommendation and `repoos watch --needs-driver`, which
+ * both read the same list.
+ */
+export function actionableNeedsInput(t: DriverBriefInput["tasks"][number]): boolean {
+  return (
+    t.needsInput &&
+    !t.isArchived &&
+    t.status !== "done" &&
+    t.assignee !== "human" &&
+    !isHoldActive(t) &&
+    (t.status === "active" || t.status === "review")
+  );
 }
 
 function groupTasks(input: DriverBriefInput): BriefStatusGroup[] {
@@ -404,9 +427,11 @@ export function recommendActions(input: DriverBriefInput): BriefRecommendation[]
     });
   }
 
-  // Handoff failures waiting on a human.
+  // Handoff failures waiting on a human — only while the task is still live and
+  // workable. Stale flags on done, human-owned, held, or unstarted tasks are
+  // not a driver alert (#1351).
   for (const t of input.tasks) {
-    if (t.isArchived || !t.needsInput) continue;
+    if (!actionableNeedsInput(t)) continue;
     push({
       id: `handoff-failed:${t.id}`,
       owner: "human",
@@ -497,15 +522,7 @@ export function buildDriverBrief(input: DriverBriefInput): DriverBrief {
     hosts: input.hosts,
     blockedValidations: input.blockedValidations ?? [],
     heldTasks: input.tasks
-      .filter((t) => {
-        if (t.status === "done") return false;
-        if (!t.isHeld || t.isArchived) return false;
-        if (t.holdUntil) {
-          const until = Date.parse(t.holdUntil);
-          if (Number.isFinite(until) && until <= Date.now()) return false;
-        }
-        return true;
-      })
+      .filter((t) => t.status !== "done" && !t.isArchived && isHoldActive(t))
       .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       .map((t) => ({
         id: t.id,
