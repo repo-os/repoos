@@ -127,6 +127,19 @@ describe("detectProviderUsageLimit", () => {
     ).not.toBeNull();
   });
 
+  it("does not treat quota mentions inside a codex item.completed as provider exhaustion (#1354 r3)", () => {
+    const stdout = JSON.stringify({
+      type: "item.completed",
+      item: {
+        type: "agent_message",
+        text: "Stopping: you have hit your usage limit for today.",
+      },
+    });
+    expect(
+      findProviderUsageLimitInAgentOutput(stdout, "Reading additional input from stdin..."),
+    ).toBeNull();
+  });
+
   const PAST = "2026-10-22T10:00:00.000Z";
   const NOW = Date.parse("2026-10-22T10:35:00.000Z");
   const FUTURE = "2026-10-28T10:00:00.000Z";

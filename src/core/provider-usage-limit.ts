@@ -55,23 +55,28 @@ export function isUsageLimitProbeConfirmation(session: {
   );
 }
 
+/** Quota text on a stream-json line — same fields as `scrapeProviderFailure` (#0709, #1354 r3). */
+function usageLimitErrorText(obj: Record<string, unknown>): string {
+  const isErrorEvent = obj.type === "error" || obj.is_error === true || obj.subtype === "error";
+  return (
+    (typeof obj.error === "string" && obj.error) ||
+    (obj.error &&
+    typeof obj.error === "object" &&
+    typeof (obj.error as { message?: unknown }).message === "string"
+      ? (obj.error as { message: string }).message
+      : "") ||
+    (isErrorEvent && typeof obj.message === "string" ? obj.message : "") ||
+    (isErrorEvent && typeof obj.result === "string" ? obj.result : "")
+  );
+}
+
 function usageLimitFromJsonLine(line: string): ProviderUsageLimit | null {
   const trimmed = line.trim();
   if (!trimmed.startsWith("{")) return null;
   try {
     const obj = JSON.parse(trimmed) as Record<string, unknown>;
-    const chunks: string[] = [];
-    if (typeof obj.message === "string") chunks.push(obj.message);
-    if (typeof obj.error === "string") chunks.push(obj.error);
-    if (obj.error && typeof obj.error === "object") {
-      const msg = (obj.error as { message?: unknown }).message;
-      if (typeof msg === "string") chunks.push(msg);
-    }
-    if (typeof obj.result === "string") chunks.push(obj.result);
-    for (const chunk of chunks) {
-      const hit = detectProviderUsageLimit(chunk);
-      if (hit) return hit;
-    }
+    const err = usageLimitErrorText(obj);
+    if (err) return detectProviderUsageLimit(err);
   } catch {
     /* not JSON */
   }
@@ -81,8 +86,9 @@ function usageLimitFromJsonLine(line: string): ProviderUsageLimit | null {
 function usageLimitFromTextLine(line: string): ProviderUsageLimit | null {
   const trimmed = line.trim();
   if (!trimmed) return null;
-  const fromJson = usageLimitFromJsonLine(trimmed);
-  if (fromJson) return fromJson;
+  if (trimmed.startsWith("{")) {
+    return usageLimitFromJsonLine(trimmed);
+  }
   const hit = detectProviderUsageLimit(trimmed);
   if (hit) return hit;
   const deprefixed = trimmed.replace(/^error:\s*/i, "");
