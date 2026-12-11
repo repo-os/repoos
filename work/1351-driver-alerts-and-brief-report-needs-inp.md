@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
@@ -70,3 +72,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:05:10Z · orphaned run process stopped · pid 49658 · /opt/homebrew/bin/bun run smoke · cpu 0s · age 29s
 - 2026-12-11T11:15:33Z · message_queued at 2026-12-11T11:15:33.055Z
 - 2026-12-11T11:15:36Z · message_delivered: 1 message(s)
+
