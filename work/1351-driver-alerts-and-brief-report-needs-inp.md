@@ -12,7 +12,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T13:38:32Z"
+updated_at: "2026-12-11T13:38:47Z"
 last_close_out_gate_ms: 588874
 last_close_out_gate_at: "2026-12-11T13:38:32.155Z"
 review_passes: 2
@@ -151,4 +151,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T13:19:29Z · note: review pass 2: good to go
 - 2026-12-11T13:28:39Z · close-out gate completed in 534s
 - 2026-12-11T13:38:32Z · close-out gate completed in 589s
-
+- 2026-12-11T13:38:47Z · status done→done, release:success
