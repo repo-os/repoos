@@ -104,3 +104,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T17:37:59Z · needs_input
 - 2026-12-11T17:42:52Z · status review→active
 - 2026-12-11T17:42:58Z · note: handoff requested (ui-review)
+- 2026-12-11T17:42:58Z · orphaned run process stopped · pid 58528 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos done 0477 · cpu 1s · age 13s
