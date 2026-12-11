@@ -3,6 +3,9 @@ id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "Cursor cannot reach its service. Check this computer's network connection, then retry. (CLI: Error: [unavailable] read ETIMEDOUT)"
 priority: p2
 area: core
 assigned_to: ai
@@ -11,13 +14,13 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T10:48:07Z"
+updated_at: "2026-12-11T10:49:34Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_passes: 1
 handoff_signal_retry_count: 2
-dev_error_count: 2
-engineer_crash_log: "[{\"cli\":\"cursor\",\"model\":\"composer-2.5\",\"at\":\"2026-12-11T10:47:35.966Z\",\"kind\":\"dev-error\"}]"
+dev_error_count: 3
+engineer_crash_log: "[{\"cli\":\"cursor\",\"model\":\"composer-2.5\",\"at\":\"2026-12-11T10:47:35.966Z\",\"kind\":\"dev-error\"},{\"cli\":\"cursor\",\"model\":\"composer-2.5\",\"at\":\"2026-12-11T10:48:34.743Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -79,3 +82,5 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T10:47:35Z · agent exited with an error (cursor) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
 - 2026-12-11T10:48:05Z · engineer crash recovery: resuming cursor + composer-2.5 (1/12 crashes in 30m) · RetriableError: Connection stalled repeatedly. Open Raw CLI error for details. (CLI: RetriableError: Connection stalled repeatedly)
 - 2026-12-11T10:48:07Z · needs_input
+- 2026-12-11T10:48:34Z · agent exited with an error (cursor) · Cursor cannot reach its service. Check this computer's network connection, then retry. (CLI: Error: [unavailable] read ETIMEDOUT)
+- 2026-12-11T10:49:34Z · engineer crash recovery: resuming cursor + composer-2.5 (2/12 crashes in 30m) · Cursor cannot reach its service. Check this computer's network connection, then retry. (CLI: Error: [unavailable] read ETIMEDOUT)
