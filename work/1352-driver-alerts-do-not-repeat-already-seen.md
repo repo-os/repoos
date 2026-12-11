@@ -14,8 +14,6 @@ created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
 updated_at: "2026-12-11T17:36:01Z"
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 246785413adfaaf8f9103f16cc306aac1e992e57
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 review_rounds: 2
@@ -99,3 +97,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T17:02:23Z · handoff failed · handoff recovery attempted · finalization failed
 - 2026-12-11T17:11:17Z · note: handoff requested (ui-review)
 - 2026-12-11T17:36:01Z · status active→review
+
