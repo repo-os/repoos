@@ -1,3 +1,6 @@
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { driverItems, runBoardWatchLoop, runDriverWatchLoop } from "../../commands/watch.js";
 import { RepoOsApiError, type RepoOsApi } from "../../cli/repoos-api.js";
@@ -77,8 +80,6 @@ describe("driver watch snapshots", () => {
     brief.tasksByStatus = [{ status: "review", tasks: [{ id: "3" }] }];
     brief.eligibleReadyTaskIds = ["5"];
     expect((await driverItems(apiFor(brief, true))).map((i) => i.type)).toEqual([
-      "restart-stalled",
-      "handoff-failed",
       "engineer-crashed",
       "close-out-failed",
       "landable",
@@ -108,9 +109,9 @@ describe("driver watch snapshots", () => {
       needsInputTask("11", { status: "review", needsInputReason: "review-failed" }),
     ]);
     const items = await driverItems(apiFor(brief));
-    expect(items.filter((i) => i.type === "handoff-failed").map((i) => i.taskId)).toEqual([
-      "10",
-      "11",
+    expect(items.map((i) => [i.type, i.taskId])).toEqual([
+      ["engineer-crashed", "10"],
+      ["needs-input", "11"],
     ]);
   });
   it("prints a waiting item once across events and exits once on an initial batch", async () => {
@@ -265,3 +266,69 @@ it.each(["brief", "landable"])(
     expect(seen).toEqual(["start"]);
   },
 );
+
+it("persists seen alerts across restarts, detects retries, and allows --all", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "repoos-watch-"));
+  try {
+    const statePath = join(dir, "seen.json");
+    let brief = needsInputBrief([
+      needsInputTask("10", { needsInputDetail: "CLI crashed during check" }),
+    ]);
+    let streams = 0;
+    const api = {
+      requestOk: async () => brief,
+      fetchEventStream: async () => {
+        streams++;
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.close();
+            },
+          }),
+        );
+      },
+    } as unknown as RepoOsApi;
+    const events: string[] = [];
+    const run = async (all = false) => {
+      streams = 0;
+      await runDriverWatchLoop(
+        api,
+        { json: true, statePath, all, shouldContinue: () => streams < 1 },
+        (item) => events.push(`${item.type}: ${item.cause}`),
+      );
+    };
+    await run();
+    expect(events).toEqual(["engineer-crashed: dev-error: CLI crashed during check"]);
+    await run();
+    expect(events).toHaveLength(1);
+    await run(true);
+    expect(events).toHaveLength(2);
+    brief = needsInputBrief([
+      needsInputTask("10", {
+        needsInputDetail: "CLI crashed during check",
+        updatedAt: "2026-01-02T00:00:00Z",
+      }),
+    ]);
+    await run();
+    expect(events).toHaveLength(3);
+    brief = needsInputBrief([]);
+    await run();
+    expect(JSON.parse(await readFile(statePath, "utf8"))).toEqual({});
+    brief = needsInputBrief([
+      needsInputTask("10", { needsInputDetail: "CLI crashed during check" }),
+    ]);
+    await run();
+    expect(events).toHaveLength(4);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+it("does not alert on a quiet live engineer running a long command", async () => {
+  const brief = fixture();
+  brief.recommendations = [
+    { id: "restart-stalled:1", title: "Restart the stuck engineer", taskId: "1" },
+  ];
+  brief.runningAgents = [{ taskId: "1", stalled: true }];
+  expect(await driverItems(apiFor(brief))).toEqual([]);
+});

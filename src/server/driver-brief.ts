@@ -410,6 +410,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     area: t.area ?? "",
     needsInput: t.needsInput,
     needsInputReason: t.needsInputReason,
+    needsInputDetail: t.needsInputDetail,
     needsMerge: t.needsMerge,
     assignee: t.assignee,
     isArchived: t.isArchived === true,

@@ -1158,13 +1158,16 @@ Both `message` and `send-back` accept one message source: inline words, `--messa
 
 ### Driver wake-up watch
 
-`repoos watch --needs-driver` subscribes to board changes and prints actionable
-items already waiting at startup and when new ones arise: landable reviews,
-stalled or crashed engineers, active or review work whose engineer is waiting on
-input, failed close-outs (including timeouts),
-and eligible ready work when nothing is running. It reconciles against the
-driver brief and the landability check; ordinary progress and repeated events do
-not produce output. A resolved item can be reported again if it recurs.
-Use `--once` to exit after the first batch, `--json` for one JSON object per
-line, and `--task <id>` to restrict output. Re-read live board state before
-taking action.
+`repoos watch --needs-driver` subscribes to board changes and reports actionable
+landable reviews, crashed engineers, needs-input tasks, failed close-outs, and
+eligible ready work when nothing is running. Needs-input alerts include the
+reason and a short detail. The watchdog handles live silent engineers first;
+its escalations appear as needs-input alerts.
+
+Reported conditions are stored under `.repoos/driver-watch*.json` on the server
+repository, separately for each `--task` filter. Restarts suppress conditions
+already reported; a condition that clears and recurs is reported again. A new
+needs-input failure after a retry is also reported. Use `--all` to print all
+currently waiting conditions at startup. Use `--once` to exit after the first
+new batch, `--json` for one JSON object per line, and `--task <id>` to restrict
+output. Re-read live board state before taking action.

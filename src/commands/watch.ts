@@ -1,6 +1,8 @@
 /**
  * `repoos watch` — stream board events over SSE (#0728).
  */
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { c } from "../cli/colors.js";
 import { cancelReaderOnAbort, consumeSseResponse, parseSseChunk } from "../cli/sse-client.js";
 import { RepoOsApi, RepoOsApiError } from "../cli/repoos-api.js";
@@ -18,6 +20,8 @@ export interface WatchOptions {
   port?: number;
   needsDriver?: boolean;
   once?: boolean;
+  all?: boolean;
+  statePath?: string;
 }
 
 function sleep(ms: number): Promise<void> {
@@ -87,17 +91,34 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
       evidence: { task: `/work?task=${id}` },
     });
   };
-  for (const recommendation of brief.recommendations) {
-    if (!recommendation.taskId) continue;
-    if (
-      recommendation.id.startsWith("restart-stalled:") ||
-      recommendation.id.startsWith("handoff-failed:")
-    ) {
-      add(recommendation.id.split(":")[0], recommendation.taskId, recommendation.title);
+  // The watchdog owns recovery of live, silent engineers. Its escalation is
+  // surfaced below instead of recommending a premature restart.
+  for (const group of brief.tasksByStatus) {
+    for (const task of group.tasks) {
+      if (!task.needsInputReason) continue;
+      const reason = task.needsInputReason;
+      const type =
+        reason === "dev-error"
+          ? "engineer-crashed"
+          : reason.includes("handoff")
+            ? "handoff-failed"
+            : "needs-input";
+      const detail = task.needsInputDetail?.replace(/\s+/g, " ").trim();
+      add(type, task.id, `${reason}${detail ? `: ${detail.slice(0, 300)}` : ""}`);
+      // A retry followed by the same failure must be a new occurrence even if
+      // no watcher observed the intervening clear state.
+      if (items.length && items[items.length - 1].taskId === task.id)
+        items[items.length - 1].at = task.at ?? brief.generatedAt;
     }
   }
-  for (const crash of brief.crashedEngineers ?? [])
+  for (const crash of brief.crashedEngineers ?? []) {
     add("engineer-crashed", crash.taskId, crash.reason);
+    const task = brief.tasksByStatus
+      .flatMap((group) => group.tasks)
+      .find((t) => t.id === crash.taskId);
+    if (items.length && items[items.length - 1].taskId === crash.taskId)
+      items[items.length - 1].at = task?.at ?? "";
+  }
   for (const job of brief.failedCloseOuts)
     add("close-out-failed", job.taskId, job.reason || "close-out failed");
   const review = brief.tasksByStatus.find((g) => g.status === "review")?.tasks ?? [];
@@ -123,14 +144,40 @@ export async function runDriverWatchLoop(
   },
   onEvent: (ev: BoardWatchEvent) => void,
 ): Promise<void> {
-  let seen = new Set<string>();
+  let seen = new Map<string, string>();
+  if (opts.statePath) {
+    try {
+      const saved = JSON.parse(await readFile(opts.statePath, "utf8"));
+      if (saved && typeof saved === "object" && !Array.isArray(saved))
+        seen = new Map(
+          Object.entries(saved).filter(
+            (entry): entry is [string, string] => typeof entry[1] === "string",
+          ),
+        );
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT" && !(err instanceof SyntaxError))
+        throw err;
+    }
+  }
   let finished = false;
   const refresh = async () => {
     const items = await driverItems(api, opts.taskId);
-    const next = new Set(items.map((item) => `${item.type}:${item.taskId}`));
-    const fresh = items.filter((item) => !seen.has(`${item.type}:${item.taskId}`));
-    seen = next;
+    const key = (item: BoardWatchEvent) => `${item.type}:${item.taskId}`;
+    const identity = (item: BoardWatchEvent) =>
+      ["needs-input", "engineer-crashed", "handoff-failed"].includes(item.type)
+        ? `${item.at}:${item.cause}`
+        : item.cause;
+    const next = new Map(items.map((item) => [key(item), identity(item)]));
+    const fresh = items.filter((item) => opts.all || seen.get(key(item)) !== identity(item));
     for (const item of fresh) onEvent(item);
+    if (opts.statePath) {
+      await mkdir(dirname(opts.statePath), { recursive: true });
+      const temp = `${opts.statePath}.${process.pid}.tmp`;
+      await writeFile(temp, JSON.stringify(Object.fromEntries(next)));
+      await rename(temp, opts.statePath);
+    }
+    seen = next;
+    opts.all = false;
     if (opts.once && fresh.length) finished = true;
   };
   while (opts.shouldContinue() && !finished) {
@@ -192,6 +239,7 @@ export async function cmdWatch(args: string[]): Promise<number> {
     if (a === "--json") opts.json = true;
     else if (a === "--needs-driver") opts.needsDriver = true;
     else if (a === "--once") opts.once = true;
+    else if (a === "--all") opts.all = true;
     else if (a === "--task") opts.taskId = args[++i]?.trim();
     else if (a === "--port") {
       const p = Number(args[++i]);
@@ -202,7 +250,7 @@ export async function cmdWatch(args: string[]): Promise<number> {
       opts.port = p;
     } else if (a === "--help" || a === "-h") {
       console.log(
-        "Usage: repoos watch [--needs-driver] [--once] [--json] [--task <id>] [--port N]",
+        "Usage: repoos watch [--needs-driver] [--once] [--all] [--json] [--task <id>] [--port N]",
       );
       return 0;
     } else rest.push(a);
@@ -219,6 +267,15 @@ export async function cmdWatch(args: string[]): Promise<number> {
         `Can't reach the RepoOS server at ${api.base}. Start it with \`repoos serve\`.`,
     );
     return 1;
+  }
+
+  if (opts.needsDriver) {
+    const brief = (await api.requestOk("GET", "/api/driver/brief")) as unknown as DriverBrief;
+    opts.statePath = join(
+      brief.root,
+      ".repoos",
+      `driver-watch${opts.taskId ? `-${encodeURIComponent(opts.taskId)}` : ""}.json`,
+    );
   }
 
   let running = true;

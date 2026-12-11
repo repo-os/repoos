@@ -33,6 +33,7 @@ export interface BriefTaskEntry {
   cause: string | null;
   /** Machine reason for a needs-input task, when set. */
   needsInputReason?: string;
+  needsInputDetail?: string;
   /** ISO timestamp of the task's last update. */
   at: string | null;
 }
@@ -243,6 +244,7 @@ export interface DriverBriefInput {
     area: string;
     needsInput: boolean;
     needsInputReason?: string;
+    needsInputDetail?: string;
     needsMerge: boolean;
     assignee: string;
     isArchived: boolean;
@@ -331,7 +333,10 @@ function groupTasks(input: DriverBriefInput): BriefStatusGroup[] {
         priority: t.priority,
         area: t.area,
         cause: taskCause(t),
-        needsInputReason: actionableNeedsInput(t) ? t.needsInputReason : undefined,
+        needsInputReason: actionableNeedsInput(t)
+          ? (t.needsInputReason ?? "needs-input")
+          : undefined,
+        needsInputDetail: actionableNeedsInput(t) ? t.needsInputDetail : undefined,
         at: t.updatedAt,
       })),
     });
