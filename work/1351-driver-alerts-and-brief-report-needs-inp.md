@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T12:11:41Z"
+updated_at: "2026-12-11T12:14:50Z"
 handoff_signal_retry_count: 1
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
@@ -102,3 +102,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T12:11:05Z · message_delivered: 1 message(s)
 - 2026-12-11T12:11:40Z · message_queued at 2026-12-11T12:11:40.881Z
 - 2026-12-11T12:11:41Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-11T12:14:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
