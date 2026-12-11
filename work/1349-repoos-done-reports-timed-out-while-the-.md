@@ -44,3 +44,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:31:41Z · handoff_deferred: 2 queued message(s) must be read before review
 - 2026-12-11T08:31:41Z · message_queued at 2026-12-11T08:31:41.243Z
 - 2026-12-11T08:31:41Z · ↻ resuming engineer to read queued message
+- 2026-12-11T08:31:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The remote build has passed, and the first test pass is green. The remaining scoped validation is still running. · stderr: Reading additional input from stdin...
