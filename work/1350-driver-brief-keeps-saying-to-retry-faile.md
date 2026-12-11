@@ -2,7 +2,7 @@
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -127,4 +127,3 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:49:39Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T12:49:39Z · message_delivered: 1 message(s)
 - 2026-12-11T12:49:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Already set. **Handoff passed** at 12:38 UTC (`repoos handoff-status 1350` → `step: done`). The worktree is clean. The round 3 fix is on the branch: `closeOutFailureAnchorMs` uses `failedAt` when parseable, otherwise **`enqueuedAt`**, so o… · stderr: (empty)
-- 2026-12-11T12:49:56Z · status active→review
