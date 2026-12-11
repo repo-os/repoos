@@ -9,7 +9,7 @@
  */
 import { spawn, type ChildProcess } from "node:child_process";
 import { accessSync, constants, readdirSync, readFileSync } from "node:fs";
-import { basename, delimiter, dirname, join, isAbsolute } from "node:path";
+import { basename, delimiter, dirname, join, isAbsolute, resolve } from "node:path";
 import { AGENT_CLIS } from "./config.js";
 import { compatibilityForAgent, type AgentCompatibility } from "./agent-compatibility.js";
 import { CURSOR_LOGIN_COMMAND } from "./cursor-auth.js";
@@ -308,7 +308,16 @@ export function nodeManagerBins(env: NodeJS.ProcessEnv = process.env): string[] 
       /* manager not installed */
     }
   }
-  versioned.sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
+  versioned.sort((a, b) => {
+    const parse = (v: string) => v.replace(/^v/, "").split("+", 1)[0].split("-", 2);
+    const [av, ap] = parse(a.version);
+    const [bv, bp] = parse(b.version);
+    const numeric = bv.localeCompare(av, undefined, { numeric: true });
+    if (numeric) return numeric;
+    if (!ap && bp) return -1;
+    if (ap && !bp) return 1;
+    return (bp ?? "").localeCompare(ap ?? "", undefined, { numeric: true });
+  });
   let prefix = env.npm_config_prefix || env.NPM_CONFIG_PREFIX;
   if (!prefix) {
     try {
@@ -332,17 +341,37 @@ export function nodeManagerBins(env: NodeJS.ProcessEnv = process.env): string[] 
 export function resolveAgentBinary(
   binary: string,
   env: NodeJS.ProcessEnv = process.env,
+  cwd: string = process.cwd(),
 ): string | null {
   if (binary.includes("/") || binary.includes("\\")) return null;
-  return (
-    resolveBinary(binary, env.PATH ?? "") ??
-    resolveBinary(binary, nodeManagerBins(env).join(delimiter))
-  );
+  const known = KNOWN_AGENTS.find((a) => a.binary === binary);
+  const names = [binary, ...(known?.binaryAliases ?? [])];
+  const pathDirs = (env.PATH ?? "")
+    .split(delimiter)
+    .filter(Boolean)
+    .map((dir) => resolve(cwd, dir));
+  // Match detection: a named primary on PATH takes priority over aliases.
+  for (const name of names) {
+    const found = resolveBinary(name, pathDirs.join(delimiter));
+    if (found) return found;
+  }
+  for (const dir of nodeManagerBins(env)) {
+    for (const name of names) {
+      const found = resolveBinary(name, dir);
+      if (found) return found;
+    }
+  }
+  return null;
 }
 
-/** Put the executable's directory first so env-based Node shebangs find its Node. */
+/** Provide the executable and, when needed, a managed Node interpreter. */
 export function agentBinaryEnv(binaryPath: string, env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  return { ...env, PATH: [dirname(binaryPath), env.PATH ?? ""].join(delimiter) };
+  const binDir = dirname(binaryPath);
+  const nodeDir =
+    resolveBinary("node", binDir) || resolveBinary("node", env.PATH ?? "")
+      ? null
+      : nodeManagerBins(env).find((dir) => resolveBinary("node", dir));
+  return { ...env, PATH: [binDir, ...(nodeDir ? [nodeDir] : []), env.PATH ?? ""].join(delimiter) };
 }
 
 /**
@@ -637,12 +666,15 @@ export async function detectAgents(opts: DetectOptions = {}): Promise<DetectedAg
       }
 
       if (!namedPaths.length) {
-        for (const bin of [agent.binary, ...(agent.binaryAliases ?? [])]) {
-          const p = resolveBinary(bin, fallbackPath);
-          if (p) {
-            namedPaths.push({ name: bin, path: p });
-            break;
+        for (const dir of fallbackPath.split(delimiter)) {
+          for (const bin of [agent.binary, ...(agent.binaryAliases ?? [])]) {
+            const p = resolveBinary(bin, dir);
+            if (p) {
+              namedPaths.push({ name: bin, path: p });
+              break;
+            }
           }
+          if (namedPaths.length) break;
         }
       }
 

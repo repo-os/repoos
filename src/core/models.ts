@@ -19,7 +19,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { writeChildStdin } from "./child-stdin.js";
-import { resolveBinary, KNOWN_AGENTS } from "./detect.js";
+import { resolveAgentBinary, agentBinaryEnv, KNOWN_AGENTS } from "./detect.js";
 import { cursorAuthErrorHint } from "./cursor-auth.js";
 import { sanitizeSpawnArgs } from "./spawn-args.js";
 import { COPILOT_MODEL_IDS } from "./copilot-models.js";
@@ -200,6 +200,7 @@ function spawnModels(
     try {
       proc = spawn(bin, sanitizeSpawnArgs(args).args, {
         cwd: opts.cwd ?? process.cwd(),
+        env: agentBinaryEnv(bin, process.env),
         stdio: ["ignore", "pipe", "pipe"],
       });
     } catch {
@@ -255,6 +256,7 @@ function listCodexModels(bin: string, opts: ListModelsOptions): Promise<CodexPro
     try {
       proc = spawn(bin, ["app-server", "--listen", "stdio://"], {
         cwd: opts.cwd ?? process.cwd(),
+        env: agentBinaryEnv(bin, process.env),
         stdio: ["pipe", "pipe", "pipe"],
       });
     } catch {
@@ -359,7 +361,7 @@ const opencodeAdapter: ModelSourceAdapter = {
   supported: true,
   async list(opts: ListModelsOptions = {}): Promise<ModelSourceResult> {
     // "default" (the coding agent's own default) is always offered first.
-    const bin = resolveBinary("opencode", process.env.PATH ?? "");
+    const bin = resolveAgentBinary("opencode", process.env, opts.cwd);
     if (!bin) return notOnPath(true);
     const args = opts.refresh ? ["models", "--refresh"] : ["models"];
     const timeoutMs = opts.timeoutMs ?? MODELS_TIMEOUT_MS;
@@ -388,7 +390,7 @@ const codexAdapter: ModelSourceAdapter = {
   cli: "codex",
   supported: true,
   async list(opts: ListModelsOptions = {}): Promise<ModelSourceResult> {
-    const bin = resolveBinary("codex", process.env.PATH ?? "");
+    const bin = resolveAgentBinary("codex", process.env, opts.cwd);
     if (!bin) return notOnPath(true);
     const probe = await listCodexModels(bin, opts);
     return {
@@ -465,7 +467,7 @@ const kiroAdapter: ModelSourceAdapter = {
   cli: "kiro",
   supported: true,
   async list(opts: ListModelsOptions = {}): Promise<ModelSourceResult> {
-    const bin = resolveBinary("kiro-cli", process.env.PATH ?? "");
+    const bin = resolveAgentBinary("kiro-cli", process.env, opts.cwd);
     if (!bin) return notOnPath(true);
     const out = await spawnModels(bin, ["chat", "--list-models"], {
       timeoutMs: opts.timeoutMs ?? MODELS_TIMEOUT_MS,
@@ -508,7 +510,7 @@ const cursorAdapter: ModelSourceAdapter = {
   cli: "cursor",
   supported: true,
   async list(opts: ListModelsOptions = {}): Promise<ModelSourceResult> {
-    const bin = resolveBinary("cursor-agent", process.env.PATH ?? "");
+    const bin = resolveAgentBinary("cursor-agent", process.env, opts.cwd);
     if (!bin) return notOnPath(true);
     const out = await spawnModels(bin, ["--list-models"], {
       timeoutMs: opts.timeoutMs ?? MODELS_TIMEOUT_MS,
@@ -530,7 +532,7 @@ const antigravityAdapter: ModelSourceAdapter = {
   cli: "antigravity",
   supported: true,
   async list(opts: ListModelsOptions = {}): Promise<ModelSourceResult> {
-    const bin = resolveBinary("agy", process.env.PATH ?? "");
+    const bin = resolveAgentBinary("agy", process.env, opts.cwd);
     if (!bin) return notOnPath(false);
     const out = await spawnModels(bin, ["models"], {
       timeoutMs: opts.timeoutMs ?? MODELS_TIMEOUT_MS,
@@ -560,7 +562,7 @@ const crushAdapter: ModelSourceAdapter = {
   cli: "crush",
   supported: true,
   async list(opts: ListModelsOptions = {}): Promise<ModelSourceResult> {
-    const bin = resolveBinary("crush", process.env.PATH ?? "");
+    const bin = resolveAgentBinary("crush", process.env, opts.cwd);
     if (!bin) return notOnPath(false);
     const out = await spawnModels(bin, ["models"], {
       timeoutMs: opts.timeoutMs ?? MODELS_TIMEOUT_MS,
@@ -588,7 +590,7 @@ const piAdapter: ModelSourceAdapter = {
   cli: "pi",
   supported: true,
   async list(opts: ListModelsOptions = {}): Promise<ModelSourceResult> {
-    const bin = resolveBinary("pi", process.env.PATH ?? "");
+    const bin = resolveAgentBinary("pi", process.env, opts.cwd);
     if (!bin) return notOnPath(false);
     const out = await spawnModels(bin, ["--list-models"], {
       timeoutMs: opts.timeoutMs ?? MODELS_TIMEOUT_MS,

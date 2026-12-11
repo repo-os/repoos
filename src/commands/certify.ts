@@ -18,7 +18,7 @@ import { join } from "node:path";
 import { resolveProbeModel, runAdapterContract } from "../core/agent-contract.js";
 import type { AgentCompatibilityContract } from "../core/agent-compatibility.js";
 import { parseAgentVersion } from "../core/agent-compatibility.js";
-import { KNOWN_AGENTS, resolveBinary } from "../core/detect.js";
+import { KNOWN_AGENTS, resolveAgentBinary, agentBinaryEnv } from "../core/detect.js";
 import { c } from "../cli/colors.js";
 
 export interface CertifyCliArgs {
@@ -103,9 +103,13 @@ function alreadyCertified(
 ): { version: string; newest: string } | null {
   try {
     const known = KNOWN_AGENTS.find((a) => a.cli === cli)?.binary;
-    const bin = binaryOverride ?? (known ? resolveBinary(known) : null);
+    const bin = binaryOverride ?? (known ? resolveAgentBinary(known) : null);
     if (!bin || !existsSync(bin)) return null;
-    const out = spawnSync(bin, ["--version"], { encoding: "utf8", timeout: 10_000 });
+    const out = spawnSync(bin, ["--version"], {
+      encoding: "utf8",
+      timeout: 10_000,
+      env: agentBinaryEnv(bin, process.env),
+    });
     const installed = parseAgentVersion(`${out.stdout ?? ""}\n${out.stderr ?? ""}`);
     const path = findManifestPath();
     if (!installed || !path) return null;

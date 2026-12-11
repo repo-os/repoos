@@ -124,6 +124,33 @@ describe("Node manager discovery", () => {
   });
 });
 
+describe("shared agent resolution regressions", () => {
+  it("orders versions across managers and prefers releases to prereleases", () => {
+    const home = tmpDir();
+    makeBin(join(home, ".nvm/versions/node/v20.0.0/bin"), "opencode");
+    makeBin(join(home, ".local/share/mise/installs/node/22.0.0-rc.1/bin"), "opencode");
+    const newest = makeBin(join(home, ".local/share/mise/installs/node/22.0.0/bin"), "opencode2");
+    const env = { HOME: home, PATH: "/usr/bin:/bin" };
+    expect(resolveAgentBinary("opencode", env)).toBe(newest);
+  });
+
+  it("uses a managed node for a prefix binary and respects child-relative PATH", async () => {
+    const home = tmpDir();
+    const nodeDir = join(home, ".nvm/versions/node/v22.0.0/bin");
+    makeBin(nodeDir, "node", "#!/bin/sh\necho prefix-node\n");
+    const prefix = join(home, "prefix/bin");
+    const binary = makeBin(prefix, "copilot", "#!/usr/bin/env node\n");
+    const env = { HOME: home, PATH: "/usr/bin:/bin", npm_config_prefix: join(home, "prefix") };
+    // A restricted PATH with no node selects the managed interpreter.
+    const restricted = { ...env, PATH: join(home, "empty") };
+    expect(agentBinaryEnv(binary, restricted).PATH?.split(delimiter)).toContain(nodeDir);
+    const relative = makeBin(join(home, "child/bin"), "copilot");
+    expect(resolveAgentBinary("copilot", { ...env, PATH: "bin" }, join(home, "child"))).toBe(
+      relative,
+    );
+  });
+});
+
 describe("isAppBundleBinary", () => {
   it("detects a binary inside a macOS .app bundle", () => {
     expect(isAppBundleBinary("/Applications/Opencode.app/Contents/MacOS/opencode")).toBe(true);

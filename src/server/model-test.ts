@@ -4,6 +4,7 @@ import type { Agent } from "../core/types.js";
 import type { ModelSourceResult } from "../core/models.js";
 import { applyAgentRunTmpEnv, prepareAgentRunTmpdir } from "../core/agent-run-tmpdir.js";
 import { oneShotFailureDetail, promptCommand } from "./agents.js";
+import { resolveAgentBinary, agentBinaryEnv } from "../core/detect.js";
 import { sanitizeSpawnArgs } from "../core/spawn-args.js";
 
 export const MODEL_TEST_SENTINEL = "REPOOS_MODEL_OK";
@@ -101,7 +102,9 @@ export function testModelCombination(
   const spawnArgs = sanitizeSpawnArgs(args).args;
   return new Promise((resolve) => {
     let cleanupRunTmp: (() => void) | undefined;
-    const childEnv = { ...process.env };
+    let childEnv = { ...process.env };
+    const binary = resolveAgentBinary(cmd, childEnv, opts.cwd);
+    if (binary) childEnv = agentBinaryEnv(binary, childEnv);
     if (opts.repoRoot && opts.cacheDir) {
       const handle = prepareAgentRunTmpdir(
         opts.repoRoot,
@@ -113,7 +116,7 @@ export function testModelCombination(
     }
     let proc: ChildProcess;
     try {
-      proc = spawn(cmd, spawnArgs, {
+      proc = spawn(binary ?? cmd, spawnArgs, {
         cwd: opts.cwd,
         stdio: ["ignore", "pipe", "pipe"],
         env: childEnv,
