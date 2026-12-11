@@ -5,6 +5,46 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.102] - 2026-12-11
+
+Changes in this release:
+
+- Merge branch 'repoos/integrate/1356'
+- Merge branch 'feat/driver-brief-tells-the-driver-to-start-h' into repoos/integrate/1356
+- Merge branch 'repoos/integrate/1353'
+- WIP: engineer self-check checkpoint (#1356)
+- Merge branch 'feat/teach-agents-on-any-repoos-project-to-us' into repoos/integrate/1353
+- WIP: engineer self-check checkpoint (#1353)
+- Merge branch 'repoos/integrate/1352'
+- Merge branch 'feat/driver-alerts-do-not-repeat-already-seen' into repoos/integrate/1352
+- fix(1352): needs-input alerts carry blocking questions
+- Merge branch 'repoos/integrate/0477'
+- fix(1352): landable alert identity includes task update time
+- Merge branch 'feat/build-neon-functions-double-opt-in-updat' into repoos/integrate/0477
+- WIP: engineer self-check checkpoint (#0477)
+- Merge branch 'repoos/integrate/1355'
+- Merge branch 'feat/detect-coding-agents-installed-through-n' into repoos/integrate/1355
+- WIP: engineer self-check checkpoint (#1355)
+- Merge branch 'main' into feat/driver-alerts-do-not-repeat-already-seen
+- fix(1352): alert again when the same failure recurs; update driver notes
+- WIP: engineer self-check checkpoint (#0477)
+- WIP: engineer self-check checkpoint (#1355)
+- WIP: engineer self-check checkpoint (#0477)
+- WIP: engineer self-check checkpoint (#1355)
+- WIP: engineer self-check checkpoint (#1352)
+- WIP: engineer self-check checkpoint (#1355)
+- WIP: engineer self-check checkpoint (#1352)
+- WIP: engineer self-check checkpoint (#1352)
+- Merge branch 'repoos/integrate/1354'
+- WIP: engineer self-check checkpoint (#1352)
+- WIP: engineer self-check checkpoint (#1352)
+- Merge branch 'feat/codex-usage-limit-is-reported-as-a-gener' into repoos/integrate/1354
+- Merge branch 'repoos/integrate/1351'
+- Merge branch 'feat/driver-alerts-and-brief-report-needs-inp' into repoos/integrate/1351
+- Merge branch 'repoos/integrate/1350'
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.102)
+
 ## [v0.5.101] - 2026-12-10
 
 - Server stability: a slow git command no longer shuts down the RepoOS server.

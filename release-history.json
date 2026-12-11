@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "version": "0.5.102",
+      "tag": "v0.5.102",
+      "date": "2026-12-11",
+      "notes": "Changes in this release:\n\n- Merge branch 'repoos/integrate/1356'\n- Merge branch 'feat/driver-brief-tells-the-driver-to-start-h' into repoos/integrate/1356\n- Merge branch 'repoos/integrate/1353'\n- WIP: engineer self-check checkpoint (#1356)\n- Merge branch 'feat/teach-agents-on-any-repoos-project-to-us' into repoos/integrate/1353\n- WIP: engineer self-check checkpoint (#1353)\n- Merge branch 'repoos/integrate/1352'\n- Merge branch 'feat/driver-alerts-do-not-repeat-already-seen' into repoos/integrate/1352\n- fix(1352): needs-input alerts carry blocking questions\n- Merge branch 'repoos/integrate/0477'\n- fix(1352): landable alert identity includes task update time\n- Merge branch 'feat/build-neon-functions-double-opt-in-updat' into repoos/integrate/0477\n- WIP: engineer self-check checkpoint (#0477)\n- Merge branch 'repoos/integrate/1355'\n- Merge branch 'feat/detect-coding-agents-installed-through-n' into repoos/integrate/1355\n- WIP: engineer self-check checkpoint (#1355)\n- Merge branch 'main' into feat/driver-alerts-do-not-repeat-already-seen\n- fix(1352): alert again when the same failure recurs; update driver notes\n- WIP: engineer self-check checkpoint (#0477)\n- WIP: engineer self-check checkpoint (#1355)\n- WIP: engineer self-check checkpoint (#0477)\n- WIP: engineer self-check checkpoint (#1355)\n- WIP: engineer self-check checkpoint (#1352)\n- WIP: engineer self-check checkpoint (#1355)\n- WIP: engineer self-check checkpoint (#1352)\n- WIP: engineer self-check checkpoint (#1352)\n- Merge branch 'repoos/integrate/1354'\n- WIP: engineer self-check checkpoint (#1352)\n- WIP: engineer self-check checkpoint (#1352)\n- Merge branch 'feat/codex-usage-limit-is-reported-as-a-gener' into repoos/integrate/1354\n- Merge branch 'repoos/integrate/1351'\n- Merge branch 'feat/driver-alerts-and-brief-report-needs-inp' into repoos/integrate/1351\n- Merge branch 'repoos/integrate/1350'"
+    },
+    {
       "version": "0.5.101",
       "tag": "v0.5.101",
       "date": "2026-12-10",
