@@ -2,14 +2,14 @@
 id: "1355"
 title: Detect coding agents installed through nvm (and other Node version managers)
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: core
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T10:40:38Z"
-updated_at: "2026-12-11T10:40:38Z"
+updated_at: "2026-12-11T14:24:40Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 ## Activity
 
 - 2026-12-11T10:40:38Z · created · t@t
+- 2026-12-11T14:24:40Z · status inbox→ready
