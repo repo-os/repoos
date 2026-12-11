@@ -1,0 +1,37 @@
+---
+id: "1348"
+title: "repoos watch --needs-driver: wake a driving agent only when the board needs action"
+type: feature
+status: inbox
+priority: p2
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T08:10:08Z"
+updated_at: "2026-12-11T08:10:08Z"
+---
+## Problem
+
+A driving agent (Claude Code, Codex, or another external session) has to poll the board on a timer to learn that something needs it. Most polls find nothing changed, which wastes tokens, and real problems wait until the next poll. `repoos watch` already streams board events (#0728) but includes routine noise, so it can't be used as a wake-up signal.
+
+## Desired UX
+
+`repoos watch --needs-driver` stays silent until something needs action, then prints one line per item saying what happened and which task. A driver runs it in the background and is woken by its output. It is harness-agnostic: RepoOS does not need to know which agent is listening.
+
+## Acceptance criteria
+
+- It emits only for: a task in review that is ready to land; an engineer that is stuck, crashed or needs input; a failed or timed-out close-out; and nothing running while eligible work could start.
+- Routine events (stats, progress, ordinary task updates) print nothing. The same unresolved item is not repeated on every event.
+- Items already waiting when the command starts are printed once, so nothing is missed between runs.
+- `--once` exits after the first item (or batch), so a harness that is woken by process exit can use it. `--json` works.
+- Tests cover each trigger, the silence case and de-duplication.
+- `docs/board-events-contract.md`, `docs/driver-notes.md` and `user-docs/cli.md` describe it.
+
+## Notes for AI
+
+Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the logic behind `repoos driver brief` and `repoos landable` rather than writing a second definition of "needs action". No new UI.
+
+## Activity
+
+- 2026-12-11T08:10:08Z · created · t@t
