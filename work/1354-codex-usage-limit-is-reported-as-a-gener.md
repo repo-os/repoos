@@ -2,7 +2,7 @@
 id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -12,8 +12,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:58:06Z"
 updated_at: "2026-12-11T12:34:05Z"
+review_rounds: 2
 review_passes: 2
-review_rounds: 1
 ---
 ## Problem
 
@@ -96,3 +96,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T12:33:24Z · message_queued at 2026-12-11T12:33:24.301Z
 - 2026-12-11T12:34:05Z · note: review pass 2: needs some work
 - 2026-12-11T12:34:05Z · message_delivered: 1 message(s)
+- 2026-12-11T12:34:05Z · status review→active
