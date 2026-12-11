@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-tells-the-driver-to-start-h
 created_at: "2026-12-11T13:41:07Z"
-updated_at: "2026-12-11T19:41:53Z"
+updated_at: "2026-12-11T19:42:49Z"
 ---
 ## Problem
 
@@ -35,3 +35,4 @@ See `src/core/driver-brief.ts`.
 - 2026-12-11T19:41:53Z · status active→review
 - 2026-12-11T19:41:53Z · message_queued at 2026-12-11T19:41:53.183Z
 - 2026-12-11T19:41:53Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-11T19:42:49Z · note: review pass 1: good to go
