@@ -17,7 +17,6 @@ review_passes: 2
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 handoff_signal_retry_count: 2
 dev_error_count: 3
-engineer_crash_log: "[{\"cli\":\"cursor\",\"model\":\"composer-2.5\",\"at\":\"2026-12-11T10:47:35.966Z\",\"kind\":\"dev-error\"},{\"cli\":\"cursor\",\"model\":\"composer-2.5\",\"at\":\"2026-12-11T10:48:34.743Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
