@@ -1,0 +1,12 @@
+{
+  "taskId": "1349",
+  "round": 1,
+  "at": "2026-12-11T08:40:19.166Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/repoos-done-reports-timed-out-while-the-",
+  "baseSha": "6651c4a8e0487c93ba1afe38da45c90afc4dc873",
+  "sourceSha": "dbf404db6093c75a11a5ee8bab056bd63870ac74",
+  "wordCount": 240,
+  "markdown": "## TL;DR\n\n`repoos done` now waits for the server's close-out result without a fixed deadline. A long-running job can finish successfully without the CLI reporting a misleading timeout, while a failed job still returns its reason and a non-zero exit code.\n\n## Work and rationale\n\nThe command previously passed a 15-minute timeout to the shared polling helper. That deadline measured elapsed time regardless of server progress, and it did not stop the server's integration job. The CLI could therefore report failure while the job subsequently landed the task. The close-out wait now uses an unlimited deadline, leaving other callers of the shared poller unchanged. Existing handling of completed jobs, failed jobs, and checkpoint recovery remains in place.\n\n## Approaches tried\n\nI retained the existing polling helper and configured this particular wait to have no deadline. A regression test advances the clock beyond the former limit while the server reports a running job, then checks both successful and failed terminal outcomes. The failed case checks that the server's reason reaches the user.\n\n## Challenges and blockers\n\nThe CLI and server have separate lifetimes: a client-side timeout does not cancel a close-out. A fixed longer timeout would retain the same misleading result for sufficiently long jobs. No external blocker was encountered.\n\n## Key learnings\n\nA deadline on an observer must not be presented as the outcome of work that continues independently. Waiting for the terminal server state keeps the reported outcome aligned with the actual close-out.\n\n## Generated change summary\n\nBase tree: `6651c4a8e0487c93ba1afe38da45c90afc4dc873`\nSource tree: `0f9e13ab56b3eeb3bae39c84b141b0eb6dee16c1`\n\n- M src/commands/control-api.ts: +4 / −1\n- M src/ui-app/tests/cli-control-api.test.ts: +34 / −0"
+}

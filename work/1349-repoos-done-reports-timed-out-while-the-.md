@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 1024967
-last_close_out_gate_at: "2026-12-11T09:11:36.543Z"
 id: "1349"
 title: "repoos done reports \"Timed out\" while the close-out is still running and later succeeds"
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: 423bcae7e956d7f18168db92c3fd7923a1683b39
 assigned_to: ai
 created_by: t@t
 branch: feat/repoos-done-reports-timed-out-while-the-
 created_at: "2026-12-11T08:10:10Z"
 updated_at: "2026-12-11T09:11:36Z"
+last_close_out_gate_ms: 1024967
+last_close_out_gate_at: "2026-12-11T09:11:36.543Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 ---
