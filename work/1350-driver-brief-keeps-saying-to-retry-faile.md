@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:43:25Z"
+updated_at: "2026-12-11T08:44:29Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -49,3 +49,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:43:24Z · status active→review
 - 2026-12-11T08:43:25Z · message_queued at 2026-12-11T08:43:25.644Z
 - 2026-12-11T08:43:25Z · note: shots: skipped — the diff (5 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-11T08:44:29Z · note: review pass 1: good to go
