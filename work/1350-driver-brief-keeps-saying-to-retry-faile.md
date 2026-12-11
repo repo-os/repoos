@@ -125,3 +125,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:46:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-11T12:47:27Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T12:49:39Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-11T12:49:39Z · message_delivered: 1 message(s)
