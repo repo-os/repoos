@@ -507,6 +507,44 @@ describe("applying crash recovery to a task (#0869)", () => {
     }
   });
 
+  it("pauses codex and fails over when the usage limit is only in earlier stderr (#1354)", async () => {
+    const fx = runnerFixture(CLEAN_SCRIPT);
+    try {
+      fx.config.budget = {
+        allowlist: [
+          { cli: "codex", models: ["gpt-6.1-terra"] },
+          { cli: "opencode", models: ["deepseek-v4.1-flash"] },
+        ],
+      };
+      const { deps, launches } = recoveryDeps(fx);
+      const outputForLimit = [
+        "2026-12-11T09:56:55.123Z ERROR codex: You've hit your usage limit. Try again at 6:53 PM.",
+        "2026-12-11T09:56:57.456Z ERROR codex_core::session: failed to record rollout items: thread 01a26486-7f4e-7140-a370-e28aae7523ce not found",
+        "Reading additional input from stdin...",
+      ].join("\n");
+      const outcome = await recoverEngineerAfterCrash(
+        deps,
+        "1354",
+        {
+          cli: "codex",
+          model: "gpt-6.1-terra",
+          kind: "dev-error",
+          reason: "Reading additional input from stdin...",
+          outputForLimit,
+        },
+        { now: Date.parse("2026-12-11T09:57:00Z") },
+      );
+      expect(outcome.action).toBe("failed-over");
+      expect(launches).toHaveLength(1);
+      const codexRow = fx.config.budget?.allowlist?.find((r) => r.cli === "codex");
+      expect(codexRow?.pausedModels?.[0]?.pausedReason).toMatch(/out of usage/);
+      const onDisk = readFileSync(fx.taskPath, "utf8");
+      expect(onDisk).toMatch(/provider quota|usage limit/i);
+    } finally {
+      fx.restorePath();
+    }
+  });
+
   it("surfaces instead of replacing a human-set override", async () => {
     const fx = runnerFixture(CLEAN_SCRIPT);
     try {

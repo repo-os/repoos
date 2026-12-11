@@ -104,7 +104,10 @@ import { getGitWorker } from "./git-worker.js";
 import { unresolvedReviewFindingsBlock } from "../core/review-findings.js";
 import { needsInputClearsOnNewEngineerRun } from "../core/needs-input.js";
 import { ENGINEER_STOPPED_ACTIVITY } from "../core/engineer-crash-recovery.js";
-import { detectProviderUsageLimit } from "../core/provider-usage-limit.js";
+import {
+  detectProviderUsageLimit,
+  findProviderUsageLimitInAgentOutput,
+} from "../core/provider-usage-limit.js";
 import { patchTaskFile, type TaskPatch } from "./write.js";
 import { stripAnsi } from "./done.js";
 import type { Logger } from "../core/logger.js";
@@ -1377,6 +1380,8 @@ export interface EngineerCrashInfo {
   model?: string;
   kind: string;
   reason: string;
+  /** Full stderr/stdout from the turn, for quota detection past a misleading last line. */
+  outputForLimit?: string;
 }
 
 /** Best-effort session-id extraction from agent output (opencode / claude). */
@@ -10184,6 +10189,13 @@ export class AgentRunner {
     // turn — which finalizes below instead.
     const abortKind = entry.abortKind;
     const degenerateRetry = entry.degenerateRetry;
+    const outputForLimit = this.agentOutputForUsageLimit(taskId, entry, wasReview, session);
+    const usageLimitHit = findProviderUsageLimitInAgentOutput(
+      outputForLimit,
+      session?.providerFailureDetail,
+      entry.degenerateDetail,
+      this.rawLastFailureLine(session),
+    );
     if (
       !interruptedForQueue &&
       !this.isPaused(taskId) &&
@@ -10219,7 +10231,8 @@ export class AgentRunner {
           "degenerate-output",
         );
       } else if (!exitedCleanly) {
-        this.escalateFailedExit(taskId, taskForHandoff, session);
+        const limitDetail = usageLimitHit?.reason;
+        this.escalateFailedExit(taskId, taskForHandoff, session, limitDetail);
       }
     }
     // #0869: a crash is not a handoff. Keep the task active, remember that this
@@ -10227,12 +10240,7 @@ export class AgentRunner {
     // not honored), and ask the server to resume — or fail over once the
     // bounded crash threshold is reached. A deliberate stop, a paused task, a
     // review turn, and a turn that requested its own handoff are excluded.
-    const crashKind = detectProviderUsageLimit(
-      session?.providerFailureDetail ??
-        entry.degenerateDetail ??
-        this.lastFailureLine(session) ??
-        "",
-    )
+    const crashKind = usageLimitHit
       ? "usage-limit"
       : abortKind === "provider-failure"
         ? "provider-failure"
@@ -10240,11 +10248,13 @@ export class AgentRunner {
           ? "degenerate-output"
           : "dev-error";
     const crashReason =
+      usageLimitHit?.reason ??
       (abortKind === "provider-failure"
         ? session?.providerFailureDetail
         : abortKind === "degenerate-output"
           ? entry.degenerateDetail
-          : undefined) ?? this.lastFailureLine(session);
+          : undefined) ??
+      this.rawLastFailureLine(session);
     if (
       !wasReview &&
       !exitedCleanly &&
@@ -10262,6 +10272,7 @@ export class AgentRunner {
             ...(session?.model ? { model: session.model } : {}),
             kind: crashKind,
             reason: crashReason,
+            ...(outputForLimit ? { outputForLimit } : {}),
           });
         });
       }
@@ -10797,16 +10808,15 @@ export class AgentRunner {
    * session land), then the last `sys` line that ACTUALLY DESCRIBES A FAILURE
    * (see `sysLineDescribesFailure`), then a generic fallback.
    */
-  private lastFailureLine(session: Session | undefined): string {
-    const wrap = (text: string) =>
-      formatAgentFailure(enrichAgentFailureDetail(text, session?.cli), session?.cli);
+  /** Unformatted last stderr/sys failure line — for crash recovery and quota scans. */
+  private rawLastFailureLine(session: Session | undefined): string {
     if (session?.permissionDenial) {
       return `permission problem, not a code failure: ${session.permissionDenial}`;
     }
     if (session) {
       for (let i = session.lines.length - 1; i >= 0; i--) {
         const line = session.lines[i];
-        if ("s" in line && line.s === "err" && line.d.trim()) return wrap(line.d.trim());
+        if ("s" in line && line.s === "err" && line.d.trim()) return line.d.trim();
       }
       for (let i = session.lines.length - 1; i >= 0; i--) {
         const line = session.lines[i];
@@ -10816,10 +10826,37 @@ export class AgentRunner {
             : "s" in line && line.s === "sys"
               ? line.d
               : undefined;
-        if (text?.trim() && sysLineDescribesFailure(text)) return wrap(text.trim());
+        if (text?.trim() && sysLineDescribesFailure(text)) return text.trim();
       }
     }
     return "the agent process exited with an error — open the task to see the full output";
+  }
+
+  private lastFailureLine(session: Session | undefined): string {
+    const wrap = (text: string) =>
+      formatAgentFailure(enrichAgentFailureDetail(text, session?.cli), session?.cli);
+    return wrap(this.rawLastFailureLine(session));
+  }
+
+  private agentOutputForUsageLimit(
+    taskId: string,
+    entry: Entry,
+    wasReview: boolean,
+    session: Session | undefined,
+  ): string {
+    const parts: string[] = [];
+    const stderr = this.stderrTail(taskId, entry, wasReview, session);
+    if (stderr) parts.push(stderr);
+    const stdout = this.stdoutTail(taskId, entry, wasReview, session);
+    if (stdout) parts.push(stdout);
+    if (session) {
+      for (const line of session.lines) {
+        if ("s" in line && line.s === "out" && typeof line.d === "string" && line.d.trim()) {
+          parts.push(line.d.trim());
+        }
+      }
+    }
+    return parts.join("\n");
   }
 
   /** Last assistant prose in the transcript, for a clean-exit explanation. */
@@ -10860,6 +10897,34 @@ export class AgentRunner {
     for (let i = session.lines.length - 1; i >= 0 && lines.length < 8; i--) {
       const line = session.lines[i];
       if ("s" in line && line.s === "err" && line.d.trim()) lines.unshift(line.d.trim());
+    }
+    return lines.length ? lines.join("\n") : undefined;
+  }
+
+  private stdoutTail(
+    taskId: string,
+    entry: Entry,
+    wasReview: boolean,
+    session: Session | undefined,
+  ): string | undefined {
+    const stems = wasReview
+      ? [`${taskId}.${entry.runId}`, taskId]
+      : [taskId, `${taskId}.${entry.runId}`];
+    for (const stem of stems) {
+      try {
+        const raw = stripAnsi(readFileSync(join(this.logDir, `${stem}.out.log`), "utf8")).trim();
+        if (raw) return raw;
+      } catch {
+        /* no durable file for this turn */
+      }
+    }
+    if (!session) return undefined;
+    const lines: string[] = [];
+    for (let i = session.lines.length - 1; i >= 0 && lines.length < 16; i--) {
+      const line = session.lines[i];
+      if ("s" in line && line.s === "out" && typeof line.d === "string" && line.d.trim()) {
+        lines.unshift(line.d.trim());
+      }
     }
     return lines.length ? lines.join("\n") : undefined;
   }

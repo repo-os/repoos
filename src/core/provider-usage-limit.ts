@@ -55,6 +55,61 @@ export function isUsageLimitProbeConfirmation(session: {
   );
 }
 
+function usageLimitFromJsonLine(line: string): ProviderUsageLimit | null {
+  const trimmed = line.trim();
+  if (!trimmed.startsWith("{")) return null;
+  try {
+    const obj = JSON.parse(trimmed) as Record<string, unknown>;
+    const chunks: string[] = [];
+    if (typeof obj.message === "string") chunks.push(obj.message);
+    if (typeof obj.error === "string") chunks.push(obj.error);
+    if (obj.error && typeof obj.error === "object") {
+      const msg = (obj.error as { message?: unknown }).message;
+      if (typeof msg === "string") chunks.push(msg);
+    }
+    if (typeof obj.result === "string") chunks.push(obj.result);
+    for (const chunk of chunks) {
+      const hit = detectProviderUsageLimit(chunk);
+      if (hit) return hit;
+    }
+  } catch {
+    /* not JSON */
+  }
+  return null;
+}
+
+function usageLimitFromTextLine(line: string): ProviderUsageLimit | null {
+  const trimmed = line.trim();
+  if (!trimmed) return null;
+  const fromJson = usageLimitFromJsonLine(trimmed);
+  if (fromJson) return fromJson;
+  const hit = detectProviderUsageLimit(trimmed);
+  if (hit) return hit;
+  const deprefixed = trimmed.replace(/^error:\s*/i, "");
+  if (deprefixed !== trimmed) return detectProviderUsageLimit(deprefixed);
+  return null;
+}
+
+/**
+ * Scan combined stderr, stdout and transcript snippets for a quota message.
+ * Codex often prints the real limit on an earlier stderr line while the last
+ * line is only "Reading additional input from stdin..." (#1354).
+ */
+export function findProviderUsageLimitInAgentOutput(
+  ...parts: Array<string | null | undefined>
+): ProviderUsageLimit | null {
+  for (const part of parts) {
+    if (!part?.trim()) continue;
+    const whole = detectProviderUsageLimit(part);
+    if (whole) return whole;
+    for (const line of part.split(/\r?\n/)) {
+      const hit = usageLimitFromTextLine(line);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
 /** Classify explicit quota and HTTP 429 output across supported CLIs. */
 export function detectProviderUsageLimit(output: string): ProviderUsageLimit | null {
   const text = output.replace(/\u0000/g, " ").trim();
