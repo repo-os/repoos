@@ -3,6 +3,9 @@ id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — repeated same-reason failures can still be suppressed, and driver notes describe alerts the watch no longer emits."
 priority: p2
 area: core
 depends_on: ["1351"]
@@ -78,3 +81,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T15:00:31Z · message_queued at 2026-12-11T15:00:31.514Z
 - 2026-12-11T15:00:31Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T15:03:08Z · note: review pass 3: needs some work
+- 2026-12-11T15:03:08Z · needs_input
