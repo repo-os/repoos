@@ -78,3 +78,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T16:33:31Z · body
 - 2026-12-11T16:38:23Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-11T16:38:24Z · status active→review
+- 2026-12-11T16:38:24Z · message_queued at 2026-12-11T16:38:24.885Z
