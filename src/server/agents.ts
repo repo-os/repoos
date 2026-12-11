@@ -10914,13 +10914,7 @@ export class AgentRunner {
   ): string | undefined {
     const file = this.readDurableAgentLog(taskId, entry, wasReview, "err");
     if (file) return file;
-    if (!session) return undefined;
-    const lines: string[] = [];
-    for (let i = session.lines.length - 1; i >= 0 && lines.length < 8; i--) {
-      const line = session.lines[i];
-      if ("s" in line && line.s === "err" && line.d.trim()) lines.unshift(line.d.trim());
-    }
-    return lines.length ? lines.join("\n") : undefined;
+    return this.sessionTranscriptErr(session);
   }
 
   private stdoutTail(

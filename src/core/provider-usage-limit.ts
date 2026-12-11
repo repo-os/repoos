@@ -108,10 +108,22 @@ export function findProviderUsageLimitInAgentOutput(
   return null;
 }
 
+/** Prefer the line that matched, not a long multi-line prefix (#1354 review). */
+function quotaReasonText(text: string): string {
+  const lines = text.split(/\r?\n/);
+  if (lines.length <= 1) return text;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed && LIMIT_PATTERNS.some((pattern) => pattern.test(trimmed))) return trimmed;
+  }
+  return text;
+}
+
 /** Classify explicit quota and HTTP 429 output across supported CLIs. */
 export function detectProviderUsageLimit(output: string): ProviderUsageLimit | null {
   const text = output.replace(/\u0000/g, " ").trim();
   if (!text || !LIMIT_PATTERNS.some((pattern) => pattern.test(text))) return null;
+  const reasonText = quotaReasonText(text);
   const retry = text.match(
     /(?:retry[- ]after|reset(?:s|s at| time)?|resets? at)\s*[:=]?\s*(\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d)?(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?|\d{1,10})/i,
   );
@@ -127,5 +139,5 @@ export function detectProviderUsageLimit(output: string): ProviderUsageLimit | n
     const at = resetsIn !== null ? now + resetsIn : parseTryAgainAt(text, now);
     if (at !== null) retryAt = new Date(at).toISOString();
   }
-  return { reason: text.slice(0, 500), ...(retryAt ? { retryAt } : {}) };
+  return { reason: reasonText.slice(0, 500), ...(retryAt ? { retryAt } : {}) };
 }

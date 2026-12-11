@@ -110,9 +110,11 @@ describe("detectProviderUsageLimit", () => {
   it("returns the matching quota line, not the first 500 characters of a long log", () => {
     const prefix = "INFO ".repeat(200);
     const blob = `${prefix}\nERROR: You've hit your usage limit. Try again at 6:53 PM.\nReading additional input from stdin...`;
-    const hit = findProviderUsageLimitInAgentOutput(blob);
-    expect(hit?.reason).toContain("hit your usage limit");
-    expect(hit?.reason.startsWith("INFO")).toBe(false);
+    for (const detect of [findProviderUsageLimitInAgentOutput, detectProviderUsageLimit]) {
+      const hit = detect(blob);
+      expect(hit?.reason).toContain("hit your usage limit");
+      expect(hit?.reason.startsWith("INFO")).toBe(false);
+    }
   });
 
   it("finds a codex usage limit in stdout JSON when stderr only shows stdin", () => {
