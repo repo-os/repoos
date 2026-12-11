@@ -1,18 +1,19 @@
 ---
-last_close_out_gate_ms: 963085
-last_close_out_gate_at: "2026-12-11T21:12:40.285Z"
 id: "1358"
 title: "Driver alerts: carry CTO-escalation and repeated-handoff-failure detail"
 type: feature
-status: review
+status: done
 priority: p3
 area: core
 depends_on: ["1352"]
+merged_commit: 018f53407674bb16a11d76f15fa114e700553869
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-carry-cto-escalation-and-r
 created_at: "2026-12-11T18:43:51Z"
 updated_at: "2026-12-11T21:12:40Z"
+last_close_out_gate_ms: 963085
+last_close_out_gate_at: "2026-12-11T21:12:40.285Z"
 review_passes: 1
 ---
 ## Summary

@@ -1443,6 +1443,7 @@ describe("identical handoff failure loop (#0693)", () => {
     expect(body).not.toContain("watchdog: auto-surfaced stuck task");
     expect(body).toContain("parked after 3 identical handoff validation failures");
     expect(parseTaskAt(fx).needsInputReason).toBe("identical-handoff-failures");
+    expect(parseTaskAt(fx).needsInputDetail).toBe("Type error: StorageStatus");
     fx.clean();
   });
 

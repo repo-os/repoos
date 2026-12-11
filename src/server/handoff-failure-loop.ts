@@ -247,6 +247,7 @@ export function parkTaskForIdenticalHandoffFailures(
   const note = `watchdog: parked after ${MAX_IDENTICAL_HANDOFF_VALIDATION_FAILURES} identical handoff validation failures · ${failureDetail}`;
   current.needsInput = true;
   current.needsInputReason = IDENTICAL_HANDOFF_FAILURES_REASON;
+  current.needsInputDetail = failureDetail;
   recordChange(current, note);
   writeFileSync(task.absPath, serializeTask(current));
   commitTaskFile(
