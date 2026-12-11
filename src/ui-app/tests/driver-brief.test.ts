@@ -101,6 +101,44 @@ describe("buildDriverBrief — board grouping", () => {
       ),
     ).toBeNull();
   });
+
+  it("omits stale needsInputReason from tasksByStatus entries for finished work (#1351)", () => {
+    const brief = buildDriverBrief(
+      baseInput({
+        tasks: [
+          taskInput({
+            id: "0151",
+            status: "done",
+            needsInput: true,
+            needsInputReason: "dev-error",
+          }),
+          taskInput({
+            id: "0200",
+            status: "active",
+            needsInput: true,
+            needsInputReason: "check-failed-after-retries",
+          }),
+        ],
+      }),
+    );
+    const doneEntry = brief.tasksByStatus
+      .find((g) => g.status === "done")
+      ?.tasks.find((t) => t.id === "0151");
+    expect(doneEntry?.cause).toBeNull();
+    expect(doneEntry?.needsInputReason).toBeUndefined();
+
+    const activeEntry = brief.tasksByStatus
+      .find((g) => g.status === "active")
+      ?.tasks.find((t) => t.id === "0200");
+    expect(activeEntry?.needsInputReason).toBe("check-failed-after-retries");
+
+    const serialized = JSON.parse(JSON.stringify(brief)) as typeof brief;
+    const serializedDone = serialized.tasksByStatus
+      .flatMap((g) => g.tasks)
+      .find((t) => t.id === "0151");
+    expect(serializedDone?.needsInputReason).toBeUndefined();
+    expect(JSON.stringify(serializedDone)).not.toContain("dev-error");
+  });
 });
 
 describe("recommendActions", () => {

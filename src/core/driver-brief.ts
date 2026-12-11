@@ -331,7 +331,7 @@ function groupTasks(input: DriverBriefInput): BriefStatusGroup[] {
         priority: t.priority,
         area: t.area,
         cause: taskCause(t),
-        needsInputReason: t.needsInput ? t.needsInputReason : undefined,
+        needsInputReason: actionableNeedsInput(t) ? t.needsInputReason : undefined,
         at: t.updatedAt,
       })),
     });
