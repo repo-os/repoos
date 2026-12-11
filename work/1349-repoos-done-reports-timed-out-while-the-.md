@@ -49,3 +49,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:39:38Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-11T08:39:38Z · note: handoff requested (cli)
 - 2026-12-11T08:40:19Z · status active→review
+- 2026-12-11T08:40:19Z · message_queued at 2026-12-11T08:40:19.623Z
