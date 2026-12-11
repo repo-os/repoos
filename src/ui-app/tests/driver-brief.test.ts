@@ -272,11 +272,14 @@ describe("recommendActions", () => {
   );
 
   it.each([
-    ["null failedAt", null],
-    ["invalid failedAt", "not-a-timestamp"],
+    ["null failedAt", null, "2026-10-07T09:00:00Z", true],
+    ["null failedAt", null, "2026-10-07T11:00:00Z", false],
+    ["invalid failedAt", "not-a-timestamp", "2026-10-07T09:00:00Z", true],
+    ["invalid failedAt", "not-a-timestamp", "2026-10-07T11:00:00Z", false],
+    ["no anchor times", null, "2026-10-07T11:00:00Z", true],
   ] as const)(
-    "suppresses retry when close-out succeeded but failedAt is %s",
-    (_label, failedAt) => {
+    "orders outcomes against enqueue when failedAt is unknown (%s, success %s)",
+    (_label, failedAt, successAt, expectRetry) => {
       const actions = recommendActions(
         baseInput({
           tasks: [taskInput({ id: "0030", status: "review" })],
@@ -285,23 +288,16 @@ describe("recommendActions", () => {
               taskId: "0030",
               title: "Task",
               phase: "failed",
-              enqueuedAt: null,
+              enqueuedAt: _label === "no anchor times" ? null : "2026-10-07T10:00:00Z",
               queuePosition: -1,
               reason: null,
               failedAt,
             },
           ],
-          closeOutOutcomes: [
-            {
-              taskId: "0030",
-              outcome: "succeeded",
-              at: "2026-10-07T11:00:00Z",
-              reason: "",
-            },
-          ],
+          closeOutOutcomes: [{ taskId: "0030", outcome: "succeeded", at: successAt, reason: "" }],
         }),
       );
-      expect(actions.some((a) => a.id === "retry-close-out:0030")).toBe(false);
+      expect(actions.some((a) => a.id === "retry-close-out:0030")).toBe(expectRetry);
     },
   );
 
