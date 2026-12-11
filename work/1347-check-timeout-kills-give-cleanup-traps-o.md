@@ -2,14 +2,14 @@
 id: "1347"
 title: "Check timeout kills give cleanup traps only 1.5s, leaking things like iOS simulators"
 type: bug
-status: ready
+status: active
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/check-timeout-kills-give-cleanup-traps-o
 created_at: "2026-12-11T07:46:10Z"
-updated_at: "2026-12-11T08:07:11Z"
+updated_at: "2026-12-11T08:07:12Z"
 ---
 ## Problem
 
@@ -34,3 +34,4 @@ Check each caller of `terminateProcessGroupAndWait`; interactive cancel paths ma
 
 - 2026-12-11T07:46:10Z · created · t@t
 - 2026-12-11T08:07:11Z · status inbox→ready
+- 2026-12-11T08:07:12Z · status ready→active, branch
