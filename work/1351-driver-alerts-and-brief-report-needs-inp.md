@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T11:26:42Z"
+updated_at: "2026-12-11T11:29:50Z"
 last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
@@ -79,3 +79,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:24:21Z · message_delivered: 1 message(s)
 - 2026-12-11T11:26:41Z · message_queued at 2026-12-11T11:26:41.957Z
 - 2026-12-11T11:26:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-11T11:29:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
