@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 2
 id: "0477"
 title: Build Neon Functions double-opt-in updates service
 type: feature
@@ -15,7 +16,6 @@ created_by: ""
 branch: feat/build-neon-functions-double-opt-in-updat
 created_at: "2026-09-21T12:07:13Z"
 updated_at: "2026-12-11T15:59:58Z"
-handoff_signal_retry_count: 1
 dev_error_count: 1
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
@@ -60,3 +60,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T15:08:09Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 1/3 crashes in 30m · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase m…
 - 2026-12-11T15:08:16Z · needs_input
 - 2026-12-11T15:59:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The service is implemented, but **handoff is blocked**: the required RepoOS check exited with status 1 after remote validation. Its output exceeded the display limit, so the failing step remains unidentified. Production provisioning and li… · stderr: (empty)
+
