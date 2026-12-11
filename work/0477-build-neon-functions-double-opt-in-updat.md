@@ -14,7 +14,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/build-neon-functions-double-opt-in-updat
 created_at: "2026-09-21T12:07:13Z"
-updated_at: "2026-12-11T17:13:33Z"
+updated_at: "2026-12-11T17:39:47Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -72,3 +72,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T17:13:33Z · note: review pass 1: needs some work
 - 2026-12-11T17:13:33Z · message_delivered: 1 message(s)
 - 2026-12-11T17:13:33Z · status review→active
+- 2026-12-11T17:39:47Z · body
