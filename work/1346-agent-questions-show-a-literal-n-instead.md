@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/agent-questions-show-a-literal-n-instead
 created_at: "2026-12-11T07:28:47Z"
-updated_at: "2026-12-11T07:55:42Z"
+updated_at: "2026-12-11T07:55:59Z"
 last_close_out_gate_ms: 76998
 last_close_out_gate_at: "2026-12-11T07:55:42.987Z"
 review_passes: 1
@@ -78,4 +78,4 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 - 2026-12-11T07:49:01Z · message_queued at 2026-12-11T07:49:01.918Z
 - 2026-12-11T07:51:34Z · note: review pass 1: good to go
 - 2026-12-11T07:55:42Z · close-out gate completed in 77s
-
+- 2026-12-11T07:55:59Z · status done→done, release:success
