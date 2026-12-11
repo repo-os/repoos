@@ -14,7 +14,7 @@ branch: feat/codex-usage-limit-is-reported-as-a-gener
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T13:38:50Z"
+updated_at: "2026-12-11T13:39:31Z"
 review_passes: 3
 review_rounds: 2
 ---
@@ -35,6 +35,10 @@ A usage limit is named as such, the CLI + model is paused until the reset time, 
 ## Notes for AI
 
 Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-usage-limit.ts` and `src/core/agent-failure.ts`. codex-cli 0.160.0.
+
+## Visual evidence
+Driver note (2026-12-11), not a visual check: this branch changes no file under src/ui-app/src (only two tests there), so there is no new or restyled screen. The task drawer detail and the Agents page pause notice are existing components showing a different text string, which the new tests in provider-usage-limit.test.ts and engineer-crash-recovery.test.ts cover. A handoff capture cannot produce this state without a real provider quota error.
+
 
 ## Activity
 
@@ -114,3 +118,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T13:29:53Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-11T13:31:32Z · note: review pass 3: needs some work
 - 2026-12-11T13:38:50Z · needs_input
+- 2026-12-11T13:39:31Z · body: Visual evidence (added)
