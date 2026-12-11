@@ -3,16 +3,13 @@ id: "1344"
 title: A server restart silently drops a release email that is waiting for GitHub to publish
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "empty sections: Notes for AI"
 priority: p2
 area: server
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T02:52:33Z"
-updated_at: "2026-12-11T02:52:38Z"
+updated_at: "2026-12-11T02:52:39Z"
 ---
 ## Problem
 v0.5.101 was released at 2026-12-10T22:44:30Z and the server was restarted about a minute later. The release email never arrived: the wait for GitHub to publish assets runs only in memory (startCutReleaseEmail / waitForPublishedRelease in src/server/release-email.ts), so the restart dropped it. The record in .repoos/release-emails.json stayed `pending`, and `repoos restart` reported no in-flight work. It was sent by hand with POST /api/release/email/send.
@@ -44,3 +41,4 @@ Start at src/server/release-email.ts (deliverCutReleaseEmail, getReleaseEmailRec
 - 2026-12-11T02:52:36Z · body: Problem (added 1, removed 1)
 - 2026-12-11T02:52:37Z · body: Acceptance criteria (added 4, removed 1)
 - 2026-12-11T02:52:38Z · body: Notes for AI (added 1, removed 1)
+- 2026-12-11T02:52:39Z · needs_input
