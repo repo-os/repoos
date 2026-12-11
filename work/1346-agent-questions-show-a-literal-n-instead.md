@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/agent-questions-show-a-literal-n-instead
 created_at: "2026-12-11T07:28:47Z"
-updated_at: "2026-12-11T07:31:30Z"
+updated_at: "2026-12-11T07:45:24Z"
 ---
 ## Problem
 
@@ -35,23 +35,23 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 ```json
 [
 {
-  "label": "Questions with separate items and preserved line breaks",
-  "target": "default",
-  "route": "/work?task=9999",
-  "highlight": ".questions-for-you-list",
-  "state": "drawer:questions"
+"label": "Questions with separate items and preserved line breaks",
+"target": "default",
+"route": "/work?task=9999",
+"highlight": ".questions-for-you-list",
+"state": "drawer:questions"
 },
 {
-  "label": "Questions in the PM tab",
-  "target": "default",
-  "route": "/work?task=9999",
-  "highlight": ".pm-open-questions-list",
-  "steps": [
-    {
-      "click": ".questions-for-you-answer"
-    }
-  ],
-  "state": "drawer:questions"
+"label": "Questions in the PM tab",
+"target": "default",
+"route": "/work?task=9999",
+"highlight": ".pm-open-questions-list",
+"steps": [
+  {
+    "click": ".questions-for-you-answer"
+  }
+],
+"state": "drawer:questions"
 }
 ]
 ```
@@ -67,3 +67,4 @@ Look at `parseQuestions` in `src/commands/tasks.ts`, the question lists in `Task
 - 2026-12-11T07:28:54Z · status inbox→ready
 - 2026-12-11T07:28:55Z · status ready→active, branch
 - 2026-12-11T07:31:30Z · body
+- 2026-12-11T07:45:24Z · body
