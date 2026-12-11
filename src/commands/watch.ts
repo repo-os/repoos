@@ -133,7 +133,13 @@ export async function driverItems(api: RepoOsApi, taskId?: string): Promise<Boar
     if (taskId && task.id !== taskId) continue;
     const result = await api.requestOk("GET", `/api/tasks/${encodeURIComponent(task.id)}/landable`);
     if (result.landable === true)
-      add("landable", task.id, "review ready to land", result.lockSha as string | undefined);
+      add(
+        "landable",
+        task.id,
+        "review ready to land",
+        // Same commit can become landable again after leaving review; updatedAt tells those apart.
+        `${(result.lockSha as string | undefined) ?? ""}@${task.at ?? ""}`,
+      );
   }
   if (brief.runningAgents.length === 0 && brief.queuedCloseOuts.length === 0) {
     const ready = brief.tasksByStatus.find((g) => g.status === "ready")?.tasks ?? [];
