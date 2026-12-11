@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1351"
 title: "Driver alerts and brief report \"needs input\" for tasks that are already done"
 type: bug
@@ -13,7 +11,9 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T11:15:36Z"
+updated_at: "2026-12-11T11:16:39Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-11T11:15:36.909Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -72,4 +72,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T11:05:10Z · orphaned run process stopped · pid 49658 · /opt/homebrew/bin/bun run smoke · cpu 0s · age 29s
 - 2026-12-11T11:15:33Z · message_queued at 2026-12-11T11:15:33.055Z
 - 2026-12-11T11:15:36Z · message_delivered: 1 message(s)
-
+- 2026-12-11T11:16:39Z · message_queued at 2026-12-11T11:16:39.160Z
