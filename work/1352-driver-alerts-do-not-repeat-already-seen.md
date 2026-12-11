@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-11T18:45:17Z"
+review_passes: 7
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
@@ -10,8 +12,6 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T18:45:17Z"
-review_passes: 6
 last_check_failure: "repoos check at 2026-12-11T14:48:59.223Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 review_rounds: 2
 routing_switches: 1
@@ -131,3 +131,4 @@ Alert detail is carried for needs-input details, blocking questions, crash reaso
 - 2026-12-11T18:43:53Z · body: Scope note (added)
 - 2026-12-11T18:43:53Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-11T18:45:17Z · note: review pass 7: good to go
+
