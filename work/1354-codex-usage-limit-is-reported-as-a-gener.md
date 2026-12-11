@@ -42,3 +42,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 - 2026-12-11T10:12:20Z · body
 - 2026-12-11T10:15:00Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-11T10:15:01Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: no assistant message · stderr: (empty)
+- 2026-12-11T10:15:01Z · message_delivered: 1 message(s)
