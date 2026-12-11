@@ -55,10 +55,81 @@ export function isUsageLimitProbeConfirmation(session: {
   );
 }
 
+/** Quota text on a stream-json line — same fields as `scrapeProviderFailure` (#0709, #1354 r3). */
+function usageLimitErrorText(obj: Record<string, unknown>): string {
+  const isErrorEvent = obj.type === "error" || obj.is_error === true || obj.subtype === "error";
+  return (
+    (typeof obj.error === "string" && obj.error) ||
+    (obj.error &&
+    typeof obj.error === "object" &&
+    typeof (obj.error as { message?: unknown }).message === "string"
+      ? (obj.error as { message: string }).message
+      : "") ||
+    (isErrorEvent && typeof obj.message === "string" ? obj.message : "") ||
+    (isErrorEvent && typeof obj.result === "string" ? obj.result : "")
+  );
+}
+
+function usageLimitFromJsonLine(line: string): ProviderUsageLimit | null {
+  const trimmed = line.trim();
+  if (!trimmed.startsWith("{")) return null;
+  try {
+    const obj = JSON.parse(trimmed) as Record<string, unknown>;
+    const err = usageLimitErrorText(obj);
+    if (err) return detectProviderUsageLimit(err);
+  } catch {
+    /* not JSON */
+  }
+  return null;
+}
+
+function usageLimitFromTextLine(line: string): ProviderUsageLimit | null {
+  const trimmed = line.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("{")) {
+    return usageLimitFromJsonLine(trimmed);
+  }
+  const hit = detectProviderUsageLimit(trimmed);
+  if (hit) return hit;
+  const deprefixed = trimmed.replace(/^error:\s*/i, "");
+  if (deprefixed !== trimmed) return detectProviderUsageLimit(deprefixed);
+  return null;
+}
+
+/**
+ * Scan combined stderr, stdout and transcript snippets for a quota message.
+ * Codex often prints the real limit on an earlier stderr line while the last
+ * line is only "Reading additional input from stdin..." (#1354).
+ */
+export function findProviderUsageLimitInAgentOutput(
+  ...parts: Array<string | null | undefined>
+): ProviderUsageLimit | null {
+  for (const part of parts) {
+    if (!part?.trim()) continue;
+    for (const line of part.split(/\r?\n/)) {
+      const hit = usageLimitFromTextLine(line);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+/** Prefer the line that matched, not a long multi-line prefix (#1354 review). */
+function quotaReasonText(text: string): string {
+  const lines = text.split(/\r?\n/);
+  if (lines.length <= 1) return text;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed && LIMIT_PATTERNS.some((pattern) => pattern.test(trimmed))) return trimmed;
+  }
+  return text;
+}
+
 /** Classify explicit quota and HTTP 429 output across supported CLIs. */
 export function detectProviderUsageLimit(output: string): ProviderUsageLimit | null {
   const text = output.replace(/\u0000/g, " ").trim();
   if (!text || !LIMIT_PATTERNS.some((pattern) => pattern.test(text))) return null;
+  const reasonText = quotaReasonText(text);
   const retry = text.match(
     /(?:retry[- ]after|reset(?:s|s at| time)?|resets? at)\s*[:=]?\s*(\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d)?(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?|\d{1,10})/i,
   );
@@ -74,5 +145,5 @@ export function detectProviderUsageLimit(output: string): ProviderUsageLimit | n
     const at = resetsIn !== null ? now + resetsIn : parseTryAgainAt(text, now);
     if (at !== null) retryAt = new Date(at).toISOString();
   }
-  return { reason: text.slice(0, 500), ...(retryAt ? { retryAt } : {}) };
+  return { reason: reasonText.slice(0, 500), ...(retryAt ? { retryAt } : {}) };
 }

@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 745785
-last_close_out_gate_at: "2026-12-11T13:53:26.256Z"
 id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: 2023a9731e48cdb4c816db7fa73fc55afd428d2e
 assigned_to: ai
 created_by: t@t
 branch: feat/codex-usage-limit-is-reported-as-a-gener
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T09:58:06Z"
 updated_at: "2026-12-11T13:53:26Z"
+last_close_out_gate_ms: 745785
+last_close_out_gate_at: "2026-12-11T13:53:26.256Z"
 review_passes: 4
 review_rounds: 2
 ---
