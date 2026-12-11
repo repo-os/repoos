@@ -75,3 +75,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T14:48:58Z · message_delivered: 1 message(s)
 - 2026-12-11T14:59:01Z · body
 - 2026-12-11T15:00:31Z · status active→review
+- 2026-12-11T15:00:31Z · message_queued at 2026-12-11T15:00:31.514Z
