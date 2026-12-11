@@ -2,7 +2,7 @@
 id: "1348"
 title: "repoos watch --needs-driver: wake a driving agent only when the board needs action"
 type: feature
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -10,9 +10,10 @@ created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
 updated_at: "2026-12-11T09:09:29Z"
-review_passes: 2
-review_rounds: 1
+review_rounds: 2
 routing_switches: 1
+routing_escalations: 1
+review_passes: 2
 ---
 ## Problem
 
@@ -60,3 +61,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:55:43Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T09:09:27Z · note: review pass 2: needs some work
 - 2026-12-11T09:09:28Z · message_queued at 2026-12-11T09:09:28.805Z
+- 2026-12-11T09:09:29Z · status review→active
