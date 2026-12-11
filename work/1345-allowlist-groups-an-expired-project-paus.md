@@ -2,14 +2,14 @@
 id: "1345"
 title: "Allowlist groups: an expired project pause masks an active group pause"
 type: bug
-status: inbox
+status: ready
 priority: p1
 area: core
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T03:38:16Z"
-updated_at: "2026-12-11T03:38:16Z"
+updated_at: "2026-12-11T04:45:17Z"
 ---
 ## Problem
 
@@ -33,3 +33,4 @@ Look at the merge in `src/core/allowlist-groups.ts`.
 ## Activity
 
 - 2026-12-11T03:38:16Z · created · t@t
+- 2026-12-11T04:45:17Z · status inbox→ready
