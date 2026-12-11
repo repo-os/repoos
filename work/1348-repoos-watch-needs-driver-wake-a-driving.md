@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:27:55Z"
+updated_at: "2026-12-11T08:27:57Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -47,3 +47,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:26:31Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-11T08:27:55Z · note: review pass 1: needs some work
 - 2026-12-11T08:27:55Z · status review→active
+- 2026-12-11T08:27:57Z · CTO nudge: held — an undelivered message is already queued
