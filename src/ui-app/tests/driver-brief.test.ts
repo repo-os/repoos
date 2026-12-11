@@ -33,6 +33,7 @@ function baseInput(overrides: Partial<DriverBriefInput> = {}): DriverBriefInput 
     automationPaused: false,
     approvalEnabled: true,
     mergedSinceTag: [],
+    eligibleReadyTaskIds: [],
     tasks: [],
     runningAgents: [],
     closeOutJobs: [],

@@ -491,6 +491,7 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     automationPaused: config.automation?.paused === true,
     approvalEnabled: config.approval?.enabled === true && config.automation?.paused !== true,
     mergedSinceTag,
+    eligibleReadyTaskIds,
     tasks,
     runningAgents,
     closeOutJobs,
@@ -531,5 +532,5 @@ export async function assembleDriverBrief(deps: DriverBriefDeps): Promise<Driver
     );
     return crash ? [{ taskId: task.id, ...crash }] : [];
   });
-  return { ...brief, eligibleReadyTaskIds, crashedEngineers };
+  return { ...brief, crashedEngineers };
 }
