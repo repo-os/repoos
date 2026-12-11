@@ -76,6 +76,7 @@ describe("updates service", () => {
       "x@example..org",
       "x @example.org",
       "x\n@example.org",
+      `x@${"a".repeat(64)}.org`,
     ])
       expect(normalizeEmail(invalid)).toBeUndefined();
   });
@@ -148,6 +149,48 @@ describe("updates service", () => {
       (await db.query<{ status: string }>("SELECT status FROM updates_subscribers")).rows[0].status,
     ).toBe("pending");
     expect((await confirm()).headers.get("location")).toContain("updates=confirmed");
+  });
+  it("retries suppression before acknowledging a webhook and avoids suppression loops", async () => {
+    await subscribe();
+    await confirm();
+    fetcher.mockImplementationOnce(async () => new Response("error", { status: 503 }));
+    expect(
+      (
+        await app.fetch(
+          event("contact.updated", { email: "person@example.org", unsubscribed: true }),
+        )
+      ).status,
+    ).toBe(500);
+    expect((await db.query("SELECT * FROM updates_webhook_receipts")).rows).toHaveLength(0);
+    expect(
+      (
+        await app.fetch(
+          event("contact.updated", { email: "person@example.org", unsubscribed: true }),
+        )
+      ).status,
+    ).toBe(200);
+    const calls = fetcher.mock.calls.length;
+    expect(
+      (
+        await app.fetch(
+          event("contact.updated", { email: "person@example.org", unsubscribed: true }, "second"),
+        )
+      ).status,
+    ).toBe(200);
+    expect(fetcher.mock.calls).toHaveLength(calls);
+    expect(
+      (await db.query<{ status: string }>("SELECT status FROM updates_subscribers")).rows[0].status,
+    ).toBe("unsubscribed");
+  });
+  it("rejects oversized bodies even without a content-length header", async () => {
+    const response = await app.fetch(
+      new Request("https://updates.example.org/updates/subscribe", {
+        method: "POST",
+        body: "x".repeat(2049),
+      }),
+    );
+    expect(response.status).toBe(413);
+    expect(fetcher).not.toHaveBeenCalled();
   });
   it("permits only the configured CORS origin and throttles repeat requests", async () => {
     const preflight = await app.fetch(
