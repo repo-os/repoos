@@ -3,9 +3,6 @@ id: "0477"
 title: Build Neon Functions double-opt-in updates service
 type: feature
 status: active
-needs_input: true
-needs_input_reason: provider-failure
-needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 11:58 PM.)"
 human_step_decision: human
 human_step_decision_key: ff3c7440
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +14,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/build-neon-functions-double-opt-in-updat
 created_at: "2026-09-21T12:07:13Z"
-updated_at: "2026-12-11T15:08:09Z"
+updated_at: "2026-12-11T15:08:16Z"
 handoff_signal_retry_count: 1
 dev_error_count: 1
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T15:08:09.024Z\",\"kind\":\"usage-limit\"}]"
@@ -62,3 +59,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T14:46:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0477 remains incomplete and active. I removed the preliminary implementation because its consent and provider-failure handling was not ready for review; the worktree is clean. The investigation confirmed that the landing page already… · stderr: Reading additional input from stdin... 2026-12-11T14:43:58.947603Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" } 2026-12-11T14:45:56.629537Z ERROR codex_core::tools::router: error=exec…
 - 2026-12-11T15:08:08Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 11:58 PM.)
 - 2026-12-11T15:08:09Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 1/3 crashes in 30m · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase m…
+- 2026-12-11T15:08:16Z · needs_input
