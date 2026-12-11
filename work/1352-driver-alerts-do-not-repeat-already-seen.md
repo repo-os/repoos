@@ -11,7 +11,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T19:04:02Z"
+updated_at: "2026-12-11T19:04:20Z"
 last_close_out_gate_ms: 1112032
 last_close_out_gate_at: "2026-12-11T19:04:02.741Z"
 review_passes: 7
@@ -135,4 +135,4 @@ Alert detail is carried for needs-input details, blocking questions, crash reaso
 - 2026-12-11T18:43:53Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-11T18:45:17Z · note: review pass 7: good to go
 - 2026-12-11T19:04:02Z · close-out gate completed in 1112s
-
+- 2026-12-11T19:04:20Z · status done→done, release:success
