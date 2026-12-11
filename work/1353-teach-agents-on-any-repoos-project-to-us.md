@@ -2,7 +2,7 @@
 id: "1353"
 title: Teach agents on any RepoOS project to use driver alerts (init template and docs)
 type: chore
-status: active
+status: review
 priority: p2
 area: [core, docs]
 depends_on: ["1352"]
@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/teach-agents-on-any-repoos-project-to-us
 created_at: "2026-12-11T09:58:03Z"
-updated_at: "2026-12-11T19:15:34Z"
+updated_at: "2026-12-11T19:18:38Z"
 ---
 ## Problem
 
@@ -36,3 +36,4 @@ Keep it brief. Verify every flag against `repoos watch --help`.
 - 2026-12-11T09:58:12Z · depends_on
 - 2026-12-11T19:15:33Z · status inbox→ready
 - 2026-12-11T19:15:34Z · status ready→active, branch
+- 2026-12-11T19:18:38Z · status active→review
