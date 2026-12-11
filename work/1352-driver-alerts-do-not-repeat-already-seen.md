@@ -3,9 +3,6 @@ id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — CTO escalations and repeated handoff failures still omit the detail drivers need.
 priority: p2
 area: core
 depends_on: ["1351"]
@@ -132,3 +129,4 @@ Alert detail is carried for needs-input details, blocking questions, crash reaso
 - 2026-12-11T18:40:23Z · needs_input
 - 2026-12-11T18:40:23Z · needs_input
 - 2026-12-11T18:43:53Z · body: Scope note (added)
+- 2026-12-11T18:43:53Z · needs_input (review-rounds-exhausted) cleared for review again by human
