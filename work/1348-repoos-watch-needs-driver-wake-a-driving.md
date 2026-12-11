@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T09:09:29Z"
+updated_at: "2026-12-11T09:09:30Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -62,3 +62,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T09:09:27Z · note: review pass 2: needs some work
 - 2026-12-11T09:09:28Z · message_queued at 2026-12-11T09:09:28.805Z
 - 2026-12-11T09:09:29Z · status review→active
+- 2026-12-11T09:09:30Z · message_queued at 2026-12-11T09:09:30.569Z
