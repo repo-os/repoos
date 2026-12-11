@@ -16,6 +16,8 @@ import type { RepoOSConfig } from "../../core/types.js";
 import { loadConfig, parseReleaseEmailConfig } from "../../core/config.js";
 import {
   deliverCutReleaseEmail,
+  resumePendingReleaseEmails,
+  activeReleaseEmailCount,
   createReleaseUnsubscribeUrl,
   escapeHtml,
   getReleaseEmailRecord,
@@ -857,6 +859,65 @@ describe("resendReleaseEmail", () => {
 });
 
 describe("restart and failure recovery", () => {
+  it("resumes a pending publish wait after restart and skips accepted recipients", async () => {
+    writeHistory([entry()]);
+    const config = makeConfig({ when: "published" }, { repository: "repo-os/repoos" });
+    writeFileSync(
+      join(root, ".repoos", "release-emails.json"),
+      JSON.stringify({
+        "0.6.0": {
+          version: "0.6.0",
+          tag: "v0.6.0",
+          status: "pending",
+          when: "published",
+          sentTo: [RECIPIENTS[0]],
+          at: new Date().toISOString(),
+        },
+      }),
+    );
+    let wake!: () => void;
+    const fake = fakeFetch({
+      github: (call) => (call === 1 ? new Response("", { status: 404 }) : publishedResponse()),
+    });
+    const recovery = resumePendingReleaseEmails(config, {
+      fetchImpl: fake.fetchImpl,
+      sleep: () =>
+        new Promise<void>((resolve) => {
+          wake = resolve;
+        }),
+    });
+    await vi.waitFor(() => expect(wake).toBeDefined());
+    expect(activeReleaseEmailCount()).toBe(1);
+    expect(fake.resendTo).toEqual([]);
+    wake();
+    await recovery;
+    expect(fake.resendTo).toEqual([RECIPIENTS[1]]);
+    expect(readReleaseEmailLog(config)["0.6.0"].status).toBe("sent");
+    expect(activeReleaseEmailCount()).toBe(0);
+  });
+
+  it("surfaces pending deliveries that cannot be recovered", async () => {
+    const store = memoryAttentionStore();
+    wireAttentionNotifications(store, () => undefined);
+    const config = makeConfig();
+    writeFileSync(
+      join(root, ".repoos", "release-emails.json"),
+      JSON.stringify({
+        "0.6.0": {
+          version: "0.6.0",
+          tag: "v0.6.0",
+          status: "pending",
+          when: "published",
+          sentTo: [],
+          at: new Date().toISOString(),
+        },
+      }),
+    );
+    await resumePendingReleaseEmails(config);
+    expect(readReleaseEmailLog(config)["0.6.0"].status).toBe("failed");
+    expect(store.list()[0]?.detail).toMatch(/notes are missing/i);
+  });
+
   it("reads a pending record left by a restart as failed, and Resend recovers it", async () => {
     writeHistory([entry()]);
     writeFileSync(

@@ -1,3 +1,4 @@
+import { activeReleaseEmailCount } from "../release-email.js";
 import { join } from "node:path";
 import type { RouteContext, RouteHandler } from "./types.js";
 import { readWorktreeReviewLock } from "../worktree-handoff-guard.js";
@@ -182,6 +183,7 @@ export const health: RouteHandler = (ctx, req, res) => {
     activeFreeformRuns: ctx.freeformRuns.activeCount(),
     activeDevTargets: ctx.devTargets?.activeCount() ?? 0,
     activePreviews: ctx.previews.runningPreviews().length,
+    activeReleaseEmails: activeReleaseEmailCount(),
     copyInspectorAvailable: copyInspectorApiEnabled(ctx.config.root),
     canaryCounter: readCanaryCounter(ctx.config.root, ctx.config.cacheDir),
     canaryPath: canaryRelPath(ctx.config.cacheDir),

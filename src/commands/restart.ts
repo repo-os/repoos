@@ -105,6 +105,8 @@ export async function cmdRestart(argv: string[]): Promise<void> {
       if (cancelled.previews > 0) killed.push(`${cancelled.previews} preview(s)`);
       if (cancelled.engineers > 0) resumed.push(`${cancelled.engineers} engineer agent(s)`);
       if (cancelled.freeformRuns > 0) resumed.push(`${cancelled.freeformRuns} PM run(s)`);
+      if ((cancelled.releaseEmails ?? 0) > 0)
+        resumed.push(`${cancelled.releaseEmails} release email(s)`);
       if (cancelled.devTargets > 0) resumed.push(`${cancelled.devTargets} dev target(s)`);
       if (killed.length > 0) {
         console.log(
@@ -116,7 +118,7 @@ export async function cmdRestart(argv: string[]): Promise<void> {
       if (resumed.length > 0) {
         console.log(
           c.yellow(
-            `  ⚠ ${resumed.join(", ")} will be interrupted briefly (durable; the new server re-adopts them).`,
+            `  ⚠ ${resumed.join(", ")} will be interrupted briefly (the new server resumes them).`,
           ),
         );
       }

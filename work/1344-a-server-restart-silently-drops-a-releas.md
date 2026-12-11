@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1060908
-last_close_out_gate_at: "2026-12-11T04:41:57.342Z"
 id: "1344"
 title: A server restart silently drops a release email that is waiting for GitHub to publish
 type: bug
-status: review
+status: done
 priority: p2
 area: server
+merged_commit: cc062d284c8d94097d83fd3bef2ed6b1febe82e5
 assigned_to: ai
 created_by: t@t
 branch: feat/a-server-restart-silently-drops-a-releas
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-11T02:52:33Z"
 updated_at: "2026-12-11T04:41:57Z"
+last_close_out_gate_ms: 1060908
+last_close_out_gate_at: "2026-12-11T04:41:57.342Z"
 review_passes: 1
 ---
 ## Problem
