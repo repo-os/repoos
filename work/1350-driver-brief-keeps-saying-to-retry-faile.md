@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:43:24Z"
+updated_at: "2026-12-11T08:43:25Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -47,3 +47,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:42:38Z · note: handoff requested (cli)
 - 2026-12-11T08:43:11Z · message_delivered: 3 message(s)
 - 2026-12-11T08:43:24Z · status active→review
+- 2026-12-11T08:43:25Z · message_queued at 2026-12-11T08:43:25.644Z
