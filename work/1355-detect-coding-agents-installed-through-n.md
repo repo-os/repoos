@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
-updated_at: "2026-12-11T16:43:29Z"
+updated_at: "2026-12-11T16:43:50Z"
 last_close_out_gate_ms: 148550
 last_close_out_gate_at: "2026-12-11T16:43:29.171Z"
 review_passes: 2
@@ -84,4 +84,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T16:38:24Z · message_queued at 2026-12-11T16:38:24.885Z
 - 2026-12-11T16:40:39Z · note: review pass 2: good to go
 - 2026-12-11T16:43:29Z · close-out gate completed in 149s
-
+- 2026-12-11T16:43:50Z · status done→done, release:success
