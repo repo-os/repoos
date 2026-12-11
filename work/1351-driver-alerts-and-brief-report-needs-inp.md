@@ -122,3 +122,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T12:31:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T12:47:25Z · status active→review
 - 2026-12-11T12:47:25Z · message_queued at 2026-12-11T12:47:25.227Z
+- 2026-12-11T12:47:25Z · note: shots: skipped — Docs site skipped: no docs shot declared
