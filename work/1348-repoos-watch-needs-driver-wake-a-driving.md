@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:42:11Z"
+updated_at: "2026-12-11T08:43:26Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -50,3 +50,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:27:57Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T08:31:40Z · message_delivered: 1 message(s)
 - 2026-12-11T08:42:11Z · body
+- 2026-12-11T08:43:26Z · CTO nudge: held — handoff gate is running
