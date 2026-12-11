@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repoos-watch-needs-driver-wake-a-driving
 created_at: "2026-12-11T08:10:08Z"
-updated_at: "2026-12-11T08:47:07Z"
+updated_at: "2026-12-11T08:47:08Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -54,3 +54,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:44:01Z · message_queued at 2026-12-11T08:44:01.926Z
 - 2026-12-11T08:46:00Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-11T08:47:07Z · watchdog: restarting engineer because a queued message waited 3m with no live process
+- 2026-12-11T08:47:08Z · message_delivered: 1 message(s)
