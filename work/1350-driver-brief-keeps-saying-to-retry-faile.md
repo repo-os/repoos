@@ -11,7 +11,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T12:38:04Z"
+updated_at: "2026-12-11T12:38:05Z"
 review_rounds: 1
 review_passes: 2
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -117,3 +117,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:16:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T12:38:04Z · status active→review
 - 2026-12-11T12:38:04Z · message_queued at 2026-12-11T12:38:04.881Z
+- 2026-12-11T12:38:05Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
