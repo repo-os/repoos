@@ -2,14 +2,14 @@
 id: "1349"
 title: "repoos done reports \"Timed out\" while the close-out is still running and later succeeds"
 type: bug
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/repoos-done-reports-timed-out-while-the-
 created_at: "2026-12-11T08:10:10Z"
-updated_at: "2026-12-11T08:39:38Z"
+updated_at: "2026-12-11T08:40:19Z"
 handoff_signal_retry_count: 2
 deferred_handoff_resume_count: 1
 ---
@@ -48,3 +48,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:34:33Z · message_queued at 2026-12-11T08:34:33.733Z
 - 2026-12-11T08:39:38Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-11T08:39:38Z · note: handoff requested (cli)
+- 2026-12-11T08:40:19Z · status active→review
