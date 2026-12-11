@@ -3,9 +3,6 @@ id: "1358"
 title: "Driver alerts: carry CTO-escalation and repeated-handoff-failure detail"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p3
 area: core
 depends_on: ["1352"]
@@ -35,3 +32,4 @@ Follow-up from #1352 review. Keep it small: set the detail where the needs-input
 - 2026-12-11T18:43:51Z · needs_input
 - 2026-12-11T18:43:57Z · body: Problem (added)
 - 2026-12-11T18:43:59Z · body: Notes for AI (added)
+- 2026-12-11T18:43:59Z · needs_input
