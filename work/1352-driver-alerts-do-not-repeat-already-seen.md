@@ -2,7 +2,7 @@
 id: "1352"
 title: "Driver alerts: do not repeat already-seen items across runs, and say why"
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — repeated same-reason failures can still be suppressed, and driver notes describe alerts the watch no longer emits."
@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-alerts-do-not-repeat-already-seen
 created_at: "2026-12-11T09:57:58Z"
-updated_at: "2026-12-11T15:46:33Z"
+updated_at: "2026-12-11T17:36:01Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: e83b0bd516ff120102cb728f309de3f265d345b2
 review_passes: 3
@@ -90,3 +90,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T15:46:03Z · message_queued at 2026-12-11T15:46:03.632Z
 - 2026-12-11T15:46:03Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-11T15:46:03Z · message_delivered: 2 message(s)
+- 2026-12-11T17:36:01Z · status active→review
