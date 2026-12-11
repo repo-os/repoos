@@ -131,3 +131,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T12:50:02Z · orphaned run process stopped · pid 37311 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 9m
 - 2026-12-11T12:51:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T13:12:24Z · status active→review
+- 2026-12-11T13:12:24Z · message_queued at 2026-12-11T13:12:24.586Z
