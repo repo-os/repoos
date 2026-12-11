@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/allowlist-groups-an-expired-project-paus
 created_at: "2026-12-11T03:38:16Z"
-updated_at: "2026-12-11T05:36:12Z"
+updated_at: "2026-12-11T07:28:58Z"
 last_close_out_gate_ms: 1153390
 last_close_out_gate_at: "2026-12-11T05:33:55.116Z"
 review_passes: 1
@@ -46,3 +46,4 @@ Look at the merge in `src/core/allowlist-groups.ts`.
 - 2026-12-11T05:07:03Z · note: review pass 1: good to go
 - 2026-12-11T05:33:55Z · close-out gate completed in 1153s
 - 2026-12-11T05:36:12Z · status done→done, release:success
+- 2026-12-11T07:28:58Z · message_dropped: 1 queued message(s) discarded — task is done
