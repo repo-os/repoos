@@ -2,7 +2,7 @@
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
-status: review
+status: active
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/driver-brief-keeps-saying-to-retry-faile
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T11:55:00Z"
+updated_at: "2026-12-11T11:55:01Z"
 review_rounds: 1
 review_passes: 2
 last_check_failure: "repoos check at 2026-12-11T10:41:35.994Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -111,3 +111,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T11:54:59Z · message_delivered: 2 message(s)
 - 2026-12-11T11:54:59Z · engineer stopped by request
 - 2026-12-11T11:55:00Z · note: shots: skipped — visible change, no screenshots — the diff (7 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-11T11:55:01Z · status review→active
