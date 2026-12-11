@@ -65,3 +65,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T16:53:51Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T17:11:33Z · status active→review
 - 2026-12-11T17:11:33Z · message_queued at 2026-12-11T17:11:33.259Z
+- 2026-12-11T17:11:33Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
