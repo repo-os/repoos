@@ -2,14 +2,14 @@
 id: "1350"
 title: Driver brief keeps saying to retry failed close-outs on tasks that are already done
 type: bug
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T08:37:37Z"
+updated_at: "2026-12-11T08:42:38Z"
 handoff_signal_retry_count: 2
 deferred_handoff_resume_count: 1
 ---
@@ -44,3 +44,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T08:37:36Z · message_queued at 2026-12-11T08:37:36.946Z
 - 2026-12-11T08:37:37Z · ↻ resuming engineer to read queued message
 - 2026-12-11T08:37:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: no assistant message · stderr: Reading additional input from stdin...
+- 2026-12-11T08:42:38Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
