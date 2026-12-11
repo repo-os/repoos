@@ -1,0 +1,40 @@
+---
+id: "1352"
+title: "Driver alerts: do not repeat already-seen items across runs, and say why"
+type: feature
+status: inbox
+priority: p2
+area: core
+depends_on: ["1351"]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T09:57:58Z"
+updated_at: "2026-12-11T09:57:58Z"
+---
+## Problem
+
+Two gaps found using `repoos watch --needs-driver` (#1348) for real on 2026-12-11:
+
+1. Every start reprints everything already waiting. With `--once`, a driver that restarts the command after handling an alert is woken again immediately by the same unresolved items, so it loops. The first driver had to write its own wrapper that remembers what it had seen.
+2. The line says too little: a crashed engineer shows as `{"type":"handoff-failed","cause":"#1350 needs input"}`. The driver has to open the task to learn it was a CLI crash.
+
+## Desired UX
+
+A driver can run `repoos watch --needs-driver --once` in a loop and is woken only by something new, with a line that says what is wrong.
+
+## Acceptance criteria
+
+- Items already reported are remembered across runs (under `.repoos/`) and not printed again unless they resolve and recur. A flag (for example `--all`) prints everything currently waiting.
+- A second failure of the same task after a retry counts as new.
+- Needs-input items include the reason and a short detail (crash, question asked, handoff failed), and `type` matches what happened.
+- Tests cover restart without repeats, recurrence, and the detail text.
+- `user-docs/cli.md` and `docs/board-events-contract.md` are updated.
+
+## Notes for AI
+
+Start at `src/commands/watch.ts`. The task has `needs_input_reason` and `needs_input_detail`.
+
+## Activity
+
+- 2026-12-11T09:57:58Z · created · t@t
