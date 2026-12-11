@@ -1,0 +1,35 @@
+---
+id: "1349"
+title: "repoos done reports \"Timed out\" while the close-out is still running and later succeeds"
+type: bug
+status: inbox
+priority: p2
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-11T08:10:10Z"
+updated_at: "2026-12-11T08:10:10Z"
+---
+## Problem
+
+`repoos done <id>` prints `✗ Timed out: close-out for #<id>` and fails after 15 minutes while the server-side close-out keeps going and lands the task (seen on #1344 and #1345 on 2026-12-11). Drivers read this as a failed merge.
+
+## Desired UX
+
+The command never reports failure for a close-out that is still running.
+
+## Acceptance criteria
+
+- While the server reports the close-out job as running and progressing, `repoos done` keeps waiting.
+- If the command does stop waiting, it says the close-out is still running on the server and how to check it, and is clearly distinct from a failed close-out.
+- A real failure still exits non-zero with its reason.
+- A test covers a close-out that outlasts the old limit.
+
+## Notes for AI
+
+The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/control-api.ts`.
+
+## Activity
+
+- 2026-12-11T08:10:10Z · created · t@t
