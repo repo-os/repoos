@@ -100,3 +100,4 @@ See the `input.closeOutJobs` loop in `src/core/driver-brief.ts`.
 - 2026-12-11T11:36:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T11:52:14Z · status active→review
 - 2026-12-11T11:52:15Z · message_queued at 2026-12-11T11:52:15.013Z
+- 2026-12-11T11:52:15Z · note: shots: skipped — visible change, no screenshots — the diff (6 changed paths) matches no capture target; configure a target or record a manual visual check
