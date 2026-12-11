@@ -15,7 +15,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/build-neon-functions-double-opt-in-updat
 created_at: "2026-09-21T12:07:13Z"
-updated_at: "2026-12-11T17:53:57Z"
+updated_at: "2026-12-11T18:02:09Z"
 last_close_out_gate_ms: 682719
 last_close_out_gate_at: "2026-12-11T17:53:50.534Z"
 review_passes: 2
@@ -82,3 +82,4 @@ Run before the landing-page signup task. A human must provision the Neon project
 - 2026-12-11T17:42:09Z · note: review pass 2: good to go
 - 2026-12-11T17:53:50Z · close-out gate completed in 683s
 - 2026-12-11T17:53:57Z · status done→done, release:success
+- 2026-12-11T18:02:09Z · message_dropped: 1 queued message(s) discarded — task is done
