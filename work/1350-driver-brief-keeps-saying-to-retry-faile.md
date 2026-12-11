@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-brief-keeps-saying-to-retry-faile
 created_at: "2026-12-11T08:10:12Z"
-updated_at: "2026-12-11T09:54:22Z"
+updated_at: "2026-12-11T09:54:23Z"
 review_passes: 1
 handoff_signal_retry_count: 2
 ---
