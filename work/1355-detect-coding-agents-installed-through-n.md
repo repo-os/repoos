@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/detect-coding-agents-installed-through-n
 created_at: "2026-12-11T10:40:38Z"
-updated_at: "2026-12-11T15:33:07Z"
+updated_at: "2026-12-11T15:33:10Z"
 dev_error_count: 1
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
@@ -44,3 +44,4 @@ Detection lives in `src/core/detect.ts`; agent spawning must resolve the same pa
 - 2026-12-11T15:08:23Z · needs_input
 - 2026-12-11T15:30:37Z · body
 - 2026-12-11T15:33:07Z · message_queued at 2026-12-11T15:33:07.240Z
+- 2026-12-11T15:33:10Z · message_delivered: 1 message(s)
