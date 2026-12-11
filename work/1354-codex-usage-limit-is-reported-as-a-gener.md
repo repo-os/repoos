@@ -2,14 +2,14 @@
 id: "1354"
 title: "Codex usage limit is reported as a generic crash (\"Reading additional input from stdin\")"
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: core
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-11T09:58:06Z"
-updated_at: "2026-12-11T09:58:06Z"
+updated_at: "2026-12-11T09:58:17Z"
 ---
 ## Problem
 
@@ -32,3 +32,4 @@ Logs: `.repoos/agent-logs/1351.out.log` and `.err.log`. See `src/core/provider-u
 ## Activity
 
 - 2026-12-11T09:58:06Z · created · t@t
+- 2026-12-11T09:58:17Z · status inbox→ready
