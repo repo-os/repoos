@@ -56,3 +56,4 @@ The limit is the `pollUntil` call with `timeoutMs: 900_000` in `src/commands/con
 - 2026-12-11T08:42:56Z · message_delivered: 3 message(s)
 - 2026-12-11T08:43:12Z · handoff_deferred: 2 queued message(s) must be read before review
 - 2026-12-11T08:43:12Z · message_queued at 2026-12-11T08:43:12.196Z
+- 2026-12-11T08:43:12Z · ↻ resuming engineer to read queued message
