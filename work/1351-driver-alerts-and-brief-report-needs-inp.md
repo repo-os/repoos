@@ -11,7 +11,7 @@ branch: feat/driver-alerts-and-brief-report-needs-inp
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-11T09:56:24Z"
-updated_at: "2026-12-11T10:16:36Z"
+updated_at: "2026-12-11T10:19:45Z"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:56:57.707Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:11.869Z\",\"kind\":\"dev-error\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-11T09:57:18.723Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -52,3 +52,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T09:57:34Z · needs_input
 - 2026-12-11T10:16:36Z · message_queued at 2026-12-11T10:16:36.455Z
 - 2026-12-11T10:16:36Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-11T10:19:45Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
