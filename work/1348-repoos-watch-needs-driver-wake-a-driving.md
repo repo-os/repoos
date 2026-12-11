@@ -41,3 +41,4 @@ Start at `src/commands/watch.ts` and `src/server/board-events.ts`; reuse the log
 - 2026-12-11T08:26:00Z · CTO nudge: held — handoff gate is running
 - 2026-12-11T08:26:31Z · status active→review
 - 2026-12-11T08:26:31Z · message_queued at 2026-12-11T08:26:31.483Z
+- 2026-12-11T08:26:31Z · note: shots: skipped — Docs site skipped: no docs shot declared
