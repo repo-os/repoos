@@ -107,3 +107,4 @@ On 2026-12-11 around 10:04Z the alerts reported "restart the stuck engineer" for
 - 2026-12-11T17:42:58Z · orphaned run process stopped · pid 58528 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos done 0477 · cpu 1s · age 13s
 - 2026-12-11T18:02:09Z · message_queued at 2026-12-11T18:02:09.326Z
 - 2026-12-11T18:02:09Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1352.md
+- 2026-12-11T18:02:09Z · message_delivered: 3 message(s)
