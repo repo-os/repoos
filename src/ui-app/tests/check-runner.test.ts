@@ -700,6 +700,7 @@ describe("runCommand — the subprocess primitive", () => {
     const res = await runCommand({
       command: "(trap '' TERM; sleep 30) & wait",
       timeoutMs: 700,
+      timeoutGraceMs: 200,
       echo: false,
     });
     expect(res.status).toBe("timeout");
@@ -714,6 +715,7 @@ describe("runCommand — the subprocess primitive", () => {
       const res = await runCommand({
         command: `echo group:$$; (trap '' TERM; sleep 30) & wait`,
         timeoutMs: 500,
+        timeoutGraceMs: 200,
         echo: false,
         onChunk(chunk) {
           const match = chunk.match(/group:(\d+)/);

@@ -65,6 +65,8 @@ export interface RunCommandOptions {
   cwd?: string;
   timeoutMs?: number;
   ignoreCheckTimeoutOverride?: boolean;
+  /** Override the timeout cleanup grace, e.g. for subprocess tests. */
+  timeoutGraceMs?: number;
   env?: NodeJS.ProcessEnv;
   /** Echo the child's output as it arrives (default true). */
   echo?: boolean;
@@ -143,7 +145,7 @@ export function runCommand(opts: RunCommandOptions): Promise<CommandResult> {
         killed = true;
         if (child.pid && process.platform !== "win32") {
           termination ??= terminateProcessGroupAndWait(child.pid, {
-            graceMs: TIMEOUT_CLEANUP_GRACE_MS,
+            graceMs: opts.timeoutGraceMs ?? TIMEOUT_CLEANUP_GRACE_MS,
           });
         } else {
           child.kill("SIGKILL");
