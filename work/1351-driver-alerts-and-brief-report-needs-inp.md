@@ -139,3 +139,4 @@ See the "needs input" loop in `src/core/driver-brief.ts` (it only skips archived
 - 2026-12-11T13:17:52Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-11T13:17:52Z · message_queued at 2026-12-11T13:17:52.988Z
 - 2026-12-11T13:17:53Z · ↻ resuming engineer to read queued message
+- 2026-12-11T13:17:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: no assistant message · stderr: Reading additional input from stdin...
