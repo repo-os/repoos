@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T07:25:38Z"
+updated_at: "2026-12-12T07:51:21Z"
 last_close_out_gate_ms: 1660063
 last_close_out_gate_at: "2026-12-12T07:25:04.300Z"
 review_passes: 7
@@ -117,3 +117,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T06:48:14Z · needs_input
 - 2026-12-12T07:25:04Z · close-out gate completed in 1660s
 - 2026-12-12T07:25:38Z · status done→done, release:success
+- 2026-12-12T07:51:21Z · message_dropped: 1 queued message(s) discarded — task is done
