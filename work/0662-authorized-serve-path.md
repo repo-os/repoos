@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -52,3 +53,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T15:49:22Z · status inbox→ready
 - 2026-12-12T15:49:24Z · status ready→active, branch
 - 2026-12-12T15:50:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains **active and incomplete**. I did not change any files or request handoff. Both prerequisite tasks are marked done. The existing Neon provider uses server-side signed reads, but its object namespace does not yet independe… · stderr: Reading additional input from stdin...
+
