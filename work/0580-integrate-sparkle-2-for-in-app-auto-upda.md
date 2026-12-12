@@ -5,7 +5,7 @@ type: feature
 status: inbox
 needs_input: true
 needs_input_reason: underspecified
-needs_input_detail: "missing sections: Problem, Acceptance criteria, Notes for AI"
+needs_input_detail: "missing sections: Acceptance criteria, Notes for AI"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T19:37:33Z"
+updated_at: "2026-12-12T19:37:34Z"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
