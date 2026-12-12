@@ -2,7 +2,7 @@
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
-status: active
+status: review
 priority: p2
 area: [core, server, web]
 depends_on: ["1360"]
@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T13:00:30Z"
+updated_at: "2026-12-12T13:00:32Z"
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Problem
@@ -41,12 +41,12 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 "route": "/settings?tab=general&section=automation",
 "highlight": "[id=\"setting-driver.expected\"]",
 "steps": [
-  {
-    "waitFor": "[id=\"setting-driver.expected\"]"
-  },
-  {
-    "waitMs": 300
-  }
+{
+  "waitFor": "[id=\"setting-driver.expected\"]"
+},
+{
+  "waitMs": 300
+}
 ]
 },
 {
@@ -55,12 +55,12 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 "route": "/control",
 "highlight": ".driver-status",
 "steps": [
-  {
-    "waitFor": ".driver-status"
-  },
-  {
-    "waitMs": 300
-  }
+{
+  "waitFor": ".driver-status"
+},
+{
+  "waitMs": 300
+}
 ],
 "state": "system:driverNoListener"
 }
@@ -166,3 +166,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T12:56:38Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T12:56:48Z · body
 - 2026-12-12T13:00:30Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
+- 2026-12-12T13:00:32Z · status active→review
