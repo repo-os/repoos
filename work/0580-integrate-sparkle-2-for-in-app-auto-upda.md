@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 1a81d4fe0a496f8f86cd8d93692a78757115ecb1
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -171,3 +173,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T22:05:10Z · message_delivered: 2 message(s)
 - 2026-12-12T22:29:37Z · message_queued at 2026-12-12T22:29:37.745Z
 - 2026-12-12T22:29:38Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+
