@@ -2,7 +2,7 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: active
+status: review
 priority: p1
 area: macos
 story: MacOS Native App
@@ -169,3 +169,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:57:31Z · message_queued at 2026-12-12T21:57:31.319Z
 - 2026-12-12T21:57:31Z · ↻ resuming engineer to read queued message
 - 2026-12-12T21:57:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The existing engineering report draft is present. `repoos check --changed main` passed, and `repoos mv 0580 review` requested handoff. RepoOS will run its finalization gate and move the task to review. · stderr: Error: No session, task, or name matched '748e2afb-4d16-476e-8bb0-b2b62529f6f7'. To resume by session or task ID: copilot --resume=<id> To resume by name: copilot --resume=<name> To name a new session: copilot --name=<name> To pick from existing sessions: copilot --resume To start a new session with ID: copilot --sess…
+- 2026-12-12T21:57:31Z · status active→review
