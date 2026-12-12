@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T18:29:47Z"
+updated_at: "2026-12-12T18:29:50Z"
 ---
 ## Goal
 In the v0.5.103 release email the "Highlights" and "Full release notes" sections repeat the same bullets (and the TL;DR repeats the first two as well). Nick asked to drop "Full release notes" from the email and keep Highlights.
