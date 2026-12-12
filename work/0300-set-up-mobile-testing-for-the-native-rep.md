@@ -3,9 +3,8 @@ id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: ready
-needs_input: true
-needs_input_reason: needs-human-step
-needs_input_detail: "Decision model unavailable; keyword result used. Acceptance criteria mention a real device, physical hardware, accounts, credentials, or third-party registration — split that verification into a separate human-only task. (matched: physical hardware — \"(The physical-device release checklist moved to human task #1364.)\")"
+human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
+human_step_override_key: 535f2144
 priority: p2
 area: mobile
 story: RepoOS Hub for Mobile
@@ -13,7 +12,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T19:38:47Z"
+updated_at: "2026-12-12T19:38:49Z"
 ---
 ## Problem
 
@@ -67,3 +66,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T19:37:59Z · status inbox→ready
 - 2026-12-12T19:38:15Z · needs_input
 - 2026-12-12T19:38:47Z · body: Acceptance criteria (added 1, removed 1)
+- 2026-12-12T19:38:49Z · needs_input
