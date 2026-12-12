@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T21:19:29Z"
+updated_at: "2026-12-12T21:19:31Z"
 review_rounds: 1
 review_passes: 1
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (134.9s)"
@@ -92,3 +92,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T21:19:28Z · cli_override
 - 2026-12-12T21:19:28Z · note: review pass 1: needs some work
 - 2026-12-12T21:19:29Z · status review→active
+- 2026-12-12T21:19:31Z · CTO nudge: held — an undelivered message is already queued
