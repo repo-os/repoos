@@ -200,3 +200,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T15:26:36Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
 - 2026-12-12T15:26:37Z · message_queued at 2026-12-12T15:26:37.035Z
 - 2026-12-12T15:26:37Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1361.md
+- 2026-12-12T15:26:37Z · message_delivered: 1 message(s)
