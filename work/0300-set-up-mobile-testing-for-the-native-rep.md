@@ -8,6 +8,9 @@ needs_input_reason: review-failed
 needs_input_detail: "the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM."
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
+debug_tldr: "Codex reviewer hit its ChatGPT usage limit — add credits or switch reviewer agents, then retry the review after 8:34 AM."
+debug_tldr_at: "2026-12-12T20:28:00Z"
+debug_tldr_key: "review-failed|the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM."
 priority: p2
 area: mobile
 story: RepoOS Hub for Mobile
@@ -17,7 +20,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:27:56Z"
+updated_at: "2026-12-12T20:28:00Z"
 review_failed_report_retries: 2
 handoff_signal_retry_count: 2
 ---
