@@ -15,7 +15,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T15:49:24Z"
+updated_at: "2026-12-12T15:50:31Z"
 ---
 Slice 5: Private bucket, live authz check per request, short-lived download URLs, cross-repo/cross-instance isolation. Negative tests must fail if checks removed.
 
@@ -51,3 +51,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-10-22T07:47:32Z · needs_input
 - 2026-12-12T15:49:22Z · status inbox→ready
 - 2026-12-12T15:49:24Z · status ready→active, branch
+- 2026-12-12T15:50:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains **active and incomplete**. I did not change any files or request handoff. Both prerequisite tasks are marked done. The existing Neon provider uses server-side signed reads, but its object namespace does not yet independe… · stderr: Reading additional input from stdin...
