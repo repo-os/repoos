@@ -10,6 +10,9 @@ human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 4919576a
+debug_tldr: "Engineer keeps exiting without a handoff after 3 auto-resumes — review the transcript, then resume it or run repoos start 0662 --fresh."
+debug_tldr_at: "2026-12-12T16:25:56Z"
+debug_tldr_key: "watchdog-stuck|3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 0662 --fresh`."
 priority: p1
 area: server
 story: Cloud attachment storage
@@ -18,7 +21,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T16:25:40Z"
+updated_at: "2026-12-12T16:25:56Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
