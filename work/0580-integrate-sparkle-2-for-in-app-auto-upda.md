@@ -1,10 +1,11 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-12T21:07:26.341Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -15,14 +16,17 @@ cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
 updated_at: "2026-12-12T21:07:26Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T21:07:26.341Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
 routing_switches: 1
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 handoff_signal_retry_count: 2
-dev_error_count: 3
+dev_error_count: 4
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
+engineer_crash_log: "[{\"cli\":\"github copilot\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-12T21:07:26.643Z\",\"kind\":\"dev-error\"}]"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -141,4 +145,5 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:07:18Z · message_delivered: 1 message(s)
 - 2026-12-12T21:07:19Z · status review→active
 - 2026-12-12T21:07:26Z · message_queued at 2026-12-12T21:07:26.195Z
-
+- 2026-12-12T21:07:26Z · agent exited with an error (copilot) · To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)
+- 2026-12-12T21:07:26Z · engineer crash recovery: resuming github copilot + gpt-6-luna (1/3 crashes in 30m) · To start a new session with ID: copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID: copilot --session-id=<valid-uuid>)
