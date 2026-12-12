@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T17:39:09Z"
+updated_at: "2026-12-12T17:40:28Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 6
@@ -99,3 +99,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T17:13:11Z · CTO action: restart-stalled-agent (fresh) · agent exited without emitting the handoff signal
 - 2026-12-12T17:16:16Z · note: adopted orphaned engineer pid 90523
 - 2026-12-12T17:39:09Z · body
+- 2026-12-12T17:40:28Z · status active→review
