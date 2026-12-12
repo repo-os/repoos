@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T07:57:39Z"
+updated_at: "2026-12-12T08:21:43Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded."
 last_handoff_failure_sha: 667e8cf17d95b86d453dd3139e3b0a52d1dbd887
 review_passes: 7
