@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T21:58:35Z"
+updated_at: "2026-12-12T22:01:16Z"
 review_rounds: 2
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
@@ -130,3 +130,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:53:33Z · status review→active
 - 2026-12-12T21:58:35Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at check · repoos check failed: tests (716.5s) · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-12T21:58:35Z · note: handoff requested (cli)
+- 2026-12-12T22:01:16Z · CTO nudge: held — handoff gate is running
