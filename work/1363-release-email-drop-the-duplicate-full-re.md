@@ -110,3 +110,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T23:11:16Z · message_queued at 2026-12-12T23:11:16.362Z
 - 2026-12-12T23:11:16Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T23:14:27Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T23:14:27Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The remote gate has progressed into the full test step, with the reported reviewer-related areas passing so far. No code change appears justified by the isolated reproduction; I’ll use the completed gate result to confirm whether the remot… · stderr: (empty)
