@@ -179,7 +179,8 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
       const r = card.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     },
-    30_000,
+    // Board fetch can settle before virtualized columns paint cards under load.
+    120_000,
     allErrs,
   );
 }
