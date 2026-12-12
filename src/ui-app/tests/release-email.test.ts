@@ -323,8 +323,15 @@ describe("renderReleaseEmail", () => {
           "- A long improvement that explains how the release fixes a recurring problem for everyone using it.",
       }),
     );
-    expect(out.subject.length).toBeLessThanOrEqual(78);
-    expect(out.subject.endsWith("…")).toBe(true);
+    expect(out.subject).toBe("RepoOS v0.6.0 released");
+    const lead = renderReleaseEmail(
+      makeConfig(),
+      entry({
+        notes:
+          "- Server stability: a slow git command no longer shuts down the RepoOS server for everyone.",
+      }),
+    );
+    expect(lead.subject).toBe("RepoOS v0.6.0 released — Server stability");
     expect(
       summarizeReleaseNotes(
         "- A long improvement that explains how the release fixes a recurring problem for everyone using it.",

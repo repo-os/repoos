@@ -438,9 +438,14 @@ export function renderReleaseEmail(
   const project = releaseName(config);
   const summary = context.summary ?? summarizeReleaseNotes(entry.notes);
   const subjectBase = `${project} v${entry.version} released`;
-  const subjectHeadline = summary.headline
-    ? shortenPhrase(summary.headline, Math.max(0, 78 - subjectBase.length - 3))
-    : "";
+  // Use the top headline only when it fits whole; otherwise its lead phrase before a
+  // colon if that fits; otherwise no headline. Never a cut-off subject.
+  const subjectBudget = 78 - subjectBase.length - 3;
+  const subjectHeadline =
+    [summary.headline, summary.headline?.split(":")[0]?.trim()].find(
+      (candidate): candidate is string =>
+        !!candidate && candidate.length > 0 && candidate.length <= subjectBudget,
+    ) ?? "";
   const subject = `${subjectBase}${subjectHeadline ? ` — ${subjectHeadline}` : ""}`;
   const notes = deduplicateNoteLines(entry.notes.trim());
   const knownIssues = entry.knownIssues?.trim() ?? "";
