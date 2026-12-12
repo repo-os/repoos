@@ -6,13 +6,16 @@ status: active
 needs_input: true
 needs_input_reason: watchdog-stuck
 needs_input_detail: "3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1360 --fresh`."
+debug_tldr: "The engineer kept exiting without a handoff after three automatic resumes — review its transcript and resume it manually, or reset the conversation with `repoos start 1360 --fresh`."
+debug_tldr_at: "2026-12-12T04:52:07Z"
+debug_tldr_key: "watchdog-stuck|3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1360 --fresh`."
 priority: p2
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:52:00Z"
+updated_at: "2026-12-12T04:52:07Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
