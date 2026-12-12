@@ -15,7 +15,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T16:19:40Z"
+updated_at: "2026-12-12T16:20:12Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -59,3 +59,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T16:13:55Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
 - 2026-12-12T16:14:32Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0665 remains active and is **not ready for handoff**. The investigation and existing tests show that Neon object keys depend on the checkout’s absolute path, so a clone, move, or task worktree cannot reliably resolve the same cloud a… · stderr: Reading additional input from stdin...
 - 2026-12-12T16:19:40Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 2/3
+- 2026-12-12T16:20:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0665 remains blocked: its acceptance criteria require portable cloud references and eventual orphan cleanup, but the task limits this slice to documentation and tests without changing the provider interface. Existing cloud keys depen… · stderr: Reading additional input from stdin...
