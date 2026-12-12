@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T08:27:52Z"
+updated_at: "2026-12-12T08:27:53Z"
 ---
 ## Problem
 Follow-up to #1360 (driver registration, leases and the brief tip). The remaining part of the original plan: warn when a driver is expected but nobody is listening, and show the registered driver in the UI.
@@ -81,3 +81,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T08:24:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T08:27:51Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T08:27:52Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation for this task is still running on the runner; waiting for it to finish, then verifying the result. · stderr: (empty)
+- 2026-12-12T08:27:53Z · message_delivered: 1 message(s)
