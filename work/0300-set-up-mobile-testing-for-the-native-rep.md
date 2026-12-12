@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-12T20:27:47Z"
-review_failed_report_retries: 2
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -16,6 +14,8 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
+updated_at: "2026-12-12T20:27:56Z"
+review_failed_report_retries: 2
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -90,4 +90,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:27:31Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T20:27:38Z · note: review pass 1: failed — no usable report
 - 2026-12-12T20:27:47Z · note: review pass 2: failed — no usable report
-
+- 2026-12-12T20:27:56Z · note: review pass 3: failed — no usable report
