@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T10:09:43Z"
+updated_at: "2026-12-12T10:12:48Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T09:53:39.473Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 ---
@@ -105,3 +105,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T10:07:49Z · message_delivered: 1 message(s)
 - 2026-12-12T10:09:43Z · message_queued at 2026-12-12T10:09:43.165Z
 - 2026-12-12T10:09:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:12:48Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
