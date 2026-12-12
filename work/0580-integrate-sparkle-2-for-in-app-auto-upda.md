@@ -15,10 +15,10 @@ story: MacOS Native App
 assigned_to: ai
 created_by: ""
 branch: feat/integrate-sparkle-2-for-in-app-auto-upda
-cli_override: github copilot
+cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:18:30Z"
+updated_at: "2026-12-12T21:18:39Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -160,3 +160,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:18:15Z · note: review pass 3: needs some work
 - 2026-12-12T21:18:18Z · message_delivered: 1 message(s)
 - 2026-12-12T21:18:24Z · agent exited with an error (copilot) · To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)
+- 2026-12-12T21:18:39Z · cli_override
