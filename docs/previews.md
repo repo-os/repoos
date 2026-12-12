@@ -65,6 +65,10 @@ build_command = "xcodebuild -project macos/RepoOSHub.xcodeproj -scheme RepoOSHub
 launch_command = "open -W {outputDir}/DerivedData/Build/Products/Debug/RepoOSHub.app"
 stop = "osascript -e 'tell application \\\"RepoOSHub\\\" to quit'"
 
+# Replace YOUR-SIMULATOR-UDID with a simulator owned by this project alone. On a
+# shared host do NOT run an iOS preview: a preview outlives any one command, so it
+# cannot hold the shared `ios-sim` lock. Capture evidence in one locked
+# `ios-sim run` session instead (see the iOS shot target below).
 [[preview.targets]]
 name = "iOS Simulator"
 kind = "native"
@@ -72,9 +76,9 @@ platform = "ios"
 areas = ["ios"]
 device = "iPhone 17"
 launch_mode = "handoff"
-build_command = "xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath {outputDir}/DerivedData build"
-launch_command = "xcrun simctl bootstatus 'iPhone 17' -b && xcrun simctl install booted {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch booted com.example.app"
-stop = "xcrun simctl terminate booted com.example.app"
+build_command = "xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination 'platform=iOS Simulator,id=YOUR-SIMULATOR-UDID' -derivedDataPath {outputDir}/DerivedData build"
+launch_command = "xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app"
+stop = "xcrun simctl terminate YOUR-SIMULATOR-UDID com.example.app"
 
 [[preview.targets]]
 name = "Android Emulator"
@@ -295,14 +299,18 @@ hard-coded to Apple/Android tooling.
   A `.app` window can also be captured with `screencapture -l <windowid> "$REPOOS_SHOT_DIR/x.png"`
   (`requires = "screencapture"`), though the offscreen render is the deterministic
   choice in CI.
-- **iOS simulator.** Boot a simulator, then:
+- **iOS simulator.** Use the agreed device UDID and coordinate exclusive use as
+  described in the [shared iOS host guide](../user-docs/shared-ios-host.md).
+  Do the whole session (boot, launch, capture) inside ONE `ios-sim run` command so
+  the lock is held throughout and never requested twice. The `sleep 5` lets the first
+  screen render before the capture; raise it for slow screens. Then:
   ```toml
   [[shot.targets]]
   name = "iOS app"
   areas = ["ios"]
   paths = ["ios/**"]
-  command = "xcrun simctl io booted screenshot \"$REPOOS_SHOT_DIR/home.png\""
-  requires = "xcrun"
+  command = "ios-sim run sh -c 'xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination \"platform=iOS Simulator,id=YOUR-SIMULATOR-UDID\" -derivedDataPath \"$REPOOS_SHOT_DIR/DerivedData\" build && xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID \"$REPOOS_SHOT_DIR/DerivedData/Build/Products/Debug-iphonesimulator/App.app\" && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && sleep 5 && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
+  requires = "ios-sim"
   ```
 - **Android emulator.** Boot an AVD, then:
   ```toml
