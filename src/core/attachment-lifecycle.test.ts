@@ -8,6 +8,8 @@ import { createResilientAttachmentProvider } from "./attachment-resilience.js";
 import { localStorageProvider } from "./storage/local.js";
 import { registerStorageProvider, unregisterStorageProvider } from "./storage/index.js";
 import { deleteTaskFile } from "../server/write.js";
+import { resolveTaskAttachmentReference, taskAttachmentApiPath } from "./attachment-reference.js";
+import type { StorageProvider } from "./storage/types.js";
 
 const providerId = "lifecycle-test-cloud";
 
@@ -29,6 +31,58 @@ describe("attachment lifecycle limitations (#0665)", () => {
       writeFileSync(task.absPath, record);
       expect(store.get(task.id, "image.png")?.toString()).toBe("first");
     } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("leaves cloud task objects orphaned after deletion and resolves them after same-id restore", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-"));
+    const objects = new Map<string, Buffer>();
+    const cloud: StorageProvider = {
+      id: providerId,
+      put(namespace, name, data) {
+        objects.set(`${namespace}/${name}`, Buffer.from(data));
+        return {};
+      },
+      get(namespace, name) {
+        return objects.get(`${namespace}/${name}`) ?? null;
+      },
+      list(namespace) {
+        return [...objects.keys()]
+          .filter((key) => key.startsWith(`${namespace}/`))
+          .map((key) => key.slice(namespace.length + 1));
+      },
+      remove(namespace, name) {
+        return objects.delete(`${namespace}/${name}`);
+      },
+      removeNamespace(namespace) {
+        for (const key of objects.keys()) {
+          if (key.startsWith(`${namespace}/`)) objects.delete(key);
+        }
+      },
+    };
+    registerStorageProvider(providerId, () => cloud);
+    try {
+      const repo = createRepoOS(root);
+      repo.config.storage = { provider: providerId };
+      const task = repo.createTask({ title: "cloud deleted task" });
+      const objectName = "att_lifecycle.png";
+      const bytes = Buffer.from("cloud bytes");
+      cloud.put(task.id, objectName, bytes);
+      const original = readFileSync(task.absPath, "utf8");
+      const ref = taskAttachmentApiPath(task.id, objectName);
+      writeFileSync(task.absPath, `${original}\n![evidence](${ref})\n`);
+      const withReference = readFileSync(task.absPath);
+
+      await deleteTaskFile(repo.config, task.absPath);
+      expect(objects.get(`${task.id}/${objectName}`)?.toString()).toBe("cloud bytes");
+
+      writeFileSync(task.absPath, withReference);
+      expect(
+        resolveTaskAttachmentReference(repo.config, task.id, objectName)?.data.toString(),
+      ).toBe("cloud bytes");
+    } finally {
+      unregisterStorageProvider(providerId);
       rmSync(root, { recursive: true, force: true });
     }
   });
@@ -72,6 +126,25 @@ describe("attachment lifecycle limitations (#0665)", () => {
       unregisterStorageProvider(providerId);
       rmSync(root, { recursive: true, force: true });
       rmSync(cloudRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("removes local-only input attachments immediately with no recoverable mirror", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-"));
+    try {
+      const repo = createRepoOS(root);
+      const input = createInput(repo.config, "local input");
+      saveInputAttachment(
+        repo.config,
+        input.id,
+        "image.png",
+        Buffer.from("local bytes").toString("base64"),
+      );
+      const local = localStorageProvider(join(root, repo.config.inputsDir ?? "inputs"));
+      removeInputAttachments(repo.config, input.id);
+      expect(local.get(input.id, "image.png")).toBeNull();
+    } finally {
+      rmSync(root, { recursive: true, force: true });
     }
   });
 });
