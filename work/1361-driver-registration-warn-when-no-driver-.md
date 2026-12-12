@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T12:18:23Z"
+updated_at: "2026-12-12T12:18:25Z"
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Problem
@@ -136,3 +136,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T12:15:15Z · handoff failed · check failed after 2 automatic retries · ui verification failed (3 issue(s)): [missing-target] Driver expected board settings (target "default"): highlight #setting-driver.expected matched nothing on /settings?tab=general&section=automation (http://127.0.0.1:36579/settings?tab=general&section=automation); [missing-target] Dashboard driver row with no-driver warning (target "default"): highlight .driver-status matched nothing on / (http://127.0.0.1:36579/work?shotState=system:driverNoListener); [route] Dashboard driver row with no-driver warning: declared route / but the browser landed on /work?shotState=system:driverNoListener (login or redirect?) (captured http://127.0.0.1:36579/work?shotState=system:driverNoListener) (http://127.0.0.1:36579/work?shotState=system:driverNoListener)
 - 2026-12-12T12:15:16Z · message_queued at 2026-12-12T12:15:16.122Z
 - 2026-12-12T12:18:23Z · watchdog: restarting engineer because a queued message waited 3m with no live process
+- 2026-12-12T12:18:25Z · message_delivered: 1 message(s)
