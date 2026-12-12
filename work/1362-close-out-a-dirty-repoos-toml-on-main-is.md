@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T10:36:47.602Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1362"
 title: "Close-out: a dirty repoos.toml on main is a warning at enqueue, not a refusal"
 type: bug
@@ -70,3 +72,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T10:09:43Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T10:36:44Z · message_queued at 2026-12-12T10:36:44.444Z
 - 2026-12-12T10:36:47Z · message_delivered: 1 message(s)
+
