@@ -46,7 +46,8 @@ export type AttentionKind =
   | "engineerRecoveryFailed"
   | "releaseEmailFailed"
   | "serverCrash"
-  | "processSignalFailure";
+  | "processSignalFailure"
+  | "noDriverListening";
 
 export interface AttentionItem {
   /** Stable per event — dedupe key for clients and dismiss markers. */
@@ -79,7 +80,8 @@ export type RecordedAttentionKind =
   | "releaseNotesFailed"
   | "releaseAutoPublishFailed"
   | "serverCrash"
-  | "processSignalFailure";
+  | "processSignalFailure"
+  | "noDriverListening";
 
 /**
  * The runtime allowlist for replaying recorded events after a restart, derived
@@ -99,6 +101,7 @@ const RECORDED_ATTENTION_KIND_MAP: Record<RecordedAttentionKind, true> = {
   releaseAutoPublishFailed: true,
   serverCrash: true,
   processSignalFailure: true,
+  noDriverListening: true,
 };
 
 export const RECORDED_ATTENTION_KINDS: ReadonlySet<RecordedAttentionKind> = new Set(
@@ -199,6 +202,7 @@ const SEVERITY: Record<AttentionKind, AttentionSeverity> = {
   releaseEmailFailed: "warning",
   serverCrash: "error",
   processSignalFailure: "warning",
+  noDriverListening: "warning",
 };
 
 /** Attention kinds that imply the CTO (or a driver) should be acting (#0728). */
@@ -450,7 +454,9 @@ export function buildAttentionFeed(input: AttentionFeedInput): AttentionFeed {
               ev.kind === "releaseNotesFailed" ||
               ev.kind === "releaseAutoPublishFailed"
             ? "/releases?drawer=cut"
-            : null,
+            : ev.kind === "noDriverListening"
+              ? "/work"
+              : null,
       at: ev.at,
     });
   }

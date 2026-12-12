@@ -2,10 +2,11 @@
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
-status: review
+status: done
 priority: p2
 area: [core, server, web]
 depends_on: ["1360"]
+merged_commit: 47bdec49ab0b7fa3b1054e41ea1c6abea375a27e
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-warn-when-no-driver-

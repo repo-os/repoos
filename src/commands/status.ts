@@ -32,6 +32,7 @@ import { currentBranch, isGitRepo, runGit } from "../core/git.js";
 import { countWorktrees, formatGcEntryDetails, sweepStaleWorktrees } from "../core/worktree-gc.js";
 import { isOrphanServeCommand, isPortListening } from "../server/serve-reaper.js";
 import { STATUSES, type RepoOSConfig, type Status } from "../core/types.js";
+import { driverRegistrationView } from "../server/driver-no-listener.js";
 import { c } from "../cli/colors.js";
 import { kv } from "../cli/layout.js";
 
@@ -132,10 +133,20 @@ export interface StatusActiveTask {
   needsInput: boolean;
 }
 
+export interface StatusDriver {
+  expected: boolean;
+  registered: boolean;
+  name: string | null;
+  listeningSince: string | null;
+  lastSeen: string | null;
+  noDriverListeningWarning: boolean;
+}
+
 export interface StatusSnapshot {
   generatedAt: string;
   root: string;
   server: StatusServer;
+  driver: StatusDriver;
   /** The CLI's OWN build (this process's install) — the reference for the stale-server check (#0701). */
   cli: {
     version: string | null;
@@ -330,6 +341,7 @@ interface HealthProbe {
   buildHash: string | null;
   buildAt: string | null;
   serverStartedAt: string | null;
+  driver?: StatusDriver | null;
 }
 
 async function probeHealth(port: number, root: string, timeoutMs: number): Promise<HealthProbe> {
@@ -354,8 +366,22 @@ async function probeHealth(port: number, root: string, timeoutMs: number): Promi
       serverBuildHash?: unknown;
       serverBuildAt?: unknown;
       serverStartedAt?: unknown;
+      driver?: unknown;
     };
     if (body.ok !== true || typeof body.root !== "string") return miss;
+    const rawDriver = body.driver;
+    let driver: StatusDriver | null = null;
+    if (rawDriver && typeof rawDriver === "object") {
+      const d = rawDriver as Record<string, unknown>;
+      driver = {
+        expected: d.expected === true,
+        registered: d.registered === true,
+        name: typeof d.name === "string" ? d.name : null,
+        listeningSince: typeof d.listeningSince === "string" ? d.listeningSince : null,
+        lastSeen: typeof d.lastSeen === "string" ? d.lastSeen : null,
+        noDriverListeningWarning: d.noDriverListeningWarning === true,
+      };
+    }
     return {
       state: body.root === root ? "ok" : "foreign",
       root: body.root,
@@ -371,6 +397,7 @@ async function probeHealth(port: number, root: string, timeoutMs: number): Promi
       buildHash: typeof body.serverBuildHash === "string" ? body.serverBuildHash : null,
       buildAt: typeof body.serverBuildAt === "string" ? body.serverBuildAt : null,
       serverStartedAt: typeof body.serverStartedAt === "string" ? body.serverStartedAt : null,
+      driver,
     };
   } catch {
     return miss;
@@ -662,10 +689,22 @@ export async function collectStatus(
     }
   }
 
+  const localDriver = driverRegistrationView(config);
+  const driverFromHealth = health.state === "ok" ? (health.driver ?? null) : null;
+  const driver: StatusDriver = driverFromHealth ?? {
+    expected: localDriver.expected,
+    registered: localDriver.registered,
+    name: localDriver.name,
+    listeningSince: localDriver.listeningSince,
+    lastSeen: localDriver.lastSeen,
+    noDriverListeningWarning: false,
+  };
+
   return {
     generatedAt: now.toISOString(),
     root,
     server,
+    driver,
     cli,
     build,
     board: {
@@ -813,6 +852,14 @@ export function renderStatus(s: StatusSnapshot, now: Date = new Date()): void {
     for (const line of s.build.message.split("\n")) {
       console.log(c.bold(c.yellow("  ⚠ " + line.trim())));
     }
+  }
+
+  const driverLine = s.driver.registered
+    ? `${s.driver.name || "unnamed"} · last seen ${s.driver.lastSeen ?? "?"}`
+    : "no driver";
+  row("driver", driverLine);
+  if (s.driver.noDriverListeningWarning) {
+    sub(c.yellow("⚠ no driver is listening — driver-needed work is waiting"));
   }
 
   // A running server older than the installed CLI is the tuk-private failure
