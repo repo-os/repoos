@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T04:45:41Z"
+updated_at: "2026-12-12T04:49:01Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -95,3 +95,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T04:39:39Z · note: handoff requested (cli)
 - 2026-12-12T04:40:56Z · body
 - 2026-12-12T04:45:41Z · status active→review
+- 2026-12-12T04:49:01Z · note: review pass 6: needs some work
