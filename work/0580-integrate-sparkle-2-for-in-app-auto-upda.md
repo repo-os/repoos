@@ -161,3 +161,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:24:18Z · note: handoff requested (cli)
 - 2026-12-12T21:26:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T21:54:18Z · message_queued at 2026-12-12T21:54:18.572Z
+- 2026-12-12T21:54:18Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
