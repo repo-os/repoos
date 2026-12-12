@@ -3,6 +3,9 @@ id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)"
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -14,14 +17,15 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T21:03:25Z"
+updated_at: "2026-12-12T21:03:38Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
 last_handoff_failure_sha: d16cc91607ae0ea068a2170d0ea628317ad3f80e
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
-dev_error_count: 1
+dev_error_count: 2
+engineer_crash_log: "[{\"cli\":\"github copilot\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-12T21:03:38.940Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
@@ -119,3 +123,5 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:03:23Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (716.5s)
 - 2026-12-12T21:03:25Z · needs_input
 - 2026-12-12T21:03:25Z · message_delivered: 2 message(s)
+- 2026-12-12T21:03:38Z · agent exited with an error (copilot) · To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)
+- 2026-12-12T21:03:38Z · engineer crash recovery: resuming github copilot + gpt-6-luna (1/3 crashes in 30m) · To start a new session with ID: copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID: copilot --session-id=<valid-uuid>)
