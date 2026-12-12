@@ -119,3 +119,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T10:22:30Z · note: handoff requested (ui-review)
 - 2026-12-12T10:24:24Z · body
 - 2026-12-12T10:25:35Z · message_queued at 2026-12-12T10:25:35.063Z
+- 2026-12-12T10:25:35Z · handoff failed · ui-review handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)
