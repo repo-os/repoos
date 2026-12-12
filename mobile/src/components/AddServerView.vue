@@ -23,7 +23,7 @@ const emit = defineEmits<{
 <template>
   <div class="form-view" data-testid="hub-add-server-form">
     <header class="subhead" :class="{ 'is-ios': platform === 'ios' }">
-      <button type="button" class="back-btn" @click="emit('back')">
+      <button type="button" class="back-btn" data-testid="hub-add-server-back" @click="emit('back')">
         <ChevronLeft :size="22" />
         <span>Servers</span>
       </button>
@@ -34,6 +34,7 @@ const emit = defineEmits<{
       <label class="field">
         <span class="field-label">Display name</span>
         <input
+          data-testid="hub-server-name"
           :value="name"
           type="text"
           placeholder="dev"
@@ -45,6 +46,7 @@ const emit = defineEmits<{
       <label class="field">
         <span class="field-label">Server URL (HTTPS)</span>
         <input
+          data-testid="hub-server-url"
           :value="url"
           type="url"
           placeholder="https://dev.repoos.org"

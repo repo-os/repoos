@@ -5,6 +5,12 @@ import static org.junit.Assert.*;
 import android.content.Context;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.espresso.web.sugar.Web.onWebView;
+import androidx.test.espresso.web.assertion.WebViewAssertions.webMatches;
+import androidx.test.espresso.web.matcher.DomMatchers.getTitle;
+import androidx.test.core.app.ActivityScenario;
+import org.repoos.mobile.MainActivity;
+import org.hamcrest.Matchers.containsString;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -17,10 +23,13 @@ import org.junit.runner.RunWith;
 public class ExampleInstrumentedTest {
 
     @Test
-    public void useAppContext() throws Exception {
-        // Context of the app under test.
+    public void nativeShellLoadsInTheAndroidWebView() throws Exception {
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-        assertEquals("com.getcapacitor.app", appContext.getPackageName());
+        assertEquals("org.repoos.mobile.dev", appContext.getPackageName());
+        ActivityScenario.launch(MainActivity.class);
+        onWebView()
+            .withNoTimeout()
+            .check(webMatches(getTitle(), containsString("RepoOS Hub")));
     }
 }

@@ -55,6 +55,39 @@ exercise the picker and responsive layouts with Playwright; each script's
 header describes the required local Vite server and command. These browser
 checks do not validate a native WebView or device biometrics.
 
+### Native test tiers
+
+Native tests are a separate tier; Playwright device emulation is not a
+substitute for running the Capacitor container:
+
+| Tier | Runs | Command / trigger |
+| --- | --- | --- |
+| Fast local | Picker logic, Vue components | `bun run test:mobile` |
+| Browser | HTTPS fixture sign-in and responsive shell | `bun run test:mobile:browser` |
+| Android PR | Espresso WebView smoke test and Appium picker/back/URL/biometric checks on an emulator | GitHub Actions `Android Hub` |
+| iOS nightly / release candidate | Appium shell checks on an iOS simulator | Scheduled `Android Hub` workflow or release tag |
+
+For local Appium runs, build and sync the native project, start an emulator or
+simulator, install the matching Appium driver, then set `HUB_PLATFORM` and
+`HUB_APP_PATH` and run `bun run test:native` from `mobile/`. Android uses the
+debug APK and the `uiautomator2` driver; iOS uses the simulator `.app` and
+`xcuitest` driver. `HUB_DEVICE_NAME` and (on iOS) `HUB_PLATFORM_VERSION` can
+select a specific simulator. Failed Appium cases save screenshots under
+`mobile/test-results/native/`; the workflow also uploads Espresso reports.
+
+The initial native suite proves shell startup, picker access, Settings/back
+navigation, rejection of `http:`, `file:`, and `javascript:` addresses, and
+device-lock behavior for failed and successful biometric attempts.
+The HTTPS fixture currently targets browser E2E only: its test certificate is
+not installed as a trusted native-emulator CA. Consequently native auth
+retention, two-origin cookie isolation, hostile-origin bridge denial and
+unreachable-server reporting are not yet exercised by Appium. Biometric
+success/failure also needs simulator enrollment controls and is not claimed by
+these checks. No custom Swift WebView bridge exists in this app; the Android
+Espresso smoke test checks the actual packaged WebView, while the
+`@capacitor/inappbrowser` isolated-container boundary remains an explicit
+native-security test gap rather than a browser-test claim.
+
 ### App icons
 
 Regenerate the Android launcher icons, iOS AppIcon, and shared mobile dev icon

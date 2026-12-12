@@ -12,6 +12,8 @@ on:
       - ".github/workflows/android-hub.yml"
     tags:
       - "v*.*.*"
+  schedule:
+    - cron: "23 5 * * 2"
 
 permissions:
   contents: read
@@ -67,3 +69,60 @@ jobs:
       - name: Build and test Android debug variant
         working-directory: mobile/android
         run: ./gradlew --no-configuration-cache assembleDebug testDebugUnitTest
+
+      - name: Start Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: |
+            cd mobile/android
+            ./gradlew --no-configuration-cache connectedDebugAndroidTest
+            cd ../..
+            cd mobile
+            bunx appium driver install uiautomator2
+            HUB_PLATFORM=android HUB_APP_PATH=android/app/build/outputs/apk/debug/app-debug.apk bun run test:native
+
+      - name: Upload native failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-android-native-results
+          path: |
+            mobile/test-results/native/
+            mobile/android/app/build/reports/androidTests/
+            mobile/android/app/build/outputs/androidTest-results/
+          if-no-files-found: ignore
+
+  ios-native-nightly:
+    name: iOS simulator native E2E
+    if: github.event_name == 'schedule' || startsWith(github.ref, 'refs/tags/')
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Build iOS simulator app
+        working-directory: mobile
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          bun run sync
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath ../build build
+      - name: Run Appium on iOS simulator
+        working-directory: mobile
+        run: |
+          bunx appium driver install xcuitest
+          app=$(find ios/build/Build/Products -maxdepth 1 -name "*.app" -print -quit)
+          HUB_PLATFORM=ios HUB_DEVICE_NAME="iPhone 16" HUB_APP_PATH="$app" bun run test:native
+      - name: Upload iOS native failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-ios-native-results
+          path: mobile/test-results/native/
+          if-no-files-found: ignore
