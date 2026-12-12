@@ -4,8 +4,8 @@ title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no du
 type: bug
 status: review
 needs_input: true
-needs_input_reason: review-human-attention
-needs_input_detail: Review pass 7 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — An overlong single-token title can be lost and reported as no user-facing changes.
 priority: p2
 area: core
 assigned_to: ai
