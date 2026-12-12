@@ -108,6 +108,7 @@ import {
   commitDirtyFiles,
   mainDirtyFilesForCloseOut,
   blockingMainDirtyPaths,
+  dirtyRepoosTomlUnparseable,
   uncommittedWorkFiles,
   workFileFilter,
   ensureWorktree,
@@ -3220,12 +3221,15 @@ export const taskAction: RouteHandler = async (ctx, req, res, params) => {
       }
       throw err;
     }
-    // Live tasks' own markdown on main is routine server churn (#1020): the
-    // publish step checkpoint-commits it when the merge leaves it untouched.
-    // It must not block enqueue, and it is not something "Commit & continue"
-    // needs to ask about. Source files, repoos.toml, reports and other
-    // bookkeeping dirs still block.
-    const dirty = blockingMainDirtyPaths(rawDirty, config);
+    // Live tasks' own markdown on main and a parseable dirty repoos.toml are
+    // routine server churn (#1020, #1362): the publish step checkpoint-commits
+    // them when the merge leaves them untouched. They must not block enqueue,
+    // and they are not something "Commit & continue" needs to ask about.
+    // Source files, an unparseable repoos.toml, reports and other bookkeeping
+    // dirs still block.
+    const repoosTomlUnparseable =
+      rawDirty.includes("repoos.toml") && dirtyRepoosTomlUnparseable(config.root);
+    const dirty = blockingMainDirtyPaths(rawDirty, config, { repoosTomlUnparseable });
     const doneBody = (await readBody(req)) as { commitDirty?: unknown; landAnywayReason?: unknown };
     const landAnywayReason =
       typeof doneBody.landAnywayReason === "string" ? doneBody.landAnywayReason.trim() : "";

@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 567337
-last_close_out_gate_at: "2026-12-12T12:07:06.684Z"
 id: "1362"
 title: "Close-out: a dirty repoos.toml on main is a warning at enqueue, not a refusal"
 type: bug
-status: review
+status: done
 priority: p2
 area: [core, server]
+merged_commit: 5366d1002089297cae2be7c8e0ecd0dc191117ac
 assigned_to: ai
 created_by: t@t
 branch: feat/close-out-a-dirty-repoos-toml-on-main-is
@@ -14,6 +13,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
 updated_at: "2026-12-12T12:07:06Z"
+last_close_out_gate_ms: 567337
+last_close_out_gate_at: "2026-12-12T12:07:06.684Z"
 review_passes: 2
 last_check_failure: "repoos check at 2026-12-12T10:36:47.602Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 1

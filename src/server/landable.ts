@@ -88,6 +88,7 @@ export async function gatherLandable(
     mainDirty: {
       files: preflight.mainDirtyFiles,
       checkFailed: preflight.mainDirtyCheckFailed,
+      repoosTomlUnparseable: preflight.repoosTomlUnparseable,
     },
   });
 }

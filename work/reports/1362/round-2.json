@@ -1,0 +1,12 @@
+{
+  "taskId": "1362",
+  "round": 2,
+  "at": "2026-12-12T11:54:24.772Z",
+  "agent": "cursor",
+  "model": "composer-2.5",
+  "branch": "feat/close-out-a-dirty-repoos-toml-on-main-is",
+  "baseSha": "2bf7fe9b16e15364eb0066f8ca70e70fe2191a70",
+  "sourceSha": "1292df030a3238bb0f9f77b9fdcdc9dde7c8bc5f",
+  "wordCount": 162,
+  "markdown": "## TL;DR\n\nDirty parseable `repoos.toml` on `main` is a landable warning and no longer blocks Move to done; publish still checkpoint-commits it. Review round 2 fixed TOML classification (multi-line strings) and publish-time recheck when already-dirty `repoos.toml` turns unparseable mid-close-out.\n\n## Work and rationale\n\nEnqueue, approval preflight, and `main-clean` now share `blockingMainDirtyPaths` with `dirtyRepoosTomlUnparseable`, driven by `flatTomlHasUnparsedStructuralLines` (same walk as `parseFlatToml`, including `'''`/`\"\"\"` continuations). Publish records activity when it checkpoint-commits `repoos.toml`.\n\n`settlePublishDirty` re-validates parseability on every dirty read, not only for newly appearing paths; publish checkpoint refuses unparseable `repoos.toml` immediately before `commitFiles`.\n\n## Approaches tried\n\nCentralized structural TOML scan in `config.ts` instead of `looseLines` heuristics. Publish guards at both settle and checkpoint commit.\n\n## Challenges and blockers\n\nServer handoff `repoos check` hit remote-validation queue timeouts (environmental). Local changed-path vitest (200 tests in branch-related files) and an in-progress scoped `repoos check` validate the tree.\n\n## Key learnings\n\nLandable/enqueue rules must mirror publish checkpoint semantics; forgiving parsers need structure-aware “unparsed” detection, not line regexes.\n\n## Generated change summary\n\nBase tree: `2bf7fe9b16e15364eb0066f8ca70e70fe2191a70`\nSource tree: `70b473c96aa579410fddac6bfa9b9346890bfec0`\n\n- M src/core/config.ts: +37 / −0\n- M src/core/repoos-toml-runtime-diff.ts: +3 / −3\n- M src/server/integration-orchestrator.ts: +14 / −0\n- M src/ui-app/tests/done-guard-orchestrator.test.ts: +55 / −0\n- M src/ui-app/tests/toml-string-forms.test.ts: +14 / −1"
+}

@@ -170,7 +170,7 @@ detail, nextStep? }], summary: { pass, warn, fail } }`.
 | `worktree-clean` | the task worktree has uncommitted files | commit them on the branch or discard them |
 | `merge-conflicts` | `git merge-tree` reports a conflict outside the task's own `work/<id>-*.md` (own-file-only is a warning: close-out takes main's copy) | merge main into the branch (`repoos sync <id>`), keep both sides, re-review |
 | `task-scope` | the diff changes `repoos.toml`, or another task's `work/`, `inputs/` or `stories/` file. This task's own `work/<id>-*.md` and its own `work/engineering-reports/<id>/` are bookkeeping, not drift | restore that path from main, re-review |
-| `main-clean` | the primary checkout has uncommitted files, listed with their owner (`repoos.toml`, `work/`, `reminders/`, `schedules/`, `unknown`). A `repoos.toml` diff that is only automatic quota/pause fields is ignored. A tracked task file is ignored only when its entire delta is a valid watchdog check-wait escalation/recovery: the watchdog fields and exact activity entry, with the rest of the task unchanged. A task markdown file under `work/` that **this branch does not change** is a **warning**, not a failure: publish checkpoint-commits it (#1020). A task file the branch itself changes, any source file, a report under `work/reports/`, or a reminder/schedule/input still fails. | commit or stash the named paths on main (live task files need no action) |
+| `main-clean` | the primary checkout has uncommitted files, listed with their owner (`repoos.toml`, `work/`, `reminders/`, `schedules/`, `unknown`). A `repoos.toml` diff that is only automatic quota/pause fields is ignored. A tracked task file is ignored only when its entire delta is a valid watchdog check-wait escalation/recovery: the watchdog fields and exact activity entry, with the rest of the task unchanged. A task markdown file under `work/` that **this branch does not change** is a **warning**, not a failure: publish checkpoint-commits it (#1020). A dirty, parseable `repoos.toml` this branch does not change is a **warning** too (#1362): publish checkpoint-commits it and records that in the task activity log. A task file the branch itself changes, any source file, a report under `work/reports/`, an unparseable `repoos.toml`, or a reminder/schedule/input still fails. | commit or stash the named paths on main (live task files and routine `repoos.toml` churn need no action) |
 
 A `## Bugs` section that opens with `None found` (or an equivalent) is treated as having no blocking bugs even when unordered bullets follow — those bullets are commentary (what the reviewer checked), not findings (#1097); numbered items and bold-labelled findings after that opener still block (fail closed), and a section with no `None found` opener keeps the original rule that any list-marker line is a finding.
 
@@ -963,9 +963,10 @@ checkpoint-committed. A human settings edit, a human pause, an unknown key, or a
 parse failure still blocks.
 
 The enqueue guard (`POST /api/tasks/:id/done`, `repoos done`, the approval
-policy) and the `main-clean` landing check apply the same split: only
-non-task-markdown paths are blockers. Dirty live task files no longer need
-"Commit & continue" before a close-out can be enqueued.
+policy) and the `main-clean` landing check apply the same split: only paths
+that are not publish checkpoint churn are blockers. Dirty live task markdown
+and a dirty, parseable `repoos.toml` are warnings — they no longer need
+"Commit & continue" before a close-out can be enqueued (#1362).
 
 Before that classification, publish asks `git merge-tree` which of main's dirty
 paths the merge would actually overwrite (#0820). Only those are stashed — a
