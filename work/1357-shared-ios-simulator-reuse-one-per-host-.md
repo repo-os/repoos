@@ -3,9 +3,6 @@ id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — shared-device recipes bypass the exclusive-use lock.
 priority: p2
 area: [core, docs]
 assigned_to: ai
@@ -70,3 +67,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T03:21:50Z · status active→review
 - 2026-12-12T03:23:52Z · message_queued at 2026-12-12T03:23:52.956Z
 - 2026-12-12T03:23:53Z · note: review pass 4: needs some work
+- 2026-12-12T03:23:53Z · needs_input
