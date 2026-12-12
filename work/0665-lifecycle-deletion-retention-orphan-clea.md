@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: provider-failure
 needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)"
@@ -20,7 +20,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T20:20:01Z"
+updated_at: "2026-12-12T20:20:02Z"
 review_rounds: 2
 review_passes: 2
 review_failed_report_retries: 0
@@ -143,4 +143,3 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T20:18:42Z · message_queued at 2026-12-12T20:18:42.960Z
 - 2026-12-12T20:18:43Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0665.md
 - 2026-12-12T20:20:01Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
-- 2026-12-12T20:20:01Z · status active→review
