@@ -2,7 +2,7 @@
 id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — screenshot recipes can capture before the app is ready.
@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T05:09:34Z"
+updated_at: "2026-12-12T05:15:42Z"
 review_passes: 6
 last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -102,3 +102,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T04:49:12Z · handoff failed · task-file handoff failed at verify · ui verification failed: timed out waiting for the task's browser capture
 - 2026-12-12T05:09:29Z · note: ui verification passed: 2 shots captured with clean console
 - 2026-12-12T05:09:34Z · message_queued at 2026-12-12T05:09:34.599Z
+- 2026-12-12T05:15:42Z · status review→active
