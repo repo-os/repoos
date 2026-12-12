@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T19:49:00Z"
+updated_at: "2026-12-12T19:49:01Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 review_rounds: 2
@@ -124,3 +124,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T19:48:59Z · message_queued at 2026-12-12T19:48:59.793Z
 - 2026-12-12T19:49:00Z · ↻ resuming engineer to read queued message
 - 2026-12-12T19:49:00Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The full `repoos check` passed on retry, and I requested handoff for #0662 again. RepoOS reports finalization will run on exit; stopping here. · stderr: (empty)
+- 2026-12-12T19:49:01Z · status active→review
