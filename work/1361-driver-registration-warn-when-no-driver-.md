@@ -2,7 +2,7 @@
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
-status: review
+status: active
 priority: p2
 area: [core, server, web]
 depends_on: ["1360"]
