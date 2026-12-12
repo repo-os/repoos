@@ -15,8 +15,9 @@ assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T16:02:52Z"
+updated_at: "2026-12-12T16:07:55Z"
 handoff_signal_retry_count: 2
+engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
 Slice 5: Private bucket, live authz check per request, short-lived download URLs, cross-repo/cross-instance isolation. Negative tests must fail if checks removed.
 
@@ -55,3 +56,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T15:50:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains **active and incomplete**. I did not change any files or request handoff. Both prerequisite tasks are marked done. The existing Neon provider uses server-side signed reads, but its object namespace does not yet independe… · stderr: Reading additional input from stdin...
 - 2026-12-12T15:56:47Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The work is still incomplete, so I have not requested handoff. I added a live user lookup to session authorization: role changes and user removal now affect subsequent authenticated requests. The focused auth-store test passed: **35 tests … · stderr: Reading additional input from stdin...
 - 2026-12-12T16:02:52Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 is still incomplete, so I have not emitted the handoff signal or run the scoped check. The worktree now contains a live user and role lookup for authenticated sessions, plus `private, no-store` headers on task, story, and input … · stderr: Reading additional input from stdin...
+- 2026-12-12T16:07:55Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
