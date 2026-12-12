@@ -500,13 +500,21 @@ describe("scaffoldInto starter tasks", () => {
     expect(agents).toContain("https://docs.repoos.org/shared-android-host");
   });
 
-  it("AGENTS.md points iOS projects to shared host guidance", () => {
-    const root = scratch();
-    scaffoldInto(root, "", "", "new");
-    const agents = readFileSync(join(root, "AGENTS.md"), "utf8");
-    expect(agents).toContain("reuse a persistent simulator and coordinate its users");
-    expect(agents).toContain("https://docs.repoos.org/shared-ios-host");
-  });
+  it.each(["new project", "existing instructions"])(
+    "%s receives shared iOS host guidance",
+    (path) => {
+      let agents: string | null;
+      if (path === "new project") {
+        const root = scratch();
+        scaffoldInto(root, "", "", "new");
+        agents = readFileSync(join(root, "AGENTS.md"), "utf8");
+      } else {
+        agents = repoOSAgentsSectionAddition("# Existing project instructions\n");
+      }
+      expect(agents).toContain("reuse a persistent simulator and coordinate its users");
+      expect(agents).toContain("https://docs.repoos.org/shared-ios-host");
+    },
+  );
 
   it("AGENTS.md tells agents not to invent evidence (#0698)", () => {
     const root = scratch();

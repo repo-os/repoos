@@ -201,6 +201,9 @@ repo is silent, write down the open question instead of guessing.
 
 `;
 
+const IOS_HOST_GUIDANCE = `For native iOS work, reuse a persistent simulator and coordinate its users;
+see https://docs.repoos.org/shared-ios-host.`;
+
 const AGENTS_MD = (workDir: string, docsDir: string) => `# AGENTS.md
 
 This repo uses **RepoOS**: tasks are markdown files under \`${workDir}/\`, and the
@@ -318,8 +321,7 @@ a candidate merge. Do not erase a task's branch metadata to force this path.
 
 For native Android work, share one host emulator and apply host-wide Gradle limits;
 see https://docs.repoos.org/shared-android-host.
-For native iOS work, reuse a persistent simulator and coordinate its users;
-see https://docs.repoos.org/shared-ios-host.
+${IOS_HOST_GUIDANCE}
 
 Document stack-specific conventions here (framework, lint, test commands).
 When measuring slow spawn-heavy work on macOS, do not benchmark with
@@ -414,6 +416,8 @@ through RepoOS's **Move to done**. The reviewer is advisory. A Git remote does
 not require a PR; close-out validates and merges through RepoOS.
 Driving the board? Run \`repoos watch --needs-driver --once\` in the background
 instead of polling; act on the alert, then run it again.
+
+${IOS_HOST_GUIDANCE}
 `;
 
 /**
