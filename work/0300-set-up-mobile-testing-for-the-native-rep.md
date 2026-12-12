@@ -3,9 +3,6 @@ id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: mobile
 story: RepoOS Hub for Mobile
@@ -63,3 +60,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-09-23T06:53:53Z · story
 - 2026-10-05T11:15:29Z · needs_input
 - 2026-12-12T19:37:28Z · body: Notes for AI (added)
+- 2026-12-12T19:37:28Z · needs_input
