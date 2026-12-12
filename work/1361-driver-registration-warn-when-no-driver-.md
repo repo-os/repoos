@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T10:04:28Z"
+updated_at: "2026-12-12T10:04:43Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T09:53:39.473Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 ---
@@ -98,3 +98,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T10:04:04Z · orphaned run process stopped · pid 34097 · /Applications/Xcode.app/Contents/Developer/usr/bin/git bundle create /Users/nick/.repoos/agent-run-t · cpu 0s · age 2m
 - 2026-12-12T10:04:20Z · orphaned run process stopped · pid 34133 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 45s · age 2m
 - 2026-12-12T10:04:28Z · message_delivered: 1 message(s)
+- 2026-12-12T10:04:43Z · message_queued at 2026-12-12T10:04:43.525Z
