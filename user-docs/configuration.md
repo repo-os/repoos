@@ -1305,7 +1305,7 @@ timeoutMs = 120000
 name = "iOS app"
 areas = ["ios"]
 paths = ["ios/**"]
-command = "xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
+command = "ios-sim run xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
 requires = "xcrun"
 ```
 

@@ -72,9 +72,10 @@ kind = "native"
 platform = "ios"
 areas = ["ios"]
 device = "iPhone 17"
-launch_mode = "handoff"
+# Foreground, so the shared-device lock (`ios-sim run`) is held for the whole preview.
+launch_mode = "foreground"
 build_command = "xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination 'platform=iOS Simulator,id=YOUR-SIMULATOR-UDID' -derivedDataPath {outputDir}/DerivedData build"
-launch_command = "xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app"
+launch_command = "ios-sim run sh -c 'xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch --console YOUR-SIMULATOR-UDID com.example.app'"
 stop = "xcrun simctl terminate YOUR-SIMULATOR-UDID com.example.app"
 
 [[preview.targets]]
@@ -298,13 +299,14 @@ hard-coded to Apple/Android tooling.
   choice in CI.
 - **iOS simulator.** Use the agreed device UDID and coordinate exclusive use as
   described in the [shared iOS host guide](../user-docs/shared-ios-host.md).
-  Boot that simulator, then:
+  Run every simulator command under `ios-sim run` so the lock is held for the
+  whole session. Boot that simulator, then:
   ```toml
   [[shot.targets]]
   name = "iOS app"
   areas = ["ios"]
   paths = ["ios/**"]
-  command = "xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
+  command = "ios-sim run xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
   requires = "xcrun"
   ```
 - **Android emulator.** Boot an AVD, then:
