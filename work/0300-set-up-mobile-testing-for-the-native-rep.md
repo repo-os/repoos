@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: inbox
+status: ready
 priority: p2
 area: mobile
 story: RepoOS Hub for Mobile
@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T19:37:48Z"
+updated_at: "2026-12-12T19:37:59Z"
 ---
 ## Problem
 
@@ -61,3 +61,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-10-05T11:15:29Z · needs_input
 - 2026-12-12T19:37:28Z · body: Notes for AI (added)
 - 2026-12-12T19:37:28Z · needs_input
+- 2026-12-12T19:37:59Z · status inbox→ready
