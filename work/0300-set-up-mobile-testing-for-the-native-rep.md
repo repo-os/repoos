@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
@@ -17,7 +17,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:52:32Z"
+updated_at: "2026-12-12T20:54:15Z"
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
@@ -112,3 +112,5 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:52:02Z · orphaned run process stopped · pid 38699 · sleep 60 · cpu 0s · age 18s
 - 2026-12-12T20:52:17Z · orphaned run process stopped · pid 38981 · sleep 60 · cpu 0s · age 28s
 - 2026-12-12T20:52:32Z · orphaned run process stopped · pid 39716 · sleep 60 · cpu 0s · age 18s
+- 2026-12-12T20:54:15Z · status active→review
+- 2026-12-12T20:54:15Z · note: shots: skipped — visible change, no screenshots — the diff (15 changed paths) matches no capture target; configure a target or record a manual visual check
