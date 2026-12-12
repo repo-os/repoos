@@ -3,6 +3,9 @@ id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — The v0.5.102 subject fallback exposes commit metadata instead of summarizing the change.
 priority: p2
 area: core
 assigned_to: ai
@@ -71,4 +74,5 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T04:28:30Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T04:30:46Z · message_queued at 2026-12-12T04:30:46.118Z
 - 2026-12-12T04:30:54Z · note: review pass 4: needs some work
+- 2026-12-12T04:30:55Z · needs_input
 - 2026-12-12T04:30:55Z · needs_input
