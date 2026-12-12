@@ -12,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:59:37Z"
+updated_at: "2026-12-12T22:01:16Z"
 last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
 review_rounds: 2
@@ -168,3 +168,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:57:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The existing engineering report draft is present. `repoos check --changed main` passed, and `repoos mv 0580 review` requested handoff. RepoOS will run its finalization gate and move the task to review. · stderr: Error: No session, task, or name matched '748e2afb-4d16-476e-8bb0-b2b62529f6f7'. To resume by session or task ID: copilot --resume=<id> To resume by name: copilot --resume=<name> To name a new session: copilot --name=<name> To pick from existing sessions: copilot --resume To start a new session with ID: copilot --sess…
 - 2026-12-12T21:59:37Z · note: shots: skipped — visible change, no screenshots — the diff (18 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:59:37Z · note: handoff requested (cli)
+- 2026-12-12T22:01:16Z · CTO nudge: held — handoff gate is running
