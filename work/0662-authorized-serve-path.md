@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T18:05:40Z"
+review_failed_report_retries: 2
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -17,10 +19,8 @@ branch: feat/authorized-serve-path
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T18:05:40Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T18:05:33.783Z: repoos check failed: reused check inputs changed during handoff — run the check again"
-review_failed_report_retries: 1
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -101,3 +101,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:05:31Z · note: review pass 2: failed — no usable report
 - 2026-12-12T18:05:33Z · message_delivered: 1 message(s)
 - 2026-12-12T18:05:40Z · note: review pass 3: failed — no usable report
+
