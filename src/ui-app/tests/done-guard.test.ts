@@ -249,14 +249,38 @@ describe("move-to-done dirty-main guard (#0211)", () => {
     }
   });
 
-  it("surfaces an uncommitted repoos.toml instead of silently committing it (#0819)", async () => {
+  it("does not block close-out when main only has repoos.toml dirty (#1362)", async () => {
     const { root, clean } = makeRepo();
     try {
-      // A settings save writes repoos.toml and no longer commits it. The
-      // close-out must pause and hand the list back, not commit it behind the
-      // user's back.
       writeFileSync(join(root, "repoos.toml"), 'theme = "dark"\n');
       const headBefore = execSync("git rev-parse HEAD", { cwd: root, encoding: "utf8" }).trim();
+      const enqueue = vi.fn(() => ({ taskId: "0211", phase: "queued", enqueuedAt: "now" }));
+      const res = makeRes();
+
+      await taskAction(makeCtx(root, reviewTask(root), { onEnqueue: enqueue }), makeReq(), res, {
+        param1: "0211",
+        param2: "done",
+      });
+
+      expect(res.statusCode).toBe(200);
+      expect(enqueue).toHaveBeenCalledTimes(1);
+      expect(execSync("git rev-parse HEAD", { cwd: root, encoding: "utf8" }).trim()).toBe(
+        headBefore,
+      );
+      expect(execSync("git status --porcelain", { cwd: root, encoding: "utf8" })).toContain(
+        "repoos.toml",
+      );
+    } finally {
+      clean();
+    }
+  });
+
+  it("still blocks close-out when repoos.toml does not parse (#1362)", async () => {
+    const { root, clean } = makeRepo();
+    try {
+      writeFileSync(join(root, "repoos.toml"), 'title = "ok"\n');
+      execSync("git add repoos.toml && git commit -m config", { cwd: root });
+      writeFileSync(join(root, "repoos.toml"), 'title = "ok"\n{{{not-valid-toml\n');
       const enqueue = vi.fn();
       const res = makeRes();
 
@@ -269,13 +293,6 @@ describe("move-to-done dirty-main guard (#0211)", () => {
       expect(res.body.needsCommit).toBe(true);
       expect(res.body.dirtyFiles).toContain("repoos.toml");
       expect(enqueue).not.toHaveBeenCalled();
-      // Nothing committed it: the config write is still uncommitted.
-      expect(execSync("git rev-parse HEAD", { cwd: root, encoding: "utf8" }).trim()).toBe(
-        headBefore,
-      );
-      expect(execSync("git status --porcelain", { cwd: root, encoding: "utf8" })).toContain(
-        "repoos.toml",
-      );
     } finally {
       clean();
     }

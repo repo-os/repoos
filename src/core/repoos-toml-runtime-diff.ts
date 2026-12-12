@@ -14,6 +14,11 @@ function commentLines(text: string): string[] {
 }
 
 /** Lines the toml parser skips that are not blanks or comments. */
+/** Non-comment lines `parseFlatToml` does not consume — a parse/structure failure. */
+export function repoosTomlHasUnparsedContent(text: string): boolean {
+  return looseLines(text).length > 0;
+}
+
 function looseLines(text: string): string[] {
   return text
     .replace(/\r\n/g, "\n")

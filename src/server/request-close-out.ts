@@ -9,6 +9,7 @@ import type { RepoOSConfig, Task } from "../core/types.js";
 import {
   mainDirtyFilesForCloseOut,
   blockingMainDirtyPaths,
+  dirtyRepoosTomlUnparseable,
   GitDirtyCheckError,
   preflightMerge,
   runGit,
@@ -69,6 +70,8 @@ export interface ApprovalPreflight {
   mainDirtyFiles: string[];
   /** True when reading main's dirty state failed (fail closed). */
   mainDirtyCheckFailed: boolean;
+  /** Dirty `repoos.toml` on main that `parseFlatToml` cannot read (#1362). */
+  repoosTomlUnparseable: boolean;
   /** Branch changes vs its merge-base with main; null when unreadable. */
   changedPaths: string[] | null;
   /** The task worktree, or null for hotfix/branch-less tasks. */
@@ -90,12 +93,16 @@ export async function gatherApprovalPreflight(
   let mainDirty = false;
   let mainDirtyFiles: string[] = [];
   let mainDirtyCheckFailed = false;
+  let repoosTomlUnparseable = false;
   try {
     mainDirtyFiles = await mainDirtyFilesForCloseOut(config.root, config);
-    // Task markdown for other live tasks is routine churn the publish step
-    // checkpoints; it must not block auto-approval or the landing checklist
-    // (#1020). Everything else remains a blocker.
-    mainDirty = blockingMainDirtyPaths(mainDirtyFiles, config).length > 0;
+    repoosTomlUnparseable =
+      mainDirtyFiles.includes("repoos.toml") && dirtyRepoosTomlUnparseable(config.root);
+    // Task markdown for other live tasks and a parseable dirty repoos.toml are
+    // routine churn the publish step checkpoints; they must not block
+    // auto-approval or the landing checklist (#1020, #1362).
+    mainDirty =
+      blockingMainDirtyPaths(mainDirtyFiles, config, { repoosTomlUnparseable }).length > 0;
   } catch {
     // Treat an unreadable main as dirty: fail closed rather than auto-landing
     // on top of a checkout we could not verify (#0727).
@@ -112,6 +119,7 @@ export async function gatherApprovalPreflight(
       mainDirty,
       mainDirtyFiles,
       mainDirtyCheckFailed,
+      repoosTomlUnparseable,
       changedPaths: null,
       worktree: null,
       headSha: null,
@@ -129,6 +137,7 @@ export async function gatherApprovalPreflight(
       mainDirty,
       mainDirtyFiles,
       mainDirtyCheckFailed,
+      repoosTomlUnparseable,
       changedPaths: null,
       worktree: null,
       headSha: null,
@@ -179,6 +188,7 @@ export async function gatherApprovalPreflight(
     mainDirty,
     mainDirtyFiles,
     mainDirtyCheckFailed,
+    repoosTomlUnparseable,
     changedPaths,
     worktree,
     headSha,
@@ -239,7 +249,10 @@ export async function enqueueCloseOutForTask(
 
   let dirty: string[];
   try {
-    dirty = blockingMainDirtyPaths(await mainDirtyFilesForCloseOut(config.root, config), config);
+    const rawDirty = await mainDirtyFilesForCloseOut(config.root, config);
+    const repoosTomlUnparseable =
+      rawDirty.includes("repoos.toml") && dirtyRepoosTomlUnparseable(config.root);
+    dirty = blockingMainDirtyPaths(rawDirty, config, { repoosTomlUnparseable });
   } catch (err) {
     if (err instanceof GitDirtyCheckError) {
       return { ok: false, reason: "main dirty check failed" };

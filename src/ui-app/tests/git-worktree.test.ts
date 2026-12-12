@@ -896,13 +896,10 @@ describe("main dirty paths for close-out (#0713)", () => {
         ],
         { workDir: "work" },
       ),
-    ).toEqual([
-      "src/a.ts",
-      "repoos.toml",
-      "work/reports/1015/round-1.json",
-      "reminders/0001-a.md",
-      "stories/launch.md",
-    ]);
+    ).toEqual(["src/a.ts", "work/reports/1015/round-1.json", "reminders/0001-a.md", "stories/launch.md"]);
+    expect(
+      blockingMainDirtyPaths(["repoos.toml"], { workDir: "work" }, { repoosTomlUnparseable: true }),
+    ).toEqual(["repoos.toml"]);
     // A custom work dir still resolves task markdown, never a nested `.md`.
     expect(
       blockingMainDirtyPaths(["repoos/work/1-a.md", "repoos/work/.attachments/1/a.png"], {

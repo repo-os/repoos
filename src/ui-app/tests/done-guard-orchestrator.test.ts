@@ -496,6 +496,15 @@ describe("publish-time dirty-main guard (#0211)", () => {
         candidateSha,
       });
 
+      mkdirSync(join(root, "work"), { recursive: true });
+      const taskPath = join(root, "work", "T4-close-out.md");
+      writeFileSync(
+        taskPath,
+        `---\nid: "T4"\ntitle: Close-out\nstatus: review\nassigned_to: ai\n---\n`,
+      );
+      git(root, ["add", "work/T4-close-out.md"]);
+      git(root, ["commit", "-m", "task file"]);
+
       // A settings save landed on main mid-validation.
       writeFileSync(join(root, "repoos.toml"), 'theme = "dark"\n');
 
@@ -512,6 +521,8 @@ describe("publish-time dirty-main guard (#0211)", () => {
       expect(git(root, ["rev-parse", "main"])).not.toBe(mainSha);
       expect(git(root, ["status", "--porcelain"])).toBe("");
       expect(git(root, ["log", "--oneline", "-5"])).toMatch(/checkpoint bookkeeping\/config/);
+      const taskBody = readFileSync(taskPath, "utf8");
+      expect(taskBody).toMatch(/checkpoint-committed repoos\.toml on main during close-out/);
     } finally {
       clean();
     }

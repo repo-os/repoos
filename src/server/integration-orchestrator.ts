@@ -44,6 +44,8 @@ import {
   commitTaskFile,
   mergeBranch,
   mainDirtyFilesForCloseOut,
+  dirtyRepoosTomlUnparseable,
+  REPOOS_CONFIG_REL,
   dirtyPathsOverwrittenByMerge,
   isTaskMarkdownBookkeepingPath,
   stashPublishPaths,
@@ -1402,7 +1404,11 @@ export class CloseOutOrchestrator {
       const removed = dirty.filter((path) => !latest.files.includes(path));
       // Only task markdown may join the set mid-preparation. Every other new
       // path is exactly the ambiguous/human-work case the old guard named.
-      blockingNew = newPaths.filter((path) => !isTaskMarkdownBookkeepingPath(path, workDir));
+      blockingNew = newPaths.filter((path) => {
+        if (isTaskMarkdownBookkeepingPath(path, workDir)) return false;
+        if (path === REPOOS_CONFIG_REL && !dirtyRepoosTomlUnparseable(root)) return false;
+        return true;
+      });
       if (blockingNew.length > 0) {
         if (attempt === MAX_PUBLISH_DIRTY_RECHECKS) break;
         this.logger?.integration(
@@ -4369,6 +4375,23 @@ export class CloseOutOrchestrator {
               ok: false,
               reason: `main has ${untouchedDirty.length} uncommitted file${untouchedDirty.length === 1 ? "" : "s"} at publish time and the automatic checkpoint commit failed: ${untouchedDirty.slice(0, 8).join(", ")}${untouchedDirty.length > 8 ? ", …" : ""}. The candidate was NOT merged; commit or stash those on main and retry.`,
             };
+          }
+          if (untouchedDirty.includes(REPOOS_CONFIG_REL)) {
+            try {
+              const absPath =
+                this.getTask?.(job.taskId)?.absPath ??
+                findTaskFileById(this.config.root, this.config.workDir, job.taskId);
+              if (absPath) {
+                patchTaskFile(this.config, absPath, {
+                  note: "RepoOS checkpoint-committed repoos.toml on main during close-out",
+                });
+              }
+            } catch (err) {
+              console.error(
+                `Could not record repoos.toml checkpoint on task ${job.taskId}:`,
+                err,
+              );
+            }
           }
         } else {
           return {

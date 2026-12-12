@@ -22,7 +22,10 @@ import {
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import type { TaskGitInfo } from "./types.js";
 import { isLinkedWorktreeRoot, worktreesDir, worktreesInheritEnv } from "./config.js";
-import { repoosTomlDiffIsAutomaticPauseOnly } from "./repoos-toml-runtime-diff.js";
+import {
+  repoosTomlDiffIsAutomaticPauseOnly,
+  repoosTomlHasUnparsedContent,
+} from "./repoos-toml-runtime-diff.js";
 import { isWatchdogCheckWaitTaskDelta } from "./watchdog-task-diff.js";
 import { notifyGitMutation, onGitMutation } from "./git-activity.js";
 import { trackGitCall } from "./git-inflight.js";
@@ -3074,17 +3077,43 @@ export async function dropDistBeforeMerge(
   return commit.status === 0;
 }
 
+/** Repo-relative path of the project config file on the primary checkout. */
+export const REPOOS_CONFIG_REL = "repoos.toml";
+
+/** True when dirty `repoos.toml` on disk has content the forgiving parser skipped. */
+export function dirtyRepoosTomlUnparseable(root: string): boolean {
+  const path = join(root, REPOOS_CONFIG_REL);
+  if (!existsSync(path)) return false;
+  const work = readFileSync(path, "utf8");
+  return repoosTomlHasUnparsedContent(work);
+}
+
+export interface BlockingMainDirtyPathsOpts {
+  /** When true, a dirty `repoos.toml` still blocks; when false it is publish checkpoint churn (#1362). */
+  repoosTomlUnparseable?: boolean;
+}
+
 /**
  * The dirty paths on `main` that must block close-out. Task markdown under the
  * work dir is excluded: the publish step checkpoint-commits it when the merge
  * leaves it untouched, and stashes/pops it when the merge would overwrite it,
- * so it can never abort a publish or lose an edit (#1020). Everything else —
- * a source file, `repoos.toml`, a report, a reminder/schedule/input — still
- * blocks exactly as before.
+ * so it can never abort a publish or lose an edit (#1020). A dirty, parseable
+ * `repoos.toml` is excluded too (#1362): publish checkpoint-commits it the same
+ * way. Everything else — a source file, a report, a reminder/schedule/input, or
+ * an unparseable `repoos.toml` — still blocks exactly as before.
  */
-export function blockingMainDirtyPaths(paths: string[], dirs: { workDir?: string } = {}): string[] {
+export function blockingMainDirtyPaths(
+  paths: string[],
+  dirs: { workDir?: string } = {},
+  opts: BlockingMainDirtyPathsOpts = {},
+): string[] {
   const workDir = dirs.workDir ?? "work";
-  return paths.filter((path) => !isTaskMarkdownBookkeepingPath(path, workDir));
+  const repoosTomlUnparseable = opts.repoosTomlUnparseable === true;
+  return paths.filter((path) => {
+    if (isTaskMarkdownBookkeepingPath(path, workDir)) return false;
+    if (path === REPOOS_CONFIG_REL && !repoosTomlUnparseable) return false;
+    return true;
+  });
 }
 
 /**
