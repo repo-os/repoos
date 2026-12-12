@@ -2,7 +2,7 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — Remove the stray profiling artifact before sign-off.
@@ -15,7 +15,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T23:51:14Z"
+updated_at: "2026-12-12T23:52:30Z"
 review_passes: 4
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 1a81d4fe0a496f8f86cd8d93692a78757115ecb1
@@ -196,3 +196,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T23:43:08Z · message_delivered: 2 message(s)
 - 2026-12-12T23:44:45Z · note: handoff requested (cli)
 - 2026-12-12T23:51:14Z · body
+- 2026-12-12T23:52:30Z · status active→review
