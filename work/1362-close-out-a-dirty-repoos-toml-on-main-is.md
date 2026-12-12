@@ -11,7 +11,7 @@ branch: feat/close-out-a-dirty-repoos-toml-on-main-is
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
-updated_at: "2026-12-12T10:59:43Z"
+updated_at: "2026-12-12T11:25:11Z"
 last_check_failure: "repoos check at 2026-12-12T10:36:47.602Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 1
 review_passes: 1
@@ -74,3 +74,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T10:39:43Z · CTO nudge: held — remote validation is running
 - 2026-12-12T10:56:03Z · note: handoff requested (ui-review)
 - 2026-12-12T10:59:43Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T11:25:11Z · message_queued at 2026-12-12T11:25:11.609Z
