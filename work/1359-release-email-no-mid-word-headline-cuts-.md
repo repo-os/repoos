@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|reused check inputs changed during handoff — run the check again
+last_handoff_failure_sha: 529929d51f0fb86d4a69ab0524a714e78fe092b3
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
@@ -13,8 +15,6 @@ created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
 updated_at: "2026-12-12T05:38:30Z"
-last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/handoff.test.ts > trusted server-side handoff > auto-formats the worktree before the commit gate, so the fix is committed (#0651) — at <anonymous> tests/handoff.test.ts:281:30 — Error: Test timed out in 15000ms."
-last_handoff_failure_sha: 36ca39a43d1ed4ae1aef949e7886c33b2c9a84e6
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
@@ -91,3 +91,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T05:30:14Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T05:30:52Z · message_queued at 2026-12-12T05:30:52.939Z
 - 2026-12-12T05:38:30Z · handoff failed · task-file handoff failed at check · reused check inputs changed during handoff — run the check again
+
