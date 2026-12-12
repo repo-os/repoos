@@ -3,6 +3,9 @@ id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
 status: active
+needs_input: true
+needs_input_reason: provider-failure
+needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)"
 priority: p2
 area: server
 assigned_to: ai
@@ -11,10 +14,13 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T20:06:07Z"
+updated_at: "2026-12-12T20:20:16Z"
 handoff_signal_retry_count: 2
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T19:11:42.390Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T20:20:16.227Z\",\"kind\":\"usage-limit\"}]"
+engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ## Goal
 In the v0.5.103 release email the "Highlights" and "Full release notes" sections repeat the same bullets (and the TL;DR repeats the first two as well). Nick asked to drop "Full release notes" from the email and keep Highlights.
@@ -58,3 +64,5 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T19:58:03Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task 1363 remains active. RepoOS reports no review report yet, so there were no recorded findings to address. `repoos check --changed main` failed locally: the UI smoke test timed out waiting for fixture card 9001, reproducing the previous… · stderr: (empty)
 - 2026-12-12T20:03:33Z · message_queued at 2026-12-12T20:03:33.145Z
 - 2026-12-12T20:06:07Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T20:20:16Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
+- 2026-12-12T20:20:16Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 1/3 crashes in 30m · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase m…
