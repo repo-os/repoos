@@ -1,6 +1,6 @@
 ---
-last_close_out_gate_ms: 512638
-last_close_out_gate_at: "2026-12-12T12:06:12.013Z"
+last_close_out_gate_ms: 1095196
+last_close_out_gate_at: "2026-12-12T12:26:14.075Z"
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
@@ -14,7 +14,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T12:06:12Z"
+updated_at: "2026-12-12T12:26:14Z"
 review_passes: 8
 review_rounds: 2
 routing_switches: 1
@@ -136,4 +136,5 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:50:21Z · needs_input
 - 2026-12-12T11:59:53Z · watchdog: check wait escalated · waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-12T12:06:12Z · close-out gate completed in 513s
+- 2026-12-12T12:26:14Z · close-out gate completed in 1095s
 
