@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
+last_handoff_failure_sha: 06f9043200dc41109ce325c348fb4df00bfb7597
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -17,8 +19,6 @@ created_at: "2026-08-26T15:18:19Z"
 updated_at: "2026-12-12T22:15:52Z"
 review_rounds: 2
 review_passes: 2
-last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
-last_handoff_failure_sha: d16cc91607ae0ea068a2170d0ea628317ad3f80e
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
 dev_error_count: 2
@@ -134,3 +134,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T22:03:33Z · note: Returning to active for review round 2 fixes in this interactive session.
 - 2026-12-12T22:15:52Z · message_queued at 2026-12-12T22:15:52.500Z
 - 2026-12-12T22:15:52Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
+
