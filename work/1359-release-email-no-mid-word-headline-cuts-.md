@@ -107,3 +107,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T07:38:34Z · status review→active
 - 2026-12-12T07:39:46Z · note: handoff requested (ui-review)
 - 2026-12-12T07:57:25Z · message_queued at 2026-12-12T07:57:25.453Z
+- 2026-12-12T07:57:25Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded.
