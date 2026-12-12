@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T09:01:18Z"
+updated_at: "2026-12-12T09:23:40Z"
 ---
 ## Problem
 Follow-up to #1360 (driver registration, leases and the brief tip). The remaining part of the original plan: warn when a driver is expected but nobody is listening, and show the registered driver in the UI.
@@ -84,3 +84,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T08:27:53Z · message_delivered: 1 message(s)
 - 2026-12-12T08:29:42Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T09:01:18Z · body
+- 2026-12-12T09:23:40Z · body
