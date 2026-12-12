@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T14:58:04Z"
+updated_at: "2026-12-12T15:04:18Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 62b5133a7742cba31ee4b6e367212219eec467bb
 review_rounds: 1
@@ -192,3 +192,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T14:54:29Z · message_queued at 2026-12-12T14:54:29.417Z
 - 2026-12-12T14:54:29Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-12T14:58:04Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T15:04:18Z · queued message undelivered for 41m and the engineer produced no output — ending the turn so it is delivered
