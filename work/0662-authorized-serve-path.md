@@ -10,6 +10,9 @@ human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 4919576a
+debug_tldr: "Codex reviewer hit its usage limit — switch to a different reviewer agent or retry after 3:31 AM."
+debug_tldr_at: "2026-12-12T18:05:54Z"
+debug_tldr_key: "review-failed|the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM."
 priority: p1
 area: server
 story: Cloud attachment storage
@@ -20,7 +23,7 @@ branch: feat/authorized-serve-path
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T18:05:50Z"
+updated_at: "2026-12-12T18:05:54Z"
 review_failed_report_retries: 2
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T18:05:33.783Z: repoos check failed: reused check inputs changed during handoff — run the check again"
