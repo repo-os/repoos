@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T20:06:36Z"
+review_passes: 1
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -10,7 +12,6 @@ assigned_to: ai
 created_by: ""
 branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:06:35Z"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -92,3 +93,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:06:05Z · message_queued at 2026-12-12T20:06:05.894Z
 - 2026-12-12T20:06:06Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T20:06:35Z · note: review pass 1: needs some work
+
