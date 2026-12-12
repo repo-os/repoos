@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
-last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -14,7 +12,9 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:33:39Z"
+updated_at: "2026-12-12T20:41:07Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
+last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 handoff_signal_retry_count: 2
 review_rounds: 1
 routing_switches: 1
@@ -125,4 +125,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:31:23Z · note: handoff requested (cli)
 - 2026-12-12T20:33:39Z · message_queued at 2026-12-12T20:33:39.042Z
 - 2026-12-12T20:33:39Z · handoff failed · task-file handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)
-
+- 2026-12-12T20:41:07Z · queued message undelivered for 15m and the engineer produced no output — ending the turn so it is delivered
