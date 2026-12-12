@@ -20,7 +20,6 @@ review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
 dev_error_count: 2
-deferred_handoff_resume_count: 1
 ---
 ## Problem
 The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
