@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: ready
+status: active
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -13,9 +13,9 @@ story: Cloud attachment storage
 depends_on: ["0661"]
 assigned_to: ai
 created_by: ""
-branch: ""
+branch: feat/lifecycle-deletion-retention-orphan-clea
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T15:49:35Z"
+updated_at: "2026-12-12T15:49:38Z"
 ---
 ---
 Slice 8: Deletion, retention, orphan cleanup, recovery documented and tested. State behavior on clone, move to another machine, restore, worktree access.
@@ -50,3 +50,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-10-06T23:48:10Z · needs_input
 - 2026-10-22T07:47:33Z · needs_input
 - 2026-12-12T15:49:35Z · status inbox→ready
+- 2026-12-12T15:49:38Z · status ready→active, branch
