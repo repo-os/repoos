@@ -17,7 +17,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:51:47Z"
+updated_at: "2026-12-12T20:52:02Z"
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
@@ -108,3 +108,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:46:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T20:47:43Z · agent exited with an error (copilot) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
 - 2026-12-12T20:51:47Z · orphaned run process stopped · pid 38509 · sleep 60 · cpu 0s · age 9s
+- 2026-12-12T20:52:02Z · orphaned run process stopped · pid 38632 · sleep 60 · cpu 0s · age 19s
