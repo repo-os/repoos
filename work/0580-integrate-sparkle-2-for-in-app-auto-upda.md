@@ -12,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:56:26Z"
+updated_at: "2026-12-12T21:57:31Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: ef938b8ec5711fbcde0c6f7b12ae6d2c0d211b93
 check_retry_count: 2
@@ -164,3 +164,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:54:18Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-12T21:56:16Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T21:56:26Z · body
+- 2026-12-12T21:57:31Z · handoff_deferred: 1 queued message(s) must be read before review
