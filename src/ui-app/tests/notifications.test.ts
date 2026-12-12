@@ -125,6 +125,7 @@ describe("notifications store defaults + persistence", () => {
       remoteHostDegraded: false,
       ctoAction: false,
       gitLock: false,
+      noDriverListening: false,
     });
     expect(n.isActive).toBe(false);
   });
@@ -325,6 +326,7 @@ describe("NOTIFICATION_TYPE_LABELS", () => {
       "ctoAction",
       "gitLock",
       "needsInput",
+      "noDriverListening",
       "paused",
       "providerFailure",
       "providerUsageLimit",
