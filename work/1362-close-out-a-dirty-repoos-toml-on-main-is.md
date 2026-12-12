@@ -40,3 +40,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T09:14:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T09:19:42Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T09:22:09Z · queued message undelivered for 7m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T09:22:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Implementing core logic: updating `blockingMainDirtyPaths`, `evaluateMainCleanCheck`, preflight gathering, and publish-path handling. · stderr: (empty)
