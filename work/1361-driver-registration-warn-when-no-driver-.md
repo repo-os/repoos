@@ -188,3 +188,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T14:24:29Z · note: handoff requested (ui-review)
 - 2026-12-12T14:28:04Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T14:54:29Z · message_queued at 2026-12-12T14:54:29.417Z
+- 2026-12-12T14:54:29Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
