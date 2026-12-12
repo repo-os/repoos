@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 2
 id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
@@ -10,7 +11,6 @@ created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
 updated_at: "2026-12-12T04:15:39Z"
-handoff_signal_retry_count: 1
 ---
 ## Problem
 RepoOS does not know whether a driver (an AI agent or a person) is driving a project. On squire (2026-12-12) three green reviews sat at the sign-off gate with nothing prompting anyone, and nothing on the board said "no driver is listening". Existing drivers also do not learn about new driver features such as `repoos watch --needs-driver`, because nothing in the product tells them.
@@ -41,3 +41,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:07:11Z · status ready→active, branch
 - 2026-12-12T04:08:29Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 is **not implemented**. I traced the existing watch, driver brief, and attention-feed paths, but did not complete the registration, warning, notification, Settings, or dashboard changes. No files were left changed, and I did not… · stderr: Reading additional input from stdin...
 - 2026-12-12T04:15:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 is still incomplete, so I have not requested handoff. The worktree now contains a driver lease store, registration API routes, CLI registration commands, and watch heartbeats. The focused lease-store test and TypeScript check pa… · stderr: Reading additional input from stdin...
+
