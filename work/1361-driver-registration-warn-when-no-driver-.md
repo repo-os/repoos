@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T15:05:38Z"
+updated_at: "2026-12-12T15:05:39Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 62b5133a7742cba31ee4b6e367212219eec467bb
 review_rounds: 1
@@ -197,3 +197,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T15:04:19Z · status active→review
 - 2026-12-12T15:04:19Z · message_delivered: 2 message(s)
 - 2026-12-12T15:05:38Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
+- 2026-12-12T15:05:39Z · engineer stopped by request
