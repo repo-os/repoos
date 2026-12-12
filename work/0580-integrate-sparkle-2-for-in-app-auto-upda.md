@@ -12,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:07:19Z"
+updated_at: "2026-12-12T21:07:26Z"
 review_rounds: 2
 routing_switches: 1
 review_passes: 2
@@ -138,3 +138,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:07:18Z · note: review pass 2: needs some work
 - 2026-12-12T21:07:18Z · message_delivered: 1 message(s)
 - 2026-12-12T21:07:19Z · status review→active
+- 2026-12-12T21:07:26Z · message_queued at 2026-12-12T21:07:26.195Z
