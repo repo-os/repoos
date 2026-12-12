@@ -13,8 +13,6 @@ created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
 updated_at: "2026-12-12T11:30:22Z"
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: d4bec7d73ecf6c7dd91c5fa311cbe413259c0151
 review_passes: 7
 review_rounds: 2
 routing_switches: 1
@@ -129,3 +127,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:27:27Z · note: handoff requested (ui-review)
 - 2026-12-12T11:28:00Z · message_delivered: 2 message(s)
 - 2026-12-12T11:30:22Z · status active→review
+
