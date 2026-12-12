@@ -3,13 +3,16 @@ id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: watchdog-stuck
+needs_input_detail: "3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 1360 --fresh`."
 priority: p2
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:46:41Z"
+updated_at: "2026-12-12T04:52:00Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -49,3 +52,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:38:17Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 remains active and is **not ready for handoff**. The existing changes cover driver leases, CLI registration and watch heartbeats, but the warning and notification lifecycle, settings controls, dashboard and `repoos status` displ… · stderr: Reading additional input from stdin...
 - 2026-12-12T04:43:27Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
 - 2026-12-12T04:46:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 remains incomplete and active. The existing changes implement driver registration, replacement, heartbeat expiry, CLI commands, and the brief’s driver line and tip. The delayed warning and notification, status and dashboard disp… · stderr: Reading additional input from stdin...
+- 2026-12-12T04:52:00Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
