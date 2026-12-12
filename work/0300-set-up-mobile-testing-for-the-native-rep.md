@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T22:56:16Z"
+updated_at: "2026-12-12T22:59:27Z"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 06f9043200dc41109ce325c348fb4df00bfb7597
 review_rounds: 2
@@ -142,3 +142,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T22:45:04Z · message_delivered: 2 message(s)
 - 2026-12-12T22:56:16Z · message_queued at 2026-12-12T22:56:16.313Z
 - 2026-12-12T22:56:16Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T22:59:27Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
