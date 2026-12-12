@@ -180,11 +180,12 @@ function repositoryLinks(config: RepoOSConfig, tag: string): { label: string; hr
 }
 
 function shortenPhrase(text: string, limit: number): string {
+  if (limit <= 0) return "";
   if (text.length <= limit) return text;
-  const prefix = text
-    .slice(0, limit - 1)
-    .replace(/\s+\S*$/, "")
-    .trimEnd();
+  const cut = limit - 1;
+  const prefix = (
+    /\s/.test(text[cut]!) ? text.slice(0, cut) : text.slice(0, cut).replace(/(?:^|\s+)\S+$/, "")
+  ).trimEnd();
   return prefix ? `${prefix}…` : "";
 }
 
@@ -305,16 +306,20 @@ function currentSummary(
 function noteSections(markdown: string): { title: string; body: string }[] {
   const sections: { title: string; lines: string[] }[] = [];
   let current = { title: "", lines: [] as string[] };
+  const flush = (): void => {
+    if (!current.lines.some((part) => part.trim())) return;
+    const existing = sections.find((section) => section.title === current.title);
+    if (existing && current.title) existing.lines.push("", ...current.lines);
+    else sections.push(current);
+  };
   for (const line of markdown.replace(/\r\n/g, "\n").split("\n")) {
     const heading = line.match(/^#{1,6}\s+(.+)$/);
     if (heading) {
-      if (current.lines.some((part) => part.trim()))
-        sections.push({ title: current.title, lines: current.lines });
+      flush();
       current = { title: heading[1]!.trim(), lines: [] };
     } else current.lines.push(line);
   }
-  if (current.lines.some((part) => part.trim()))
-    sections.push({ title: current.title, lines: current.lines });
+  flush();
   if (sections.length === 1 && /^other$/i.test(sections[0]!.title)) sections[0]!.title = "";
   return sections.map(({ title, lines }) => ({ title, body: lines.join("\n").trim() }));
 }

@@ -310,6 +310,26 @@ describe("renderReleaseEmail", () => {
     ).not.toContain("…:");
   });
 
+  it.each([0, 1, 2])("omits a headline when its subject budget is %i", (budget) => {
+    const config = makeConfig();
+    config.release!.name = "P".repeat(78 - " v0.6.0 released".length - 3 - budget);
+    const out = renderReleaseEmail(config, entry({ notes: "- Useful improvement" }));
+    expect(out.subject).toBe(`${config.release!.name} v0.6.0 released`);
+  });
+
+  it("combines repeated headings without putting their notes under another heading", () => {
+    const notes =
+      "## Fixes\n- First fix\n## Features\n- New feature\n## Fixes\n- Second fix\n- First fix";
+    const out = renderReleaseEmail(makeConfig(), entry({ notes }));
+    const fullText = out.text.split("FULL RELEASE NOTES")[1]!.split("KNOWN ISSUES")[0]!;
+    expect(fullText.match(/^FIXES$/gm)).toHaveLength(1);
+    expect(fullText.indexOf("Second fix")).toBeLessThan(fullText.indexOf("FEATURES"));
+    expect(fullText.match(/First fix/g)).toHaveLength(1);
+    const fullHtml = out.html.split("Full release notes</h2>")[1]!.split("Known issues</h2>")[0]!;
+    expect(fullHtml.match(/>Fixes<\/h3>/g)).toHaveLength(1);
+    expect(fullHtml.indexOf("Second fix")).toBeLessThan(fullHtml.indexOf(">Features</h3>"));
+  });
+
   it("omits the headline when notes cannot produce one", () => {
     const out = renderReleaseEmail(makeConfig(), entry({ notes: "" }));
     expect(out.subject).toBe("RepoOS v0.6.0 released");
