@@ -63,9 +63,9 @@ const displayEmpty = computed(() => {
 });
 
 watch(
-  () => repo.loading,
-  (loading) => {
-    if (!loading) {
+  () => [repo.loading, repo.boardLoaded] as const,
+  ([loading, boardLoaded]) => {
+    if (!loading && boardLoaded) {
       const board = config.data?.board as { doneCollapsedByDefault?: boolean } | undefined;
       applyCollapseDefaults({
         byStatus: repo.byStatus,
