@@ -1439,7 +1439,8 @@ describe("repoos release email --preview (#1092)", () => {
       }),
     );
     const preview = previewReleaseEmail(makeConfig(), "0.6.0");
-    expect(preview.subject).toContain("fix(1352)");
+    expect(preview.subject).toContain("needs-input alerts");
+    expect(preview.subject).not.toContain("fix(1352)");
     expect(preview.text).not.toContain("Merge branch old");
   });
 
