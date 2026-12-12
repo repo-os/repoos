@@ -1,0 +1,39 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { afterEach, describe, expect, it } from "vitest";
+import type { RouteContext } from "./routes/types.js";
+import { getScreenshot } from "./routes/tasks.js";
+
+describe("attachment request authorization", () => {
+  const roots: string[] = [];
+  afterEach(() => {
+    for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
+  });
+
+  it.each([
+    ["auth enabled", { enabled: true }],
+    ["auth disabled", undefined],
+  ])("denies an unauthenticated cloud request with %s", (_label, auth) => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-attachment-auth-"));
+    roots.push(root);
+    const writes: Array<{ status: number; body?: unknown }> = [];
+    const res = {
+      writeHead: (status: number) => writes.push({ status }),
+      end: (body?: unknown) => writes.push({ status: 0, body }),
+    } as unknown as ServerResponse;
+    const ctx = {
+      config: { root, auth, storage: { provider: "neon" } },
+      index: { getTask: () => ({ id: "0123" }) },
+    } as unknown as RouteContext;
+
+    getScreenshot(ctx, { headers: {} } as IncomingMessage, res, {
+      param1: "0123",
+      param2: "att_private.png",
+    });
+
+    expect(writes[0]?.status).toBe(401);
+    expect(writes.map((write) => write.body)).not.toContain(Buffer.from("attachment bytes"));
+  });
+});

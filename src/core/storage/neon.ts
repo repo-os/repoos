@@ -51,7 +51,7 @@ import {
   readNeonCredentials,
   type NeonStorageCredentials,
 } from "./neon-credentials.js";
-import { signRequest } from "./sigv4.js";
+import { presignGet, signRequest } from "./sigv4.js";
 import { syncHttpRequest, type SyncHttpTransport } from "./sync-http.js";
 
 /**
@@ -289,6 +289,22 @@ export function neonStorageProvider(
         if (res.status !== 200) return null;
         const len = Number(res.headers["content-length"]);
         return Number.isFinite(len) ? len : null;
+      } catch {
+        return null;
+      }
+    },
+    temporaryUrl(namespace, name, expiresSeconds = 300) {
+      if (!isNeonCredential(credential)) return null;
+      const key = neonObjectKey(credential, baseDir, namespace, name);
+      if (!key) return null;
+      try {
+        return presignGet(
+          `${credential.endpoint}/${encodeURIComponent(credential.bucket)}/${encodeKeyPath(key)}`,
+          { accessKeyId: credential.accessKeyId, secretAccessKey: credential.secretAccessKey },
+          credential.region,
+          expiresSeconds,
+          now(),
+        );
       } catch {
         return null;
       }

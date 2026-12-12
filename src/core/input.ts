@@ -360,3 +360,13 @@ export function readInputAttachment(
   if (!data) throw new Error("attachment not found");
   return { data, mime: mimeForName(name) };
 }
+
+/** Return a short-lived provider URL for one input attachment, when supported. */
+export function inputAttachmentTemporaryUrl(
+  c: RepoOSConfig,
+  id: string,
+  name: string,
+): string | null {
+  if (!/^[a-zA-Z0-9._-]+$/.test(name) || !listInputs(c).some((i) => i.id === id)) return null;
+  return attachments(c).temporaryUrl?.(id, name, 300) ?? null;
+}

@@ -153,6 +153,19 @@ describe("Neon object-key mapping", () => {
     expect(work).not.toBe(inputs);
   });
 
+  it("isolates identical object references across repositories and instances", () => {
+    const repoA = neonObjectKey({ prefix: "instance-a" }, "/repo-a/work", "0123", "att.png");
+    const repoB = neonObjectKey({ prefix: "instance-a" }, "/repo-b/work", "0123", "att.png");
+    const otherInstance = neonObjectKey(
+      { prefix: "instance-b" },
+      "/repo-a/work",
+      "0123",
+      "att.png",
+    );
+    expect(repoA).not.toBe(repoB);
+    expect(repoA).not.toBe(otherInstance);
+  });
+
   it("refuses unsafe names and namespaces", () => {
     expect(neonObjectKey({ prefix: "" }, BASE, "..", "a.png")).toBeNull();
     expect(neonObjectKey({ prefix: "" }, BASE, "0123", "../a.png")).toBeNull();
@@ -169,6 +182,22 @@ describe("Neon object-key mapping", () => {
 });
 
 describe("Neon provider implements the StorageProvider contract", () => {
+  it("issues signed read URLs that expire within the tested lifetime", () => {
+    const issued = new Date("2026-12-13T00:00:00.000Z");
+    const provider = neonStorageProvider(BASE, { credentials: CRED, now: () => issued });
+    const url = new URL(provider.temporaryUrl!("0123", "att.png", 300)!);
+    expect(url.searchParams.get("X-Amz-Expires")).toBe("300");
+    const expiresAt =
+      Date.parse(
+        url.searchParams
+          .get("X-Amz-Date")!
+          .replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/, "$1-$2-$3T$4:$5:$6Z"),
+      ) +
+      Number(url.searchParams.get("X-Amz-Expires")) * 1000;
+    expect(expiresAt).toBe(issued.getTime() + 300_000);
+    expect(url.searchParams.get("X-Amz-Signature")).toMatch(/^[a-f0-9]{64}$/);
+    expect(provider.temporaryUrl!("0123", "att.png", 601)).toBeNull();
+  });
   it("reports available with complete credentials, unavailable without", () => {
     const ok = neonStorageProvider(BASE, { credentials: CRED, transport: () => ({}) as never });
     expect(ok.status?.()).toEqual({ available: true });

@@ -15,6 +15,8 @@ import {
 } from "../agents.js";
 import { agentsForConfig } from "../../core/config.js";
 import { getCurrentUser } from "./auth.js";
+import { authorizeAttachmentRequest, redirectAttachment } from "../attachment-access.js";
+import { temporaryAttachmentUrl } from "../attachments.js";
 import { resolveApiCreator } from "../../core/record-creator.js";
 import { commitTaskFile, commitFiles } from "../../core/git.js";
 import { commitStoryFileWithRetry } from "../orphan-bookkeeping.js";
@@ -163,7 +165,12 @@ export const uploadStoryScreenshot: RouteHandler = async (ctx, req, res, params)
   return json(res, 201, { ok: true, attachment: result });
 };
 
-export const getStoryScreenshot: RouteHandler = (ctx, _req, res, params) => {
+export const getStoryScreenshot: RouteHandler = async (ctx, req, res, params) => {
+  if (!authorizeAttachmentRequest(req, res, ctx.config)) return;
+  if (!(await storyDefinitions(ctx)).some((item) => item.key === params.param1))
+    return json(res, 404, { error: "Attachment not found" });
+  const url = temporaryAttachmentUrl(ctx.config, params.param1, params.param2);
+  if (url) return redirectAttachment(res, url);
   const stored = readAttachment(ctx.config, params.param1, params.param2);
   if (!stored) return json(res, 404, { error: "Attachment not found" });
   res.writeHead(200, {
