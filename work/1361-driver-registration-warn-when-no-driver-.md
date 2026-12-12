@@ -141,3 +141,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T12:26:40Z · note: adopted orphaned engineer pid 16532
 - 2026-12-12T12:37:31Z · body
 - 2026-12-12T12:51:39Z · message_queued at 2026-12-12T12:51:39.170Z
+- 2026-12-12T12:51:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
