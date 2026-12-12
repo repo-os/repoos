@@ -263,8 +263,9 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
     else flush();
   }
   flush();
-  return items
-    .sort((a, b) => Number(RANKED_COMMIT.test(b.detail)) - Number(RANKED_COMMIT.test(a.detail)))
+  return items.sort(
+    (a, b) => Number(RANKED_COMMIT.test(b.detail)) - Number(RANKED_COMMIT.test(a.detail)),
+  );
 }
 
 /** Summary copy is derived only from stored notes; no model call or invented claims. */
@@ -422,10 +423,7 @@ export function renderReleaseEmail(
   const notes = deduplicateNoteLines(entry.notes.trim());
   const knownIssues = entry.knownIssues?.trim() ?? "";
   const links = repositoryLinks(config, entry.tag);
-  const additionalHighlightCount = Math.max(
-    0,
-    noteItems(notes).length - summary.highlights.length,
-  );
+  const additionalHighlightCount = Math.max(0, noteItems(notes).length - summary.highlights.length);
   const releaseLink = links.find(
     (link) => link.label === "Release on GitHub" || link.label === "Release page",
   );

@@ -430,7 +430,9 @@ describe("renderReleaseEmail", () => {
       entry({ notes: long }),
     );
     expect(out.html).toContain("395 more user-facing changes");
-    expect(out.html).toContain("on <a href=\"https://github.com/repo-os/repoos/releases/tag/v0.6.0\">Release on GitHub</a>");
+    expect(out.html).toContain(
+      'on <a href="https://github.com/repo-os/repoos/releases/tag/v0.6.0">Release on GitHub</a>',
+    );
     expect(out.text).toContain("395 more user-facing changes in the full release notes");
     expect(out.text).toContain("This release includes 400 user-facing changes.");
     expect(out.html).not.toContain("change 399");
