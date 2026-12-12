@@ -3,9 +3,6 @@ id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: server
 assigned_to: ai
@@ -37,3 +34,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T18:29:37Z · needs_input
 - 2026-12-12T18:29:44Z · body: Problem (added)
 - 2026-12-12T18:29:47Z · body: Notes for AI (added)
+- 2026-12-12T18:29:47Z · needs_input
