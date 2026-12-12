@@ -3,16 +3,10 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-failed
-needs_input_detail: "the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM."
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 4919576a
-debug_tldr: "Codex reviewer hit its usage limit — switch to a different reviewer agent or retry after 3:31 AM."
-debug_tldr_at: "2026-12-12T18:05:54Z"
-debug_tldr_key: "review-failed|the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM."
 priority: p1
 area: server
 story: Cloud attachment storage
@@ -23,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T18:05:54Z"
+updated_at: "2026-12-12T18:28:57Z"
 review_failed_report_retries: 2
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T18:05:33.783Z: repoos check failed: reused check inputs changed during handoff — run the check again"
@@ -109,3 +103,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:05:40Z · note: review pass 3: failed — no usable report
 - 2026-12-12T18:05:50Z · note: review pass 4: failed — no usable report
 - 2026-12-12T18:05:50Z · needs_input
+- 2026-12-12T18:28:57Z · needs_input (review-failed) cleared for review again by human
