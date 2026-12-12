@@ -12,6 +12,7 @@ created_at: "2026-12-12T04:07:02Z"
 updated_at: "2026-12-12T05:18:56Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
+deferred_handoff_resume_count: 1
 ---
 ## Problem
 RepoOS does not know whether a driver (an AI agent or a person) is driving a project. On squire (2026-12-12) three green reviews sat at the sign-off gate with nothing prompting anyone, and nothing on the board said "no driver is listening". Existing drivers also do not learn about new driver features such as `repoos watch --needs-driver`, because nothing in the product tells them.
