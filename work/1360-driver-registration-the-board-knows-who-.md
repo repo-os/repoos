@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:27:41Z"
+updated_at: "2026-12-12T04:30:53Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -44,3 +44,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:15:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 is still incomplete, so I have not requested handoff. The worktree now contains a driver lease store, registration API routes, CLI registration commands, and watch heartbeats. The focused lease-store test and TypeScript check pa… · stderr: Reading additional input from stdin...
 - 2026-12-12T04:22:35Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 remains incomplete, so I cannot request handoff. The worktree now includes the advisory lease store, registration routes and CLI commands, watch heartbeats, brief output, and documentation for those pieces. The focused lease-sto… · stderr: Reading additional input from stdin...
 - 2026-12-12T04:27:41Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
+- 2026-12-12T04:30:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 is **not complete**, so I have not requested handoff. The existing changes implement driver leases, registration endpoints, and watch heartbeats. I updated the CLI help and tightened `--as` argument validation. The registration … · stderr: Reading additional input from stdin... 2026-12-12T04:30:50.967816Z ERROR codex_core::session: failed to record rollout items: thread 01a26881-c79f-71c1-bd48-8a993f451f04 not found
