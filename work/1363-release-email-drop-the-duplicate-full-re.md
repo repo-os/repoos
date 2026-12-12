@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -55,3 +56,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T19:43:06Z · message_delivered: 1 message(s)
 - 2026-12-12T19:55:21Z · body
 - 2026-12-12T19:58:03Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task 1363 remains active. RepoOS reports no review report yet, so there were no recorded findings to address. `repoos check --changed main` failed locally: the UI smoke test timed out waiting for fixture card 9001, reproducing the previous… · stderr: (empty)
+
