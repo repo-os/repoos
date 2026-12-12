@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T04:16:36Z"
+updated_at: "2026-12-12T04:26:55Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -69,3 +69,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T04:16:36Z · message_queued at 2026-12-12T04:16:36.721Z
 - 2026-12-12T04:16:36Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1359.md
 - 2026-12-12T04:16:36Z · message_delivered: 2 message(s)
+- 2026-12-12T04:26:55Z · body
