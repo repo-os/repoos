@@ -3,6 +3,9 @@ id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: active
+needs_input: true
+needs_input_reason: provider-failure
+needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -10,11 +13,14 @@ assigned_to: ai
 created_by: ""
 branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:20:15Z"
+updated_at: "2026-12-12T20:20:20Z"
 handoff_signal_retry_count: 1
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T20:20:20.054Z\",\"kind\":\"usage-limit\"}]"
+engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -106,3 +112,5 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:19:42Z · ↻ resuming engineer to read queued message
 - 2026-12-12T20:19:42Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Remote validation passed, including the browser gate. The local formatting, lint, and build guards have passed; the contrast and smoke checks are still running. · stderr: (empty)
 - 2026-12-12T20:20:15Z · message_delivered: 2 message(s)
+- 2026-12-12T20:20:19Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
+- 2026-12-12T20:20:20Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 1/3 crashes in 30m · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase m…
