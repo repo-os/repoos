@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
@@ -39,3 +40,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:07:08Z · status inbox→ready
 - 2026-12-12T04:07:11Z · status ready→active, branch
 - 2026-12-12T04:08:29Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 is **not implemented**. I traced the existing watch, driver brief, and attention-feed paths, but did not complete the registration, warning, notification, Settings, or dashboard changes. No files were left changed, and I did not… · stderr: Reading additional input from stdin...
+
