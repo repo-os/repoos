@@ -2,7 +2,7 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: active
+status: review
 priority: p1
 area: macos
 story: MacOS Native App
@@ -176,3 +176,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T22:31:16Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T22:46:57Z · queued message undelivered for 17m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T22:46:57Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The retry host is still progressing through the full suite with no reported failures; it has passed 187 of 842 test files. The earlier timeout was caused by the handoff’s server-side deadline, and this direct check is taking longer, so I’m… · stderr: Error: No session, task, or name matched '748e2afb-4d16-476e-8bb0-b2b62529f6f7'. To resume by session or task ID: copilot --resume=<id> To resume by name: copilot --resume=<name> To name a new session: copilot --name=<name> To pick from existing sessions: copilot --resume To start a new session with ID: copilot --sess…
+- 2026-12-12T22:46:57Z · status active→review
