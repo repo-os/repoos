@@ -99,7 +99,8 @@ export interface LandableFacts {
   changedPaths: string[] | null;
   bookkeeping: LandableBookkeepingDirs;
   mainDirty: {
-    files: string[]; checkFailed: boolean;
+    files: string[];
+    checkFailed: boolean;
     /** When true, dirty `repoos.toml` on main is a blocker, not publish churn (#1362). */
     repoosTomlUnparseable?: boolean;
   };

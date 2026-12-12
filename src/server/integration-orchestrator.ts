@@ -4387,10 +4387,7 @@ export class CloseOutOrchestrator {
                 });
               }
             } catch (err) {
-              console.error(
-                `Could not record repoos.toml checkpoint on task ${job.taskId}:`,
-                err,
-              );
+              console.error(`Could not record repoos.toml checkpoint on task ${job.taskId}:`, err);
             }
           }
         } else {

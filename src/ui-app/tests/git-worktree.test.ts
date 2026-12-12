@@ -896,7 +896,12 @@ describe("main dirty paths for close-out (#0713)", () => {
         ],
         { workDir: "work" },
       ),
-    ).toEqual(["src/a.ts", "work/reports/1015/round-1.json", "reminders/0001-a.md", "stories/launch.md"]);
+    ).toEqual([
+      "src/a.ts",
+      "work/reports/1015/round-1.json",
+      "reminders/0001-a.md",
+      "stories/launch.md",
+    ]);
     expect(
       blockingMainDirtyPaths(["repoos.toml"], { workDir: "work" }, { repoosTomlUnparseable: true }),
     ).toEqual(["repoos.toml"]);
