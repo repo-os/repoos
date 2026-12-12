@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T22:45:04Z"
+updated_at: "2026-12-12T22:45:05Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/agent-review.test.ts > agent review before human sign-off (#0101) > routes reviewer chat to its own session and serves the conversation on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: 9d6059c38c7056f85f4a88cbec827e5138096822
 review_rounds: 1
@@ -105,3 +105,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T22:43:48Z · body
 - 2026-12-12T22:45:04Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-12T22:45:04Z · message_queued at 2026-12-12T22:45:04.961Z
+- 2026-12-12T22:45:05Z · ↻ resuming engineer to read queued message
