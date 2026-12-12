@@ -138,3 +138,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T22:16:16Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T22:19:55Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-12T22:19:56Z · message_queued at 2026-12-12T22:19:56.151Z
+- 2026-12-12T22:19:56Z · ↻ resuming engineer to read queued message
