@@ -457,6 +457,9 @@ import {
   getAttention,
   getDecisions,
   getDriverBrief,
+  registerDriver,
+  heartbeatDriver,
+  unregisterDriver,
   getIntegrationPipeline,
   retryIntegration,
   refreshInstallAndRetryIntegration,
@@ -4307,6 +4310,9 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   router.register("GET", "/api/attention", getAttention);
   router.register("GET", "/api/decisions", getDecisions);
   router.register("GET", "/api/driver/brief", getDriverBrief);
+  router.register("POST", "/api/driver/register", registerDriver);
+  router.register("POST", "/api/driver/heartbeat", heartbeatDriver);
+  router.register("POST", "/api/driver/unregister", unregisterDriver);
   router.register("GET", "/api/check-plan", getCheckPlan);
   router.register("GET", "/api/local-check-slots", (_ctx, _req, res) => {
     const root = config.root;

@@ -1158,6 +1158,13 @@ Both `message` and `send-back` accept one message source: inline words, `--messa
 
 ### Driver wake-up watch
 
+A watch registers the listening driver; use `--as "name"` to identify the
+session. The latest registration replaces the previous one. While watch runs it
+renews its lease; it unregisters on exit, and a missed heartbeat expires after
+90 seconds. `repoos driver register --as "name"` registers explicitly and
+`repoos driver unregister` clears the current registration. An explicit
+registration also expires without heartbeats. Registration is advisory.
+
 `repoos watch --needs-driver` subscribes to board changes and reports actionable
 landable reviews, crashed engineers, needs-input tasks, failed close-outs, and
 eligible ready work when nothing is running. Needs-input alerts include the

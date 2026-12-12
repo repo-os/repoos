@@ -121,3 +121,41 @@ it.each([401, 403, 500])(
     }
   },
 );
+
+it("registers a named listener only after connecting and unregisters on exit", async () => {
+  const { mkdtemp, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const root = await mkdtemp(join(tmpdir(), "driver-watch-cli-"));
+  const brief = {
+    root,
+    generatedAt: new Date().toISOString(),
+    tasksByStatus: [],
+    crashedEngineers: [],
+    failedCloseOuts: [],
+    runningAgents: [],
+    queuedCloseOuts: [],
+    eligibleReadyTaskIds: ["1"],
+  };
+  const health = vi.spyOn(RepoOsApi.prototype, "health").mockResolvedValue(true);
+  const stream = vi
+    .spyOn(RepoOsApi.prototype, "fetchEventStream")
+    .mockResolvedValue(new Response(sseBody([])));
+  const request = vi
+    .spyOn(RepoOsApi.prototype, "requestOk")
+    .mockImplementation(async (_method, path) => {
+      if (path === "/api/driver/brief") return brief as never;
+      if (path === "/api/driver/register") return { driver: { id: "lease" } } as never;
+      return {};
+    });
+  const output = vi.spyOn(console, "log").mockImplementation(() => {});
+  try {
+    expect(await cmdWatch(["--needs-driver", "--as", "test driver", "--once"])).toBe(0);
+    expect(request).toHaveBeenCalledWith("POST", "/api/driver/register", { name: "test driver" });
+    expect(stream.mock.invocationCallOrder[0]).toBeLessThan(request.mock.invocationCallOrder[1]!);
+    expect(request).toHaveBeenCalledWith("POST", "/api/driver/unregister", { id: "lease" });
+  } finally {
+    vi.restoreAllMocks();
+    await rm(root, { recursive: true, force: true });
+  }
+});
