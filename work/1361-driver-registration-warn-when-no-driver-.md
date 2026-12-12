@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T13:53:50Z"
+updated_at: "2026-12-12T14:04:24Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -180,3 +180,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T13:41:14Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-12T13:41:15Z · message_delivered: 1 message(s)
 - 2026-12-12T13:53:50Z · note: handoff requested (ui-review)
+- 2026-12-12T14:04:24Z · CTO nudge: held — handoff gate is running
