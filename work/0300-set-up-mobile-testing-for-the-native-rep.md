@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T23:18:45Z"
+updated_at: "2026-12-12T23:18:47Z"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 06f9043200dc41109ce325c348fb4df00bfb7597
 review_rounds: 2
@@ -149,3 +149,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T23:14:27Z · message_delivered: 1 message(s)
 - 2026-12-12T23:18:44Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The worktree-change failure is resolved: the branch is clean at commit `25338c76`. I ran `repoos check`, but its full test step is still running. RepoOS reports handoff attempt 5 as `running` at `check`, not stale; the local polling sessio… · stderr: 2026-12-12T23:14:30.168634Z ERROR codex_core::util: Custom tool call output is missing for call id: call_08c46c58b8994771a67a2fce47bd00b7 2026-12-12T23:14:36.730387Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 96351 2026-12-12T23:14:36.735929Z ERROR codex_core::util: Custom tool call …
 - 2026-12-12T23:18:45Z · status active→review
+- 2026-12-12T23:18:47Z · note: shots: skipped — visible change, no screenshots — the diff (25 changed paths) matches no capture target; configure a target or record a manual visual check
