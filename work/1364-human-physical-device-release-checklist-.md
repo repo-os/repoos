@@ -6,11 +6,11 @@ status: inbox
 priority: p3
 area: mobile
 depends_on: ["0300"]
-assigned_to: ""
+assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-12T19:38:37Z"
-updated_at: "2026-12-12T19:38:37Z"
+updated_at: "2026-12-12T19:38:44Z"
 ---
 ## Problem
 The native Hub needs a short checklist for what only a real phone can verify before a release: biometrics, keyboard and safe-area layout, OTP sign-in, deep links, and notification handoff. Split from #0300 because it needs real hardware.
@@ -29,3 +29,4 @@ Do not start this; it needs a human with a real device.
 ## Activity
 
 - 2026-12-12T19:38:37Z · created · t@t
+- 2026-12-12T19:38:44Z · assigned_to
