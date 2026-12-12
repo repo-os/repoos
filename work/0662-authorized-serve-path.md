@@ -15,7 +15,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T16:19:55Z"
+updated_at: "2026-12-12T16:20:39Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -61,3 +61,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T16:13:55Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 2/3
 - 2026-12-12T16:14:49Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The task is **not ready for handoff**. The existing changes refresh a session’s role and membership on each request, and the two focused auth test files pass: 40 tests total. The remaining security requirements are not implemented or verif… · stderr: Reading additional input from stdin...
 - 2026-12-12T16:19:55Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
+- 2026-12-12T16:20:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains active and is **not ready for handoff**. The existing changes recheck the user’s current role for each session authorization and add no-store headers to attachment responses. The targeted auth tests passed: 40 tests acro… · stderr: Reading additional input from stdin...
