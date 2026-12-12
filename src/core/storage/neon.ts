@@ -80,10 +80,8 @@ function isSafeSegment(value: string): boolean {
 /**
  * A short, stable discriminator for the attachment base a provider is rooted
  * at (`<root>/work` vs `<root>/inputs`), so the two bases never collide in one
- * bucket and a moved checkout keeps addressing the same objects. The root
- * itself is deliberately *not* in the key beyond this hash: the story's
- * "instance and repository isolation" is a prefix concern (slice 5), and an
- * absolute path in an object key would break on a repo move.
+ * bucket. The full absolute path is hashed, so moving a checkout changes the
+ * key; existing objects require a migration before they can be read there.
  */
 export function baseDiscriminator(baseDir: string): string {
   return createHash("sha256")

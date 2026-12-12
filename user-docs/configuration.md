@@ -1878,8 +1878,30 @@ the local gitignored `.attachments/` tree first. If Neon is unreachable, reads
 serve the local original (when it exists), embedded task references keep
 working, and the UI labels the attachment **upload pending** until a verified
 cloud copy exists — never as available on faith. Local originals are not deleted
-by outage or provider-mode changes; lifecycle rules apply only after verified
-upload (see the cloud attachment storage story).
+by outage or provider-mode changes.
+
+### Attachment lifecycle limitations
+
+Deleting a task removes its Markdown file; it does not remove its attachment
+namespace. Deleting an input removes its Markdown and calls the configured
+provider to remove its attachment namespace. With local storage that removes
+the local files; with an available cloud provider it removes the cloud objects
+but leaves the local originals. These removals are not a RepoOS soft-delete or
+retention window. There is no automatic attachment orphan detection or sweep,
+so unused objects can remain indefinitely and need manual inventory and cleanup.
+
+A deleted tracked Markdown file may be recovered from Git history, including
+its attachment references, but Git does not contain the gitignored attachment
+bytes. Restoring the record does not recreate missing bytes. Keep independent
+backups of local originals and cloud objects; a cloud provider's own recovery
+features are outside RepoOS's guarantees.
+
+Cloud object keys currently depend on the absolute attachment base directory.
+A clone, a move to a different path, or a task worktree therefore addresses a
+different cloud key even with the same reference, provider settings and Neon
+credentials. Git does not transfer local originals or credentials. Do not rely
+on a clone, move or worktree to resolve these cloud attachments until portable
+key mapping and migration are supported.
 
 **Retrieval:** viewing or downloading an attachment always requires the
 RepoOS server that owns the repository (or the local file on disk). Cloud

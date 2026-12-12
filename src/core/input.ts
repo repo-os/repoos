@@ -322,10 +322,9 @@ export function saveInputAttachment(
 }
 
 /**
- * Remove an input's attachment directory. Attachments are gitignored and
- * served from disk only, so deleting an input deletes its attachments with
- * it — there is nothing to commit and nothing recoverable from git. Safe to
- * call when the directory does not exist (no attachments were ever saved).
+ * Remove an input's attachment namespace from the effective provider. Local
+ * storage removes local files; the resilient cloud provider removes remote
+ * objects while retaining its local originals.
  */
 export function removeInputAttachments(c: RepoOSConfig, id: string): void {
   attachments(c).removeNamespace(id);

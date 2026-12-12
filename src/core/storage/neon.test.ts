@@ -145,6 +145,12 @@ describe("Neon object-key mapping", () => {
     expect(key).toBe(`${baseDiscriminator(BASE)}/0123/screenshot-1.png`);
   });
 
+  it("uses different object keys after a move or into a worktree", () => {
+    const key = (base: string) => neonObjectKey({ prefix: "instance" }, base, "0123", "a.png");
+    expect(key("/repo/work")).not.toBe(key("/new-machine/repo/work"));
+    expect(key("/repo/work")).not.toBe(key("/repo-worktrees/task/work"));
+  });
+
   it("puts a configured prefix first and keeps bases apart", () => {
     const work = neonObjectKey({ prefix: "inst1" }, "/repo/work", "0123", "a.png");
     const inputs = neonObjectKey({ prefix: "inst1" }, "/repo/inputs", "0123", "a.png");
