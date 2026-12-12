@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 25338c76a5a9ecac635012f4f078f0080d13b05e
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -15,8 +17,6 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
 updated_at: "2026-12-12T23:29:28Z"
-last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
-last_handoff_failure_sha: 06f9043200dc41109ce325c348fb4df00bfb7597
 review_rounds: 2
 review_passes: 2
 review_failed_report_retries: 0
@@ -152,3 +152,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T23:18:47Z · note: shots: skipped — visible change, no screenshots — the diff (25 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T23:29:28Z · message_queued at 2026-12-12T23:29:28.274Z
 - 2026-12-12T23:29:28Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+
