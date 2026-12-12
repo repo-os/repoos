@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 1142611
+last_close_out_gate_at: "2026-12-12T16:06:09.737Z"
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
@@ -12,7 +14,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T16:06:02Z"
+updated_at: "2026-12-12T16:06:09Z"
 review_passes: 2
 review_rounds: 1
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -209,3 +211,5 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T15:46:18Z · handoff failed · ui-review handoff failed at verify · ui verification failed: timed out waiting for the task's browser capture
 - 2026-12-12T15:46:18Z · note: review pass 2: good to go
 - 2026-12-12T16:06:02Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
+- 2026-12-12T16:06:09Z · close-out gate completed in 1143s
+
