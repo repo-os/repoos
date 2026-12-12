@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T20:46:16Z"
+updated_at: "2026-12-12T20:47:59Z"
 handoff_signal_retry_count: 2
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T19:11:42.390Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -77,3 +77,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T20:44:19Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-12T20:44:20Z · note: handoff requested (cli)
 - 2026-12-12T20:46:16Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T20:47:59Z · message_delivered: 2 message(s)
