@@ -13,7 +13,6 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
 updated_at: "2026-12-12T11:54:28Z"
-check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Problem
@@ -133,3 +132,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T11:52:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation is in progress (~102/633 tests). Waiting for it to finish. · stderr: (empty)
 - 2026-12-12T11:52:50Z · message_delivered: 1 message(s)
 - 2026-12-12T11:54:28Z · CTO nudge: held — handoff gate is running
+
