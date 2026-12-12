@@ -1,10 +1,14 @@
 ---
-check_retry_count: 2
-last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: review
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)"
+debug_tldr: "Copilot couldn't resume the task's session ID, so the retry never ran — start a fresh session, rerun repoos check, then hand off again."
+debug_tldr_at: "2026-12-12T21:18:30Z"
+debug_tldr_key: "dev-error|To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -14,14 +18,16 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:18:18Z"
+updated_at: "2026-12-12T21:18:30Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 handoff_signal_retry_count: 2
-dev_error_count: 4
+dev_error_count: 5
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
@@ -153,4 +159,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:18:15Z · message_queued at 2026-12-12T21:18:15.152Z
 - 2026-12-12T21:18:15Z · note: review pass 3: needs some work
 - 2026-12-12T21:18:18Z · message_delivered: 1 message(s)
-
+- 2026-12-12T21:18:24Z · agent exited with an error (copilot) · To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)
