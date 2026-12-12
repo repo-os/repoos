@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/set-up-mobile-testing-for-the-native-rep
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:04:56Z"
+updated_at: "2026-12-12T20:09:59Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -75,3 +75,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T19:55:45Z · message_queued at 2026-12-12T19:55:45.929Z
 - 2026-12-12T19:58:22Z · message_delivered: 1 message(s)
 - 2026-12-12T20:04:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The task remains incomplete, so I have not requested handoff. I added a loopback HTTPS test fixture with deterministic sign-in, plus Playwright checks for session persistence and hostname isolation. The Android Hub CI workflow now runs tho… · stderr: 2026-12-12T20:04:56.034401Z ERROR codex_core::session: failed to record rollout items: thread 01a26bc8-cd16-7612-a9fb-dbf363821cf5 not found
+- 2026-12-12T20:09:59Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
