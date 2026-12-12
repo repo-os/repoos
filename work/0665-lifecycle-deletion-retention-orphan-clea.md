@@ -14,8 +14,10 @@ depends_on: ["0661"]
 assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T16:49:16Z"
+updated_at: "2026-12-12T16:49:17Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 4
@@ -79,3 +81,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T16:49:14Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM.)
 - 2026-12-12T16:49:15Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 4/3 crashes in 30m · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase m…
 - 2026-12-12T16:49:16Z · needs_input
+- 2026-12-12T16:49:17Z · cli_override, model_override
