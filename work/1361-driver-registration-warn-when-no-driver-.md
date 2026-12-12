@@ -9,8 +9,11 @@ depends_on: ["1360"]
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-warn-when-no-driver-
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T07:51:07Z"
+updated_at: "2026-12-12T12:19:08Z"
+last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Problem
 Follow-up to #1360 (driver registration, leases and the brief tip). The remaining part of the original plan: warn when a driver is expected but nobody is listening, and show the registered driver in the UI.
@@ -29,8 +32,109 @@ Follow-up to #1360 (driver registration, leases and the brief tip). The remainin
 ## Notes for AI
 Builds on the lease store and routes from #1360. Keep the warning advisory; it never blocks a command.
 
+## Shots
+```json
+[
+{
+"label": "Driver expected board settings",
+"target": "default",
+"route": "/settings?tab=general&section=automation",
+"highlight": "#setting-driver\\.expected"
+},
+{
+"label": "Dashboard driver row with no-driver warning",
+"target": "default",
+"route": "/control",
+"highlight": ".driver-status",
+"state": "system:driverNoListener"
+}
+]
+```
+
 ## Activity
 
 - 2026-12-12T04:53:11Z · created · t@t
 - 2026-12-12T07:50:58Z · status inbox→ready
 - 2026-12-12T07:51:07Z · status ready→active, branch
+- 2026-12-12T07:51:24Z · cli_override, model_override
+- 2026-12-12T07:59:29Z · body
+- 2026-12-12T08:04:42Z · message_queued at 2026-12-12T08:04:42.562Z
+- 2026-12-12T08:04:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:07:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:07:55Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Implementing config, attention logic, server reconciliation, and UI display. · stderr: (empty)
+- 2026-12-12T08:07:55Z · message_delivered: 1 message(s)
+- 2026-12-12T08:09:42Z · message_queued at 2026-12-12T08:09:42.627Z
+- 2026-12-12T08:09:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:12:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:12:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and handoff: checking worktree state and running the scoped check. · stderr: (empty)
+- 2026-12-12T08:12:57Z · message_delivered: 1 message(s)
+- 2026-12-12T08:14:43Z · message_queued at 2026-12-12T08:14:43.461Z
+- 2026-12-12T08:14:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:17:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:17:44Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and handoff: checking worktree state and running the scoped check. · stderr: (empty)
+- 2026-12-12T08:17:44Z · message_delivered: 1 message(s)
+- 2026-12-12T08:19:42Z · message_queued at 2026-12-12T08:19:42.572Z
+- 2026-12-12T08:19:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:22:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:22:44Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and handoff: checking worktree state and running the scoped check. · stderr: (empty)
+- 2026-12-12T08:22:45Z · message_delivered: 1 message(s)
+- 2026-12-12T08:24:42Z · message_queued at 2026-12-12T08:24:42.587Z
+- 2026-12-12T08:24:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:27:51Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:27:52Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation for this task is still running on the runner; waiting for it to finish, then verifying the result. · stderr: (empty)
+- 2026-12-12T08:27:53Z · message_delivered: 1 message(s)
+- 2026-12-12T08:29:42Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T09:01:18Z · body
+- 2026-12-12T09:23:40Z · body
+- 2026-12-12T09:49:28Z · body
+- 2026-12-12T09:53:36Z · message_queued at 2026-12-12T09:53:36.086Z
+- 2026-12-12T09:53:39Z · message_delivered: 1 message(s)
+- 2026-12-12T09:54:42Z · message_queued at 2026-12-12T09:54:42.738Z
+- 2026-12-12T09:54:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T09:59:43Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T10:03:46Z · queued message undelivered for 9m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:03:49Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Stale UI build caused the smoke failure; verifying with `repoos check`. · stderr: (empty)
+- 2026-12-12T10:04:04Z · orphaned run process stopped · pid 34097 · /Applications/Xcode.app/Contents/Developer/usr/bin/git bundle create /Users/nick/.repoos/agent-run-t · cpu 0s · age 2m
+- 2026-12-12T10:04:20Z · orphaned run process stopped · pid 34133 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 45s · age 2m
+- 2026-12-12T10:04:28Z · message_delivered: 1 message(s)
+- 2026-12-12T10:04:43Z · message_queued at 2026-12-12T10:04:43.525Z
+- 2026-12-12T10:04:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:07:47Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:07:48Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Stale UI build caused the smoke failure; verifying with `repoos check`. · stderr: (empty)
+- 2026-12-12T10:07:49Z · message_delivered: 1 message(s)
+- 2026-12-12T10:09:43Z · message_queued at 2026-12-12T10:09:43.165Z
+- 2026-12-12T10:09:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:12:48Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:12:48Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation still in progress; polling for completion while UI smoke stays green. · stderr: (empty)
+- 2026-12-12T10:12:48Z · message_delivered: 1 message(s)
+- 2026-12-12T10:14:43Z · message_queued at 2026-12-12T10:14:43.319Z
+- 2026-12-12T10:14:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:19:37Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:19:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Forcing a full rebuild — smoke failures look like a stale `dist/` build. · stderr: (empty)
+- 2026-12-12T10:19:38Z · orphaned run process stopped · pid 75322 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check --step ui-smoke · cpu 1s · age 2m
+- 2026-12-12T10:19:39Z · orphaned run process stopped · pid 75323 · rg ui-smoke|All checks|failed · cpu 0s · age 2m
+- 2026-12-12T10:19:43Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T10:19:52Z · message_delivered: 1 message(s)
+- 2026-12-12T10:24:43Z · message_queued at 2026-12-12T10:24:43.335Z
+- 2026-12-12T10:24:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:29:43Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T10:46:22Z · body
+- 2026-12-12T11:23:23Z · message_queued at 2026-12-12T11:23:23.556Z
+- 2026-12-12T11:23:27Z · message_delivered: 1 message(s)
+- 2026-12-12T11:44:46Z · message_queued at 2026-12-12T11:44:46.555Z
+- 2026-12-12T11:44:46Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T11:47:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T11:47:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Adding a single retry for the flaky board fixture wait and reducing the per-attempt timeout so handoff checks don't hit the 30-minute deadline. · stderr: (empty)
+- 2026-12-12T11:47:50Z · message_delivered: 1 message(s)
+- 2026-12-12T11:49:46Z · message_queued at 2026-12-12T11:49:46.703Z
+- 2026-12-12T11:49:46Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T11:52:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T11:52:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation is in progress (~102/633 tests). Waiting for it to finish. · stderr: (empty)
+- 2026-12-12T11:52:50Z · message_delivered: 1 message(s)
+- 2026-12-12T11:54:28Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T12:15:15Z · note: ui verification failed: ui verification failed (3 issue(s)): [missing-target] Driver expected board settings (target "default"): highlight #setting-driver.expected matched nothing on /settings?tab=general&section=automation (http://127.0.0.1:36579/settings?tab=general&section=automation); [missing-target] Dashboard driver row with no-driver warning (target "default"): highlight .driver-status matched nothing on / (http://127.0.0.1:36579/work?shotState=system:driverNoListener); [route] Dashboard
+- 2026-12-12T12:15:15Z · handoff failed · check failed after 2 automatic retries · ui verification failed (3 issue(s)): [missing-target] Driver expected board settings (target "default"): highlight #setting-driver.expected matched nothing on /settings?tab=general&section=automation (http://127.0.0.1:36579/settings?tab=general&section=automation); [missing-target] Dashboard driver row with no-driver warning (target "default"): highlight .driver-status matched nothing on / (http://127.0.0.1:36579/work?shotState=system:driverNoListener); [route] Dashboard driver row with no-driver warning: declared route / but the browser landed on /work?shotState=system:driverNoListener (login or redirect?) (captured http://127.0.0.1:36579/work?shotState=system:driverNoListener) (http://127.0.0.1:36579/work?shotState=system:driverNoListener)
+- 2026-12-12T12:15:16Z · message_queued at 2026-12-12T12:15:16.122Z
+- 2026-12-12T12:18:23Z · watchdog: restarting engineer because a queued message waited 3m with no live process
+- 2026-12-12T12:18:25Z · message_delivered: 1 message(s)
+- 2026-12-12T12:18:59Z · body

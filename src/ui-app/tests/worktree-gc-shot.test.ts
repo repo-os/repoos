@@ -127,6 +127,20 @@ describe("Control dashboard pressure state fixtures (#1210)", () => {
     },
   );
 
+  it("shows driver no-listener warning on Mission Control (#1361)", () => {
+    const pinia = createPinia();
+    setActivePinia(pinia);
+    window.history.replaceState({}, "", "/control?shotState=system%3AdriverNoListener");
+    const repo = useRepoStore();
+    repo.health = { isPreviewBuild: true } as Health;
+    applyShotPreviewFixture(repo, "system:driverNoListener");
+
+    wrapper = mount(SystemResourcePanel, { global: { plugins: [pinia] } });
+    const row = wrapper.get(".driver-status");
+    expect(row.text()).toContain("no driver");
+    expect(row.find(".driver-status-warn").text()).toBe("No driver is listening");
+  });
+
   it("keeps a populated process row available for desktop and narrow captures", async () => {
     const pinia = createPinia();
     setActivePinia(pinia);
