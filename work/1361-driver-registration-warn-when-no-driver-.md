@@ -123,3 +123,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T11:23:23Z · message_queued at 2026-12-12T11:23:23.556Z
 - 2026-12-12T11:23:27Z · message_delivered: 1 message(s)
 - 2026-12-12T11:44:46Z · message_queued at 2026-12-12T11:44:46.555Z
+- 2026-12-12T11:44:46Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
