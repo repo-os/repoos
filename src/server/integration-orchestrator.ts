@@ -1402,6 +1402,13 @@ export class CloseOutOrchestrator {
       if (!latest.ok) return latest;
       const newPaths = latest.files.filter((path) => !dirty.includes(path));
       const removed = dirty.filter((path) => !latest.files.includes(path));
+      if (latest.files.includes(REPOOS_CONFIG_REL) && dirtyRepoosTomlUnparseable(root)) {
+        return {
+          ok: false,
+          reason:
+            "repoos.toml has uncommitted changes that do not parse at publish preparation; the candidate was NOT merged. Fix repoos.toml on main and retry.",
+        };
+      }
       // Only task markdown may join the set mid-preparation. Every other new
       // path is exactly the ambiguous/human-work case the old guard named.
       blockingNew = newPaths.filter((path) => {
@@ -4347,6 +4354,13 @@ export class CloseOutOrchestrator {
           isTaskMarkdownBookkeepingPath(p, churnDirs.workDir) ||
           bookkeepingDirsForChurn.some((prefix) => p.startsWith(prefix)) ||
           p === "repoos.toml";
+        if (untouchedDirty.includes(REPOOS_CONFIG_REL) && dirtyRepoosTomlUnparseable(root)) {
+          return {
+            ok: false,
+            reason:
+              "repoos.toml has uncommitted changes that do not parse at publish time; the candidate was NOT merged. Fix repoos.toml on main and retry.",
+          };
+        }
         const onlySafeChurn = untouchedDirty.every(isSafeChurn);
         if (onlySafeChurn) {
           // A live writer can still hold `index.lock` for a moment. Retry this

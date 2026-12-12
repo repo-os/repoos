@@ -836,6 +836,43 @@ export function parseFlatToml(text: string): Record<string, unknown> {
 }
 
 /**
+ * True when the text has a non-comment line that is not a header, key/value, or
+ * part of a supported multi-line string — the same structural lines
+ * `parseFlatToml` would skip without assigning. Used to block close-out on an
+ * unparseable dirty `repoos.toml` (#1362); multi-line continuations are consumed
+ * like the parser, so lines inside `'''…'''` / `"""…"""` are not false positives.
+ */
+export function flatTomlHasUnparsedStructuralLines(text: string): boolean {
+  const rawLines = text.replace(/\r\n/g, "\n").split("\n");
+  let idx = 0;
+  while (idx < rawLines.length) {
+    const rawLine = rawLines[idx]!;
+    idx++;
+    const stripped = stripTomlComment(rawLine);
+    const line = stripped.trim();
+    if (!line) continue;
+    if (/^\[\[([^\]]+)\]\]$/.test(line)) continue;
+    if (/^\[([^\]]+)\]$/.test(line)) continue;
+    const kvMatch = stripped.match(/^\s*([A-Za-z0-9_.-]+)\s*=\s*(.*)$/);
+    if (!kvMatch) return true;
+    const multiStart = kvMatch[2]!.trimStart();
+    if (multiStart.startsWith("'''") || multiStart.startsWith('"""')) {
+      const delimiter = multiStart.startsWith("'''") ? "'''" : '"""';
+      let raw = multiStart;
+      let close = findTomlMultiLineClose(raw, 3, delimiter);
+      while (close === -1 && idx < rawLines.length) {
+        raw += `\n${rawLines[idx]!}`;
+        idx++;
+        close = findTomlMultiLineClose(raw, 3, delimiter);
+      }
+      if (close === -1) return true;
+      continue;
+    }
+  }
+  return false;
+}
+
+/**
  * Parse `[board.columns]` from the flat TOML output. Invalid entries (blank,
  * non-string, >40 chars after trim, or duplicate of another column's final
  * label) fall back to the default for that column. Returns undefined when no

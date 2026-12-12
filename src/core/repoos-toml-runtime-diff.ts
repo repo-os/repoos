@@ -4,7 +4,7 @@
  * parse failure — stays a close-out blocker.
  */
 import { isAutomaticPauseReason } from "./budget-runtime-state.js";
-import { parseFlatToml } from "./config.js";
+import { flatTomlHasUnparsedStructuralLines, parseFlatToml } from "./config.js";
 
 function commentLines(text: string): string[] {
   return text
@@ -14,9 +14,9 @@ function commentLines(text: string): string[] {
 }
 
 /** Lines the toml parser skips that are not blanks or comments. */
-/** Non-comment lines `parseFlatToml` does not consume — a parse/structure failure. */
+/** True when the text has structural lines `parseFlatToml` would not assign (#1362). */
 export function repoosTomlHasUnparsedContent(text: string): boolean {
-  return looseLines(text).length > 0;
+  return flatTomlHasUnparsedStructuralLines(text);
 }
 
 function looseLines(text: string): string[] {
