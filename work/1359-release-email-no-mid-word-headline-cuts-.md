@@ -2,14 +2,14 @@
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T03:40:43Z"
+updated_at: "2026-12-12T03:42:17Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -48,3 +48,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:32:08Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T03:32:36Z · message_delivered: 1 message(s)
 - 2026-12-12T03:40:43Z · body
+- 2026-12-12T03:42:17Z · status active→review
