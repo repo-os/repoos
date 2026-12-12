@@ -65,6 +65,7 @@ build_command = "xcodebuild -project macos/RepoOSHub.xcodeproj -scheme RepoOSHub
 launch_command = "open -W {outputDir}/DerivedData/Build/Products/Debug/RepoOSHub.app"
 stop = "osascript -e 'tell application \\\"RepoOSHub\\\" to quit'"
 
+# Replace YOUR-SIMULATOR-UDID with the agreed owned simulator UDID.
 [[preview.targets]]
 name = "iOS Simulator"
 kind = "native"
@@ -72,9 +73,9 @@ platform = "ios"
 areas = ["ios"]
 device = "iPhone 17"
 launch_mode = "handoff"
-build_command = "xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath {outputDir}/DerivedData build"
-launch_command = "xcrun simctl bootstatus 'iPhone 17' -b && xcrun simctl install booted {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch booted com.example.app"
-stop = "xcrun simctl terminate booted com.example.app"
+build_command = "xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination 'platform=iOS Simulator,id=YOUR-SIMULATOR-UDID' -derivedDataPath {outputDir}/DerivedData build"
+launch_command = "xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app"
+stop = "xcrun simctl terminate YOUR-SIMULATOR-UDID com.example.app"
 
 [[preview.targets]]
 name = "Android Emulator"
@@ -295,13 +296,15 @@ hard-coded to Apple/Android tooling.
   A `.app` window can also be captured with `screencapture -l <windowid> "$REPOOS_SHOT_DIR/x.png"`
   (`requires = "screencapture"`), though the offscreen render is the deterministic
   choice in CI.
-- **iOS simulator.** Boot a simulator, then:
+- **iOS simulator.** Use the agreed device UDID and coordinate exclusive use as
+  described in the [shared iOS host guide](../user-docs/shared-ios-host.md).
+  Boot that simulator, then:
   ```toml
   [[shot.targets]]
   name = "iOS app"
   areas = ["ios"]
   paths = ["ios/**"]
-  command = "xcrun simctl io booted screenshot \"$REPOOS_SHOT_DIR/home.png\""
+  command = "xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
   requires = "xcrun"
   ```
 - **Android emulator.** Boot an AVD, then:

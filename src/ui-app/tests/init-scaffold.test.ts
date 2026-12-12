@@ -848,11 +848,15 @@ describe("existing AGENTS.md RepoOS guidance", () => {
     expect(existing + addition).toContain("Use the RepoOS UI or `repoos` commands");
   });
 
-  it("does not offer a duplicate addition when RepoOS guidance is already present", () => {
-    expect(repoOSAgentsSectionAddition(`${REPOOS_AGENTS_SECTION_MARKER}\n\n## RepoOS`)).toBeNull();
-    expect(
-      repoOSAgentsSectionAddition("This repo uses **RepoOS** for task tracking.\n"),
-    ).toBeNull();
+  it.each([
+    ["marked appendix", `${REPOOS_AGENTS_SECTION_MARKER}\n\n## RepoOS\n`],
+    ["fresh scaffold", "This repo uses **RepoOS** for task tracking.\n"],
+    ["existing RepoOS wording", "This repository uses RepoOS for task tracking.\n"],
+  ])("offers only the missing iOS guidance for %s, once", (_label, existing) => {
+    const addition = repoOSAgentsSectionAddition(existing);
+    expect(addition).toContain("https://docs.repoos.org/shared-ios-host");
+    expect(addition).not.toContain(REPOOS_AGENTS_SECTION_MARKER);
+    expect(repoOSAgentsSectionAddition(existing + addition)).toBeNull();
   });
 
   it("uses the configured workDir in the addition", () => {

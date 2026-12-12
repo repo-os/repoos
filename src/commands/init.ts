@@ -422,17 +422,19 @@ ${IOS_HOST_GUIDANCE}
 
 /**
  * Return the exact addition that `repoos init` may offer for an existing
- * AGENTS.md, or null when this repository already documents RepoOS.
+ * AGENTS.md, or null when the relevant guidance is already present.
  */
 export function repoOSAgentsSectionAddition(existing: string, workDir = "work"): string | null {
-  if (
+  const alreadyHasRepoOS =
     existing.includes(REPOOS_AGENTS_SECTION_MARKER) ||
     /this repo uses \*\*repoos\*\*/i.test(existing) ||
-    /this repository uses repoos/i.test(existing)
-  ) {
-    return null;
+    /this repository uses repoos/i.test(existing);
+  const separator = existing.endsWith("\n") ? "\n" : "\n\n";
+  if (alreadyHasRepoOS) {
+    if (existing.includes("https://docs.repoos.org/shared-ios-host")) return null;
+    return separator + IOS_HOST_GUIDANCE + "\n";
   }
-  return (existing.endsWith("\n") ? "\n" : "\n\n") + REPOOS_AGENTS_SECTION(workDir);
+  return separator + REPOOS_AGENTS_SECTION(workDir);
 }
 
 function repoosToml(namespace: string, areas: string[] = [], previewStub = false): string {

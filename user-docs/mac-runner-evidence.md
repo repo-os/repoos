@@ -14,8 +14,9 @@ specific to the capturing application and its execution context.
   render**; include the test command and results. This demonstrates the rendered
   view at the chosen size, not actual window sizing, focus, animations or input.
   AppKit rendering may still require a window-server connection.
-- **iOS Simulator:** use `xcrun simctl io booted screenshot screenshot.png`
-  after booting the intended simulator and opening the app. Label the device,
+- **iOS Simulator:** use `xcrun simctl io YOUR-SIMULATOR-UDID screenshot screenshot.png`
+  with the agreed owned device UDID after booting it and opening the app.
+  Coordinate exclusive use as described in the [shared iOS host guide](shared-ios-host.md). Label the device,
   OS and state. This does not prove Mac window behaviour.
 - **Owner's Mac:** when the missing behaviour needs a real window, ask the owner
   to capture it on a Mac with a display and attach the image with its build,

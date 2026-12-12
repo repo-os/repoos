@@ -1288,6 +1288,9 @@ row is a **command that renders image files offscreen**, which RepoOS collects a
 the task's shots with the same captions, stale-tree detection, Changes-tab
 display and gitignore rules as web shots (#0761).
 
+Replace `YOUR-SIMULATOR-UDID` with the agreed owned device and coordinate
+exclusive use as described in the [shared iOS host guide](shared-ios-host.md).
+
 ```toml
 [[shot.targets]]
 name = "macOS app"
@@ -1302,7 +1305,7 @@ timeoutMs = 120000
 name = "iOS app"
 areas = ["ios"]
 paths = ["ios/**"]
-command = "xcrun simctl io booted screenshot \"$REPOOS_SHOT_DIR/home.png\""
+command = "xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
 requires = "xcrun"
 ```
 
