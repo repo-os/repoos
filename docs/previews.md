@@ -308,8 +308,8 @@ hard-coded to Apple/Android tooling.
   name = "iOS app"
   areas = ["ios"]
   paths = ["ios/**"]
-  command = "ios-sim run sh -c 'xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
-  requires = "xcrun"
+  command = "ios-sim run sh -c 'xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination \"platform=iOS Simulator,id=YOUR-SIMULATOR-UDID\" -derivedDataPath \"$REPOOS_SHOT_DIR/DerivedData\" build && xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID \"$REPOOS_SHOT_DIR/DerivedData/Build/Products/Debug-iphonesimulator/App.app\" && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
+  requires = "ios-sim"
   ```
 - **Android emulator.** Boot an AVD, then:
   ```toml
