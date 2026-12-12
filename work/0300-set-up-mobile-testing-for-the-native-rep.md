@@ -17,7 +17,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:54:17Z"
+updated_at: "2026-12-12T21:03:23Z"
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
@@ -116,3 +116,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:54:15Z · note: shots: skipped — visible change, no screenshots — the diff (15 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T20:54:16Z · message_queued at 2026-12-12T20:54:16.197Z
 - 2026-12-12T20:54:17Z · status review→active
+- 2026-12-12T21:03:23Z · message_queued at 2026-12-12T21:03:23.309Z
