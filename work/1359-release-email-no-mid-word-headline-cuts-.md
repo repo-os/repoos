@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-12T04:30:56Z"
-review_passes: 4
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — The v0.5.102 subject fallback exposes commit metadata instead of summarizing the change.
@@ -14,6 +12,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
+updated_at: "2026-12-12T04:38:00Z"
+review_passes: 4
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -76,4 +76,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T04:30:54Z · note: review pass 4: needs some work
 - 2026-12-12T04:30:55Z · needs_input
 - 2026-12-12T04:30:55Z · needs_input
-
+- 2026-12-12T04:38:00Z · status review→active
