@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: review
+status: active
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -18,6 +18,7 @@ cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
 updated_at: "2026-12-12T18:29:42Z"
+review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -114,3 +115,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T18:28:56Z · needs_input (review-failed) cleared for review again by human
 - 2026-12-12T18:29:41Z · note: review pass 5: needs some work
 - 2026-12-12T18:29:42Z · message_delivered: 1 message(s)
+- 2026-12-12T18:29:42Z · status review→active
