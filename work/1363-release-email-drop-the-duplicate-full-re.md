@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T23:16:16Z"
+updated_at: "2026-12-12T23:18:44Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/agent-review.test.ts > agent review before human sign-off (#0101) > routes reviewer chat to its own session and serves the conversation on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: 9d6059c38c7056f85f4a88cbec827e5138096822
 review_rounds: 1
@@ -112,3 +112,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T23:14:27Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T23:14:27Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The remote gate has progressed into the full test step, with the reported reviewer-related areas passing so far. No code change appears justified by the isolated reproduction; I’ll use the completed gate result to confirm whether the remot… · stderr: (empty)
 - 2026-12-12T23:16:16Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T23:18:44Z · message_delivered: 1 message(s)
