@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: docs/attachment-lifecycle.md, docs/neon-object-storage.md, src/core/attachment-lifecycle.test.ts, src/core/storage/neon.test.ts, src/core/storage/neon.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
-last_handoff_failure_sha: ca02c9d4807f105cc8e21f10997b34391da61550
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -19,7 +17,9 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T22:28:54Z"
+updated_at: "2026-12-12T22:31:17Z"
+last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: docs/attachment-lifecycle.md, docs/neon-object-storage.md, src/core/attachment-lifecycle.test.ts, src/core/storage/neon.test.ts, src/core/storage/neon.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
+last_handoff_failure_sha: ca02c9d4807f105cc8e21f10997b34391da61550
 review_passes: 3
 review_rounds: 2
 review_failed_report_retries: 0
@@ -164,4 +164,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:19:55Z · message_delivered: 1 message(s)
 - 2026-12-12T22:28:53Z · message_queued at 2026-12-12T22:28:53.445Z
 - 2026-12-12T22:28:54Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: docs/attachment-lifecycle.md, docs/neon-object-storage.md, src/core/attachment-lifecycle.test.ts, src/core/storage/neon.test.ts, src/core/storage/neon.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
-
+- 2026-12-12T22:31:17Z · CTO nudge: held — an undelivered message is already queued
