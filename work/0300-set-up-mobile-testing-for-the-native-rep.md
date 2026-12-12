@@ -5,7 +5,7 @@ type: feature
 status: ready
 needs_input: true
 needs_input_reason: needs-human-step
-needs_input_detail: "Decision model unavailable; keyword result used. Acceptance criteria mention a real device, physical hardware, accounts, credentials, or third-party registration — split that verification into a separate human-only task. (matched: physical hardware — \"A concise physical-device release checklist covers biometrics, keyboard/safe-area layout, OTP auth, deep links, and notification handoff.\")"
+needs_input_detail: "Decision model unavailable; keyword result used. Acceptance criteria mention a real device, physical hardware, accounts, credentials, or third-party registration — split that verification into a separate human-only task. (matched: physical hardware — \"(The physical-device release checklist moved to human task #1364.)\")"
 priority: p2
 area: mobile
 story: RepoOS Hub for Mobile
