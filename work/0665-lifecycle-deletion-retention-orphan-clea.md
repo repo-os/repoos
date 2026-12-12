@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T18:29:41Z"
+review_failed_report_retries: 0
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -17,8 +19,6 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T18:29:41Z"
-review_failed_report_retries: 2
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 6
@@ -112,3 +112,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T17:41:13Z · needs_input
 - 2026-12-12T18:28:56Z · needs_input (review-failed) cleared for review again by human
 - 2026-12-12T18:29:41Z · note: review pass 5: needs some work
+
