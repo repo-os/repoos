@@ -12,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T22:01:16Z"
+updated_at: "2026-12-12T22:05:10Z"
 last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
 review_rounds: 2
@@ -169,3 +169,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:59:37Z · note: shots: skipped — visible change, no screenshots — the diff (18 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:59:37Z · note: handoff requested (cli)
 - 2026-12-12T22:01:16Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T22:05:10Z · message_delivered: 2 message(s)
