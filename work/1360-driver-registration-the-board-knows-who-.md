@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T05:20:52.021Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
@@ -62,3 +64,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T05:19:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T05:20:48Z · message_queued at 2026-12-12T05:20:48.396Z
 - 2026-12-12T05:20:51Z · message_delivered: 1 message(s)
+
