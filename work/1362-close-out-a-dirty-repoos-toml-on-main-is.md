@@ -37,3 +37,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T09:00:49Z · status ready→active, branch
 - 2026-12-12T09:00:57Z · cli_override, model_override
 - 2026-12-12T09:14:42Z · message_queued at 2026-12-12T09:14:42.502Z
+- 2026-12-12T09:14:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
