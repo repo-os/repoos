@@ -123,3 +123,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T10:57:08Z · note: handoff requested (ui-review)
 - 2026-12-12T11:01:22Z · body
 - 2026-12-12T11:04:31Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T11:04:31Z · message_queued at 2026-12-12T11:04:31.158Z
