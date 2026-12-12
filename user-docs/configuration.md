@@ -1880,28 +1880,29 @@ working, and the UI labels the attachment **upload pending** until a verified
 cloud copy exists — never as available on faith. Local originals are not deleted
 by outage or provider-mode changes.
 
-### Attachment lifecycle limitations
+### Attachment lifecycle
 
-Deleting a task removes its Markdown file; it does not remove its attachment
-namespace. Deleting an input removes its Markdown and calls the configured
-provider to remove its attachment namespace. With local storage that removes
-the local files; with an available cloud provider it removes the cloud objects
-but leaves the local originals. These removals are not a RepoOS soft-delete or
-retention window. There is no automatic attachment orphan detection or sweep,
-so unused objects can remain indefinitely and need manual inventory and cleanup.
+Deleting a task or input removes its Markdown record and triggers removal of
+that record's attachment namespace. Local-only deletion removes the local
+attachment bytes; cloud-mode deletion attempts to remove remote objects and
+retains local originals. There is no soft-delete grace period. Remote namespace
+removal is best-effort; RepoOS has no retry queue or scheduled orphan sweep, so
+failed deletions and older orphan objects can remain.
 
 A deleted tracked Markdown file may be recovered from Git history, including
 its attachment references, but Git does not contain the gitignored attachment
-bytes. Restoring the record does not recreate missing bytes. Keep independent
-backups of local originals and cloud objects; a cloud provider's own recovery
-features are outside RepoOS's guarantees.
+bytes. Cloud-mode local originals retained by deletion may allow a restored task
+to resolve; local-only deletion and input restoration do not recreate missing
+bytes. Keep independent backups of local originals and cloud objects; a cloud
+provider's own recovery features are outside RepoOS's guarantees.
 
-Cloud object keys currently depend on the absolute attachment base directory.
-A clone, a move to a different path, or a task worktree therefore addresses a
-different cloud key even with the same reference, provider settings and Neon
-credentials. Git does not transfer local originals or credentials. Do not rely
-on a clone, move or worktree to resolve these cloud attachments until portable
-key mapping and migration are supported.
+Neon object keys use the configured Git `origin` remote and logical attachment
+base, so a clone or task worktree with the same origin resolves the same cloud
+objects when configured with the same provider credentials, endpoint/bucket and
+prefix. Repositories without an origin use a path-derived fallback and are not
+portable. Git does not transfer local originals or credentials. Objects written
+under the former path-derived key remain readable at their original path; move
+them while the original checkout or its local mirror is available.
 
 **Retrieval:** viewing or downloading an attachment always requires the
 RepoOS server that owns the repository (or the local file on disk). Cloud

@@ -77,6 +77,11 @@ export function taskAttachmentStore(config: RepoOSConfig) {
   );
 }
 
+/** Remove the deleted task's attachment namespace from the effective store. */
+export function removeTaskAttachments(config: RepoOSConfig, taskId: string): void {
+  taskAttachmentStore(config).removeNamespace(taskId);
+}
+
 /**
  * Resolve a task attachment reference to its stored bytes. `fileParam` is the
  * `:file` route segment (possibly URI-encoded). Returns null on traversal,

@@ -113,13 +113,20 @@ but explained as unavailable.
 An object key is `<prefix>/<base>/<namespace>/<name>`:
 
 - `prefix` — the configured `REPOOS_NEON_STORAGE_PREFIX` (instance isolation).
-- `base` — a 16-char hash of the attachment base directory, so `work` and
-  `inputs` never collide and a moved checkout keeps addressing the same objects
-  (the absolute path is deliberately *not* in the key).
+- `base` — a 16-char hash of the Git origin remote and logical attachment base,
+  so clones and linked worktrees of one repository address the same objects;
+  `work` and `inputs` remain distinct. A repository without an `origin` remote
+  falls back to its absolute base path and is not portable.
 - `namespace`/`name` — the task/input id and file name.
 
+Objects written before the origin-based key change used an absolute-path hash.
+The provider still reads and removes those legacy keys from the original path,
+but a moved clone cannot infer that old path. Migrate such objects while the
+original checkout or its local mirror is available.
+
 Cross-repository and cross-instance isolation, and the negative tests proving
-them, are slice 5 (#0662); this layout is what that slice builds on.
+them, are slice 5 (#0662); repository identity comes from the origin remote and
+instance identity from the configured prefix.
 
 ## Open questions this task resolves
 

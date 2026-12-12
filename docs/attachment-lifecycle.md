@@ -7,11 +7,11 @@ currently no general retention service or scheduled orphan collector.
 ## Deletion and retention
 
 Task deletion removes the task Markdown file (and commits the tracked-file
-removal where applicable). It does not remove attachment objects or local
-attachment originals. In cloud mode, both the remote object and local mirror
-remain. The task's opaque attachment URL is no longer discoverable from the
-deleted Markdown, but the object is still addressable if the task record is
-restored with its original id and body.
+removal where applicable), then removes its attachment namespace. In local-only
+mode this hard-deletes the task's local attachment files. In cloud mode the
+namespace removal targets cloud objects while preserving local originals. A
+restored task record with its original id and body can still resolve those
+local originals when the remote object is gone.
 
 Input deletion removes its Markdown and then calls `removeNamespace`. In
 local-only mode this removes the local attachment files immediately. In cloud
@@ -31,18 +31,18 @@ resolve.
 
 ## Orphans and cleanup
 
-There is no scheduled or startup orphan sweep, no parent/reference inventory,
-and no automatic cleanup for task deletion. In cloud mode, an input deletion
-directly attempts a namespace removal, but this is not a general orphan
-collector and does not verify references in other records. A task object left
-behind after deletion can therefore persist indefinitely unless an operator
-removes it through storage administration or a later explicit cleanup.
+There is no scheduled or startup orphan sweep or parent/reference inventory.
+Task and input deletion are the cleanup triggers: after removing a record,
+RepoOS asks the configured provider to remove that record's namespace. A
+successful request removes the namespace immediately; the cleanup is scoped to
+that id and does not scan or delete other records' references.
 
 The resilient cloud provider's `remove` and `removeNamespace` target only the
 remote provider; they do not delete the local mirror. Conversely, local-only
-provider removal deletes local files. No claim is made that cloud originals
-are eventually cleaned or that a sweep is safe against shared references:
-there is currently no such sweep.
+provider removal deletes local files. Neon namespace removal is best-effort:
+provider listing/deletion failures are swallowed by the storage interface and
+can leave remote objects behind. There is no retry queue or periodic cleanup
+for failed deletions or orphan objects predating this deletion trigger.
 
 ## Clone, move, restore, and worktrees
 
@@ -52,21 +52,27 @@ The local provider's `.attachments` data is gitignored and is not included in a
 clone. Neon objects require the new server to have the same provider selection,
 credentials, endpoint/bucket, and prefix.
 
-Neon object keys also include a hash of the absolute attachment base directory.
-Consequently, a clone at a different path, a moved checkout, and a task
-worktree use different object keys: the existing cloud object will not resolve
-there merely because the Markdown reference is unchanged. This slice does not
-provide a relocation/migration mechanism or guarantee cloud reachability in
-those locations. A restored task at the same path can resolve retained task
-objects; restoring a deleted input does not recreate its bytes. No local
-original is rebuilt from the opaque reference.
+Neon object keys use the configured origin remote's identity and the logical
+attachment base (`work` or `inputs`), not the checkout's absolute path.
+Repositories without an origin fall back to a path-derived identity and are not
+portable. Moving or cloning a repository with the same origin, provider
+configuration, credentials, endpoint/bucket, and prefix therefore addresses the
+same cloud objects. Existing objects written under the former path-derived key
+remain readable at their original path; they are not automatically discoverable
+from a different path unless migrated while the old location or a local original
+is available.
 
-In a task worktree, Markdown still contains the same `/api/tasks/<id>/attachments
-/<objectName>` route, but the resolver is rooted in that worktree's configured
-`work` directory. Since Neon key derivation hashes that absolute directory,
-the worktree's cloud lookup is not equivalent to the main checkout's lookup.
-Local originals are also filesystem-local and are not copied merely by
-checking out a worktree. Cross-worktree cloud access is therefore not promised.
+Restoring a task after deletion can use the preserved local original in cloud
+mode, but local-only deletion removes its bytes. Restoring a deleted input does
+not recreate bytes that were removed. No local original is rebuilt from an
+opaque reference.
+
+In a task worktree, Markdown contains the same
+`/api/tasks/<id>/attachments/<objectName>` route. Its resolver is rooted in
+that worktree's own configured `work` directory, but Neon derives the same key
+from the shared Git origin and logical base. Cloud-backed reads therefore do
+not depend on a path present only in the main checkout. Local originals remain
+filesystem-local and are not copied merely by checking out a worktree.
 
 These are current implementation limits, not durability guarantees. In
 particular, cloud storage does not make the owning RepoOS server remotely
@@ -75,10 +81,9 @@ access to it.
 
 ## Evidence
 
-`src/core/attachment-lifecycle.test.ts` exercises task deletion/record restore,
-input namespace deletion, preservation of local mirrors, and isolation from
-other inputs. `src/core/storage/neon.test.ts` verifies that the generated key
-changes for a moved checkout and a worktree, and that keys remain separated by
-attachment base. Those tests intentionally document the current absence of
-portable path identity and a general orphan sweep; they do not assert either
-feature exists.
+`src/core/attachment-lifecycle.test.ts` exercises task deletion cleanup and
+record restore from the retained local mirror, input namespace deletion,
+preservation of local mirrors, and isolation from other inputs.
+`src/core/storage/neon.test.ts` verifies same-origin clone/worktree key
+stability, separation between repositories and attachment bases, and fallback
+reads for objects written under the former path-derived key.

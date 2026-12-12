@@ -8,13 +8,17 @@ import { createResilientAttachmentProvider } from "./attachment-resilience.js";
 import { localStorageProvider } from "./storage/local.js";
 import { registerStorageProvider, unregisterStorageProvider } from "./storage/index.js";
 import { deleteTaskFile } from "../server/write.js";
-import { resolveTaskAttachmentReference, taskAttachmentApiPath } from "./attachment-reference.js";
+import {
+  removeTaskAttachments,
+  resolveTaskAttachmentReference,
+  taskAttachmentApiPath,
+} from "./attachment-reference.js";
 import type { StorageProvider } from "./storage/types.js";
 
 const providerId = "lifecycle-test-cloud";
 
-describe("attachment lifecycle limitations (#0665)", () => {
-  it("retains task bytes and other references after task deletion and record restore", async () => {
+describe("attachment lifecycle (#0665)", () => {
+  it("keeps other namespaces intact when only the task file is unlinked", async () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-"));
     try {
       const repo = createRepoOS(root);
@@ -35,7 +39,7 @@ describe("attachment lifecycle limitations (#0665)", () => {
     }
   });
 
-  it("leaves cloud task objects orphaned after deletion and resolves them after same-id restore", async () => {
+  it("cleans a deleted task's cloud namespace and resolves a restored record from its local mirror", async () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-"));
     const objects = new Map<string, Buffer>();
     const cloud: StorageProvider = {
@@ -66,21 +70,29 @@ describe("attachment lifecycle limitations (#0665)", () => {
       const repo = createRepoOS(root);
       repo.config.storage = { provider: providerId };
       const task = repo.createTask({ title: "cloud deleted task" });
+      const other = repo.createTask({ title: "other task" });
       const objectName = "att_lifecycle.png";
       const bytes = Buffer.from("cloud bytes");
-      cloud.put(task.id, objectName, bytes);
+      const local = localStorageProvider(join(root, repo.config.workDir));
+      const store = createResilientAttachmentProvider(join(root, repo.config.workDir), providerId);
+      store.put(task.id, objectName, bytes);
+      store.put(other.id, objectName, Buffer.from("other bytes"));
       const original = readFileSync(task.absPath, "utf8");
       const ref = taskAttachmentApiPath(task.id, objectName);
       writeFileSync(task.absPath, `${original}\n![evidence](${ref})\n`);
       const withReference = readFileSync(task.absPath);
 
       await deleteTaskFile(repo.config, task.absPath);
-      expect(objects.get(`${task.id}/${objectName}`)?.toString()).toBe("cloud bytes");
+      removeTaskAttachments(repo.config, task.id);
+      expect(objects.has(`${task.id}/${objectName}`)).toBe(false);
+      expect(local.get(task.id, objectName)?.toString()).toBe("cloud bytes");
 
       writeFileSync(task.absPath, withReference);
       expect(
         resolveTaskAttachmentReference(repo.config, task.id, objectName)?.data.toString(),
       ).toBe("cloud bytes");
+      expect(objects.has(`${task.id}/${objectName}`)).toBe(false);
+      expect(objects.get(`${other.id}/${objectName}`)?.toString()).toBe("other bytes");
     } finally {
       unregisterStorageProvider(providerId);
       rmSync(root, { recursive: true, force: true });

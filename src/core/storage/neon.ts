@@ -45,6 +45,8 @@
  * is a session API, not an S3 operation, and RepoOS holds S3 credentials only.
  */
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
 import type { StorageProvider, StorageProviderStatus, StoredObject } from "./types.js";
 import {
   isNeonCredential,
@@ -78,16 +80,49 @@ function isSafeSegment(value: string): boolean {
 }
 
 /**
- * A short, stable discriminator for the attachment base a provider is rooted
- * at (`<root>/work` vs `<root>/inputs`), so the two bases never collide in one
- * bucket. The full absolute path is hashed, so moving a checkout changes the
- * key; existing objects require a migration before they can be read there.
+ * A short discriminator for the repo and attachment base. Repositories with
+ * an origin remote derive it from that stable remote identity, so clones and
+ * linked worktrees address the same objects. Repositories without an origin
+ * fall back to their absolute base path and are not portable.
  */
 export function baseDiscriminator(baseDir: string): string {
+  const absoluteBase = resolve(baseDir);
+  const identity = repositoryIdentity(absoluteBase);
+  if (identity.startsWith("path:")) return legacyBaseDiscriminator(absoluteBase);
+  const logicalBase = logicalBaseName(absoluteBase);
+  return createHash("sha256").update(`${identity}\0${logicalBase}`).digest("hex").slice(0, 16);
+}
+
+function logicalBaseName(baseDir: string): string {
+  return baseDir.replace(/\\/g, "/").split("/").at(-1) ?? baseDir;
+}
+
+/** Path-based discriminator used before repository-stable keys were introduced. */
+function legacyBaseDiscriminator(baseDir: string): string {
   return createHash("sha256")
     .update(baseDir.replace(/\\/g, "/").replace(/\/+$/, ""))
     .digest("hex")
     .slice(0, 16);
+}
+
+const repositoryIdentities = new Map<string, string>();
+
+function repositoryIdentity(baseDir: string): string {
+  const cached = repositoryIdentities.get(baseDir);
+  if (cached) return cached;
+
+  let identity: string;
+  try {
+    const origin = execFileSync("git", ["-C", baseDir, "remote", "get-url", "origin"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    identity = origin ? `origin:${origin}` : `path:${baseDir}`;
+  } catch {
+    identity = `path:${baseDir}`;
+  }
+  repositoryIdentities.set(baseDir, identity);
+  return identity;
 }
 
 /** The object key for `namespace/name` under this credential's prefix. */
@@ -107,10 +142,21 @@ function namespacePrefix(
   cred: NeonStorageCredentials,
   baseDir: string,
   namespace: string,
+  discriminator = baseDiscriminator(baseDir),
 ): string | null {
   if (!isSafeSegment(namespace)) return null;
-  const parts = [cred.prefix, baseDiscriminator(baseDir), namespace].filter(Boolean);
+  const parts = [cred.prefix, discriminator, namespace].filter(Boolean);
   return `/${parts.join("/")}/`;
+}
+
+function legacyNeonObjectKey(
+  cred: Pick<NeonStorageCredentials, "prefix">,
+  baseDir: string,
+  namespace: string,
+  name: string,
+): string | null {
+  if (!isSafeSegment(namespace) || !isSafeSegment(name)) return null;
+  return [cred.prefix, legacyBaseDiscriminator(baseDir), namespace, name].filter(Boolean).join("/");
 }
 
 /** Percent-encode an object key for a URL path, preserving `/` separators. */
@@ -231,7 +277,14 @@ export function neonStorageProvider(
       try {
         const res = send(credential, "GET", `/${key}`);
         if (res.status === 200) return res.body;
-        return null;
+      } catch {
+        // Continue to the path-key fallback for existing objects.
+      }
+      const legacyKey = legacyNeonObjectKey(credential, baseDir, namespace, name);
+      if (!legacyKey || legacyKey === key) return null;
+      try {
+        const res = send(credential, "GET", `/${legacyKey}`);
+        return res.status === 200 ? res.body : null;
       } catch {
         return null;
       }
@@ -241,9 +294,19 @@ export function neonStorageProvider(
       const prefix = namespacePrefix(credential, baseDir, namespace);
       if (!prefix) return [];
       try {
-        const keys = listAllKeys(credential, prefix);
-        const head = prefix.replace(/^\//, "");
-        return keys.map((k) => k.slice(head.length)).filter((rel) => rel && !rel.includes("/"));
+        const namespaces = [
+          prefix,
+          namespacePrefix(credential, baseDir, namespace, legacyBaseDiscriminator(baseDir)),
+        ].filter((value): value is string => value !== null);
+        const names = new Set<string>();
+        for (const objectPrefix of new Set(namespaces)) {
+          const head = objectPrefix.replace(/^\//, "");
+          for (const key of listAllKeys(credential, objectPrefix)) {
+            const rel = key.slice(head.length);
+            if (rel && !rel.includes("/")) names.add(rel);
+          }
+        }
+        return [...names].sort();
       } catch {
         return [];
       }
@@ -252,28 +315,42 @@ export function neonStorageProvider(
       if (!isNeonCredential(credential)) return false;
       const key = neonObjectKey(credential, baseDir, namespace, name);
       if (!key) return false;
+      let removed = false;
       try {
         const res = send(credential, "DELETE", `/${key}`);
         // The S3 wire has no "did it exist?" signal: DeleteObject answers 204
         // whether or not the object was there. A 2xx therefore means the object
         // is gone (which is what callers act on); a network/transport failure is
         // the only case that reports false.
-        return res.status >= 200 && res.status < 300;
+        removed = res.status >= 200 && res.status < 300;
       } catch {
-        return false;
+        // Try the legacy path key as well; callers treat false as a miss.
+      }
+      const legacyKey = legacyNeonObjectKey(credential, baseDir, namespace, name);
+      if (!legacyKey || legacyKey === key) return removed;
+      try {
+        const res = send(credential, "DELETE", `/${legacyKey}`);
+        return removed || (res.status >= 200 && res.status < 300);
+      } catch {
+        return removed;
       }
     },
     removeNamespace(namespace) {
       if (!isNeonCredential(credential)) return;
-      const prefix = namespacePrefix(credential, baseDir, namespace);
-      if (!prefix) return;
+      const prefixes = [
+        namespacePrefix(credential, baseDir, namespace),
+        namespacePrefix(credential, baseDir, namespace, legacyBaseDiscriminator(baseDir)),
+      ].filter((value): value is string => value !== null);
+      if (!prefixes.length) return;
       try {
-        const keys = listAllKeys(credential, prefix);
-        for (let i = 0; i < keys.length; i += DELETE_BATCH) {
-          deleteBatch(credential, keys.slice(i, i + DELETE_BATCH));
+        for (const prefix of new Set(prefixes)) {
+          const keys = listAllKeys(credential, prefix);
+          for (let i = 0; i < keys.length; i += DELETE_BATCH) {
+            deleteBatch(credential, keys.slice(i, i + DELETE_BATCH));
+          }
         }
       } catch {
-        // Idempotent by contract; a failed sweep leaves objects for a later run.
+        // Idempotent by contract; failed deletion leaves remote objects in place.
       }
     },
     // A remote provider has no local path and no cheap size without a HEAD, so
@@ -284,6 +361,17 @@ export function neonStorageProvider(
       if (!key) return null;
       try {
         const res = send(credential, "HEAD", `/${key}`);
+        if (res.status === 200) {
+          const len = Number(res.headers["content-length"]);
+          if (Number.isFinite(len)) return len;
+        }
+      } catch {
+        // Fall through to the legacy key.
+      }
+      const legacyKey = legacyNeonObjectKey(credential, baseDir, namespace, name);
+      if (!legacyKey || legacyKey === key) return null;
+      try {
+        const res = send(credential, "HEAD", `/${legacyKey}`);
         if (res.status !== 200) return null;
         const len = Number(res.headers["content-length"]);
         return Number.isFinite(len) ? len : null;

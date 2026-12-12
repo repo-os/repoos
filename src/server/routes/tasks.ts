@@ -58,6 +58,7 @@ import type { LiveIndex, RepoEvent } from "../live-index.js";
 import type { Logger } from "../../core/logger.js";
 import { getGitWorker } from "../git-worker.js";
 import { getCurrentUser } from "./auth.js";
+import { removeTaskAttachments } from "../../core/attachment-reference.js";
 import { requestUsedLocalCliToken } from "../local-token.js";
 import { overrideRefusal } from "../agent-model-allowlist.js";
 import { availableAllowPairs } from "../../core/budget-allowlist.js";
@@ -1302,6 +1303,7 @@ export const deleteTask: RouteHandler = async (ctx, _req, res, params) => {
     }
     return json(res, 404, { error: `Task #${id} not found` });
   }
+  removeTaskAttachments(config, id);
   logger.task(id, "info", "Task deleted", { title: existing.title });
   index.applyFileDelete(existing.absPath);
   return json(res, 200, { ok: true });

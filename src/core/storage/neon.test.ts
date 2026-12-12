@@ -9,6 +9,11 @@
  * vectors in `sigv4.test.ts`.
  */
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   NEON_MAX_OBJECT_BYTES,
   baseDiscriminator,
@@ -45,6 +50,13 @@ const CRED: NeonStorageCredentials = {
 };
 
 const BASE = "/repo/work";
+
+function gitCheckout(root: string, remote: string): string {
+  mkdirSync(join(root, "work"), { recursive: true });
+  execFileSync("git", ["init", "-q"], { cwd: root });
+  execFileSync("git", ["remote", "add", "origin", remote], { cwd: root });
+  return join(root, "work");
+}
 
 /** A single recorded request/response pair from the fake transport. */
 interface Call {
@@ -145,18 +157,40 @@ describe("Neon object-key mapping", () => {
     expect(key).toBe(`${baseDiscriminator(BASE)}/0123/screenshot-1.png`);
   });
 
-  it("uses different object keys after a move or into a worktree", () => {
-    const key = (base: string) => neonObjectKey({ prefix: "instance" }, base, "0123", "a.png");
-    expect(key("/repo/work")).not.toBe(key("/new-machine/repo/work"));
-    expect(key("/repo/work")).not.toBe(key("/repo-worktrees/task/work"));
+  it("uses the same object keys for clones and worktrees of one remote repository", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-identity-"));
+    try {
+      const remote = "https://github.com/example/project.git";
+      const mainBase = gitCheckout(join(root, "machine-a", "project"), remote);
+      const movedBase = gitCheckout(join(root, "machine-b", "project"), remote);
+      const worktreeBase = gitCheckout(join(root, "task-worktree"), remote);
+      const key = (base: string) => neonObjectKey({ prefix: "instance" }, base, "0123", "a.png");
+      expect(key(mainBase)).toBe(key(movedBase));
+      expect(key(mainBase)).toBe(key(worktreeBase));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
-  it("puts a configured prefix first and keeps bases apart", () => {
-    const work = neonObjectKey({ prefix: "inst1" }, "/repo/work", "0123", "a.png");
-    const inputs = neonObjectKey({ prefix: "inst1" }, "/repo/inputs", "0123", "a.png");
-    expect(work).toBe(`inst1/${baseDiscriminator("/repo/work")}/0123/a.png`);
-    expect(inputs).toBe(`inst1/${baseDiscriminator("/repo/inputs")}/0123/a.png`);
-    expect(work).not.toBe(inputs);
+  it("puts a configured prefix first and keeps repositories and bases apart", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-isolation-"));
+    try {
+      const workBase = gitCheckout(join(root, "project"), "https://github.com/example/project.git");
+      const otherRepoBase = gitCheckout(
+        join(root, "other"),
+        "https://github.com/example/other.git",
+      );
+      const inputsBase = join(root, "project", "inputs");
+      mkdirSync(inputsBase, { recursive: true });
+      const work = neonObjectKey({ prefix: "inst1" }, workBase, "0123", "a.png");
+      const inputs = neonObjectKey({ prefix: "inst1" }, inputsBase, "0123", "a.png");
+      const otherRepo = neonObjectKey({ prefix: "inst1" }, otherRepoBase, "0123", "a.png");
+      expect(work).toBe(`inst1/${baseDiscriminator(workBase)}/0123/a.png`);
+      expect(inputs).not.toBe(work);
+      expect(otherRepo).not.toBe(work);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("refuses unsafe names and namespaces", () => {
@@ -230,6 +264,38 @@ describe("Neon provider implements the StorageProvider contract", () => {
       },
     ]);
     expect(boom.provider.get("0123", "a.png")).toBeNull();
+  });
+
+  it("reads legacy path-keyed objects before falling back to a miss", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-legacy-"));
+    try {
+      mkdirSync(join(root, "work"), { recursive: true });
+      execFileSync("git", ["init", "-q"], { cwd: root });
+      execFileSync("git", ["remote", "add", "origin", "https://github.com/example/project.git"], {
+        cwd: root,
+      });
+      const base = join(root, "work");
+      const legacy = createHash("sha256").update(base).digest("hex").slice(0, 16);
+      const stable = baseDiscriminator(base);
+      const { provider, calls } = (() => {
+        const { calls, transport } = fakeTransport([
+          () => ({ status: 404 }),
+          () => ({ status: 200, body: Buffer.from("legacy bytes") }),
+        ]);
+        return {
+          provider: neonStorageProvider(base, { credentials: CRED, transport }),
+          calls,
+        };
+      })();
+      expect(stable).not.toBe(legacy);
+      expect(provider.get("0123", "a.png")?.toString()).toBe("legacy bytes");
+      expect(calls.map(({ request }) => request.url)).toEqual([
+        `${CRED.endpoint}/${CRED.bucket}/${stable}/0123/a.png`,
+        `${CRED.endpoint}/${CRED.bucket}/${legacy}/0123/a.png`,
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("get/list return null/[] and never throw when unconfigured", () => {

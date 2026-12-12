@@ -27,6 +27,7 @@ import {
 import { readBranchFixtureValidator } from "../core/shot-fixtures.js";
 import { deleteTaskFile, PathGuardError, WriteError } from "../server/write.js";
 import { resolveCliCreator } from "../core/record-creator.js";
+import { removeTaskAttachments } from "../core/attachment-reference.js";
 import { normalizeSectionHeading, replaceSection } from "../core/task.js";
 import { attachScreenshots, readScreenshotFiles } from "./screenshot-flag.js";
 import {
@@ -1354,6 +1355,7 @@ export async function cmdRm(args: string[]): Promise<void> {
   }
   try {
     await deleteTaskFile(repoos.config, task.absPath);
+    removeTaskAttachments(repoos.config, task.id);
     console.log("  " + c.green("deleted ") + c.dim("#" + task.id) + "  " + task.title);
   } catch (err) {
     if (err instanceof PathGuardError || err instanceof WriteError) {
