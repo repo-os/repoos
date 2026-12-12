@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T22:03:33Z"
+updated_at: "2026-12-12T22:15:52Z"
 review_rounds: 2
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
@@ -132,3 +132,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:58:35Z · note: handoff requested (cli)
 - 2026-12-12T22:01:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T22:03:33Z · note: Returning to active for review round 2 fixes in this interactive session.
+- 2026-12-12T22:15:52Z · message_queued at 2026-12-12T22:15:52.500Z
