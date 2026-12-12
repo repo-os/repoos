@@ -38,3 +38,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:09:36Z · status inbox→ready
 - 2026-12-12T03:09:37Z · status ready→active, branch
 - 2026-12-12T03:30:46Z · status active→review
+- 2026-12-12T03:30:46Z · message_queued at 2026-12-12T03:30:46.721Z
