@@ -4,8 +4,8 @@ title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no du
 type: bug
 status: review
 needs_input: true
-needs_input_reason: review-human-attention
-needs_input_detail: Review pass 6 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — Breaking conventional commits can be misranked and produce headlines with commit metadata.
 priority: p2
 area: core
 assigned_to: ai
