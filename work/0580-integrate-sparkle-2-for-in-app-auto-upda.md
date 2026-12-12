@@ -23,6 +23,7 @@ routing_switches: 1
 handoff_signal_retry_count: 2
 dev_error_count: 5
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
+deferred_handoff_resume_count: 1
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
