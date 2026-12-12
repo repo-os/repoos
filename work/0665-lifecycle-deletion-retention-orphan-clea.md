@@ -14,10 +14,10 @@ depends_on: ["0661"]
 assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
-cli_override: github copilot
+cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T21:19:09Z"
+updated_at: "2026-12-12T21:19:26Z"
 review_rounds: 2
 review_passes: 2
 review_failed_report_retries: 0
@@ -146,3 +146,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T20:21:59Z · message_delivered: 1 message(s)
 - 2026-12-12T20:50:38Z · agent exited with an error (copilot) · the agent process exited with an error — open the task to see the full output. Open Raw CLI error for details. (CLI: the agent process exited with an error — open the task to see the full output)
 - 2026-12-12T21:19:09Z · needs_input
+- 2026-12-12T21:19:26Z · cli_override
