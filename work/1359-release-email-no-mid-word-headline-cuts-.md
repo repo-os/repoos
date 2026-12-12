@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T03:32:06Z"
+updated_at: "2026-12-12T03:32:08Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -45,3 +45,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:30:46Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
 - 2026-12-12T03:32:06Z · note: review pass 1: needs some work
 - 2026-12-12T03:32:06Z · status review→active
+- 2026-12-12T03:32:08Z · CTO nudge: held — an undelivered message is already queued
