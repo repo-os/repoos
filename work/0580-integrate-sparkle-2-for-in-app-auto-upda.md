@@ -122,3 +122,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:31:23Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-12T20:31:23Z · note: handoff requested (cli)
 - 2026-12-12T20:33:39Z · message_queued at 2026-12-12T20:33:39.042Z
+- 2026-12-12T20:33:39Z · handoff failed · task-file handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)
