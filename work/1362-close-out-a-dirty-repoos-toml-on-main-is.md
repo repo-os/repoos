@@ -11,7 +11,7 @@ branch: feat/close-out-a-dirty-repoos-toml-on-main-is
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
-updated_at: "2026-12-12T10:04:14Z"
+updated_at: "2026-12-12T10:04:17Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -65,3 +65,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T10:02:26Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-12T10:04:13Z · note: review pass 1: needs some work
 - 2026-12-12T10:04:14Z · status review→active
+- 2026-12-12T10:04:17Z · CTO nudge: held — an undelivered message is already queued
