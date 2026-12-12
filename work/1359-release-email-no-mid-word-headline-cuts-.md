@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T11:04:31Z"
+updated_at: "2026-12-12T11:27:08Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 last_handoff_failure_sha: c852a0ccaf6702f3e594351d6759f31fc1d8b57b
 review_passes: 7
@@ -126,3 +126,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:04:31Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-12T11:04:31Z · message_queued at 2026-12-12T11:04:31.158Z
 - 2026-12-12T11:04:31Z · ↻ resuming engineer to read queued message
+- 2026-12-12T11:27:08Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
