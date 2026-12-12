@@ -1,13 +1,8 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
-last_handoff_failure_sha: d16cc91607ae0ea068a2170d0ea628317ad3f80e
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -19,7 +14,9 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T21:03:23Z"
+updated_at: "2026-12-12T21:03:25Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
+last_handoff_failure_sha: d16cc91607ae0ea068a2170d0ea628317ad3f80e
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
@@ -120,4 +117,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:54:17Z · status review→active
 - 2026-12-12T21:03:23Z · message_queued at 2026-12-12T21:03:23.309Z
 - 2026-12-12T21:03:23Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (716.5s)
-
+- 2026-12-12T21:03:25Z · needs_input
