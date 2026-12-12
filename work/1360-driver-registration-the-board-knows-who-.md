@@ -78,3 +78,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T06:06:27Z · body
 - 2026-12-12T06:08:50Z · queued message undelivered for 16m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T06:08:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: no assistant message · stderr: (empty)
+- 2026-12-12T06:08:53Z · message_delivered: 1 message(s)
