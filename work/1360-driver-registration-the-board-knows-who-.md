@@ -9,9 +9,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:38:17Z"
+updated_at: "2026-12-12T04:43:27Z"
 handoff_signal_retry_count: 2
-engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"}]"
+engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
 ## Problem
 RepoOS does not know whether a driver (an AI agent or a person) is driving a project. On squire (2026-12-12) three green reviews sat at the sign-off gate with nothing prompting anyone, and nothing on the board said "no driver is listening". Existing drivers also do not learn about new driver features such as `repoos watch --needs-driver`, because nothing in the product tells them.
@@ -47,3 +47,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:30:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 is **not complete**, so I have not requested handoff. The existing changes implement driver leases, registration endpoints, and watch heartbeats. I updated the CLI help and tightened `--as` argument validation. The registration … · stderr: Reading additional input from stdin... 2026-12-12T04:30:50.967816Z ERROR codex_core::session: failed to record rollout items: thread 01a26881-c79f-71c1-bd48-8a993f451f04 not found
 - 2026-12-12T04:35:57Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 2/3
 - 2026-12-12T04:38:17Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 remains active and is **not ready for handoff**. The existing changes cover driver leases, CLI registration and watch heartbeats, but the warning and notification lifecycle, settings controls, dashboard and `repoos status` displ… · stderr: Reading additional input from stdin...
+- 2026-12-12T04:43:27Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
