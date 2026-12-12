@@ -1239,7 +1239,7 @@ task worktree; the card shows the platform and device and has no URL. Starting
 one reports `building` (a long build shows a visible building state in the
 drawer) until the app is launched, then `running`; Stop during the build kills
 the build. For
-example, set `kind = "native"`, `platform = "ios"`, `build_command` to an
+example (on a simulator owned by this project alone; on a shared host use one locked `ios-sim run` capture session instead of a preview), set `kind = "native"`, `platform = "ios"`, `build_command` to an
 `xcodebuild` simulator build, `launch_command` to `xcrun simctl install` plus
 `launch`, `launch_mode = "handoff"` (that one-shot shell exits 0 when the app
 is up while the simulator keeps running it) and `stop` to `xcrun simctl
@@ -1305,7 +1305,7 @@ timeoutMs = 120000
 name = "iOS app"
 areas = ["ios"]
 paths = ["ios/**"]
-command = "ios-sim run xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
+command = "ios-sim run sh -c 'xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
 requires = "xcrun"
 ```
 

@@ -65,17 +65,19 @@ build_command = "xcodebuild -project macos/RepoOSHub.xcodeproj -scheme RepoOSHub
 launch_command = "open -W {outputDir}/DerivedData/Build/Products/Debug/RepoOSHub.app"
 stop = "osascript -e 'tell application \\\"RepoOSHub\\\" to quit'"
 
-# Replace YOUR-SIMULATOR-UDID with the agreed owned simulator UDID.
+# Replace YOUR-SIMULATOR-UDID with a simulator owned by this project alone. On a
+# shared host do NOT run an iOS preview: a preview outlives any one command, so it
+# cannot hold the shared `ios-sim` lock. Capture evidence in one locked
+# `ios-sim run` session instead (see the iOS shot target below).
 [[preview.targets]]
 name = "iOS Simulator"
 kind = "native"
 platform = "ios"
 areas = ["ios"]
 device = "iPhone 17"
-# Foreground, so the shared-device lock (`ios-sim run`) is held for the whole preview.
-launch_mode = "foreground"
+launch_mode = "handoff"
 build_command = "xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination 'platform=iOS Simulator,id=YOUR-SIMULATOR-UDID' -derivedDataPath {outputDir}/DerivedData build"
-launch_command = "ios-sim run sh -c 'xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch --console YOUR-SIMULATOR-UDID com.example.app'"
+launch_command = "xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID {outputDir}/DerivedData/Build/Products/Debug-iphonesimulator/App.app && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app"
 stop = "xcrun simctl terminate YOUR-SIMULATOR-UDID com.example.app"
 
 [[preview.targets]]
@@ -299,14 +301,14 @@ hard-coded to Apple/Android tooling.
   choice in CI.
 - **iOS simulator.** Use the agreed device UDID and coordinate exclusive use as
   described in the [shared iOS host guide](../user-docs/shared-ios-host.md).
-  Run every simulator command under `ios-sim run` so the lock is held for the
-  whole session. Boot that simulator, then:
+  Do the whole session (boot, launch, capture) inside ONE `ios-sim run` command so
+  the lock is held throughout and never requested twice. Then:
   ```toml
   [[shot.targets]]
   name = "iOS app"
   areas = ["ios"]
   paths = ["ios/**"]
-  command = "ios-sim run xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\""
+  command = "ios-sim run sh -c 'xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
   requires = "xcrun"
   ```
 - **Android emulator.** Boot an AVD, then:
