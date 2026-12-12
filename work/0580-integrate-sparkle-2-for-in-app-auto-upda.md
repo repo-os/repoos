@@ -2,15 +2,15 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: ready
+status: active
 priority: p1
 area: macos
 story: MacOS Native App
 assigned_to: ai
 created_by: ""
-branch: ""
+branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T19:38:09Z"
+updated_at: "2026-12-12T19:38:17Z"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -78,3 +78,4 @@ Sparkle is MIT licensed, so no cost. Hosting on GitHub Releases is decided. The 
 - 2026-12-12T19:37:42Z · body: Notes for AI (added)
 - 2026-12-12T19:37:42Z · needs_input
 - 2026-12-12T19:38:09Z · status inbox→ready
+- 2026-12-12T19:38:17Z · status ready→active, branch
