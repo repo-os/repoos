@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-12T19:11:42.390Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -13,7 +11,9 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T19:11:39Z"
+updated_at: "2026-12-12T19:11:45Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T19:11:42.390Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
 ## Goal
 In the v0.5.103 release email the "Highlights" and "Full release notes" sections repeat the same bullets (and the TL;DR repeats the first two as well). Nick asked to drop "Full release notes" from the email and keep Highlights.
@@ -45,4 +45,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T19:06:45Z · body
 - 2026-12-12T19:11:15Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T19:11:39Z · message_queued at 2026-12-12T19:11:39.369Z
-
+- 2026-12-12T19:11:45Z · message_delivered: 1 message(s)
