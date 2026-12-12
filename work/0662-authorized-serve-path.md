@@ -3,16 +3,10 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "Copilot cannot reach its service. Check this computer's network connection, then retry. (CLI: error: Execution failed: Failed to get response from the AI model; retried 5 times (total retry wait time: 23.00 seconds) Last error: error sending request for url (https://api.individual.githubcopilot.com/responses): client error (Connect): operation timed out [ETIMEDOUT])"
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 4919576a
-debug_tldr: "Remote worker on thinkpad lost network access, so Copilot requests timed out — restore that host's connection and retry the task."
-debug_tldr_at: "2026-12-12T20:53:33Z"
-debug_tldr_key: "dev-error|Copilot cannot reach its service. Check this computer's network connection, then retry. (CLI: error: Execution failed: Failed to get response from the AI model; retried 5 times (total retry wait time: 23.00 seconds) Last error: error sending request for url (https://api.individual.githubcopilot.com/responses): client error (Connect): operation timed out [ETIMEDOUT])"
 priority: p1
 area: server
 story: Cloud attachment storage
@@ -23,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T21:19:02Z"
+updated_at: "2026-12-12T21:19:04Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 review_rounds: 2
@@ -140,3 +134,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T20:20:14Z · cli_override, model_override
 - 2026-12-12T20:20:15Z · needs_input
 - 2026-12-12T20:51:18Z · agent exited with an error (copilot) · Copilot cannot reach its service. Check this computer's network connection, then retry. (CLI: error: Execution failed: Failed to get response from the AI model; retried 5 times (total retry wait time: 23.00 seconds) Last error: error sending request for url (https://api.individual.githubcopilot.com/responses): client error (Connect): operation timed out [ETIMEDOUT])
+- 2026-12-12T21:19:04Z · needs_input
