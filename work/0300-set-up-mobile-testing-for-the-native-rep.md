@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T19:38:15Z"
+updated_at: "2026-12-12T19:38:47Z"
 ---
 ## Problem
 
@@ -44,12 +44,12 @@ Establish a repeatable test strategy and automation harness for the native mobil
 - [ ] Verify offline behavior: the local picker works and an unreachable selected server is clearly reported.
 
 ## Acceptance criteria
-
 - [ ] Unit/component, browser E2E, and native E2E commands run independently and are documented.
 - [ ] PR CI runs typecheck, unit/component tests, and Playwright against the fixture server.
 - [ ] Android emulator native E2E runs in CI; iOS simulator E2E runs where macOS CI is available, at least nightly/release-candidate.
 - [ ] Native tests expose stable test IDs for native-shell controls and report actionable artifacts on failure (logs/screenshots where practical).
-- [ ] A concise physical-device release checklist covers biometrics, keyboard/safe-area layout, OTP auth, deep links, and notification handoff.
+(The physical-device release checklist moved to human task #1364.)
+
 
 ## Notes for AI
 Start with the pieces that need no device: Vitest for native-shell logic, the HTTPS fixture server with deterministic auth hooks, and the PR vs nightly/release test tiers with documented commands. Add the Appium/WebdriverIO, XCTest and Espresso scaffolding and scenarios, but do not claim a native E2E passes unless it actually ran on an emulator or simulator; use the shared simulator guide (user-docs/shared-ios-host.md) and never stop a shared emulator. Anything that needs a real device goes in a held human task. Add no runtime dependency to the main package.
@@ -66,3 +66,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T19:37:28Z · needs_input
 - 2026-12-12T19:37:59Z · status inbox→ready
 - 2026-12-12T19:38:15Z · needs_input
+- 2026-12-12T19:38:47Z · body: Acceptance criteria (added 1, removed 1)
