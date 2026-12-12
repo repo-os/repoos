@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: ready
+status: active
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -13,9 +13,9 @@ story: Cloud attachment storage
 depends_on: ["0660", "0661"]
 assigned_to: ai
 created_by: ""
-branch: ""
+branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T15:49:22Z"
+updated_at: "2026-12-12T15:49:24Z"
 ---
 Slice 5: Private bucket, live authz check per request, short-lived download URLs, cross-repo/cross-instance isolation. Negative tests must fail if checks removed.
 
@@ -50,3 +50,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-10-06T23:48:10Z · needs_input
 - 2026-10-22T07:47:32Z · needs_input
 - 2026-12-12T15:49:22Z · status inbox→ready
+- 2026-12-12T15:49:24Z · status ready→active, branch
