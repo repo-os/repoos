@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T20:18:42Z"
+updated_at: "2026-12-12T20:18:43Z"
 review_rounds: 2
 review_passes: 2
 review_failed_report_retries: 0
@@ -138,3 +138,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T19:56:15Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T19:58:23Z · message_delivered: 2 message(s)
 - 2026-12-12T20:18:42Z · message_queued at 2026-12-12T20:18:42.960Z
+- 2026-12-12T20:18:43Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0665.md
