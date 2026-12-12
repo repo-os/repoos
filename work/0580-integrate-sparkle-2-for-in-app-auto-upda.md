@@ -146,3 +146,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:07:26Z · engineer crash recovery: resuming github copilot + gpt-6-luna (1/3 crashes in 30m) · To start a new session with ID: copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID: copilot --session-id=<valid-uuid>)
 - 2026-12-12T21:07:27Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T21:07:29Z · needs_input
+- 2026-12-12T21:07:29Z · message_delivered: 1 message(s)
