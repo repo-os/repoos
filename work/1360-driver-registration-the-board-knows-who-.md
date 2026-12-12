@@ -15,7 +15,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:52:07Z"
+updated_at: "2026-12-12T04:53:23Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -30,13 +30,12 @@ RepoOS does not know whether a driver (an AI agent or a person) is driving a pro
 - The driver brief and the dashboard show who is registered and when they were last seen. The brief also carries one short tip line for drivers: "Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving."
 
 ## Acceptance criteria
-- [ ] `repoos watch --needs-driver --as <name>` and `repoos driver register/unregister` record the driver; a new registration replaces the old one; the record expires after missed heartbeats.
-- [ ] The brief, `repoos status` and the dashboard show the registered driver and last seen, or "no driver" without any warning when `driver.expected` is false.
-- [ ] With `driver.expected = true`, a green review or other driver-needed item that waits longer than the threshold with no live driver raises one "no driver is listening" attention item and one notification, and clears when a driver registers.
-- [ ] The brief includes the watch tip line.
-- [ ] A Settings control for `driver.expected` and the threshold (user-facing `repoos.toml` settings need one), with a test.
-- [ ] Docs: `user-docs/cli.md`, `docs/driver-notes.md` and `docs/board-events-contract.md` describe registration; a new API route has a CLI command or a reasoned parity exemption.
-- [ ] Tests cover register, replace, expiry, the optional (no driver) case and the warning.
+Scope narrowed (the warning, Settings control and UI display moved to a follow-up task). This task is done when:
+- [ ] `repoos watch --needs-driver --as <name>` and `repoos driver register/unregister` record the driver (a lease); a new registration replaces the old one; the lease expires after missed heartbeats.
+- [ ] `repoos driver brief` shows the registered driver and last seen (or "no driver" with no warning), and carries one short tip line: "Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving."
+- [ ] Docs (`user-docs/cli.md`, `docs/driver-notes.md`, `docs/board-events-contract.md`) describe registration; any new API route has a CLI command or a reasoned parity exemption.
+- [ ] Tests cover register, replace, expiry, and the no-driver case.
+
 
 ## Notes for AI
 Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, driver brief in src/core/driver-brief.ts and src/server/driver-brief.ts). Keep it small: no auth changes, and registration is advisory (it never blocks a command). State lives server-side under `.repoos/`, gitignored. Do not edit existing projects' AGENTS.md; the brief tip is how existing drivers learn about it.
@@ -56,3 +55,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:43:27Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
 - 2026-12-12T04:46:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 remains incomplete and active. The existing changes implement driver registration, replacement, heartbeat expiry, CLI commands, and the brief’s driver line and tip. The delayed warning and notification, status and dashboard disp… · stderr: Reading additional input from stdin...
 - 2026-12-12T04:52:00Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
+- 2026-12-12T04:53:23Z · body: Acceptance criteria (added 5, removed 7)
