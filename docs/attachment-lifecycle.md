@@ -22,11 +22,14 @@ objects behind. Other inputs' namespaces are not targeted.
 
 There is no grace period or configured retention window. Local-only task and
 input attachments are hard-deleted with their record; cloud-mode local mirrors
-are not automatically expired. If the configured cloud provider is unavailable,
-cleanup preserves the local originals rather than deleting the fallback copy.
-A successful cloud input
-namespace deletion is immediate. Neon deletion behavior is subject to the
-provider's backing-store semantics. Restoring an input's Markdown alone
+are not automatically expired. When cloud credentials are missing or the cloud
+provider is unavailable, cleanup is a no-op: it preserves the local originals
+and cannot delete remote objects. The existing local mirror remains readable
+and recovery is possible by restoring the record and reference while that mirror
+exists. With an available cloud provider, cleanup targets the remote namespace
+and retains local originals. A successful cloud input namespace deletion is
+immediate. Neon deletion behavior is subject to the provider's backing-store
+semantics. Restoring an input's Markdown alone
 restores no deleted local bytes; a retained cloud object can be read only if
 its reference, provider configuration, credentials, and object key still
 resolve.
@@ -34,10 +37,14 @@ resolve.
 ## Orphans and cleanup
 
 There is no scheduled or startup orphan sweep or bucket-wide parent/reference
-inventory.
-Task and input deletion are the cleanup triggers: after removing a record,
-RepoOS asks the configured provider to remove that record's namespace. A
-successful request removes the namespace immediately. Before task cleanup,
+inventory. The only sweep trigger is successful task or input record deletion:
+after unlinking the record, RepoOS asks the configured provider to remove that
+record's namespace. A successful request removes the namespace immediately.
+The lifecycle tests demonstrate this trigger for task and input cleanup. It does
+not discover objects left behind by an earlier failed deletion or by a parent
+record removed outside RepoOS; those objects remain until a user or operator
+removes them through the storage provider. A failed deletion is not queued or
+retried automatically. Before task cleanup,
 RepoOS checks other task Markdown for attachment references to that task; if
 any remain, it preserves that namespace rather than breaking those references.
 Cleanup is scoped to the deleted record id and never deletes another id's
@@ -58,12 +65,13 @@ The local provider's `.attachments` data is gitignored and is not included in a
 clone. Neon objects require the new server to have the same provider selection,
 credentials, endpoint/bucket, and prefix.
 
-Neon object keys use the configured origin remote's identity and the logical
-attachment base (`work` or `inputs`), not the checkout's absolute path.
-Repositories without an origin fall back to a path-derived identity and are not
-portable. Moving or cloning a repository with the same origin, provider
-configuration, credentials, endpoint/bucket, and prefix therefore addresses the
-same cloud objects. Existing objects written under the former path-derived key
+Neon object keys use the sorted configured Git remote set and the logical
+attachment base (`work` or `inputs`), not the checkout's absolute path. Forks
+that keep the upstream as `origin` remain isolated when their fork remote is
+configured. Repositories without remotes fall back to a path-derived identity
+and are not portable. Moving or cloning a repository with the same remotes,
+provider configuration, credentials, endpoint/bucket, and prefix therefore
+addresses the same cloud objects. Existing objects written under the former path-derived key
 remain readable at their original path; they are not automatically discoverable
 from a different path unless migrated while the old location or a local original
 is available.

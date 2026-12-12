@@ -107,7 +107,19 @@ describe("attachment lifecycle (#0665)", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-unavailable-"));
     try {
       const repo = createRepoOS(root);
-      repo.config.storage = { provider: "missing-cloud-provider" };
+      const unavailableId = "lifecycle-unavailable-cloud";
+      registerStorageProvider(unavailableId, () => ({
+        id: unavailableId,
+        status: () => ({ available: false, reason: "credentials missing" }),
+        put: () => ({ error: "credentials missing" }),
+        get: () => null,
+        list: () => [],
+        remove: () => false,
+        removeNamespace: () => {
+          throw new Error("unavailable cloud must not receive cleanup");
+        },
+      }));
+      repo.config.storage = { provider: unavailableId };
       const taskStore = localStorageProvider(join(root, repo.config.workDir));
       const inputStore = localStorageProvider(join(root, repo.config.inputsDir ?? "inputs"));
       taskStore.put("0123", "a.png", Buffer.from("task"));
@@ -117,6 +129,7 @@ describe("attachment lifecycle (#0665)", () => {
       expect(taskStore.get("0123", "a.png")?.toString()).toBe("task");
       expect(inputStore.get("input-1", "a.png")?.toString()).toBe("input");
     } finally {
+      unregisterStorageProvider("lifecycle-unavailable-cloud");
       rmSync(root, { recursive: true, force: true });
     }
   });

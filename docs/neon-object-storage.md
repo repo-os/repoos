@@ -113,10 +113,11 @@ but explained as unavailable.
 An object key is `<prefix>/<base>/<namespace>/<name>`:
 
 - `prefix` — the configured `REPOOS_NEON_STORAGE_PREFIX` (instance isolation).
-- `base` — a 16-char hash of the Git origin remote and logical attachment base,
-  so clones and linked worktrees of one repository address the same objects;
-  `work` and `inputs` remain distinct. A repository without an `origin` remote
-  falls back to its absolute base path and is not portable.
+- `base` — a 16-char hash of the sorted configured Git remote set and logical
+  attachment base, so clones and linked worktrees with the same remotes address
+  the same objects; `work` and `inputs` remain distinct. A fork that retains an
+  upstream `origin` is isolated when its fork remote is configured. A repository
+  without remotes falls back to its absolute base path and is not portable.
 - `namespace`/`name` — the task/input id and file name.
 
 Objects written before the origin-based key change used an absolute-path hash.

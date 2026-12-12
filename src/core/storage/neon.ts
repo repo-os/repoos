@@ -81,10 +81,10 @@ function isSafeSegment(value: string): boolean {
 }
 
 /**
- * A short discriminator for the repo and attachment base. Repositories with
- * an origin remote derive it from that stable remote identity, so clones and
- * linked worktrees address the same objects. Repositories without an origin
- * fall back to their absolute base path and are not portable.
+ * A short discriminator for the repo and attachment base. The complete sorted
+ * Git remote set is the portable repo identity: clones share it, while forks
+ * that retain an upstream as origin remain isolated by their fork remote.
+ * Repositories without remotes fall back to their absolute base path.
  */
 export function baseDiscriminator(baseDir: string): string {
   const absoluteBase = resolve(baseDir);
@@ -116,15 +116,20 @@ function repositoryIdentity(baseDir: string): string {
   try {
     let gitDir = baseDir;
     while (!existsSync(gitDir) && dirname(gitDir) !== gitDir) gitDir = dirname(gitDir);
-    const origin = execFileSync("git", ["-C", gitDir, "remote", "get-url", "origin"], {
+    const remotes = execFileSync("git", ["-C", gitDir, "remote", "-v"], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-    identity = origin ? `origin:${origin}` : `path:${baseDir}`;
+    })
+      .trim()
+      .split("\n")
+      .map((line) => line.trim().replace(/\s+\((fetch|push)\)$/, ""))
+      .filter(Boolean);
+    const stableRemotes = [...new Set(remotes)].sort();
+    identity = stableRemotes.length ? `remotes:${stableRemotes.join("\n")}` : `path:${baseDir}`;
   } catch {
     identity = `path:${baseDir}`;
   }
-  // A missing Git binary, absent origin or transient failure may be repaired
+  // A missing Git binary, absent remotes or transient failure may be repaired
   // while the server is running. Never cache a path fallback permanently.
   if (!identity.startsWith("path:")) repositoryIdentities.set(baseDir, identity);
   return identity;

@@ -189,6 +189,25 @@ describe("Neon object-key mapping", () => {
     }
   });
 
+  it("isolates forks that share an origin by including their configured fork remote", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-fork-identity-"));
+    try {
+      const origin = "https://github.com/upstream/project.git";
+      const forkA = gitCheckout(join(root, "fork-a", "project"), origin);
+      const forkBRoot = join(root, "fork-b", "project");
+      const forkB = gitCheckout(forkBRoot, origin);
+      execFileSync("git", ["remote", "add", "fork", "https://github.com/alice/project.git"], {
+        cwd: join(forkA, ".."),
+      });
+      execFileSync("git", ["remote", "add", "fork", "https://github.com/bob/project.git"], {
+        cwd: forkBRoot,
+      });
+      expect(baseDiscriminator(forkA)).not.toBe(baseDiscriminator(forkB));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("puts a configured prefix first and keeps repositories and bases apart", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-neon-isolation-"));
     try {
