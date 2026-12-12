@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-12T06:48:14Z"
-review_passes: 7
+last_close_out_gate_ms: 1660063
+last_close_out_gate_at: "2026-12-12T07:25:04.300Z"
 id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
@@ -11,6 +11,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
+updated_at: "2026-12-12T07:25:04Z"
+review_passes: 7
 last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
 routing_switches: 1
@@ -112,4 +114,5 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T06:47:23Z · message_queued at 2026-12-12T06:47:23.344Z
 - 2026-12-12T06:48:14Z · note: review pass 7: good to go
 - 2026-12-12T06:48:14Z · needs_input
+- 2026-12-12T07:25:04Z · close-out gate completed in 1660s
 
