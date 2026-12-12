@@ -42,10 +42,10 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 "highlight": "[id=\"setting-driver.expected\"]",
 "steps": [
 {
-  "waitFor": "[id=\"setting-driver.expected\"]"
+"waitFor": "[id=\"setting-driver.expected\"]"
 },
 {
-  "waitMs": 300
+"waitMs": 300
 }
 ]
 },
@@ -56,10 +56,10 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 "highlight": ".driver-status",
 "steps": [
 {
-  "waitFor": ".driver-status"
+"waitFor": ".driver-status"
 },
 {
-  "waitMs": 300
+"waitMs": 300
 }
 ],
 "state": "system:driverNoListener"
@@ -167,3 +167,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T12:56:48Z · body
 - 2026-12-12T13:00:30Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
 - 2026-12-12T13:00:32Z · status active→review
+- 2026-12-12T13:00:32Z · message_queued at 2026-12-12T13:00:32.686Z
