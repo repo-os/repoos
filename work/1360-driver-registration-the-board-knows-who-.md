@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 629160
-last_close_out_gate_at: "2026-12-12T07:42:02.816Z"
 id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
-status: review
+status: done
 priority: p2
 area: [core, server]
+merged_commit: 5c26617a8a0494bc380cc8a79df5eb0fab8fc791
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
@@ -14,6 +13,8 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:07:02Z"
 updated_at: "2026-12-12T07:42:02Z"
+last_close_out_gate_ms: 629160
+last_close_out_gate_at: "2026-12-12T07:42:02.816Z"
 review_passes: 2
 review_rounds: 1
 last_check_failure: "repoos check at 2026-12-12T05:20:52.021Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
