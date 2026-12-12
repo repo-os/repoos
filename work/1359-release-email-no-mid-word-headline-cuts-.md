@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T04:38:33Z"
+updated_at: "2026-12-12T04:50:35Z"
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
@@ -78,3 +78,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T04:30:55Z · needs_input
 - 2026-12-12T04:38:00Z · status review→active
 - 2026-12-12T04:38:33Z · note: handoff requested (ui-review)
+- 2026-12-12T04:50:35Z · orphaned run process stopped · pid 24586 · /opt/homebrew/bin/copilot --version · cpu 1s · age 7s
