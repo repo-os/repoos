@@ -3,9 +3,6 @@ id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — The v0.5.102 subject fallback exposes commit metadata instead of summarizing the change.
 priority: p2
 area: core
 assigned_to: ai
@@ -92,3 +89,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T05:30:52Z · message_queued at 2026-12-12T05:30:52.939Z
 - 2026-12-12T05:38:30Z · handoff failed · task-file handoff failed at check · reused check inputs changed during handoff — run the check again
 - 2026-12-12T05:38:32Z · note: review pass 5: needs some work
+- 2026-12-12T05:38:32Z · needs_input
