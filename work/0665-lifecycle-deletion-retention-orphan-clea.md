@@ -89,3 +89,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T16:49:52Z · agent exited with an error (cursor) · Cursor hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: RetriableError: [resource_exhausted] Error)
 - 2026-12-12T16:49:52Z · engineer crash recovery: resuming cursor + composer-2.5 (1/3 crashes in 30m) · Cursor hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: RetriableError: [resource_exhausted] Error)
 - 2026-12-12T16:49:53Z · needs_input
+- 2026-12-12T16:49:53Z · message_delivered: 1 message(s)
