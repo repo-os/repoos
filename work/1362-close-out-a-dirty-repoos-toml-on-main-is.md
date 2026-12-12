@@ -2,7 +2,7 @@
 id: "1362"
 title: "Close-out: a dirty repoos.toml on main is a warning at enqueue, not a refusal"
 type: bug
-status: active
+status: review
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -89,4 +89,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T11:33:18Z · orphaned run process stopped · pid 2031 · ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval · cpu 0s · age 24s
 - 2026-12-12T11:33:43Z · message_delivered: 1 message(s)
 - 2026-12-12T11:34:47Z · CTO nudge: held — handoff gate is running
-- 2026-12-12T11:54:25Z · engineer stopped by request
+- 2026-12-12T11:54:25Z · status active→review
