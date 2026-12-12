@@ -35,7 +35,7 @@ describe("Hub GitHub Actions workflows", () => {
     ].map((step) => workflow.indexOf(step));
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    expect(workflow).toContain('steps.notarization.outputs.notarized');
+    expect(workflow).toContain("steps.notarization.outputs.notarized");
     expect(workflow).toContain("steps.meta.outputs.prerelease == 'false'");
     expect(workflow).toContain("--ed-key-file -");
     expect(workflow).toContain("verify-sparkle-appcast.swift");
