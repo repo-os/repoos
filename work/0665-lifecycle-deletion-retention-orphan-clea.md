@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T22:11:16Z"
+updated_at: "2026-12-12T22:19:55Z"
 review_passes: 3
 review_rounds: 2
 review_failed_report_retries: 0
@@ -159,3 +159,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:10:26Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0665.md · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-12T22:10:27Z · note: handoff requested (cli)
 - 2026-12-12T22:11:16Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T22:19:55Z · message_delivered: 1 message(s)
