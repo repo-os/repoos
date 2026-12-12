@@ -55,3 +55,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:54:38Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T05:13:45Z · body
 - 2026-12-12T05:18:56Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T05:18:56Z · message_queued at 2026-12-12T05:18:56.407Z
