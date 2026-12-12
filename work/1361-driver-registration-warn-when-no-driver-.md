@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T11:47:50Z"
+updated_at: "2026-12-12T11:49:46Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
@@ -127,3 +127,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T11:47:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T11:47:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Adding a single retry for the flaky board fixture wait and reducing the per-attempt timeout so handoff checks don't hit the 30-minute deadline. · stderr: (empty)
 - 2026-12-12T11:47:50Z · message_delivered: 1 message(s)
+- 2026-12-12T11:49:46Z · message_queued at 2026-12-12T11:49:46.703Z
