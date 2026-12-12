@@ -1,0 +1,12 @@
+{
+  "taskId": "1357",
+  "round": 3,
+  "at": "2026-12-12T02:51:33.637Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/shared-ios-simulator-reuse-one-per-host-",
+  "baseSha": "7cd6126455c0db38a1c14a11ecf8187e6132d27e",
+  "sourceSha": "fc106188a871442b9876143a30e14c6aa977a802",
+  "wordCount": 242,
+  "markdown": "## TL;DR\n\nAdded shared iOS simulator guidance, with instructions for both new and existing projects. Review fixes cover re-initializing projects that already have RepoOS instructions and replace unsafe generic simulator targets in related documentation.\n\n## Work and rationale\n\nThe guide describes simulator ownership, exclusive use, resetting app state, and coordinated erase. Its reference wrapper uses a specified device and kernel lock held across a test command. It records the current heavy-job accounting gap. Re-init now offers the missing iOS guidance on its own for already initialized projects and remains idempotent when the guide is present. Existing project instructions remain subject to the interactive opt-in. Documentation examples use an explicit owned simulator UDID for builds, app operations, and screenshots, with links to the shared-host guidance.\n\n## Approaches tried\n\nI inspected the existing Android accounting and both instruction registration paths. A simulator probe without an accompanying check marker could block a device-backed check at a limit of one, so the guide explains the limitation. The registration test covers a fresh scaffold, an unmarked project and several already-initialized variants, including repeated initialization.\n\n## Challenges and blockers\n\nThe reference lock requires participants to cooperate and use the same device and lock path. No live simulator session was performed. Example UDIDs must be replaced with the project's agreed device before use.\n\n## Key learnings\n\nInstruction updates must account for previously generated files, not just fresh scaffolds. Shared-host examples must target the intended device throughout their lifecycle, including screenshots and app termination.\n\n## Generated change summary\n\nBase tree: `7cd6126455c0db38a1c14a11ecf8187e6132d27e`\nSource tree: `bcc21b1c057747c262bafc395f5e6c5592a5cb64`\n\n- M docs/previews.md: +8 / −5\n- M src/commands/init.ts: +8 / −6\n- M src/ui-app/tests/init-scaffold.test.ts: +9 / −5\n- M user-docs/configuration.md: +4 / −1\n- M user-docs/mac-runner-evidence.md: +3 / −2"
+}
