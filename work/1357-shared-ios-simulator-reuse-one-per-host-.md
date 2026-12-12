@@ -4,15 +4,15 @@ title: "Shared iOS simulator: reuse one per host, like the shared Android emulat
 type: feature
 status: review
 needs_input: true
-needs_input_reason: review-human-attention
-needs_input_detail: Review pass 6 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — screenshot recipes can capture before the app is ready.
 priority: p2
 area: [core, docs]
 assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T04:49:05Z"
+updated_at: "2026-12-12T04:49:06Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
