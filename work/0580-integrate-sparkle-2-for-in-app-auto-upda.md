@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T19:37:34Z"
+updated_at: "2026-12-12T19:37:38Z"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -60,6 +60,12 @@ In `.github/workflows/macos-hub.yml`, after notarization and stapling (#0579):
 ## Problem
 RepoOS Hub users must re-download from GitHub or re-run Homebrew to update. Sparkle 2 gives in-app update prompts.
 
+## Acceptance criteria
+- [ ] Sparkle 2 is added to the Hub target, embedded and signed, with SUFeedURL and SUPublicEDKey in Info.plist and a Check for Updates menu item.
+- [ ] The appcast is hosted as a GitHub Release asset (decision made: use https://github.com/repo-os/repoos/releases/latest/download/appcast.xml); the release workflow generates and uploads it with generate_appcast.
+- [ ] Key generation and rotation are documented in docs/macos-hub-release.md; the private key is only read from the SPARKLE_PRIVATE_KEY CI secret and never committed.
+- [ ] Anything that needs the real signing secrets or a notarized build is split into a held human task instead of claimed as working.
+
 
 ## Activity
 
@@ -68,3 +74,4 @@ RepoOS Hub users must re-download from GitHub or re-run Homebrew to update. Spar
 - 2026-09-28T18:45:05Z · story
 - 2026-10-05T11:15:28Z · needs_input
 - 2026-12-12T19:37:33Z · body: Problem (added)
+- 2026-12-12T19:37:38Z · body: Acceptance criteria (added)
