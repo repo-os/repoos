@@ -3,9 +3,6 @@ id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: active
-needs_input: true
-needs_input_reason: provider-failure
-needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -15,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:20:41Z"
+updated_at: "2026-12-12T20:20:43Z"
 handoff_signal_retry_count: 1
 review_rounds: 1
 routing_switches: 1
@@ -119,3 +116,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:20:24Z · needs_input
 - 2026-12-12T20:20:28Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
 - 2026-12-12T20:20:41Z · cli_override, model_override
+- 2026-12-12T20:20:43Z · needs_input
