@@ -151,3 +151,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T23:18:45Z · status active→review
 - 2026-12-12T23:18:47Z · note: shots: skipped — visible change, no screenshots — the diff (25 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T23:29:28Z · message_queued at 2026-12-12T23:29:28.274Z
+- 2026-12-12T23:29:28Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
