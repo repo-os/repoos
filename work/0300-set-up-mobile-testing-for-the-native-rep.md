@@ -129,3 +129,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:53:33Z · note: review pass 5: needs some work
 - 2026-12-12T21:53:33Z · status review→active
 - 2026-12-12T21:58:35Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at check · repoos check failed: tests (716.5s) · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-12T21:58:35Z · note: handoff requested (cli)
