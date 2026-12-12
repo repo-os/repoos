@@ -94,3 +94,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T21:19:29Z · status review→active
 - 2026-12-12T21:19:31Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T21:24:33Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at check · repoos check failed: tests (134.9s) · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-12T21:24:33Z · note: handoff requested (cli)
