@@ -1,19 +1,25 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-12T05:20:52.021Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: provider-failure
+needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 5:07 PM.)"
 priority: p2
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T05:20:51Z"
+updated_at: "2026-12-12T05:52:38Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T05:20:52.021Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T05:52:38.973Z\",\"kind\":\"usage-limit\"}]"
+engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ## Problem
 RepoOS does not know whether a driver (an AI agent or a person) is driving a project. On squire (2026-12-12) three green reviews sat at the sign-off gate with nothing prompting anyone, and nothing on the board said "no driver is listening". Existing drivers also do not learn about new driver features such as `repoos watch --needs-driver`, because nothing in the product tells them.
@@ -64,4 +70,5 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T05:19:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T05:20:48Z · message_queued at 2026-12-12T05:20:48.396Z
 - 2026-12-12T05:20:51Z · message_delivered: 1 message(s)
-
+- 2026-12-12T05:52:38Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 5:07 PM.)
+- 2026-12-12T05:52:38Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 1/3 crashes in 30m · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase m…
