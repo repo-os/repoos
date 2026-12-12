@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -125,3 +125,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:19:27Z · cli_override
 - 2026-12-12T21:52:21Z · body
 - 2026-12-12T21:52:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: **Not ready for handoff.** I added registry unit tests, Appium/WebdriverIO scaffolding, an Espresso WebView smoke test, Android emulator PR CI, a scheduled iOS simulator job, and tier documentation. The unit/component tests, browser fixtur… · stderr: (empty)
+- 2026-12-12T21:52:40Z · status active→review
