@@ -197,3 +197,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T15:04:19Z · status active→review
 - 2026-12-12T15:04:19Z · message_delivered: 2 message(s)
 - 2026-12-12T15:05:38Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
+- 2026-12-12T15:05:40Z · note: handoff requested (cli)
