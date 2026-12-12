@@ -100,3 +100,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T17:16:16Z · note: adopted orphaned engineer pid 90523
 - 2026-12-12T17:39:09Z · body
 - 2026-12-12T17:40:28Z · status active→review
+- 2026-12-12T17:40:28Z · message_queued at 2026-12-12T17:40:28.149Z
