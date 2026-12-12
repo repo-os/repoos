@@ -1,6 +1,4 @@
 ---
-last_close_out_gate_ms: 1142611
-last_close_out_gate_at: "2026-12-12T16:06:09.737Z"
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
@@ -14,7 +12,9 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T16:06:09Z"
+updated_at: "2026-12-12T16:06:11Z"
+last_close_out_gate_ms: 1142611
+last_close_out_gate_at: "2026-12-12T16:06:09.737Z"
 review_passes: 2
 review_rounds: 1
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
