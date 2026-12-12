@@ -3,16 +3,10 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: active
-needs_input: true
-needs_input_reason: watchdog-stuck
-needs_input_detail: "3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 0662 --fresh`."
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 4919576a
-debug_tldr: "Engineer keeps exiting without a handoff after 3 auto-resumes — review the transcript, then resume it or run repoos start 0662 --fresh."
-debug_tldr_at: "2026-12-12T16:25:56Z"
-debug_tldr_key: "watchdog-stuck|3 automatic resume(s) in this active episode did not produce a handoff — the engineer keeps ending its turn without one. Review the transcript and resume it manually; if the conversation is poisoned, reset it with `repoos start 0662 --fresh`."
 priority: p1
 area: server
 story: Cloud attachment storage
@@ -21,7 +15,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T16:25:56Z"
+updated_at: "2026-12-12T16:26:03Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -69,3 +63,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T16:19:55Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
 - 2026-12-12T16:20:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains active and is **not ready for handoff**. The existing changes recheck the user’s current role for each session authorization and add no-store headers to attachment responses. The targeted auth tests passed: 40 tests acro… · stderr: Reading additional input from stdin...
 - 2026-12-12T16:25:40Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
+- 2026-12-12T16:26:03Z · needs_input
