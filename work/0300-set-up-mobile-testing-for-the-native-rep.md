@@ -109,3 +109,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:47:43Z · agent exited with an error (copilot) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
 - 2026-12-12T20:51:47Z · orphaned run process stopped · pid 38509 · sleep 60 · cpu 0s · age 9s
 - 2026-12-12T20:52:02Z · orphaned run process stopped · pid 38632 · sleep 60 · cpu 0s · age 19s
+- 2026-12-12T20:52:02Z · orphaned run process stopped · pid 38699 · sleep 60 · cpu 0s · age 18s
