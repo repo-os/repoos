@@ -22,7 +22,6 @@ review_passes: 1
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
 dev_error_count: 2
-engineer_crash_log: "[{\"cli\":\"github copilot\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-12T21:03:38.940Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 
