@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T12:19:08Z"
+updated_at: "2026-12-12T12:26:40Z"
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Problem
@@ -138,3 +138,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T12:18:23Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-12T12:18:25Z · message_delivered: 1 message(s)
 - 2026-12-12T12:18:59Z · body
+- 2026-12-12T12:26:40Z · note: adopted orphaned engineer pid 16532
