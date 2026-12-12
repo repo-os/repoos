@@ -59,3 +59,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T05:18:56Z · message_queued at 2026-12-12T05:18:56.407Z
 - 2026-12-12T05:18:56Z · ↻ resuming engineer to read queued message
 - 2026-12-12T05:18:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: no assistant message · stderr: (empty)
+- 2026-12-12T05:18:56Z · message_delivered: 2 message(s)
