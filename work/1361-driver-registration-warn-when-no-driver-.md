@@ -13,7 +13,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T16:06:12Z"
+updated_at: "2026-12-12T16:06:44Z"
 last_close_out_gate_ms: 1142611
 last_close_out_gate_at: "2026-12-12T16:06:09.737Z"
 review_passes: 2
@@ -214,3 +214,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T16:06:02Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
 - 2026-12-12T16:06:09Z · close-out gate completed in 1143s
 - 2026-12-12T16:06:12Z · message_queued at 2026-12-12T16:06:12.320Z
+- 2026-12-12T16:06:44Z · status done→done, release:success
