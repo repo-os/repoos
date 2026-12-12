@@ -206,3 +206,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T15:43:25Z · body
 - 2026-12-12T15:43:46Z · status active→review
 - 2026-12-12T15:46:18Z · note: shots: failed — browser capture cancelled
+- 2026-12-12T15:46:18Z · handoff failed · ui-review handoff failed at verify · ui verification failed: timed out waiting for the task's browser capture
