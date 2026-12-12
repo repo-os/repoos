@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T19:37:38Z"
+updated_at: "2026-12-12T19:37:42Z"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -66,6 +66,9 @@ RepoOS Hub users must re-download from GitHub or re-run Homebrew to update. Spar
 - [ ] Key generation and rotation are documented in docs/macos-hub-release.md; the private key is only read from the SPARKLE_PRIVATE_KEY CI secret and never committed.
 - [ ] Anything that needs the real signing secrets or a notarized build is split into a held human task instead of claimed as working.
 
+## Notes for AI
+Sparkle is MIT licensed, so no cost. Hosting on GitHub Releases is decided. The Apple signing and notarization secrets are a human task (#1292), so build and test what you can locally without them and be explicit about what is unverified. Do not generate or commit real keys.
+
 
 ## Activity
 
@@ -75,3 +78,4 @@ RepoOS Hub users must re-download from GitHub or re-run Homebrew to update. Spar
 - 2026-10-05T11:15:28Z · needs_input
 - 2026-12-12T19:37:33Z · body: Problem (added)
 - 2026-12-12T19:37:38Z · body: Acceptance criteria (added)
+- 2026-12-12T19:37:42Z · body: Notes for AI (added)
