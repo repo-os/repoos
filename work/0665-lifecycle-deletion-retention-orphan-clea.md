@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-12T22:03:25Z"
-review_passes: 3
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — documented retention and recovery behavior remains incomplete or inconsistent with cleanup semantics.
@@ -22,6 +20,8 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
+updated_at: "2026-12-12T22:03:50Z"
+review_passes: 3
 review_rounds: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -156,4 +156,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:03:21Z · message_queued at 2026-12-12T22:03:21.891Z
 - 2026-12-12T22:03:24Z · note: review pass 7: needs some work
 - 2026-12-12T22:03:24Z · needs_input
-
+- 2026-12-12T22:03:50Z · status review→active
