@@ -311,6 +311,12 @@ export function neonStorageProvider(
           headers: {},
         });
         if (publicRead.status !== 401 && publicRead.status !== 403) return null;
+        const publicList = transport({
+          method: "GET",
+          url: `${credential.endpoint}/${encodeURIComponent(credential.bucket)}?list-type=2&max-keys=1`,
+          headers: {},
+        });
+        if (publicList.status !== 401 && publicList.status !== 403) return null;
         return presignGet(
           `${credential.endpoint}/${encodeURIComponent(credential.bucket)}/${encodeKeyPath(key)}`,
           { accessKeyId: credential.accessKeyId, secretAccessKey: credential.secretAccessKey },

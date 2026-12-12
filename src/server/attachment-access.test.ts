@@ -5,6 +5,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { afterEach, describe, expect, it } from "vitest";
 import type { RouteContext } from "./routes/types.js";
 import { getScreenshot } from "./routes/tasks.js";
+import { taskAttachmentStore } from "../core/attachment-reference.js";
 
 describe("attachment request authorization", () => {
   const roots: string[] = [];
@@ -35,5 +36,35 @@ describe("attachment request authorization", () => {
 
     expect(writes[0]?.status).toBe(401);
     expect(writes.map((write) => write.body)).not.toContain(Buffer.from("attachment bytes"));
+  });
+
+  it("does not serve a same-id attachment stored in a different repository", () => {
+    const repoA = mkdtempSync(join(tmpdir(), "repoos-attachment-repo-a-"));
+    const repoB = mkdtempSync(join(tmpdir(), "repoos-attachment-repo-b-"));
+    roots.push(repoA, repoB);
+    const taskId = "0123";
+    taskAttachmentStore({
+      root: repoB,
+      workDir: "work",
+      storage: { provider: "local" },
+    } as RouteContext["config"]).put(taskId, "att_private.png", Buffer.from("private bytes"));
+
+    const writes: Array<{ status: number; body?: unknown }> = [];
+    const res = {
+      writeHead: (status: number) => writes.push({ status }),
+      end: (body?: unknown) => writes.push({ status: 0, body }),
+    } as unknown as ServerResponse;
+    const ctx = {
+      config: { root: repoA, workDir: "work", storage: { provider: "local" } },
+      index: { getTask: () => ({ id: taskId }) },
+    } as unknown as RouteContext;
+
+    getScreenshot(ctx, { headers: {} } as IncomingMessage, res, {
+      param1: taskId,
+      param2: "att_private.png",
+    });
+
+    expect(writes[0]?.status).toBe(404);
+    expect(writes.map((write) => write.body)).not.toContain(Buffer.from("private bytes"));
   });
 });

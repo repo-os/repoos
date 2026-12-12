@@ -26,6 +26,7 @@ import {
   isNeonCredential,
   readNeonCredentials,
 } from "./neon-credentials.js";
+import { presignGet } from "./sigv4.js";
 import {
   describeStorage,
   getStorageProviderFactory,
@@ -235,6 +236,30 @@ describe("Neon provider implements the StorageProvider contract", () => {
     expect(expiresAt).toBe(issued.getTime() + 300_000);
     expect(url.searchParams.get("X-Amz-Signature")).toMatch(/^[a-f0-9]{64}$/);
     expect(signedProvider.temporaryUrl!("0123", "att.png", 601)).toBeNull();
+
+    const replay = (at: Date): number => {
+      const signature = url.searchParams.get("X-Amz-Signature");
+      const issuedAt = url.searchParams
+        .get("X-Amz-Date")!
+        .replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/, "$1-$2-$3T$4:$5:$6Z");
+      const expiresAt = Date.parse(issuedAt) + Number(url.searchParams.get("X-Amz-Expires")) * 1000;
+      if (!signature || at.getTime() >= expiresAt) return 403;
+
+      const unsigned = new URL(url);
+      unsigned.searchParams.delete("X-Amz-Signature");
+      const expected = new URL(
+        presignGet(
+          unsigned.toString(),
+          { accessKeyId: CRED.accessKeyId, secretAccessKey: CRED.secretAccessKey },
+          CRED.region,
+          Number(url.searchParams.get("X-Amz-Expires")),
+          new Date(issuedAt),
+        ),
+      );
+      return expected.searchParams.get("X-Amz-Signature") === signature ? 200 : 403;
+    };
+    expect(replay(new Date(issued.getTime() + 299_999))).toBe(200);
+    expect(replay(new Date(issued.getTime() + 300_000))).toBe(403);
   });
 
   it("refuses to issue a URL when an existing object is anonymously readable", () => {
@@ -249,6 +274,24 @@ describe("Neon provider implements the StorageProvider contract", () => {
     });
     expect(provider.temporaryUrl!("0123", "att.png")).toBeNull();
   });
+
+  it("refuses to issue a URL when the bucket can be anonymously listed", () => {
+    const provider = neonStorageProvider(BASE, {
+      credentials: CRED,
+      transport: (request) => {
+        const publiclyListable = new URL(request.url).searchParams.has("list-type");
+        const status = request.method === "HEAD" ? 200 : publiclyListable ? 200 : 403;
+        return {
+          status,
+          statusText: status === 200 ? "OK" : "Forbidden",
+          headers: {},
+          body: Buffer.alloc(0),
+        };
+      },
+    });
+    expect(provider.temporaryUrl!("0123", "att.png")).toBeNull();
+  });
+
   it("reports available with complete credentials, unavailable without", () => {
     const ok = neonStorageProvider(BASE, { credentials: CRED, transport: () => ({}) as never });
     expect(ok.status?.()).toEqual({ available: true });
