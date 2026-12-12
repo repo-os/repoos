@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T03:58:45Z"
+updated_at: "2026-12-12T04:16:36Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -66,3 +66,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:58:03Z · needs_input
 - 2026-12-12T03:58:32Z · status review→active
 - 2026-12-12T03:58:45Z · note: handoff requested (ui-review)
+- 2026-12-12T04:16:36Z · message_queued at 2026-12-12T04:16:36.721Z
