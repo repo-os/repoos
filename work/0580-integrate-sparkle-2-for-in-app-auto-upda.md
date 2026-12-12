@@ -120,3 +120,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:25:50Z · message_queued at 2026-12-12T20:25:50.923Z
 - 2026-12-12T20:26:15Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T20:31:23Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-12T20:31:23Z · note: handoff requested (cli)
