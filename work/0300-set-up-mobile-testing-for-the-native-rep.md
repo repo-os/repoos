@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T21:53:33Z"
+updated_at: "2026-12-12T21:58:35Z"
 review_rounds: 2
 review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
@@ -128,3 +128,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:52:41Z · note: shots: skipped — visible change, no screenshots — the diff (24 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:53:33Z · note: review pass 5: needs some work
 - 2026-12-12T21:53:33Z · status review→active
+- 2026-12-12T21:58:35Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at check · repoos check failed: tests (716.5s) · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
