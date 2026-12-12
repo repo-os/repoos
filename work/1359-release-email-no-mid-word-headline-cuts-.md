@@ -1,0 +1,37 @@
+---
+id: "1359"
+title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
+type: bug
+status: inbox
+priority: p2
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-12T03:09:28Z"
+updated_at: "2026-12-12T03:09:28Z"
+---
+## Problem
+The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
+- Highlights headlines and the subject are hard-cut at 64 characters mid-word with no ellipsis, e.g. "Server stability: a slow git command no longer shuts down the Re". The TL;DR repeats the truncated headline before the full sentence.
+- v0.5.102 (auto-generated notes): all five Highlights, the subject and the TL;DR are merge commits or a WIP checkpoint ("Merge branch 'repoos/integrate/1356'", "WIP: engineer self-check checkpoint (#1356)"). Real fixes such as "fix(1352): needs-input alerts carry blocking questions" never reach Highlights.
+- The full notes list the same "WIP: engineer self-check checkpoint (#N)" line many times.
+
+## Desired UX
+Highlights, TL;DR and subject read like a short human summary of what changed, each point stated once, nothing cut mid-word.
+
+## Acceptance criteria
+- [ ] Headlines are complete short phrases: authored in the notes, or cut at a word boundary with an ellipsis. Never a mid-word cut, in Highlights, subject or TL;DR.
+- [ ] The subject uses the top headline only if it fits whole; otherwise a shorter authored or derived subject.
+- [ ] The TL;DR states each point once (no truncated-then-full duplication).
+- [ ] Merge commits and WIP/checkpoint commits are excluded from Highlights, TL;DR and subject; real fix/feat commits rank first. A release with no user-facing changes says so in one line.
+- [ ] Identical lines in the full release notes are deduplicated.
+- [ ] Regression tests use the v0.5.101 and v0.5.102 notes as fixtures: no headline, subject or TL;DR line ends mid-word; no headline is a strict prefix of its note unless it ends at a word boundary with an ellipsis; v0.5.102 Highlights come from its fix/feat commits; each checkpoint line appears at most once. The tests fail on the old code.
+- [ ] Re-rendering v0.5.101 and v0.5.102 with `repoos release email --preview` shows complete headlines and subject.
+
+## Notes for AI
+Start in src/server/release-email.ts and the release-notes generation it reads. The emails already sent cannot be changed; do not send anything. Reported by Nick's Muse agent; v0.5.102 notes were auto-generated because the release was cut without curated notes.
+
+## Activity
+
+- 2026-12-12T03:09:28Z · created · t@t
