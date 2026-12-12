@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -110,3 +112,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:41:15Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T19:06:23Z · message_queued at 2026-12-12T19:06:23.320Z
 - 2026-12-12T19:06:23Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
+
