@@ -3,12 +3,6 @@ id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)"
-debug_tldr: "Copilot couldn't resume the task's session ID, so the retry never ran — start a fresh session, rerun repoos check, then hand off again."
-debug_tldr_at: "2026-12-12T21:18:30Z"
-debug_tldr_key: "dev-error|To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -18,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:19:13Z"
+updated_at: "2026-12-12T21:19:15Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -162,3 +156,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:18:24Z · agent exited with an error (copilot) · To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)
 - 2026-12-12T21:18:39Z · cli_override
 - 2026-12-12T21:19:13Z · status review→active
+- 2026-12-12T21:19:15Z · needs_input
