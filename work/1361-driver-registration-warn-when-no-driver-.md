@@ -58,3 +58,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T07:51:24Z · cli_override, model_override
 - 2026-12-12T07:59:29Z · body
 - 2026-12-12T08:04:42Z · message_queued at 2026-12-12T08:04:42.562Z
+- 2026-12-12T08:04:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
