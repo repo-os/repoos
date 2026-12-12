@@ -88,3 +88,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T06:50:19Z · status review→active
 - 2026-12-12T06:58:46Z · body
 - 2026-12-12T07:04:41Z · message_queued at 2026-12-12T07:04:41.639Z
+- 2026-12-12T07:04:41Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
