@@ -120,3 +120,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T19:36:15Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T19:47:51Z · body
 - 2026-12-12T19:48:59Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T19:48:59Z · message_queued at 2026-12-12T19:48:59.793Z
