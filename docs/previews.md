@@ -302,13 +302,14 @@ hard-coded to Apple/Android tooling.
 - **iOS simulator.** Use the agreed device UDID and coordinate exclusive use as
   described in the [shared iOS host guide](../user-docs/shared-ios-host.md).
   Do the whole session (boot, launch, capture) inside ONE `ios-sim run` command so
-  the lock is held throughout and never requested twice. Then:
+  the lock is held throughout and never requested twice. The `sleep 5` lets the first
+  screen render before the capture; raise it for slow screens. Then:
   ```toml
   [[shot.targets]]
   name = "iOS app"
   areas = ["ios"]
   paths = ["ios/**"]
-  command = "ios-sim run sh -c 'xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination \"platform=iOS Simulator,id=YOUR-SIMULATOR-UDID\" -derivedDataPath \"$REPOOS_SHOT_DIR/DerivedData\" build && xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID \"$REPOOS_SHOT_DIR/DerivedData/Build/Products/Debug-iphonesimulator/App.app\" && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
+  command = "ios-sim run sh -c 'xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination \"platform=iOS Simulator,id=YOUR-SIMULATOR-UDID\" -derivedDataPath \"$REPOOS_SHOT_DIR/DerivedData\" build && xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID \"$REPOOS_SHOT_DIR/DerivedData/Build/Products/Debug-iphonesimulator/App.app\" && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && sleep 5 && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
   requires = "ios-sim"
   ```
 - **Android emulator.** Boot an AVD, then:
