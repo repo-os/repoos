@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: review
+status: active
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/set-up-mobile-testing-for-the-native-rep
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:09:59Z"
+updated_at: "2026-12-12T20:10:00Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
