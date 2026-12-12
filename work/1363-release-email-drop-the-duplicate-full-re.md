@@ -8,10 +8,10 @@ area: server
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-drop-the-duplicate-full-re
-cli_override: github copilot
+cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T21:18:59Z"
+updated_at: "2026-12-12T21:19:28Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (134.9s)"
 last_handoff_failure_sha: 1ca54c3252f99e95c630a2272f688ea9a7c9f829
 handoff_signal_retry_count: 2
@@ -87,3 +87,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T21:06:22Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (134.9s)
 - 2026-12-12T21:06:33Z · orphaned run process stopped · pid 24006 · bun run smoke · cpu 0s · age 11s
 - 2026-12-12T21:18:59Z · needs_input (dev-error) cleared for review again by human
+- 2026-12-12T21:19:28Z · cli_override
