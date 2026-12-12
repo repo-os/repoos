@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T21:26:16Z"
+updated_at: "2026-12-12T21:39:53Z"
 review_rounds: 1
 review_passes: 1
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (134.9s)"
@@ -96,3 +96,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T21:24:33Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at check · repoos check failed: tests (134.9s) · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-12T21:24:33Z · note: handoff requested (cli)
 - 2026-12-12T21:26:16Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T21:39:53Z · message_queued at 2026-12-12T21:39:53.374Z
