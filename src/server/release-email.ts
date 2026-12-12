@@ -107,6 +107,7 @@ export interface ReleaseEmailContext {
 }
 
 export interface ReleaseEmailSummary {
+  version?: number;
   headline?: string;
   tldr?: string;
   highlights: { name: string; detail: string }[];
@@ -178,6 +179,29 @@ function repositoryLinks(config: RepoOSConfig, tag: string): { label: string; hr
   ];
 }
 
+function shortenPhrase(text: string, limit: number): string {
+  if (text.length <= limit) return text;
+  const prefix = text
+    .slice(0, limit - 1)
+    .replace(/\s+\S*$/, "")
+    .trimEnd();
+  return prefix ? `${prefix}…` : "";
+}
+
+function deduplicateNoteLines(markdown: string): string {
+  const seen = new Set<string>();
+  return markdown
+    .split(/\r?\n/)
+    .filter((line) => {
+      const key = line.trim();
+      if (!key || /^#{1,6}\s/.test(key)) return true;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .join("\n");
+}
+
 function noteItems(markdown: string): { name: string; detail: string }[] {
   const items: { name: string; detail: string }[] = [];
   let heading = "";
@@ -192,12 +216,20 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
   };
   const add = (raw: string, isBullet = false): void => {
     const content = raw.replace(/\*\*/g, "").trim();
-    if (!content || /^changes in this release:?$/i.test(content)) return;
+    if (
+      !content ||
+      /^changes in this release:?$/i.test(content) ||
+      /^(?:merge\b|wip\b|(?:chore(?:\([^)]*\))?:\s*)?checkpoint\b)/i.test(content)
+    )
+      return;
     const { first, rest } = splitSentence(content);
     const hasContentHeading =
       heading && !/^(highlights?|features?|fixes?|improvements?|other)$/i.test(heading);
-    const name =
-      !isBullet && hasContentHeading ? heading : first.split(/[.!?]/, 1)[0]!.slice(0, 64).trim();
+    const phrase = first.split(/[.!?]/, 1)[0]!.trim();
+    const authored = /^(?:fix|feat)(?:\([^)]*\))?:/i.test(phrase)
+      ? undefined
+      : phrase.match(/^([^:]{1,50}):\s+/)?.[1];
+    const name = shortenPhrase(!isBullet && hasContentHeading ? heading : (authored ?? phrase), 64);
     const detail = isBullet || hasContentHeading ? first : rest ? splitSentence(rest).first : first;
     if (name && detail && !items.some((item) => item.name.toLowerCase() === name.toLowerCase()))
       items.push({ name, detail });
@@ -222,7 +254,13 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
     else flush();
   }
   flush();
-  return items.slice(0, 5);
+  return items
+    .sort(
+      (a, b) =>
+        Number(/^(?:fix|feat)(?:\([^)]*\))?:/i.test(b.detail)) -
+        Number(/^(?:fix|feat)(?:\([^)]*\))?:/i.test(a.detail)),
+    )
+    .slice(0, 5);
 }
 
 /** Summary copy is derived only from stored notes; no model call or invented claims. */
@@ -235,7 +273,9 @@ export function summarizeReleaseNotes(markdown: string): ReleaseEmailSummary {
   }));
   const summarySentences = highlights.map(({ name, detail }) => {
     const firstSentence = detail.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? detail;
-    return name + ": " + firstSentence;
+    return firstSentence.toLowerCase().startsWith(name.replace(/…$/, "").toLowerCase())
+      ? firstSentence
+      : name + ": " + firstSentence;
   });
   const tldrParts: string[] = [];
   for (const sentence of summarySentences) {
@@ -245,7 +285,21 @@ export function summarizeReleaseNotes(markdown: string): ReleaseEmailSummary {
     if (tldrParts.length === 2) break;
   }
   const tldr = tldrParts.length ? tldrParts.join(" ") : undefined;
-  return { ...(headline ? { headline } : {}), ...(tldr ? { tldr } : {}), highlights };
+  return {
+    version: 2,
+    ...(headline ? { headline } : {}),
+    tldr:
+      tldr ??
+      (markdown.trim() && !items.length ? "No user-facing changes in this release." : undefined),
+    highlights,
+  };
+}
+
+function currentSummary(
+  summary: ReleaseEmailSummary | undefined,
+  notes: string,
+): ReleaseEmailSummary {
+  return summary?.version === 2 ? summary : summarizeReleaseNotes(notes);
 }
 
 function noteSections(markdown: string): { title: string; body: string }[] {
@@ -365,8 +419,12 @@ export function renderReleaseEmail(
 ): RenderedReleaseEmail {
   const project = releaseName(config);
   const summary = context.summary ?? summarizeReleaseNotes(entry.notes);
-  const subject = `${project} v${entry.version} released${summary.headline ? ` — ${summary.headline}` : ""}`;
-  const notes = entry.notes.trim();
+  const subjectBase = `${project} v${entry.version} released`;
+  const subjectHeadline = summary.headline
+    ? shortenPhrase(summary.headline, Math.max(0, 78 - subjectBase.length - 3))
+    : "";
+  const subject = `${subjectBase}${subjectHeadline ? ` — ${subjectHeadline}` : ""}`;
+  const notes = deduplicateNoteLines(entry.notes.trim());
   const knownIssues = entry.knownIssues?.trim() ?? "";
   const links = repositoryLinks(config, entry.tag);
   const sections = noteSections(notes);
@@ -628,7 +686,7 @@ function recordFor(
     tag: entry.tag,
     when,
     at: new Date().toISOString(),
-    summary: prior?.summary ?? summarizeReleaseNotes(entry.notes),
+    summary: currentSummary(prior?.summary, entry.notes),
     ...patch,
   });
   surfaceRecord(config, record);
@@ -686,7 +744,7 @@ async function sendAndRecord(
 ): Promise<ReleaseEmailRecord> {
   const email = config.release?.email ?? {};
   const priorSummary = getReleaseEmailRecord(config, entry.version)?.summary;
-  const stableContext = { ...context, summary: priorSummary ?? summarizeReleaseNotes(entry.notes) };
+  const stableContext = { ...context, summary: currentSummary(priorSummary, entry.notes) };
   const targets = pendingRecipients(config, email, accepted);
   if (targets.length === 0) {
     return recordFor(config, entry, {
@@ -1017,8 +1075,7 @@ export function previewReleaseEmail(
   return {
     ...renderReleaseEmail(config, entry, {
       ...context,
-      summary:
-        getReleaseEmailRecord(config, version)?.summary ?? summarizeReleaseNotes(entry.notes),
+      summary: currentSummary(getReleaseEmailRecord(config, version)?.summary, entry.notes),
     }),
     recipients: config.release?.email?.to ?? [],
   };

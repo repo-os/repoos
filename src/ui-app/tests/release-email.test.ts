@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, rmdirSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, mkdirSync, rmdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Readable } from "node:stream";
@@ -251,6 +251,61 @@ describe("renderReleaseEmail", () => {
       entry({ notes: "### Other\n\n- Updated small labels." }),
     );
     expect(loneOther.html).not.toContain(">Other</h3>");
+  });
+
+  it.each(["0.5.101", "0.5.102"])(
+    "summarizes the actual %s notes without commit noise or cut words",
+    (version) => {
+      const notes = readFileSync(
+        new URL(`./fixtures/release-email/${version}.md`, import.meta.url),
+        "utf8",
+      );
+      const summary = summarizeReleaseNotes(notes);
+      const out = renderReleaseEmail(makeConfig(), entry({ version, notes }));
+      expect(summary.highlights.length).toBeGreaterThan(0);
+      for (const { name, detail } of summary.highlights) {
+        expect(name).not.toMatch(/^(?:merge|wip)/i);
+        if (detail.toLowerCase().startsWith(name.toLowerCase()) && detail.length > name.length) {
+          expect(detail[name.length]).toMatch(/[\s.!?:,]/);
+        }
+        if (name.endsWith("…")) expect(detail.startsWith(name.slice(0, -1) + " ")).toBe(true);
+      }
+      expect(out.subject).not.toMatch(/(?:merge branch|WIP:)/i);
+      expect(summary.tldr).not.toMatch(/(?:merge branch|WIP:)/i);
+      if (version === "0.5.102") {
+        expect(summary.highlights.every(({ detail }) => /^(?:fix|feat)\(/i.test(detail))).toBe(
+          true,
+        );
+        for (const line of new Set(
+          notes.split("\n").filter((line) => line.includes("checkpoint")),
+        )) {
+          expect(out.text.split(line).length - 1).toBe(1);
+        }
+      }
+      expect(summary.tldr).not.toContain("…:");
+    },
+  );
+
+  it("handles internal-only changes and bounded subjects", () => {
+    const internal = summarizeReleaseNotes(
+      "- Merge branch 'main'\n- WIP: engineer self-check checkpoint (#1)",
+    );
+    expect(internal.highlights).toEqual([]);
+    expect(internal.tldr).toBe("No user-facing changes in this release.");
+    const out = renderReleaseEmail(
+      makeConfig(),
+      entry({
+        notes:
+          "- A long improvement that explains how the release fixes a recurring problem for everyone using it.",
+      }),
+    );
+    expect(out.subject.length).toBeLessThanOrEqual(78);
+    expect(out.subject.endsWith("…")).toBe(true);
+    expect(
+      summarizeReleaseNotes(
+        "- A long improvement that explains how the release fixes a recurring problem for everyone using it.",
+      ).tldr,
+    ).not.toContain("…:");
   });
 
   it("omits the headline when notes cannot produce one", () => {
@@ -1314,6 +1369,22 @@ describe("Settings recipient list", () => {
 });
 
 describe("repoos release email --preview (#1092)", () => {
+  it("refreshes legacy saved summaries in previews", () => {
+    writeHistory([entry({ notes: "- fix(1352): needs-input alerts carry blocking questions" })]);
+    writeFileSync(
+      join(root, ".repoos", "release-emails.json"),
+      JSON.stringify({
+        "0.6.0": {
+          version: "0.6.0",
+          summary: { headline: "Merge branch old", tldr: "WIP", highlights: [] },
+        },
+      }),
+    );
+    const preview = previewReleaseEmail(makeConfig(), "0.6.0");
+    expect(preview.subject).toContain("fix(1352)");
+    expect(preview.text).not.toContain("Merge branch old");
+  });
+
   it("prints subject, HTML and text for a recorded version", async () => {
     writeHistory([entry()]);
     const preview = previewReleaseEmail(makeConfig(), "0.6.0");
