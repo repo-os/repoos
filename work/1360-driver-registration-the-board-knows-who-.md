@@ -12,7 +12,7 @@ branch: feat/driver-registration-the-board-knows-who-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T07:42:02Z"
+updated_at: "2026-12-12T07:42:31Z"
 last_close_out_gate_ms: 629160
 last_close_out_gate_at: "2026-12-12T07:42:02.816Z"
 review_passes: 2
@@ -101,4 +101,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T07:20:19Z · note: review pass 2: good to go
 - 2026-12-12T07:31:29Z · close-out gate completed in 651s
 - 2026-12-12T07:42:02Z · close-out gate completed in 629s
-
+- 2026-12-12T07:42:31Z · status done→done, release:success
