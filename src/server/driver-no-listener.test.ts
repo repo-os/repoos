@@ -120,6 +120,7 @@ describe("reconcileNoDriverListening", () => {
         tasksByStatus: [
           {
             status: "review",
+            count: 1,
             tasks: [
               {
                 id: "42",
