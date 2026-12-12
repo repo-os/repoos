@@ -13,8 +13,6 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
 updated_at: "2026-12-12T15:05:40Z"
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 62b5133a7742cba31ee4b6e367212219eec467bb
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -198,3 +196,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T15:04:19Z · message_delivered: 2 message(s)
 - 2026-12-12T15:05:38Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
 - 2026-12-12T15:05:40Z · note: handoff requested (cli)
+
