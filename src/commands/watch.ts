@@ -19,6 +19,7 @@ export interface WatchOptions {
   taskId?: string;
   port?: number;
   needsDriver?: boolean;
+  driverName?: string;
   once?: boolean;
   all?: boolean;
   statePath?: string;
@@ -161,6 +162,8 @@ export async function runDriverWatchLoop(
     shouldContinue: () => boolean;
     reconnectMs?: number;
     signal?: AbortSignal;
+    onConnected?: () => Promise<void>;
+    onDisconnected?: () => void;
   },
   onEvent: (ev: BoardWatchEvent) => void,
 ): Promise<void> {
@@ -216,8 +219,9 @@ export async function runDriverWatchLoop(
     const reader = res.body?.getReader();
     const removeAbort = reader ? cancelReaderOnAbort(reader, opts.signal) : () => {};
     try {
-      await refresh();
       if (!reader) continue;
+      await opts.onConnected?.();
+      await refresh();
       const decoder = new TextDecoder();
       let buffer = "";
       while (opts.shouldContinue() && !finished) {
@@ -236,6 +240,7 @@ export async function runDriverWatchLoop(
         if (changed) await refresh();
       }
     } catch (err) {
+      opts.onDisconnected?.();
       // A failed snapshot is not a clear snapshot: keep the dedupe state and
       // reconnect so events arriving during the outage are reconciled.
       if (err instanceof DriverWatchStateError) throw err;
@@ -247,6 +252,7 @@ export async function runDriverWatchLoop(
       if (err instanceof RepoOsApiError && err.status === 403) throw err;
       await sleep(opts.reconnectMs ?? 2000);
     } finally {
+      opts.onDisconnected?.();
       removeAbort();
       await reader?.cancel().catch(() => {});
     }
@@ -260,7 +266,13 @@ export async function cmdWatch(args: string[]): Promise<number> {
     const a = args[i];
     if (a === "--json") opts.json = true;
     else if (a === "--needs-driver") opts.needsDriver = true;
-    else if (a === "--once") opts.once = true;
+    else if (a === "--as") {
+      opts.driverName = args[++i]?.trim();
+      if (!opts.driverName || opts.driverName.startsWith("--")) {
+        console.error("--as requires a name");
+        return 1;
+      }
+    } else if (a === "--once") opts.once = true;
     else if (a === "--all") opts.all = true;
     else if (a === "--task") opts.taskId = args[++i]?.trim();
     else if (a === "--port") {
@@ -272,10 +284,14 @@ export async function cmdWatch(args: string[]): Promise<number> {
       opts.port = p;
     } else if (a === "--help" || a === "-h") {
       console.log(
-        "Usage: repoos watch [--needs-driver] [--once] [--all] [--json] [--task <id>] [--port N]",
+        "Usage: repoos watch [--needs-driver [--as <name>]] [--once] [--all] [--json] [--task <id>] [--port N]",
       );
       return 0;
     } else rest.push(a);
+  }
+  if (opts.driverName && !opts.needsDriver) {
+    console.error("--as requires --needs-driver");
+    return 1;
   }
   if (rest.length) {
     console.error(c.red("  ✗ ") + `Unknown arguments: ${rest.join(" ")}`);
@@ -310,12 +326,65 @@ export async function cmdWatch(args: string[]): Promise<number> {
       );
     }
 
+    let leaseId: string | undefined;
+    let registrationAttempted = false;
+    let heartbeat: ReturnType<typeof setInterval> | undefined;
+    const stopHeartbeat = () => {
+      if (heartbeat) clearInterval(heartbeat);
+      heartbeat = undefined;
+    };
+    const onConnected = async () => {
+      if (!registrationAttempted) {
+        try {
+          const result = await api.requestOk(
+            "POST",
+            "/api/driver/register",
+            opts.driverName ? { name: opts.driverName } : {},
+          );
+          const id = (result.driver as { id?: unknown } | undefined)?.id;
+          if (typeof id !== "string" || !id) throw new Error("server returned no driver lease id");
+          leaseId = id;
+          registrationAttempted = true;
+        } catch (err) {
+          console.error(
+            `Driver registration unavailable: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      }
+      if (leaseId) {
+        const beat = () => {
+          void api
+            .requestOk("POST", "/api/driver/heartbeat", { id: leaseId, resume: true })
+            .catch(() => {});
+        };
+        // The lease id prevents reclaiming a newer driver's registration.
+        await api
+          .requestOk("POST", "/api/driver/heartbeat", { id: leaseId, resume: true })
+          .catch(() => {});
+        heartbeat = setInterval(beat, 30_000);
+      }
+    };
     const loop = opts.needsDriver ? runDriverWatchLoop : runBoardWatchLoop;
-    await loop(api, { ...opts, shouldContinue: () => running, signal: controller.signal }, (ev) => {
-      if (opts.json) console.log(JSON.stringify(ev));
-      else printHuman(ev);
-      if (opts.once && !opts.needsDriver) running = false;
-    });
+    try {
+      await loop(
+        api,
+        {
+          ...opts,
+          shouldContinue: () => running,
+          signal: controller.signal,
+          ...(opts.needsDriver ? { onConnected, onDisconnected: stopHeartbeat } : {}),
+        },
+        (ev) => {
+          if (opts.json) console.log(JSON.stringify(ev));
+          else printHuman(ev);
+          if (opts.once && !opts.needsDriver) running = false;
+        },
+      );
+    } finally {
+      stopHeartbeat();
+      if (leaseId)
+        await api.requestOk("POST", "/api/driver/unregister", { id: leaseId }).catch(() => {});
+    }
     return 0;
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
