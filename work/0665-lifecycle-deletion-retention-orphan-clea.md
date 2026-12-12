@@ -10,6 +10,9 @@ human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 1160349a
+debug_tldr: "Review agent hit its Codex usage limit — wait for the reset at 3:31 AM or add credits, then retry the review."
+debug_tldr_at: "2026-12-12T17:40:57Z"
+debug_tldr_key: "review-failed|the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM."
 priority: p1
 area: core
 story: Cloud attachment storage
@@ -20,7 +23,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T17:40:51Z"
+updated_at: "2026-12-12T17:40:57Z"
 review_failed_report_retries: 2
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
