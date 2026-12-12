@@ -450,7 +450,7 @@ export function buildAttentionFeed(input: AttentionFeedInput): AttentionFeed {
         ? `/work?task=${ev.taskId}`
         : ev.id.startsWith("agentFailure:")
           ? "/agents"
-            : ev.kind === "releaseEmailFailed" ||
+          : ev.kind === "releaseEmailFailed" ||
               ev.kind === "releaseNotesFailed" ||
               ev.kind === "releaseAutoPublishFailed"
             ? "/releases?drawer=cut"

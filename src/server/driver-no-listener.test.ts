@@ -84,7 +84,9 @@ describe("reconcileNoDriverListening", () => {
       bumpAttention: bump,
     };
     await reconcileNoDriverListening(baseDeps);
-    expect(attentionEvents.list().some((e) => e.id === NO_DRIVER_LISTENING_ATTENTION_ID)).toBe(true);
+    expect(attentionEvents.list().some((e) => e.id === NO_DRIVER_LISTENING_ATTENTION_ID)).toBe(
+      true,
+    );
     expect(bump).toHaveBeenCalledTimes(1);
 
     bump.mockClear();

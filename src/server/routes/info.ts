@@ -25,10 +25,7 @@ import { isNewerVersion } from "../../core/release-version.js";
 import { spawn } from "node:child_process";
 import { compiledCliEntry } from "../../core/serve-lock-flags.js";
 import { existsSync } from "node:fs";
-import {
-  driverNoListenerWarningActive,
-  driverRegistrationView,
-} from "../driver-no-listener.js";
+import { driverNoListenerWarningActive, driverRegistrationView } from "../driver-no-listener.js";
 
 export interface RestartHelperDeps {
   binary?: typeof repoosBinary;

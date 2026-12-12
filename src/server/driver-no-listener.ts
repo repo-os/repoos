@@ -47,7 +47,8 @@ async function collectDriverNeededAnchors(
 
   for (const job of brief.failedCloseOuts) {
     if (job.failedAt && Number.isFinite(Date.parse(job.failedAt))) anchors.push(job.failedAt);
-    else if (job.enqueuedAt && Number.isFinite(Date.parse(job.enqueuedAt))) anchors.push(job.enqueuedAt);
+    else if (job.enqueuedAt && Number.isFinite(Date.parse(job.enqueuedAt)))
+      anchors.push(job.enqueuedAt);
   }
 
   for (const group of brief.tasksByStatus) {
@@ -125,8 +126,7 @@ export function driverRegistrationView(config: RepoOSConfig, nowMs = Date.now())
   const registration = new DriverRegistrationStore(config.root).current(nowMs);
   return {
     expected: driverExpected(config),
-    noListenerThresholdMinutes:
-      config.driver?.noListenerThresholdMinutes ?? 30,
+    noListenerThresholdMinutes: config.driver?.noListenerThresholdMinutes ?? 30,
     registered: registration !== null,
     name: registration?.name ?? null,
     listeningSince: registration?.listeningSince ?? null,

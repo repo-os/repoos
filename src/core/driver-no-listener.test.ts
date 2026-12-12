@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  driverNoListenerThresholdMs,
-  shouldRaiseNoDriverListening,
-} from "./driver-no-listener.js";
+import { driverNoListenerThresholdMs, shouldRaiseNoDriverListening } from "./driver-no-listener.js";
 import type { RepoOSConfig } from "./types.js";
 
 function cfg(partial: RepoOSConfig["driver"]): RepoOSConfig {
@@ -17,12 +14,7 @@ describe("driver no-listener logic", () => {
   it("does not warn when driver is not expected", () => {
     const now = Date.parse("2026-01-01T01:00:00Z");
     expect(
-      shouldRaiseNoDriverListening(
-        cfg({ expected: false }),
-        ["2026-01-01T00:00:00Z"],
-        false,
-        now,
-      ),
+      shouldRaiseNoDriverListening(cfg({ expected: false }), ["2026-01-01T00:00:00Z"], false, now),
     ).toBe(false);
   });
 

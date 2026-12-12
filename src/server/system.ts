@@ -29,10 +29,7 @@ import type { RepoOSConfig } from "../core/types.js";
 import type { RunningAgentInfo } from "./agents.js";
 import { getGitWorker, gitWorkerInFlight, type GitWorkerJobInfo } from "./git-worker.js";
 import { listServerRegistryEntries } from "../core/server-registry.js";
-import {
-  driverNoListenerWarningActive,
-  driverRegistrationView,
-} from "./driver-no-listener.js";
+import { driverNoListenerWarningActive, driverRegistrationView } from "./driver-no-listener.js";
 
 export interface MachineInfo {
   cpuCount: number;
