@@ -53,3 +53,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T09:32:54Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The prior check was aborted without output. Running the scoped check again and waiting for it to finish. · stderr: (empty)
 - 2026-12-12T09:32:54Z · message_delivered: 1 message(s)
 - 2026-12-12T09:34:42Z · message_queued at 2026-12-12T09:34:42.557Z
+- 2026-12-12T09:34:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
