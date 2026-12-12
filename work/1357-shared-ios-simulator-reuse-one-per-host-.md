@@ -2,7 +2,7 @@
 id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — screenshot recipes can capture stale code or fail on a clean device.
@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T04:39:28Z"
+updated_at: "2026-12-12T04:39:38Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -92,4 +92,3 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T04:29:01Z · handoff failed · ui-review handoff failed at verify · ui verification failed (1 issue(s)): [request] Failed to load resource: Error resolving “api.iconify.design”: Name or service not known (https://api.iconify.design/simple-icons/github.svg)
 - 2026-12-12T04:29:04Z · message_delivered: 3 message(s)
 - 2026-12-12T04:33:55Z · body
-- 2026-12-12T04:39:28Z · status active→review
