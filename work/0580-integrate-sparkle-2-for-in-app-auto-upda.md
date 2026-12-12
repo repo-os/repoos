@@ -3,9 +3,6 @@ id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -79,3 +76,4 @@ Sparkle is MIT licensed, so no cost. Hosting on GitHub Releases is decided. The 
 - 2026-12-12T19:37:33Z · body: Problem (added)
 - 2026-12-12T19:37:38Z · body: Acceptance criteria (added)
 - 2026-12-12T19:37:42Z · body: Notes for AI (added)
+- 2026-12-12T19:37:42Z · needs_input
