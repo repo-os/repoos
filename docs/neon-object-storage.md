@@ -98,9 +98,9 @@ but explained as unavailable.
 
 - **Enforces the 5 GiB ceiling before sending** (`NEON_MAX_OBJECT_BYTES`), so an
   oversized upload fails fast with a clear error instead of a truncated object.
-- **Never attempts an ACL/policy write**; a private bucket is set in the Neon
-  Console/API. (The "objects are private, authz checked at serve time" work is
-  slice 5, #0662.)
+- **Never attempts an ACL/policy write**; before issuing a download URL, it
+  verifies the object's signed `HEAD` succeeds and an anonymous `GET` is denied.
+  A public object or missing object therefore receives no URL.
 - **Does not use multipart**: RepoOS attachments are capped at 10 MB by the
   server, far below the point where multipart is needed (AWS recommends it above
   100 MB), so single-request PutObject is complete for this use.
