@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T19:42:19Z"
+updated_at: "2026-12-12T19:42:46Z"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -83,3 +83,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T19:38:17Z · status ready→active, branch
 - 2026-12-12T19:42:19Z · body: Human follow-up (added)
 - 2026-12-12T19:42:19Z · message_queued at 2026-12-12T19:42:19.413Z
+- 2026-12-12T19:42:46Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The Sparkle integration is **incomplete**, so I have not requested handoff. The Hub now resolves Sparkle 2, builds with its framework embedded, and has a Check for Updates menu command. The updater stays disabled until a valid public key i… · stderr: Reading additional input from stdin...
