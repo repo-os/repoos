@@ -8,8 +8,10 @@ area: server
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: github copilot
+model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T18:29:56Z"
+updated_at: "2026-12-12T18:29:59Z"
 ---
 ## Goal
 In the v0.5.103 release email the "Highlights" and "Full release notes" sections repeat the same bullets (and the TL;DR repeats the first two as well). Nick asked to drop "Full release notes" from the email and keep Highlights.
@@ -36,3 +38,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T18:29:47Z · body: Notes for AI (added)
 - 2026-12-12T18:29:47Z · needs_input
 - 2026-12-12T18:29:56Z · status inbox→ready
+- 2026-12-12T18:29:59Z · cli_override, model_override
