@@ -29,7 +29,6 @@ last_check_failure: "repoos check at 2026-12-12T18:05:33.783Z: repoos check fail
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 1
-deferred_handoff_resume_count: 1
 ---
 Slice 5: Private bucket, live authz check per request, short-lived download URLs, cross-repo/cross-instance isolation. Negative tests must fail if checks removed.
 
