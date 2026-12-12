@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T12:26:37Z"
+updated_at: "2026-12-12T12:51:39Z"
 last_close_out_gate_ms: 1095196
 last_close_out_gate_at: "2026-12-12T12:26:14.075Z"
 review_passes: 8
@@ -136,3 +136,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T12:06:12Z · close-out gate completed in 513s
 - 2026-12-12T12:26:14Z · close-out gate completed in 1095s
 - 2026-12-12T12:26:37Z · status done→done, release:success
+- 2026-12-12T12:51:39Z · message_dropped: 1 queued message(s) discarded — task is done
