@@ -3,6 +3,9 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — documented retention and recovery behavior remains incomplete or inconsistent with cleanup semantics.
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -152,3 +155,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:02:46Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-12T22:03:21Z · message_queued at 2026-12-12T22:03:21.891Z
 - 2026-12-12T22:03:24Z · note: review pass 7: needs some work
+- 2026-12-12T22:03:24Z · needs_input
