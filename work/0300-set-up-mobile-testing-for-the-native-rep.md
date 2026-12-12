@@ -1,5 +1,6 @@
 ---
 updated_at: "2026-12-12T20:36:20Z"
+review_passes: 1
 review_failed_report_retries: 0
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
@@ -94,4 +95,5 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:27:56Z · needs_input
 - 2026-12-12T20:35:41Z · needs_input (review-failed) cleared for review again by human
 - 2026-12-12T20:36:20Z · note: review pass 4: needs some work
+
 
