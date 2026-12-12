@@ -1,0 +1,34 @@
+---
+id: "1361"
+title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
+type: feature
+status: inbox
+priority: p2
+area: [core, server, web]
+depends_on: ["1360"]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-12T04:53:11Z"
+updated_at: "2026-12-12T04:53:11Z"
+---
+## Problem
+Follow-up to #1360 (driver registration, leases and the brief tip). The remaining part of the original plan: warn when a driver is expected but nobody is listening, and show the registered driver in the UI.
+
+## Desired UX
+- `driver.expected` (default false) and a threshold in minutes (default 30) in `repoos.toml`, with a Settings control for each.
+- With `driver.expected = true`, driver-needed work (green review, needs-input task, failed close-out) that waits longer than the threshold with no live driver raises one "no driver is listening" attention item and one notification; it clears when a driver registers.
+- `repoos status` and the dashboard show the registered driver and last seen, or "no driver" with no warning when `driver.expected` is false.
+
+## Acceptance criteria
+- [ ] `driver.expected` and the threshold exist in `repoos.toml` and in Settings, with a test.
+- [ ] The warning raises once, notifies once and clears on registration; nothing is raised when `driver.expected` is false.
+- [ ] `repoos status` and the dashboard show the driver and last seen.
+- [ ] Docs and tests cover the above.
+
+## Notes for AI
+Builds on the lease store and routes from #1360. Keep the warning advisory; it never blocks a command.
+
+## Activity
+
+- 2026-12-12T04:53:11Z · created · t@t
