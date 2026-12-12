@@ -3,16 +3,13 @@ id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — The subject still truncates the top headline rather than selecting a shorter subject.
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T04:30:54Z"
+updated_at: "2026-12-12T04:30:55Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -74,3 +71,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T04:28:30Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T04:30:46Z · message_queued at 2026-12-12T04:30:46.118Z
 - 2026-12-12T04:30:54Z · note: review pass 4: needs some work
+- 2026-12-12T04:30:55Z · needs_input
