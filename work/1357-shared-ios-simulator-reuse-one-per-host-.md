@@ -106,3 +106,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T05:16:12Z · note: handoff requested (ui-review)
 - 2026-12-12T05:41:36Z · note: ui verification passed: 2 shots captured with clean console
 - 2026-12-12T05:41:39Z · message_queued at 2026-12-12T05:41:39.172Z
+- 2026-12-12T05:41:39Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1357.md
