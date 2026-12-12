@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-12T06:48:07Z"
-review_passes: 7
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — An overlong single-token title can be lost and reported as no user-facing changes.
@@ -14,6 +12,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
+updated_at: "2026-12-12T07:38:34Z"
+review_passes: 7
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -104,4 +104,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T06:48:06Z · note: review pass 7: needs some work
 - 2026-12-12T06:48:07Z · needs_input
 - 2026-12-12T06:48:07Z · needs_input
-
+- 2026-12-12T07:38:34Z · status review→active
