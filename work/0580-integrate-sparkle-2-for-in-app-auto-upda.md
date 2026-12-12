@@ -151,3 +151,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:17:28Z · status active→review
 - 2026-12-12T21:17:29Z · note: shots: skipped — visible change, no screenshots — the diff (16 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:18:15Z · message_queued at 2026-12-12T21:18:15.152Z
+- 2026-12-12T21:18:15Z · note: review pass 3: needs some work
