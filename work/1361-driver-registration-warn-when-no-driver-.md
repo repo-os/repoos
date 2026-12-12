@@ -183,3 +183,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T14:04:24Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T14:18:10Z · body
 - 2026-12-12T14:22:51Z · message_queued at 2026-12-12T14:22:51.141Z
+- 2026-12-12T14:22:51Z · handoff failed · ui-review handoff failed at commit · timed out after waiting for the running check to finish; the check still holds the task worktree. Request handoff again once it has finished
