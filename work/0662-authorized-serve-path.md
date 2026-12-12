@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T18:05:30Z"
+updated_at: "2026-12-12T18:05:31Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -95,3 +95,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:04:40Z · status active→review
 - 2026-12-12T18:04:41Z · note: shots: skipped — visible change, no screenshots — the diff (20 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T18:05:30Z · message_queued at 2026-12-12T18:05:30.663Z
+- 2026-12-12T18:05:31Z · note: review pass 2: failed — no usable report
