@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T22:05:14Z"
+updated_at: "2026-12-12T22:10:26Z"
 review_passes: 3
 review_rounds: 2
 review_failed_report_retries: 0
@@ -156,3 +156,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:03:50Z · status review→active
 - 2026-12-12T22:03:52Z · needs_input
 - 2026-12-12T22:05:14Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T22:10:26Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0665.md · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
