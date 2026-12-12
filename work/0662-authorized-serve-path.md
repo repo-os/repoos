@@ -1,8 +1,4 @@
 ---
-check_retry_count: 2
-last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
-updated_at: "2026-12-12T22:06:05Z"
-review_passes: 3
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -24,6 +20,10 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
+updated_at: "2026-12-12T22:33:12Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
+review_passes: 3
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 review_rounds: 2
@@ -145,5 +145,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T22:06:04Z · message_queued at 2026-12-12T22:06:04.246Z
 - 2026-12-12T22:06:05Z · note: review pass 6: needs some work
 - 2026-12-12T22:06:05Z · needs_input
-
-
+- 2026-12-12T22:33:12Z · message_delivered: 1 message(s)
