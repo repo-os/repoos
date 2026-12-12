@@ -441,8 +441,10 @@ export function renderReleaseEmail(
   // Use the top headline only when it fits whole; otherwise its lead phrase before a
   // colon if that fits; otherwise no headline. Never a cut-off subject.
   const subjectBudget = 78 - subjectBase.length - 3;
+  // Drop a conventional-commit prefix ("fix(1352): ") so the subject is the description.
+  const subjectSource = summary.headline?.replace(/^[a-z]+(?:\([^)]*\))?!?:\s+/i, "");
   const subjectHeadline =
-    [summary.headline, summary.headline?.split(":")[0]?.trim()].find(
+    [subjectSource, subjectSource?.split(":")[0]?.trim()].find(
       (candidate): candidate is string =>
         !!candidate && candidate.length > 0 && candidate.length <= subjectBudget,
     ) ?? "";

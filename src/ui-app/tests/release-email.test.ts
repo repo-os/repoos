@@ -332,6 +332,13 @@ describe("renderReleaseEmail", () => {
       }),
     );
     expect(lead.subject).toBe("RepoOS v0.6.0 released — Server stability");
+    const prefixed = renderReleaseEmail(
+      makeConfig(),
+      entry({ notes: "- fix(1352): needs-input alerts carry blocking questions" }),
+    );
+    expect(prefixed.subject).toBe(
+      "RepoOS v0.6.0 released — needs-input alerts carry blocking questions",
+    );
     expect(
       summarizeReleaseNotes(
         "- A long improvement that explains how the release fixes a recurring problem for everyone using it.",
