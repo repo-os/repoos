@@ -118,3 +118,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:03:23Z · message_queued at 2026-12-12T21:03:23.309Z
 - 2026-12-12T21:03:23Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (716.5s)
 - 2026-12-12T21:03:25Z · needs_input
+- 2026-12-12T21:03:25Z · message_delivered: 2 message(s)
