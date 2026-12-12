@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T22:05:11Z"
+updated_at: "2026-12-12T22:05:12Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 review_rounds: 2
@@ -138,3 +138,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T21:19:25Z · cli_override
 - 2026-12-12T22:03:46Z · body
 - 2026-12-12T22:05:11Z · status active→review
+- 2026-12-12T22:05:12Z · note: shots: skipped — visible change, no screenshots — the diff (25 changed paths) matches no capture target; configure a target or record a manual visual check
