@@ -100,3 +100,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T06:46:40Z · status active→review
 - 2026-12-12T06:46:41Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-12T06:46:41Z · message_queued at 2026-12-12T06:46:41.276Z
+- 2026-12-12T06:46:41Z · note: shots: skipped — visible change, no screenshots — the diff (16 changed paths) matches no capture target; configure a target or record a manual visual check
