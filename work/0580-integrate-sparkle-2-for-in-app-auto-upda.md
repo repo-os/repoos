@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -98,3 +99,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:06:36Z · status review→active
 - 2026-12-12T20:06:39Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T20:11:47Z · message_queued at 2026-12-12T20:11:47.484Z
+
