@@ -125,3 +125,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T19:48:42Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
 - 2026-12-12T19:48:42Z · note: handoff requested (cli)
 - 2026-12-12T19:49:30Z · status active→review
+- 2026-12-12T19:49:30Z · message_queued at 2026-12-12T19:49:30.714Z
