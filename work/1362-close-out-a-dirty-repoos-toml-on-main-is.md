@@ -2,7 +2,7 @@
 id: "1362"
 title: "Close-out: a dirty repoos.toml on main is a warning at enqueue, not a refusal"
 type: bug
-status: active
+status: review
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -85,3 +85,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T11:30:27Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T11:33:00Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T11:33:02Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Worktree is clear (no active check or gate lock). Running a full scoped `repoos check` to completion, then requesting handoff. · stderr: (empty)
+- 2026-12-12T11:33:02Z · status active→review
