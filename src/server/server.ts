@@ -5067,6 +5067,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         setOrphanedRunProcessProvider(null);
         clearInterval(builtInTimer);
         if (reminderTimer) clearInterval(reminderTimer);
+        if (driverNoListenerTimer) clearInterval(driverNoListenerTimer);
         clearInterval(worktreeSweepTimer);
         clearTimeout(initialWorktreeSweep);
         ctoMonitor.stop();
@@ -5168,7 +5169,10 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           clearTimeout(initialWorktreeSweep);
           clearInterval(builtInTimer);
           if (reminderTimer) clearInterval(reminderTimer);
-          if (driverNoListenerTimer) clearInterval(driverNoListenerTimer);
+          if (driverNoListenerTimer) {
+            clearInterval(driverNoListenerTimer);
+            driverNoListenerTimer = undefined;
+          }
           ctoMonitor.stop();
           runner.dispose();
           // Stop the Telegram polling transport (if armed) with the rest of

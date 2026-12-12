@@ -105,6 +105,10 @@ export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Pr
     clearNoDriverListening(deps);
     return;
   }
+  if (!driverExpected(deps.config) || hasLiveDriver()) {
+    clearNoDriverListening(deps);
+    return;
+  }
 
   if (!deps.attentionEvents) return;
   const oldest = driverNeededWaitAnchors(anchors);

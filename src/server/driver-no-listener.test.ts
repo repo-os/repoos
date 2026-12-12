@@ -12,9 +12,15 @@ vi.mock("./driver-brief.js", () => ({
   assembleDriverBrief: vi.fn(),
 }));
 
+vi.mock("./landable.js", () => ({
+  gatherLandable: vi.fn(),
+}));
+
 import { assembleDriverBrief } from "./driver-brief.js";
+import { gatherLandable } from "./landable.js";
 
 const assembleMock = vi.mocked(assembleDriverBrief);
+const gatherLandableMock = vi.mocked(gatherLandable);
 
 function briefFixture(overrides: Partial<DriverBrief> = {}): DriverBrief {
   return {
@@ -48,6 +54,7 @@ describe("reconcileNoDriverListening", () => {
   afterEach(() => {
     if (root) rmSync(root, { recursive: true, force: true });
     assembleMock.mockReset();
+    gatherLandableMock.mockReset();
   });
 
   it("records once and clears on driver registration", async () => {
@@ -98,6 +105,46 @@ describe("reconcileNoDriverListening", () => {
     expect(attentionEvents.list().some((e) => e.id === NO_DRIVER_LISTENING_ATTENTION_ID)).toBe(
       false,
     );
+  });
+
+  it("clears instead of raising when a driver registers during anchor collection", async () => {
+    root = mkdtempSync(join(tmpdir(), "driver-no-listener-"));
+    const attentionEvents = createAttentionEventStore(root);
+    const config = {
+      root,
+      workDir: "work",
+      driver: { expected: true, noListenerThresholdMinutes: 0 },
+    } as never;
+    assembleMock.mockResolvedValue(
+      briefFixture({
+        tasksByStatus: [
+          {
+            status: "review",
+            tasks: [{ id: "42", title: "t", at: "2025-12-01T00:00:00Z" }],
+          },
+        ],
+      }),
+    );
+    gatherLandableMock.mockImplementation(async () => {
+      new DriverRegistrationStore(root).register("nick");
+      return { landable: true } as never;
+    });
+    await reconcileNoDriverListening({
+      config,
+      index: {
+        getTask: () =>
+          ({
+            id: "42",
+            updated_at: "2025-12-01T00:00:00Z",
+          }) as never,
+      } as never,
+      runner: { running: () => [] } as never,
+      jobCoordinator: {} as never,
+      reviews: { read: () => null } as never,
+      attentionEvents,
+      bumpAttention: vi.fn(),
+    });
+    expect(attentionEvents.list()).toEqual([]);
   });
 
   it("clears instead of raising when a driver registers during brief assembly", async () => {
