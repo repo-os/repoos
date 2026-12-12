@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T06:24:27Z"
+updated_at: "2026-12-12T06:25:47Z"
 review_passes: 5
 last_handoff_failure_fingerprint: check|reused check inputs changed during handoff — run the check again
 last_handoff_failure_sha: 529929d51f0fb86d4a69ab0524a714e78fe092b3
@@ -92,3 +92,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T05:38:32Z · needs_input
 - 2026-12-12T05:38:33Z · needs_input
 - 2026-12-12T06:24:27Z · needs_input (review-rounds-exhausted) cleared for review again by human
+- 2026-12-12T06:25:47Z · note: review pass 6: needs some work
