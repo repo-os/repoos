@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:53:32Z"
+updated_at: "2026-12-12T04:53:36Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -51,3 +51,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:52:00Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
 - 2026-12-12T04:53:23Z · body: Acceptance criteria (added 5, removed 7)
 - 2026-12-12T04:53:32Z · needs_input
+- 2026-12-12T04:53:36Z · message_queued at 2026-12-12T04:53:36.207Z
