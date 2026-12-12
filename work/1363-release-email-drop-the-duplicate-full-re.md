@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T18:29:44Z"
+updated_at: "2026-12-12T18:29:47Z"
 ---
 ## Goal
 In the v0.5.103 release email the "Highlights" and "Full release notes" sections repeat the same bullets (and the TL;DR repeats the first two as well). Nick asked to drop "Full release notes" from the email and keep Highlights.
@@ -27,9 +27,13 @@ In the v0.5.103 release email the "Highlights" and "Full release notes" sections
 ## Problem
 The v0.5.103 release email shows the same bullets three times: the TL;DR, then Highlights, then Full release notes. Readers see duplicate text and the email feels padded.
 
+## Notes for AI
+Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/release-email/. Keep the v0.5.102 and v0.5.103 fixtures passing. Do not touch the CHANGELOG or release page rendering.
+
 
 ## Activity
 
 - 2026-12-12T18:29:36Z · created · t@t
 - 2026-12-12T18:29:37Z · needs_input
 - 2026-12-12T18:29:44Z · body: Problem (added)
+- 2026-12-12T18:29:47Z · body: Notes for AI (added)
