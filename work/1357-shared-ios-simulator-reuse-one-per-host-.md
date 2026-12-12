@@ -3,9 +3,6 @@ id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — screenshot recipes can capture before the app is ready.
 priority: p2
 area: [core, docs]
 assigned_to: ai
@@ -114,3 +111,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T06:47:22Z · status active→review
 - 2026-12-12T06:47:23Z · message_queued at 2026-12-12T06:47:23.344Z
 - 2026-12-12T06:48:14Z · note: review pass 7: good to go
+- 2026-12-12T06:48:14Z · needs_input
