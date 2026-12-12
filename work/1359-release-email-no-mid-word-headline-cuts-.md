@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/handoff.test.ts > trusted server-side handoff > auto-formats the worktree before the commit gate, so the fix is committed (#0651) — at <anonymous> tests/handoff.test.ts:281:30 — Error: Test timed out in 15000ms."
-last_handoff_failure_sha: 36ca39a43d1ed4ae1aef949e7886c33b2c9a84e6
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
@@ -14,7 +12,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T05:01:05Z"
+updated_at: "2026-12-12T05:01:07Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/handoff.test.ts > trusted server-side handoff > auto-formats the worktree before the commit gate, so the fix is committed (#0651) — at <anonymous> tests/handoff.test.ts:281:30 — Error: Test timed out in 15000ms."
+last_handoff_failure_sha: 36ca39a43d1ed4ae1aef949e7886c33b2c9a84e6
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
@@ -84,4 +84,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T04:50:36Z · orphaned run process stopped · pid 24589 · /Users/nick/.local/bin/cursor-agent --disable-sigusr1 --use-system-ca /Users/nick/.local/share/curso · cpu 1s · age 7s
 - 2026-12-12T05:01:05Z · message_queued at 2026-12-12T05:01:05.436Z
 - 2026-12-12T05:01:05Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests — tests/handoff.test.ts > trusted server-side handoff > auto-formats the worktree before the commit gate, so the fix is committed (#0651) — at <anonymous> tests/handoff.test.ts:281:30 — Error: Test timed out in 15000ms.
-
+- 2026-12-12T05:01:07Z · message_delivered: 2 message(s)
