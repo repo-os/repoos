@@ -179,6 +179,11 @@ function repositoryLinks(config: RepoOSConfig, tag: string): { label: string; hr
   ];
 }
 
+/** A conventional-commit lead such as `fix: `, `feat(scope): ` or `feat!: `. */
+const CONVENTIONAL_LEAD = /^[a-z]+(?:\([^)]*\))?!?:\s*/i;
+/** User-facing commit types that rank first in Highlights (breaking `!` forms included). */
+const RANKED_COMMIT = /^(?:fix|feat)(?:\([^)]*\))?!?:/i;
+
 function shortenPhrase(text: string, limit: number): string {
   if (limit <= 0) return "";
   if (text.length <= limit) return text;
@@ -226,8 +231,10 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
     const { first, rest } = splitSentence(content);
     const hasContentHeading =
       heading && !/^(highlights?|features?|fixes?|improvements?|other)$/i.test(heading);
-    const phrase = first.split(/[.!?]/, 1)[0]!.trim();
-    const authored = /^(?:fix|feat)(?:\([^)]*\))?:/i.test(phrase)
+    // Keep a conventional-commit lead ("feat!: ", "fix(x)!: ") out of the sentence split.
+    const commitLead = first.match(CONVENTIONAL_LEAD)?.[0] ?? "";
+    const phrase = (commitLead + first.slice(commitLead.length).split(/[.!?]/, 1)[0]!).trim();
+    const authored = RANKED_COMMIT.test(phrase)
       ? undefined
       : phrase.match(/^([^:]{1,50}):\s+/)?.[1];
     const name = shortenPhrase(!isBullet && hasContentHeading ? heading : (authored ?? phrase), 64);
@@ -256,11 +263,7 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
   }
   flush();
   return items
-    .sort(
-      (a, b) =>
-        Number(/^(?:fix|feat)(?:\([^)]*\))?:/i.test(b.detail)) -
-        Number(/^(?:fix|feat)(?:\([^)]*\))?:/i.test(a.detail)),
-    )
+    .sort((a, b) => Number(RANKED_COMMIT.test(b.detail)) - Number(RANKED_COMMIT.test(a.detail)))
     .slice(0, 5);
 }
 

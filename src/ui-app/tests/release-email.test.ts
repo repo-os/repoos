@@ -310,6 +310,15 @@ describe("renderReleaseEmail", () => {
     expect(text).toBe(`- ${detail}`);
   });
 
+  it("ranks breaking conventional commits and strips their prefix", () => {
+    const summary = summarizeReleaseNotes(
+      "- docs: tidy\n- feat!: drop the legacy flag\n- fix(api)!: reject empty ids",
+    );
+    expect(summary.highlights[0]!.detail).toMatch(/^(?:feat!|fix\(api\)!):/);
+    const out = renderReleaseEmail(makeConfig(), entry({ notes: "- feat!: drop the legacy flag" }));
+    expect(out.subject).toBe("RepoOS v0.6.0 released — drop the legacy flag");
+  });
+
   it("handles internal-only changes and bounded subjects", () => {
     const internal = summarizeReleaseNotes(
       "- Merge branch 'main'\n- WIP: engineer self-check checkpoint (#1)",
