@@ -335,14 +335,16 @@ export async function cmdWatch(args: string[]): Promise<number> {
     };
     const onConnected = async () => {
       if (!registrationAttempted) {
-        registrationAttempted = true;
         try {
           const result = await api.requestOk(
             "POST",
             "/api/driver/register",
             opts.driverName ? { name: opts.driverName } : {},
           );
-          leaseId = (result.driver as { id: string }).id;
+          const id = (result.driver as { id?: unknown } | undefined)?.id;
+          if (typeof id !== "string" || !id) throw new Error("server returned no driver lease id");
+          leaseId = id;
+          registrationAttempted = true;
         } catch (err) {
           console.error(
             `Driver registration unavailable: ${err instanceof Error ? err.message : String(err)}`,

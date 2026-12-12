@@ -159,3 +159,46 @@ it("registers a named listener only after connecting and unregisters on exit", a
     await rm(root, { recursive: true, force: true });
   }
 });
+
+it("retries driver registration after a reconnect when the first request fails", async () => {
+  const { mkdtemp, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const root = await mkdtemp(join(tmpdir(), "driver-watch-retry-"));
+  const brief = (eligibleReadyTaskIds: string[]) => ({
+    root,
+    generatedAt: new Date().toISOString(),
+    tasksByStatus: [],
+    crashedEngineers: [],
+    failedCloseOuts: [],
+    runningAgents: [],
+    queuedCloseOuts: [],
+    eligibleReadyTaskIds,
+  });
+  let briefCalls = 0;
+  const health = vi.spyOn(RepoOsApi.prototype, "health").mockResolvedValue(true);
+  const stream = vi
+    .spyOn(RepoOsApi.prototype, "fetchEventStream")
+    .mockImplementation(async () => new Response(sseBody([])));
+  const request = vi.spyOn(RepoOsApi.prototype, "requestOk").mockImplementation(async (_method, path) => {
+    if (path === "/api/driver/brief")
+      return brief(briefCalls++ < 2 ? [] : ["1"]) as never;
+    if (path === "/api/driver/register") {
+      if (request.mock.calls.filter((call) => call[1] === path).length === 1)
+        throw new Error("temporary registration failure");
+      return { driver: { id: "lease" } } as never;
+    }
+    return {};
+  });
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "log").mockImplementation(() => {});
+  try {
+    expect(await cmdWatch(["--needs-driver", "--once"])).toBe(0);
+    expect(request.mock.calls.filter((call) => call[1] === "/api/driver/register")).toHaveLength(2);
+    expect(request).toHaveBeenCalledWith("POST", "/api/driver/unregister", { id: "lease" });
+    expect(stream).toHaveBeenCalledTimes(2);
+  } finally {
+    vi.restoreAllMocks();
+    await rm(root, { recursive: true, force: true });
+  }
+});
