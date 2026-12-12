@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T22:19:56Z"
+updated_at: "2026-12-12T22:45:04Z"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 06f9043200dc41109ce325c348fb4df00bfb7597
 review_rounds: 2
@@ -140,3 +140,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T22:19:56Z · message_queued at 2026-12-12T22:19:56.151Z
 - 2026-12-12T22:19:56Z · ↻ resuming engineer to read queued message
 - 2026-12-12T22:19:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Updated the native picker test to cover adding, renaming, reordering, selecting, removing, and persisting servers across relaunch. Fixed the iOS app ID. Android biometric checks now skip unless `HUB_ANDROID_BIOMETRICS_ENROLLED=1`; the iOS … · stderr: 2026-12-12T22:05:25.763091Z ERROR codex_core::tools::router: error=Exit code: 1 Wall time: 0 seconds Output: Failed to write file /Users/nick/code/nick/repoos-worktrees/feat/set-up-mobile-testing-for-the-native-rep/mobile/tests/native/picker.spec.ts 2026-12-12T22:16:24.221113Z ERROR codex_core::tools::router: error=wr…
+- 2026-12-12T22:45:04Z · message_delivered: 2 message(s)
