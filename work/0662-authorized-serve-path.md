@@ -67,3 +67,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T16:43:01Z · body
 - 2026-12-12T16:44:49Z · status active→review
 - 2026-12-12T16:44:49Z · message_queued at 2026-12-12T16:44:49.437Z
+- 2026-12-12T16:44:49Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
