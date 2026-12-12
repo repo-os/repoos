@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T18:05:33.783Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -98,3 +100,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:05:30Z · message_queued at 2026-12-12T18:05:30.663Z
 - 2026-12-12T18:05:31Z · note: review pass 2: failed — no usable report
 - 2026-12-12T18:05:33Z · message_delivered: 1 message(s)
+
