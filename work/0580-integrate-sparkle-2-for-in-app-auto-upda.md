@@ -3,9 +3,6 @@ id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: active
-needs_input: true
-needs_input_reason: dev-error
-needs_input_detail: "To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -15,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:07:27Z"
+updated_at: "2026-12-12T21:07:29Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T21:07:26.341Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -148,3 +145,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:07:26Z · agent exited with an error (copilot) · To start a new session with ID:   copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID:   copilot --session-id=<valid-uuid>)
 - 2026-12-12T21:07:26Z · engineer crash recovery: resuming github copilot + gpt-6-luna (1/3 crashes in 30m) · To start a new session with ID: copilot --session-id=<valid-uuid>. Open Raw CLI error for details. (CLI: To start a new session with ID: copilot --session-id=<valid-uuid>)
 - 2026-12-12T21:07:27Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T21:07:29Z · needs_input
