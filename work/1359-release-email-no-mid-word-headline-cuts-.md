@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
+last_handoff_failure_sha: c852a0ccaf6702f3e594351d6759f31fc1d8b57b
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
@@ -12,9 +14,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T09:23:33Z"
-last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded."
-last_handoff_failure_sha: 667e8cf17d95b86d453dd3139e3b0a52d1dbd887
+updated_at: "2026-12-12T10:25:35Z"
 review_passes: 7
 review_rounds: 2
 routing_switches: 1
@@ -112,3 +112,12 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T07:57:25Z · message_queued at 2026-12-12T07:57:25.453Z
 - 2026-12-12T07:57:25Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded.
 - 2026-12-12T07:57:27Z · message_delivered: 3 message(s)
+- 2026-12-12T09:25:36Z · note: handoff requested (ui-review)
+- 2026-12-12T09:51:06Z · message_queued at 2026-12-12T09:51:06.140Z
+- 2026-12-12T09:51:06Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1359.md
+- 2026-12-12T09:51:08Z · message_delivered: 1 message(s)
+- 2026-12-12T10:22:30Z · note: handoff requested (ui-review)
+- 2026-12-12T10:24:24Z · body
+- 2026-12-12T10:25:35Z · message_queued at 2026-12-12T10:25:35.063Z
+- 2026-12-12T10:25:35Z · handoff failed · ui-review handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)
+

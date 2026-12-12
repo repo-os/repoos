@@ -12,7 +12,9 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T09:01:18Z"
+updated_at: "2026-12-12T10:46:22Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T09:53:39.473Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 ---
 ## Problem
 Follow-up to #1360 (driver registration, leases and the brief tip). The remaining part of the original plan: warn when a driver is expected but nobody is listening, and show the registered driver in the UI.
@@ -84,3 +86,37 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T08:27:53Z · message_delivered: 1 message(s)
 - 2026-12-12T08:29:42Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T09:01:18Z · body
+- 2026-12-12T09:23:40Z · body
+- 2026-12-12T09:49:28Z · body
+- 2026-12-12T09:53:36Z · message_queued at 2026-12-12T09:53:36.086Z
+- 2026-12-12T09:53:39Z · message_delivered: 1 message(s)
+- 2026-12-12T09:54:42Z · message_queued at 2026-12-12T09:54:42.738Z
+- 2026-12-12T09:54:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T09:59:43Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T10:03:46Z · queued message undelivered for 9m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:03:49Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Stale UI build caused the smoke failure; verifying with `repoos check`. · stderr: (empty)
+- 2026-12-12T10:04:04Z · orphaned run process stopped · pid 34097 · /Applications/Xcode.app/Contents/Developer/usr/bin/git bundle create /Users/nick/.repoos/agent-run-t · cpu 0s · age 2m
+- 2026-12-12T10:04:20Z · orphaned run process stopped · pid 34133 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 45s · age 2m
+- 2026-12-12T10:04:28Z · message_delivered: 1 message(s)
+- 2026-12-12T10:04:43Z · message_queued at 2026-12-12T10:04:43.525Z
+- 2026-12-12T10:04:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:07:47Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:07:48Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Stale UI build caused the smoke failure; verifying with `repoos check`. · stderr: (empty)
+- 2026-12-12T10:07:49Z · message_delivered: 1 message(s)
+- 2026-12-12T10:09:43Z · message_queued at 2026-12-12T10:09:43.165Z
+- 2026-12-12T10:09:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:12:48Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:12:48Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation still in progress; polling for completion while UI smoke stays green. · stderr: (empty)
+- 2026-12-12T10:12:48Z · message_delivered: 1 message(s)
+- 2026-12-12T10:14:43Z · message_queued at 2026-12-12T10:14:43.319Z
+- 2026-12-12T10:14:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:19:37Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:19:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Forcing a full rebuild — smoke failures look like a stale `dist/` build. · stderr: (empty)
+- 2026-12-12T10:19:38Z · orphaned run process stopped · pid 75322 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check --step ui-smoke · cpu 1s · age 2m
+- 2026-12-12T10:19:39Z · orphaned run process stopped · pid 75323 · rg ui-smoke|All checks|failed · cpu 0s · age 2m
+- 2026-12-12T10:19:43Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T10:19:52Z · message_delivered: 1 message(s)
+- 2026-12-12T10:24:43Z · message_queued at 2026-12-12T10:24:43.335Z
+- 2026-12-12T10:24:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T10:29:43Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T10:46:22Z · body
