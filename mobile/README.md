@@ -41,7 +41,15 @@ mobile/
 
 From the repository root, run `bun install --frozen-lockfile` and
 `bun run test:mobile` for the Vitest business-logic and Vue component tests.
-The Android Hub pull-request workflow runs these tests and the mobile build,
+Run `bunx playwright install chromium` once, then `bun run test:mobile:browser`
+for the browser HTTPS fixture checks. The test runner starts and stops its own
+loopback-only fixture, which generates a temporary self-signed certificate
+using OpenSSL. Its sign-in and session endpoints are test-only and do not use
+an inbox or Cloudflare Access. Playwright accepts this certificate only in the
+test context. Failure screenshots and traces go to `mobile/test-results/`.
+The fixture is a small test double, not the production RepoOS server.
+
+The Android Hub pull-request workflow runs both suites and the mobile build,
 including its typecheck. The existing browser QA scripts in `mobile/scripts/`
 exercise the picker and responsive layouts with Playwright; each script's
 header describes the required local Vite server and command. These browser

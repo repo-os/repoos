@@ -32,6 +32,19 @@ jobs:
           bun install --frozen-lockfile
           bun run test:mobile
 
+      - name: Install browser and run HTTPS fixture tests
+        run: |
+          bunx playwright install --with-deps chromium
+          bun run test:mobile:browser
+
+      - name: Upload browser failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-browser-results
+          path: mobile/test-results/
+          if-no-files-found: ignore
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

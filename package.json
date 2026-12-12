@@ -39,7 +39,8 @@
     "smoke": "bun scripts/ui-smoke.mjs",
     "contrast:audit": "bun scripts/ui-contrast-audit.mjs",
     "prepublishOnly": "REPOOS_SHIP=1 bun run build",
-    "test:mobile": "vitest run --config mobile/vitest.config.ts"
+    "test:mobile": "vitest run --config mobile/vitest.config.ts",
+    "test:mobile:browser": "playwright test --config mobile/playwright.config.ts"
   },
   "keywords": [
     "git",
