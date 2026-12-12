@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: review
+status: active
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T22:59:27Z"
+updated_at: "2026-12-12T22:59:28Z"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 06f9043200dc41109ce325c348fb4df00bfb7597
 review_rounds: 2
@@ -144,4 +144,3 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T22:56:16Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T22:59:27Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T22:59:27Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The gate is still running the full repository test step (hundreds of files); so far, reported cases are passing. I’m letting this explicitly requested check finish. · stderr: 2026-12-12T22:16:24.221113Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 63609
-- 2026-12-12T22:59:27Z · status active→review
