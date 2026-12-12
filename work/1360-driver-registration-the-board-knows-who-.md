@@ -11,7 +11,7 @@ branch: feat/driver-registration-the-board-knows-who-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T07:08:24Z"
+updated_at: "2026-12-12T07:16:09Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-12T05:20:52.021Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
@@ -91,3 +91,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T07:04:41Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T07:07:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T07:07:54Z · message_delivered: 1 message(s)
+- 2026-12-12T07:16:09Z · body
