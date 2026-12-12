@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, rmdirSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, mkdirSync, rmdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Readable } from "node:stream";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -251,6 +252,135 @@ describe("renderReleaseEmail", () => {
       entry({ notes: "### Other\n\n- Updated small labels." }),
     );
     expect(loneOther.html).not.toContain(">Other</h3>");
+  });
+
+  it.each(["101", "102"])(
+    "summarizes the actual 0.5.%s notes without commit noise or cut words",
+    (suffix) => {
+      const version = `0.5.${suffix}`;
+      const notes = readFileSync(
+        join(dirname(fileURLToPath(import.meta.url)), "fixtures", "release-email", `${version}.md`),
+        "utf8",
+      );
+      const summary = summarizeReleaseNotes(notes);
+      const out = renderReleaseEmail(makeConfig(), entry({ version, notes }));
+      expect(summary.highlights.length).toBeGreaterThan(0);
+      const htmlHighlights = out.html.split(">Highlights</h2><ul>")[1]!.split("</ul>")[0]!;
+      const textHighlights = out.text.split("HIGHLIGHTS\n")[1]!.split("FULL RELEASE NOTES")[0]!;
+      for (const { name, detail } of summary.highlights) {
+        if (detail.toLowerCase().startsWith(name.replace(/…$/, "").toLowerCase())) {
+          expect(htmlHighlights).toContain(`<li style="margin:8px 0">${escapeHtml(detail)}</li>`);
+          expect(textHighlights).toContain(`- ${detail}\n`);
+        }
+      }
+      for (const { name, detail } of summary.highlights) {
+        expect(name).not.toMatch(/^(?:merge|wip)/i);
+        if (detail.toLowerCase().startsWith(name.toLowerCase()) && detail.length > name.length) {
+          expect(detail[name.length]).toMatch(/[\s.!?:,]/);
+        }
+        if (name.endsWith("…")) expect(detail.startsWith(name.slice(0, -1) + " ")).toBe(true);
+      }
+      expect(out.subject).not.toMatch(/(?:merge branch|WIP:)/i);
+      expect(summary.tldr).not.toMatch(/(?:merge branch|WIP:)/i);
+      if (suffix === "102") {
+        expect(summary.highlights.every(({ detail }) => /^(?:fix|feat)\(/i.test(detail))).toBe(
+          true,
+        );
+        for (const line of new Set(
+          notes.split("\n").filter((line) => line.includes("checkpoint")),
+        )) {
+          expect(out.text.split(line).length - 1).toBe(1);
+        }
+      }
+      expect(summary.tldr).not.toContain("…:");
+    },
+  );
+
+  it.each([
+    "Shared Android emulators left orphaned can be reclaimed.",
+    "Docs brought up to date.",
+    "fix(1352): needs-input alerts carry blocking questions",
+    "An especially long improvement that fixes a recurring problem for everyone using the application.",
+  ])("renders an unlabelled highlight once: %s", (note) => {
+    const out = renderReleaseEmail(makeConfig(), entry({ notes: `- ${note}` }));
+    const detail = summarizeReleaseNotes(`- ${note}`).highlights[0]!.detail;
+    const html = out.html.split(">Highlights</h2><ul>")[1]!.split("</ul>")[0]!;
+    const text = out.text.split("HIGHLIGHTS\n")[1]!.split("FULL RELEASE NOTES")[0]!.trim();
+    expect(html).toBe(`<li style="margin:8px 0">${escapeHtml(detail)}</li>`);
+    expect(text).toBe(`- ${detail}`);
+  });
+
+  it("keeps a user-facing note whose title is one overlong token", () => {
+    const token = "x".repeat(80);
+    const summary = summarizeReleaseNotes(`- ${token}`);
+    expect(summary.highlights).toHaveLength(1);
+    expect(summary.tldr).not.toBe("No user-facing changes in this release.");
+    expect(summary.highlights[0]!.name.endsWith("…")).toBe(true);
+  });
+
+  it("ranks breaking conventional commits and strips their prefix", () => {
+    const summary = summarizeReleaseNotes(
+      "- docs: tidy\n- feat!: drop the legacy flag\n- fix(api)!: reject empty ids",
+    );
+    expect(summary.highlights[0]!.detail).toMatch(/^(?:feat!|fix\(api\)!):/);
+    const out = renderReleaseEmail(makeConfig(), entry({ notes: "- feat!: drop the legacy flag" }));
+    expect(out.subject).toBe("RepoOS v0.6.0 released — drop the legacy flag");
+  });
+
+  it("handles internal-only changes and bounded subjects", () => {
+    const internal = summarizeReleaseNotes(
+      "- Merge branch 'main'\n- WIP: engineer self-check checkpoint (#1)",
+    );
+    expect(internal.highlights).toEqual([]);
+    expect(internal.tldr).toBe("No user-facing changes in this release.");
+    const out = renderReleaseEmail(
+      makeConfig(),
+      entry({
+        notes:
+          "- A long improvement that explains how the release fixes a recurring problem for everyone using it.",
+      }),
+    );
+    expect(out.subject).toBe("RepoOS v0.6.0 released");
+    const lead = renderReleaseEmail(
+      makeConfig(),
+      entry({
+        notes:
+          "- Server stability: a slow git command no longer shuts down the RepoOS server for everyone.",
+      }),
+    );
+    expect(lead.subject).toBe("RepoOS v0.6.0 released — Server stability");
+    const prefixed = renderReleaseEmail(
+      makeConfig(),
+      entry({ notes: "- fix(1352): needs-input alerts carry blocking questions" }),
+    );
+    expect(prefixed.subject).toBe(
+      "RepoOS v0.6.0 released — needs-input alerts carry blocking questions",
+    );
+    expect(
+      summarizeReleaseNotes(
+        "- A long improvement that explains how the release fixes a recurring problem for everyone using it.",
+      ).tldr,
+    ).not.toContain("…:");
+  });
+
+  it.each([0, 1, 2])("omits a headline when its subject budget is %i", (budget) => {
+    const config = makeConfig();
+    config.release!.name = "P".repeat(78 - " v0.6.0 released".length - 3 - budget);
+    const out = renderReleaseEmail(config, entry({ notes: "- Useful improvement" }));
+    expect(out.subject).toBe(`${config.release!.name} v0.6.0 released`);
+  });
+
+  it("combines repeated headings without putting their notes under another heading", () => {
+    const notes =
+      "## Fixes\n- First fix\n## Features\n- New feature\n## Fixes\n- Second fix\n- First fix";
+    const out = renderReleaseEmail(makeConfig(), entry({ notes }));
+    const fullText = out.text.split("FULL RELEASE NOTES")[1]!.split("KNOWN ISSUES")[0]!;
+    expect(fullText.match(/^FIXES$/gm)).toHaveLength(1);
+    expect(fullText.indexOf("Second fix")).toBeLessThan(fullText.indexOf("FEATURES"));
+    expect(fullText.match(/First fix/g)).toHaveLength(1);
+    const fullHtml = out.html.split("Full release notes</h2>")[1]!.split("Known issues</h2>")[0]!;
+    expect(fullHtml.match(/>Fixes<\/h3>/g)).toHaveLength(1);
+    expect(fullHtml.indexOf("Second fix")).toBeLessThan(fullHtml.indexOf(">Features</h3>"));
   });
 
   it("omits the headline when notes cannot produce one", () => {
@@ -1314,6 +1444,23 @@ describe("Settings recipient list", () => {
 });
 
 describe("repoos release email --preview (#1092)", () => {
+  it("refreshes legacy saved summaries in previews", () => {
+    writeHistory([entry({ notes: "- fix(1352): needs-input alerts carry blocking questions" })]);
+    writeFileSync(
+      join(root, ".repoos", "release-emails.json"),
+      JSON.stringify({
+        "0.6.0": {
+          version: "0.6.0",
+          summary: { headline: "Merge branch old", tldr: "WIP", highlights: [] },
+        },
+      }),
+    );
+    const preview = previewReleaseEmail(makeConfig(), "0.6.0");
+    expect(preview.subject).toContain("needs-input alerts");
+    expect(preview.subject).not.toContain("fix(1352)");
+    expect(preview.text).not.toContain("Merge branch old");
+  });
+
   it("prints subject, HTML and text for a recorded version", async () => {
     writeHistory([entry()]);
     const preview = previewReleaseEmail(makeConfig(), "0.6.0");

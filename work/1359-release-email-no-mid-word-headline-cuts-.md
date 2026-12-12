@@ -1,25 +1,26 @@
 ---
-last_close_out_gate_ms: 512638
-last_close_out_gate_at: "2026-12-12T12:06:12.013Z"
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
 status: review
 needs_input: true
-needs_input_reason: check-wait
-needs_input_detail: "waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 30m"
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — An overlong single-token title can be lost and reported as no user-facing changes.
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T12:06:12Z"
-review_passes: 8
+updated_at: "2026-12-12T11:30:22Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: d4bec7d73ecf6c7dd91c5fa311cbe413259c0151
+review_passes: 7
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
 dev_error_count: 2
+deferred_handoff_resume_count: 1
 ---
 ## Problem
 The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
@@ -126,14 +127,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:04:31Z · message_queued at 2026-12-12T11:04:31.158Z
 - 2026-12-12T11:04:31Z · ↻ resuming engineer to read queued message
 - 2026-12-12T11:27:08Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
-- 2026-12-12T11:27:27Z · note: handoff requested (ui-review)
-- 2026-12-12T11:28:00Z · message_delivered: 2 message(s)
 - 2026-12-12T11:30:22Z · status active→review
-- 2026-12-12T11:30:24Z · note: shots: skipped — visible change, no screenshots — the diff (18 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-12T11:50:19Z · message_queued at 2026-12-12T11:50:19.869Z
-- 2026-12-12T11:50:20Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1359.md
-- 2026-12-12T11:50:21Z · note: review pass 8: good to go
-- 2026-12-12T11:50:21Z · needs_input
-- 2026-12-12T11:59:53Z · watchdog: check wait escalated · waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
-- 2026-12-12T12:06:12Z · close-out gate completed in 513s
-

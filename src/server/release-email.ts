@@ -107,6 +107,7 @@ export interface ReleaseEmailContext {
 }
 
 export interface ReleaseEmailSummary {
+  version?: number;
   headline?: string;
   tldr?: string;
   highlights: { name: string; detail: string }[];
@@ -178,6 +179,36 @@ function repositoryLinks(config: RepoOSConfig, tag: string): { label: string; hr
   ];
 }
 
+/** A conventional-commit lead such as `fix: `, `feat(scope): ` or `feat!: `. */
+const CONVENTIONAL_LEAD = /^[a-z]+(?:\([^)]*\))?!?:\s*/i;
+/** User-facing commit types that rank first in Highlights (breaking `!` forms included). */
+const RANKED_COMMIT = /^(?:fix|feat)(?:\([^)]*\))?!?:/i;
+
+function shortenPhrase(text: string, limit: number): string {
+  if (limit <= 0) return "";
+  if (text.length <= limit) return text;
+  const cut = limit - 1;
+  const prefix = (
+    /\s/.test(text[cut]!) ? text.slice(0, cut) : text.slice(0, cut).replace(/(?:^|\s+)\S+$/, "")
+  ).trimEnd();
+  // A single overlong token has no word boundary: cut it with an ellipsis, never drop it.
+  return `${prefix || text.slice(0, cut).trimEnd()}…`;
+}
+
+function deduplicateNoteLines(markdown: string): string {
+  const seen = new Set<string>();
+  return markdown
+    .split(/\r?\n/)
+    .filter((line) => {
+      const key = line.trim();
+      if (!key || /^#{1,6}\s/.test(key)) return true;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .join("\n");
+}
+
 function noteItems(markdown: string): { name: string; detail: string }[] {
   const items: { name: string; detail: string }[] = [];
   let heading = "";
@@ -192,12 +223,22 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
   };
   const add = (raw: string, isBullet = false): void => {
     const content = raw.replace(/\*\*/g, "").trim();
-    if (!content || /^changes in this release:?$/i.test(content)) return;
+    if (
+      !content ||
+      /^changes in this release:?$/i.test(content) ||
+      /^(?:merge\b|wip\b|(?:chore(?:\([^)]*\))?:\s*)?checkpoint\b)/i.test(content)
+    )
+      return;
     const { first, rest } = splitSentence(content);
     const hasContentHeading =
       heading && !/^(highlights?|features?|fixes?|improvements?|other)$/i.test(heading);
-    const name =
-      !isBullet && hasContentHeading ? heading : first.split(/[.!?]/, 1)[0]!.slice(0, 64).trim();
+    // Keep a conventional-commit lead ("feat!: ", "fix(x)!: ") out of the sentence split.
+    const commitLead = first.match(CONVENTIONAL_LEAD)?.[0] ?? "";
+    const phrase = (commitLead + first.slice(commitLead.length).split(/[.!?]/, 1)[0]!).trim();
+    const authored = RANKED_COMMIT.test(phrase)
+      ? undefined
+      : phrase.match(/^([^:]{1,50}):\s+/)?.[1];
+    const name = shortenPhrase(!isBullet && hasContentHeading ? heading : (authored ?? phrase), 64);
     const detail = isBullet || hasContentHeading ? first : rest ? splitSentence(rest).first : first;
     if (name && detail && !items.some((item) => item.name.toLowerCase() === name.toLowerCase()))
       items.push({ name, detail });
@@ -222,7 +263,9 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
     else flush();
   }
   flush();
-  return items.slice(0, 5);
+  return items
+    .sort((a, b) => Number(RANKED_COMMIT.test(b.detail)) - Number(RANKED_COMMIT.test(a.detail)))
+    .slice(0, 5);
 }
 
 /** Summary copy is derived only from stored notes; no model call or invented claims. */
@@ -235,7 +278,9 @@ export function summarizeReleaseNotes(markdown: string): ReleaseEmailSummary {
   }));
   const summarySentences = highlights.map(({ name, detail }) => {
     const firstSentence = detail.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? detail;
-    return name + ": " + firstSentence;
+    return firstSentence.toLowerCase().startsWith(name.replace(/…$/, "").toLowerCase())
+      ? firstSentence
+      : name + ": " + firstSentence;
   });
   const tldrParts: string[] = [];
   for (const sentence of summarySentences) {
@@ -245,22 +290,53 @@ export function summarizeReleaseNotes(markdown: string): ReleaseEmailSummary {
     if (tldrParts.length === 2) break;
   }
   const tldr = tldrParts.length ? tldrParts.join(" ") : undefined;
-  return { ...(headline ? { headline } : {}), ...(tldr ? { tldr } : {}), highlights };
+  return {
+    version: 2,
+    ...(headline ? { headline } : {}),
+    tldr:
+      tldr ??
+      (markdown.trim() && !items.length ? "No user-facing changes in this release." : undefined),
+    highlights,
+  };
+}
+
+function currentSummary(
+  summary: ReleaseEmailSummary | undefined,
+  notes: string,
+): ReleaseEmailSummary {
+  return summary?.version === 2 ? summary : summarizeReleaseNotes(notes);
+}
+
+/** If the detail already states the headline, render the complete sentence only once. */
+function highlightRepeatsName(name: string, detail: string): boolean {
+  const prefix = name
+    .replace(/…$/, "")
+    .replace(/[.!?]+$/, "")
+    .trim()
+    .toLowerCase();
+  const normalizedDetail = detail.trim().toLowerCase();
+  if (!prefix || !normalizedDetail.startsWith(prefix)) return false;
+  const next = normalizedDetail.slice(prefix.length, prefix.length + 1);
+  return !next || /[\s.,:;!?]/.test(next);
 }
 
 function noteSections(markdown: string): { title: string; body: string }[] {
   const sections: { title: string; lines: string[] }[] = [];
   let current = { title: "", lines: [] as string[] };
+  const flush = (): void => {
+    if (!current.lines.some((part) => part.trim())) return;
+    const existing = sections.find((section) => section.title === current.title);
+    if (existing && current.title) existing.lines.push("", ...current.lines);
+    else sections.push(current);
+  };
   for (const line of markdown.replace(/\r\n/g, "\n").split("\n")) {
     const heading = line.match(/^#{1,6}\s+(.+)$/);
     if (heading) {
-      if (current.lines.some((part) => part.trim()))
-        sections.push({ title: current.title, lines: current.lines });
+      flush();
       current = { title: heading[1]!.trim(), lines: [] };
     } else current.lines.push(line);
   }
-  if (current.lines.some((part) => part.trim()))
-    sections.push({ title: current.title, lines: current.lines });
+  flush();
   if (sections.length === 1 && /^other$/i.test(sections[0]!.title)) sections[0]!.title = "";
   return sections.map(({ title, lines }) => ({ title, body: lines.join("\n").trim() }));
 }
@@ -365,8 +441,19 @@ export function renderReleaseEmail(
 ): RenderedReleaseEmail {
   const project = releaseName(config);
   const summary = context.summary ?? summarizeReleaseNotes(entry.notes);
-  const subject = `${project} v${entry.version} released${summary.headline ? ` — ${summary.headline}` : ""}`;
-  const notes = entry.notes.trim();
+  const subjectBase = `${project} v${entry.version} released`;
+  // Use the top headline only when it fits whole; otherwise its lead phrase before a
+  // colon if that fits; otherwise no headline. Never a cut-off subject.
+  const subjectBudget = 78 - subjectBase.length - 3;
+  // Drop a conventional-commit prefix ("fix(1352): ") so the subject is the description.
+  const subjectSource = summary.headline?.replace(/^[a-z]+(?:\([^)]*\))?!?:\s+/i, "");
+  const subjectHeadline =
+    [subjectSource, subjectSource?.split(":")[0]?.trim()].find(
+      (candidate): candidate is string =>
+        !!candidate && candidate.length > 0 && candidate.length <= subjectBudget,
+    ) ?? "";
+  const subject = `${subjectBase}${subjectHeadline ? ` — ${subjectHeadline}` : ""}`;
+  const notes = deduplicateNoteLines(entry.notes.trim());
   const knownIssues = entry.knownIssues?.trim() ?? "";
   const links = repositoryLinks(config, entry.tag);
   const sections = noteSections(notes);
@@ -391,7 +478,7 @@ export function renderReleaseEmail(
       ? `<h2 style="margin:24px 0 8px;font-size:18px">TL;DR</h2><p>${escapeHtml(summary.tldr)}</p>`
       : "",
     summary.highlights.length
-      ? `<h2 style="margin:24px 0 8px;font-size:18px">Highlights</h2><ul>${summary.highlights.map(({ name, detail }) => `<li style="margin:8px 0"><strong>${escapeHtml(name)}</strong> — ${escapeHtml(detail)}</li>`).join("")}</ul>`
+      ? `<h2 style="margin:24px 0 8px;font-size:18px">Highlights</h2><ul>${summary.highlights.map(({ name, detail }) => `<li style="margin:8px 0">${highlightRepeatsName(name, detail) ? escapeHtml(detail) : `<strong>${escapeHtml(name)}</strong> — ${escapeHtml(detail)}`}</li>`).join("")}</ul>`
       : "",
     `<h2 style="margin:24px 0 8px;font-size:18px">Full release notes</h2>`,
     ...sections.map(
@@ -419,7 +506,12 @@ export function renderReleaseEmail(
     summary.tldr ? "TL;DR\n" + summary.tldr : "",
     summary.highlights.length
       ? "HIGHLIGHTS\n" +
-        summary.highlights.map(({ name, detail }) => `- ${name}: ${detail}`).join("\n")
+        summary.highlights
+          .map(
+            ({ name, detail }) =>
+              `- ${highlightRepeatsName(name, detail) ? detail : `${name}: ${detail}`}`,
+          )
+          .join("\n")
       : "",
     "FULL RELEASE NOTES",
     ...sections.flatMap(({ title, body }) => [
@@ -628,7 +720,7 @@ function recordFor(
     tag: entry.tag,
     when,
     at: new Date().toISOString(),
-    summary: prior?.summary ?? summarizeReleaseNotes(entry.notes),
+    summary: currentSummary(prior?.summary, entry.notes),
     ...patch,
   });
   surfaceRecord(config, record);
@@ -686,7 +778,7 @@ async function sendAndRecord(
 ): Promise<ReleaseEmailRecord> {
   const email = config.release?.email ?? {};
   const priorSummary = getReleaseEmailRecord(config, entry.version)?.summary;
-  const stableContext = { ...context, summary: priorSummary ?? summarizeReleaseNotes(entry.notes) };
+  const stableContext = { ...context, summary: currentSummary(priorSummary, entry.notes) };
   const targets = pendingRecipients(config, email, accepted);
   if (targets.length === 0) {
     return recordFor(config, entry, {
@@ -1017,8 +1109,7 @@ export function previewReleaseEmail(
   return {
     ...renderReleaseEmail(config, entry, {
       ...context,
-      summary:
-        getReleaseEmailRecord(config, version)?.summary ?? summarizeReleaseNotes(entry.notes),
+      summary: currentSummary(getReleaseEmailRecord(config, version)?.summary, entry.notes),
     }),
     recipients: config.release?.email?.to ?? [],
   };
