@@ -1,0 +1,12 @@
+{
+  "taskId": "1357",
+  "round": 6,
+  "at": "2026-12-12T06:47:22.226Z",
+  "agent": "cursor",
+  "model": "composer-2.5",
+  "branch": "feat/shared-ios-simulator-reuse-one-per-host-",
+  "baseSha": "79809d55a0f102dbc2953e4fefa503b6dd1edb27",
+  "sourceSha": "e445c7ca4b6ad6847eec138cc9d03e7f9d2f53a4",
+  "wordCount": 270,
+  "markdown": "## TL;DR\n\nAdded shared iOS simulator guidance and linked it from RepoOS project instructions. Review fixes cover existing projects, safe simulator targeting, and an external icon request that failed handoff verification.\n\n## Work and rationale\n\nThe guide explains persistent simulator ownership, exclusive use, app state reset, and coordinated erase. Its reference wrapper uses an explicit device and a kernel lock held across a test command. It documents the current heavy-job accounting gap. Re-init offers missing iOS guidance to projects with existing RepoOS instructions, subject to the existing interactive opt-in, and avoids duplicate offers. Documentation examples use an explicit owned UDID for build destinations, app operations, and screenshots. The docs navigation uses the existing GitHub SVG inline, avoiding VitePress's network fallback during verification.\n\n## Approaches tried\n\nI inspected Android's accounting and both project instruction paths. Counting an iOS simulator without a matching check marker could block the check that uses it at a limit of one, so the guide records that limitation. Tests cover fresh scaffolds, existing instructions, already initialized variants, and repeated initialization. The icon change reuses the path already present in the landing page.\n\n## Challenges and blockers\n\nThe reference lock requires participants to cooperate and use the same device and lock path. No live simulator session was performed. Example UDIDs must be replaced with the agreed owned device. Handoff again reported this draft missing, so it was restored for this retry.\n\n## Key learnings\n\nInstruction updates need to cover previously generated files as well as fresh scaffolds. Shared-host examples need to identify the intended simulator throughout its lifecycle. Docs navigation should not rely on an external icon service to render during verification.\n\n## Generated change summary\n\nBase tree: `79809d55a0f102dbc2953e4fefa503b6dd1edb27`\nSource tree: `52febbb34610053f2e54460301d141f51b117266`\n\n- M docs/previews.md: +4 / −3\n- M user-docs/.vitepress/config.mts: +8 / −1\n- M user-docs/configuration.md: +2 / −2"
+}

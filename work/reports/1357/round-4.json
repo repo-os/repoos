@@ -1,0 +1,12 @@
+{
+  "taskId": "1357",
+  "round": 4,
+  "at": "2026-12-12T04:03:57.914Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/shared-ios-simulator-reuse-one-per-host-",
+  "baseSha": "bcc21b1c057747c262bafc395f5e6c5592a5cb64",
+  "sourceSha": "e2ed03531573ede811d4a34ee7f7479f2befa0f0",
+  "wordCount": 243,
+  "markdown": "## TL;DR\n\nAdded shared iOS simulator guidance and linked it from RepoOS project instructions. Follow-up review fixes cover already initialized projects and unsafe generic simulator targets in related examples.\n\n## Work and rationale\n\nThe guide describes persistent simulator ownership, exclusive use, app state reset, and coordinated erase. Its reference wrapper uses an explicit device and a kernel lock held across a test command. It documents the current heavy-job accounting gap. Re-init offers the missing iOS guidance to projects with existing RepoOS instructions, subject to the existing interactive opt-in, and avoids duplicate offers. Documentation examples use an explicit owned UDID for build destinations, app operations, and screenshots.\n\n## Approaches tried\n\nI examined Android's existing accounting and both project instruction paths. Counting an iOS simulator without a matching check marker could block the check that uses it at a limit of one, so the guide records the limitation. Tests cover fresh scaffolds, existing project instructions, already initialized variants, and repeated initialization.\n\n## Challenges and blockers\n\nThe reference lock requires participants to cooperate and use the same device and lock path. No live simulator session was performed. Example UDIDs must be replaced with the agreed owned device before use. A prior handoff reported this report draft missing, so it was restored before this check and handoff request.\n\n## Key learnings\n\nUpdates to project instructions must cover previously generated files as well as fresh scaffolds. Shared-host examples need to identify the intended simulator throughout its lifecycle, including captures and app termination.\n\n## Generated change summary\n\nBase tree: `bcc21b1c057747c262bafc395f5e6c5592a5cb64`\nSource tree: `79809d55a0f102dbc2953e4fefa503b6dd1edb27`\n\n- M docs/previews.md: +7 / −3\n- M user-docs/configuration.md: +2 / −2\n- M user-docs/mac-runner-evidence.md: +3 / −2"
+}

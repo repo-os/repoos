@@ -1,0 +1,12 @@
+{
+  "taskId": "1357",
+  "round": 2,
+  "at": "2026-12-12T02:39:14.443Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/shared-ios-simulator-reuse-one-per-host-",
+  "baseSha": "0db2d0016b37612876f064e3f78523fa43465946",
+  "sourceSha": "41811ca277a65d3e67051d44a54f7f6b36dd2754",
+  "wordCount": 218,
+  "markdown": "## TL;DR\n\nAdded a shared iOS simulator guide and made both new-project and existing-project RepoOS instructions point to it. Review identified the missing existing-project instruction path, which is now covered.\n\n## Work and rationale\n\nThe guide describes persistent device ownership, exclusive use, app state reset and the exceptional coordinated erase case. Its reference wrapper uses an explicit device UDID and a kernel lock held across a test command. The guide documents the current heavy-job accounting gap and its admission implications. Both instruction templates now use the same iOS guidance, and a table-driven test verifies both output paths.\n\n## Approaches tried\n\nI inspected the Android accounting and instruction registration paths. Counting an iOS simulator without a matching check marker could block the check that uses it at a limit of one, so the guide records the limitation. For the review fix I shared the instruction text between the fresh scaffold and the optional existing-project appendix.\n\n## Challenges and blockers\n\nThe wrapper depends on participants using the same lock and explicit UDID; unrelated tools cannot be forced to honor it. No live simulator session was performed, and the guide identifies the wrapper as a reference.\n\n## Key learnings\n\nA project can receive RepoOS instructions through more than one initialization path. Testing both prevents the existing-project appendix from silently missing guidance present in fresh scaffolds.\n\n## Generated change summary\n\nBase tree: `0db2d0016b37612876f064e3f78523fa43465946`\nSource tree: `7cd6126455c0db38a1c14a11ecf8187e6132d27e`\n\n- M src/commands/init.ts: +6 / −2\n- M src/ui-app/tests/init-scaffold.test.ts: +15 / −7"
+}

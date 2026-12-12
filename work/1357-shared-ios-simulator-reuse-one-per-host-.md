@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 1660063
-last_close_out_gate_at: "2026-12-12T07:25:04.300Z"
 id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
-status: review
+status: done
 priority: p2
 area: [core, docs]
+merged_commit: d1da93f33d3a4867cf19150cc9cef6026ab0776b
 assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
 updated_at: "2026-12-12T07:25:04Z"
+last_close_out_gate_ms: 1660063
+last_close_out_gate_at: "2026-12-12T07:25:04.300Z"
 review_passes: 7
 last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2

@@ -1239,7 +1239,7 @@ task worktree; the card shows the platform and device and has no URL. Starting
 one reports `building` (a long build shows a visible building state in the
 drawer) until the app is launched, then `running`; Stop during the build kills
 the build. For
-example, set `kind = "native"`, `platform = "ios"`, `build_command` to an
+example (on a simulator owned by this project alone; on a shared host use one locked `ios-sim run` capture session instead of a preview), set `kind = "native"`, `platform = "ios"`, `build_command` to an
 `xcodebuild` simulator build, `launch_command` to `xcrun simctl install` plus
 `launch`, `launch_mode = "handoff"` (that one-shot shell exits 0 when the app
 is up while the simulator keeps running it) and `stop` to `xcrun simctl
@@ -1288,6 +1288,9 @@ row is a **command that renders image files offscreen**, which RepoOS collects a
 the task's shots with the same captions, stale-tree detection, Changes-tab
 display and gitignore rules as web shots (#0761).
 
+Replace `YOUR-SIMULATOR-UDID` with the agreed owned device and coordinate
+exclusive use as described in the [shared iOS host guide](shared-ios-host.md).
+
 ```toml
 [[shot.targets]]
 name = "macOS app"
@@ -1302,8 +1305,8 @@ timeoutMs = 120000
 name = "iOS app"
 areas = ["ios"]
 paths = ["ios/**"]
-command = "xcrun simctl io booted screenshot \"$REPOOS_SHOT_DIR/home.png\""
-requires = "xcrun"
+command = "ios-sim run sh -c 'xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -destination \"platform=iOS Simulator,id=YOUR-SIMULATOR-UDID\" -derivedDataPath \"$REPOOS_SHOT_DIR/DerivedData\" build && xcrun simctl bootstatus YOUR-SIMULATOR-UDID -b && xcrun simctl install YOUR-SIMULATOR-UDID \"$REPOOS_SHOT_DIR/DerivedData/Build/Products/Debug-iphonesimulator/App.app\" && xcrun simctl launch YOUR-SIMULATOR-UDID com.example.app && sleep 5 && xcrun simctl io YOUR-SIMULATOR-UDID screenshot \"$REPOOS_SHOT_DIR/home.png\"'"
+requires = "ios-sim"
 ```
 
 | Field | Type | Default | Committed | Effect |
