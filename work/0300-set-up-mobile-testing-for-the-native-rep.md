@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/set-up-mobile-testing-for-the-native-rep
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T19:38:51Z"
+updated_at: "2026-12-12T19:43:59Z"
 ---
 ## Problem
 
@@ -68,3 +68,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T19:38:47Z · body: Acceptance criteria (added 1, removed 1)
 - 2026-12-12T19:38:49Z · needs_input
 - 2026-12-12T19:38:51Z · status ready→active, branch
+- 2026-12-12T19:43:59Z · message_queued at 2026-12-12T19:43:59.538Z
