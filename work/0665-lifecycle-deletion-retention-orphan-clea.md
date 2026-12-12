@@ -15,8 +15,9 @@ assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T16:08:47Z"
+updated_at: "2026-12-12T16:13:55Z"
 handoff_signal_retry_count: 2
+engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
 ---
 Slice 8: Deletion, retention, orphan cleanup, recovery documented and tested. State behavior on clone, move to another machine, restore, worktree access.
@@ -55,3 +56,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T15:55:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0665 remains **active and incomplete**. The current implementation has two gaps that the documentation-and-test scope cannot resolve on its own: - Neon object keys depend on the absolute checkout path, so cloud references do not reso… · stderr: Reading additional input from stdin... 2026-12-12T15:55:05.834389Z ERROR codex_core::session: failed to record rollout items: thread 01a26af2-2543-7863-ada4-b607ade6098c not found 2026-12-12T15:55:05.835011Z ERROR codex_core::session: failed to record rollout items: thread 01a26af2-2543-7863-ada4-b607ade6098c not found
 - 2026-12-12T16:03:19Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The task is **not ready for handoff**. I added two passing lifecycle tests covering task deletion and recovery, cloud input deletion, local-original retention, and unaffected neighboring attachments. The requested portable cloud resolution… · stderr: 2026-12-12T16:03:18.829096Z ERROR codex_core::session: failed to record rollout items: thread 01a26af2-2543-7863-ada4-b607ade6098c not found
 - 2026-12-12T16:08:47Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The worktree is clean, but task #0665 is **not complete**, so I can’t truthfully request handoff. The branch documents and tests the current limitations. The remaining requirements need implementation: portable cloud keys with a migration … · stderr: Reading additional input from stdin... 2026-12-12T15:55:05.834389Z ERROR codex_core::session: failed to record rollout items: thread 01a26af2-2543-7863-ada4-b607ade6098c not found 2026-12-12T15:55:05.835011Z ERROR codex_core::session: failed to record rollout items: thread 01a26af2-2543-7863-ada4-b607ade6098c not foun…
+- 2026-12-12T16:13:55Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 1/3
