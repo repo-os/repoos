@@ -3,6 +3,9 @@ id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — Required native scenarios and XCTest coverage are missing.
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -153,3 +156,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T23:29:28Z · message_queued at 2026-12-12T23:29:28.274Z
 - 2026-12-12T23:29:28Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-12T23:44:14Z · note: review pass 6: needs some work
+- 2026-12-12T23:44:14Z · needs_input
