@@ -133,3 +133,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T22:01:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T22:03:33Z · note: Returning to active for review round 2 fixes in this interactive session.
 - 2026-12-12T22:15:52Z · message_queued at 2026-12-12T22:15:52.500Z
+- 2026-12-12T22:15:52Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
