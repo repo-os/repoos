@@ -264,7 +264,10 @@ describe("renderReleaseEmail", () => {
         "utf8",
       );
       const summary = summarizeReleaseNotes(notes);
-      const out = renderReleaseEmail(makeConfig(), entry({ version, notes }));
+      const out = renderReleaseEmail(
+        makeConfig({}, { repository: "repo-os/repoos" }),
+        entry({ version, tag: `v${version}`, notes }),
+      );
       expect(summary.highlights.length).toBeGreaterThan(0);
       const htmlHighlights = out.html.split(">Highlights</h2><ul>")[1]!.split("</ul>")[0]!;
       const textHighlights = out.text.split("HIGHLIGHTS\n")[1]!.split("\n\nKNOWN ISSUES")[0]!;
@@ -290,6 +293,17 @@ describe("renderReleaseEmail", () => {
         expect(out.text).not.toContain("checkpoint");
       }
       expect(summary.tldr).not.toContain("…:");
+      const tldr = out.text.split("TL;DR\n")[1]?.split("\n")[0] ?? "";
+      expect(tldr).not.toContain(summary.highlights[0]!.detail);
+      if (suffix === "103") {
+        expect(summary.highlights).toHaveLength(5);
+        expect(out.html).toContain(
+          '1 more user-facing change in the full release notes on <a href="https://github.com/repo-os/repoos/releases/tag/v0.5.103">Release on GitHub</a>',
+        );
+        expect(out.text).toContain(
+          "1 more user-facing change in the full release notes on Release on GitHub: https://github.com/repo-os/repoos/releases/tag/v0.5.103",
+        );
+      }
     },
   );
 
