@@ -1,4 +1,6 @@
 ---
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
@@ -12,9 +14,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T10:46:22Z"
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-12T09:53:39.473Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
+updated_at: "2026-12-12T11:23:27Z"
 ---
 ## Problem
 Follow-up to #1360 (driver registration, leases and the brief tip). The remaining part of the original plan: warn when a driver is expected but nobody is listening, and show the registered driver in the UI.
@@ -120,3 +120,6 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T10:24:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T10:29:43Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T10:46:22Z · body
+- 2026-12-12T11:23:23Z · message_queued at 2026-12-12T11:23:23.556Z
+- 2026-12-12T11:23:27Z · message_delivered: 1 message(s)
+

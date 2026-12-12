@@ -1,6 +1,6 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
-last_handoff_failure_sha: c852a0ccaf6702f3e594351d6759f31fc1d8b57b
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: d4bec7d73ecf6c7dd91c5fa311cbe413259c0151
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
@@ -14,12 +14,13 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T10:25:35Z"
+updated_at: "2026-12-12T11:27:08Z"
 review_passes: 7
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
-dev_error_count: 1
+dev_error_count: 2
+deferred_handoff_resume_count: 1
 ---
 ## Problem
 The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
@@ -120,4 +121,10 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T10:24:24Z · body
 - 2026-12-12T10:25:35Z · message_queued at 2026-12-12T10:25:35.063Z
 - 2026-12-12T10:25:35Z · handoff failed · ui-review handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)
+- 2026-12-12T10:57:08Z · note: handoff requested (ui-review)
+- 2026-12-12T11:01:22Z · body
+- 2026-12-12T11:04:31Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T11:04:31Z · message_queued at 2026-12-12T11:04:31.158Z
+- 2026-12-12T11:04:31Z · ↻ resuming engineer to read queued message
+- 2026-12-12T11:27:08Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 
