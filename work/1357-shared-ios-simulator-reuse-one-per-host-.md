@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
@@ -73,3 +75,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T03:23:53Z · needs_input
 - 2026-12-12T03:23:54Z · needs_input
 - 2026-12-12T03:23:56Z · message_delivered: 1 message(s)
+
