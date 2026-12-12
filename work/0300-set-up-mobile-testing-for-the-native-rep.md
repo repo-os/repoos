@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -69,3 +70,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T19:38:49Z · needs_input
 - 2026-12-12T19:38:51Z · status ready→active, branch
 - 2026-12-12T19:43:59Z · message_queued at 2026-12-12T19:43:59.538Z
+
