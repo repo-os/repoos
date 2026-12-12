@@ -2,7 +2,7 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: active
+status: review
 needs_input: true
 needs_input_reason: dev-error
 needs_input_detail: "handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
@@ -17,7 +17,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T20:53:44Z"
+updated_at: "2026-12-12T20:54:43Z"
 handoff_signal_retry_count: 2
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T19:11:42.390Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -85,3 +85,5 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T20:46:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T20:47:59Z · message_delivered: 2 message(s)
 - 2026-12-12T20:51:26Z · agent exited with an error (copilot) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
+- 2026-12-12T20:54:43Z · status active→review
+- 2026-12-12T20:54:43Z · note: shots: skipped — visible change, no screenshots — the diff (4 changed paths) matches no capture target; configure a target or record a manual visual check
