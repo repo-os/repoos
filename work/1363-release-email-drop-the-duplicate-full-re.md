@@ -97,3 +97,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T21:24:33Z · note: handoff requested (cli)
 - 2026-12-12T21:26:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T21:39:53Z · message_queued at 2026-12-12T21:39:53.374Z
+- 2026-12-12T21:39:53Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/agent-review.test.ts > agent review before human sign-off (#0101) > routes reviewer chat to its own session and serves the conversation on bee — fix it in the feature branch and re-run the gate
