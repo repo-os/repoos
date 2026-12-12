@@ -66,3 +66,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T16:26:03Z · needs_input
 - 2026-12-12T16:43:01Z · body
 - 2026-12-12T16:44:49Z · status active→review
+- 2026-12-12T16:44:49Z · message_queued at 2026-12-12T16:44:49.437Z
