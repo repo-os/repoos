@@ -15,7 +15,6 @@ handoff_signal_retry_count: 1
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
-deferred_handoff_resume_count: 1
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
