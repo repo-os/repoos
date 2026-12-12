@@ -39,3 +39,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:09:37Z · status ready→active, branch
 - 2026-12-12T03:30:46Z · status active→review
 - 2026-12-12T03:30:46Z · message_queued at 2026-12-12T03:30:46.721Z
+- 2026-12-12T03:30:46Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
