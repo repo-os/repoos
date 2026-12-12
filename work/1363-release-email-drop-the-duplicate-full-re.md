@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T19:37:08Z"
+updated_at: "2026-12-12T19:38:35Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T19:11:42.390Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
@@ -50,3 +50,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T19:34:01Z · message_queued at 2026-12-12T19:34:01.035Z
 - 2026-12-12T19:36:16Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T19:37:08Z · body
+- 2026-12-12T19:38:35Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
