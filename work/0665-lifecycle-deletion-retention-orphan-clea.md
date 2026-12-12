@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T19:43:41Z"
+updated_at: "2026-12-12T19:48:42Z"
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
@@ -122,3 +122,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T19:36:15Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T19:40:03Z · body
 - 2026-12-12T19:43:41Z · queued message undelivered for 10m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T19:48:42Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
