@@ -12,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T21:07:17Z"
+updated_at: "2026-12-12T21:07:18Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 handoff_signal_retry_count: 2
@@ -135,3 +135,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:06:10Z · status active→review
 - 2026-12-12T21:06:12Z · note: shots: skipped — visible change, no screenshots — the diff (14 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:07:17Z · message_queued at 2026-12-12T21:07:17.868Z
+- 2026-12-12T21:07:18Z · note: review pass 2: needs some work
