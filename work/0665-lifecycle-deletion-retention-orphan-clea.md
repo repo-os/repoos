@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T17:40:28Z"
+updated_at: "2026-12-12T17:40:33Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 6
@@ -102,3 +102,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T17:40:28Z · status active→review
 - 2026-12-12T17:40:28Z · message_queued at 2026-12-12T17:40:28.149Z
 - 2026-12-12T17:40:28Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-12T17:40:33Z · note: review pass 1: failed — no usable report
