@@ -1,0 +1,33 @@
+---
+id: "1362"
+title: "Close-out: a dirty repoos.toml on main is a warning at enqueue, not a refusal"
+type: bug
+status: inbox
+priority: p2
+area: [core, server]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-12T09:00:36Z"
+updated_at: "2026-12-12T09:00:36Z"
+---
+## Problem
+`repoos done <id>` and `repoos landable` refuse with "Main clean: main has 1 uncommitted file: repoos.toml. Commit or stash them on main, then retry". Squire was blocked for an hour on this (2026-12-12). But the close-out publish step already checkpoint-commits a dirty `repoos.toml` as routine churn (`docs/close-out-pipeline.md`, the dirty-main guard near line 950; same mechanism as live task files, #1020). The enqueue guard (`POST /api/tasks/:id/done`, `repoos done`, the approval policy) and the `main-clean` landing check in `src/core/landable.ts` fail it earlier, so publish never gets the chance.
+
+## Desired UX
+A dirty `repoos.toml` on main no longer blocks Move to done. `repoos landable` shows a warning ("repoos.toml has uncommitted changes; close-out will checkpoint-commit it") and the close-out proceeds; the publish step commits it as it already does.
+
+## Acceptance criteria
+- [ ] `main-clean` in `src/core/landable.ts` and the enqueue guard treat a dirty `repoos.toml` as a warning, matching what publish checkpoints. No new commit mechanism: reuse the existing publish checkpoint.
+- [ ] Still blocks when: the branch diff itself touches `repoos.toml`; any other path (source file, report, reminder/schedule/input, a task file the branch changes) is dirty; there is a merge conflict; or `repoos.toml` fails to parse.
+- [ ] The task activity log records that `repoos.toml` was checkpoint-committed during close-out.
+- [ ] The checkpoint commit is attributed to RepoOS; hooks run, no `--no-verify`.
+- [ ] The existing quota-pause-only exemption and the docs table (`docs/close-out-pipeline.md` `main-clean` row, `user-docs/review-and-close-out.md` if it mentions it) are updated; `AGENTS.md` rule about the driver committing `repoos.toml` is reworded to say RepoOS does it.
+- [ ] Tests cover each block and allow case above, including the `repoos landable` warning.
+
+## Notes for AI
+No Settings toggle: publish already does this, so this only removes the early refusal. Keep the change small. Do not touch `repoos.toml` itself. The AGENTS.md edit is a one-line wording change inside the existing exception bullet.
+
+## Activity
+
+- 2026-12-12T09:00:36Z · created · t@t
