@@ -11,7 +11,7 @@ branch: feat/close-out-a-dirty-repoos-toml-on-main-is
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
-updated_at: "2026-12-12T11:29:47Z"
+updated_at: "2026-12-12T11:29:48Z"
 last_check_failure: "repoos check at 2026-12-12T10:36:47.602Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 1
 review_passes: 1
@@ -81,3 +81,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T11:28:15Z · orphaned run process stopped · pid 89076 · sleep 120 · cpu 0s · age 2m
 - 2026-12-12T11:29:38Z · message_delivered: 1 message(s)
 - 2026-12-12T11:29:47Z · message_queued at 2026-12-12T11:29:47.462Z
+- 2026-12-12T11:29:48Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
