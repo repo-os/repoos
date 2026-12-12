@@ -37,6 +37,16 @@ mobile/
 
 ## Build
 
+### Automated tests
+
+From the repository root, run `bun install --frozen-lockfile` and
+`bun run test:mobile` for the Vitest business-logic and Vue component tests.
+The Android Hub pull-request workflow runs these tests and the mobile build,
+including its typecheck. The existing browser QA scripts in `mobile/scripts/`
+exercise the picker and responsive layouts with Playwright; each script's
+header describes the required local Vite server and command. These browser
+checks do not validate a native WebView or device biometrics.
+
 ### App icons
 
 Regenerate the Android launcher icons, iOS AppIcon, and shared mobile dev icon

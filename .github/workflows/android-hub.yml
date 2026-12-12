@@ -27,6 +27,11 @@ jobs:
         with:
           bun-version: latest
 
+      - name: Install test dependencies and run mobile unit and component tests
+        run: |
+          bun install --frozen-lockfile
+          bun run test:mobile
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
