@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: d4bec7d73ecf6c7dd91c5fa311cbe413259c0151
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
@@ -14,7 +12,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T11:27:08Z"
+updated_at: "2026-12-12T11:27:27Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: d4bec7d73ecf6c7dd91c5fa311cbe413259c0151
 review_passes: 7
 review_rounds: 2
 routing_switches: 1
@@ -127,4 +127,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:04:31Z · message_queued at 2026-12-12T11:04:31.158Z
 - 2026-12-12T11:04:31Z · ↻ resuming engineer to read queued message
 - 2026-12-12T11:27:08Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
-
+- 2026-12-12T11:27:27Z · note: handoff requested (ui-review)
