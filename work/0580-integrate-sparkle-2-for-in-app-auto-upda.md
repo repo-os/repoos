@@ -3,6 +3,9 @@ id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — Remove the stray profiling artifact before sign-off.
 priority: p1
 area: macos
 story: MacOS Native App
@@ -185,3 +188,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T23:22:52Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-12T23:23:23Z · message_queued at 2026-12-12T23:23:23.587Z
 - 2026-12-12T23:23:31Z · note: review pass 4: needs some work
+- 2026-12-12T23:23:31Z · needs_input
