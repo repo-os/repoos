@@ -19,8 +19,6 @@ model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
 updated_at: "2026-12-12T23:44:15Z"
 review_passes: 3
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 25338c76a5a9ecac635012f4f078f0080d13b05e
 review_rounds: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -157,4 +155,5 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T23:29:28Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-12T23:44:14Z · note: review pass 6: needs some work
 - 2026-12-12T23:44:14Z · needs_input
+
 
