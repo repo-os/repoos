@@ -2,14 +2,14 @@
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: inbox
+status: ready
 priority: p2
 area: core
-assigned_to: ""
+assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T03:09:28Z"
+updated_at: "2026-12-12T03:09:36Z"
 ---
 ## Problem
 The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
@@ -35,3 +35,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 ## Activity
 
 - 2026-12-12T03:09:28Z · created · t@t
+- 2026-12-12T03:09:36Z · status inbox→ready
