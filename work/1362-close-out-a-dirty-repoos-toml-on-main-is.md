@@ -11,7 +11,7 @@ branch: feat/close-out-a-dirty-repoos-toml-on-main-is
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
-updated_at: "2026-12-12T09:29:42Z"
+updated_at: "2026-12-12T09:32:54Z"
 ---
 ## Problem
 `repoos done <id>` and `repoos landable` refuse with "Main clean: main has 1 uncommitted file: repoos.toml. Commit or stash them on main, then retry". Squire was blocked for an hour on this (2026-12-12). But the close-out publish step already checkpoint-commits a dirty `repoos.toml` as routine churn (`docs/close-out-pipeline.md`, the dirty-main guard near line 950; same mechanism as live task files, #1020). The enqueue guard (`POST /api/tasks/:id/done`, `repoos done`, the approval policy) and the `main-clean` landing check in `src/core/landable.ts` fail it earlier, so publish never gets the chance.
@@ -49,3 +49,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T09:27:54Z · message_delivered: 1 message(s)
 - 2026-12-12T09:29:42Z · message_queued at 2026-12-12T09:29:42.597Z
 - 2026-12-12T09:29:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T09:32:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
