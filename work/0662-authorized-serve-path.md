@@ -14,8 +14,10 @@ depends_on: ["0660", "0661"]
 assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
+cli_override: cursor
+model_override: composer-2.5
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T16:45:29Z"
+updated_at: "2026-12-12T16:49:16Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -74,3 +76,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T16:45:29Z · note: review pass 1: needs some work
 - 2026-12-12T16:45:29Z · message_delivered: 1 message(s)
 - 2026-12-12T16:45:29Z · status review→active
+- 2026-12-12T16:49:16Z · cli_override, model_override
