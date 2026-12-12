@@ -1,0 +1,12 @@
+{
+  "taskId": "0665",
+  "round": 3,
+  "at": "2026-12-12T22:03:21.407Z",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "branch": "feat/lifecycle-deletion-retention-orphan-clea",
+  "baseSha": "2745f1bd97cd5c93ae21c60f2de347c2a45ab91b",
+  "sourceSha": "1cb183a9eaad81f17ed0d8b6fe033a4a5a03c427",
+  "wordCount": 218,
+  "markdown": "## TL;DR\n\nImplemented and documented attachment lifecycle behavior for deletion, retention, recovery, portable references, migration, and worktree access. Added focused lifecycle and Neon storage tests. This resumed turn also addressed legacy Neon objects that may remain after local migration backups are made.\n\n## Work and rationale\n\nThe branch adds stable attachment reference support, lifecycle handling for task and input deletion, documentation of retention and recovery behavior, and tests for those paths. Neon storage now supports migration from path-keyed legacy objects to stable object keys. Migration promotes verified legacy objects before a local source is needed and checks both cloud bytes and resolver access before marking a work attachment verified.\n\n## Approaches tried\n\nKept the migration operation Neon-specific rather than changing the shared storage provider contract. Promotion treats a definite missing stable key differently from ambiguous provider failures and avoids overwriting an existing stable object. Dry runs do not promote objects.\n\n## Challenges and blockers\n\nAn earlier handoff failed because this required engineering report draft was absent. The code and documentation changes are present; the requested scoped check remains to be run before handoff.\n\n## Key learnings\n\nVerified migration metadata can outlive the local source file, so legacy cloud object promotion must happen before relying on that local source. A resolver-level check alone does not establish that the expected cloud bytes are stored.\n\n## Generated change summary\n\nBase tree: `2745f1bd97cd5c93ae21c60f2de347c2a45ab91b`\nSource tree: `f96ace437cb907711144cd127654aa8455f1d2aa`\n\n- M docs/attachment-lifecycle.md: +5 / −3\n- M src/core/attachment-lifecycle.test.ts: +20 / −0\n- M src/core/attachment-migration.test.ts: +26 / −0\n- M src/core/attachment-migration.ts: +23 / −1\n- M src/core/attachment-reference.ts: +5 / −1\n- M src/core/attachment-resilience.ts: +5 / −0\n- M src/core/storage/neon.test.ts: +43 / −0\n- M src/core/storage/neon.ts: +36 / −4"
+}
