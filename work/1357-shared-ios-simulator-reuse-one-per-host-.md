@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T03:23:54Z"
+review_passes: 4
 id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
@@ -12,8 +14,6 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T03:23:54Z"
-review_passes: 3
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -72,3 +72,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T03:23:53Z · note: review pass 4: needs some work
 - 2026-12-12T03:23:53Z · needs_input
 - 2026-12-12T03:23:54Z · needs_input
+
