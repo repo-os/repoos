@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-10-05T22:38:16Z"
+updated_at: "2026-12-12T19:37:33Z"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
@@ -57,9 +57,14 @@ In `.github/workflows/macos-hub.yml`, after notarization and stapling (#0579):
 - The standard Sparkle update UI (alert dialog) is acceptable for v1; custom update UI is a follow-on.
 - Sparkle's sandboxing support: if the Hub is ever moved into the App Store sandbox, additional XPC service setup is required — not needed now.
 
+## Problem
+RepoOS Hub users must re-download from GitHub or re-run Homebrew to update. Sparkle 2 gives in-app update prompts.
+
+
 ## Activity
 
 - 2026-09-28T18:44:08Z · created · unknown
 - 2026-09-28T18:44:35Z · body
 - 2026-09-28T18:45:05Z · story
 - 2026-10-05T11:15:28Z · needs_input
+- 2026-12-12T19:37:33Z · body: Problem (added)
