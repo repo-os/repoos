@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T19:48:59Z"
+updated_at: "2026-12-12T19:49:00Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 review_rounds: 2
@@ -122,3 +122,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T19:47:51Z · body
 - 2026-12-12T19:48:59Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-12T19:48:59Z · message_queued at 2026-12-12T19:48:59.793Z
+- 2026-12-12T19:49:00Z · ↻ resuming engineer to read queued message
