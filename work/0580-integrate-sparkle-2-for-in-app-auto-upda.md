@@ -3,6 +3,9 @@ id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "• If the problem persists, retry later or contact support. Open Raw CLI error for details. (CLI: • If the problem persists, retry later or contact support)"
 priority: p1
 area: macos
 story: MacOS Native App
@@ -12,15 +15,15 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:51:15Z"
+updated_at: "2026-12-12T20:53:08Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 handoff_signal_retry_count: 2
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
-dev_error_count: 2
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T20:20:20.054Z\",\"kind\":\"usage-limit\"}]"
+dev_error_count: 3
+engineer_crash_log: "[{\"cli\":\"github copilot\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-12T20:53:08.478Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
@@ -128,3 +131,5 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:41:07Z · queued message undelivered for 15m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T20:41:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation passed, including the browser gate. The local formatting, lint, and build guards have passed; the contrast and smoke checks are still running. · stderr: Reading additional input from stdin...
 - 2026-12-12T20:51:15Z · message_delivered: 2 message(s)
+- 2026-12-12T20:53:08Z · agent exited with an error (copilot) · • If the problem persists, retry later or contact support. Open Raw CLI error for details. (CLI: • If the problem persists, retry later or contact support)
+- 2026-12-12T20:53:08Z · engineer crash recovery: resuming github copilot + gpt-6-luna (1/3 crashes in 30m) · • If the problem persists, retry later or contact support. Open Raw CLI error for details. (CLI: • If the problem persists, retry later or contact support)
