@@ -49,3 +49,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:32:36Z · message_delivered: 1 message(s)
 - 2026-12-12T03:40:43Z · body
 - 2026-12-12T03:42:17Z · status active→review
+- 2026-12-12T03:42:17Z · message_queued at 2026-12-12T03:42:17.529Z
