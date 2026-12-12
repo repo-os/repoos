@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: review
+status: active
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:41:22Z"
+updated_at: "2026-12-12T20:41:23Z"
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
