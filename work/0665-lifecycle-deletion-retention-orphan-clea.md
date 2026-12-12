@@ -2,7 +2,10 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "the agent process exited with an error — open the task to see the full output. Open Raw CLI error for details. (CLI: the agent process exited with an error — open the task to see the full output)"
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,13 +20,13 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T20:21:59Z"
+updated_at: "2026-12-12T20:50:38Z"
 review_rounds: 2
 review_passes: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
-dev_error_count: 7
+dev_error_count: 8
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ---
@@ -144,3 +147,5 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T20:20:20Z · needs_input
 - 2026-12-12T20:21:16Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T20:21:59Z · message_delivered: 1 message(s)
+- 2026-12-12T20:50:38Z · agent exited with an error (copilot) · the agent process exited with an error — open the task to see the full output. Open Raw CLI error for details. (CLI: the agent process exited with an error — open the task to see the full output)
+- 2026-12-12T20:50:38Z · status active→review
