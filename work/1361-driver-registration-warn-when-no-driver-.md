@@ -111,3 +111,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T10:14:43Z · message_queued at 2026-12-12T10:14:43.319Z
 - 2026-12-12T10:14:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T10:19:37Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T10:19:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Forcing a full rebuild — smoke failures look like a stale `dist/` build. · stderr: (empty)
