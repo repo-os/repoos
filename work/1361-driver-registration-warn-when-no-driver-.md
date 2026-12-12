@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T13:37:59Z"
+updated_at: "2026-12-12T13:38:00Z"
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -176,3 +176,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T13:01:27Z · CTO nudge: held — remote validation is running
 - 2026-12-12T13:16:38Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T13:37:59Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
+- 2026-12-12T13:38:00Z · message_queued at 2026-12-12T13:38:00.200Z
