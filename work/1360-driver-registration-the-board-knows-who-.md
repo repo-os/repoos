@@ -2,7 +2,7 @@
 id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
-status: review
+status: active
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -11,7 +11,8 @@ branch: feat/driver-registration-the-board-knows-who-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T06:50:18Z"
+updated_at: "2026-12-12T06:50:19Z"
+review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-12T05:20:52.021Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 handoff_signal_retry_count: 2
@@ -84,3 +85,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T06:49:04Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-12T06:50:18Z · note: review pass 1: needs some work
 - 2026-12-12T06:50:18Z · message_delivered: 1 message(s)
+- 2026-12-12T06:50:19Z · status review→active
