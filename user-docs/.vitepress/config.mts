@@ -132,6 +132,7 @@ export default defineConfig({
           { text: "Tunnels", link: "/tunnels" },
           { text: "Dev targets", link: "/dev-targets" },
           { text: "Shared Android host", link: "/shared-android-host" },
+          { text: "Shared iOS host", link: "/shared-ios-host" },
         ],
       },
       {

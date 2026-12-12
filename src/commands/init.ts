@@ -318,6 +318,8 @@ a candidate merge. Do not erase a task's branch metadata to force this path.
 
 For native Android work, share one host emulator and apply host-wide Gradle limits;
 see https://docs.repoos.org/shared-android-host.
+For native iOS work, reuse a persistent simulator and coordinate its users;
+see https://docs.repoos.org/shared-ios-host.
 
 Document stack-specific conventions here (framework, lint, test commands).
 When measuring slow spawn-heavy work on macOS, do not benchmark with
