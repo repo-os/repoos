@@ -4708,7 +4708,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           let validSession = false;
           if (sessionToken) {
             const authStore = getAuthStore(config.root);
-            const session = authStore?.getSession(sessionToken);
+            const session = authStore?.getAuthorizedSession(sessionToken);
             validSession = !!session;
           }
           if (!validSession) {

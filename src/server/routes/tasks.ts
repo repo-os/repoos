@@ -1317,7 +1317,7 @@ export const getScreenshot: RouteHandler = (ctx, _req, res, params) => {
   }
   res.writeHead(200, {
     "Content-Type": stored.mime,
-    "Cache-Control": "no-cache",
+    "Cache-Control": "private, no-store",
     "Access-Control-Allow-Origin": "*",
   });
   res.end(stored.data);

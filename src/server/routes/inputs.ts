@@ -303,6 +303,7 @@ export const getInputAttachment: RouteHandler = (ctx, _req, res, p) => {
     res.writeHead(200, {
       "Content-Type": file.mime,
       "Content-Length": file.data.length,
+      "Cache-Control": "private, no-store",
       "Content-Disposition": `inline; filename="${decodeURIComponent(p.param2)}"`,
       "Access-Control-Allow-Origin": "*",
     });

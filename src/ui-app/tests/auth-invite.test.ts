@@ -101,6 +101,25 @@ describe("sendInvite route", () => {
     ).toBe(true);
   });
 
+  it("rejects a session after its user is demoted or removed", async () => {
+    const store = getAuthStore(root)!;
+    store.upsertUser("admin@example.com", "admin", null);
+    store.upsertUser("member@example.com", "member", null);
+    const token = store.createSession("admin@example.com", "admin", 3600);
+    const ctx = makeCtx(root);
+    const req = makeReq(`${SESSION_COOKIE_NAME}=${token}`);
+
+    store.upsertUser("admin@example.com", "member", null);
+    const demoted = makeRes();
+    await sendInvite(ctx, req, demoted.res, {});
+    expect(demoted.fake.status).toBe(403);
+
+    store.deleteUser("admin@example.com");
+    const removed = makeRes();
+    await sendInvite(ctx, req, removed.res, {});
+    expect(removed.fake.status).toBe(401);
+  });
+
   it("rejects a non-admin caller", async () => {
     const store = getAuthStore(root)!;
     store.upsertUser("member@example.com", "member", null);
