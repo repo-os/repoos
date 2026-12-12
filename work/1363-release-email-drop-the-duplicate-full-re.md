@@ -5,7 +5,7 @@ type: chore
 status: inbox
 needs_input: true
 needs_input_reason: underspecified
-needs_input_detail: "missing sections: Problem, Notes for AI"
+needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: server
 assigned_to: ai
