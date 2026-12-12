@@ -1,0 +1,38 @@
+---
+id: "1360"
+title: "Driver registration: the board knows who is driving, warns when nobody is listening"
+type: feature
+status: inbox
+priority: p2
+area: [core, server]
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-12T04:07:02Z"
+updated_at: "2026-12-12T04:07:02Z"
+---
+## Problem
+RepoOS does not know whether a driver (an AI agent or a person) is driving a project. On squire (2026-12-12) three green reviews sat at the sign-off gate with nothing prompting anyone, and nothing on the board said "no driver is listening". Existing drivers also do not learn about new driver features such as `repoos watch --needs-driver`, because nothing in the product tells them.
+
+## Desired UX
+- The alert subscription is the registration: running `repoos watch --needs-driver [--as "<name>"]` records "driver listening since T, last seen T" (name optional, e.g. "claude on nick's laptop"). A heartbeat keeps last-seen current while the subscription is open.
+- A driver can also register explicitly (`repoos driver register --as "<name>"`) and unregister. A new registration replaces the old one, so a changed AI driver just registers again.
+- A driver is OPTIONAL. Many projects have an AI driver, but some have none (a human only). With no driver registered the board must not nag by default and nothing breaks. The warning below only appears when `driver.expected = true` in `repoos.toml` or the user turns it on in Settings.
+- When a driver is expected and work needs one (a green review, a needs-input task, a failed close-out) and nobody has been listening for N minutes (default 30, configurable), show "no driver is listening" in the attention feed, the dashboard and the driver brief, and send the usual notification once.
+- The driver brief and the dashboard show who is registered and when they were last seen. The brief also carries one short tip line for drivers: "Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving."
+
+## Acceptance criteria
+- [ ] `repoos watch --needs-driver --as <name>` and `repoos driver register/unregister` record the driver; a new registration replaces the old one; the record expires after missed heartbeats.
+- [ ] The brief, `repoos status` and the dashboard show the registered driver and last seen, or "no driver" without any warning when `driver.expected` is false.
+- [ ] With `driver.expected = true`, a green review or other driver-needed item that waits longer than the threshold with no live driver raises one "no driver is listening" attention item and one notification, and clears when a driver registers.
+- [ ] The brief includes the watch tip line.
+- [ ] A Settings control for `driver.expected` and the threshold (user-facing `repoos.toml` settings need one), with a test.
+- [ ] Docs: `user-docs/cli.md`, `docs/driver-notes.md` and `docs/board-events-contract.md` describe registration; a new API route has a CLI command or a reasoned parity exemption.
+- [ ] Tests cover register, replace, expiry, the optional (no driver) case and the warning.
+
+## Notes for AI
+Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, driver brief in src/core/driver-brief.ts and src/server/driver-brief.ts). Keep it small: no auth changes, and registration is advisory (it never blocks a command). State lives server-side under `.repoos/`, gitignored. Do not edit existing projects' AGENTS.md; the brief tip is how existing drivers learn about it.
+
+## Activity
+
+- 2026-12-12T04:07:02Z · created · t@t
