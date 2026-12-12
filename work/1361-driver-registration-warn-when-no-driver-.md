@@ -2,7 +2,7 @@
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
-status: active
+status: review
 priority: p2
 area: [core, server, web]
 depends_on: ["1360"]
@@ -194,3 +194,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T14:58:04Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T15:04:18Z · queued message undelivered for 41m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T15:04:19Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: no assistant message · stderr: (empty)
+- 2026-12-12T15:04:19Z · status active→review
