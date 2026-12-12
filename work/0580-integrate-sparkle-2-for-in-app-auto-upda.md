@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T23:23:31Z"
+review_passes: 4
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -15,11 +17,9 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T23:23:31Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 1a81d4fe0a496f8f86cd8d93692a78757115ecb1
 last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
-review_passes: 3
 review_rounds: 2
 routing_switches: 1
 handoff_signal_retry_count: 2
@@ -189,3 +189,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T23:23:23Z · message_queued at 2026-12-12T23:23:23.587Z
 - 2026-12-12T23:23:31Z · note: review pass 4: needs some work
 - 2026-12-12T23:23:31Z · needs_input
+
