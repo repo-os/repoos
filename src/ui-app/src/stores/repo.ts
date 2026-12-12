@@ -730,8 +730,6 @@ export const useRepoStore = defineStore("repo", () => {
   const holdNow = useNow();
   const origin = window.location.origin;
   const loading = ref(true);
-  /** A successful, current board response has been applied. */
-  const boardLoaded = ref(false);
   /** Initial board load failure kept separate from an empty, successful board. */
   const boardLoadError = ref<string | null>(null);
   let boardRefreshRequestId = 0;
@@ -2896,7 +2894,6 @@ export const useRepoStore = defineStore("repo", () => {
     pmWorkingIds.value = new Set(idx.tasks.filter((t) => t.pmWorking).map((t) => t.id));
     storyDefinitions.value = idx.storyDefinitions ?? [];
     Object.assign(counts, idx.counts);
-    boardLoaded.value = true;
     // The rebuild above replaced the whole task list, dropping any client-only
     // fixture card an active ?shotState capture had seeded (#0782 pins the
     // pipeline for the same reason). Re-apply at the very end — after the
@@ -4698,7 +4695,6 @@ export const useRepoStore = defineStore("repo", () => {
   return {
     origin,
     loading,
-    boardLoaded,
     boardLoadError,
     connected,
     streamDown,

@@ -12,6 +12,24 @@ export interface DriverRegistration {
   lastSeen: string;
 }
 
+function isDriverRegistration(value: unknown): value is DriverRegistration {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "string" &&
+    value.id.length > 0 &&
+    "name" in value &&
+    (typeof value.name === "string" || value.name === null) &&
+    "listeningSince" in value &&
+    typeof value.listeningSince === "string" &&
+    Number.isFinite(Date.parse(value.listeningSince)) &&
+    "lastSeen" in value &&
+    typeof value.lastSeen === "string" &&
+    Number.isFinite(Date.parse(value.lastSeen))
+  );
+}
+
 export class DriverRegistrationStore {
   private readonly path: string;
 
@@ -20,19 +38,17 @@ export class DriverRegistrationStore {
   }
 
   private read(): DriverRegistration | null {
+    let serialized: string;
     try {
-      const value = JSON.parse(readFileSync(this.path, "utf8")) as DriverRegistration;
-      if (
-        typeof value.id !== "string" ||
-        !(typeof value.name === "string" || value.name === null) ||
-        !Number.isFinite(Date.parse(value.listeningSince)) ||
-        !Number.isFinite(Date.parse(value.lastSeen))
-      )
+      serialized = readFileSync(this.path, "utf8");
+    } catch (error) {
+      if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT")
         return null;
-      return value;
-    } catch {
-      return null;
+      throw error;
     }
+    const value: unknown = JSON.parse(serialized);
+    if (value === null) return null;
+    return isDriverRegistration(value) ? value : null;
   }
 
   private write(value: DriverRegistration | null): void {

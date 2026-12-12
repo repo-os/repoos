@@ -970,9 +970,7 @@ function openHeld(task: Task): void {
   <div
     v-else
     class="work-page"
-    :data-board-settled="
-      repo.loading || (!repo.boardLoaded && !repo.boardLoadError) ? undefined : 'true'
-    "
+    :data-board-settled="repo.loading ? undefined : 'true'"
     :data-board-error="repo.boardLoadError || undefined"
   >
     <RouteNotice

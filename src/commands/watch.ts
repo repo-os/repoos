@@ -353,9 +353,11 @@ export async function cmdWatch(args: string[]): Promise<number> {
       }
       if (leaseId) {
         const beat = () => {
-          void api.requestOk("POST", "/api/driver/heartbeat", { id: leaseId }).catch(() => {});
+          void api
+            .requestOk("POST", "/api/driver/heartbeat", { id: leaseId, resume: true })
+            .catch(() => {});
         };
-        // Reclaim only our own expired lease after reconnecting, never a newer driver's.
+        // The lease id prevents reclaiming a newer driver's registration.
         await api
           .requestOk("POST", "/api/driver/heartbeat", { id: leaseId, resume: true })
           .catch(() => {});
