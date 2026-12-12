@@ -90,3 +90,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T07:04:41Z · message_queued at 2026-12-12T07:04:41.639Z
 - 2026-12-12T07:04:41Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T07:07:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T07:07:54Z · message_delivered: 1 message(s)
