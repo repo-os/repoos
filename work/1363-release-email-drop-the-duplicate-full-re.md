@@ -108,3 +108,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T22:45:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: no assistant message · stderr: (empty)
 - 2026-12-12T22:56:49Z · message_delivered: 2 message(s)
 - 2026-12-12T23:11:16Z · message_queued at 2026-12-12T23:11:16.362Z
+- 2026-12-12T23:11:16Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
