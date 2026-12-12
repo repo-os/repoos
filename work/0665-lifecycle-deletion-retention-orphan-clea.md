@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T22:19:55Z"
+updated_at: "2026-12-12T22:28:53Z"
 review_passes: 3
 review_rounds: 2
 review_failed_report_retries: 0
@@ -160,3 +160,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:10:27Z · note: handoff requested (cli)
 - 2026-12-12T22:11:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T22:19:55Z · message_delivered: 1 message(s)
+- 2026-12-12T22:28:53Z · message_queued at 2026-12-12T22:28:53.445Z
