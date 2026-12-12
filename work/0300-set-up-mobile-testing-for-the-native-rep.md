@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-12T23:44:14Z"
-review_passes: 3
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -19,6 +17,8 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
+updated_at: "2026-12-12T23:44:15Z"
+review_passes: 3
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 25338c76a5a9ecac635012f4f078f0080d13b05e
 review_rounds: 2
