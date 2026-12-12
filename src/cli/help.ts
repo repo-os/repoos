@@ -275,13 +275,15 @@ export const GROUPS: readonly CommandGroup[] = [
       },
       {
         name: "watch",
-        usage: "watch [--needs-driver [--as <name>]] [--once] [--all] [--json] [--task <id>] [--port N]",
+        usage:
+          "watch [--needs-driver [--as <name>]] [--once] [--all] [--json] [--task <id>] [--port N]",
         desc: "Stream board SSE events for external driver sessions (GET /api/events)",
         flags: "--needs-driver · --as · --once · --all · --json · --task · --port",
       },
       {
         name: "driver",
-        usage: "driver brief [--json] [--port N] | driver register [--as <name>] [--port N] | driver unregister [--port N]",
+        usage:
+          "driver brief [--json] [--port N] | driver register [--as <name>] [--port N] | driver unregister [--port N]",
         desc: "Show the board brief or register and unregister a driver",
         flags: "--as · --json · --port",
       },
