@@ -15,7 +15,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T16:26:03Z"
+updated_at: "2026-12-12T16:43:01Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -64,3 +64,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T16:20:39Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains active and is **not ready for handoff**. The existing changes recheck the user’s current role for each session authorization and add no-store headers to attachment responses. The targeted auth tests passed: 40 tests acro… · stderr: Reading additional input from stdin...
 - 2026-12-12T16:25:40Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
 - 2026-12-12T16:26:03Z · needs_input
+- 2026-12-12T16:43:01Z · body
