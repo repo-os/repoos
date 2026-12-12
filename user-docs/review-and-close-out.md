@@ -300,9 +300,14 @@ can't leave your working tree dirty.
 
 Close-out only ever carries a branch's **commits**, so uncommitted changes are
 never part of what it tested. Before starting, RepoOS checks both checkouts and,
-if either has uncommitted files, stops with a dialog listing them:
+if either has uncommitted files that close-out cannot safely checkpoint,
+stops with a dialog listing them. A dirty, parseable `repoos.toml` on the
+primary checkout is **not** one of those — close-out will checkpoint-commit it
+at publish and record that in the task activity log.
 
-- **Your primary checkout** — the merge would refuse to run over them.
+- **Your primary checkout** — uncommitted paths that are not routine
+  server-written churn (live task markdown files the branch does not change,
+  or the same class of dirty `repoos.toml`) would refuse the merge.
 - **The task's worktree** — the close-out would delete them along with the
   worktree. This is usually a fix applied after the last handoff commit (a
   reviewer's change, a late edit), and it has not been through any check.

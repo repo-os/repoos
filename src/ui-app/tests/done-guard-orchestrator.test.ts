@@ -295,6 +295,61 @@ describe("publish-time dirty-main guard (#0211)", () => {
     }
   });
 
+  it("blocks when repoos.toml was already dirty and becomes unparseable during publish preparation (#1362)", async () => {
+    const { root, clean } = makeRepo();
+    try {
+      const branch = "repoos/integrate/T3-toml-corrupt";
+      const wt = ensureWorktree(root, branch);
+      expect(wt.ok).toBe(true);
+      writeFileSync(join(wt.path, "feature.txt"), "new\n");
+      git(wt.path, ["add", "feature.txt"]);
+      git(wt.path, ["commit", "-m", "candidate work"]);
+      const mainSha = git(root, ["rev-parse", "main"]);
+      const candidateSha = git(wt.path, ["rev-parse", "HEAD"]);
+
+      writeFileSync(join(root, "repoos.toml"), 'theme = "dark"\n');
+
+      const coordinator = createJobCoordinator(root);
+      coordinator.enqueue({ id: "T3-toml-corrupt", branch } as any);
+      coordinator.updateJob("T3-toml-corrupt", {
+        phase: "publishing",
+        startedAt: new Date().toISOString(),
+        baseMainSha: mainSha,
+        branchSha: candidateSha,
+        candidateSha,
+      });
+
+      const originalOverwriteCheck = gitModule.dirtyPathsOverwrittenByMerge;
+      const overwriteSpy = vi
+        .spyOn(gitModule, "dirtyPathsOverwrittenByMerge")
+        .mockImplementation(async (...args) => {
+          const result = await originalOverwriteCheck(...args);
+          writeFileSync(join(root, "repoos.toml"), 'theme = "dark"\n{{{not-valid-toml\n');
+          return result;
+        });
+
+      try {
+        const orchestrator = new CloseOutOrchestrator(
+          { root, workDir: "work", cacheDir: ".repoos" } as RepoOSConfig,
+          coordinator,
+          createRepositoryLock(root),
+          createRootLock(root),
+        );
+
+        const result = await orchestrator.processNext();
+
+        expect(result.ok).toBe(false);
+        expect(result.reason).toMatch(/repoos\.toml.*do not parse/i);
+        expect(git(root, ["rev-parse", "main"])).toBe(mainSha);
+      } finally {
+        overwriteSpy.mockRestore();
+      }
+    } finally {
+      vi.restoreAllMocks();
+      clean();
+    }
+  });
+
   it("still blocks a source file that arrives during publish preparation", async () => {
     const { root, clean } = makeRepo();
     try {
@@ -496,6 +551,15 @@ describe("publish-time dirty-main guard (#0211)", () => {
         candidateSha,
       });
 
+      mkdirSync(join(root, "work"), { recursive: true });
+      const taskPath = join(root, "work", "T4-close-out.md");
+      writeFileSync(
+        taskPath,
+        `---\nid: "T4"\ntitle: Close-out\nstatus: review\nassigned_to: ai\n---\n`,
+      );
+      git(root, ["add", "work/T4-close-out.md"]);
+      git(root, ["commit", "-m", "task file"]);
+
       // A settings save landed on main mid-validation.
       writeFileSync(join(root, "repoos.toml"), 'theme = "dark"\n');
 
@@ -512,6 +576,8 @@ describe("publish-time dirty-main guard (#0211)", () => {
       expect(git(root, ["rev-parse", "main"])).not.toBe(mainSha);
       expect(git(root, ["status", "--porcelain"])).toBe("");
       expect(git(root, ["log", "--oneline", "-5"])).toMatch(/checkpoint bookkeeping\/config/);
+      const taskBody = readFileSync(taskPath, "utf8");
+      expect(taskBody).toMatch(/checkpoint-committed repoos\.toml on main during close-out/);
     } finally {
       clean();
     }

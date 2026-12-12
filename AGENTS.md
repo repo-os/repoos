@@ -173,12 +173,11 @@ merging.
   uncommitted one is normal. Don't mention, stage or commit it unless you changed
   it yourself.
 - Exception: if `repoos done <id>` refuses with "main has N uncommitted file(s)
-  blocking close-out" and `repoos.toml` is the **only** dirty path, a driver may
-  `git add repoos.toml` and commit it as `chore: checkpoint before close-out
-  (#<id>)`, then retry; say so in your report. First check `git status --short` —
-  RepoOS may already have done it. Never touch other dirty files or use
-  `--no-verify`. (Automatic quota pauses live in gitignored
-  `.repoos/budget-runtime.json` and don't dirty `repoos.toml`.)
+  blocking close-out" and `repoos.toml` is the **only** dirty path, close-out
+  normally checkpoint-commits it at publish (#1362) — retry Move to done rather
+  than committing it yourself. Never touch other dirty files or use `--no-verify`.
+  (Automatic quota pauses live in gitignored `.repoos/budget-runtime.json` and
+  don't dirty `repoos.toml`.)
 - **Small fixes: bundle them as one `Easter eggs bundle: <themes>` task** rather
   than hotfixing or filing one task each. Several bundles may be open at once (don't grow an
   active one — start another); 3–6 small independent items; never fold them into a release-critical task; file p2/p3.

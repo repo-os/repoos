@@ -98,7 +98,12 @@ export interface LandableFacts {
   /** Repo-relative paths the branch changes vs its merge-base with main; null when unreadable. */
   changedPaths: string[] | null;
   bookkeeping: LandableBookkeepingDirs;
-  mainDirty: { files: string[]; checkFailed: boolean };
+  mainDirty: {
+    files: string[];
+    checkFailed: boolean;
+    /** When true, dirty `repoos.toml` on main is a blocker, not publish churn (#1362). */
+    repoosTomlUnparseable?: boolean;
+  };
 }
 
 const CONFIG_PATH = "repoos.toml";
@@ -462,7 +467,36 @@ export function evaluateMainCleanCheck(
       (path) =>
         changed !== null && isTaskMarkdownBookkeepingPath(path, dirs.workDir) && !changed.has(path),
     );
-    if (liveTaskFiles.length === facts.files.length) {
+    const repoosTomlDirty = facts.files.includes(CONFIG_PATH);
+    const repoosTomlUnparseable = facts.repoosTomlUnparseable === true;
+    const repoosTomlCheckpointable = repoosTomlDirty && !repoosTomlUnparseable;
+    const checkpointable = new Set([
+      ...liveTaskFiles,
+      ...(repoosTomlCheckpointable ? [CONFIG_PATH] : []),
+    ]);
+    const blocking = facts.files.filter((path) => !checkpointable.has(path));
+    if (blocking.length === 0) {
+      if (repoosTomlCheckpointable && liveTaskFiles.length === 0) {
+        return {
+          id: "main-clean",
+          label,
+          status: "warn",
+          detail: "repoos.toml has uncommitted changes; close-out will checkpoint-commit it",
+          nextStep: "No action needed — Move to done checkpoints repoos.toml before merging",
+        };
+      }
+      if (repoosTomlCheckpointable && liveTaskFiles.length > 0) {
+        const listed = liveTaskFiles.join(", ");
+        return {
+          id: "main-clean",
+          label,
+          status: "warn",
+          detail:
+            `main has ${liveTaskFiles.length} uncommitted live task file${liveTaskFiles.length === 1 ? "" : "s"} (${listed}) ` +
+            "and repoos.toml has uncommitted changes; close-out will checkpoint-commit them",
+          nextStep: "No action needed — Move to done checkpoints these paths before merging",
+        };
+      }
       const listed = liveTaskFiles.join(", ");
       return {
         id: "main-clean",
@@ -472,7 +506,15 @@ export function evaluateMainCleanCheck(
         nextStep: "No action needed — Move to done checkpoints these task files before merging",
       };
     }
-    const blocking = facts.files.filter((path) => !liveTaskFiles.includes(path));
+    if (blocking.length === 1 && blocking[0] === CONFIG_PATH && repoosTomlUnparseable) {
+      return {
+        id: "main-clean",
+        label,
+        status: "fail",
+        detail: "repoos.toml has uncommitted changes that do not parse",
+        nextStep: "Fix repoos.toml on main, then retry Move to done",
+      };
+    }
     const owned = classifyMainDirtyFiles(blocking, dirs);
     const listed = owned.map((f) => `${f.path} (${f.owner})`).join(", ");
     return {

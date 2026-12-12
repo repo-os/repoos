@@ -374,8 +374,28 @@ const cases: Case[] = [
     name: "main has a repoos.toml edit",
     facts: { mainDirty: { files: ["repoos.toml"], checkFailed: false } },
     id: "main-clean",
+    status: "warn",
+    detail: "repoos.toml has uncommitted changes; close-out will checkpoint-commit it",
+    nextStep: "No action needed — Move to done checkpoints repoos.toml before merging",
+  },
+  {
+    name: "main has unparseable repoos.toml",
+    facts: {
+      mainDirty: { files: ["repoos.toml"], checkFailed: false, repoosTomlUnparseable: true },
+    },
+    id: "main-clean",
     status: "fail",
-    detail: "main has 1 uncommitted file: repoos.toml (repoos.toml)",
+    detail: "repoos.toml has uncommitted changes that do not parse",
+    nextStep: "Fix repoos.toml on main, then retry Move to done",
+  },
+  {
+    name: "main has repoos.toml alongside a source edit",
+    facts: {
+      mainDirty: { files: ["repoos.toml", "src/wip.ts"], checkFailed: false },
+    },
+    id: "main-clean",
+    status: "fail",
+    detail: "main has 1 uncommitted file: src/wip.ts (unknown)",
   },
   {
     name: "main has a reminder edit",

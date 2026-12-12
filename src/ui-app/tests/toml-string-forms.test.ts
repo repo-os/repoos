@@ -8,7 +8,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadConfig, parseFlatToml, patchTomlConfig } from "../../core/config.js";
+import {
+  flatTomlHasUnparsedStructuralLines,
+  loadConfig,
+  parseFlatToml,
+  patchTomlConfig,
+} from "../../core/config.js";
+import { repoosTomlHasUnparsedContent } from "../../core/repoos-toml-runtime-diff.js";
 import { unquoteTomlString } from "../../core/toml-line.js";
 
 const roots: string[] = [];
@@ -115,6 +121,13 @@ describe("multi-line TOML strings", () => {
     const parsed = parseFlatToml("x = '''\n[not.a.header]\nkey = value # kept\n'''\ny = 1\n");
     expect(parsed.x).toBe("[not.a.header]\nkey = value # kept\n");
     expect(parsed.y).toBe(1);
+  });
+
+  it("does not treat multi-line string continuation lines as unparsed structural content (#1362)", () => {
+    const multi = "x = '''\n[not.a.header]\nkey = value # kept\n'''\ny = 1\n";
+    expect(flatTomlHasUnparsedStructuralLines(multi)).toBe(false);
+    expect(repoosTomlHasUnparsedContent(multi)).toBe(false);
+    expect(flatTomlHasUnparsedStructuralLines("{{{not-valid-toml\n")).toBe(true);
   });
 
   it("keeps parsing the keys after a multi-line value", () => {
