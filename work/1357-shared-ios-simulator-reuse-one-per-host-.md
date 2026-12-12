@@ -52,3 +52,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T02:43:43Z · body
 - 2026-12-12T02:49:26Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T02:51:33Z · status active→review
+- 2026-12-12T02:51:33Z · message_queued at 2026-12-12T02:51:33.954Z
