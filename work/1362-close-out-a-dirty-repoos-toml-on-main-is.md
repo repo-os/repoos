@@ -12,7 +12,6 @@ cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
 updated_at: "2026-12-12T10:39:43Z"
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T10:36:47.602Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 1
 review_passes: 1
@@ -73,3 +72,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T10:36:44Z · message_queued at 2026-12-12T10:36:44.444Z
 - 2026-12-12T10:36:47Z · message_delivered: 1 message(s)
 - 2026-12-12T10:39:43Z · CTO nudge: held — remote validation is running
+
