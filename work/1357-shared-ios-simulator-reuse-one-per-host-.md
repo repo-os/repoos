@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T02:43:43Z"
+updated_at: "2026-12-12T02:49:26Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -50,3 +50,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T02:40:20Z · message_delivered: 1 message(s)
 - 2026-12-12T02:40:20Z · status review→active
 - 2026-12-12T02:43:43Z · body
+- 2026-12-12T02:49:26Z · CTO nudge: held — handoff gate is running
