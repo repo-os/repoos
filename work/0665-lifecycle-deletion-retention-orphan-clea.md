@@ -3,6 +3,9 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: provider-failure
+needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM.)"
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -15,9 +18,12 @@ assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T16:31:06Z"
+updated_at: "2026-12-12T16:48:55Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
+dev_error_count: 1
+engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T16:48:55.651Z\",\"kind\":\"usage-limit\"}]"
+engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ---
 Slice 8: Deletion, retention, orphan cleanup, recovery documented and tested. State behavior on clone, move to another machine, restore, worktree access.
@@ -64,3 +70,5 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T16:25:53Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0665 remains blocked and active. The existing changes document and test current behavior, but two required outcomes are absent: - Neon object keys depend on the checkout’s absolute path, so cloud references do not resolve after a mov… · stderr: Reading additional input from stdin...
 - 2026-12-12T16:30:55Z · watchdog: escalated to needs_input · 3 automatic resume(s) in this active episode produced no handoff
 - 2026-12-12T16:31:06Z · needs_input
+- 2026-12-12T16:48:55Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM.)
+- 2026-12-12T16:48:55Z · engineer crash recovery: switched codex + gpt-6.1-terra → opencode + opencode-go/deepseek-v4.1-flash after 1/3 crashes in 30m · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase m…
