@@ -109,3 +109,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:36:23Z · note: handoff requested (ui-review)
 - 2026-12-12T18:41:15Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T19:06:23Z · message_queued at 2026-12-12T19:06:23.320Z
+- 2026-12-12T19:06:23Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
