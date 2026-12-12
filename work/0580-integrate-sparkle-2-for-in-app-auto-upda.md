@@ -1,4 +1,6 @@
 ---
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -14,8 +16,6 @@ model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
 updated_at: "2026-12-12T21:18:18Z"
 review_passes: 3
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-12T21:07:26.341Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
 routing_switches: 1
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -153,3 +153,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:18:15Z · message_queued at 2026-12-12T21:18:15.152Z
 - 2026-12-12T21:18:15Z · note: review pass 3: needs some work
 - 2026-12-12T21:18:18Z · message_delivered: 1 message(s)
+
