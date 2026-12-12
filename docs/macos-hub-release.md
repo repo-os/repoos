@@ -44,6 +44,71 @@ installation copy.
 - Tag pushes are not subject to a path filter: changes to the workflow can
   trigger on `main` by path, while every pushed `v*.*.*` tag starts release.
 
+## Sparkle updates
+
+The Hub uses Sparkle 2 for its own updates, separately from notifications about
+RepoOS servers. Stable releases serve the feed at
+`https://github.com/repo-os/repoos/releases/latest/download/appcast.xml` and
+its enclosure points to that release's versioned `RepoOSHub.dmg` asset. The
+release job publishes the DMG before the appcast, and only publishes an appcast
+for a stable, Developer ID-signed, notarized and stapled release. The separate
+release workflow marks the stable release latest, so the feed can briefly be
+unavailable while the Hub workflow is still running. Check both assets after it
+finishes. Prereleases do not publish a feed. The app checks automatically and
+also offers **Check for Updates…** in its app menu.
+
+Provisioning and the real-Mac verification below are held in #1365, and Apple
+credentials are tracked in #1292. Until both Sparkle settings are provisioned,
+ordinary DMG releases continue but the updater is disabled. Partial Sparkle
+configuration fails the release; once configured, a release without successful
+notarization fails instead of publishing a Sparkle feed. No production Sparkle
+key is in this repository.
+
+### Provision the update key
+
+On a trusted Mac, use the `bin/generate_keys` tool from the exact Sparkle
+version resolved by the Xcode project. Its tools are under Xcode derived data at
+`SourcePackages/artifacts/sparkle/Sparkle/bin/`. Run `generate_keys` with a
+separate organization account (`--account repoos-hub`); it creates the
+Ed25519 pair in Keychain and prints the public key. Export the private key with
+`generate_keys --account repoos-hub -x <secure-temporary-file>` and retain a
+secure backup in the team password manager. Store the file contents as the
+GitHub Actions secret `SPARKLE_PRIVATE_KEY`, then securely remove the temporary
+file. Never put the private key in source, logs, task notes, or chat.
+
+Set the GitHub Actions **repository variable** `SPARKLE_PUBLIC_KEY` to the
+printed Base64 public key. CI passes it to Xcode's `SPARKLE_PUBLIC_KEY` build
+setting, which expands `SUPublicEDKey` in the signed app. This is public data,
+but must match the secret and remain stable across releases. CI streams the
+private key to `generate_appcast` over standard input and verifies the generated
+archive signature against the actual public key in the built app before upload.
+The build version is the three-part release version, not the Actions run number,
+so rerunning an older tag cannot make it appear newer to Sparkle.
+
+### Test and rotate keys
+
+Before the first production release, build an older test app and a newer test
+archive with a **disposable test key** and a separate HTTPS test feed. Override
+`SUFeedURL` and `SUPublicEDKey` only in the test app before signing it; use an
+HTTPS host trusted by the test Mac and keep production settings unchanged.
+Confirm the app menu command, automatic prompt, download, installation and
+relaunch on a real Mac. Then exercise a signed, notarized release with the
+production configuration and record the observed release and result in #1365.
+The automated test of appcast signature checking does not replace this flow.
+
+For rotation, pause releases and retain the existing Developer ID signing
+identity. Create and back up a new Sparkle key pair on a trusted Mac, then replace
+`SPARKLE_PUBLIC_KEY` and `SPARKLE_PRIVATE_KEY` together. Publish a new signed,
+notarized DMG with the new key, keeping the same Apple signing identity: Sparkle
+supports EdDSA key rotation for regular app updates through Apple code signing.
+Never rotate the Apple identity and Sparkle key in the same update. Verify an
+update from an installed old-key version through the new feed on a real Mac
+before treating the rotation as complete; test older supported installed
+versions too. If this cannot be verified, stop and retain the old credentials.
+If the old key is compromised or lost, follow Sparkle's current
+[rotation guidance](https://sparkle-project.org/documentation/#rotating-signing-keys)
+and assess the incident before resuming releases.
+
 ## Signing and notarization credentials
 
 This section is the secret contract for the Developer ID signing and
@@ -55,7 +120,7 @@ signed release has been verified. A certificate pair alone signs the release
 and labels it not notarized. A half-configured certificate pair fails;
 notarization credentials without a certificate fail before Apple is contacted.
 
-All values are **repository Actions secrets** (Settings → Secrets and variables
+The Apple credential values below are **repository Actions secrets** (Settings → Secrets and variables
 → Actions → New repository secret), never repository variables or committed
 files. GitHub lets you replace a secret but never display its saved value; keep
 the source credentials in the team password manager.

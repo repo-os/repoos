@@ -25,6 +25,24 @@ describe("Hub GitHub Actions workflows", () => {
     expect(macosWorkflow).not.toMatch(/^    env:\n(?:      .*\n)*?\s*\$\{\{\s*runner\./m);
   });
 
+  it("publishes verified Sparkle updates only after notarization and the DMG", () => {
+    const workflow = readFileSync(join(REPO_ROOT, ".github/workflows/macos-hub.yml"), "utf8");
+    const positions = [
+      "Notarize, staple and verify DMG",
+      "Generate and verify Sparkle appcast",
+      "Upload DMG to GitHub Release",
+      "Upload Sparkle appcast",
+    ].map((step) => workflow.indexOf(step));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(workflow).toContain('steps.notarization.outputs.notarized');
+    expect(workflow).toContain("steps.meta.outputs.prerelease == 'false'");
+    expect(workflow).toContain("--ed-key-file -");
+    expect(workflow).toContain("verify-sparkle-appcast.swift");
+    expect(workflow).toContain("Configure both SPARKLE_PUBLIC_KEY and SPARKLE_PRIVATE_KEY.");
+    expect(workflow).toContain('CURRENT_PROJECT_VERSION="$BUILD_VERSION"');
+  });
+
   it("keeps Developer ID signing optional and validates signing configuration", () => {
     const workflow = readFileSync(join(REPO_ROOT, ".github/workflows/macos-hub.yml"), "utf8");
     const pushTrigger = workflow.match(/^  push:\n([\s\S]*?)(?=^  workflow_dispatch:)/m)?.[1];

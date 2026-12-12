@@ -49,6 +49,9 @@ jobs:
           REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE"
           CODE_SIGNING_ALLOWED=NO build
 
+      - name: Test Sparkle appcast verification
+        run: swift macos/scripts/test-sparkle-appcast.swift
+
       - name: Run unit tests without signing
         run: >-
           xcodebuild -project macos/RepoOSHub.xcodeproj
@@ -141,26 +144,47 @@ jobs:
           echo "APPLE_TEAM_ID=$TEAM_FROM_IDENTITY" >> "$GITHUB_ENV"
           echo "signed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Validate Sparkle configuration
+        id: sparkle
+        env:
+          SPARKLE_PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SPARKLE_PUBLIC_KEY" && -z "$SPARKLE_PRIVATE_KEY" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          elif [[ -z "$SPARKLE_PUBLIC_KEY" || -z "$SPARKLE_PRIVATE_KEY" ]]; then
+            echo "::error::Configure both SPARKLE_PUBLIC_KEY and SPARKLE_PRIVATE_KEY." >&2
+            exit 1
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build release app
         env:
+          SPARKLE_PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
           SIGNED: ${{ steps.signing.outputs.signed }}
         run: |
           RELEASE_TAG="${{ inputs.release_tag || github.ref_name }}"
           VERSION="${RELEASE_TAG#v}"
+          BUILD_VERSION="${VERSION%%-*}"
+          [[ "$BUILD_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Release tag must contain a three-part version." >&2; exit 1; }
           if [[ "$SIGNED" == "true" ]]; then
             xcodebuild -project macos/RepoOSHub.xcodeproj \
               -scheme RepoOSHub -configuration Release -sdk macosx \
               -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA" \
-              MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+              MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_VERSION" \
               REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
+              SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY" \
               CODE_SIGN_IDENTITY="$REPOOS_SIGNING_IDENTITY" CODE_SIGN_STYLE=Manual \
               DEVELOPMENT_TEAM="$REPOOS_SIGNING_TEAM" build
           else
             xcodebuild -project macos/RepoOSHub.xcodeproj \
               -scheme RepoOSHub -configuration Release -sdk macosx \
               -derivedDataPath "$REPOOS_MACOS_DERIVED_DATA" \
-              MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+              MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_VERSION" \
               REPOOS_BUILD_COMMIT="$REPOOS_BUILD_COMMIT" REPOOS_BUILD_COMMIT_DATE="$REPOOS_BUILD_COMMIT_DATE" \
+              SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY" \
               CODE_SIGN_IDENTITY="-" build
           fi
 
@@ -225,6 +249,7 @@ jobs:
           test -s "$MOUNT/.background.png"
 
       - name: Notarize, staple and verify DMG
+        id: notarization
         env:
           SIGNED: ${{ steps.signing.outputs.signed }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
@@ -238,6 +263,10 @@ jobs:
           if [[ -z "${APPLE_TEAM_ID:-}${APPLE_ID:-}${APPLE_APP_SPECIFIC_PASSWORD:-}${APPLE_API_KEY:-}${APPLE_API_KEY_ID:-}${APPLE_API_ISSUER_ID:-}" ]]; then
             if [[ "${{ inputs.dry_run || 'false' }}" == "true" ]]; then
               echo "::error::Dry run did not exercise notarization because no Apple notarization credentials are configured." >&2
+              exit 1
+            fi
+            if [[ "${{ steps.sparkle.outputs.enabled }}" == "true" ]]; then
+              echo "::error::Sparkle publication requires a notarized DMG." >&2
               exit 1
             fi
             echo "::warning::Apple notarization credentials are not configured; RepoOSHub.dmg will be uploaded without notarization."
@@ -339,6 +368,7 @@ jobs:
           echo "Assessing the stapled DMG with Gatekeeper ..."
           spctl --assess --type open --context context:primary-signature RepoOSHub.dmg
 
+          echo "notarized=true" >> "$GITHUB_OUTPUT"
           echo "Notarization accepted, ticket stapled and verification passed."
           {
             echo "- Ticket stapled: \`xcrun stapler staple\`"
@@ -357,6 +387,25 @@ jobs:
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Generate and verify Sparkle appcast
+        if: steps.sparkle.outputs.enabled == 'true' && steps.meta.outputs.prerelease == 'false'
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "${{ steps.notarization.outputs.notarized }}" == "true" ]] || { echo "::error::Sparkle requires a notarized DMG." >&2; exit 1; }
+          APP="$REPOOS_MACOS_DERIVED_DATA/Build/Products/Release/RepoOS Hub.app"
+          PUBLIC_KEY="$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' "$APP/Contents/Info.plist")"
+          SPARKLE_BIN="$REPOOS_MACOS_DERIVED_DATA/SourcePackages/artifacts/sparkle/Sparkle/bin"
+          UPDATE_DIR="$RUNNER_TEMP/sparkle-update"
+          mkdir -p "$UPDATE_DIR"
+          cp RepoOSHub.dmg "$UPDATE_DIR/RepoOSHub.dmg"
+          PREFIX="https://github.com/repo-os/repoos/releases/download/$RELEASE_TAG/"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | "$SPARKLE_BIN/generate_appcast" --ed-key-file - --download-url-prefix "$PREFIX" "$UPDATE_DIR"
+          swift macos/scripts/verify-sparkle-appcast.swift "$UPDATE_DIR/appcast.xml" RepoOSHub.dmg "$PUBLIC_KEY" "${PREFIX}RepoOSHub.dmg"
+          cp "$UPDATE_DIR/appcast.xml" appcast.xml
+
       - name: Upload DMG to GitHub Release
         if: ${{ inputs.dry_run != true }}
         uses: softprops/action-gh-release@v2
@@ -364,6 +413,15 @@ jobs:
           files: RepoOSHub.dmg
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           prerelease: ${{ steps.meta.outputs.prerelease }}
+          make_latest: false
+
+      - name: Upload Sparkle appcast
+        if: ${{ inputs.dry_run != true && steps.sparkle.outputs.enabled == 'true' && steps.meta.outputs.prerelease == 'false' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: appcast.xml
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          prerelease: false
           make_latest: false
 
       - name: Remove temporary signing keychain and certificate

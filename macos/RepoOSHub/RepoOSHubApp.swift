@@ -1,5 +1,6 @@
 import AppKit
 import ObjectiveC
+import Sparkle
 import SwiftUI
 import UserNotifications
 
@@ -86,6 +87,13 @@ struct RepoOSHubApp: App {
     .windowStyle(.hiddenTitleBar)
     .defaultSize(HubWindowDefaults.defaultWindowSize(for: NSScreen.main?.visibleFrame))
     .commands {
+      CommandGroup(after: .appInfo) {
+        if let updater = appDelegate.updaterController?.updater {
+          CheckForHubUpdatesView(updater: updater)
+        } else {
+          Button("Check for Updates…") {}.disabled(true)
+        }
+      }
       CommandGroup(replacing: .appSettings) {
         Button("Settings…") {
           HubSettingsOpener.open(appState: appState)
@@ -160,7 +168,39 @@ struct RepoOSHubApp: App {
   }
 }
 
+final class CheckForHubUpdatesModel: ObservableObject {
+  @Published var canCheck = false
+
+  init(updater: SPUUpdater) {
+    updater.publisher(for: \.canCheckForUpdates).assign(to: &$canCheck)
+  }
+}
+
+struct CheckForHubUpdatesView: View {
+  let updater: SPUUpdater
+  @ObservedObject private var model: CheckForHubUpdatesModel
+
+  init(updater: SPUUpdater) {
+    self.updater = updater
+    self.model = CheckForHubUpdatesModel(updater: updater)
+  }
+
+  var body: some View {
+    Button("Check for Updates…", action: updater.checkForUpdates)
+      .disabled(!model.canCheck)
+  }
+}
+
 final class HubAppDelegate: NSObject, NSApplicationDelegate {
+  // Do not start Sparkle until a real release public key has been provisioned.
+  let updaterController: SPUStandardUpdaterController? = {
+    guard let key = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String,
+      let decoded = Data(base64Encoded: key), decoded.count == 32
+    else { return nil }
+    return SPUStandardUpdaterController(
+      startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil
+    )
+  }()
   private let dockIconAppearance = DockIconAppearanceController()
   private var appKitAppearance: NSAppearance?
   private var hubAppearance: HubAppAppearance = .system
