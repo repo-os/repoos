@@ -150,3 +150,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:02:12Z · body
 - 2026-12-12T22:02:45Z · status active→review
 - 2026-12-12T22:02:46Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-12T22:03:21Z · message_queued at 2026-12-12T22:03:21.891Z
