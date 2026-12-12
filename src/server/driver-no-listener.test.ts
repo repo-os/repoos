@@ -100,6 +100,42 @@ describe("reconcileNoDriverListening", () => {
     );
   });
 
+  it("clears instead of raising when a driver registers during brief assembly", async () => {
+    root = mkdtempSync(join(tmpdir(), "driver-no-listener-"));
+    const attentionEvents = createAttentionEventStore(root);
+    const config = {
+      root,
+      workDir: "work",
+      driver: { expected: true, noListenerThresholdMinutes: 0 },
+    } as never;
+    assembleMock.mockImplementation(async () => {
+      new DriverRegistrationStore(root).register("nick");
+      return briefFixture({
+        failedCloseOuts: [
+          {
+            taskId: "9",
+            title: "t",
+            phase: "failed",
+            reason: "x",
+            failedAt: "2025-12-01T00:00:00Z",
+            enqueuedAt: "2025-12-01T00:00:00Z",
+            queuePosition: 1,
+          },
+        ],
+      });
+    });
+    await reconcileNoDriverListening({
+      config,
+      index: { getTask: () => undefined } as never,
+      runner: { running: () => [] } as never,
+      jobCoordinator: {} as never,
+      reviews: { read: () => null } as never,
+      attentionEvents,
+      bumpAttention: vi.fn(),
+    });
+    expect(attentionEvents.list()).toEqual([]);
+  });
+
   it("does nothing when driver is not expected", async () => {
     root = mkdtempSync(join(tmpdir(), "driver-no-listener-"));
     const attentionEvents = createAttentionEventStore(root);

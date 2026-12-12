@@ -82,8 +82,8 @@ function clearNoDriverListening(deps: DriverNoListenerDeps): void {
 
 export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Promise<void> {
   const store = new DriverRegistrationStore(deps.config.root);
-  const hasLiveDriver = store.current() !== null;
-  if (!driverExpected(deps.config) || hasLiveDriver) {
+  const hasLiveDriver = () => store.current() !== null;
+  if (!driverExpected(deps.config) || hasLiveDriver()) {
     clearNoDriverListening(deps);
     return;
   }
@@ -95,6 +95,10 @@ export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Pr
     jobCoordinator: deps.jobCoordinator,
     closeOutOutcomes: deps.closeOutOutcomes,
   });
+  if (!driverExpected(deps.config) || hasLiveDriver()) {
+    clearNoDriverListening(deps);
+    return;
+  }
   const anchors = await collectDriverNeededAnchors(deps, brief);
   const nowMs = Date.now();
   if (!shouldRaiseNoDriverListening(deps.config, anchors, false, nowMs)) {

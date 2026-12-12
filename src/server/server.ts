@@ -3334,6 +3334,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   };
 
   let reminderTimer: ReturnType<typeof setInterval> | undefined;
+  let driverNoListenerTimer: ReturnType<typeof setInterval> | undefined;
   if (shouldRunReminderAutomation(config, process.env, requestedPort)) {
     const tick = (): void => {
       try {
@@ -5167,6 +5168,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           clearTimeout(initialWorktreeSweep);
           clearInterval(builtInTimer);
           if (reminderTimer) clearInterval(reminderTimer);
+          if (driverNoListenerTimer) clearInterval(driverNoListenerTimer);
           ctoMonitor.stop();
           runner.dispose();
           // Stop the Telegram polling transport (if armed) with the rest of
@@ -5385,7 +5387,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
       };
       if (!isPreviewChild) {
         runDriverNoListenerReconcile();
-        const driverNoListenerTimer = setInterval(runDriverNoListenerReconcile, 60_000);
+        driverNoListenerTimer = setInterval(runDriverNoListenerReconcile, 60_000);
         driverNoListenerTimer.unref?.();
       }
 
