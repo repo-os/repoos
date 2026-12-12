@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-12T11:55:06Z"
-review_passes: 2
+last_close_out_gate_ms: 567337
+last_close_out_gate_at: "2026-12-12T12:07:06.684Z"
 id: "1362"
 title: "Close-out: a dirty repoos.toml on main is a warning at enqueue, not a refusal"
 type: bug
@@ -13,6 +13,8 @@ branch: feat/close-out-a-dirty-repoos-toml-on-main-is
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
+updated_at: "2026-12-12T12:07:06Z"
+review_passes: 2
 last_check_failure: "repoos check at 2026-12-12T10:36:47.602Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 1
 ---
@@ -93,4 +95,5 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T11:54:26Z · message_queued at 2026-12-12T11:54:26.302Z
 - 2026-12-12T11:54:27Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-12T11:55:06Z · note: review pass 2: good to go
+- 2026-12-12T12:07:06Z · close-out gate completed in 567s
 
