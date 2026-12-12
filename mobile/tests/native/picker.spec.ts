@@ -4,10 +4,13 @@ import { beforeEach, describe, it } from "mocha";
 
 async function useHubWebView() {
   await browser.waitUntil(
-    async () => (await browser.getContexts()).some((context) => String(context).startsWith("WEBVIEW")),
+    async () =>
+      (await browser.getContexts()).some((context) => String(context).startsWith("WEBVIEW")),
     { timeout: 30_000, timeoutMsg: "Hub shell WebView did not become available" },
   );
-  const context = (await browser.getContexts()).find((value) => String(value).startsWith("WEBVIEW"));
+  const context = (await browser.getContexts()).find((value) =>
+    String(value).startsWith("WEBVIEW"),
+  );
   if (!context) throw new Error("Hub shell WebView context disappeared");
   await browser.switchContext(context);
   await $("[data-testid='hub-server-list']").waitForDisplayed();

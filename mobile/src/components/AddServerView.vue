@@ -23,7 +23,12 @@ const emit = defineEmits<{
 <template>
   <div class="form-view" data-testid="hub-add-server-form">
     <header class="subhead" :class="{ 'is-ios': platform === 'ios' }">
-      <button type="button" class="back-btn" data-testid="hub-add-server-back" @click="emit('back')">
+      <button
+        type="button"
+        class="back-btn"
+        data-testid="hub-add-server-back"
+        @click="emit('back')"
+      >
         <ChevronLeft :size="22" />
         <span>Servers</span>
       </button>
