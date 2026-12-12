@@ -79,3 +79,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T06:08:53Z · message_delivered: 1 message(s)
 - 2026-12-12T06:34:41Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T06:49:03Z · status active→review
+- 2026-12-12T06:49:03Z · message_queued at 2026-12-12T06:49:03.840Z
