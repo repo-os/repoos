@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T11:50:22Z"
+review_passes: 8
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
@@ -9,8 +11,6 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T11:50:21Z"
-review_passes: 7
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -129,3 +129,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:50:20Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1359.md
 - 2026-12-12T11:50:21Z · note: review pass 8: good to go
 - 2026-12-12T11:50:21Z · needs_input
+
