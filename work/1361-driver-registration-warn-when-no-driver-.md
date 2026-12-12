@@ -117,3 +117,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T10:19:43Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T10:19:52Z · message_delivered: 1 message(s)
 - 2026-12-12T10:24:43Z · message_queued at 2026-12-12T10:24:43.335Z
+- 2026-12-12T10:24:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
