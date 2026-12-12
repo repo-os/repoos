@@ -64,8 +64,8 @@ substitute for running the Capacitor container:
 | --- | --- | --- |
 | Fast local | Picker logic, Vue components | `bun run test:mobile` |
 | Browser | HTTPS fixture sign-in and responsive shell | `bun run test:mobile:browser` |
-| Android PR | Espresso WebView smoke test and Appium picker/back/URL/biometric checks on an emulator | GitHub Actions `Android Hub` |
-| iOS nightly / release candidate | Appium shell checks on an iOS simulator | Scheduled `Android Hub` workflow or release tag |
+| Android PR | Espresso WebView smoke test and Appium picker/back/URL checks on an emulator | GitHub Actions `Android Hub` |
+| iOS nightly / release candidate | Appium shell and enrolled biometric success/failure checks on an iOS simulator | Scheduled `Android Hub` workflow or release tag |
 
 For local Appium runs, build and sync the native project, start an emulator or
 simulator, install the matching Appium driver, then set `HUB_PLATFORM` and
@@ -75,9 +75,13 @@ debug APK and the `uiautomator2` driver; iOS uses the simulator `.app` and
 select a specific simulator. Failed Appium cases save screenshots under
 `mobile/test-results/native/`; the workflow also uploads Espresso reports.
 
-The initial native suite proves shell startup, picker access, Settings/back
-navigation, rejection of `http:`, `file:`, and `javascript:` addresses, and
-device-lock behavior for failed and successful biometric attempts.
+The initial native suite exercises shell startup, picker access, local entry
+management, Settings/back navigation, and rejection of `http:`, `file:`, and
+`javascript:` addresses. The biometric success/failure scenario runs on the
+iOS simulator, where the test enrolls its simulator biometric. Android skips
+that scenario by default because CI does not enroll a fingerprint; set
+`HUB_ANDROID_BIOMETRICS_ENROLLED=1` only on an emulator with a fingerprint
+already enrolled.
 The HTTPS fixture currently targets browser E2E only: its test certificate is
 not installed as a trusted native-emulator CA. Consequently native auth
 retention, two-origin cookie isolation, hostile-origin bridge denial and
