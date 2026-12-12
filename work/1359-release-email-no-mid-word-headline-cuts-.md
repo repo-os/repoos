@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T03:30:46Z"
+updated_at: "2026-12-12T03:32:06Z"
 ---
 ## Problem
 The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
@@ -40,3 +40,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:30:46Z · status active→review
 - 2026-12-12T03:30:46Z · message_queued at 2026-12-12T03:30:46.721Z
 - 2026-12-12T03:30:46Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-12T03:32:06Z · note: review pass 1: needs some work
