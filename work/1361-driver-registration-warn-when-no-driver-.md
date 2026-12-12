@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 62b5133a7742cba31ee4b6e367212219eec467bb
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
@@ -189,3 +191,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T14:28:04Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T14:54:29Z · message_queued at 2026-12-12T14:54:29.417Z
 - 2026-12-12T14:54:29Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
+
