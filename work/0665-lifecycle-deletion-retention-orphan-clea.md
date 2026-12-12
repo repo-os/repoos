@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T22:03:25Z"
+review_passes: 3
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -20,9 +22,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T22:03:24Z"
 review_rounds: 2
-review_passes: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
@@ -156,3 +156,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:03:21Z · message_queued at 2026-12-12T22:03:21.891Z
 - 2026-12-12T22:03:24Z · note: review pass 7: needs some work
 - 2026-12-12T22:03:24Z · needs_input
+
