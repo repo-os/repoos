@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: review
+status: active
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T19:54:27Z"
+updated_at: "2026-12-12T19:54:28Z"
 review_rounds: 2
 review_passes: 2
 review_failed_report_retries: 0
@@ -134,4 +134,3 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T19:50:54Z · message_delivered: 1 message(s)
 - 2026-12-12T19:54:26Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T19:54:27Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The requested scoped check is running on the remote validation runner. The fixes are checkpointed; I’ll wait for its result before reporting the remaining work. · stderr: (empty)
-- 2026-12-12T19:54:27Z · status active→review
