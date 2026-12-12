@@ -2,7 +2,7 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: review
+status: active
 priority: p1
 area: macos
 story: MacOS Native App
