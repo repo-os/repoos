@@ -19,6 +19,8 @@ describe("driver registration", () => {
     const second = store.register("second", 2000);
     expect(store.heartbeat(first.id, 3000)).toBeNull();
     expect(store.unregister(first.id)).toBe(false);
+    expect(store.unregister("")).toBe(false);
+    expect(store.current(3000)?.name).toBe("second");
     expect(store.current(3000)?.name).toBe("second");
     expect(store.heartbeat(second.id, 4000)?.lastSeen).toBe(new Date(4000).toISOString());
     expect(store.current(4000 + DRIVER_LEASE_MS)).toBeNull();

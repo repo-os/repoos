@@ -83,7 +83,8 @@ export class DriverRegistrationStore {
 
   unregister(id?: string): boolean {
     const registration = this.read();
-    if (!registration || (id && registration.id !== id)) return false;
+    if (!registration) return false;
+    if (id !== undefined && (id.length === 0 || registration.id !== id)) return false;
     this.write(null);
     return true;
   }

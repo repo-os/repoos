@@ -50,7 +50,10 @@ export const heartbeatDriver: RouteHandler = async (ctx, req, res) => {
 
 export const unregisterDriver: RouteHandler = async (ctx, req, res) => {
   const body = (await readBody(req)) as { id?: unknown } | null;
-  if (body?.id !== undefined && typeof body.id !== "string")
+  if (
+    body?.id !== undefined &&
+    (typeof body.id !== "string" || body.id.length === 0)
+  )
     return json(res, 400, { ok: false, error: "invalid id" });
   new DriverRegistrationStore(ctx.config.root).unregister(body?.id as string | undefined);
   return json(res, 200, { ok: true });
