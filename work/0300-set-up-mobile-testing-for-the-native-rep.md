@@ -86,3 +86,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:20:40Z · message_queued at 2026-12-12T20:20:40.484Z
 - 2026-12-12T20:27:30Z · status active→review
 - 2026-12-12T20:27:31Z · message_queued at 2026-12-12T20:27:31.013Z
+- 2026-12-12T20:27:31Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
