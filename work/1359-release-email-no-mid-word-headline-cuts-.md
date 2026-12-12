@@ -2,7 +2,7 @@
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — An overlong single-token title can be lost and reported as no user-facing changes.
@@ -128,4 +128,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:27:08Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-12T11:27:27Z · note: handoff requested (ui-review)
 - 2026-12-12T11:28:00Z · message_delivered: 2 message(s)
-- 2026-12-12T11:30:22Z · engineer stopped by request
+- 2026-12-12T11:30:22Z · status active→review
