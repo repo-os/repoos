@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-12T21:07:26.341Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -139,3 +141,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T21:07:18Z · message_delivered: 1 message(s)
 - 2026-12-12T21:07:19Z · status review→active
 - 2026-12-12T21:07:26Z · message_queued at 2026-12-12T21:07:26.195Z
+
