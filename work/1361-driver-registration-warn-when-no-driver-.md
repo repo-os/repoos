@@ -130,3 +130,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T11:49:46Z · message_queued at 2026-12-12T11:49:46.703Z
 - 2026-12-12T11:49:46Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T11:52:50Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T11:52:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation is in progress (~102/633 tests). Waiting for it to finish. · stderr: (empty)
