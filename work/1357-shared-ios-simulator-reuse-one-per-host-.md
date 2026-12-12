@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T03:21:50Z"
+updated_at: "2026-12-12T03:23:52Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -68,3 +68,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T03:17:11Z · body
 - 2026-12-12T03:19:59Z · body
 - 2026-12-12T03:21:50Z · status active→review
+- 2026-12-12T03:23:52Z · message_queued at 2026-12-12T03:23:52.956Z
