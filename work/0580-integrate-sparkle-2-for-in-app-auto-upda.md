@@ -2,7 +2,7 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: active
+status: review
 priority: p1
 area: macos
 story: MacOS Native App
@@ -12,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:41:07Z"
+updated_at: "2026-12-12T20:41:08Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 handoff_signal_retry_count: 2
@@ -127,3 +127,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:33:39Z · handoff failed · task-file handoff failed at check · repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id="9001"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)
 - 2026-12-12T20:41:07Z · queued message undelivered for 15m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T20:41:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation passed, including the browser gate. The local formatting, lint, and build guards have passed; the contrast and smoke checks are still running. · stderr: Reading additional input from stdin...
+- 2026-12-12T20:41:08Z · status active→review
