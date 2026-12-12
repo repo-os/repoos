@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:43:27Z"
+updated_at: "2026-12-12T04:46:41Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T04:27:41.011Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:35:57.463Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T04:43:27.912Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 ---
@@ -48,3 +48,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:35:57Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 2/3
 - 2026-12-12T04:38:17Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 remains active and is **not ready for handoff**. The existing changes cover driver leases, CLI registration and watch heartbeats, but the warning and notification lifecycle, settings controls, dashboard and `repoos status` displ… · stderr: Reading additional input from stdin...
 - 2026-12-12T04:43:27Z · watchdog: auto-resumed engineer after a clean exit without a handoff · resume 3/3
+- 2026-12-12T04:46:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 remains incomplete and active. The existing changes implement driver registration, replacement, heartbeat expiry, CLI commands, and the brief’s driver line and tip. The delayed warning and notification, status and dashboard disp… · stderr: Reading additional input from stdin...
