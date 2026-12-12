@@ -3,9 +3,6 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: active
-needs_input: true
-needs_input_reason: provider-failure
-needs_input_detail: "Cursor hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: RetriableError: [resource_exhausted] Error)"
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -20,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T16:49:52Z"
+updated_at: "2026-12-12T16:49:53Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 6
@@ -91,3 +88,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T16:49:22Z · message_queued at 2026-12-12T16:49:22.766Z
 - 2026-12-12T16:49:52Z · agent exited with an error (cursor) · Cursor hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: RetriableError: [resource_exhausted] Error)
 - 2026-12-12T16:49:52Z · engineer crash recovery: resuming cursor + composer-2.5 (1/3 crashes in 30m) · Cursor hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: RetriableError: [resource_exhausted] Error)
+- 2026-12-12T16:49:53Z · needs_input
