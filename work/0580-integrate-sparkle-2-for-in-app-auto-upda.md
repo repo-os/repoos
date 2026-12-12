@@ -102,3 +102,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:12:20Z · message_delivered: 1 message(s)
 - 2026-12-12T20:18:24Z · body
 - 2026-12-12T20:19:41Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T20:19:41Z · message_queued at 2026-12-12T20:19:41.724Z
