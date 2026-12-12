@@ -391,6 +391,10 @@ export const DEFAULT_CONFIG: Omit<RepoOSConfig, "root"> = {
     spendAlertUsd: 0,
     slowRunMultiplier: 1.5,
   },
+  driver: {
+    expected: false,
+    noListenerThresholdMinutes: 30,
+  },
   // Repeated review classes (#0872): after this many completed review passes on
   // one task, the next report summarises the recurring bug classes and the task
   // is flagged for a human.
@@ -2662,6 +2666,33 @@ export function loadConfig(rootArg?: string, options: LoadConfigOptions = {}): R
     }
     cfg.attention = attention;
 
+    const driverExpected = parsed["driver.expected"];
+    const driverThreshold = parsed["driver.noListenerThresholdMinutes"];
+    if (driverExpected !== undefined || driverThreshold !== undefined) {
+      const driver = { ...cfg.driver };
+      if (driverExpected !== undefined) {
+        if (typeof driverExpected === "boolean") driver.expected = driverExpected;
+        else
+          console.warn(
+            `[driver] expected must be a boolean, got ${JSON.stringify(driverExpected)} — ignoring`,
+          );
+      }
+      if (driverThreshold !== undefined) {
+        if (
+          typeof driverThreshold === "number" &&
+          Number.isFinite(driverThreshold) &&
+          driverThreshold >= 0
+        ) {
+          driver.noListenerThresholdMinutes = driverThreshold;
+        } else {
+          console.warn(
+            `[driver] noListenerThresholdMinutes must be a number >= 0, got ${JSON.stringify(driverThreshold)} — using 30`,
+          );
+        }
+      }
+      cfg.driver = driver;
+    }
+
     const approvalEnabled = parsed["approval.enabled"];
     const approvalAreas = normalizeStringList(parsed["approval.autoApprove.areas"]);
     const approvalTypes = normalizeStringList(parsed["approval.autoApprove.types"]);
@@ -3495,6 +3526,31 @@ export function getConfigSchema(): ConfigFieldMeta[] {
         "While a check, handoff gate, close-out stage or bundle upload is running, " +
         "flag it in the bell when its elapsed time exceeds this multiple of the median " +
         "of recent passing runs of the same kind (at least 5 samples). Default 1.5.",
+    },
+    {
+      key: "driver.expected",
+      label: "Expect a board driver",
+      type: "boolean",
+      tier: "live",
+      restartRequired: false,
+      default: DEFAULT_CONFIG.driver?.expected ?? false,
+      description:
+        "When on, RepoOS warns if driver-needed work (a landable review, needs-input task, " +
+        "or failed close-out) waits longer than the threshold below with nobody registered " +
+        "via `repoos watch --needs-driver` or `repoos driver register`. Off by default.",
+    },
+    {
+      key: "driver.noListenerThresholdMinutes",
+      label: "No-driver warning after (minutes)",
+      type: "number",
+      tier: "live",
+      restartRequired: false,
+      default: DEFAULT_CONFIG.driver?.noListenerThresholdMinutes ?? 30,
+      min: 0,
+      step: 1,
+      description:
+        "How long driver-needed work may wait with no registered listener before the " +
+        "no-driver notice appears. Only applies when Expect a board driver is on.",
     },
     {
       key: "git.tuneForScale",
@@ -5161,6 +5217,8 @@ export const SUPPORTED_TOML_KEYS: readonly string[] = [
   "worktrees.installCommand",
   "attention.spendAlertUsd",
   "attention.slowRunMultiplier",
+  "driver.expected",
+  "driver.noListenerThresholdMinutes",
   "approval.enabled",
   "approval.autoApprove.areas",
   "approval.autoApprove.types",

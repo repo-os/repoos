@@ -155,6 +155,7 @@ shape, covered by test):
 
 ```
 { generatedAt, root,
+  driver: { expected, registered, name, listeningSince, lastSeen, noDriverListeningWarning },
   server: { lifecycle: "managed"|"unmanaged"|"stopped",
             running, port, pid, host, startedAt, startedAtSource,
             uptimeSeconds, health: "ok"|"foreign"|"unreachable",

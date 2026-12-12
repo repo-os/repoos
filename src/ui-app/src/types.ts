@@ -2024,6 +2024,15 @@ export interface SystemStats {
   heavyJobs?: { running: number; queued: number };
   /** Orphaned run processes found by the turn reaper (#1134). */
   runProcesses?: RunProcessesInfo;
+  driver?: {
+    expected: boolean;
+    noListenerThresholdMinutes: number;
+    registered: boolean;
+    name: string | null;
+    listeningSince: string | null;
+    lastSeen: string | null;
+    noDriverListeningWarning: boolean;
+  };
   serverPid: number;
   at: string;
 }

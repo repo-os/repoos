@@ -145,7 +145,8 @@ export function generalSectionForKey(key: string): string {
     key.startsWith("approval.") ||
     key.startsWith("uiVerification.") ||
     key.startsWith("reviewVerification.") ||
-    key.startsWith("review.")
+    key.startsWith("review.") ||
+    key.startsWith("driver.")
   ) {
     return "automation";
   }
