@@ -2,14 +2,14 @@
 id: "1360"
 title: "Driver registration: the board knows who is driving, warns when nobody is listening"
 type: feature
-status: active
+status: review
 priority: p2
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:07:11Z"
+updated_at: "2026-12-12T06:49:03Z"
 ---
 ## Problem
 RepoOS does not know whether a driver (an AI agent or a person) is driving a project. On squire (2026-12-12) three green reviews sat at the sign-off gate with nothing prompting anyone, and nothing on the board said "no driver is listening". Existing drivers also do not learn about new driver features such as `repoos watch --needs-driver`, because nothing in the product tells them.
@@ -38,3 +38,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:07:02Z · created · t@t
 - 2026-12-12T04:07:08Z · status inbox→ready
 - 2026-12-12T04:07:11Z · status ready→active, branch
+- 2026-12-12T06:49:03Z · status active→review
