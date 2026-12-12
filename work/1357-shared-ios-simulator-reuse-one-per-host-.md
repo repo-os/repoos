@@ -2,7 +2,7 @@
 id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — screenshot recipes can capture before the app is ready.
@@ -109,4 +109,3 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T05:41:39Z · message_queued at 2026-12-12T05:41:39.172Z
 - 2026-12-12T05:41:39Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1357.md
 - 2026-12-12T05:41:40Z · message_delivered: 2 message(s)
-- 2026-12-12T05:52:33Z · status active→review
