@@ -193,3 +193,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T23:24:03Z · note: handoff requested (cli)
 - 2026-12-12T23:43:07Z · message_queued at 2026-12-12T23:43:07.879Z
 - 2026-12-12T23:43:08Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0580.md
+- 2026-12-12T23:43:08Z · message_delivered: 2 message(s)
