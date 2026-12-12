@@ -17,10 +17,10 @@ depends_on: ["0660", "0661"]
 assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
-cli_override: codex
-model_override: gpt-6.1-terra
+cli_override: github copilot
+model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T20:20:00Z"
+updated_at: "2026-12-12T20:20:14Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 review_rounds: 2
@@ -134,3 +134,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T20:06:23Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The recorded failure is a **10-minute finalization deadline**, but the timeout message does not identify which step caused it. The current branch tip is unchanged, and the newest review’s cloud isolation, privacy, and expiry findings remai… · stderr: (empty)
 - 2026-12-12T20:16:18Z · CTO action: restart-stalled-agent (resume) · agent crashed or was interrupted mid-turn — ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-12T20:20:00Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
+- 2026-12-12T20:20:14Z · cli_override, model_override
