@@ -532,9 +532,11 @@ malformed request cutting the wrong tag.
 ## Release emails (#1071)
 
 After a stable cut pushes its tag, `[release.email]` can email the team the
-version, notes, known issues and links. The code is `src/server/release-email.ts`
-(render, publish detection, record) and `src/server/email.ts` (the one sender,
-shared with login codes and invites).
+version, up to five Highlights, any count of additional changes, known issues
+and links to the release page and changelog. The email does not repeat the full
+release notes; they remain on the release page and in the changelog. The code is
+`src/server/release-email.ts` (render, publish detection, record) and
+`src/server/email.ts` (the one sender, shared with login codes and invites).
 
 - **Published, not tagged, by default.** With `[release].repository` set, RepoOS
   polls the public `GET https://api.github.com/repos/<owner>/<repo>/releases/tags/<tag>`

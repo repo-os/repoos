@@ -265,37 +265,24 @@ function noteItems(markdown: string): { name: string; detail: string }[] {
   flush();
   return items
     .sort((a, b) => Number(RANKED_COMMIT.test(b.detail)) - Number(RANKED_COMMIT.test(a.detail)))
-    .slice(0, 5);
 }
 
 /** Summary copy is derived only from stored notes; no model call or invented claims. */
 export function summarizeReleaseNotes(markdown: string): ReleaseEmailSummary {
   const items = noteItems(markdown);
   const headline = items[0]?.name.replace(/[.!?]+$/, "").trim();
-  const highlights = items.map(({ name, detail }) => ({
+  const highlights = items.slice(0, 5).map(({ name, detail }) => ({
     name,
     detail: detail.replace(/[.!?]+$/, "."),
   }));
-  const summarySentences = highlights.map(({ name, detail }) => {
-    const firstSentence = detail.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? detail;
-    return firstSentence.toLowerCase().startsWith(name.replace(/…$/, "").toLowerCase())
-      ? firstSentence
-      : name + ": " + firstSentence;
-  });
-  const tldrParts: string[] = [];
-  for (const sentence of summarySentences) {
-    const currentWordCount = tldrParts.join(" ").split(/\s+/).filter(Boolean).length;
-    if (currentWordCount + sentence.split(/\s+/).length > 50) break;
-    tldrParts.push(sentence);
-    if (tldrParts.length === 2) break;
-  }
-  const tldr = tldrParts.length ? tldrParts.join(" ") : undefined;
   return {
-    version: 2,
+    version: 3,
     ...(headline ? { headline } : {}),
-    tldr:
-      tldr ??
-      (markdown.trim() && !items.length ? "No user-facing changes in this release." : undefined),
+    tldr: items.length
+      ? `This release includes ${items.length} user-facing change${items.length === 1 ? "" : "s"}.`
+      : markdown.trim()
+        ? "No user-facing changes in this release."
+        : undefined,
     highlights,
   };
 }
@@ -304,7 +291,7 @@ function currentSummary(
   summary: ReleaseEmailSummary | undefined,
   notes: string,
 ): ReleaseEmailSummary {
-  return summary?.version === 2 ? summary : summarizeReleaseNotes(notes);
+  return summary?.version === 3 ? summary : summarizeReleaseNotes(notes);
 }
 
 /** If the detail already states the headline, render the complete sentence only once. */
@@ -318,27 +305,6 @@ function highlightRepeatsName(name: string, detail: string): boolean {
   if (!prefix || !normalizedDetail.startsWith(prefix)) return false;
   const next = normalizedDetail.slice(prefix.length, prefix.length + 1);
   return !next || /[\s.,:;!?]/.test(next);
-}
-
-function noteSections(markdown: string): { title: string; body: string }[] {
-  const sections: { title: string; lines: string[] }[] = [];
-  let current = { title: "", lines: [] as string[] };
-  const flush = (): void => {
-    if (!current.lines.some((part) => part.trim())) return;
-    const existing = sections.find((section) => section.title === current.title);
-    if (existing && current.title) existing.lines.push("", ...current.lines);
-    else sections.push(current);
-  };
-  for (const line of markdown.replace(/\r\n/g, "\n").split("\n")) {
-    const heading = line.match(/^#{1,6}\s+(.+)$/);
-    if (heading) {
-      flush();
-      current = { title: heading[1]!.trim(), lines: [] };
-    } else current.lines.push(line);
-  }
-  flush();
-  if (sections.length === 1 && /^other$/i.test(sections[0]!.title)) sections[0]!.title = "";
-  return sections.map(({ title, lines }) => ({ title, body: lines.join("\n").trim() }));
 }
 
 function releaseName(config: RepoOSConfig): string {
@@ -456,7 +422,13 @@ export function renderReleaseEmail(
   const notes = deduplicateNoteLines(entry.notes.trim());
   const knownIssues = entry.knownIssues?.trim() ?? "";
   const links = repositoryLinks(config, entry.tag);
-  const sections = noteSections(notes);
+  const additionalHighlightCount = Math.max(
+    0,
+    noteItems(notes).length - summary.highlights.length,
+  );
+  const releaseLink = links.find(
+    (link) => link.label === "Release on GitHub" || link.label === "Release page",
+  );
   const prerelease = isPrereleaseVersion(entry.version);
 
   const linkHtml = links
@@ -480,11 +452,9 @@ export function renderReleaseEmail(
     summary.highlights.length
       ? `<h2 style="margin:24px 0 8px;font-size:18px">Highlights</h2><ul>${summary.highlights.map(({ name, detail }) => `<li style="margin:8px 0">${highlightRepeatsName(name, detail) ? escapeHtml(detail) : `<strong>${escapeHtml(name)}</strong> — ${escapeHtml(detail)}`}</li>`).join("")}</ul>`
       : "",
-    `<h2 style="margin:24px 0 8px;font-size:18px">Full release notes</h2>`,
-    ...sections.map(
-      ({ title, body }) =>
-        `${title ? `<h3 style="margin:20px 0 8px;font-size:16px">${escapeHtml(title)}</h3>` : ""}${markdownToHtml(body)}`,
-    ),
+    additionalHighlightCount
+      ? `<p>${additionalHighlightCount} more user-facing change${additionalHighlightCount === 1 ? "" : "s"} in the full release notes${releaseLink ? ` on <a href="${escapeHtml(releaseLink.href)}">${escapeHtml(releaseLink.label)}</a>` : ""}.</p>`
+      : "",
     notes ? "" : `<p>No release notes were written for this release.</p>`,
     `<h2 style="margin: 24px 0 8px; font-size: 18px;">Known issues</h2>`,
     knownIssues ? markdownToHtml(knownIssues) : `<p>None recorded.</p>`,
@@ -513,12 +483,9 @@ export function renderReleaseEmail(
           )
           .join("\n")
       : "",
-    "FULL RELEASE NOTES",
-    ...sections.flatMap(({ title, body }) => [
-      ...(title ? [title.toUpperCase()] : []),
-      markdownToText(body),
-      "",
-    ]),
+    additionalHighlightCount
+      ? `${additionalHighlightCount} more user-facing change${additionalHighlightCount === 1 ? "" : "s"} in the full release notes${releaseLink ? ` on ${releaseLink.label}: ${releaseLink.href}` : ""}.`
+      : "",
     notes ? "" : "No release notes were written for this release.",
     "",
     "KNOWN ISSUES",

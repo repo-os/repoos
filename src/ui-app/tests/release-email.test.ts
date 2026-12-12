@@ -212,7 +212,8 @@ describe("renderReleaseEmail", () => {
     expect(out.subject).toBe("RepoOS v0.6.0 released — Faster boot");
     expect(out.html).toContain("RepoOS v0.6.0 is here");
     expect(out.html.indexOf("TL;DR")).toBeLessThan(out.html.indexOf("Highlights"));
-    expect(out.text).toContain("FULL RELEASE NOTES");
+    expect(out.text).not.toContain("FULL RELEASE NOTES");
+    expect(out.html).not.toContain("Full release notes</h2>");
   });
 
   it("uses headings and actual notes to make a short release summary", () => {
@@ -246,15 +247,15 @@ describe("renderReleaseEmail", () => {
         highlights: [{ name, detail }],
       });
     }
-    expect(out.html).toContain('<h3 style="margin:20px 0 8px;font-size:16px">Other</h3>');
+    expect(out.html).not.toContain("<h3");
     const loneOther = renderReleaseEmail(
       makeConfig(),
       entry({ notes: "### Other\n\n- Updated small labels." }),
     );
-    expect(loneOther.html).not.toContain(">Other</h3>");
+    expect(loneOther.html).not.toContain("Other</h3>");
   });
 
-  it.each(["101", "102"])(
+  it.each(["101", "102", "103"])(
     "summarizes the actual 0.5.%s notes without commit noise or cut words",
     (suffix) => {
       const version = `0.5.${suffix}`;
@@ -266,7 +267,7 @@ describe("renderReleaseEmail", () => {
       const out = renderReleaseEmail(makeConfig(), entry({ version, notes }));
       expect(summary.highlights.length).toBeGreaterThan(0);
       const htmlHighlights = out.html.split(">Highlights</h2><ul>")[1]!.split("</ul>")[0]!;
-      const textHighlights = out.text.split("HIGHLIGHTS\n")[1]!.split("FULL RELEASE NOTES")[0]!;
+      const textHighlights = out.text.split("HIGHLIGHTS\n")[1]!.split("\n\nKNOWN ISSUES")[0]!;
       for (const { name, detail } of summary.highlights) {
         if (detail.toLowerCase().startsWith(name.replace(/…$/, "").toLowerCase())) {
           expect(htmlHighlights).toContain(`<li style="margin:8px 0">${escapeHtml(detail)}</li>`);
@@ -286,11 +287,7 @@ describe("renderReleaseEmail", () => {
         expect(summary.highlights.every(({ detail }) => /^(?:fix|feat)\(/i.test(detail))).toBe(
           true,
         );
-        for (const line of new Set(
-          notes.split("\n").filter((line) => line.includes("checkpoint")),
-        )) {
-          expect(out.text.split(line).length - 1).toBe(1);
-        }
+        expect(out.text).not.toContain("checkpoint");
       }
       expect(summary.tldr).not.toContain("…:");
     },
@@ -305,7 +302,7 @@ describe("renderReleaseEmail", () => {
     const out = renderReleaseEmail(makeConfig(), entry({ notes: `- ${note}` }));
     const detail = summarizeReleaseNotes(`- ${note}`).highlights[0]!.detail;
     const html = out.html.split(">Highlights</h2><ul>")[1]!.split("</ul>")[0]!;
-    const text = out.text.split("HIGHLIGHTS\n")[1]!.split("FULL RELEASE NOTES")[0]!.trim();
+    const text = out.text.split("HIGHLIGHTS\n")[1]!.split("\n\nKNOWN ISSUES")[0]!.trim();
     expect(html).toBe(`<li style="margin:8px 0">${escapeHtml(detail)}</li>`);
     expect(text).toBe(`- ${detail}`);
   });
@@ -370,17 +367,15 @@ describe("renderReleaseEmail", () => {
     expect(out.subject).toBe(`${config.release!.name} v0.6.0 released`);
   });
 
-  it("combines repeated headings without putting their notes under another heading", () => {
+  it("does not repeat full notes after Highlights", () => {
     const notes =
       "## Fixes\n- First fix\n## Features\n- New feature\n## Fixes\n- Second fix\n- First fix";
     const out = renderReleaseEmail(makeConfig(), entry({ notes }));
-    const fullText = out.text.split("FULL RELEASE NOTES")[1]!.split("KNOWN ISSUES")[0]!;
-    expect(fullText.match(/^FIXES$/gm)).toHaveLength(1);
-    expect(fullText.indexOf("Second fix")).toBeLessThan(fullText.indexOf("FEATURES"));
-    expect(fullText.match(/First fix/g)).toHaveLength(1);
-    const fullHtml = out.html.split("Full release notes</h2>")[1]!.split("Known issues</h2>")[0]!;
-    expect(fullHtml.match(/>Fixes<\/h3>/g)).toHaveLength(1);
-    expect(fullHtml.indexOf("Second fix")).toBeLessThan(fullHtml.indexOf(">Features</h3>"));
+    expect(out.text).not.toContain("FULL RELEASE NOTES");
+    expect(out.html).not.toContain("Full release notes</h2>");
+    const textHighlights = out.text.split("HIGHLIGHTS\n")[1]!.split("\n\nKNOWN ISSUES")[0]!;
+    expect(textHighlights.match(/First fix/g)).toHaveLength(1);
+    expect(out.html.match(/First fix/g)).toHaveLength(1);
   });
 
   it("omits the headline when notes cannot produce one", () => {
@@ -398,7 +393,6 @@ describe("renderReleaseEmail", () => {
     );
     expect(out.html).not.toContain("<script>");
     expect(out.html).not.toContain("<img");
-    expect(out.html).toContain("&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;quotes&quot;");
     expect(out.html).toContain("&lt;img src=x onerror=alert(1)&gt;");
   });
 
@@ -429,12 +423,18 @@ describe("renderReleaseEmail", () => {
     expect(out.html).not.toContain("None recorded.");
   });
 
-  it("keeps every line of long notes", () => {
+  it("summarizes additional changes without repeating the full notes", () => {
     const long = Array.from({ length: 400 }, (_, i) => `- change ${i}`).join("\n");
-    const out = renderReleaseEmail(makeConfig(), entry({ notes: long }));
-    expect(out.html).toContain("change 0</li>");
-    expect(out.html).toContain("change 399</li>");
-    expect(out.text).toContain("- change 399");
+    const out = renderReleaseEmail(
+      makeConfig({}, { repository: "repo-os/repoos" }),
+      entry({ notes: long }),
+    );
+    expect(out.html).toContain("395 more user-facing changes");
+    expect(out.html).toContain("on <a href=\"https://github.com/repo-os/repoos/releases/tag/v0.6.0\">Release on GitHub</a>");
+    expect(out.text).toContain("395 more user-facing changes in the full release notes");
+    expect(out.text).toContain("This release includes 400 user-facing changes.");
+    expect(out.html).not.toContain("change 399");
+    expect(out.text).not.toContain("- change 399");
   });
 
   it("adds GitHub and changelog links only when a repository is configured", () => {
@@ -446,20 +446,20 @@ describe("renderReleaseEmail", () => {
     expect(withRepo.text).toContain("Release on GitHub: https://github.com/repo-os/repoos");
   });
 
-  it("groups release notes into features, fixes, and other sections", () => {
+  it("does not render full note sections in the email", () => {
     const out = renderReleaseEmail(
-      makeConfig(),
+      makeConfig({}, { repository: "repo-os/repoos" }),
       entry({
         notes:
-          "## Features\n- New dashboard\n## Fixes\n- Corrected export\n## Other\n- Updated docs",
+          "## Features\n- New dashboard\n## Fixes\n- Corrected export\n## Other\n- Updated docs\n- Faster boot\n- Better recovery\n- Improved reports",
       }),
     );
-    expect(out.html).toContain("<h3");
-    expect(out.html.indexOf("Features")).toBeLessThan(out.html.indexOf("Fixes"));
-    expect(out.html.indexOf("Fixes")).toBeLessThan(out.html.indexOf("Other"));
+    expect(out.html).not.toContain("<h3");
     expect(out.html).toContain("New dashboard");
-    expect(out.html).toContain("Corrected export");
-    expect(out.html).toContain("Updated docs");
+    expect(out.html).not.toContain("Improved reports");
+    expect(out.html).toContain("1 more user-facing change");
+    expect(out.html).toContain("https://github.com/repo-os/repoos/releases/tag/v0.6.0");
+    expect(out.text).toContain("1 more user-facing change in the full release notes");
   });
 
   it("builds release and changelog links for a non-GitHub repository URL", () => {
@@ -1451,7 +1451,12 @@ describe("repoos release email --preview (#1092)", () => {
       JSON.stringify({
         "0.6.0": {
           version: "0.6.0",
-          summary: { headline: "Merge branch old", tldr: "WIP", highlights: [] },
+          summary: {
+            version: 2,
+            headline: "Merge branch old",
+            tldr: "WIP",
+            highlights: [],
+          },
         },
       }),
     );
