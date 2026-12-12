@@ -3,6 +3,9 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-failed
+needs_input_detail: "the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM."
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -102,3 +105,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:05:33Z · message_delivered: 1 message(s)
 - 2026-12-12T18:05:40Z · note: review pass 3: failed — no usable report
 - 2026-12-12T18:05:50Z · note: review pass 4: failed — no usable report
+- 2026-12-12T18:05:50Z · needs_input
