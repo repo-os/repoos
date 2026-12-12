@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, rmdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Readable } from "node:stream";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -253,11 +254,12 @@ describe("renderReleaseEmail", () => {
     expect(loneOther.html).not.toContain(">Other</h3>");
   });
 
-  it.each(["0.5.101", "0.5.102"])(
-    "summarizes the actual %s notes without commit noise or cut words",
-    (version) => {
+  it.each(["101", "102"])(
+    "summarizes the actual 0.5.%s notes without commit noise or cut words",
+    (suffix) => {
+      const version = `0.5.${suffix}`;
       const notes = readFileSync(
-        new URL(`./fixtures/release-email/${version}.md`, import.meta.url),
+        join(dirname(fileURLToPath(import.meta.url)), "fixtures", "release-email", `${version}.md`),
         "utf8",
       );
       const summary = summarizeReleaseNotes(notes);
@@ -272,7 +274,7 @@ describe("renderReleaseEmail", () => {
       }
       expect(out.subject).not.toMatch(/(?:merge branch|WIP:)/i);
       expect(summary.tldr).not.toMatch(/(?:merge branch|WIP:)/i);
-      if (version === "0.5.102") {
+      if (suffix === "102") {
         expect(summary.highlights.every(({ detail }) => /^(?:fix|feat)\(/i.test(detail))).toBe(
           true,
         );
