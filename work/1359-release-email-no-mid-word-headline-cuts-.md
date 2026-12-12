@@ -2,14 +2,24 @@
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: review
+status: active
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — An overlong single-token title can be lost and reported as no user-facing changes.
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T03:30:46Z"
+updated_at: "2026-12-12T09:23:33Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded."
+last_handoff_failure_sha: 667e8cf17d95b86d453dd3139e3b0a52d1dbd887
+review_passes: 7
+review_rounds: 2
+routing_switches: 1
+routing_escalations: 1
+dev_error_count: 1
 ---
 ## Problem
 The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
@@ -38,3 +48,67 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:09:36Z · status inbox→ready
 - 2026-12-12T03:09:37Z · status ready→active, branch
 - 2026-12-12T03:30:46Z · status active→review
+- 2026-12-12T03:30:46Z · message_queued at 2026-12-12T03:30:46.721Z
+- 2026-12-12T03:30:46Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-12T03:32:06Z · note: review pass 1: needs some work
+- 2026-12-12T03:32:06Z · status review→active
+- 2026-12-12T03:32:08Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T03:32:36Z · message_delivered: 1 message(s)
+- 2026-12-12T03:40:43Z · body
+- 2026-12-12T03:42:17Z · status active→review
+- 2026-12-12T03:42:17Z · message_queued at 2026-12-12T03:42:17.529Z
+- 2026-12-12T03:42:17Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-12T03:43:56Z · note: review pass 2: needs some work
+- 2026-12-12T03:43:56Z · message_delivered: 1 message(s)
+- 2026-12-12T03:43:56Z · status review→active
+- 2026-12-12T03:55:14Z · body
+- 2026-12-12T03:56:51Z · status active→review
+- 2026-12-12T03:56:51Z · message_queued at 2026-12-12T03:56:51.840Z
+- 2026-12-12T03:56:51Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-12T03:58:03Z · note: review pass 3: needs some work
+- 2026-12-12T03:58:03Z · needs_input
+- 2026-12-12T03:58:32Z · status review→active
+- 2026-12-12T03:58:45Z · note: handoff requested (ui-review)
+- 2026-12-12T04:16:36Z · message_queued at 2026-12-12T04:16:36.721Z
+- 2026-12-12T04:16:36Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1359.md
+- 2026-12-12T04:16:36Z · message_delivered: 2 message(s)
+- 2026-12-12T04:26:55Z · body
+- 2026-12-12T04:28:27Z · status active→review
+- 2026-12-12T04:28:30Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-12T04:30:46Z · message_queued at 2026-12-12T04:30:46.118Z
+- 2026-12-12T04:30:54Z · note: review pass 4: needs some work
+- 2026-12-12T04:30:55Z · needs_input
+- 2026-12-12T04:30:55Z · needs_input
+- 2026-12-12T04:38:00Z · status review→active
+- 2026-12-12T04:38:33Z · note: handoff requested (ui-review)
+- 2026-12-12T04:50:35Z · orphaned run process stopped · pid 24586 · /opt/homebrew/bin/copilot --version · cpu 1s · age 7s
+- 2026-12-12T04:50:36Z · orphaned run process stopped · pid 24589 · /Users/nick/.local/bin/cursor-agent --disable-sigusr1 --use-system-ca /Users/nick/.local/share/curso · cpu 1s · age 7s
+- 2026-12-12T05:01:05Z · message_queued at 2026-12-12T05:01:05.436Z
+- 2026-12-12T05:01:05Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests — tests/handoff.test.ts > trusted server-side handoff > auto-formats the worktree before the commit gate, so the fix is committed (#0651) — at <anonymous> tests/handoff.test.ts:281:30 — Error: Test timed out in 15000ms.
+- 2026-12-12T05:01:07Z · message_delivered: 2 message(s)
+- 2026-12-12T05:24:15Z · note: handoff requested (cli)
+- 2026-12-12T05:27:22Z · body
+- 2026-12-12T05:30:01Z · status active→review
+- 2026-12-12T05:30:14Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-12T05:30:52Z · message_queued at 2026-12-12T05:30:52.939Z
+- 2026-12-12T05:38:30Z · handoff failed · task-file handoff failed at check · reused check inputs changed during handoff — run the check again
+- 2026-12-12T05:38:32Z · note: review pass 5: needs some work
+- 2026-12-12T05:38:32Z · needs_input
+- 2026-12-12T05:38:33Z · needs_input
+- 2026-12-12T06:24:27Z · needs_input (review-rounds-exhausted) cleared for review again by human
+- 2026-12-12T06:25:47Z · note: review pass 6: needs some work
+- 2026-12-12T06:25:48Z · needs_input
+- 2026-12-12T06:26:24Z · status review→active
+- 2026-12-12T06:27:02Z · note: handoff requested (ui-review)
+- 2026-12-12T06:46:40Z · status active→review
+- 2026-12-12T06:46:41Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-12T06:46:41Z · message_queued at 2026-12-12T06:46:41.276Z
+- 2026-12-12T06:46:41Z · note: shots: skipped — visible change, no screenshots — the diff (16 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-12T06:48:06Z · note: review pass 7: needs some work
+- 2026-12-12T06:48:07Z · needs_input
+- 2026-12-12T06:48:07Z · needs_input
+- 2026-12-12T07:38:34Z · status review→active
+- 2026-12-12T07:39:46Z · note: handoff requested (ui-review)
+- 2026-12-12T07:57:25Z · message_queued at 2026-12-12T07:57:25.453Z
+- 2026-12-12T07:57:25Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded.
+- 2026-12-12T07:57:27Z · message_delivered: 3 message(s)

@@ -73,6 +73,10 @@ const CONTROL_API_MATCHERS: Matcher[] = [
   exact("GET", "/api/agents/running"),
   exact("GET", "/api/stats/board"),
   exact("GET", "/api/driver/brief"),
+  exact("POST", "/api/driver/register"),
+  // Watch maintains its lease internally; there is no useful standalone heartbeat command.
+  exact("POST", "/api/driver/heartbeat"),
+  exact("POST", "/api/driver/unregister"),
   exact("GET", "/api/events"),
   exact("GET", "/api/integration-jobs"),
   exact("GET", "/api/integration/pipeline"),

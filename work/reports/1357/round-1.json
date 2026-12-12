@@ -1,0 +1,12 @@
+{
+  "taskId": "1357",
+  "round": 1,
+  "at": "2026-12-12T02:32:11.798Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/shared-ios-simulator-reuse-one-per-host-",
+  "baseSha": "ba11a965769da6b34da30b98b41301f22b11d7c3",
+  "sourceSha": "60a8a9bf529146fd22dfb34c718b4b83beeacdc9",
+  "wordCount": 246,
+  "markdown": "## TL;DR\n\nAdded guidance for sharing a persistent iOS simulator on a Mac, and linked it from newly scaffolded agent instructions. The guide explains the current gap in heavy-job accounting.\n\n## Work and rationale\n\nThe guide sets ownership and exclusive-use rules, distinguishes resetting app state from erasing an entire device, and describes the exceptional full erase needed for some UI tests. Its reference wrapper targets one explicit UDID and uses a kernel advisory lock across a complete test command. The lock survives exec and is released when its holders exit. The documentation navigation exposes the guide, and a scaffold test checks that generated agent instructions link to it.\n\n## Approaches tried\n\nI inspected the existing Android wrapper and heavy-job accounting. Android has an explicit check marker that lets a device-backed check share its accounted slot. The iOS guide documents the absence of equivalent accounting rather than introducing a probe without the accompanying admission protocol.\n\n## Challenges and blockers\n\nThe reference wrapper relies on every participant using the same lock and explicit UDID. It cannot coordinate unrelated tools that ignore the lock. No live simulator session was performed in this run; the example is described as a reference rather than verified host evidence.\n\n## Key learnings\n\nCounting a booted device without identifying the check that uses it can prevent that check from starting at a heavy-job limit of one. Simulator state is shared mutable data, so even an erase must be scoped to the owned UDID and coordinated with its users.\n\n## Generated change summary\n\nBase tree: `ba11a965769da6b34da30b98b41301f22b11d7c3`\nSource tree: `0db2d0016b37612876f064e3f78523fa43465946`\n\n- M src/commands/init.ts: +2 / −0\n- M src/ui-app/tests/init-scaffold.test.ts: +8 / −0\n- M user-docs/.vitepress/config.mts: +1 / −0\n- A user-docs/shared-ios-host.md: +93 / −0"
+}

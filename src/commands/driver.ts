@@ -63,6 +63,7 @@ interface BriefTaskEntry {
 
 interface BriefView {
   generatedAt: string;
+  driver?: { name: string | null; lastSeen: string } | null;
   sinceTag: string | null;
   automationPaused: boolean;
   approvalEnabled: boolean;
@@ -140,6 +141,14 @@ function renderBrief(brief: BriefView): void {
     .filter(Boolean)
     .join("  ·  ");
   line(c.dim(`  ${flags}`));
+  line(
+    `  Driver: ${brief.driver ? `${brief.driver.name || "unnamed"} · last seen ${brief.driver.lastSeen}` : "no driver"}`,
+  );
+  line(
+    c.dim(
+      "  Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.",
+    ),
+  );
   line();
 
   line(
@@ -308,8 +317,41 @@ function renderBrief(brief: BriefView): void {
 
 export async function cmdDriver(args: string[]): Promise<number> {
   const sub = args[0];
+  if (sub === "register" || sub === "unregister") {
+    let name: string | undefined;
+    let port: number | undefined;
+    for (let i = 1; i < args.length; i++) {
+      if (args[i] === "--as" && sub === "register") name = args[++i]?.trim();
+      else if (args[i] === "--port") port = Number(args[++i]);
+      else {
+        printErr(`Unknown argument: ${args[i]}`);
+        return 1;
+      }
+      if (
+        (args[i - 1] === "--as" && (!name || name.startsWith("--"))) ||
+        (args[i - 1] === "--port" && (!Number.isInteger(port) || port! <= 0))
+      ) {
+        printErr("Invalid option value");
+        return 1;
+      }
+    }
+    const api = new RepoOsApi({ port });
+    try {
+      await ensureServer(api);
+      await api.requestOk("POST", `/api/driver/${sub}`, name ? { name } : {});
+      console.log(
+        sub === "register" ? `Driver registered${name ? `: ${name}` : ""}` : "Driver unregistered",
+      );
+      return 0;
+    } catch (e) {
+      printErr((e as RepoOsApiError).message);
+      return 1;
+    }
+  }
   if (sub !== "brief") {
-    printErr("Usage: repoos driver brief [--json] [--port N]");
+    printErr(
+      "Usage: repoos driver brief [--json] [--port N] | register [--as <name>] [--port N] | unregister [--port N]",
+    );
     return 1;
   }
   const { opts, error } = parseFlags(args.slice(1));

@@ -1,0 +1,86 @@
+---
+id: "1361"
+title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
+type: feature
+status: active
+priority: p2
+area: [core, server, web]
+depends_on: ["1360"]
+assigned_to: ai
+created_by: t@t
+branch: feat/driver-registration-warn-when-no-driver-
+cli_override: cursor
+model_override: composer-2.5
+created_at: "2026-12-12T04:53:11Z"
+updated_at: "2026-12-12T09:01:18Z"
+---
+## Problem
+Follow-up to #1360 (driver registration, leases and the brief tip). The remaining part of the original plan: warn when a driver is expected but nobody is listening, and show the registered driver in the UI.
+
+## Desired UX
+- `driver.expected` (default false) and a threshold in minutes (default 30) in `repoos.toml`, with a Settings control for each.
+- With `driver.expected = true`, driver-needed work (green review, needs-input task, failed close-out) that waits longer than the threshold with no live driver raises one "no driver is listening" attention item and one notification; it clears when a driver registers.
+- `repoos status` and the dashboard show the registered driver and last seen, or "no driver" with no warning when `driver.expected` is false.
+
+## Acceptance criteria
+- [ ] `driver.expected` and the threshold exist in `repoos.toml` and in Settings, with a test.
+- [ ] The warning raises once, notifies once and clears on registration; nothing is raised when `driver.expected` is false.
+- [ ] `repoos status` and the dashboard show the driver and last seen.
+- [ ] Docs and tests cover the above.
+
+## Notes for AI
+Builds on the lease store and routes from #1360. Keep the warning advisory; it never blocks a command.
+
+## Shots
+```json
+[
+{
+"label": "Driver expected board settings",
+"target": "default",
+"route": "/settings?tab=general&section=automation",
+"highlight": "#setting-driver.expected"
+},
+{
+"label": "Dashboard driver row with no-driver warning",
+"target": "default",
+"route": "/",
+"highlight": ".driver-status",
+"state": "system:driverNoListener"
+}
+]
+```
+
+## Activity
+
+- 2026-12-12T04:53:11Z · created · t@t
+- 2026-12-12T07:50:58Z · status inbox→ready
+- 2026-12-12T07:51:07Z · status ready→active, branch
+- 2026-12-12T07:51:24Z · cli_override, model_override
+- 2026-12-12T07:59:29Z · body
+- 2026-12-12T08:04:42Z · message_queued at 2026-12-12T08:04:42.562Z
+- 2026-12-12T08:04:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:07:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:07:55Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Implementing config, attention logic, server reconciliation, and UI display. · stderr: (empty)
+- 2026-12-12T08:07:55Z · message_delivered: 1 message(s)
+- 2026-12-12T08:09:42Z · message_queued at 2026-12-12T08:09:42.627Z
+- 2026-12-12T08:09:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:12:54Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:12:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and handoff: checking worktree state and running the scoped check. · stderr: (empty)
+- 2026-12-12T08:12:57Z · message_delivered: 1 message(s)
+- 2026-12-12T08:14:43Z · message_queued at 2026-12-12T08:14:43.461Z
+- 2026-12-12T08:14:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:17:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:17:44Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and handoff: checking worktree state and running the scoped check. · stderr: (empty)
+- 2026-12-12T08:17:44Z · message_delivered: 1 message(s)
+- 2026-12-12T08:19:42Z · message_queued at 2026-12-12T08:19:42.572Z
+- 2026-12-12T08:19:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:22:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:22:44Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and handoff: checking worktree state and running the scoped check. · stderr: (empty)
+- 2026-12-12T08:22:45Z · message_delivered: 1 message(s)
+- 2026-12-12T08:24:42Z · message_queued at 2026-12-12T08:24:42.587Z
+- 2026-12-12T08:24:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T08:27:51Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T08:27:52Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Remote validation for this task is still running on the runner; waiting for it to finish, then verifying the result. · stderr: (empty)
+- 2026-12-12T08:27:53Z · message_delivered: 1 message(s)
+- 2026-12-12T08:29:42Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T09:01:18Z · body

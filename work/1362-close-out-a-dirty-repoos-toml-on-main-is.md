@@ -1,0 +1,44 @@
+---
+id: "1362"
+title: "Close-out: a dirty repoos.toml on main is a warning at enqueue, not a refusal"
+type: bug
+status: active
+priority: p2
+area: [core, server]
+assigned_to: ai
+created_by: t@t
+branch: feat/close-out-a-dirty-repoos-toml-on-main-is
+cli_override: cursor
+model_override: composer-2.5
+created_at: "2026-12-12T09:00:36Z"
+updated_at: "2026-12-12T09:22:09Z"
+---
+## Problem
+`repoos done <id>` and `repoos landable` refuse with "Main clean: main has 1 uncommitted file: repoos.toml. Commit or stash them on main, then retry". Squire was blocked for an hour on this (2026-12-12). But the close-out publish step already checkpoint-commits a dirty `repoos.toml` as routine churn (`docs/close-out-pipeline.md`, the dirty-main guard near line 950; same mechanism as live task files, #1020). The enqueue guard (`POST /api/tasks/:id/done`, `repoos done`, the approval policy) and the `main-clean` landing check in `src/core/landable.ts` fail it earlier, so publish never gets the chance.
+
+## Desired UX
+A dirty `repoos.toml` on main no longer blocks Move to done. `repoos landable` shows a warning ("repoos.toml has uncommitted changes; close-out will checkpoint-commit it") and the close-out proceeds; the publish step commits it as it already does.
+
+## Acceptance criteria
+- [ ] `main-clean` in `src/core/landable.ts` and the enqueue guard treat a dirty `repoos.toml` as a warning, matching what publish checkpoints. No new commit mechanism: reuse the existing publish checkpoint.
+- [ ] Still blocks when: the branch diff itself touches `repoos.toml`; any other path (source file, report, reminder/schedule/input, a task file the branch changes) is dirty; there is a merge conflict; or `repoos.toml` fails to parse.
+- [ ] The task activity log records that `repoos.toml` was checkpoint-committed during close-out.
+- [ ] The checkpoint commit is attributed to RepoOS; hooks run, no `--no-verify`.
+- [ ] The existing quota-pause-only exemption and the docs table (`docs/close-out-pipeline.md` `main-clean` row, `user-docs/review-and-close-out.md` if it mentions it) are updated; `AGENTS.md` rule about the driver committing `repoos.toml` is reworded to say RepoOS does it.
+- [ ] Tests cover each block and allow case above, including the `repoos landable` warning.
+
+## Notes for AI
+No Settings toggle: publish already does this, so this only removes the early refusal. Keep the change small. Do not touch `repoos.toml` itself. The AGENTS.md edit is a one-line wording change inside the existing exception bullet.
+
+## Activity
+
+- 2026-12-12T09:00:36Z · created · t@t
+- 2026-12-12T09:00:45Z · status inbox→ready
+- 2026-12-12T09:00:49Z · status ready→active, branch
+- 2026-12-12T09:00:57Z · cli_override, model_override
+- 2026-12-12T09:14:42Z · message_queued at 2026-12-12T09:14:42.502Z
+- 2026-12-12T09:14:42Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-12T09:19:42Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T09:22:09Z · queued message undelivered for 7m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T09:22:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Implementing core logic: updating `blockingMainDirtyPaths`, `evaluateMainCleanCheck`, preflight gathering, and publish-path handling. · stderr: (empty)
+- 2026-12-12T09:22:09Z · message_delivered: 1 message(s)
