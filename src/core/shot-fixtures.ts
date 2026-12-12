@@ -18,6 +18,8 @@ export const SHOT_PREVIEW_FIXTURE_IDS = [
   "system:pressureNormal",
   "system:pressureWarning",
   "system:pressureCritical",
+  // #1361 — dashboard driver row with the no-listener advisory.
+  "system:driverNoListener",
   "closeOut:active",
   "closeOut:checkProgress",
   "closeOut:checkProgressUnknown",

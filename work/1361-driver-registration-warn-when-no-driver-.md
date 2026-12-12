@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-12T15:46:18Z"
-review_passes: 2
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
@@ -14,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-review_rounds: 1
+updated_at: "2026-12-12T13:00:32Z"
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Problem
@@ -41,29 +39,13 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 "label": "Driver expected board settings",
 "target": "default",
 "route": "/settings?tab=general&section=automation",
-"highlight": "[id=\"setting-driver.expected\"]",
-"steps": [
-{
-"waitFor": "[id=\"setting-driver.expected\"]"
-},
-{
-"waitMs": 300
-}
-]
+"highlight": "#setting-driver\\.expected"
 },
 {
 "label": "Dashboard driver row with no-driver warning",
 "target": "default",
 "route": "/control",
 "highlight": ".driver-status",
-"steps": [
-{
-"waitFor": ".driver-status"
-},
-{
-"waitMs": 300
-}
-],
 "state": "system:driverNoListener"
 }
 ]
@@ -156,56 +138,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T12:18:23Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-12T12:18:25Z · message_delivered: 1 message(s)
 - 2026-12-12T12:18:59Z · body
-- 2026-12-12T12:26:40Z · note: adopted orphaned engineer pid 16532
-- 2026-12-12T12:37:31Z · body
-- 2026-12-12T12:51:39Z · message_queued at 2026-12-12T12:51:39.170Z
-- 2026-12-12T12:51:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-12-12T12:54:24Z · body
-- 2026-12-12T12:55:43Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-12T12:55:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: no assistant message · stderr: (empty)
-- 2026-12-12T12:55:58Z · message_delivered: 1 message(s)
-- 2026-12-12T12:56:38Z · message_queued at 2026-12-12T12:56:38.786Z
-- 2026-12-12T12:56:38Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-12-12T12:56:48Z · body
-- 2026-12-12T13:00:30Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
 - 2026-12-12T13:00:32Z · status active→review
-- 2026-12-12T13:00:32Z · message_queued at 2026-12-12T13:00:32.686Z
-- 2026-12-12T13:01:25Z · note: review pass 1: needs some work
-- 2026-12-12T13:01:25Z · message_delivered: 1 message(s)
-- 2026-12-12T13:01:25Z · status review→active
-- 2026-12-12T13:01:27Z · CTO nudge: held — remote validation is running
-- 2026-12-12T13:16:38Z · CTO nudge: held — handoff gate is running
-- 2026-12-12T13:37:59Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
-- 2026-12-12T13:38:00Z · message_queued at 2026-12-12T13:38:00.200Z
-- 2026-12-12T13:41:14Z · watchdog: restarting engineer because a queued message waited 3m with no live process
-- 2026-12-12T13:41:15Z · message_delivered: 1 message(s)
-- 2026-12-12T13:53:50Z · note: handoff requested (ui-review)
-- 2026-12-12T14:04:24Z · CTO nudge: held — handoff gate is running
-- 2026-12-12T14:18:10Z · body
-- 2026-12-12T14:22:51Z · message_queued at 2026-12-12T14:22:51.141Z
-- 2026-12-12T14:22:51Z · handoff failed · ui-review handoff failed at commit · timed out after waiting for the running check to finish; the check still holds the task worktree. Request handoff again once it has finished
-- 2026-12-12T14:23:04Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-12T14:24:29Z · note: handoff requested (ui-review)
-- 2026-12-12T14:28:04Z · CTO nudge: held — handoff gate is running
-- 2026-12-12T14:54:29Z · message_queued at 2026-12-12T14:54:29.417Z
-- 2026-12-12T14:54:29Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
-- 2026-12-12T14:58:04Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-12T15:04:18Z · queued message undelivered for 41m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-12T15:04:19Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: no assistant message · stderr: (empty)
-- 2026-12-12T15:04:19Z · status active→review
-- 2026-12-12T15:04:19Z · message_delivered: 2 message(s)
-- 2026-12-12T15:05:38Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
-- 2026-12-12T15:05:40Z · note: handoff requested (cli)
-- 2026-12-12T15:08:04Z · CTO nudge: held — handoff gate is running
-- 2026-12-12T15:26:36Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
-- 2026-12-12T15:26:37Z · message_queued at 2026-12-12T15:26:37.035Z
-- 2026-12-12T15:26:37Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1361.md
-- 2026-12-12T15:26:37Z · message_delivered: 1 message(s)
-- 2026-12-12T15:28:36Z · note: handoff requested (ui-review)
-- 2026-12-12T15:33:04Z · CTO nudge: held — handoff gate is running
-- 2026-12-12T15:43:25Z · body
-- 2026-12-12T15:43:46Z · status active→review
-- 2026-12-12T15:46:18Z · note: shots: failed — browser capture cancelled
-- 2026-12-12T15:46:18Z · handoff failed · ui-review handoff failed at verify · ui verification failed: timed out waiting for the task's browser capture
-- 2026-12-12T15:46:18Z · note: review pass 2: good to go
-

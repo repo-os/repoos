@@ -500,6 +500,18 @@ Appearance is **not** a `repoos.toml` setting. The dark/light/system theme and
 the UI design language are per-browser preferences stored in the browser, so
 they never travel with the repo.
 
+## Board driver
+
+```toml
+driver.expected = false
+driver.noListenerThresholdMinutes = 30
+```
+
+| Field | Type | Default | Committed | Effect |
+| --- | --- | --- | --- | --- |
+| `driver.expected` | boolean | `false` | yes | When on, RepoOS warns if driver-needed work (a landable review, needs-input task, or failed close-out) waits longer than the threshold with nobody registered via `repoos watch --needs-driver` or `repoos driver register`. Off by default. Edit in **Settings → General → Automation & approval**. |
+| `driver.noListenerThresholdMinutes` | number | `30` | yes | Minutes without a registered listener before the advisory **No driver is listening** notice appears. Only applies when `driver.expected` is on. |
+
 ## Attention (notification bell)
 
 ```toml

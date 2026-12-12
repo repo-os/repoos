@@ -343,6 +343,7 @@ import {
 } from "./notifications/index.js";
 import { AgentSupervisor } from "./supervisor.js";
 import { TaskWatchdog } from "./task-watchdog.js";
+import { reconcileNoDriverListening } from "./driver-no-listener.js";
 import { startTailnetDiscoveryListener } from "./tailnet-discovery-listener.js";
 import { startProviderUsageLimitProbes } from "./provider-usage-limit-probe.js";
 import {
@@ -3333,6 +3334,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   };
 
   let reminderTimer: ReturnType<typeof setInterval> | undefined;
+  let driverNoListenerTimer: ReturnType<typeof setInterval> | undefined;
   if (shouldRunReminderAutomation(config, process.env, requestedPort)) {
     const tick = (): void => {
       try {
@@ -5065,6 +5067,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         setOrphanedRunProcessProvider(null);
         clearInterval(builtInTimer);
         if (reminderTimer) clearInterval(reminderTimer);
+        if (driverNoListenerTimer) clearInterval(driverNoListenerTimer);
         clearInterval(worktreeSweepTimer);
         clearTimeout(initialWorktreeSweep);
         ctoMonitor.stop();
@@ -5166,6 +5169,10 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           clearTimeout(initialWorktreeSweep);
           clearInterval(builtInTimer);
           if (reminderTimer) clearInterval(reminderTimer);
+          if (driverNoListenerTimer) {
+            clearInterval(driverNoListenerTimer);
+            driverNoListenerTimer = undefined;
+          }
           ctoMonitor.stop();
           runner.dispose();
           // Stop the Telegram polling transport (if armed) with the rest of
@@ -5357,6 +5364,36 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           },
         );
       if (watchdog && watchdogConfig.enabled !== false) watchdog.start();
+
+      const driverNoListenerReconcile = { inFlight: false };
+      const runDriverNoListenerReconcile = () => {
+        if (driverNoListenerReconcile.inFlight || isPreviewChild) return;
+        driverNoListenerReconcile.inFlight = true;
+        void reconcileNoDriverListening({
+          config,
+          index,
+          runner,
+          jobCoordinator,
+          closeOutOutcomes,
+          reviews,
+          attentionEvents,
+          bumpAttention,
+        })
+          .catch((err) => {
+            logger.system(
+              "warn",
+              `driver no-listener reconcile failed: ${err instanceof Error ? err.message : String(err)}`,
+            );
+          })
+          .finally(() => {
+            driverNoListenerReconcile.inFlight = false;
+          });
+      };
+      if (!isPreviewChild) {
+        runDriverNoListenerReconcile();
+        driverNoListenerTimer = setInterval(runDriverNoListenerReconcile, 60_000);
+        driverNoListenerTimer.unref?.();
+      }
 
       // Telegram transport resume (#0531): a stored `transport.mode =
       // "polling"` must survive a restart — re-arm the long-poll loop at
