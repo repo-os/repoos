@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T11:30:24Z"
+updated_at: "2026-12-12T11:50:19Z"
 review_passes: 7
 review_rounds: 2
 routing_switches: 1
@@ -128,3 +128,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:28:00Z · message_delivered: 2 message(s)
 - 2026-12-12T11:30:22Z · status active→review
 - 2026-12-12T11:30:24Z · note: shots: skipped — visible change, no screenshots — the diff (18 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-12T11:50:19Z · message_queued at 2026-12-12T11:50:19.869Z
