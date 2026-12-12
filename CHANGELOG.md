@@ -5,6 +5,19 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.103] - 2026-12-12
+
+Changes in this release:
+
+- Drivers: register with the board using `repoos watch --needs-driver --as <name>` or `repoos driver register`; the board shows who is driving and warns when work needs a driver and nobody is listening.
+- Driver brief: now tells drivers to run `repoos watch --needs-driver` in the background instead of polling.
+- Close-out: a modified repoos.toml on main no longer blocks Move to done; it is checkpoint-committed automatically.
+- Release emails: headlines are no longer cut mid-word, merge and WIP commits no longer appear in Highlights, and repeated notes appear once.
+- Shared iOS simulator: new guide for reusing one simulator per host with a lock, plus recipes for previews and screenshots.
+- Board warning: new settings `driver.expected` and a threshold; the board warns "no driver is listening" when work needs a driver and nobody has registered.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.103)
+
 ## [v0.5.102] - 2026-12-11
 
 Changes in this release:
