@@ -14,10 +14,10 @@ depends_on: ["0661"]
 assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
-cli_override: cursor
-model_override: composer-2.5
+cli_override: github copilot
+model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T16:49:53Z"
+updated_at: "2026-12-12T16:50:04Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 6
@@ -90,3 +90,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T16:49:52Z · engineer crash recovery: resuming cursor + composer-2.5 (1/3 crashes in 30m) · Cursor hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: RetriableError: [resource_exhausted] Error)
 - 2026-12-12T16:49:53Z · needs_input
 - 2026-12-12T16:49:53Z · message_delivered: 1 message(s)
+- 2026-12-12T16:50:04Z · cli_override, model_override
