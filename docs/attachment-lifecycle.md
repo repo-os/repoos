@@ -20,9 +20,11 @@ provider deliberately leaves the local originals in place. The Neon provider
 swallows listing/deletion failures, so a failed remote deletion can leave
 objects behind. Other inputs' namespaces are not targeted.
 
-There is no grace period or configured retention window. Local-only input
-attachments are hard-deleted with the input; task attachments and cloud-mode
-input local mirrors are not automatically expired. A successful cloud input
+There is no grace period or configured retention window. Local-only task and
+input attachments are hard-deleted with their record; cloud-mode local mirrors
+are not automatically expired. If the configured cloud provider is unavailable,
+cleanup preserves the local originals rather than deleting the fallback copy.
+A successful cloud input
 namespace deletion is immediate. Neon deletion behavior is subject to the
 provider's backing-store semantics. Restoring an input's Markdown alone
 restores no deleted local bytes; a retained cloud object can be read only if

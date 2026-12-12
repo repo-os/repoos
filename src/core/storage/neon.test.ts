@@ -152,6 +152,23 @@ describe("Neon credential model (#0660)", () => {
 });
 
 describe("Neon object-key mapping", () => {
+  it("recovers identity after an origin is added and resolves absent base directories", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-retry-"));
+    try {
+      execFileSync("git", ["init", "-q"], { cwd: root });
+      const base = join(root, "missing", "work");
+      const before = baseDiscriminator(base);
+      execFileSync("git", ["remote", "add", "origin", "https://example.test/repo.git"], {
+        cwd: root,
+      });
+      const after = baseDiscriminator(base);
+      expect(after).not.toBe(before);
+      mkdirSync(base, { recursive: true });
+      expect(baseDiscriminator(base)).toBe(after);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
   it("maps namespace/name under the prefix and base discriminator", () => {
     const key = neonObjectKey({ prefix: "" }, BASE, "0123", "screenshot-1.png");
     expect(key).toBe(`${baseDiscriminator(BASE)}/0123/screenshot-1.png`);

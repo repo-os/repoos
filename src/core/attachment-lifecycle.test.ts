@@ -85,6 +85,8 @@ describe("attachment lifecycle (#0665)", () => {
       await deleteTaskFile(repo.config, task.absPath);
       removeTaskAttachments(repo.config, task.id, [`![reuse](${ref})`]);
       expect(objects.has(`${task.id}/${objectName}`)).toBe(true);
+      removeTaskAttachments(repo.config, task.id, [`[reuse](${ref})`]);
+      expect(objects.has(`${task.id}/${objectName}`)).toBe(true);
       removeTaskAttachments(repo.config, task.id, []);
       expect(objects.has(`${task.id}/${objectName}`)).toBe(false);
       expect(local.get(task.id, objectName)?.toString()).toBe("cloud bytes");
@@ -97,6 +99,24 @@ describe("attachment lifecycle (#0665)", () => {
       expect(objects.get(`${other.id}/${objectName}`)?.toString()).toBe("other bytes");
     } finally {
       unregisterStorageProvider(providerId);
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("retains local task and input originals when the configured cloud is unavailable", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-unavailable-"));
+    try {
+      const repo = createRepoOS(root);
+      repo.config.storage = { provider: "missing-cloud-provider" };
+      const taskStore = localStorageProvider(join(root, repo.config.workDir));
+      const inputStore = localStorageProvider(join(root, repo.config.inputsDir ?? "inputs"));
+      taskStore.put("0123", "a.png", Buffer.from("task"));
+      inputStore.put("input-1", "a.png", Buffer.from("input"));
+      removeTaskAttachments(repo.config, "0123", []);
+      removeInputAttachments(repo.config, "input-1");
+      expect(taskStore.get("0123", "a.png")?.toString()).toBe("task");
+      expect(inputStore.get("input-1", "a.png")?.toString()).toBe("input");
+    } finally {
       rmSync(root, { recursive: true, force: true });
     }
   });

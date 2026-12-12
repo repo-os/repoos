@@ -86,8 +86,12 @@ export function removeTaskAttachments(
   taskId: string,
   remainingTaskMarkdown: Iterable<string>,
 ): void {
+  const escapedId = taskId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Conservatively preserve any route reference, including ordinary links,
+  // reference definitions and HTML; deletion must not break another record.
+  const route = new RegExp(`/api/tasks/${escapedId}/attachments/`, "i");
   for (const markdown of remainingTaskMarkdown) {
-    if (parseTaskAttachmentReferences(markdown).some((ref) => ref.taskId === taskId)) return;
+    if (route.test(markdown)) return;
   }
   taskAttachmentStore(config).removeNamespace(taskId);
 }

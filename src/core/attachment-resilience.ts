@@ -82,6 +82,11 @@ export function createResilientAttachmentProvider(
   const resolved = resolveStorageProvider(baseDir, configuredId);
   const local = localStorageProvider(baseDir);
   if (resolved.effective === DEFAULT_STORAGE_PROVIDER_ID) {
+    if (configuredId !== DEFAULT_STORAGE_PROVIDER_ID) {
+      // An unavailable cloud provider is a read/write fallback, not permission
+      // to erase the only surviving local originals during cloud cleanup.
+      return { ...resolved.provider, remove: () => false, removeNamespace: () => {} };
+    }
     return resolved.provider;
   }
 

@@ -46,7 +46,8 @@
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { resolve } from "node:path";
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import type { StorageProvider, StorageProviderStatus, StoredObject } from "./types.js";
 import {
   isNeonCredential,
@@ -113,7 +114,9 @@ function repositoryIdentity(baseDir: string): string {
 
   let identity: string;
   try {
-    const origin = execFileSync("git", ["-C", baseDir, "remote", "get-url", "origin"], {
+    let gitDir = baseDir;
+    while (!existsSync(gitDir) && dirname(gitDir) !== gitDir) gitDir = dirname(gitDir);
+    const origin = execFileSync("git", ["-C", gitDir, "remote", "get-url", "origin"], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
@@ -121,7 +124,9 @@ function repositoryIdentity(baseDir: string): string {
   } catch {
     identity = `path:${baseDir}`;
   }
-  repositoryIdentities.set(baseDir, identity);
+  // A missing Git binary, absent origin or transient failure may be repaired
+  // while the server is running. Never cache a path fallback permanently.
+  if (!identity.startsWith("path:")) repositoryIdentities.set(baseDir, identity);
   return identity;
 }
 
