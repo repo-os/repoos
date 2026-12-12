@@ -50,3 +50,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:40:43Z · body
 - 2026-12-12T03:42:17Z · status active→review
 - 2026-12-12T03:42:17Z · message_queued at 2026-12-12T03:42:17.529Z
+- 2026-12-12T03:42:17Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
