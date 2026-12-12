@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-12T21:53:33Z"
-review_passes: 2
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: review
+status: active
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -16,9 +14,11 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
+updated_at: "2026-12-12T21:53:33Z"
+review_rounds: 2
+review_passes: 2
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (716.5s)"
 last_handoff_failure_sha: d16cc91607ae0ea068a2170d0ea628317ad3f80e
-review_rounds: 1
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
 dev_error_count: 2
@@ -127,4 +127,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T21:52:40Z · status active→review
 - 2026-12-12T21:52:41Z · note: shots: skipped — visible change, no screenshots — the diff (24 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:53:33Z · note: review pass 5: needs some work
-
+- 2026-12-12T21:53:33Z · status review→active
