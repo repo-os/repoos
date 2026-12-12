@@ -265,6 +265,14 @@ describe("renderReleaseEmail", () => {
       const summary = summarizeReleaseNotes(notes);
       const out = renderReleaseEmail(makeConfig(), entry({ version, notes }));
       expect(summary.highlights.length).toBeGreaterThan(0);
+      const htmlHighlights = out.html.split(">Highlights</h2><ul>")[1]!.split("</ul>")[0]!;
+      const textHighlights = out.text.split("HIGHLIGHTS\n")[1]!.split("FULL RELEASE NOTES")[0]!;
+      for (const { name, detail } of summary.highlights) {
+        if (detail.toLowerCase().startsWith(name.replace(/…$/, "").toLowerCase())) {
+          expect(htmlHighlights).toContain(`<li style="margin:8px 0">${escapeHtml(detail)}</li>`);
+          expect(textHighlights).toContain(`- ${detail}\n`);
+        }
+      }
       for (const { name, detail } of summary.highlights) {
         expect(name).not.toMatch(/^(?:merge|wip)/i);
         if (detail.toLowerCase().startsWith(name.toLowerCase()) && detail.length > name.length) {
@@ -287,6 +295,20 @@ describe("renderReleaseEmail", () => {
       expect(summary.tldr).not.toContain("…:");
     },
   );
+
+  it.each([
+    "Shared Android emulators left orphaned can be reclaimed.",
+    "Docs brought up to date.",
+    "fix(1352): needs-input alerts carry blocking questions",
+    "An especially long improvement that fixes a recurring problem for everyone using the application.",
+  ])("renders an unlabelled highlight once: %s", (note) => {
+    const out = renderReleaseEmail(makeConfig(), entry({ notes: `- ${note}` }));
+    const detail = summarizeReleaseNotes(`- ${note}`).highlights[0]!.detail;
+    const html = out.html.split(">Highlights</h2><ul>")[1]!.split("</ul>")[0]!;
+    const text = out.text.split("HIGHLIGHTS\n")[1]!.split("FULL RELEASE NOTES")[0]!.trim();
+    expect(html).toBe(`<li style="margin:8px 0">${escapeHtml(detail)}</li>`);
+    expect(text).toBe(`- ${detail}`);
+  });
 
   it("handles internal-only changes and bounded subjects", () => {
     const internal = summarizeReleaseNotes(

@@ -303,6 +303,19 @@ function currentSummary(
   return summary?.version === 2 ? summary : summarizeReleaseNotes(notes);
 }
 
+/** If the detail already states the headline, render the complete sentence only once. */
+function highlightRepeatsName(name: string, detail: string): boolean {
+  const prefix = name
+    .replace(/…$/, "")
+    .replace(/[.!?]+$/, "")
+    .trim()
+    .toLowerCase();
+  const normalizedDetail = detail.trim().toLowerCase();
+  if (!prefix || !normalizedDetail.startsWith(prefix)) return false;
+  const next = normalizedDetail.slice(prefix.length, prefix.length + 1);
+  return !next || /[\s.,:;!?]/.test(next);
+}
+
 function noteSections(markdown: string): { title: string; body: string }[] {
   const sections: { title: string; lines: string[] }[] = [];
   let current = { title: "", lines: [] as string[] };
@@ -454,7 +467,7 @@ export function renderReleaseEmail(
       ? `<h2 style="margin:24px 0 8px;font-size:18px">TL;DR</h2><p>${escapeHtml(summary.tldr)}</p>`
       : "",
     summary.highlights.length
-      ? `<h2 style="margin:24px 0 8px;font-size:18px">Highlights</h2><ul>${summary.highlights.map(({ name, detail }) => `<li style="margin:8px 0"><strong>${escapeHtml(name)}</strong> — ${escapeHtml(detail)}</li>`).join("")}</ul>`
+      ? `<h2 style="margin:24px 0 8px;font-size:18px">Highlights</h2><ul>${summary.highlights.map(({ name, detail }) => `<li style="margin:8px 0">${highlightRepeatsName(name, detail) ? escapeHtml(detail) : `<strong>${escapeHtml(name)}</strong> — ${escapeHtml(detail)}`}</li>`).join("")}</ul>`
       : "",
     `<h2 style="margin:24px 0 8px;font-size:18px">Full release notes</h2>`,
     ...sections.map(
@@ -482,7 +495,12 @@ export function renderReleaseEmail(
     summary.tldr ? "TL;DR\n" + summary.tldr : "",
     summary.highlights.length
       ? "HIGHLIGHTS\n" +
-        summary.highlights.map(({ name, detail }) => `- ${name}: ${detail}`).join("\n")
+        summary.highlights
+          .map(
+            ({ name, detail }) =>
+              `- ${highlightRepeatsName(name, detail) ? detail : `${name}: ${detail}`}`,
+          )
+          .join("\n")
       : "",
     "FULL RELEASE NOTES",
     ...sections.flatMap(({ title, body }) => [
