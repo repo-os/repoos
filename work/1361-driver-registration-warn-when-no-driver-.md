@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-12T13:01:25Z"
+review_passes: 1
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
@@ -12,7 +14,6 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T13:01:25Z"
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Problem
@@ -169,3 +170,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T13:00:32Z · status active→review
 - 2026-12-12T13:00:32Z · message_queued at 2026-12-12T13:00:32.686Z
 - 2026-12-12T13:01:25Z · note: review pass 1: needs some work
+
