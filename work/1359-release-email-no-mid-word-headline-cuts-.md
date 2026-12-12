@@ -1,16 +1,21 @@
 ---
-updated_at: "2026-12-12T11:50:22Z"
-review_passes: 8
+last_close_out_gate_ms: 512638
+last_close_out_gate_at: "2026-12-12T12:06:12.013Z"
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
 status: review
+needs_input: true
+needs_input_reason: check-wait
+needs_input_detail: "waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 30m"
 priority: p2
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
+updated_at: "2026-12-12T12:06:12Z"
+review_passes: 8
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -129,4 +134,6 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T11:50:20Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1359.md
 - 2026-12-12T11:50:21Z · note: review pass 8: good to go
 - 2026-12-12T11:50:21Z · needs_input
+- 2026-12-12T11:59:53Z · watchdog: check wait escalated · waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-12T12:06:12Z · close-out gate completed in 513s
 
