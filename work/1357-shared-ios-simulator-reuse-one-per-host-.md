@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T02:26:27Z"
+updated_at: "2026-12-12T02:28:48Z"
 ---
 ## Problem
 
@@ -31,3 +31,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-11T14:46:03Z · created · t@t
 - 2026-12-12T02:26:25Z · status inbox→ready
 - 2026-12-12T02:26:27Z · status ready→active, branch
+- 2026-12-12T02:28:48Z · body
