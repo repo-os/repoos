@@ -82,3 +82,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T19:38:09Z · status inbox→ready
 - 2026-12-12T19:38:17Z · status ready→active, branch
 - 2026-12-12T19:42:19Z · body: Human follow-up (added)
+- 2026-12-12T19:42:19Z · message_queued at 2026-12-12T19:42:19.413Z
