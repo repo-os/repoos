@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: provider-failure
 needs_input_detail: "Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)"
@@ -134,4 +134,3 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T20:06:23Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The recorded failure is a **10-minute finalization deadline**, but the timeout message does not identify which step caused it. The current branch tip is unchanged, and the newest review’s cloud isolation, privacy, and expiry findings remai… · stderr: (empty)
 - 2026-12-12T20:16:18Z · CTO action: restart-stalled-agent (resume) · agent crashed or was interrupted mid-turn — ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-12T20:20:00Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
-- 2026-12-12T20:20:00Z · status active→review
