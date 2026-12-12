@@ -23,7 +23,6 @@ last_handoff_failure_sha: 5dc6f26674e35c328b289c9099d5a5cbc37bc1a3
 handoff_signal_retry_count: 2
 dev_error_count: 4
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
-engineer_crash_log: "[{\"cli\":\"github copilot\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-12T21:07:26.643Z\",\"kind\":\"dev-error\"}]"
 ---
 Add Sparkle 2 to RepoOS Hub so users receive in-app update prompts automatically when a new version is released, without needing to re-download from GitHub or re-run Homebrew.
 
