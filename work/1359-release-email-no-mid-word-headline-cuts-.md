@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T05:30:01Z"
+updated_at: "2026-12-12T05:30:14Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/handoff.test.ts > trusted server-side handoff > auto-formats the worktree before the commit gate, so the fix is committed (#0651) — at <anonymous> tests/handoff.test.ts:281:30 — Error: Test timed out in 15000ms."
 last_handoff_failure_sha: 36ca39a43d1ed4ae1aef949e7886c33b2c9a84e6
 review_passes: 4
@@ -88,3 +88,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T05:24:15Z · note: handoff requested (cli)
 - 2026-12-12T05:27:22Z · body
 - 2026-12-12T05:30:01Z · status active→review
+- 2026-12-12T05:30:14Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
