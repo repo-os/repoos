@@ -147,3 +147,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T12:55:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: no assistant message · stderr: (empty)
 - 2026-12-12T12:55:58Z · message_delivered: 1 message(s)
 - 2026-12-12T12:56:38Z · message_queued at 2026-12-12T12:56:38.786Z
+- 2026-12-12T12:56:38Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
