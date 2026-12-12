@@ -3,16 +3,10 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-failed
-needs_input_detail: "the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM."
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 1160349a
-debug_tldr: "Codex reviewer hit its usage limit — switch to a different reviewer agent or add credits, then retry the review."
-debug_tldr_at: "2026-12-12T17:41:18Z"
-debug_tldr_key: "review-failed|the codex agent exited without output: Reading additional input from stdin... error: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 3:31 AM."
 priority: p1
 area: core
 story: Cloud attachment storage
@@ -23,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T17:41:18Z"
+updated_at: "2026-12-12T18:28:56Z"
 review_failed_report_retries: 2
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
@@ -116,3 +110,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T17:41:07Z · needs_input (review-failed) cleared for review again by human
 - 2026-12-12T17:41:13Z · note: review pass 4: failed — no usable report
 - 2026-12-12T17:41:13Z · needs_input
+- 2026-12-12T18:28:56Z · needs_input (review-failed) cleared for review again by human
