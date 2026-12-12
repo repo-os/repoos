@@ -167,8 +167,7 @@ jobs:
         run: |
           RELEASE_TAG="${{ inputs.release_tag || github.ref_name }}"
           VERSION="${RELEASE_TAG#v}"
-          BUILD_VERSION="${VERSION%%-*}"
-          [[ "$BUILD_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Release tag must contain a three-part version." >&2; exit 1; }
+          BUILD_VERSION="$(bash macos/scripts/hub-build-version.sh "$RELEASE_TAG")"
           if [[ "$SIGNED" == "true" ]]; then
             xcodebuild -project macos/RepoOSHub.xcodeproj \
               -scheme RepoOSHub -configuration Release -sdk macosx \

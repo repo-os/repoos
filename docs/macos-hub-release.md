@@ -82,8 +82,12 @@ setting, which expands `SUPublicEDKey` in the signed app. This is public data,
 but must match the secret and remain stable across releases. CI streams the
 private key to `generate_appcast` over standard input and verifies the generated
 archive signature against the actual public key in the built app before upload.
-The build version is the three-part release version, not the Actions run number,
-so rerunning an older tag cannot make it appear newer to Sparkle.
+The build version uses the three-part release version, with `b1` appended for
+any prerelease (for example, `1.2.3b1` sorts below stable `1.2.3` in Sparkle).
+All prereleases for the same version share that build version because they use
+only the stable update feed; prerelease-to-prerelease updates are not offered.
+The Actions run number is not used, so rerunning an older tag cannot make it
+appear newer to Sparkle.
 
 ### Test and rotate keys
 
