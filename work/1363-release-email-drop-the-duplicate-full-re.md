@@ -103,3 +103,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T22:41:17Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-12T22:43:48Z · body
 - 2026-12-12T22:45:04Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T22:45:04Z · message_queued at 2026-12-12T22:45:04.961Z
