@@ -123,3 +123,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T19:48:59Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-12T19:48:59Z · message_queued at 2026-12-12T19:48:59.793Z
 - 2026-12-12T19:49:00Z · ↻ resuming engineer to read queued message
+- 2026-12-12T19:49:00Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The full `repoos check` passed on retry, and I requested handoff for #0662 again. RepoOS reports finalization will run on exit; stopping here. · stderr: (empty)
