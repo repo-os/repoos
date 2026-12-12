@@ -3,9 +3,6 @@ id: "1357"
 title: "Shared iOS simulator: reuse one per host, like the shared Android emulator"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — preview teardown bypasses the lock and screenshots deadlock against the preview.
 priority: p2
 area: [core, docs]
 assigned_to: ai
@@ -83,3 +80,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T04:03:58Z · status active→review
 - 2026-12-12T04:03:58Z · message_queued at 2026-12-12T04:03:58.571Z
 - 2026-12-12T04:05:01Z · note: review pass 5: needs some work
+- 2026-12-12T04:05:01Z · needs_input
