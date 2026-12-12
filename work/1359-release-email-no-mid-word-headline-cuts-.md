@@ -2,7 +2,7 @@
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — An overlong single-token title can be lost and reported as no user-facing changes.
@@ -12,13 +12,14 @@ assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
-updated_at: "2026-12-12T07:57:27Z"
+updated_at: "2026-12-12T07:57:38Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded."
 last_handoff_failure_sha: 667e8cf17d95b86d453dd3139e3b0a52d1dbd887
 review_passes: 7
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
+dev_error_count: 1
 ---
 ## Problem
 The v0.5.101 and v0.5.102 release emails are broken (confirmed by re-rendering with `repoos release email --preview <version>`).
@@ -111,3 +112,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T07:57:25Z · message_queued at 2026-12-12T07:57:25.453Z
 - 2026-12-12T07:57:25Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > users list at 375px > shows a plain-English error, not an empty list, when Telegram links or the audit log cannot load — at tests/sign-in-users-qa-browser.test.ts:512:18 — TimeoutError: goto: Timeout 15000ms exceeded.
 - 2026-12-12T07:57:27Z · message_delivered: 3 message(s)
+- 2026-12-12T07:57:38Z · status active→review
