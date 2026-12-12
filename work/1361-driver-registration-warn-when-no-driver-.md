@@ -12,7 +12,7 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T10:19:39Z"
+updated_at: "2026-12-12T10:19:43Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T09:53:39.473Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 30000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 30000ms exceeded.)"
 ---
@@ -114,3 +114,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T10:19:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Forcing a full rebuild — smoke failures look like a stale `dist/` build. · stderr: (empty)
 - 2026-12-12T10:19:38Z · orphaned run process stopped · pid 75322 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check --step ui-smoke · cpu 1s · age 2m
 - 2026-12-12T10:19:39Z · orphaned run process stopped · pid 75323 · rg ui-smoke|All checks|failed · cpu 0s · age 2m
+- 2026-12-12T10:19:43Z · CTO nudge: held — an undelivered message is already queued
