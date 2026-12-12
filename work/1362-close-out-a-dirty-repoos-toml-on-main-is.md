@@ -11,7 +11,7 @@ branch: feat/close-out-a-dirty-repoos-toml-on-main-is
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T09:00:36Z"
-updated_at: "2026-12-12T10:05:07Z"
+updated_at: "2026-12-12T10:09:43Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -67,3 +67,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T10:04:14Z · status review→active
 - 2026-12-12T10:04:17Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T10:05:07Z · message_delivered: 1 message(s)
+- 2026-12-12T10:09:43Z · CTO nudge: held — handoff gate is running
