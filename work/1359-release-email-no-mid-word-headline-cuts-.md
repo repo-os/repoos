@@ -67,3 +67,4 @@ Start in src/server/release-email.ts and the release-notes generation it reads. 
 - 2026-12-12T03:58:32Z · status review→active
 - 2026-12-12T03:58:45Z · note: handoff requested (ui-review)
 - 2026-12-12T04:16:36Z · message_queued at 2026-12-12T04:16:36.721Z
+- 2026-12-12T04:16:36Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1359.md
