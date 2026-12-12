@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-the-board-knows-who-
 created_at: "2026-12-12T04:07:02Z"
-updated_at: "2026-12-12T04:07:11Z"
+updated_at: "2026-12-12T04:08:29Z"
 ---
 ## Problem
 RepoOS does not know whether a driver (an AI agent or a person) is driving a project. On squire (2026-12-12) three green reviews sat at the sign-off gate with nothing prompting anyone, and nothing on the board said "no driver is listening". Existing drivers also do not learn about new driver features such as `repoos watch --needs-driver`, because nothing in the product tells them.
@@ -38,3 +38,4 @@ Builds on the existing `repoos watch --needs-driver` (src/commands/watch.ts, dri
 - 2026-12-12T04:07:02Z · created · t@t
 - 2026-12-12T04:07:08Z · status inbox→ready
 - 2026-12-12T04:07:11Z · status ready→active, branch
+- 2026-12-12T04:08:29Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #1360 is **not implemented**. I traced the existing watch, driver brief, and attention-feed paths, but did not complete the registration, warning, notification, Settings, or dashboard changes. No files were left changed, and I did not… · stderr: Reading additional input from stdin...
