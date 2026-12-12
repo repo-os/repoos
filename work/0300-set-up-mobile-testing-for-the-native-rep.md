@@ -13,7 +13,7 @@ assigned_to: ai
 created_by: ""
 branch: ""
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-10-05T11:15:29Z"
+updated_at: "2026-12-12T19:37:28Z"
 ---
 ## Problem
 
@@ -51,6 +51,10 @@ Establish a repeatable test strategy and automation harness for the native mobil
 - [ ] Native tests expose stable test IDs for native-shell controls and report actionable artifacts on failure (logs/screenshots where practical).
 - [ ] A concise physical-device release checklist covers biometrics, keyboard/safe-area layout, OTP auth, deep links, and notification handoff.
 
+## Notes for AI
+Start with the pieces that need no device: Vitest for native-shell logic, the HTTPS fixture server with deterministic auth hooks, and the PR vs nightly/release test tiers with documented commands. Add the Appium/WebdriverIO, XCTest and Espresso scaffolding and scenarios, but do not claim a native E2E passes unless it actually ran on an emulator or simulator; use the shared simulator guide (user-docs/shared-ios-host.md) and never stop a shared emulator. Anything that needs a real device goes in a held human task. Add no runtime dependency to the main package.
+
+
 ## Activity
 
 - 2026-08-26T15:18:19Z · created · unknown
@@ -58,3 +62,4 @@ Establish a repeatable test strategy and automation harness for the native mobil
 - 2026-09-17T15:13:36Z · status ready→inbox
 - 2026-09-23T06:53:53Z · story
 - 2026-10-05T11:15:29Z · needs_input
+- 2026-12-12T19:37:28Z · body: Notes for AI (added)
