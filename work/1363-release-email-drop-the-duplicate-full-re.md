@@ -2,14 +2,14 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: inbox
+status: ready
 priority: p2
 area: server
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T18:29:50Z"
+updated_at: "2026-12-12T18:29:56Z"
 ---
 ## Goal
 In the v0.5.103 release email the "Highlights" and "Full release notes" sections repeat the same bullets (and the TL;DR repeats the first two as well). Nick asked to drop "Full release notes" from the email and keep Highlights.
@@ -35,3 +35,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T18:29:44Z · body: Problem (added)
 - 2026-12-12T18:29:47Z · body: Notes for AI (added)
 - 2026-12-12T18:29:47Z · needs_input
+- 2026-12-12T18:29:56Z · status inbox→ready
