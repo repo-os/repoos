@@ -315,6 +315,32 @@ describe("Neon provider implements the StorageProvider contract", () => {
     }
   });
 
+  it("promotes a legacy object only after a definite stable-key miss", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-promote-"));
+    try {
+      const base = gitCheckout(root, "https://example.test/repo.git");
+      const { calls, transport } = fakeTransport([
+        () => ({ status: 404 }),
+        () => ({ status: 200, body: Buffer.from("old") }),
+        () => ({ status: 200 }),
+      ]);
+      const provider = neonStorageProvider(base, { credentials: CRED, transport });
+      expect(provider.promoteLegacy("0123", "a.png")).toBe("promoted");
+      expect(calls.map((call) => call.request.method)).toEqual(["GET", "GET", "PUT"]);
+      expect(calls[2]!.request.body?.toString()).toBe("old");
+      const failed = fakeTransport([() => ({ status: 503 })]);
+      expect(
+        neonStorageProvider(base, { credentials: CRED, transport: failed.transport }).promoteLegacy(
+          "0123",
+          "a.png",
+        ),
+      ).toBe("error");
+      expect(failed.calls).toHaveLength(1);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("get/list return null/[] and never throw when unconfigured", () => {
     const provider = neonStorageProvider(BASE, {
       credentials: { problem: "not configured" },

@@ -211,6 +211,11 @@ export interface NeonProviderOptions {
   now?: () => Date;
 }
 
+/** Neon-specific migration operation; not part of the storage provider contract. */
+export type NeonMigrationProvider = StorageProvider & {
+  promoteLegacy(namespace: string, name: string): "present" | "promoted" | "missing" | "error";
+};
+
 /**
  * Build the Neon Object Storage provider for one attachment base.
  *
@@ -222,7 +227,7 @@ export interface NeonProviderOptions {
 export function neonStorageProvider(
   baseDir: string,
   options: NeonProviderOptions = {},
-): StorageProvider {
+): NeonMigrationProvider {
   const credential = options.credentials ?? readNeonCredentials();
   const transport = options.transport ?? syncHttpRequest;
   const now = options.now ?? (() => new Date());
@@ -251,6 +256,28 @@ export function neonStorageProvider(
 
   return {
     id: "neon",
+    promoteLegacy(namespace, name) {
+      if (!isNeonCredential(credential)) return "error";
+      const key = neonObjectKey(credential, baseDir, namespace, name);
+      const legacy = legacyNeonObjectKey(credential, baseDir, namespace, name);
+      if (!key || !legacy) return "error";
+      try {
+        const current = send(credential, "GET", `/${key}`);
+        if (current.status === 200) return "present";
+        // Never overwrite on an ambiguous error or while the provider is down.
+        if (current.status !== 404) return "error";
+        if (legacy === key) return "missing";
+        const old = send(credential, "GET", `/${legacy}`);
+        if (old.status === 404) return "missing";
+        if (old.status !== 200) return "error";
+        const put = send(credential, "PUT", `/${key}`, {}, old.body, {
+          "content-type": "application/octet-stream",
+        });
+        return put.status >= 200 && put.status < 300 ? "promoted" : "error";
+      } catch {
+        return "error";
+      }
+    },
     status(): StorageProviderStatus {
       if (!isNeonCredential(credential)) return { available: false, reason: credential.problem };
       return { available: true };
