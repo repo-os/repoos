@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/shared-ios-simulator-reuse-one-per-host-
 created_at: "2026-12-11T14:46:03Z"
-updated_at: "2026-12-12T04:28:59Z"
+updated_at: "2026-12-12T04:29:00Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-12T03:23:56.510Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -88,3 +88,4 @@ Squire's project-side change is its own task (squire #0028). JaiNotes notes that
 - 2026-12-12T04:06:36Z · status review→active
 - 2026-12-12T04:06:39Z · note: handoff requested (ui-review)
 - 2026-12-12T04:28:59Z · note: ui verification failed: ui verification failed (1 issue(s)): [request] Failed to load resource: Error resolving “api.iconify.design”: Name or service not known (https://api.iconify.design/simple-icons/github.svg)
+- 2026-12-12T04:29:00Z · message_queued at 2026-12-12T04:29:00.594Z
