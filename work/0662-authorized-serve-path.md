@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: review
+status: active
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -85,3 +85,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T17:37:15Z · status active→review
 - 2026-12-12T17:37:16Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T17:37:16Z · message_queued at 2026-12-12T17:37:16.640Z
+- 2026-12-12T17:37:16Z · status review→active
