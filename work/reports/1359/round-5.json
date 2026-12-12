@@ -1,0 +1,12 @@
+{
+  "taskId": "1359",
+  "round": 5,
+  "at": "2026-12-12T06:46:40.177Z",
+  "agent": "cursor",
+  "model": "composer-2.5",
+  "branch": "feat/release-email-no-mid-word-headline-cuts-",
+  "baseSha": "0a35d7cc4eecaa52e53f4a9905cb16bd73cb4114",
+  "sourceSha": "22f969b0fc9bd02ef14de1d8deeabab1ceb70949",
+  "wordCount": 208,
+  "markdown": "## TL;DR\n\nThe handoff check timed out in an unrelated handoff test. The named test passed when rerun in isolation; the required scoped check was rerun against the current release-email tree.\n\n## Work and rationale\n\nThe current branch fixes release email summaries by selecting user-facing notes, avoiding mid-word headline cuts and repeated highlight copy, deduplicating full notes, and refreshing legacy summaries. Following review, subject selection uses a complete headline or a useful shorter phrase; conventional commit prefixes do not become the subject fallback. Historical fixtures exercise the affected releases.\n\n## Approaches tried\n\nInspected the named handoff test and ran it alone with Vitest. It passed in 3.62 seconds, below its 15-second timeout. The timeout therefore did not reproduce in isolation. No source changes were made for this retry; the required changed-path check was run to validate the complete tree and the broader safety suites.\n\n## Challenges and blockers\n\nThe reported failure occurred during server-side handoff and involved a test outside the changed release-email implementation. A single passing isolated run cannot establish the original cause. The full check provides the required additional verification.\n\n## Key learnings\n\nA handoff retry needs a fresh engineering report draft, and timeout failures should be checked in isolation and against the complete required gate before drawing conclusions.\n\n## Generated change summary\n\nBase tree: `0a35d7cc4eecaa52e53f4a9905cb16bd73cb4114`\nSource tree: `6682a72e948e840b3daf8e295907cbe5414b9a3c`\n\n- M src/server/release-email.ts: +13 / −8\n- M src/ui-app/tests/release-email.test.ts: +18 / −1"
+}

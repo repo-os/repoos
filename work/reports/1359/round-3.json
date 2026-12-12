@@ -1,0 +1,12 @@
+{
+  "taskId": "1359",
+  "round": 3,
+  "at": "2026-12-12T03:56:51.448Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/release-email-no-mid-word-headline-cuts-",
+  "baseSha": "0fbabe8b379d087688f65cc6775aaa608352bc39",
+  "sourceSha": "8d47161f298457909dba40b2f6311bdc7c3d13dd",
+  "wordCount": 194,
+  "markdown": "## TL;DR\n\nFixed the round-two review finding: release email highlights no longer repeat a headline immediately before the same detail.\n\n## Work and rationale\n\nBoth HTML and plain text use the same comparison to detect when a detail already contains the headline. In that case the highlight renders the complete detail once. This covers exact matches, punctuation differences, and headlines shortened with an ellipsis, while keeping separate authored headings when they add context. Applying the decision at render time also fixes previews using summaries already stored in email records.\n\n## Approaches tried\n\nExtended the historical release fixture tests to inspect rendered highlights and added cases for the two reported unlabelled notes, a conventional fix commit and a shortened headline. The release email suite passed in the browser-like test environment. The required changed-path check was then run.\n\n## Challenges and blockers\n\nComparing only identical strings would miss punctuation differences and shortened headlines. The comparison checks the boundary after the matching phrase so a partial word does not count as a match.\n\n## Key learnings\n\nSummary data may intentionally contain both a headline and full detail; the two output formats must avoid repeating the same point when presenting them together.\n\n## Generated change summary\n\nBase tree: `0fbabe8b379d087688f65cc6775aaa608352bc39`\nSource tree: `986e185fe6f7e3f5d284921c88c413983b333a4f`\n\n- M src/server/release-email.ts: +20 / −2\n- M src/ui-app/tests/release-email.test.ts: +22 / −0"
+}

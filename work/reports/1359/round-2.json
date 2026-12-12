@@ -1,0 +1,12 @@
+{
+  "taskId": "1359",
+  "round": 2,
+  "at": "2026-12-12T03:42:17.148Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/release-email-no-mid-word-headline-cuts-",
+  "baseSha": "57b71bd00c2c6d654d11861468eb1c8a579d45e2",
+  "sourceSha": "43351d5c38f7ff79e6993839d771edc5efd83455",
+  "wordCount": 194,
+  "markdown": "## TL;DR\n\nFixed both round-one review findings: very small subject budgets cannot produce a mid-word fragment, and repeated headings appear once in full notes.\n\n## Work and rationale\n\nThe phrase shortening helper now returns an empty headline for a zero budget and discards a partial first word when no full word fits. A cut that lands exactly at a word boundary retains the complete word and adds an ellipsis. Full-note sections with the same heading are combined at their first occurrence; this keeps their content associated with the correct heading even when another section intervenes. Existing line deduplication still removes repeated note lines.\n\n## Approaches tried\n\nAdded table-driven subject tests for budgets zero, one and two, and checked repeated headings with an intervening section in both HTML and plain text. The release email test suite passed locally. The required changed-path check was then started.\n\n## Challenges and blockers\n\nA naive removal of repeated heading lines would place their content under an unrelated intervening heading. Combining sections avoids that misclassification while meeting the deduplication requirement.\n\n## Key learnings\n\nTruncation must account for budgets smaller than a single word as well as zero, and heading deduplication must preserve document structure.\n\n## Generated change summary\n\nBase tree: `57b71bd00c2c6d654d11861468eb1c8a579d45e2`\nSource tree: `0fbabe8b379d087688f65cc6775aaa608352bc39`\n\n- M src/server/release-email.ts: +13 / −8\n- M src/ui-app/tests/release-email.test.ts: +20 / −0"
+}

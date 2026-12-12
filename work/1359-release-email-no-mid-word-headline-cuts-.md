@@ -1,20 +1,18 @@
 ---
-last_close_out_gate_ms: 1095196
-last_close_out_gate_at: "2026-12-12T12:26:14.075Z"
 id: "1359"
 title: "Release email: no mid-word headline cuts, no merge/WIP highlights, no duplicate notes"
 type: bug
-status: review
-needs_input: true
-needs_input_reason: check-wait
-needs_input_detail: "waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 30m"
+status: done
 priority: p2
 area: core
+merged_commit: e61b89103ef310ee7a013c95c6822c13b340e751
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-no-mid-word-headline-cuts-
 created_at: "2026-12-12T03:09:28Z"
 updated_at: "2026-12-12T12:26:14Z"
+last_close_out_gate_ms: 1095196
+last_close_out_gate_at: "2026-12-12T12:26:14.075Z"
 review_passes: 8
 review_rounds: 2
 routing_switches: 1

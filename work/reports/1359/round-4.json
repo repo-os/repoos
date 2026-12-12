@@ -1,0 +1,12 @@
+{
+  "taskId": "1359",
+  "round": 4,
+  "at": "2026-12-12T04:30:43.943Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/release-email-no-mid-word-headline-cuts-",
+  "baseSha": "986e185fe6f7e3f5d284921c88c413983b333a4f",
+  "sourceSha": "7f1bf8eb02581bfe44ffdda5955e760827a9c66b",
+  "wordCount": 223,
+  "markdown": "## TL;DR\n\nRestored the missing engineering report draft so RepoOS can finalize the handoff for task 1359. The current branch contains the release email summary fixes and the subsequent subject selection correction.\n\n## Work and rationale\n\nRelease email summaries filter integration and checkpoint commits, prioritize fix and feature notes, preserve word boundaries in headlines, avoid repeating highlight text, and deduplicate full notes while keeping repeated sections associated with their headings. Previously saved summaries are refreshed when needed. The latest branch change addresses review round 3 by using a complete headline in the subject only when it fits, otherwise choosing a fitting lead phrase or omitting it.\n\nThe prior handoff consumed the draft, and the subsequent handoff reported that it was missing. This draft restores the required artifact for the current tree.\n\n## Approaches tried\n\nThe existing regression suite covers the historical release notes, subject budgets, repeated headings, legacy summaries and duplicate highlight copy. The required scoped check is being rerun for the current tree after restoring this draft.\n\n## Challenges and blockers\n\nThe queued messages included both a successful handoff and a later missing-draft failure. The draft directory was empty on inspection, so the missing artifact was recreated without changing source files.\n\n## Key learnings\n\nEach handoff needs its own engineering report draft, including a retry after a prior handoff has finalized or consumed the previous one.\n\n## Generated change summary\n\nBase tree: `986e185fe6f7e3f5d284921c88c413983b333a4f`\nSource tree: `0a35d7cc4eecaa52e53f4a9905cb16bd73cb4114`\n\n- M src/server/release-email.ts: +8 / −3\n- M src/ui-app/tests/release-email.test.ts: +9 / −2"
+}
