@@ -71,3 +71,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T08:14:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-12T08:17:44Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T08:17:44Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Resuming verification and handoff: checking worktree state and running the scoped check. · stderr: (empty)
+- 2026-12-12T08:17:44Z · message_delivered: 1 message(s)
