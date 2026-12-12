@@ -12,7 +12,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T22:59:27Z"
+updated_at: "2026-12-12T23:15:30Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 1a81d4fe0a496f8f86cd8d93692a78757115ecb1
 last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
@@ -177,3 +177,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T22:46:57Z · queued message undelivered for 17m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T22:46:57Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The retry host is still progressing through the full suite with no reported failures; it has passed 187 of 842 test files. The earlier timeout was caused by the handoff’s server-side deadline, and this direct check is taking longer, so I’m… · stderr: Error: No session, task, or name matched '748e2afb-4d16-476e-8bb0-b2b62529f6f7'. To resume by session or task ID: copilot --resume=<id> To resume by name: copilot --resume=<name> To name a new session: copilot --name=<name> To pick from existing sessions: copilot --resume To start a new session with ID: copilot --sess…
 - 2026-12-12T22:59:27Z · message_delivered: 1 message(s)
+- 2026-12-12T23:15:30Z · body
