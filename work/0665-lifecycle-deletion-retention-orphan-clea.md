@@ -21,7 +21,6 @@ updated_at: "2026-12-12T17:06:33Z"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 6
-engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T16:48:55.651Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T16:49:01.060Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T16:49:08.056Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T16:49:15.004Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6.1-terra\",\"at\":\"2026-12-12T16:49:20.292Z\",\"kind\":\"usage-limit\"},{\"cli\":\"cursor\",\"model\":\"composer-2.5\",\"at\":\"2026-12-12T16:49:52.193Z\",\"kind\":\"dev-error\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ---
