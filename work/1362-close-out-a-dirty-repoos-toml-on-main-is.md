@@ -77,3 +77,4 @@ No Settings toggle: publish already does this, so this only removes the early re
 - 2026-12-12T11:25:11Z · message_queued at 2026-12-12T11:25:11.609Z
 - 2026-12-12T11:25:14Z · handoff failed · ui-review handoff failed at commit · timed out after waiting for the running check to finish; the check still holds the task worktree. Request handoff again once it has finished
 - 2026-12-12T11:28:12Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T11:28:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: Confirming the worktree is clean; full `repoos check` is at ~92/621. Running focused branch tests and monitoring the full check. · stderr: (empty)
