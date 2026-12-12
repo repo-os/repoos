@@ -123,3 +123,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T19:40:03Z · body
 - 2026-12-12T19:43:41Z · queued message undelivered for 10m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T19:48:42Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-12T19:48:42Z · note: handoff requested (cli)
