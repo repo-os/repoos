@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -128,3 +128,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T19:54:11Z · message_queued at 2026-12-12T19:54:11.819Z
 - 2026-12-12T19:54:26Z · message_delivered: 2 message(s)
 - 2026-12-12T19:58:23Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains **active and incomplete**. I did not request handoff because the newest review’s findings remain unresolved: - The resilient attachment provider does not expose `temporaryUrl`, so the serving routes never reach the new s… · stderr: (empty)
+- 2026-12-12T19:58:23Z · status active→review
