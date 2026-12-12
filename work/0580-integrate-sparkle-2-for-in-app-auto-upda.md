@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:12:20Z"
+updated_at: "2026-12-12T20:18:24Z"
 handoff_signal_retry_count: 1
 review_rounds: 1
 routing_switches: 1
@@ -100,3 +100,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:06:39Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T20:11:47Z · message_queued at 2026-12-12T20:11:47.484Z
 - 2026-12-12T20:12:20Z · message_delivered: 1 message(s)
+- 2026-12-12T20:18:24Z · body
