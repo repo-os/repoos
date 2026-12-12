@@ -1,5 +1,6 @@
 ---
-updated_at: "2026-12-12T18:29:39Z"
+updated_at: "2026-12-12T18:29:40Z"
+review_passes: 2
 review_failed_report_retries: 0
 id: "0662"
 title: Authorized serve path
@@ -23,7 +24,6 @@ check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T18:05:33.783Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 1
 routing_switches: 1
-review_passes: 1
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
 dev_error_count: 1
@@ -105,4 +105,5 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:05:50Z · needs_input
 - 2026-12-12T18:28:57Z · needs_input (review-failed) cleared for review again by human
 - 2026-12-12T18:29:39Z · note: review pass 5: needs some work
+
 
