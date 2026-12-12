@@ -83,7 +83,9 @@ describe("attachment lifecycle (#0665)", () => {
       const withReference = readFileSync(task.absPath);
 
       await deleteTaskFile(repo.config, task.absPath);
-      removeTaskAttachments(repo.config, task.id);
+      removeTaskAttachments(repo.config, task.id, [`![reuse](${ref})`]);
+      expect(objects.has(`${task.id}/${objectName}`)).toBe(true);
+      removeTaskAttachments(repo.config, task.id, []);
       expect(objects.has(`${task.id}/${objectName}`)).toBe(false);
       expect(local.get(task.id, objectName)?.toString()).toBe("cloud bytes");
 

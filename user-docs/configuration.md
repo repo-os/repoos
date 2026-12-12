@@ -1887,7 +1887,9 @@ that record's attachment namespace. Local-only deletion removes the local
 attachment bytes; cloud-mode deletion attempts to remove remote objects and
 retains local originals. There is no soft-delete grace period. Remote namespace
 removal is best-effort; RepoOS has no retry queue or scheduled orphan sweep, so
-failed deletions and older orphan objects can remain.
+failed deletions and older orphan objects can remain. Before task cleanup,
+RepoOS checks remaining task Markdown and preserves the namespace if another
+task still references it.
 
 A deleted tracked Markdown file may be recovered from Git history, including
 its attachment references, but Git does not contain the gitignored attachment

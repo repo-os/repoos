@@ -31,11 +31,15 @@ resolve.
 
 ## Orphans and cleanup
 
-There is no scheduled or startup orphan sweep or parent/reference inventory.
+There is no scheduled or startup orphan sweep or bucket-wide parent/reference
+inventory.
 Task and input deletion are the cleanup triggers: after removing a record,
 RepoOS asks the configured provider to remove that record's namespace. A
-successful request removes the namespace immediately; the cleanup is scoped to
-that id and does not scan or delete other records' references.
+successful request removes the namespace immediately. Before task cleanup,
+RepoOS checks other task Markdown for attachment references to that task; if
+any remain, it preserves that namespace rather than breaking those references.
+Cleanup is scoped to the deleted record id and never deletes another id's
+namespace.
 
 The resilient cloud provider's `remove` and `removeNamespace` target only the
 remote provider; they do not delete the local mirror. Conversely, local-only

@@ -1355,7 +1355,14 @@ export async function cmdRm(args: string[]): Promise<void> {
   }
   try {
     await deleteTaskFile(repoos.config, task.absPath);
-    removeTaskAttachments(repoos.config, task.id);
+    removeTaskAttachments(
+      repoos.config,
+      task.id,
+      repoos
+        .getTasks()
+        .filter((candidate) => candidate.id !== task.id)
+        .map((candidate) => candidate.body),
+    );
     console.log("  " + c.green("deleted ") + c.dim("#" + task.id) + "  " + task.title);
   } catch (err) {
     if (err instanceof PathGuardError || err instanceof WriteError) {

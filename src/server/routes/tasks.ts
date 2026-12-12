@@ -1303,7 +1303,14 @@ export const deleteTask: RouteHandler = async (ctx, _req, res, params) => {
     }
     return json(res, 404, { error: `Task #${id} not found` });
   }
-  removeTaskAttachments(config, id);
+  removeTaskAttachments(
+    config,
+    id,
+    index
+      .getTasks()
+      .filter((task) => task.id !== id)
+      .map((task) => task.body),
+  );
   logger.task(id, "info", "Task deleted", { title: existing.title });
   index.applyFileDelete(existing.absPath);
   return json(res, 200, { ok: true });

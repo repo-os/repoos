@@ -77,8 +77,18 @@ export function taskAttachmentStore(config: RepoOSConfig) {
   );
 }
 
-/** Remove the deleted task's attachment namespace from the effective store. */
-export function removeTaskAttachments(config: RepoOSConfig, taskId: string): void {
+/**
+ * Remove the deleted task's namespace unless another task still references it.
+ * The namespace is shared by every file belonging to the deleted task.
+ */
+export function removeTaskAttachments(
+  config: RepoOSConfig,
+  taskId: string,
+  remainingTaskMarkdown: Iterable<string>,
+): void {
+  for (const markdown of remainingTaskMarkdown) {
+    if (parseTaskAttachmentReferences(markdown).some((ref) => ref.taskId === taskId)) return;
+  }
   taskAttachmentStore(config).removeNamespace(taskId);
 }
 
