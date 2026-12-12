@@ -191,7 +191,8 @@ function shortenPhrase(text: string, limit: number): string {
   const prefix = (
     /\s/.test(text[cut]!) ? text.slice(0, cut) : text.slice(0, cut).replace(/(?:^|\s+)\S+$/, "")
   ).trimEnd();
-  return prefix ? `${prefix}…` : "";
+  // A single overlong token has no word boundary: cut it with an ellipsis, never drop it.
+  return `${prefix || text.slice(0, cut).trimEnd()}…`;
 }
 
 function deduplicateNoteLines(markdown: string): string {

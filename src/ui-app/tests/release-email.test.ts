@@ -310,6 +310,14 @@ describe("renderReleaseEmail", () => {
     expect(text).toBe(`- ${detail}`);
   });
 
+  it("keeps a user-facing note whose title is one overlong token", () => {
+    const token = "x".repeat(80);
+    const summary = summarizeReleaseNotes(`- ${token}`);
+    expect(summary.highlights).toHaveLength(1);
+    expect(summary.tldr).not.toBe("No user-facing changes in this release.");
+    expect(summary.highlights[0]!.name.endsWith("…")).toBe(true);
+  });
+
   it("ranks breaking conventional commits and strips their prefix", () => {
     const summary = summarizeReleaseNotes(
       "- docs: tidy\n- feat!: drop the legacy flag\n- fix(api)!: reject empty ids",
