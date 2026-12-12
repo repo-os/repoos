@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T17:36:28Z"
+updated_at: "2026-12-12T17:37:15Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -82,3 +82,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T17:20:56Z · cli_override, model_override
 - 2026-12-12T17:20:56Z · needs_input
 - 2026-12-12T17:36:28Z · body
+- 2026-12-12T17:37:15Z · status active→review
