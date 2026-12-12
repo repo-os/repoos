@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: ""
 branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T20:19:42Z"
+updated_at: "2026-12-12T20:20:15Z"
 handoff_signal_retry_count: 1
 review_rounds: 1
 routing_switches: 1
@@ -106,3 +106,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T20:19:41Z · message_queued at 2026-12-12T20:19:41.724Z
 - 2026-12-12T20:19:42Z · ↻ resuming engineer to read queued message
 - 2026-12-12T20:19:42Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Remote validation passed, including the browser gate. The local formatting, lint, and build guards have passed; the contrast and smoke checks are still running. · stderr: (empty)
+- 2026-12-12T20:20:15Z · message_delivered: 2 message(s)
