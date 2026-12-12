@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: review
+status: active
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -16,6 +16,8 @@ created_by: ""
 branch: feat/authorized-serve-path
 created_at: "2026-10-05T08:29:09Z"
 updated_at: "2026-12-12T16:45:29Z"
+review_rounds: 1
+routing_switches: 1
 review_passes: 1
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
@@ -71,3 +73,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T16:44:49Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T16:45:29Z · note: review pass 1: needs some work
 - 2026-12-12T16:45:29Z · message_delivered: 1 message(s)
+- 2026-12-12T16:45:29Z · status review→active
