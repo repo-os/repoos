@@ -15,7 +15,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-12T23:24:03Z"
+updated_at: "2026-12-12T23:43:07Z"
 review_passes: 4
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 1a81d4fe0a496f8f86cd8d93692a78757115ecb1
@@ -191,3 +191,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T23:23:31Z · needs_input
 - 2026-12-12T23:23:56Z · status review→active
 - 2026-12-12T23:24:03Z · note: handoff requested (cli)
+- 2026-12-12T23:43:07Z · message_queued at 2026-12-12T23:43:07.879Z
