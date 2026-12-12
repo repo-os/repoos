@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 62b5133a7742cba31ee4b6e367212219eec467bb
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
@@ -14,7 +12,9 @@ branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
-updated_at: "2026-12-12T14:54:29Z"
+updated_at: "2026-12-12T14:58:04Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 62b5133a7742cba31ee4b6e367212219eec467bb
 review_rounds: 1
 review_passes: 1
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -191,4 +191,4 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T14:28:04Z · CTO nudge: held — handoff gate is running
 - 2026-12-12T14:54:29Z · message_queued at 2026-12-12T14:54:29.417Z
 - 2026-12-12T14:54:29Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
-
+- 2026-12-12T14:58:04Z · CTO nudge: held — an undelivered message is already queued
