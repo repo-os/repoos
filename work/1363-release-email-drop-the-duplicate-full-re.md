@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: tests (134.9s)"
+last_handoff_failure_sha: 1ca54c3252f99e95c630a2272f688ea9a7c9f829
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -89,3 +91,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T20:54:43Z · note: shots: skipped — visible change, no screenshots — the diff (4 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:06:22Z · message_queued at 2026-12-12T21:06:22.074Z
 - 2026-12-12T21:06:22Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (134.9s)
+
