@@ -88,3 +88,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T21:06:33Z · orphaned run process stopped · pid 24006 · bun run smoke · cpu 0s · age 11s
 - 2026-12-12T21:18:59Z · needs_input (dev-error) cleared for review again by human
 - 2026-12-12T21:19:28Z · cli_override
+- 2026-12-12T21:19:28Z · note: review pass 1: needs some work
