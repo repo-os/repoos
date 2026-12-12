@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -167,3 +167,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T22:31:17Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T22:33:11Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-12T22:33:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The scoped check has passed formatting, lint, build, safety guards, and the changed-path test files processed so far. It is continuing through the expanded test set; once it exits I’ll confirm the worktree state and request review through … · stderr: 2026-12-12T22:22:12.291485Z ERROR codex_core::tools::router: error=Exit code: 1 Wall time: 0 seconds Output: Failed to write file /Users/nick/code/nick/repoos-worktrees/feat/lifecycle-deletion-retention-orphan-clea/src/core/storage/neon.ts
+- 2026-12-12T22:33:12Z · status active→review
