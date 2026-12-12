@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: tests (134.9s)"
-last_handoff_failure_sha: 1ca54c3252f99e95c630a2272f688ea9a7c9f829
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -19,7 +17,9 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T21:06:22Z"
+updated_at: "2026-12-12T21:06:33Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: tests (134.9s)"
+last_handoff_failure_sha: 1ca54c3252f99e95c630a2272f688ea9a7c9f829
 handoff_signal_retry_count: 2
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-12T19:11:42.390Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -91,4 +91,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T20:54:43Z · note: shots: skipped — visible change, no screenshots — the diff (4 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-12T21:06:22Z · message_queued at 2026-12-12T21:06:22.074Z
 - 2026-12-12T21:06:22Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (134.9s)
-
+- 2026-12-12T21:06:33Z · orphaned run process stopped · pid 24006 · bun run smoke · cpu 0s · age 11s
