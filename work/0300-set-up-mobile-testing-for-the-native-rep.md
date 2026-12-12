@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T22:19:55Z"
+updated_at: "2026-12-12T22:19:56Z"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 06f9043200dc41109ce325c348fb4df00bfb7597
 review_rounds: 2
@@ -136,3 +136,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T22:15:52Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: mobile/tests/native/picker.spec.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
 - 2026-12-12T22:16:16Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-12T22:19:55Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T22:19:56Z · message_queued at 2026-12-12T22:19:56.151Z
