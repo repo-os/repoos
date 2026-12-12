@@ -3,6 +3,9 @@ id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: active
+needs_input: true
+needs_input_reason: dev-error
+needs_input_detail: "handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`"
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -14,11 +17,12 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-12T20:46:16Z"
+updated_at: "2026-12-12T20:51:47Z"
 review_rounds: 1
 review_passes: 1
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
+dev_error_count: 1
 ---
 ## Problem
 
@@ -102,3 +106,5 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T20:41:23Z · note: handoff requested (cli)
 - 2026-12-12T20:44:16Z · message_delivered: 2 message(s)
 - 2026-12-12T20:46:16Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T20:47:43Z · agent exited with an error (copilot) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
+- 2026-12-12T20:51:47Z · orphaned run process stopped · pid 38509 · sleep 60 · cpu 0s · age 9s
