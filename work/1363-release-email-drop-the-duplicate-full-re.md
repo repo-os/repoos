@@ -180,3 +180,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T13:27:08Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The handoff is still blocked on the missing draft. This reviewer session is read-only, so I can’t fix it. · stderr: 2026-12-12T23:43:17.932164Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_cor…
 - 2026-12-13T13:27:09Z · note: handoff requested (cli)
 - 2026-12-13T13:44:42Z · message_queued at 2026-12-13T13:44:42.597Z
+- 2026-12-13T13:44:42Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
