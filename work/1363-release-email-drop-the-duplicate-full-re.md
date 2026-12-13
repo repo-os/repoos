@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T11:21:47Z"
+updated_at: "2026-12-13T11:39:30Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1132.4s)"
 last_handoff_failure_sha: 7d883b7c707ca22b35bc13cecae7d3b821c2e9c5
 review_passes: 3
@@ -144,3 +144,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T02:58:12Z · orphaned run process stopped · pid 12873 · /Applications/Xcode.app/Contents/Developer/usr/bin/git bundle create /var/folders/0r/4_d4rftj7t57174 · cpu 0s · age 15s
 - 2026-12-13T02:58:27Z · orphaned run process stopped · pid 12874 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 18s · age 30s
 - 2026-12-13T11:21:47Z · note: handoff requested (cli)
+- 2026-12-13T11:39:30Z · message_queued at 2026-12-13T11:39:30.266Z
