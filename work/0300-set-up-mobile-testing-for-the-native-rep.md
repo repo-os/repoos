@@ -155,3 +155,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-13T00:50:42Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-13T02:57:43Z · status review→active
 - 2026-12-13T02:57:47Z · needs_input
+- 2026-12-13T02:57:47Z · message_delivered: 1 message(s)
