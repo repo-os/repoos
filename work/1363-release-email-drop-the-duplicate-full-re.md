@@ -143,3 +143,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T02:57:57Z · orphaned run process stopped · pid 12376 · /opt/homebrew/bin/bun /Users/nick/.bun/bin/repoos check --changed main · cpu 1s · age 9s
 - 2026-12-13T02:58:12Z · orphaned run process stopped · pid 12873 · /Applications/Xcode.app/Contents/Developer/usr/bin/git bundle create /var/folders/0r/4_d4rftj7t57174 · cpu 0s · age 15s
 - 2026-12-13T02:58:27Z · orphaned run process stopped · pid 12874 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 18s · age 30s
+- 2026-12-13T11:21:47Z · note: handoff requested (cli)
