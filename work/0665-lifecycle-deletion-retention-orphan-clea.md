@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-13T03:15:11Z"
+updated_at: "2026-12-13T03:15:12Z"
 review_passes: 4
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: docs/attachment-lifecycle.md, docs/neon-object-storage.md, src/core/attachment-lifecycle.test.ts, src/core/storage/neon.test.ts, src/core/storage/neon.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: ca02c9d4807f105cc8e21f10997b34391da61550
@@ -181,3 +181,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T03:12:09Z · message_queued at 2026-12-13T03:12:09.969Z
 - 2026-12-13T03:12:10Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-13T03:15:11Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-13T03:15:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The remote build completed and the changed-path test selection is still running. Tests reported so far are passing; the check is exercising a broader selection than the new lifecycle tests alone. · stderr: 2026-12-13T03:00:39.437774Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/lifecycle-deletion-retention-orphan-clea/docs/attachment-lifecycle.md: There is no retry queue or periodic cleanup for failed deletions or orp…
