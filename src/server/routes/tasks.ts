@@ -1309,8 +1309,11 @@ export const deleteTask: RouteHandler = async (ctx, _req, res, params) => {
     index
       .getTasks()
       .filter((task) => task.id !== id)
-        .map((task) => task.body),
-    index.getTasks().filter((task) => task.id !== id).map((task) => task.id),
+      .map((task) => task.body),
+    index
+      .getTasks()
+      .filter((task) => task.id !== id)
+      .map((task) => task.id),
   );
   logger.task(id, "info", "Task deleted", { title: existing.title });
   index.applyFileDelete(existing.absPath);

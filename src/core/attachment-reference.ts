@@ -14,7 +14,10 @@ import { randomUUID } from "node:crypto";
 import { extname, join } from "node:path";
 import type { RepoOSConfig } from "./types.js";
 import { DEFAULT_STORAGE_PROVIDER_ID } from "./storage/index.js";
-import { createResilientAttachmentProvider, sweepAttachmentOrphans } from "./attachment-resilience.js";
+import {
+  createResilientAttachmentProvider,
+  sweepAttachmentOrphans,
+} from "./attachment-resilience.js";
 
 /** Object names for new attachments: `att_<uuid>.<ext>`. */
 export const STABLE_ATTACHMENT_OBJECT_RE =
@@ -103,7 +106,11 @@ export function removeTaskAttachments(
   const store = taskAttachmentStore(config);
   if (taskStillReferenced) live.add(taskId);
   else store.removeNamespace(taskId);
-  sweepAttachmentOrphans(join(config.root, config.workDir), config.storage?.provider ?? DEFAULT_STORAGE_PROVIDER_ID, live);
+  sweepAttachmentOrphans(
+    join(config.root, config.workDir),
+    config.storage?.provider ?? DEFAULT_STORAGE_PROVIDER_ID,
+    live,
+  );
 }
 
 /**

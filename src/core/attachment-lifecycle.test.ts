@@ -4,7 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRepoOS } from "./repoos.js";
 import { createInput, removeInputAttachments, saveInputAttachment } from "./input.js";
-import { createResilientAttachmentProvider, sweepAttachmentOrphans } from "./attachment-resilience.js";
+import {
+  createResilientAttachmentProvider,
+  sweepAttachmentOrphans,
+} from "./attachment-resilience.js";
 import { localStorageProvider } from "./storage/local.js";
 import { registerStorageProvider, unregisterStorageProvider } from "./storage/index.js";
 import { deleteTaskFile } from "../server/write.js";
@@ -186,7 +189,11 @@ describe("attachment lifecycle (#0665)", () => {
       const input = createInput(repo.config, "first");
       const other = createInput(repo.config, "second");
       cloudNamespaces = [input.id, other.id, "orphan-before-deletion"];
-      localStorageProvider(cloudRoot).put("orphan-before-deletion", "stale.png", Buffer.from("orphan"));
+      localStorageProvider(cloudRoot).put(
+        "orphan-before-deletion",
+        "stale.png",
+        Buffer.from("orphan"),
+      );
       saveInputAttachment(
         repo.config,
         input.id,
