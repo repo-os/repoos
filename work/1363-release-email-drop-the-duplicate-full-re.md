@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T13:44:42Z"
+updated_at: "2026-12-13T13:44:43Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1132.4s)"
 last_handoff_failure_sha: 7d883b7c707ca22b35bc13cecae7d3b821c2e9c5
 review_passes: 3
@@ -181,3 +181,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T13:27:09Z · note: handoff requested (cli)
 - 2026-12-13T13:44:42Z · message_queued at 2026-12-13T13:44:42.597Z
 - 2026-12-13T13:44:42Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
+- 2026-12-13T13:44:43Z · message_delivered: 1 message(s)
