@@ -64,33 +64,55 @@ substitute for running the Capacitor container:
 | --- | --- | --- |
 | Fast local | Picker logic, Vue components | `bun run test:mobile` |
 | Browser | HTTPS fixture sign-in and responsive shell | `bun run test:mobile:browser` |
-| Android PR | Espresso WebView smoke test and Appium picker/back/URL checks on an emulator | GitHub Actions `Android Hub` |
-| iOS nightly / release candidate | Appium shell and enrolled biometric success/failure checks on an iOS simulator | Scheduled `Android Hub` workflow or release tag |
+| Android PR | Espresso shell smoke and Appium picker, fixture session, origin isolation, Android Back, bridge denial, and offline checks on an emulator | GitHub Actions `Android Hub` |
+| iOS nightly / release candidate | XCTest lifecycle scaffold and Appium shell, fixture, and enrolled biometric checks on an iOS simulator | Scheduled `Android Hub` workflow or release tag |
 
 For local Appium runs, build and sync the native project, start an emulator or
-simulator, install the matching Appium driver, then set `HUB_PLATFORM` and
-`HUB_APP_PATH` and run `bun run test:native` from `mobile/`. Android uses the
-debug APK and the `uiautomator2` driver; iOS uses the simulator `.app` and
-`xcuitest` driver. `HUB_DEVICE_NAME` and (on iOS) `HUB_PLATFORM_VERSION` can
-select a specific simulator. Failed Appium cases save screenshots under
-`mobile/test-results/native/`; the workflow also uploads Espresso reports.
+simulator, run the fixture server, trust its generated certificate on that
+test device, install the matching Appium driver, then set `HUB_PLATFORM`,
+`HUB_FIXTURE_ORIGIN`, and `HUB_APP_PATH` and run `bun run test:native` from
+`mobile/`. The workflow uses
+`bash scripts/trust-test-fixture-ca.sh android <cert.pem>` or
+`bash scripts/trust-test-fixture-ca.sh ios <cert.pem> <simulator-name>` for
+that test-only CA setup. Android uses the debug APK and `uiautomator2`; iOS
+uses the simulator `.app` and `xcuitest`. `HUB_DEVICE_NAME` and (on iOS)
+`HUB_PLATFORM_VERSION` select a device. Failed Appium cases save screenshots
+under `mobile/test-results/native/`; CI uploads those, Espresso reports, and
+iOS `.xcresult` bundles.
 
-The initial native suite exercises shell startup, picker access, local entry
-management, Settings/back navigation, and rejection of `http:`, `file:`, and
-`javascript:` addresses. The biometric success/failure scenario runs on the
-iOS simulator, where the test enrolls its simulator biometric. Android skips
-that scenario by default because CI does not enroll a fingerprint; set
-`HUB_ANDROID_BIOMETRICS_ENROLLED=1` only on an emulator with a fingerprint
-already enrolled.
-The HTTPS fixture currently targets browser E2E only: its test certificate is
-not installed as a trusted native-emulator CA. Consequently native auth
-retention, two-origin cookie isolation, hostile-origin bridge denial and
-unreachable-server reporting are not yet exercised by Appium. Biometric
-success/failure also needs simulator enrollment controls and is not claimed by
-these checks. No custom Swift WebView bridge exists in this app; the Android
-Espresso smoke test checks the actual packaged WebView, while the
-`@capacitor/inappbrowser` isolated-container boundary remains an explicit
-native-security test gap rather than a browser-test claim.
+The Appium scenarios cover local add/name/persist/edit/reorder/select/remove,
+session retention after app relaunch, two-origin cookie isolation, Android Back
+through fixture detail then back to the picker, malformed and unsafe URL
+rejection, hostile-origin bridge denial, offline reporting, and biometric lock
+failure/success. The HTTPS fixture has deterministic sign-in, in-server
+history, a controlled hostile page, offline toggling, and a return-to-picker
+route. Native runs require its certificate to be trusted by the
+emulator/simulator; browser-only `ignoreHTTPSErrors` does not make a WebView
+trust it.
+
+The iOS project has an `AppNativeTests` XCTest target. Its app-delegate launch
+test is executable; bridge and biometric unit-test entries deliberately skip
+because those behaviors require the packaged InAppBrowser and an enrolled
+simulator biometric. Appium owns those integration scenarios. Espresso has
+equivalent named skips for the same integration limits and runs the packaged
+Android WebView smoke test. This app has no custom Swift/JavaScript bridge:
+user server pages must use the isolated `@capacitor/inappbrowser` container.
+Android biometric Appium checks skip unless
+`HUB_ANDROID_BIOMETRICS_ENROLLED=1` is set on an emulator with a fingerprint
+already enrolled; Android CI does not enroll one.
+
+Run the XCTest target on a simulator with:
+
+```bash
+xcodebuild -project ios/App/App.xcodeproj -scheme App \
+  -destination 'platform=iOS Simulator,name=iPhone 16' \
+  -derivedDataPath ios/test-derived CODE_SIGNING_ALLOWED=NO test
+```
+
+No emulator or simulator scenario was executed in this engineering turn. The
+held human follow-up records required device validation and native failures;
+the test sources and CI jobs are scaffolding, not evidence that these scenarios
+passed.
 
 ### App icons
 
