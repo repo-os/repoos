@@ -2,7 +2,7 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: review
+status: active
 needs_input: true
 needs_input_reason: evidence-gap-exhausted
 needs_input_detail: No handoff screenshots or concrete manual visual check are recorded for the changed email layout.
@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T02:02:47Z"
+updated_at: "2026-12-13T02:02:48Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1132.4s)"
 last_handoff_failure_sha: 7d883b7c707ca22b35bc13cecae7d3b821c2e9c5
 review_passes: 3
@@ -140,4 +140,3 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T02:00:45Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (1132.4s)
 - 2026-12-13T02:00:46Z · message_delivered: 2 message(s)
 - 2026-12-13T02:02:47Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: ## Verdict needs some work — EVIDENCE-GAP-ONLY: no visual check is recorded, and the latest handoff check failed. ## Relevance still relevant — The release email still needs to remove duplicate notes while preserving the full notes elsewhe… · stderr: 2026-12-13T02:00:49.766427Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-13T02:00:59.972979Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62
-- 2026-12-13T02:02:47Z · status active→review
