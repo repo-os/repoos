@@ -2,7 +2,7 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: review
+status: active
 needs_input: true
 needs_input_reason: evidence-gap-exhausted
 needs_input_detail: No handoff screenshots or concrete manual visual check are recorded for the changed email layout.
@@ -148,4 +148,3 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T11:39:30Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
 - 2026-12-13T11:39:30Z · message_delivered: 1 message(s)
 - 2026-12-13T11:39:38Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: This is a handoff failure for the engineer to resolve, not a review finding. The task is active, and this session is read-only; I won’t create the missing draft or rerun `repoos check`. The branch’s existing engineering report is recorded … · stderr: 2026-12-12T23:43:10.761774Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:17.932164Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:22.485115Z ERROR codex_cor…
-- 2026-12-13T11:39:39Z · status active→review
