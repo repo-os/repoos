@@ -18,7 +18,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-13T02:57:10Z"
+updated_at: "2026-12-13T02:57:45Z"
 review_passes: 5
 last_close_out_gate_ms: 283681
 last_close_out_gate_at: "2026-12-13T00:28:35.138Z"
@@ -215,3 +215,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-13T00:40:35Z · watchdog: escalated to needs_input · reviewer session died and the automatic retry did not recover it — the review agent may be misconfigured · next step: resume the session manually from the task's worktree and check for uncommitted work
 - 2026-12-13T02:00:44Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-13T02:57:10Z · status review→done
+- 2026-12-13T02:57:45Z · message_dropped: 1 queued message(s) discarded — task is done
