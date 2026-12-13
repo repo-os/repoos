@@ -3,6 +3,9 @@ id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
 status: review
+needs_input: true
+needs_input_reason: check-wait
+needs_input_detail: "waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 31m"
 priority: p2
 area: server
 assigned_to: ai
@@ -11,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T01:02:15Z"
+updated_at: "2026-12-13T01:03:07Z"
 review_passes: 2
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 1
@@ -126,3 +129,5 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T00:51:23Z · note: review pass 2: needs some work
 - 2026-12-13T01:01:14Z · watchdog: check wait escalated · waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-13T01:02:15Z · needs_input (check-wait) cleared for review again by human
+- 2026-12-13T01:02:30Z · watchdog: check wait escalated · waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 31m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-13T01:03:07Z · note: review pass 3: needs some work
