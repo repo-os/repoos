@@ -13,8 +13,6 @@ model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
 updated_at: "2026-12-13T00:50:41Z"
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/agent-review.test.ts > agent review before human sign-off (#0101) > routes reviewer chat to its own session and serves the conversation on bee — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: 9d6059c38c7056f85f4a88cbec827e5138096822
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 2
@@ -123,3 +121,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T00:31:07Z · body
 - 2026-12-13T00:31:16Z · CTO nudge: held — handoff gate is running
 - 2026-12-13T00:50:41Z · status active→review
+
