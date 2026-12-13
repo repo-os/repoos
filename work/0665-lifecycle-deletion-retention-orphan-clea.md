@@ -206,3 +206,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T06:31:56Z · orphaned run process stopped · pid 69636 · sleep 60 · cpu 0s · age 35s
 - 2026-12-13T06:31:56Z · orphaned run process stopped · pid 70161 · sleep 60 · cpu 0s · age 10s
 - 2026-12-13T06:44:01Z · message_queued at 2026-12-13T06:44:01.178Z
+- 2026-12-13T06:44:01Z · handoff failed · task-file handoff failed at check · repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1
