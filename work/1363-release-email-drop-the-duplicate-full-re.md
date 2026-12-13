@@ -186,3 +186,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T13:44:52Z · note: handoff requested (cli)
 - 2026-12-13T14:02:39Z · message_queued at 2026-12-13T14:02:39.228Z
 - 2026-12-13T14:02:39Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
+- 2026-12-13T14:02:39Z · message_delivered: 1 message(s)
