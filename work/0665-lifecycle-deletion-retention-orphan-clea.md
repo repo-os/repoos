@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1"
+last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -21,8 +23,6 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
 updated_at: "2026-12-13T06:44:01Z"
-last_handoff_failure_fingerprint: "check|repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
-last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 review_passes: 4
 review_rounds: 2
 review_failed_report_retries: 0
@@ -207,3 +207,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T06:31:56Z · orphaned run process stopped · pid 70161 · sleep 60 · cpu 0s · age 10s
 - 2026-12-13T06:44:01Z · message_queued at 2026-12-13T06:44:01.178Z
 - 2026-12-13T06:44:01Z · handoff failed · task-file handoff failed at check · repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1
+
