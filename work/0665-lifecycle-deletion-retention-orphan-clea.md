@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
+last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -19,8 +21,6 @@ model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
 updated_at: "2026-12-13T03:19:13Z"
 review_passes: 4
-last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: docs/attachment-lifecycle.md, docs/neon-object-storage.md, src/core/attachment-lifecycle.test.ts, src/core/storage/neon.test.ts, src/core/storage/neon.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
-last_handoff_failure_sha: ca02c9d4807f105cc8e21f10997b34391da61550
 review_rounds: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -188,3 +188,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T03:17:09Z · CTO nudge: held — handoff gate is running
 - 2026-12-13T03:19:13Z · message_queued at 2026-12-13T03:19:13.786Z
 - 2026-12-13T03:19:13Z · handoff failed · task-file handoff failed at check · repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:
+
