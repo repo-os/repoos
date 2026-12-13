@@ -2,7 +2,7 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: active
+status: review
 needs_input: true
 needs_input_reason: evidence-gap-exhausted
 needs_input_detail: No handoff screenshots or concrete manual visual check are recorded for the changed email layout.
@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T12:17:05Z"
+updated_at: "2026-12-13T12:17:06Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1132.4s)"
 last_handoff_failure_sha: 7d883b7c707ca22b35bc13cecae7d3b821c2e9c5
 review_passes: 3
@@ -158,3 +158,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T12:16:44Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
 - 2026-12-13T12:16:57Z · message_delivered: 1 message(s)
 - 2026-12-13T12:17:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS still reports the same missing engineering-report draft. This session is read-only, so I can’t create it or rerun the gate; the engineer must restore `.repoos/engineering-report-drafts/1363.md`, run `repoos check`, and request hando… · stderr: 2026-12-12T23:43:10.761774Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:17.932164Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:22.485115Z ERROR codex_cor…
+- 2026-12-13T12:17:06Z · status active→review
