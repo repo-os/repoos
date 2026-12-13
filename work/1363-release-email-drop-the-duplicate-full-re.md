@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T12:34:16Z"
+updated_at: "2026-12-13T12:51:41Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1132.4s)"
 last_handoff_failure_sha: 7d883b7c707ca22b35bc13cecae7d3b821c2e9c5
 review_passes: 3
@@ -164,3 +164,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T12:34:07Z · message_delivered: 1 message(s)
 - 2026-12-13T12:34:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Same handoff failure: `.repoos/engineering-report-drafts/1363.md` is missing. The reviewer session is read-only; the engineer must restore the draft, run `repoos check`, and request handoff again. · stderr: 2026-12-12T23:43:10.761774Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:17.932164Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:22.485115Z ERROR codex_cor…
 - 2026-12-13T12:34:16Z · note: handoff requested (cli)
+- 2026-12-13T12:51:41Z · message_queued at 2026-12-13T12:51:41.335Z
