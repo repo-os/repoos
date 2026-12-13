@@ -13,7 +13,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-13T00:30:23Z"
+updated_at: "2026-12-13T00:35:34Z"
 review_passes: 5
 last_close_out_gate_ms: 283681
 last_close_out_gate_at: "2026-12-13T00:28:35.138Z"
@@ -206,3 +206,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-13T00:30:23Z · note: review pass 5: good to go
 - 2026-12-13T00:30:23Z · status done→review
 - 2026-12-13T00:30:23Z · note: shots: skipped — visible change, no screenshots — the diff (0 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-13T00:35:34Z · watchdog: auto-retried dead reviewer session · the reviewer agent produced no report and its session ended — starting a fresh review
