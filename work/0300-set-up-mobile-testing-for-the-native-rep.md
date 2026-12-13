@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — Required native scenarios and XCTest coverage are missing.
@@ -17,7 +17,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-13T00:50:42Z"
+updated_at: "2026-12-13T02:57:43Z"
 review_passes: 3
 review_rounds: 2
 review_failed_report_retries: 0
@@ -156,3 +156,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-12T23:44:14Z · note: review pass 6: needs some work
 - 2026-12-12T23:44:14Z · needs_input
 - 2026-12-13T00:50:42Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-13T02:57:43Z · status review→active
