@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T02:58:27Z"
+updated_at: "2026-12-13T10:39:49Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1132.4s)"
 last_handoff_failure_sha: 7d883b7c707ca22b35bc13cecae7d3b821c2e9c5
 review_passes: 3
