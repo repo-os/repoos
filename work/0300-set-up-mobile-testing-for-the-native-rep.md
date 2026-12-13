@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -167,3 +167,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-13T06:37:51Z · message_queued at 2026-12-13T06:37:51.710Z
 - 2026-12-13T06:42:26Z · queued message undelivered for 184m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-13T06:42:26Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The unit and browser fixture suites pass, and the iOS project resolves with the new XCTest target. The requested scoped check has checkpointed the current tree and is running remote validation now; no native emulator or simulator run has b… · stderr: 2026-12-13T02:57:50.931896Z ERROR codex_core::util: Custom tool call output is missing for call id: call_08c46c58b8994771a67a2fce47bd00b7 2026-12-13T02:57:57.405580Z ERROR codex_core::util: Custom tool call output is missing for call id: call_08c46c58b8994771a67a2fce47bd00b7 2026-12-13T02:58:02.571602Z ERROR codex_cor…
+- 2026-12-13T06:42:26Z · status active→review
