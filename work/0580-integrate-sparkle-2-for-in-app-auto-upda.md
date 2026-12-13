@@ -2,7 +2,7 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: review
+status: done
 needs_input: true
 needs_input_reason: review-failed
 debug_tldr: "Close-out already published #0580 to main, so this review failed only because no worktree remained — move the task to done."
@@ -18,7 +18,7 @@ branch: feat/integrate-sparkle-2-for-in-app-auto-upda
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
-updated_at: "2026-12-13T02:00:44Z"
+updated_at: "2026-12-13T02:57:10Z"
 review_passes: 5
 last_close_out_gate_ms: 283681
 last_close_out_gate_at: "2026-12-13T00:28:35.138Z"
@@ -214,3 +214,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-13T00:35:34Z · watchdog: auto-retried dead reviewer session · the reviewer agent produced no report and its session ended — starting a fresh review
 - 2026-12-13T00:40:35Z · watchdog: escalated to needs_input · reviewer session died and the automatic retry did not recover it — the review agent may be misconfigured · next step: resume the session manually from the task's worktree and check for uncommitted work
 - 2026-12-13T02:00:44Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-13T02:57:10Z · status review→done
