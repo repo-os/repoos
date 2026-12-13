@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
-last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -19,7 +17,9 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-13T03:19:13Z"
+updated_at: "2026-12-13T03:22:09Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
+last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 review_passes: 4
 review_rounds: 2
 review_failed_report_retries: 0
@@ -188,4 +188,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T03:17:09Z · CTO nudge: held — handoff gate is running
 - 2026-12-13T03:19:13Z · message_queued at 2026-12-13T03:19:13.786Z
 - 2026-12-13T03:19:13Z · handoff failed · task-file handoff failed at check · repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:
-
+- 2026-12-13T03:22:09Z · CTO nudge: held — an undelivered message is already queued
