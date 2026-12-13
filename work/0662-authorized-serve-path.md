@@ -20,7 +20,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T22:56:50Z"
+updated_at: "2026-12-13T00:21:30Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -148,3 +148,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T22:33:12Z · message_delivered: 1 message(s)
 - 2026-12-12T22:55:52Z · body
 - 2026-12-12T22:56:50Z · message_queued at 2026-12-12T22:56:50.632Z
+- 2026-12-13T00:21:30Z · message_overdue: still queued after 60m without being delivered
