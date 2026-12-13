@@ -20,7 +20,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-13T06:31:26Z"
+updated_at: "2026-12-13T06:31:56Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:"
 last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 review_passes: 4
@@ -203,3 +203,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T06:31:26Z · orphaned run process stopped · pid 69295 · sleep 60 · cpu 0s · age 17s
 - 2026-12-13T06:31:26Z · orphaned run process stopped · pid 69370 · sleep 60 · cpu 0s · age 11s
 - 2026-12-13T06:31:26Z · orphaned run process stopped · pid 69425 · sleep 60 · cpu 0s · age 11s
+- 2026-12-13T06:31:56Z · orphaned run process stopped · pid 69636 · sleep 60 · cpu 0s · age 35s
