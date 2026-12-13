@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 782d0ba7631ec31e05684ece394a9195d81aedeb
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
@@ -17,8 +19,6 @@ model_override: gpt-6-luna
 created_at: "2026-09-28T18:44:08Z"
 updated_at: "2026-12-13T00:14:46Z"
 review_passes: 4
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 1a81d4fe0a496f8f86cd8d93692a78757115ecb1
 last_check_failure: "repoos check at 2026-12-12T21:18:18.299Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
 routing_switches: 1
@@ -199,3 +199,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-12T23:52:30Z · status active→review
 - 2026-12-12T23:52:33Z · note: shots: skipped — visible change, no screenshots — the diff (18 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-13T00:14:46Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+
