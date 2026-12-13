@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-13T07:00:28Z"
-review_passes: 4
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -19,6 +17,8 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
+updated_at: "2026-12-13T11:39:30Z"
+review_passes: 4
 review_rounds: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -180,4 +180,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-13T07:00:26Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0300.md
 - 2026-12-13T07:00:27Z · note: review pass 7: needs some work
 - 2026-12-13T07:00:28Z · needs_input
-
+- 2026-12-13T11:39:30Z · message_overdue: still queued after 60m without being delivered
