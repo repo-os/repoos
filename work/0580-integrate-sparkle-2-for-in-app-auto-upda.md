@@ -2,7 +2,7 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: done
+status: review
 priority: p1
 area: macos
 story: MacOS Native App
@@ -204,3 +204,4 @@ Held human task #1365 covers production Sparkle key provisioning, Apple credenti
 - 2026-12-13T00:28:37Z · note: RepoOS checkpoint-committed repoos.toml on main during close-out
 - 2026-12-13T00:29:22Z · status done→done, release:success
 - 2026-12-13T00:30:23Z · note: review pass 5: good to go
+- 2026-12-13T00:30:23Z · status done→review
