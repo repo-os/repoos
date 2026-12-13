@@ -132,3 +132,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T01:02:30Z · watchdog: check wait escalated · waiting: waiting for a Playwright slot — position 2 (1 ahead); wait exceeds the handoff deadline for 31m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-13T01:03:07Z · note: review pass 3: needs some work
 - 2026-12-13T01:33:29Z · status review→active
+- 2026-12-13T01:33:46Z · note: handoff requested (cli)
