@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-13T00:51:23Z"
+review_passes: 2
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -11,10 +13,8 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T00:51:23Z"
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 1
-review_passes: 1
 handoff_signal_retry_count: 2
 dev_error_count: 4
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -124,3 +124,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T00:50:42Z · message_queued at 2026-12-13T00:50:42.885Z
 - 2026-12-13T00:50:43Z · note: shots: skipped — visible change, no screenshots — the diff (7 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-13T00:51:23Z · note: review pass 2: needs some work
+
