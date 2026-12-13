@@ -135,3 +135,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T01:33:46Z · note: handoff requested (cli)
 - 2026-12-13T02:00:45Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-13T02:00:45Z · message_queued at 2026-12-13T02:00:45.419Z
+- 2026-12-13T02:00:45Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (1132.4s)
