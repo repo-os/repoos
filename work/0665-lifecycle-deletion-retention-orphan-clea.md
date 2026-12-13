@@ -191,3 +191,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T03:22:09Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-13T05:47:58Z · queued message undelivered for 149m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-13T05:47:59Z · status active→review
+- 2026-12-13T05:47:59Z · message_delivered: 1 message(s)
