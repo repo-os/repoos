@@ -187,3 +187,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T03:15:12Z · note: handoff requested (cli)
 - 2026-12-13T03:17:09Z · CTO nudge: held — handoff gate is running
 - 2026-12-13T03:19:13Z · message_queued at 2026-12-13T03:19:13.786Z
+- 2026-12-13T03:19:13Z · handoff failed · task-file handoff failed at check · repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:
