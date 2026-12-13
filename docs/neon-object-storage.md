@@ -126,7 +126,7 @@ but a moved clone cannot infer that old path. Migrate such objects while the
 original checkout or its local mirror is available.
 
 Cross-repository and cross-instance isolation, and the negative tests proving
-them, are slice 5 (#0662); repository identity comes from the origin remote and
+them, are slice 5 (#0662); repository identity comes from the configured remote set and
 instance identity from the configured prefix.
 
 ## Open questions this task resolves

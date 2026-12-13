@@ -6,6 +6,7 @@ import { DEFAULT_STORAGE_PROVIDER_ID } from "./storage/index.js";
 import {
   createResilientAttachmentProvider,
   recordAttachmentCloudPut,
+  sweepAttachmentOrphans,
 } from "./attachment-resilience.js";
 
 export type InputStatus = "new" | "reviewing" | "processed";
@@ -328,6 +329,11 @@ export function saveInputAttachment(
  */
 export function removeInputAttachments(c: RepoOSConfig, id: string): void {
   attachments(c).removeNamespace(id);
+  sweepAttachmentOrphans(
+    join(c.root, inputRoot(c)),
+    c.storage?.provider ?? DEFAULT_STORAGE_PROVIDER_ID,
+    listInputs(c).map((input) => input.id),
+  );
 }
 
 function mimeForName(name: string): string {

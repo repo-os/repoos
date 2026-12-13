@@ -85,7 +85,7 @@ export function createResilientAttachmentProvider(
     if (configuredId !== DEFAULT_STORAGE_PROVIDER_ID) {
       // An unavailable cloud provider is a read/write fallback, not permission
       // to erase the only surviving local originals during cloud cleanup.
-      return { ...resolved.provider, remove: () => false, removeNamespace: () => {} };
+      return { ...resolved.provider, remove: () => false, removeNamespace: () => {}, listNamespaces: () => [] };
     }
     return resolved.provider;
   }
@@ -117,6 +117,9 @@ export function createResilientAttachmentProvider(
     removeNamespace(namespace) {
       remote.removeNamespace(namespace);
     },
+    listNamespaces() {
+      return remote.listNamespaces?.() ?? [];
+    },
     localPath(namespace, name) {
       return local.localPath?.(namespace, name) ?? null;
     },
@@ -126,6 +129,48 @@ export function createResilientAttachmentProvider(
       return local.size?.(namespace, name) ?? null;
     },
   };
+}
+
+/** Delete cloud namespaces not referenced by any surviving parent. Called after record deletion. */
+export function sweepAttachmentOrphans(
+  baseDir: string,
+  configuredId: string,
+  liveNamespaces: Iterable<string>,
+): string[] {
+  const provider = createResilientAttachmentProvider(baseDir, configuredId);
+  const listNamespaces = provider.listNamespaces;
+  if (!listNamespaces || provider.status?.().available === false) return [];
+  const live = new Set(liveNamespaces);
+  let candidates: string[];
+  try {
+    candidates = listNamespaces().filter((namespace) => !live.has(namespace));
+  } catch {
+    return [];
+  }
+  const attempt = (namespaces: Iterable<string>) => {
+    for (const namespace of namespaces) {
+      try {
+        provider.removeNamespace(namespace);
+      } catch {
+        // Preserve the record deletion; a later deletion trigger can retry.
+      }
+    }
+  };
+  attempt(candidates);
+  // Re-list once so transient delete failures are retried during this trigger.
+  let remaining: Set<string>;
+  try {
+    remaining = new Set(listNamespaces());
+  } catch {
+    return [];
+  }
+  attempt(candidates.filter((namespace) => remaining.has(namespace)));
+  try {
+    const afterRetry = new Set(listNamespaces());
+    return candidates.filter((namespace) => !afterRetry.has(namespace));
+  } catch {
+    return [];
+  }
 }
 
 /** UI label values — only `pending` and `available`; local-only omits a badge. */

@@ -14,7 +14,7 @@ import { randomUUID } from "node:crypto";
 import { extname, join } from "node:path";
 import type { RepoOSConfig } from "./types.js";
 import { DEFAULT_STORAGE_PROVIDER_ID } from "./storage/index.js";
-import { createResilientAttachmentProvider } from "./attachment-resilience.js";
+import { createResilientAttachmentProvider, sweepAttachmentOrphans } from "./attachment-resilience.js";
 
 /** Object names for new attachments: `att_<uuid>.<ext>`. */
 export const STABLE_ATTACHMENT_OBJECT_RE =
@@ -85,15 +85,25 @@ export function removeTaskAttachments(
   config: RepoOSConfig,
   taskId: string,
   remainingTaskMarkdown: Iterable<string>,
+  liveTaskIds: Iterable<string> = [],
 ): void {
   const escapedId = taskId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // Conservatively preserve any route reference, including ordinary links,
   // reference definitions and HTML; deletion must not break another record.
   const route = new RegExp(`/api/tasks/${escapedId}/attachments/`, "i");
-  for (const markdown of remainingTaskMarkdown) {
-    if (route.test(markdown)) return;
+  const live = new Set(liveTaskIds);
+  const references = [...remainingTaskMarkdown];
+  let taskStillReferenced = false;
+  for (const markdown of references) {
+    if (route.test(markdown)) taskStillReferenced = true;
+    for (const match of markdown.matchAll(/\/api\/tasks\/([^/]+)\/attachments\//g)) {
+      live.add(match[1]);
+    }
   }
-  taskAttachmentStore(config).removeNamespace(taskId);
+  const store = taskAttachmentStore(config);
+  if (taskStillReferenced) live.add(taskId);
+  else store.removeNamespace(taskId);
+  sweepAttachmentOrphans(join(config.root, config.workDir), config.storage?.provider ?? DEFAULT_STORAGE_PROVIDER_ID, live);
 }
 
 /**

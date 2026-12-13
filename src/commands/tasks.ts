@@ -1362,6 +1362,7 @@ export async function cmdRm(args: string[]): Promise<void> {
         .getTasks()
         .filter((candidate) => candidate.id !== task.id)
         .map((candidate) => candidate.body),
+      repoos.getTasks().filter((candidate) => candidate.id !== task.id).map((candidate) => candidate.id),
     );
     console.log("  " + c.green("deleted ") + c.dim("#" + task.id) + "  " + task.title);
   } catch (err) {

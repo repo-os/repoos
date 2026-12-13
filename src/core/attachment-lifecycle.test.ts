@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRepoOS } from "./repoos.js";
 import { createInput, removeInputAttachments, saveInputAttachment } from "./input.js";
-import { createResilientAttachmentProvider } from "./attachment-resilience.js";
+import { createResilientAttachmentProvider, sweepAttachmentOrphans } from "./attachment-resilience.js";
 import { localStorageProvider } from "./storage/local.js";
 import { registerStorageProvider, unregisterStorageProvider } from "./storage/index.js";
 import { deleteTaskFile } from "../server/write.js";
@@ -134,18 +134,59 @@ describe("attachment lifecycle (#0665)", () => {
     }
   });
 
+  it("sweeps pre-existing cloud orphans on deletion and retries namespaces left by a failed delete", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-sweep-"));
+    const namespaces = new Set(["orphan-before", "orphan-failed", "live"]);
+    let failFirstDelete = true;
+    const sweepId = "lifecycle-sweep-cloud";
+    registerStorageProvider(sweepId, () => ({
+      id: sweepId,
+      put: () => ({}),
+      get: () => null,
+      list: () => [],
+      remove: () => false,
+      removeNamespace: (namespace) => {
+        if (namespace === "orphan-failed" && failFirstDelete) {
+          failFirstDelete = false;
+          return;
+        }
+        namespaces.delete(namespace);
+      },
+      listNamespaces: () => [...namespaces],
+    }));
+    try {
+      expect(sweepAttachmentOrphans(join(root, "work"), sweepId, ["live"])).toEqual([
+        "orphan-before",
+        "orphan-failed",
+      ]);
+      expect(namespaces.has("orphan-before")).toBe(false);
+      expect(namespaces.has("orphan-failed")).toBe(false);
+      expect(namespaces.has("live")).toBe(true);
+    } finally {
+      unregisterStorageProvider(sweepId);
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("removes a cloud input namespace while retaining local originals and other inputs", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-"));
     const cloudRoot = mkdtempSync(join(tmpdir(), "repoos-lifecycle-cloud-"));
-    registerStorageProvider(providerId, () => ({
-      ...localStorageProvider(cloudRoot),
-      id: providerId,
-    }));
+    let cloudNamespaces: string[] = [];
+    registerStorageProvider(providerId, () => {
+      const store = localStorageProvider(cloudRoot);
+      return {
+        ...store,
+        id: providerId,
+        listNamespaces: () => cloudNamespaces,
+      };
+    });
     try {
       const repo = createRepoOS(root);
       repo.config.storage = { provider: providerId };
       const input = createInput(repo.config, "first");
       const other = createInput(repo.config, "second");
+      cloudNamespaces = [input.id, other.id, "orphan-before-deletion"];
+      localStorageProvider(cloudRoot).put("orphan-before-deletion", "stale.png", Buffer.from("orphan"));
       saveInputAttachment(
         repo.config,
         input.id,
@@ -162,6 +203,7 @@ describe("attachment lifecycle (#0665)", () => {
       const cloud = localStorageProvider(cloudRoot);
       removeInputAttachments(repo.config, input.id);
       expect(cloud.get(input.id, "image.png")).toBeNull();
+      expect(cloud.get("orphan-before-deletion", "stale.png")).toBeNull();
       expect(local.get(input.id, "image.png")?.toString()).toBe("first");
       expect(cloud.get(other.id, "image.png")?.toString()).toBe("second");
       expect(

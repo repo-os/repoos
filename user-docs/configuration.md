@@ -1886,8 +1886,11 @@ Deleting a task or input removes its Markdown record and triggers removal of
 that record's attachment namespace. Local-only deletion removes the local
 attachment bytes; cloud-mode deletion attempts to remove remote objects and
 retains local originals. There is no soft-delete grace period. Remote namespace
-removal is best-effort; RepoOS has no retry queue or scheduled orphan sweep, so
-failed deletions and older orphan objects can remain. Before task cleanup,
+removal is best-effort. Each task/input deletion triggers an inventory sweep
+that removes unreferenced cloud namespaces and retries failed namespace removal
+once. There is no scheduled sweep or durable retry queue, so persistent provider
+failures can leave objects until a later deletion trigger or operator cleanup.
+The sweep never deletes local originals. Before task cleanup,
 RepoOS checks remaining task Markdown and preserves the namespace if another
 task still references it.
 

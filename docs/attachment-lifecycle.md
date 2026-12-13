@@ -1,8 +1,8 @@
 # Attachment lifecycle (#0665)
 
 Attachment bytes are separate from task/input Markdown. Deleting a record is
-not the same operation as deleting every copy of its attachments, and there is
-currently no general retention service or scheduled orphan collector.
+not the same operation as deleting every copy of its attachments. There is no
+time-based retention service; cloud orphan inventory is swept on record deletion.
 
 ## Deletion and retention
 
@@ -36,15 +36,16 @@ resolve.
 
 ## Orphans and cleanup
 
-There is no scheduled or startup orphan sweep or bucket-wide parent/reference
-inventory. The only sweep trigger is successful task or input record deletion:
-after unlinking the record, RepoOS asks the configured provider to remove that
-record's namespace. A successful request removes the namespace immediately.
-The lifecycle tests demonstrate this trigger for task and input cleanup. It does
-not discover objects left behind by an earlier failed deletion or by a parent
-record removed outside RepoOS; those objects remain until a user or operator
-removes them through the storage provider. A failed deletion is not queued or
-retried automatically. Before task cleanup,
+There is no scheduled or startup sweep. After a task or input record is deleted,
+RepoOS lists cloud namespaces for that attachment base, compares them with all
+surviving task ids/references or input ids, and deletes namespaces with no
+surviving parent. This catches pre-existing orphans and retries a namespace
+left behind by a transient failed deletion on a later deletion trigger (the
+current trigger retries once immediately). If listing or deletion keeps
+failing, there is no durable retry queue; run another deletion-triggered sweep
+or remove the objects through the storage provider. Local originals are never
+enumerated or removed by the cloud sweep. Lifecycle and Neon tests cover
+inventory, orphan removal, retry, and preservation of live namespaces. Before task cleanup,
 RepoOS checks other task Markdown for attachment references to that task; if
 any remain, it preserves that namespace rather than breaking those references.
 Cleanup is scoped to the deleted record id and never deletes another id's
@@ -54,8 +55,8 @@ The resilient cloud provider's `remove` and `removeNamespace` target only the
 remote provider; they do not delete the local mirror. Conversely, local-only
 provider removal deletes local files. Neon namespace removal is best-effort:
 provider listing/deletion failures are swallowed by the storage interface and
-can leave remote objects behind. There is no retry queue or periodic cleanup
-for failed deletions or orphan objects predating this deletion trigger.
+can leave remote objects behind. There is no durable retry queue or periodic
+cleanup for persistent provider failures.
 
 ## Clone, move, restore, and worktrees
 
@@ -67,8 +68,8 @@ credentials, endpoint/bucket, and prefix.
 
 Neon object keys use the sorted configured Git remote set and the logical
 attachment base (`work` or `inputs`), not the checkout's absolute path. Forks
-that keep the upstream as `origin` remain isolated when their fork remote is
-configured. Repositories without remotes fall back to a path-derived identity
+that keep the upstream as `origin` remain isolated when each fork's own remote
+is configured. Repositories without remotes fall back to a path-derived identity
 and are not portable. Moving or cloning a repository with the same remotes,
 provider configuration, credentials, endpoint/bucket, and prefix therefore
 addresses the same cloud objects. Existing objects written under the former path-derived key

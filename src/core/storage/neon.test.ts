@@ -395,6 +395,13 @@ describe("Neon provider implements the StorageProvider contract", () => {
     expect(calls[1].request.url).toContain("continuation-token=TOK");
   });
 
+  it("lists namespaces for the explicit orphan sweep", () => {
+    const root = `${baseDiscriminator(BASE)}/`;
+    const xml = `<ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>${root}orphan/a.png</Key></Contents><Contents><Key>${root}live/b.png</Key></Contents></ListBucketResult>`;
+    const { provider } = build([() => ({ status: 200, body: Buffer.from(xml) })]);
+    expect(provider.listNamespaces?.()).toEqual(["live", "orphan"]);
+  });
+
   it("REMOVE deletes one object and reports success on 204", () => {
     const { provider, calls } = build([() => ({ status: 204 })]);
     expect(provider.remove("0123", "a.png")).toBe(true);

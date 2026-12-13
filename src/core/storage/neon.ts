@@ -390,6 +390,27 @@ export function neonStorageProvider(
         // Idempotent by contract; failed deletion leaves remote objects in place.
       }
     },
+    listNamespaces() {
+      if (!isNeonCredential(credential)) return [];
+      const roots = [
+        `/${[credential.prefix, baseDiscriminator(baseDir)].filter(Boolean).join("/")}/`,
+        `/${[credential.prefix, legacyBaseDiscriminator(resolve(baseDir))].filter(Boolean).join("/")}/`,
+      ];
+      const found = new Set<string>();
+      try {
+        for (const root of new Set(roots)) {
+          const head = root.replace(/^\//, "");
+          for (const key of listAllKeys(credential, root)) {
+            const rest = key.slice(head.length);
+            const slash = rest.indexOf("/");
+            if (slash > 0) found.add(rest.slice(0, slash));
+          }
+        }
+      } catch {
+        return [];
+      }
+      return [...found].sort();
+    },
     // A remote provider has no local path and no cheap size without a HEAD, so
     // it omits `localPath` and provides `size` via a signed HeadObject.
     size(namespace, name) {
