@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-13T04:28:45Z"
+updated_at: "2026-12-13T06:37:51Z"
 review_passes: 3
 review_rounds: 2
 review_failed_report_retries: 0
@@ -59,6 +59,9 @@ Establish a repeatable test strategy and automation harness for the native mobil
 
 ## Notes for AI
 Start with the pieces that need no device: Vitest for native-shell logic, the HTTPS fixture server with deterministic auth hooks, and the PR vs nightly/release test tiers with documented commands. Add the Appium/WebdriverIO, XCTest and Espresso scaffolding and scenarios, but do not claim a native E2E passes unless it actually ran on an emulator or simulator; use the shared simulator guide (user-docs/shared-ios-host.md) and never stop a shared emulator. Anything that needs a real device goes in a held human task. Add no runtime dependency to the main package.
+
+## Native validation status
+No emulator or simulator scenarios were run during this implementation turn. Appium coverage is now written for all required native flows; Android PR CI and iOS nightly/release CI install the fixture CA and run the platform suite. XCTest/Espresso lifecycle/smoke checks run where configured; their bridge/biometric test entries are explicitly skipped/ignored because those behaviors require the packaged isolated InAppBrowser and enrolled device biometrics. Android biometric E2E remains conditional on a pre-enrolled fingerprint. The held human follow-up is #1366; it owns actual simulator/emulator results and any fixes. Do not treat source or CI configuration as proof of a native pass.
 
 ## Activity
 
@@ -159,3 +162,4 @@ Start with the pieces that need no device: Vitest for native-shell logic, the HT
 - 2026-12-13T03:38:38Z · message_queued at 2026-12-13T03:38:38.990Z
 - 2026-12-13T03:38:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-13T04:28:45Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-13T06:37:51Z · body: Native validation status (added)
