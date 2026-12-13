@@ -163,3 +163,5 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-13T03:38:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-13T04:28:45Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-13T06:37:51Z · body: Native validation status (added)
+- 2026-12-13T06:37:51Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-13T06:37:51Z · message_queued at 2026-12-13T06:37:51.710Z
