@@ -2,13 +2,11 @@
 id: "0580"
 title: Integrate Sparkle 2 for in-app auto-update in RepoOS Hub
 type: feature
-status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — Remove the stray profiling artifact before sign-off.
+status: done
 priority: p1
 area: macos
 story: MacOS Native App
+merged_commit: 782d0ba7631ec31e05684ece394a9195d81aedeb
 assigned_to: ai
 created_by: ""
 branch: feat/integrate-sparkle-2-for-in-app-auto-upda
