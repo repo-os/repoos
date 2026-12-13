@@ -17,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-13T03:17:09Z"
+updated_at: "2026-12-13T03:19:13Z"
 review_passes: 4
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: docs/attachment-lifecycle.md, docs/neon-object-storage.md, src/core/attachment-lifecycle.test.ts, src/core/storage/neon.test.ts, src/core/storage/neon.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: ca02c9d4807f105cc8e21f10997b34391da61550
@@ -186,3 +186,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T03:15:12Z · message_delivered: 1 message(s)
 - 2026-12-13T03:15:12Z · note: handoff requested (cli)
 - 2026-12-13T03:17:09Z · CTO nudge: held — handoff gate is running
+- 2026-12-13T03:19:13Z · message_queued at 2026-12-13T03:19:13.786Z
