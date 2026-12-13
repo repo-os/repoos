@@ -2,7 +2,7 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: active
+status: review
 priority: p2
 area: server
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: github copilot
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-12T18:30:02Z"
+updated_at: "2026-12-13T00:50:40Z"
 ---
 ## Goal
 In the v0.5.103 release email the "Highlights" and "Full release notes" sections repeat the same bullets (and the TL;DR repeats the first two as well). Nick asked to drop "Full release notes" from the email and keep Highlights.
@@ -40,3 +40,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-12T18:29:56Z · status inbox→ready
 - 2026-12-12T18:29:59Z · cli_override, model_override
 - 2026-12-12T18:30:02Z · status ready→active, branch
+- 2026-12-13T00:50:40Z · status active→review
