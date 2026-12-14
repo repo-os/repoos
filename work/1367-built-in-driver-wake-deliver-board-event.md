@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-14T17:22:01Z"
+updated_at: "2026-12-14T17:22:33Z"
 ---
 ## Problem
 
@@ -54,7 +54,12 @@ No restarts and no errors.
 - [ ] No wake is sent while a turn is in progress.
 - [ ] A socket outage queues events and delivers one batch later.
 
+## Notes for AI
+Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/server/board-events.ts) and driver registration (#1360, #1361). Port the prototype's behaviour (ignore `attention.updated`, 60 s batch window, max 12 lines, 180 s minimum interval, wait while a turn is in progress, reconnect per delivery, backoff) into the server rather than shipping the sidecar. Keep wake delivery advisory and optional: a driver without a wake method behaves as today. Store the wake method with the driver registration under `.repoos/` (gitignored), never in git. Document the wake methods in `docs/driver-notes.md` and `user-docs/cli.md`, and tell chat-based drivers not to start their own watch. Use fakes or recorded sessions in tests; do not send test wakes to a real user's Codex or Claude chat, because each wake pings their phone.
+
+
 ## Activity
 
 - 2026-12-14T17:21:59Z · created · t@t
 - 2026-12-14T17:22:01Z · needs_input
+- 2026-12-14T17:22:33Z · body: Notes for AI (added)
