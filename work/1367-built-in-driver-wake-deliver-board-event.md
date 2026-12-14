@@ -3,9 +3,6 @@ id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -63,3 +60,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-14T17:21:59Z · created · t@t
 - 2026-12-14T17:22:01Z · needs_input
 - 2026-12-14T17:22:33Z · body: Notes for AI (added)
+- 2026-12-14T17:22:33Z · needs_input
