@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-14T18:37:18Z"
+updated_at: "2026-12-14T18:37:33Z"
 ---
 ## Problem
 `launchWebkit()` in `src/commands/ui-harness.ts` acquires a cross-process Playwright slot (`acquirePlaywrightSlot`, #0836) and only releases it (a) when `@playwright/test` cannot be required, or (b) from the wrapped `browser.close()`. If `playwright.webkit.launch({ headless: true })` itself throws (WebKit installed but host libraries missing, corrupt browser cache, launch timeout), the slot is never released. The holder pid is the long-lived `repoos serve` process, so the heartbeat stays fresh and the slot is never reclaimed as dead. Every later shot capture, UI handoff gate and ui-smoke run queues forever behind it.
@@ -40,7 +40,13 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - [ ] Regression test covers launch failure and slot reuse.
 - [ ] Stale playwright queue markers are removed once the wait ends.
 
+## Notes for AI
+- Keep the fix small and local to `launchWebkit()`; do not change slot semantics or limits (#0836).
+- Run `repoos check` and add the regression test next to the existing ui-harness tests.
+- Do not push or tag; this is a bug fix for the next patch release.
+
 ## Activity
 
 - 2026-12-14T18:37:17Z · created · t@t
 - 2026-12-14T18:37:18Z · needs_input
+- 2026-12-14T18:37:33Z · body: Notes for AI (added)
