@@ -3,9 +3,6 @@ id: "1368"
 title: "Playwright slot leaks when WebKit launch fails: every later screenshot waits forever"
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: server
 assigned_to: ai
@@ -50,3 +47,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-14T18:37:17Z · created · t@t
 - 2026-12-14T18:37:18Z · needs_input
 - 2026-12-14T18:37:33Z · body: Notes for AI (added)
+- 2026-12-14T18:37:33Z · needs_input
