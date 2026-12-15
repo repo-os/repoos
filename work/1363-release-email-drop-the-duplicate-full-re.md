@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T15:05:55Z"
+updated_at: "2026-12-15T15:09:53Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: rendered-contrast (600.1s)"
 last_handoff_failure_sha: f400b1ac20c1a34abaaca2103a8e11d95b80ea85
 review_passes: 3
@@ -233,3 +233,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T15:05:39Z · message_queued at 2026-12-15T15:05:39.212Z
 - 2026-12-15T15:05:40Z · handoff failed · ui-review handoff failed at check · repoos check failed: rendered-contrast (600.1s)
 - 2026-12-15T15:05:55Z · orphaned run process stopped · pid 45293 · bun run smoke · cpu 0s · age 14s
+- 2026-12-15T15:09:53Z · message_delivered: 1 message(s)
