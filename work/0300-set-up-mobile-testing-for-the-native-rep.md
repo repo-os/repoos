@@ -2,7 +2,9 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -204,3 +206,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-15T08:27:14Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-15T08:28:29Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-15T08:28:30Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The scoped check checkpointed the worktree and is running remote validation on that exact tree. I’m waiting for its result before requesting review. · stderr: 2026-12-15T08:21:30.877288Z ERROR codex_core::util: Custom tool call output is missing for call id: call_49b75db9d4a549a3b70cfb11b3064aec 2026-12-15T08:21:43.199685Z ERROR codex_core::util: Custom tool call output is missing for call id: call_49b75db9d4a549a3b70cfb11b3064aec 2026-12-15T08:21:50.606886Z ERROR codex_cor…
+- 2026-12-15T08:28:30Z · status active→review, needs_input
