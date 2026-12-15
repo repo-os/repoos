@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRepoOS } from "./repoos.js";
 import { createInput, removeInputAttachments, saveInputAttachment } from "./input.js";
+import { sweepAllAttachmentOrphans } from "./attachment-maintenance.js";
 import {
   createResilientAttachmentProvider,
   sweepAttachmentOrphans,
@@ -204,6 +205,54 @@ describe("attachment lifecycle (#0665)", () => {
       expect(result.inputs).toEqual(["stale-input"]);
       expect(taskNamespaces).toEqual(new Set(["live-task", "referenced-task"]));
       expect(inputNamespaces).toEqual(new Set(["live-input"]));
+    } finally {
+      unregisterStorageProvider(sweepId);
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("manual repository sweep removes pre-existing orphans and preserves local originals", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-manual-sweep-"));
+    const taskNamespaces = new Set<string>();
+    const inputNamespaces = new Set<string>();
+    const sweepId = "lifecycle-manual-sweep-cloud";
+    try {
+      const repo = createRepoOS(root);
+      repo.config.storage = { provider: sweepId };
+      const live = repo.createTask({ title: "live task" });
+      repo.createTask({
+        title: "reference holder",
+        body: "![kept](/api/tasks/deleted-task/attachments/kept.png)",
+      });
+      const input = createInput(repo.config, "live input");
+      taskNamespaces.add(live.id);
+      taskNamespaces.add("deleted-task");
+      taskNamespaces.add("task-orphan");
+      inputNamespaces.add(input.id);
+      inputNamespaces.add("input-orphan");
+      registerStorageProvider(sweepId, (baseDir) => ({
+        id: sweepId,
+        put: () => ({}),
+        get: () => null,
+        list: () => [],
+        remove: () => false,
+        removeNamespace(namespace) {
+          (baseDir.endsWith("work") ? taskNamespaces : inputNamespaces).delete(namespace);
+        },
+        listNamespaces: () => [...(baseDir.endsWith("work") ? taskNamespaces : inputNamespaces)],
+      }));
+      const workLocal = localStorageProvider(join(root, repo.config.workDir));
+      const inputLocal = localStorageProvider(join(root, repo.config.inputsDir ?? "inputs"));
+      workLocal.put("task-orphan", "a.png", Buffer.from("local task"));
+      inputLocal.put("input-orphan", "a.png", Buffer.from("local input"));
+
+      const report = sweepAllAttachmentOrphans(repo.config);
+      expect(report.work.removed).toEqual(["task-orphan"]);
+      expect(report.inputs.removed).toEqual(["input-orphan"]);
+      expect(taskNamespaces).toEqual(new Set([live.id, "deleted-task"]));
+      expect(inputNamespaces).toEqual(new Set([input.id]));
+      expect(workLocal.get("task-orphan", "a.png")?.toString()).toBe("local task");
+      expect(inputLocal.get("input-orphan", "a.png")?.toString()).toBe("local input");
     } finally {
       unregisterStorageProvider(sweepId);
       rmSync(root, { recursive: true, force: true });

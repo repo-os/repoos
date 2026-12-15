@@ -1876,13 +1876,14 @@ Set these in `.env` (gitignored) or a machine secret store:
 | `REPOOS_NEON_STORAGE_ACCESS_KEY_ID` | The storage credential's S3 access key id (`token_id`). |
 | `REPOOS_NEON_STORAGE_SECRET_ACCESS_KEY` | The storage credential's S3 secret access key. |
 | `REPOOS_NEON_STORAGE_PREFIX` | Optional key prefix isolating this instance's objects. |
+| `REPOOS_NEON_STORAGE_REPOSITORY_ID` | Required stable repository identity. Reuse it on clones/worktrees of one repository; set a distinct value for every fork, including forks with identical Git remotes. |
 
 The endpoint, region and bucket come from the branch's storage state in the Neon
 Console or `GET /projects/{project}/branches/{branch}/storage`; the access key
 and secret come from a storage-scoped credential
 (`neon credentials create --scope storage:read --scope storage:write`). Full
 verified details, limits and pricing: [`docs/neon-object-storage.md`](https://github.com/repoos/repoos/blob/main/docs/neon-object-storage.md).
-Until every required variable is set, `neon` reports itself unavailable and
+Until every required variable, including the repository ID, is set, `neon` reports itself unavailable and
 attachments continue to use local storage.
 
 When `neon` is configured and in effect, attachment bytes are still written to

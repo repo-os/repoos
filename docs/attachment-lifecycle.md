@@ -54,6 +54,11 @@ any remain, it preserves that namespace rather than breaking those references.
 Cleanup is scoped to the deleted record id and never deletes another id's
 namespace.
 
+An operator can trigger the same inventory sweep immediately with
+`repoos attachments sweep`. It prints per-base skipped reasons if cloud storage
+is local-only or unavailable; after credentials or connectivity are restored,
+run it again to retry remaining orphans.
+
 The resilient cloud provider's `remove` and `removeNamespace` target only the
 remote provider; they do not delete the local mirror. Conversely, local-only
 provider removal deletes local files. Neon namespace removal is best-effort:
@@ -69,15 +74,16 @@ The local provider's `.attachments` data is gitignored and is not included in a
 clone. Neon objects require the new server to have the same provider selection,
 credentials, endpoint/bucket, and prefix.
 
-Neon object keys use the sorted configured Git remote set and the logical
-attachment base (`work` or `inputs`), not the checkout's absolute path. Forks
-that keep the upstream as `origin` remain isolated when each fork's own remote
-is configured. Repositories without remotes fall back to a path-derived identity
-and are not portable. Moving or cloning a repository with the same remotes,
+Neon object keys use `REPOOS_NEON_STORAGE_REPOSITORY_ID` and the logical
+attachment base (`work` or `inputs`), not the checkout's absolute path. Set the
+same ID on every clone/worktree of one repository and a different ID for each
+fork, including forks whose configured remotes are identical. Repositories
+without this ID cannot use Neon. Moving or cloning a repository with the same ID,
 provider configuration, credentials, endpoint/bucket, and prefix therefore
-addresses the same cloud objects. Existing objects written under the former path-derived key
-remain readable at their original path; they are not automatically discoverable
-from a different path unless migrated while the old location or a local original
+addresses the same cloud objects. Objects written with an older remote-set key
+remain readable through the compatibility fallback. Objects written with an
+absolute-path key remain readable at their original path, but a moved clone
+cannot infer that path; migrate those while the old location or a local original
 is available.
 
 Restoring a task after deletion can use the preserved local original in cloud

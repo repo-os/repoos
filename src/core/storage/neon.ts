@@ -81,17 +81,15 @@ function isSafeSegment(value: string): boolean {
 }
 
 /**
- * A short discriminator for the repo and attachment base. The complete sorted
- * Git remote set is the portable repo identity: clones share it, while forks
- * that retain an upstream as origin remain isolated by their fork remote.
- * Repositories without remotes fall back to their absolute base path.
+ * A short discriminator for the repo and attachment base. The configured
+ * repository ID is stable across clones and is explicitly unique across forks,
+ * including forks that retain identical Git remotes.
  */
-export function baseDiscriminator(baseDir: string): string {
-  const absoluteBase = resolve(baseDir);
-  const identity = repositoryIdentity(absoluteBase);
-  if (identity.startsWith("path:")) return legacyBaseDiscriminator(absoluteBase);
-  const logicalBase = logicalBaseName(absoluteBase);
-  return createHash("sha256").update(`${identity}\0${logicalBase}`).digest("hex").slice(0, 16);
+export function baseDiscriminator(baseDir: string, repositoryId: string): string {
+  return createHash("sha256")
+    .update(`repo:${repositoryId.trim()}\0${logicalBaseName(resolve(baseDir))}`)
+    .digest("hex")
+    .slice(0, 16);
 }
 
 function logicalBaseName(baseDir: string): string {
@@ -106,15 +104,10 @@ function legacyBaseDiscriminator(baseDir: string): string {
     .slice(0, 16);
 }
 
-const repositoryIdentities = new Map<string, string>();
-
-function repositoryIdentity(baseDir: string): string {
-  const cached = repositoryIdentities.get(baseDir);
-  if (cached) return cached;
-
-  let identity: string;
+/** Key identity used by the prior remote-set implementation, read-only fallback. */
+function previousRemoteBaseDiscriminator(baseDir: string): string | null {
   try {
-    let gitDir = baseDir;
+    let gitDir = resolve(baseDir);
     while (!existsSync(gitDir) && dirname(gitDir) !== gitDir) gitDir = dirname(gitDir);
     const remotes = execFileSync("git", ["-C", gitDir, "remote", "-v"], {
       encoding: "utf8",
@@ -125,25 +118,39 @@ function repositoryIdentity(baseDir: string): string {
       .map((line) => line.trim().replace(/\s+\((fetch|push)\)$/, ""))
       .filter(Boolean);
     const stableRemotes = [...new Set(remotes)].sort();
-    identity = stableRemotes.length ? `remotes:${stableRemotes.join("\n")}` : `path:${baseDir}`;
+    if (!stableRemotes.length) return null;
+    return createHash("sha256")
+      .update(`remotes:${stableRemotes.join("\n")}\0${logicalBaseName(resolve(baseDir))}`)
+      .digest("hex")
+      .slice(0, 16);
   } catch {
-    identity = `path:${baseDir}`;
+    return null;
   }
-  // A missing Git binary, absent remotes or transient failure may be repaired
-  // while the server is running. Never cache a path fallback permanently.
-  if (!identity.startsWith("path:")) repositoryIdentities.set(baseDir, identity);
-  return identity;
+}
+
+function legacyBaseDiscriminators(baseDir: string): string[] {
+  return [
+    ...new Set([
+      previousRemoteBaseDiscriminator(baseDir),
+      legacyBaseDiscriminator(resolve(baseDir)),
+    ]),
+  ].filter((value): value is string => value !== null);
 }
 
 /** The object key for `namespace/name` under this credential's prefix. */
 export function neonObjectKey(
-  cred: Pick<NeonStorageCredentials, "prefix">,
+  cred: Pick<NeonStorageCredentials, "prefix" | "repositoryId">,
   baseDir: string,
   namespace: string,
   name: string,
 ): string | null {
   if (!isSafeSegment(namespace) || !isSafeSegment(name)) return null;
-  const parts = [cred.prefix, baseDiscriminator(baseDir), namespace, name].filter(Boolean);
+  const parts = [
+    cred.prefix,
+    baseDiscriminator(baseDir, cred.repositoryId),
+    namespace,
+    name,
+  ].filter(Boolean);
   return parts.join("/");
 }
 
@@ -152,21 +159,38 @@ function namespacePrefix(
   cred: NeonStorageCredentials,
   baseDir: string,
   namespace: string,
-  discriminator = baseDiscriminator(baseDir),
+  discriminator = baseDiscriminator(baseDir, cred.repositoryId),
 ): string | null {
   if (!isSafeSegment(namespace)) return null;
   const parts = [cred.prefix, discriminator, namespace].filter(Boolean);
   return `/${parts.join("/")}/`;
 }
 
-function legacyNeonObjectKey(
+function legacyNeonObjectKeys(
   cred: Pick<NeonStorageCredentials, "prefix">,
   baseDir: string,
   namespace: string,
   name: string,
-): string | null {
-  if (!isSafeSegment(namespace) || !isSafeSegment(name)) return null;
-  return [cred.prefix, legacyBaseDiscriminator(baseDir), namespace, name].filter(Boolean).join("/");
+): string[] {
+  if (!isSafeSegment(namespace) || !isSafeSegment(name)) return [];
+  return legacyBaseDiscriminators(baseDir).map((discriminator) =>
+    [cred.prefix, discriminator, namespace, name].filter(Boolean).join("/"),
+  );
+}
+
+function namespacePrefixes(
+  cred: NeonStorageCredentials,
+  baseDir: string,
+  namespace: string,
+): string[] {
+  const current = namespacePrefix(cred, baseDir, namespace);
+  if (!current) return [];
+  return [
+    current,
+    ...legacyBaseDiscriminators(baseDir)
+      .map((discriminator) => namespacePrefix(cred, baseDir, namespace, discriminator))
+      .filter((value): value is string => value !== null),
+  ];
 }
 
 /** Percent-encode an object key for a URL path, preserving `/` separators. */
@@ -264,21 +288,24 @@ export function neonStorageProvider(
     promoteLegacy(namespace, name) {
       if (!isNeonCredential(credential)) return "error";
       const key = neonObjectKey(credential, baseDir, namespace, name);
-      const legacy = legacyNeonObjectKey(credential, baseDir, namespace, name);
-      if (!key || !legacy) return "error";
+      const legacyKeys = legacyNeonObjectKeys(credential, baseDir, namespace, name);
+      if (!key) return "error";
       try {
         const current = send(credential, "GET", `/${key}`);
         if (current.status === 200) return "present";
         // Never overwrite on an ambiguous error or while the provider is down.
         if (current.status !== 404) return "error";
-        if (legacy === key) return "missing";
-        const old = send(credential, "GET", `/${legacy}`);
-        if (old.status === 404) return "missing";
-        if (old.status !== 200) return "error";
-        const put = send(credential, "PUT", `/${key}`, {}, old.body, {
-          "content-type": "application/octet-stream",
-        });
-        return put.status >= 200 && put.status < 300 ? "promoted" : "error";
+        for (const legacy of legacyKeys) {
+          if (legacy === key) continue;
+          const old = send(credential, "GET", `/${legacy}`);
+          if (old.status === 404) continue;
+          if (old.status !== 200) return "error";
+          const put = send(credential, "PUT", `/${key}`, {}, old.body, {
+            "content-type": "application/octet-stream",
+          });
+          return put.status >= 200 && put.status < 300 ? "promoted" : "error";
+        }
+        return "missing";
       } catch {
         return "error";
       }
@@ -317,24 +344,24 @@ export function neonStorageProvider(
       } catch {
         // Continue to the path-key fallback for existing objects.
       }
-      const legacyKey = legacyNeonObjectKey(credential, baseDir, namespace, name);
-      if (!legacyKey || legacyKey === key) return null;
-      try {
-        const res = send(credential, "GET", `/${legacyKey}`);
-        return res.status === 200 ? res.body : null;
-      } catch {
-        return null;
+      for (const legacyKey of legacyNeonObjectKeys(credential, baseDir, namespace, name)) {
+        if (legacyKey === key) continue;
+        try {
+          const res = send(credential, "GET", `/${legacyKey}`);
+          if (res.status === 200) return res.body;
+          if (res.status !== 404) return null;
+        } catch {
+          return null;
+        }
       }
+      return null;
     },
     list(namespace) {
       if (!isNeonCredential(credential)) return [];
       const prefix = namespacePrefix(credential, baseDir, namespace);
       if (!prefix) return [];
       try {
-        const namespaces = [
-          prefix,
-          namespacePrefix(credential, baseDir, namespace, legacyBaseDiscriminator(baseDir)),
-        ].filter((value): value is string => value !== null);
+        const namespaces = namespacePrefixes(credential, baseDir, namespace);
         const names = new Set<string>();
         for (const objectPrefix of new Set(namespaces)) {
           const head = objectPrefix.replace(/^\//, "");
@@ -363,21 +390,20 @@ export function neonStorageProvider(
       } catch {
         // Try the legacy path key as well; callers treat false as a miss.
       }
-      const legacyKey = legacyNeonObjectKey(credential, baseDir, namespace, name);
-      if (!legacyKey || legacyKey === key) return removed;
-      try {
-        const res = send(credential, "DELETE", `/${legacyKey}`);
-        return removed || (res.status >= 200 && res.status < 300);
-      } catch {
-        return removed;
+      for (const legacyKey of legacyNeonObjectKeys(credential, baseDir, namespace, name)) {
+        if (legacyKey === key) continue;
+        try {
+          const res = send(credential, "DELETE", `/${legacyKey}`);
+          removed ||= res.status >= 200 && res.status < 300;
+        } catch {
+          // Try other legacy formats; the current key may already be deleted.
+        }
       }
+      return removed;
     },
     removeNamespace(namespace) {
       if (!isNeonCredential(credential)) return;
-      const prefixes = [
-        namespacePrefix(credential, baseDir, namespace),
-        namespacePrefix(credential, baseDir, namespace, legacyBaseDiscriminator(baseDir)),
-      ].filter((value): value is string => value !== null);
+      const prefixes = namespacePrefixes(credential, baseDir, namespace);
       if (!prefixes.length) return;
       try {
         for (const prefix of new Set(prefixes)) {
@@ -393,8 +419,10 @@ export function neonStorageProvider(
     listNamespaces() {
       if (!isNeonCredential(credential)) return [];
       const roots = [
-        `/${[credential.prefix, baseDiscriminator(baseDir)].filter(Boolean).join("/")}/`,
-        `/${[credential.prefix, legacyBaseDiscriminator(resolve(baseDir))].filter(Boolean).join("/")}/`,
+        `/${[credential.prefix, baseDiscriminator(baseDir, credential.repositoryId)].filter(Boolean).join("/")}/`,
+        ...legacyBaseDiscriminators(baseDir).map(
+          (discriminator) => `/${[credential.prefix, discriminator].filter(Boolean).join("/")}/`,
+        ),
       ];
       const found = new Set<string>();
       try {
@@ -426,16 +454,19 @@ export function neonStorageProvider(
       } catch {
         // Fall through to the legacy key.
       }
-      const legacyKey = legacyNeonObjectKey(credential, baseDir, namespace, name);
-      if (!legacyKey || legacyKey === key) return null;
-      try {
-        const res = send(credential, "HEAD", `/${legacyKey}`);
-        if (res.status !== 200) return null;
-        const len = Number(res.headers["content-length"]);
-        return Number.isFinite(len) ? len : null;
-      } catch {
-        return null;
+      for (const legacyKey of legacyNeonObjectKeys(credential, baseDir, namespace, name)) {
+        if (legacyKey === key) continue;
+        try {
+          const res = send(credential, "HEAD", `/${legacyKey}`);
+          if (res.status === 404) continue;
+          if (res.status !== 200) return null;
+          const len = Number(res.headers["content-length"]);
+          return Number.isFinite(len) ? len : null;
+        } catch {
+          return null;
+        }
       }
+      return null;
     },
   };
 

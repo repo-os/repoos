@@ -52,6 +52,8 @@ export const NEON_BUCKET_ENV = "REPOOS_NEON_STORAGE_BUCKET";
  * under this prefix; see the story's "instance and repository isolation").
  */
 export const NEON_PREFIX_ENV = "REPOOS_NEON_STORAGE_PREFIX";
+/** Stable per-repository identity shared by clones and unique across forks. */
+export const NEON_REPOSITORY_ID_ENV = "REPOOS_NEON_STORAGE_REPOSITORY_ID";
 
 /** Every env var the Neon credential model reads, in documentation order. */
 export const NEON_CREDENTIAL_ENV_VARS = [
@@ -61,6 +63,7 @@ export const NEON_CREDENTIAL_ENV_VARS = [
   NEON_ACCESS_KEY_ID_ENV,
   NEON_SECRET_ACCESS_KEY_ENV,
   NEON_PREFIX_ENV,
+  NEON_REPOSITORY_ID_ENV,
 ] as const;
 
 /** A fully-resolved Neon credential, ready to build a signed provider. */
@@ -77,6 +80,8 @@ export interface NeonStorageCredentials {
   secretAccessKey: string;
   /** Optional key prefix separating this instance's objects. No slashes at ends. */
   prefix: string;
+  /** Stable identity shared by clones; forks must use distinct values. */
+  repositoryId: string;
 }
 
 /**
@@ -114,6 +119,7 @@ export function readNeonCredentials(
   const accessKeyId = (env[NEON_ACCESS_KEY_ID_ENV] ?? "").trim();
   const secretAccessKey = (env[NEON_SECRET_ACCESS_KEY_ENV] ?? "").trim();
   const prefix = cleanPrefix(env[NEON_PREFIX_ENV] ?? "");
+  const repositoryId = (env[NEON_REPOSITORY_ID_ENV] ?? "").trim();
 
   const missing: string[] = [];
   if (!endpoint) missing.push(NEON_ENDPOINT_ENV);
@@ -121,6 +127,7 @@ export function readNeonCredentials(
   if (!bucket) missing.push(NEON_BUCKET_ENV);
   if (!accessKeyId) missing.push(NEON_ACCESS_KEY_ID_ENV);
   if (!secretAccessKey) missing.push(NEON_SECRET_ACCESS_KEY_ENV);
+  if (!repositoryId) missing.push(NEON_REPOSITORY_ID_ENV);
   if (missing.length) {
     return {
       problem:
@@ -141,7 +148,7 @@ export function readNeonCredentials(
     return { problem: `${NEON_ENDPOINT_ENV} must be an https URL.` };
   }
 
-  return { endpoint, region, bucket, accessKeyId, secretAccessKey, prefix };
+  return { endpoint, region, bucket, accessKeyId, secretAccessKey, prefix, repositoryId };
 }
 
 /** True when {@link readNeonCredentials} produced a usable credential. */
