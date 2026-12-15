@@ -3,6 +3,9 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — Provider wrapper drops temporaryUrl; instance isolation and expiry-replay proof still missing.
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +20,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-15T15:05:01Z"
+updated_at: "2026-12-15T15:05:04Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 5d3276275"
 last_handoff_failure_sha: 914212137f2a4036955e08ff420f1d3921b7b428
 check_retry_count: 2
@@ -162,3 +165,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-15T15:03:14Z · message_queued at 2026-12-15T15:03:14.363Z
 - 2026-12-15T15:03:17Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 5d3276275
 - 2026-12-15T15:05:01Z · note: review pass 7: needs some work
+- 2026-12-15T15:05:04Z · needs_input
