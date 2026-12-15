@@ -182,3 +182,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-13T07:00:28Z · needs_input
 - 2026-12-13T11:39:30Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-15T05:40:03Z · status review→active
+- 2026-12-15T05:41:13Z · note: handoff requested (cli)
