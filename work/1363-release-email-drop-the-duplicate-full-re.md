@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T17:46:57Z"
+updated_at: "2026-12-15T17:47:09Z"
 review_rounds: 2
 review_passes: 4
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -243,3 +243,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T17:46:56Z · message_queued at 2026-12-15T17:46:56.371Z
 - 2026-12-15T17:46:56Z · handoff failed · ui-review handoff failed at review · Engineering report narrative is 0 words; the hard limit is 1,200 words of narrative. Shorten it and request handoff again.
 - 2026-12-15T17:46:57Z · message_delivered: 1 message(s)
+- 2026-12-15T17:47:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS reports that the engineering report narrative is invalid: it counted **0 words**, despite citing a 1,200-word limit. The handoff remains blocked. The engineer needs to inspect the draft and its expected format, then rerun the check … · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
