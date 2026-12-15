@@ -3,9 +3,6 @@ id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
 status: review
-needs_input: true
-needs_input_reason: evidence-gap-exhausted
-needs_input_detail: No handoff screenshots or concrete manual visual check are recorded for the changed email layout.
 priority: p2
 area: server
 assigned_to: ai
@@ -238,3 +235,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T17:14:51Z · message_queued at 2026-12-15T17:14:51.437Z
 - 2026-12-15T17:14:52Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-15T17:18:52Z · note: review pass 4: needs some work
+- 2026-12-15T17:18:52Z · needs_input
