@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-15T15:03:14Z"
+updated_at: "2026-12-15T15:03:17Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -160,3 +160,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-15T14:52:07Z · needs_input
 - 2026-12-15T14:54:01Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-15T15:03:14Z · message_queued at 2026-12-15T15:03:14.363Z
+- 2026-12-15T15:03:17Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 5d3276275
