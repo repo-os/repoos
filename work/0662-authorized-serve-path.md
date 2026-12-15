@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — Instance isolation is optional, and expiry replay is only simulated in the test."
@@ -18,9 +18,9 @@ assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
 cli_override: codex
-model_override: gpt-6-luna
+model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-13T00:21:30Z"
+updated_at: "2026-12-15T14:11:39Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -149,3 +149,5 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T22:55:52Z · body
 - 2026-12-12T22:56:50Z · message_queued at 2026-12-12T22:56:50.632Z
 - 2026-12-13T00:21:30Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-15T13:49:20Z · model_override
+- 2026-12-15T14:11:39Z · status review→active
