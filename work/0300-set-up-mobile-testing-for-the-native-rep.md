@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -237,3 +237,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-15T16:04:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Ran `repoos check`. Its local run reached the later checks, but the test output included failures; I couldn’t retrieve the final summary after the process ended. Requested review with `repoos mv 0300 review`; RepoOS will run the handoff ga… · stderr: 2026-12-15T14:46:45.634190Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T14:47:10.914689Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T14:47:15.531584Z ERROR codex_cor…
 - 2026-12-15T16:04:58Z · message_delivered: 2 message(s)
 - 2026-12-15T16:50:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The handoff remains blocked because `repoos check --changed main` failed: 29 tests failed across 17 files. The remote runner disconnected, its fallback host failed the link probe, and the local run reported sustained load and swap pressure… · stderr: 2026-12-15T16:08:53.580501Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: Network is unreachable (os error 51), url: wss://chatgpt.com/backend-api/codex/responses 2026-12-15T16:08:54.300012Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO e…
+- 2026-12-15T16:50:58Z · status active→review
