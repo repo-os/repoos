@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T13:06:37Z"
+updated_at: "2026-12-15T13:40:22Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 2ddad1a84e967cf4ec739686dd241e604571cdc6
 review_passes: 3
@@ -218,3 +218,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T13:02:44Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-15T13:06:31Z · message_delivered: 1 message(s)
 - 2026-12-15T13:06:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff failed because server-side finalization timed out. I can’t rerun the gate or change the branch from this read-only review session. · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
+- 2026-12-15T13:40:22Z · note: handoff requested (ui-review)
