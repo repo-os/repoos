@@ -64,6 +64,7 @@ interface BriefTaskEntry {
 interface BriefView {
   generatedAt: string;
   driver?: { name: string | null; lastSeen: string } | null;
+  noDriverListeningWarning?: boolean;
   sinceTag: string | null;
   automationPaused: boolean;
   approvalEnabled: boolean;
@@ -144,6 +145,9 @@ function renderBrief(brief: BriefView): void {
   line(
     `  Driver: ${brief.driver ? `${brief.driver.name || "unnamed"} · last seen ${brief.driver.lastSeen}` : "no driver"}`,
   );
+  if (brief.noDriverListeningWarning) {
+    line(c.yellow("  ⚠ No driver is listening — driver-needed work has been waiting too long."));
+  }
   line(
     c.dim(
       "  Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.",

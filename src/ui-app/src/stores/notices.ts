@@ -45,6 +45,7 @@ export type NoticeKind =
   | "remoteHostDegraded"
   | "ctoAction"
   | "gitLock"
+  | "noDriverListening"
   | "reminderDue";
 
 export interface NoticeItem {
@@ -84,6 +85,7 @@ export const NOTICE_KIND_LABELS: Record<NoticeKind, string> = {
   remoteHostDegraded: "Remote runner degraded",
   ctoAction: "CTO safe action",
   gitLock: "Git lock",
+  noDriverListening: "No driver listening",
   reminderDue: "Reminder due",
 };
 
@@ -112,6 +114,7 @@ export const NOTICE_KIND_COLOR: Record<NoticeKind, string> = {
   remoteHostDegraded: "var(--amber)",
   ctoAction: "var(--violet)",
   gitLock: "var(--amber)",
+  noDriverListening: "var(--amber)",
   reminderDue: "var(--amber)",
 };
 
@@ -136,6 +139,7 @@ export const ATTENTION_NOTICE_KINDS = new Set<NoticeKind>([
   "remoteHostDegraded",
   "ctoAction",
   "gitLock",
+  "noDriverListening",
 ]);
 
 export interface AttentionFeedItem {

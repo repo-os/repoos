@@ -701,12 +701,21 @@ describe("status --json shape", () => {
       "board",
       "build",
       "cli",
+      "driver",
       "generatedAt",
       "git",
       "root",
       "server",
       "tunnel",
       "worktrees",
+    ]);
+    expect(Object.keys(parsed.driver as object).sort()).toEqual([
+      "expected",
+      "lastSeen",
+      "listeningSince",
+      "name",
+      "noDriverListeningWarning",
+      "registered",
     ]);
     expect(Object.keys(parsed.server as object).sort()).toEqual([
       "buildAt",
@@ -795,6 +804,7 @@ describe("status --json shape", () => {
       "board",
       "build",
       "cli",
+      "driver",
       "generatedAt",
       "git",
       "root",

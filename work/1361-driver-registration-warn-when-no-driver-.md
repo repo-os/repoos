@@ -1,19 +1,22 @@
 ---
-updated_at: "2026-12-12T15:46:18Z"
-review_passes: 2
 id: "1361"
 title: "Driver registration: warn when no driver is listening, Settings control and dashboard display"
 type: feature
-status: review
+status: done
 priority: p2
 area: [core, server, web]
 depends_on: ["1360"]
+merged_commit: 47bdec49ab0b7fa3b1054e41ea1c6abea375a27e
 assigned_to: ai
 created_by: t@t
 branch: feat/driver-registration-warn-when-no-driver-
 cli_override: cursor
 model_override: composer-2.5
 created_at: "2026-12-12T04:53:11Z"
+updated_at: "2026-12-12T16:07:56Z"
+last_close_out_gate_ms: 1142611
+last_close_out_gate_at: "2026-12-12T16:06:09.737Z"
+review_passes: 2
 review_rounds: 1
 last_check_failure: "repoos check at 2026-12-12T11:23:28.392Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
@@ -208,4 +211,8 @@ Builds on the lease store and routes from #1360. Keep the warning advisory; it n
 - 2026-12-12T15:46:18Z · note: shots: failed — browser capture cancelled
 - 2026-12-12T15:46:18Z · handoff failed · ui-review handoff failed at verify · ui verification failed: timed out waiting for the task's browser capture
 - 2026-12-12T15:46:18Z · note: review pass 2: good to go
-
+- 2026-12-12T16:06:02Z · note: ui verification passed: 2 of 2 shots captured with clean console (1 shot warning)
+- 2026-12-12T16:06:09Z · close-out gate completed in 1143s
+- 2026-12-12T16:06:12Z · message_queued at 2026-12-12T16:06:12.320Z
+- 2026-12-12T16:06:44Z · status done→done, release:success
+- 2026-12-12T16:07:56Z · message_dropped: 1 queued message(s) discarded — task is done

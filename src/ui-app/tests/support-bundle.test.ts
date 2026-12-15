@@ -103,6 +103,14 @@ function fakeStatus(root: string): StatusSnapshot {
   return {
     generatedAt: "2026-01-01T00:00:00.000Z",
     root,
+    driver: {
+      expected: false,
+      registered: false,
+      name: null,
+      listeningSince: null,
+      lastSeen: null,
+      noDriverListeningWarning: false,
+    },
     server: {
       lifecycle: "stopped",
       running: false,

@@ -1510,6 +1510,54 @@ export function applyShotPreviewFixture(repo: RepoStore, fixture: ShotPreviewFix
       pinnedSystemStats = repo.systemStats;
       break;
     }
+    case "system:driverNoListener":
+      repo.systemStats = {
+        machine: {
+          cpuCount: 8,
+          totalMem: 16 * 1024 ** 3,
+          freeMem: 5 * 1024 ** 3,
+          availableMem: 7 * 1024 ** 3,
+          loadavg: [1.1, 1.3, 1.2],
+          platform: "darwin",
+        },
+        totals: { cpuPercent: 12, memBytes: 2 * 1024 ** 3, memPercent: 12.5 },
+        processes: [],
+        serve: null,
+        pressure: {
+          level: "normal",
+          availableMemRatio: 0.43,
+          loadPerCpu: 0.14,
+          swapUsedBytes: null,
+          swapTotalBytes: null,
+          swapUsedRatio: null,
+          compressorBytes: null,
+          compressorRatio: null,
+          memoryFreePercent: 40,
+          totalMemBytes: 16 * 1024 ** 3,
+          swapIoBytesPerSec: null,
+          pageoutBytesPerSec: null,
+          activityWindowSec: null,
+          psiMemoryAvg10: null,
+          source: "memory",
+          reasons: [],
+          warnings: [],
+          reason: null,
+        },
+        heavyJobs: { running: 0, queued: 0 },
+        serverPid: 1000,
+        at: nowIso(),
+        driver: {
+          expected: true,
+          noListenerThresholdMinutes: 30,
+          registered: false,
+          name: null,
+          listeningSince: null,
+          lastSeen: null,
+          noDriverListeningWarning: true,
+        },
+      };
+      pinnedSystemStats = repo.systemStats;
+      break;
     case "system:processTable":
       // #1205 — keep the resource panel populated through its live sampler so
       // desktop and narrow captures both include a real process table row.

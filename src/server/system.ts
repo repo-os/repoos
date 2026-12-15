@@ -29,6 +29,7 @@ import type { RepoOSConfig } from "../core/types.js";
 import type { RunningAgentInfo } from "./agents.js";
 import { getGitWorker, gitWorkerInFlight, type GitWorkerJobInfo } from "./git-worker.js";
 import { listServerRegistryEntries } from "../core/server-registry.js";
+import { driverNoListenerWarningActive, driverRegistrationView } from "./driver-no-listener.js";
 
 export interface MachineInfo {
   cpuCount: number;
@@ -162,6 +163,8 @@ export interface SystemStats {
   globalEngineers: GlobalEngineerCount | null;
   /** Orphaned run processes found by the turn reaper (#1134). */
   runProcesses?: RunProcessesInfo;
+  /** Registered board driver (#1361). */
+  driver?: ReturnType<typeof driverRegistrationView> & { noDriverListeningWarning: boolean };
   serverPid: number;
   at: string;
 }
@@ -1208,6 +1211,14 @@ export async function sampleSystem(opts: SampleSystemOptions): Promise<SystemSta
     globalEngineers: opts.root ? registeredEngineerCount(opts.root) : null,
     ...(opts.runProcesses !== undefined && opts.runProcesses !== null
       ? { runProcesses: opts.runProcesses }
+      : {}),
+    ...(opts.config
+      ? {
+          driver: {
+            ...driverRegistrationView(opts.config),
+            noDriverListeningWarning: driverNoListenerWarningActive(),
+          },
+        }
       : {}),
     serverPid,
     at: new Date().toISOString(),
