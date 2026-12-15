@@ -255,6 +255,22 @@ describe("renderReleaseEmail", () => {
     expect(loneOther.html).not.toContain("Other</h3>");
   });
 
+  it("keeps the checked-in sample emails on the current layout (no Full release notes section)", () => {
+    const dir = join(
+      dirname(fileURLToPath(import.meta.url)),
+      "..",
+      "..",
+      "..",
+      "docs",
+      "release-email-samples",
+    );
+    for (const file of ["v0.5.103.html", "v0.5.103.txt"]) {
+      const body = readFileSync(join(dir, file), "utf8");
+      expect(body).not.toMatch(/Full release notes<\/h2>|^FULL RELEASE NOTES$/m);
+      expect(body).toMatch(/Highlights<\/h2>|^HIGHLIGHTS$/m);
+    }
+  });
+
   it.each(["101", "102", "103"])(
     "summarizes the actual 0.5.%s notes without commit noise or cut words",
     (suffix) => {
