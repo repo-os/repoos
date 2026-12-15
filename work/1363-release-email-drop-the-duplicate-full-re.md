@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T15:10:31Z"
+updated_at: "2026-12-15T15:10:33Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: rendered-contrast (600.1s)"
 last_handoff_failure_sha: f400b1ac20c1a34abaaca2103a8e11d95b80ea85
 review_passes: 3
