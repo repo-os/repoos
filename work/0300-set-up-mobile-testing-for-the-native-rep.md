@@ -16,7 +16,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-15T15:07:56Z"
+updated_at: "2026-12-15T15:07:57Z"
 review_passes: 5
 review_rounds: 2
 review_failed_report_retries: 0
@@ -228,3 +228,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-15T14:42:56Z · note: handoff requested (cli)
 - 2026-12-15T14:46:19Z · message_delivered: 2 message(s)
 - 2026-12-15T15:07:56Z · message_queued at 2026-12-15T15:07:56.463Z
+- 2026-12-15T15:07:57Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
