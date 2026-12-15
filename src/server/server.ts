@@ -121,7 +121,8 @@ import { readBuildMeta } from "../core/build.js";
 import { injectBuildHashIntoUiIndex } from "../core/ui-index.js";
 import { HUB_RETURN_PATH } from "../core/hub-return.js";
 import { createRepoOS } from "../core/repoos.js";
-import { ensureInputNumbers } from "../core/input.js";
+import { ensureInputNumbers, listInputs } from "../core/input.js";
+import { sweepRepositoryAttachmentOrphans } from "../core/attachment-resilience.js";
 import { ensureStoryNumbers } from "../core/story-definition-files.js";
 import { detectAgents, type DetectedAgent } from "../core/detect.js";
 import { listModelSources, type ModelSourceResult } from "../core/models.js";
@@ -1308,6 +1309,41 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   // `opts.indexBuildGate` is the #0330 test-only park point inside that build
   // — unset in production, see ServeOptions.
   const indexReady = index.refreshAllAsync({ indexBuildGate: opts.indexBuildGate });
+
+  // Cloud attachment inventory is provider-wide, so deletion triggers alone
+  // cannot recover objects left by persistent failures. Sweep once the live
+  // record index is trustworthy, then retry periodically on the control plane.
+  const attachmentOrphanSweepMs = 6 * 60 * 60 * 1000;
+  let attachmentOrphanSweepRunning = false;
+  const runAttachmentOrphanSweep = async (): Promise<void> => {
+    if (!isControlPlane || attachmentOrphanSweepRunning) return;
+    attachmentOrphanSweepRunning = true;
+    try {
+      const result = sweepRepositoryAttachmentOrphans(
+        config,
+        index.getTasks().map(({ id, body }) => ({ id, body })),
+        listInputs(config).map((input) => input.id),
+      );
+      const removed = result.tasks.length + result.inputs.length;
+      if (removed > 0) {
+        logger.system(
+          "info",
+          `Attachment orphan sweep removed ${removed} cloud namespace(s)`,
+          result,
+        );
+      }
+    } catch (err) {
+      logger.system("warn", `Attachment orphan sweep failed: ${(err as Error).message}`);
+    } finally {
+      attachmentOrphanSweepRunning = false;
+    }
+  };
+  void indexReady.then(() => runAttachmentOrphanSweep());
+  const attachmentOrphanSweepTimer = setInterval(
+    () => void runAttachmentOrphanSweep(),
+    attachmentOrphanSweepMs,
+  );
+  attachmentOrphanSweepTimer.unref?.();
 
   // `opts.port === 0` is the explicit "ephemeral, OS-assigned" marker used by
   // harnesses — keep it. Only fall through to the resolver when no port was

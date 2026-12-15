@@ -113,13 +113,25 @@ but explained as unavailable.
 An object key is `<prefix>/<base>/<namespace>/<name>`:
 
 - `prefix` — the configured `REPOOS_NEON_STORAGE_PREFIX` (instance isolation).
-- `base` — a 16-char hash of the attachment base directory, so `work` and
-  `inputs` never collide and a moved checkout keeps addressing the same objects
-  (the absolute path is deliberately *not* in the key).
+- `base` — a 16-char hash of `REPOOS_NEON_STORAGE_REPOSITORY_ID` and logical
+  attachment base, so clones/worktrees sharing an ID address the same objects
+  and forks with distinct IDs remain isolated even with identical remotes.
 - `namespace`/`name` — the task/input id and file name.
 
+The repository ID is required for Neon. Set it to the same stable value on all
+machines that access one repository and choose a different value for each fork.
+It is an identity, not a secret. Without it, Neon reports unavailable and RepoOS
+uses its documented local fallback.
+
+Objects written before the repository-ID key change may use either a remote-set
+or absolute-path hash. The provider still reads, lists, promotes and removes
+those legacy keys from the original checkout. A moved clone cannot infer an old
+absolute path; migrate those objects while the original checkout or its local
+mirror is available.
+
 Cross-repository and cross-instance isolation, and the negative tests proving
-them, are slice 5 (#0662); this layout is what that slice builds on.
+them, are slice 5 (#0662); repository identity comes from the configured
+repository ID and instance identity from the configured prefix.
 
 ## Open questions this task resolves
 

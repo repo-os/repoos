@@ -1876,13 +1876,14 @@ Set these in `.env` (gitignored) or a machine secret store:
 | `REPOOS_NEON_STORAGE_ACCESS_KEY_ID` | The storage credential's S3 access key id (`token_id`). |
 | `REPOOS_NEON_STORAGE_SECRET_ACCESS_KEY` | The storage credential's S3 secret access key. |
 | `REPOOS_NEON_STORAGE_PREFIX` | Optional key prefix isolating this instance's objects. |
+| `REPOOS_NEON_STORAGE_REPOSITORY_ID` | Required stable repository identity. Reuse it on clones/worktrees of one repository; set a distinct value for every fork, including forks with identical Git remotes. |
 
 The endpoint, region and bucket come from the branch's storage state in the Neon
 Console or `GET /projects/{project}/branches/{branch}/storage`; the access key
 and secret come from a storage-scoped credential
 (`neon credentials create --scope storage:read --scope storage:write`). Full
 verified details, limits and pricing: [`docs/neon-object-storage.md`](https://github.com/repoos/repoos/blob/main/docs/neon-object-storage.md).
-Until every required variable is set, `neon` reports itself unavailable and
+Until every required variable, including the repository ID, is set, `neon` reports itself unavailable and
 attachments continue to use local storage.
 
 When `neon` is configured and in effect, attachment bytes are still written to
@@ -1890,8 +1891,38 @@ the local gitignored `.attachments/` tree first. If Neon is unreachable, reads
 serve the local original (when it exists), embedded task references keep
 working, and the UI labels the attachment **upload pending** until a verified
 cloud copy exists — never as available on faith. Local originals are not deleted
-by outage or provider-mode changes; lifecycle rules apply only after verified
-upload (see the cloud attachment storage story).
+by outage or provider-mode changes.
+
+### Attachment lifecycle
+
+Deleting a task or input removes its Markdown record and triggers removal of
+that record's attachment namespace. Local-only deletion removes the local
+attachment bytes; cloud-mode deletion attempts to remove remote objects and
+retains local originals. There is no soft-delete grace period. Remote namespace
+removal is best-effort. Each task/input deletion triggers an inventory sweep
+that removes unreferenced cloud namespaces and retries failed namespace removal
+once. The control-plane server also runs the same sweep at startup and every six
+hours, and `repoos attachments sweep` runs it on demand, so objects left by
+persistent provider failures are cleaned up eventually. There is no durable retry
+queue between sweeps. The sweep never deletes local originals. Before task cleanup,
+RepoOS checks remaining task Markdown and preserves the namespace if another
+task still references it.
+
+A deleted tracked Markdown file may be recovered from Git history, including
+its attachment references, but Git does not contain the gitignored attachment
+bytes. Cloud-mode local originals retained by deletion may allow a restored task
+to resolve; local-only deletion and input restoration do not recreate missing
+bytes. Keep independent backups of local originals and cloud objects; a cloud
+provider's own recovery features are outside RepoOS's guarantees.
+
+Neon object keys use the stable repository identity from
+`REPOOS_NEON_STORAGE_REPOSITORY_ID` and the logical attachment base, so a clone or
+task worktree configured with the same repository ID, provider credentials,
+endpoint/bucket and prefix resolves the same cloud objects, while forks that use
+a different ID never share objects. Cloud mode requires the repository ID; the
+Git `origin` URL is not used. Git does not transfer local originals or credentials. Objects written
+under the former path-derived key remain readable at their original path; move
+them while the original checkout or its local mirror is available.
 
 **Retrieval:** viewing or downloading an attachment always requires the
 RepoOS server that owns the repository (or the local file on disk). Cloud

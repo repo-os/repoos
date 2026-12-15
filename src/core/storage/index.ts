@@ -25,6 +25,7 @@ export {
   NEON_ENDPOINT_ENV,
   NEON_PREFIX_ENV,
   NEON_REGION_ENV,
+  NEON_REPOSITORY_ID_ENV,
   NEON_SECRET_ACCESS_KEY_ENV,
   isNeonCredential,
   readNeonCredentials,

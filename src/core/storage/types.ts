@@ -78,6 +78,8 @@ export interface StorageProvider {
   remove(namespace: string, name: string): boolean;
   /** Remove a whole namespace and everything in it. Idempotent. */
   removeNamespace(namespace: string): void;
+  /** Enumerate namespaces in remote storage for explicit orphan cleanup. */
+  listNamespaces?(): string[];
   /**
    * Absolute local path for `namespace/name`, or `null` when absent — the
    * fast path for a local provider serving a stored file. Remote providers

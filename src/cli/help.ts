@@ -339,6 +339,12 @@ export const GROUPS: readonly CommandGroup[] = [
         desc: "Move local attachment bytes to the configured cloud provider",
         flags: "--dry-run",
       },
+      {
+        name: "attachments",
+        usage: "attachments sweep",
+        desc: "Sweep cloud attachment namespaces with no live task or input parent",
+        flags: "sweep",
+      },
     ],
   },
   {
