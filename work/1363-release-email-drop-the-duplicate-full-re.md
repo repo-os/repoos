@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T07:12:09Z"
+updated_at: "2026-12-15T07:12:32Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 0f6edcde2294087969bda059e1ba596bc7b0f341
 review_passes: 3
@@ -198,3 +198,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T06:11:04Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-15T06:11:07Z · message_delivered: 1 message(s)
 - 2026-12-15T06:11:29Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: ## Verdict needs some work — Handoff check timed out, and visual verification for the changed email layout is missing. ## Relevance still relevant — The release email still needs to remove duplicate notes while preserving the full notes el… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
+- 2026-12-15T07:12:32Z · note: handoff requested (ui-review)
