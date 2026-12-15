@@ -221,3 +221,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T13:40:22Z · note: handoff requested (ui-review)
 - 2026-12-15T13:59:47Z · model_override
 - 2026-12-15T14:10:21Z · message_queued at 2026-12-15T14:10:21.156Z
+- 2026-12-15T14:10:21Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
