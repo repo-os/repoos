@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T14:40:35Z"
+updated_at: "2026-12-15T14:46:15Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
 last_handoff_failure_sha: 2766d831911b061958c2babf5172ccdc83cced33
 review_passes: 3
@@ -223,3 +223,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T14:10:21Z · message_queued at 2026-12-15T14:10:21.156Z
 - 2026-12-15T14:10:21Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
 - 2026-12-15T14:40:35Z · note: handoff requested (ui-review)
+- 2026-12-15T14:46:15Z · message_delivered: 1 message(s)
