@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 0f6edcde2294087969bda059e1ba596bc7b0f341
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -15,8 +17,6 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
 updated_at: "2026-12-15T06:11:04Z"
-last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > handles a touch flick and fills the phone height at 360×800 on bee — fix it in the feature branch and re-run the gate"
-last_handoff_failure_sha: a56472ebab9219d70677f66dfbe8645a73d7daef
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 1
@@ -196,3 +196,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T05:41:03Z · note: handoff requested (cli)
 - 2026-12-15T06:11:03Z · message_queued at 2026-12-15T06:11:03.904Z
 - 2026-12-15T06:11:04Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+
