@@ -2,7 +2,7 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: review
+status: active
 needs_input: true
 needs_input_reason: evidence-gap-exhausted
 priority: p2
@@ -252,4 +252,3 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T18:05:51Z · handoff failed · task-file handoff failed at review · Engineering report narrative is 0 words; the hard limit is 1,200 words of narrative. Shorten it and request handoff again.
 - 2026-12-15T18:05:51Z · message_delivered: 1 message(s)
 - 2026-12-15T18:06:10Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The same handoff failure remains: RepoOS counted the engineering report narrative as 0 words. The engineer needs to inspect the draft and its expected format, then rerun the check and request handoff. The review instructions keep this sess… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T18:06:10Z · status active→review
