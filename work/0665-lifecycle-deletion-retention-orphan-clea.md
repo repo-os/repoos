@@ -19,7 +19,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T13:34:53Z"
+updated_at: "2026-12-15T13:34:59Z"
 review_passes: 5
 review_failed_report_retries: 0
 review_rounds: 2
@@ -223,4 +223,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T08:26:15Z · needs_input
 - 2026-12-15T08:26:15Z · message_delivered: 1 message(s)
 - 2026-12-15T13:34:53Z · status active→review
-
+- 2026-12-15T13:34:59Z · message_queued at 2026-12-15T13:34:59.316Z
