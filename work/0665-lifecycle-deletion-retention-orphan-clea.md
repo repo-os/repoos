@@ -1,10 +1,8 @@
 ---
-last_close_out_gate_ms: 1052467
-last_close_out_gate_at: "2026-12-15T16:50:55.010Z"
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: review
+status: done
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -13,6 +11,7 @@ priority: p1
 area: core
 story: Cloud attachment storage
 depends_on: ["0661"]
+merged_commit: 2894152e4f0e08f25a8a6e8d915a3480613ccf28
 assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
@@ -20,6 +19,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
 updated_at: "2026-12-15T16:50:55Z"
+last_close_out_gate_ms: 1052467
+last_close_out_gate_at: "2026-12-15T16:50:55.010Z"
 review_passes: 8
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 0b050b7ff558970ee7792b1d736e4e3e149e49ef
