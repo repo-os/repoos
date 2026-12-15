@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
+last_handoff_failure_sha: 83158576bb833d425e170955108f1c2503f66784
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -23,8 +25,6 @@ created_at: "2026-10-05T08:29:30Z"
 updated_at: "2026-12-15T06:11:24Z"
 review_passes: 5
 review_failed_report_retries: 0
-last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1"
-last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 review_rounds: 2
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
@@ -216,3 +216,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T05:43:47Z · note: handoff requested (ui-review)
 - 2026-12-15T06:11:24Z · message_queued at 2026-12-15T06:11:24.618Z
 - 2026-12-15T06:11:24Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
+
