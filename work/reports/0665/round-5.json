@@ -1,0 +1,12 @@
+{
+  "taskId": "0665",
+  "round": 5,
+  "at": "2026-12-15T15:11:36.545Z",
+  "agent": "codex",
+  "model": "gpt-6.1-terra",
+  "branch": "feat/lifecycle-deletion-retention-orphan-clea",
+  "baseSha": "e76cc5948e9c7dfbb1da9cbdc30b712c03ab429c",
+  "sourceSha": "6dec9946a87565e1693dade33f80012b8d978800",
+  "wordCount": 192,
+  "markdown": "## TL;DR\nAttachment lifecycle work is complete: deletion cleanup, a startup and six-hourly orphan sweep (plus `repoos attachments sweep`), repository-ID based cloud keys, and cleanup behavior without cloud credentials. The last round fixed `neon.remove()` masking a failed delete and aligned the docs and tests with the implementation.\n\n## Work and rationale\n`neon.remove()` now returns the result of the current-key delete only; legacy-key deletes are best-effort and cannot turn a failure into success. user-docs/configuration.md and docs/attachment-lifecycle.md now describe the sweep (startup, every six hours, on demand) and the REPOOS_NEON_STORAGE_REPOSITORY_ID key identity instead of the old origin/path wording. Four stale neon tests were updated for the legacy-key requests the implementation makes, and a new test covers the remove() contract.\n\n## Approaches tried\nKept legacy-key cleanup best-effort rather than failing removal when an old-format key is absent.\n\n## Challenges and blockers\nThe neon tests had drifted from the implementation (extra legacy-prefix requests, remote-set key format), which was failing the handoff check. Real-bucket behavior is not exercised; tests use the fake transport.\n\n## Key learnings\nS3 DeleteObject answers 2xx for absent keys, so legacy fallbacks must never affect the result for the current key.\n\n## Generated change summary\n\nBase tree: `e76cc5948e9c7dfbb1da9cbdc30b712c03ab429c`\nSource tree: `5eae47f6940ea03db75c0ed2f149983b4a3e22a5`\n\n- M docs/attachment-lifecycle.md: +4 / −4\n- M src/core/storage/neon.test.ts: +31 / −3\n- M src/core/storage/neon.ts: +5 / −4\n- M user-docs/configuration.md: +10 / −8"
+}

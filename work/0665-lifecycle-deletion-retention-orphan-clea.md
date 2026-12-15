@@ -1,10 +1,11 @@
 ---
-updated_at: "2026-12-15T15:52:44Z"
-review_passes: 8
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — orphaned cloud objects can remain indefinitely when no later deletion triggers a sweep.
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,11 +18,13 @@ assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
-model_override: gpt-6.1-terra
+model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 0b050b7ff558970ee7792b1d736e4e3e149e49ef
+updated_at: "2026-12-15T13:34:53Z"
+review_passes: 5
 review_failed_report_retries: 0
+last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1"
+last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
 review_rounds: 2
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
@@ -210,44 +213,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T10:40:33Z · needs_input
 - 2026-12-13T11:39:29Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-15T05:39:59Z · status review→active
-- 2026-12-15T05:43:47Z · note: handoff requested (ui-review)
-- 2026-12-15T06:11:24Z · message_queued at 2026-12-15T06:11:24.618Z
-- 2026-12-15T06:11:24Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
-- 2026-12-15T06:11:38Z · message_delivered: 2 message(s)
-- 2026-12-15T07:13:19Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: ## Verdict needs some work — orphaned objects may persist indefinitely, and repositories with identical remotes can share a Neon namespace. ## Relevance still relevant — the base branch does not provide these lifecycle and portability beha… · stderr: 2026-12-15T06:11:44.600196Z ERROR codex_core::util: Custom tool call output is missing for call id: call_a92629436d5444399fc3c018f2a55d9c 2026-12-15T06:11:52.547527Z ERROR codex_core::util: Custom tool call output is missing for call id: call_a92629436d5444399fc3c018f2a55d9c 2026-12-15T06:12:00.684910Z ERROR codex_cor…
-- 2026-12-15T08:21:35Z · needs_input
-- 2026-12-15T08:21:36Z · message_queued at 2026-12-15T08:21:36.535Z
-- 2026-12-15T08:22:14Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-15T08:26:14Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-15T08:26:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Formatting passed. My first targeted test command used the repository wrapper’s UI test root, so it found no matching core tests; I stopped it and the required changed-path `repoos check` is now running on the remote validator. I’ll use th… · stderr: Reading additional input from stdin... 2026-12-15T08:23:19.534246Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/lifecycle-deletion-retention-orphan-clea/docs/attachment-lifecycle.md: There is no durable retry queue …
-- 2026-12-15T08:26:15Z · needs_input
-- 2026-12-15T08:26:15Z · message_delivered: 1 message(s)
 - 2026-12-15T13:34:53Z · status active→review
-- 2026-12-15T13:34:59Z · message_queued at 2026-12-15T13:34:59.316Z
-- 2026-12-15T13:35:02Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-15T13:45:05Z · note: review pass 11: needs some work
-- 2026-12-15T13:45:21Z · needs_input
-- 2026-12-15T13:45:24Z · needs_input
-- 2026-12-15T13:46:18Z · needs_input (review-rounds-exhausted) cleared for review again by human
-- 2026-12-15T13:48:28Z · note: review pass 12: needs some work
-- 2026-12-15T13:48:28Z · needs_input
-- 2026-12-15T13:49:36Z · model_override
-- 2026-12-15T14:37:44Z · message_overdue: still queued after 60m without being delivered
-- 2026-12-15T14:37:45Z · status review→active
-- 2026-12-15T14:40:04Z · note: handoff requested (cli)
-- 2026-12-15T14:48:28Z · needs_input
-- 2026-12-15T14:48:40Z · message_queued at 2026-12-15T14:48:40.263Z
-- 2026-12-15T14:51:49Z · CTO nudge: held — handoff gate is running
-- 2026-12-15T15:10:05Z · message_queued at 2026-12-15T15:10:05.870Z
-- 2026-12-15T15:10:10Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
-- 2026-12-15T15:11:56Z · note: handoff requested (cli)
-- 2026-12-15T15:11:58Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-15T15:15:52Z · message_delivered: 3 message(s)
-- 2026-12-15T15:23:27Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I couldn’t safely apply the #0662 isolation fix or start another check: RepoOS still reports #0665’s handoff at `check`, and the worktree is clean. The handoff runner is waiting for a validation slot; RepoOS status calls have also begun ti… · stderr: 2026-12-15T15:23:20.450353Z ERROR codex_core::session: failed to record rollout items: thread 01a26c47-bfc2-7981-aac9-c62708fb8886 not found
-- 2026-12-15T15:23:31Z · status active→review, needs_input
-- 2026-12-15T15:24:40Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-15T15:42:00Z · message_queued at 2026-12-15T15:42:00.157Z
-- 2026-12-15T15:42:02Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
-- 2026-12-15T15:52:38Z · note: review pass 13: good to go
-- 2026-12-15T15:52:41Z · needs_input
-

@@ -271,6 +271,7 @@ losing it makes those credentials unrecoverable. See [Telegram](/telegram).
 | `REPOOS_NEON_STORAGE_ACCESS_KEY_ID` | The storage credential's S3 access key id. |
 | `REPOOS_NEON_STORAGE_SECRET_ACCESS_KEY` | The storage credential's S3 secret access key. |
 | `REPOOS_NEON_STORAGE_PREFIX` | Optional key prefix isolating this instance's objects. |
+| `REPOOS_NEON_STORAGE_REPOSITORY_ID` | Required stable identity shared by clones/worktrees of one repository and unique for each fork, even when remotes match. This is an identifier, not a secret. |
 
 These are only read when `[storage] provider = "neon"`; a repo that never
 configures cloud storage never needs them. They live in `.env`, never in
@@ -392,6 +393,8 @@ REPOOS_AUTH_DEV_BACKDOOR_CODE=your-local-code
 # REPOOS_NEON_STORAGE_ACCESS_KEY_ID=nak_live_...
 # REPOOS_NEON_STORAGE_SECRET_ACCESS_KEY=nsk_live_...
 # REPOOS_NEON_STORAGE_PREFIX=
+# Stable across clones of one repo; choose a distinct value for each fork.
+# REPOOS_NEON_STORAGE_REPOSITORY_ID=repo-example-unique-id
 
 # Model providers / voice transcription
 REPOOS_OPENROUTER_API_KEY=...

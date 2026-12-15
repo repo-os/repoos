@@ -277,6 +277,25 @@ export function runAttachmentMigration(
   for (const base of bases) {
     const local = localStorageProvider(baseDirFor(config, base));
     const cloud = clouds.get(base)!;
+    // Verified records may have only the old path-keyed object left. Promote
+    // it while this checkout can still resolve that key, even if migration
+    // already moved its local source into the backup directory.
+    const promote = (
+      cloud as StorageProvider & {
+        promoteLegacy?: (namespace: string, name: string) => string;
+      }
+    ).promoteLegacy;
+    if (!dryRun && promote) {
+      for (const record of Object.values(state.records)) {
+        if (record.base !== base || record.phase !== "verified") continue;
+        const outcome = promote(record.namespace, record.targetName);
+        if (outcome === "error" || outcome === "missing") {
+          result.errors.push(
+            `${base}:${record.namespace}:${record.targetName}: legacy promotion ${outcome}`,
+          );
+        }
+      }
+    }
     const objects = discoverLocalObjects(config, base);
 
     for (const { namespace, name: sourceName } of objects) {
@@ -360,7 +379,10 @@ export function runAttachmentMigration(
       }
 
       if (base === "work") {
-        if (!verifyThroughResolver(config, namespace, targetName, contentSha256)) {
+        if (
+          !cloudObjectMatches(cloud, namespace, targetName, contentSha256, byteLength) ||
+          !verifyThroughResolver(config, namespace, targetName, contentSha256)
+        ) {
           persistRecord({
             ...recordBase,
             phase: "failed",

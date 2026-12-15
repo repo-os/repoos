@@ -82,6 +82,16 @@ export function createResilientAttachmentProvider(
   const resolved = resolveStorageProvider(baseDir, configuredId);
   const local = localStorageProvider(baseDir);
   if (resolved.effective === DEFAULT_STORAGE_PROVIDER_ID) {
+    if (configuredId !== DEFAULT_STORAGE_PROVIDER_ID) {
+      // An unavailable cloud provider is a read/write fallback, not permission
+      // to erase the only surviving local originals during cloud cleanup.
+      return {
+        ...resolved.provider,
+        remove: () => false,
+        removeNamespace: () => {},
+        listNamespaces: () => [],
+      };
+    }
     return resolved.provider;
   }
 
@@ -112,6 +122,9 @@ export function createResilientAttachmentProvider(
     removeNamespace(namespace) {
       remote.removeNamespace(namespace);
     },
+    listNamespaces() {
+      return remote.listNamespaces?.() ?? [];
+    },
     localPath(namespace, name) {
       return local.localPath?.(namespace, name) ?? null;
     },
@@ -120,6 +133,68 @@ export function createResilientAttachmentProvider(
       if (fromRemote != null) return fromRemote;
       return local.size?.(namespace, name) ?? null;
     },
+  };
+}
+
+/** Delete cloud namespaces not referenced by any surviving parent. Called after record deletion. */
+export function sweepAttachmentOrphans(
+  baseDir: string,
+  configuredId: string,
+  liveNamespaces: Iterable<string>,
+): string[] {
+  const provider = createResilientAttachmentProvider(baseDir, configuredId);
+  const listNamespaces = provider.listNamespaces;
+  if (!listNamespaces || provider.status?.().available === false) return [];
+  const live = new Set(liveNamespaces);
+  let candidates: string[];
+  try {
+    candidates = listNamespaces().filter((namespace) => !live.has(namespace));
+  } catch {
+    return [];
+  }
+  const attempt = (namespaces: Iterable<string>) => {
+    for (const namespace of namespaces) {
+      try {
+        provider.removeNamespace(namespace);
+      } catch {
+        // Preserve the record deletion; a later deletion trigger can retry.
+      }
+    }
+  };
+  attempt(candidates);
+  // Re-list once so transient delete failures are retried during this trigger.
+  let remaining: Set<string>;
+  try {
+    remaining = new Set(listNamespaces());
+  } catch {
+    return [];
+  }
+  attempt(candidates.filter((namespace) => remaining.has(namespace)));
+  try {
+    const afterRetry = new Set(listNamespaces());
+    return candidates.filter((namespace) => !afterRetry.has(namespace));
+  } catch {
+    return [];
+  }
+}
+
+/** Sweep task and input cloud namespaces against the current repository records. */
+export function sweepRepositoryAttachmentOrphans(
+  config: RepoOSConfig,
+  tasks: Iterable<{ id: string; body?: string }>,
+  inputIds: Iterable<string>,
+): { tasks: string[]; inputs: string[] } {
+  const taskRows = [...tasks];
+  const liveTaskIds = new Set(taskRows.map((task) => task.id));
+  for (const task of taskRows) {
+    for (const match of (task.body ?? "").matchAll(/\/api\/tasks\/([^/]+)\/attachments\//g)) {
+      liveTaskIds.add(match[1]);
+    }
+  }
+  const provider = config.storage?.provider ?? DEFAULT_STORAGE_PROVIDER_ID;
+  return {
+    tasks: sweepAttachmentOrphans(workBaseDir(config), provider, liveTaskIds),
+    inputs: sweepAttachmentOrphans(inputsBaseDir(config), provider, inputIds),
   };
 }
 

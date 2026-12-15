@@ -1123,6 +1123,15 @@ you switch providers. `--dry-run` prints what would move and writes nothing.
 Configure the provider under
 [Attachment storage](/configuration#attachment-storage).
 
+### `repoos attachments sweep`
+
+Lists cloud attachment namespaces under both task and input storage, compares
+them with live task IDs/references and input IDs, then removes namespaces with
+no live parent. The control-plane server also runs this sweep after its task
+index is ready and every six hours. Local originals are never deleted. If the
+provider is unavailable, the command reports the skipped bases; run it again
+after restoring credentials or connectivity.
+
 ### `repoos gc [--yes|--dry-run]`
 
 Reclaims leaked task worktrees and branches, using the same automatic and
