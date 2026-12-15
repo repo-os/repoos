@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 5d3276275"
-last_handoff_failure_sha: 914212137f2a4036955e08ff420f1d3921b7b428
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -19,7 +17,9 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-15T15:03:17Z"
+updated_at: "2026-12-15T15:05:01Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 5d3276275"
+last_handoff_failure_sha: 914212137f2a4036955e08ff420f1d3921b7b428
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -161,4 +161,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-15T14:54:01Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-15T15:03:14Z · message_queued at 2026-12-15T15:03:14.363Z
 - 2026-12-15T15:03:17Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 5d3276275
-
+- 2026-12-15T15:05:01Z · note: review pass 7: needs some work
