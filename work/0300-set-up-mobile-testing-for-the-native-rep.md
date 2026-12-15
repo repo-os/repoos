@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: tests (1192.8s)"
+last_handoff_failure_sha: 3a37a687e9110d767dde3d01fea886e607e7a2a1
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -190,3 +192,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-15T05:51:38Z · orphaned run process stopped · pid 61738 · sleep 60 · cpu 0s · age 7s
 - 2026-12-15T06:10:33Z · message_queued at 2026-12-15T06:10:33.904Z
 - 2026-12-15T06:10:34Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (1192.8s)
+
