@@ -2,7 +2,10 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: active
+status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — Instance isolation is optional, and expiry replay is only simulated in the test."
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -14,19 +17,21 @@ depends_on: ["0660", "0661"]
 assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
-cli_override: github copilot
+cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-12T18:29:40Z"
+updated_at: "2026-12-13T00:21:30Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
+review_passes: 3
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 7804ee8ed783ead5329affe38ee5d068226161e5
 review_rounds: 2
 routing_switches: 1
-review_passes: 2
 review_failed_report_retries: 0
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-12T18:05:33.783Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:07:55.056Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:13:55.143Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:55.147Z\",\"reason\":\"clean-exit-without-handoff\"}]"
-dev_error_count: 1
+dev_error_count: 3
 ---
 Slice 5: Private bucket, live authz check per request, short-lived download URLs, cross-repo/cross-instance isolation. Negative tests must fail if checks removed.
 
@@ -106,3 +111,41 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-12T18:28:57Z · needs_input (review-failed) cleared for review again by human
 - 2026-12-12T18:29:39Z · note: review pass 5: needs some work
 - 2026-12-12T18:29:40Z · status review→active
+- 2026-12-12T18:36:23Z · note: handoff requested (ui-review)
+- 2026-12-12T18:41:15Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T19:06:23Z · message_queued at 2026-12-12T19:06:23.320Z
+- 2026-12-12T19:06:23Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
+- 2026-12-12T19:06:23Z · message_delivered: 1 message(s)
+- 2026-12-12T19:11:15Z · CTO nudge: held — remote validation is running
+- 2026-12-12T19:26:28Z · body
+- 2026-12-12T19:33:43Z · cli_override, model_override
+- 2026-12-12T19:33:58Z · message_queued at 2026-12-12T19:33:58.012Z
+- 2026-12-12T19:36:15Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T19:47:51Z · body
+- 2026-12-12T19:48:59Z · handoff_deferred: 1 queued message(s) must be read before review
+- 2026-12-12T19:48:59Z · message_queued at 2026-12-12T19:48:59.793Z
+- 2026-12-12T19:49:00Z · ↻ resuming engineer to read queued message
+- 2026-12-12T19:49:00Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The full `repoos check` passed on retry, and I requested handoff for #0662 again. RepoOS reports finalization will run on exit; stopping here. · stderr: (empty)
+- 2026-12-12T19:54:11Z · watchdog: restarted engineer after identical check failure · branch tip unchanged since the last failing handoff validation
+- 2026-12-12T19:54:11Z · message_queued at 2026-12-12T19:54:11.819Z
+- 2026-12-12T19:54:26Z · message_delivered: 2 message(s)
+- 2026-12-12T19:58:23Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Task #0662 remains **active and incomplete**. I did not request handoff because the newest review’s findings remain unresolved: - The resilient attachment provider does not expose `temporaryUrl`, so the serving routes never reach the new s… · stderr: (empty)
+- 2026-12-12T20:06:03Z · message_delivered: 1 message(s)
+- 2026-12-12T20:06:23Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The recorded failure is a **10-minute finalization deadline**, but the timeout message does not identify which step caused it. The current branch tip is unchanged, and the newest review’s cloud isolation, privacy, and expiry findings remai… · stderr: (empty)
+- 2026-12-12T20:16:18Z · CTO action: restart-stalled-agent (resume) · agent crashed or was interrupted mid-turn — ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
+- 2026-12-12T20:20:00Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
+- 2026-12-12T20:20:14Z · cli_override, model_override
+- 2026-12-12T20:20:15Z · needs_input
+- 2026-12-12T20:51:18Z · agent exited with an error (copilot) · Copilot cannot reach its service. Check this computer's network connection, then retry. (CLI: error: Execution failed: Failed to get response from the AI model; retried 5 times (total retry wait time: 23.00 seconds) Last error: error sending request for url (https://api.individual.githubcopilot.com/responses): client error (Connect): operation timed out [ETIMEDOUT])
+- 2026-12-12T21:19:04Z · needs_input
+- 2026-12-12T21:19:25Z · cli_override
+- 2026-12-12T22:03:46Z · body
+- 2026-12-12T22:05:11Z · status active→review
+- 2026-12-12T22:05:12Z · note: shots: skipped — visible change, no screenshots — the diff (25 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-12T22:06:04Z · message_queued at 2026-12-12T22:06:04.246Z
+- 2026-12-12T22:06:05Z · note: review pass 6: needs some work
+- 2026-12-12T22:06:05Z · needs_input
+- 2026-12-12T22:33:12Z · message_delivered: 1 message(s)
+- 2026-12-12T22:55:52Z · body
+- 2026-12-12T22:56:50Z · message_queued at 2026-12-12T22:56:50.632Z
+- 2026-12-13T00:21:30Z · message_overdue: still queued after 60m without being delivered
