@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — orphaned cloud objects can remain indefinitely when no later deletion triggers a sweep.
@@ -20,7 +20,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T05:39:59Z"
+updated_at: "2026-12-15T13:34:53Z"
 review_passes: 5
 review_failed_report_retries: 0
 last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1"
@@ -213,3 +213,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-13T10:40:33Z · needs_input
 - 2026-12-13T11:39:29Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-15T05:39:59Z · status review→active
+- 2026-12-15T13:34:53Z · status active→review
