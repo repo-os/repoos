@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: rendered-contrast (600.1s)"
+last_handoff_failure_sha: f400b1ac20c1a34abaaca2103a8e11d95b80ea85
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -15,8 +17,6 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
 updated_at: "2026-12-15T15:05:40Z"
-last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
-last_handoff_failure_sha: 2766d831911b061958c2babf5172ccdc83cced33
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 1
@@ -232,3 +232,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T15:01:44Z · orphaned run process stopped · pid 39242 · sleep 60 · cpu 0s · age 28s
 - 2026-12-15T15:05:39Z · message_queued at 2026-12-15T15:05:39.212Z
 - 2026-12-15T15:05:40Z · handoff failed · ui-review handoff failed at check · repoos check failed: rendered-contrast (600.1s)
+
