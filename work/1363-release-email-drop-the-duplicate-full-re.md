@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
-last_handoff_failure_sha: 2766d831911b061958c2babf5172ccdc83cced33
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -16,7 +14,9 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T14:10:21Z"
+updated_at: "2026-12-15T14:40:35Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
+last_handoff_failure_sha: 2766d831911b061958c2babf5172ccdc83cced33
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 1
@@ -222,4 +222,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T13:59:47Z · model_override
 - 2026-12-15T14:10:21Z · message_queued at 2026-12-15T14:10:21.156Z
 - 2026-12-15T14:10:21Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
-
+- 2026-12-15T14:40:35Z · note: handoff requested (ui-review)
