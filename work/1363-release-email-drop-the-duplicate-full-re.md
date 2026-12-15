@@ -2,7 +2,7 @@
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: active
+status: review
 needs_input: true
 needs_input_reason: evidence-gap-exhausted
 needs_input_detail: No handoff screenshots or concrete manual visual check are recorded for the changed email layout.
@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T14:19:18Z"
+updated_at: "2026-12-15T17:14:46Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > handles a touch flick and fills the phone height at 360×800 on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: a56472ebab9219d70677f66dfbe8645a73d7daef
 review_passes: 3
@@ -193,3 +193,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T14:18:59Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > handles a touch flick and fills the phone height at 360×800 on bee — fix it in the feature branch and re-run the gate
 - 2026-12-13T14:18:59Z · message_delivered: 1 message(s)
 - 2026-12-13T14:19:17Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: ## Verdict needs some work — Handoff check failed in the 1200-task WebKit board test; no diagnosis is available yet. ## Relevance still relevant — The release email still needs to remove duplicate notes while preserving the full notes else… · stderr: 2026-12-12T23:43:17.932164Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_cor…
+- 2026-12-15T17:14:46Z · status active→review
