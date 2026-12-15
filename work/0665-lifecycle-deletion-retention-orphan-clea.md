@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
-last_handoff_failure_sha: 83158576bb833d425e170955108f1c2503f66784
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -22,7 +20,9 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T06:11:24Z"
+updated_at: "2026-12-15T06:11:38Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
+last_handoff_failure_sha: 83158576bb833d425e170955108f1c2503f66784
 review_passes: 5
 review_failed_report_retries: 0
 review_rounds: 2
@@ -216,4 +216,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T05:43:47Z · note: handoff requested (ui-review)
 - 2026-12-15T06:11:24Z · message_queued at 2026-12-15T06:11:24.618Z
 - 2026-12-15T06:11:24Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
-
+- 2026-12-15T06:11:38Z · message_delivered: 2 message(s)
