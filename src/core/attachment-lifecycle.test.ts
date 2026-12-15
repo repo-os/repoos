@@ -7,6 +7,7 @@ import { createInput, removeInputAttachments, saveInputAttachment } from "./inpu
 import {
   createResilientAttachmentProvider,
   sweepAttachmentOrphans,
+  sweepRepositoryAttachmentOrphans,
 } from "./attachment-resilience.js";
 import { localStorageProvider } from "./storage/local.js";
 import { registerStorageProvider, unregisterStorageProvider } from "./storage/index.js";
@@ -165,6 +166,44 @@ describe("attachment lifecycle (#0665)", () => {
       expect(namespaces.has("orphan-before")).toBe(false);
       expect(namespaces.has("orphan-failed")).toBe(false);
       expect(namespaces.has("live")).toBe(true);
+    } finally {
+      unregisterStorageProvider(sweepId);
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("sweeps task and input cloud orphans from a repository snapshot", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-lifecycle-periodic-"));
+    const taskNamespaces = new Set(["live-task", "referenced-task", "stale-task"]);
+    const inputNamespaces = new Set(["live-input", "stale-input"]);
+    const sweepId = "lifecycle-periodic-cloud";
+    try {
+      const repo = createRepoOS(root);
+      repo.config.storage = { provider: sweepId };
+      // Separate inventories per attachment base, as real providers do.
+      registerStorageProvider(sweepId, (baseDir) => ({
+        id: sweepId,
+        put: () => ({}),
+        get: () => null,
+        list: () => [],
+        remove: () => false,
+        removeNamespace: (namespace) => {
+          (baseDir.endsWith("work") ? taskNamespaces : inputNamespaces).delete(namespace);
+        },
+        listNamespaces: () => [...(baseDir.endsWith("work") ? taskNamespaces : inputNamespaces)],
+      }));
+      const result = sweepRepositoryAttachmentOrphans(
+        repo.config,
+        [
+          { id: "live-task", body: "" },
+          { id: "another-task", body: "![reuse](/api/tasks/referenced-task/attachments/a.png)" },
+        ],
+        ["live-input"],
+      );
+      expect(result.tasks).toEqual(["stale-task"]);
+      expect(result.inputs).toEqual(["stale-input"]);
+      expect(taskNamespaces).toEqual(new Set(["live-task", "referenced-task"]));
+      expect(inputNamespaces).toEqual(new Set(["live-input"]));
     } finally {
       unregisterStorageProvider(sweepId);
       rmSync(root, { recursive: true, force: true });

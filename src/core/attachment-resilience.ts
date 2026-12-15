@@ -178,6 +178,26 @@ export function sweepAttachmentOrphans(
   }
 }
 
+/** Sweep task and input cloud namespaces against the current repository records. */
+export function sweepRepositoryAttachmentOrphans(
+  config: RepoOSConfig,
+  tasks: Iterable<{ id: string; body?: string }>,
+  inputIds: Iterable<string>,
+): { tasks: string[]; inputs: string[] } {
+  const taskRows = [...tasks];
+  const liveTaskIds = new Set(taskRows.map((task) => task.id));
+  for (const task of taskRows) {
+    for (const match of (task.body ?? "").matchAll(/\/api\/tasks\/([^/]+)\/attachments\//g)) {
+      liveTaskIds.add(match[1]);
+    }
+  }
+  const provider = config.storage?.provider ?? DEFAULT_STORAGE_PROVIDER_ID;
+  return {
+    tasks: sweepAttachmentOrphans(workBaseDir(config), provider, liveTaskIds),
+    inputs: sweepAttachmentOrphans(inputsBaseDir(config), provider, inputIds),
+  };
+}
+
 /** UI label values — only `pending` and `available`; local-only omits a badge. */
 export type AttachmentCloudDelivery = "pending" | "available";
 

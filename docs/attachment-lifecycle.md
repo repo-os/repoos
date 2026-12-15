@@ -2,7 +2,9 @@
 
 Attachment bytes are separate from task/input Markdown. Deleting a record is
 not the same operation as deleting every copy of its attachments. There is no
-time-based retention service; cloud orphan inventory is swept on record deletion.
+time-based retention service. Cloud orphan inventory is swept after record
+deletion, once after the control-plane task index is ready at startup, and every
+six hours while the control-plane server runs.
 
 ## Deletion and retention
 
@@ -36,16 +38,17 @@ resolve.
 
 ## Orphans and cleanup
 
-There is no scheduled or startup sweep. After a task or input record is deleted,
-RepoOS lists cloud namespaces for that attachment base, compares them with all
+After a task or input record is deleted, and during each scheduled sweep,
+RepoOS lists cloud namespaces for each attachment base, compares them with all
 surviving task ids/references or input ids, and deletes namespaces with no
-surviving parent. This catches pre-existing orphans and retries a namespace
-left behind by a transient failed deletion on a later deletion trigger (the
-current trigger retries once immediately). If listing or deletion keeps
-failing, there is no durable retry queue; run another deletion-triggered sweep
-or remove the objects through the storage provider. Local originals are never
-enumerated or removed by the cloud sweep. Lifecycle and Neon tests cover
-inventory, orphan removal, retry, and preservation of live namespaces. Before task cleanup,
+surviving parent. The control-plane server also sweeps after its task index is
+ready at startup and every six hours thereafter. Task references from other
+Markdown are preserved even if the referenced task record is absent. Each
+trigger retries a namespace left behind by a transient failed deletion once
+immediately. If listing or deletion keeps failing, the next startup or
+six-hour sweep retries it; there is no durable retry queue. Local originals
+are never enumerated or removed by the cloud sweep. Lifecycle and Neon tests
+cover inventory, orphan removal, retry, and preservation of live namespaces. Before task cleanup,
 RepoOS checks other task Markdown for attachment references to that task; if
 any remain, it preserves that namespace rather than breaking those references.
 Cleanup is scoped to the deleted record id and never deletes another id's
@@ -55,8 +58,8 @@ The resilient cloud provider's `remove` and `removeNamespace` target only the
 remote provider; they do not delete the local mirror. Conversely, local-only
 provider removal deletes local files. Neon namespace removal is best-effort:
 provider listing/deletion failures are swallowed by the storage interface and
-can leave remote objects behind. There is no durable retry queue or periodic
-cleanup for persistent provider failures.
+can leave remote objects behind. There is no durable retry queue; persistent
+provider failures are retried on the next startup or six-hour sweep.
 
 ## Clone, move, restore, and worktrees
 
@@ -96,7 +99,8 @@ access to it.
 
 ## Evidence
 
-`src/core/attachment-lifecycle.test.ts` exercises task deletion cleanup and
+`src/core/attachment-lifecycle.test.ts` exercises task deletion cleanup,
+repository snapshot sweeps of task and input namespaces, and
 record restore from the retained local mirror, input namespace deletion,
 preservation of local mirrors, and isolation from other inputs.
 `src/core/storage/neon.test.ts` verifies same-origin clone/worktree key
