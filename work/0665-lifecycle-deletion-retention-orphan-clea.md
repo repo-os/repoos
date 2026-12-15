@@ -4,8 +4,8 @@ title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
 needs_input: true
-needs_input_reason: review-human-attention
-needs_input_detail: Review pass 7 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — pass 11's contradictory lifecycle docs and `neon.remove` failure-masking are still unfixed.
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -20,7 +20,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T13:48:28Z"
+updated_at: "2026-12-15T13:48:29Z"
 review_passes: 6
 review_failed_report_retries: 0
 review_rounds: 2
