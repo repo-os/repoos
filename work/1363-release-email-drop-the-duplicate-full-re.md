@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T15:01:21Z"
+updated_at: "2026-12-15T15:01:24Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
 last_handoff_failure_sha: 2766d831911b061958c2babf5172ccdc83cced33
 review_passes: 3
@@ -227,3 +227,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T14:47:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff check failed, but the message gives no failing step beyond the 20-step check summary. This read-only review session can’t modify the branch or rerun the gate; the engineer needs to inspect the check output and resolve th… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
 - 2026-12-15T15:01:17Z · orphaned run process stopped · pid 38658 · sleep 60 · cpu 0s · age 19s
 - 2026-12-15T15:01:21Z · orphaned run process stopped · pid 38812 · sleep 60 · cpu 0s · age 14s
+- 2026-12-15T15:01:24Z · orphaned run process stopped · pid 38912 · sleep 60 · cpu 0s · age 11s
