@@ -1,13 +1,8 @@
 ---
-updated_at: "2026-12-15T13:45:26Z"
-review_passes: 6
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — stale contradictory lifecycle docs and `neon.remove` masking failed deletion.
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -22,6 +17,8 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
+updated_at: "2026-12-15T13:46:18Z"
+review_passes: 6
 review_failed_report_retries: 0
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -229,4 +226,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T13:45:05Z · note: review pass 11: needs some work
 - 2026-12-15T13:45:21Z · needs_input
 - 2026-12-15T13:45:24Z · needs_input
-
+- 2026-12-15T13:46:18Z · needs_input (review-rounds-exhausted) cleared for review again by human
