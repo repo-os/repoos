@@ -141,7 +141,7 @@ jobs:
           bash scripts/trust-test-fixture-ca.sh ios "$fixture_dir/cert.pem" "iPhone 16"
           xcodebuild -project ios/App/App.xcodeproj -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' -derivedDataPath ios/test-derived -resultBundlePath "$RUNNER_TEMP/repoos-hub-ios-tests.xcresult" CODE_SIGNING_ALLOWED=NO test
           bunx appium driver install xcuitest
-          app=$(find ios/build/Build/Products -maxdepth 1 -name "*.app" -print -quit)
+          app=$(find ios/build/Build/Products -maxdepth 2 -path '*/Debug-iphonesimulator/*.app' -type d -print -quit)
           HUB_PLATFORM=ios HUB_FIXTURE_ORIGIN=https://localhost:9443 HUB_DEVICE_NAME="iPhone 16" HUB_APP_PATH="$app" bun run test:native
       - name: Upload iOS native failure artifacts
         if: failure()

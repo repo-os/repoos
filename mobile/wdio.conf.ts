@@ -23,7 +23,7 @@ const capabilities =
         "appium:deviceName": process.env.HUB_DEVICE_NAME ?? "Android Emulator",
         "appium:app": resolve(app),
         "appium:appPackage": "org.repoos.mobile.dev",
-        "appium:appActivity": ".MainActivity",
+        "appium:appActivity": "org.repoos.mobile.MainActivity",
         "appium:noReset": false,
         "appium:newCommandTimeout": 120,
       };
