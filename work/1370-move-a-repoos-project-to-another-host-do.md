@@ -2,14 +2,14 @@
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
-status: inbox
+status: ready
 priority: p1
 area: [cli, infra]
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-15T16:33:32Z"
+updated_at: "2026-12-15T17:07:47Z"
 ---
 ## Problem
 There is no supported way to move a self-hosted RepoOS project from one machine to another. The pieces exist (`repoos service install`, remote engineers and runners, shared-host guides) but the move is a manual recipe. The repoos project itself is overloading the Mac it runs on (load average 300-600, handoffs and close-outs timing out for days), and a new machine is coming onto the tailscale network, so the move needs to be easy and safe.
@@ -27,3 +27,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 ## Activity
 
 - 2026-12-15T16:33:32Z · created · t@t
+- 2026-12-15T17:07:47Z · status inbox→ready
