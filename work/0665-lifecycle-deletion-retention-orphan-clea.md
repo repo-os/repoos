@@ -18,7 +18,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T16:50:55Z"
+updated_at: "2026-12-15T16:53:18Z"
 last_close_out_gate_ms: 1052467
 last_close_out_gate_at: "2026-12-15T16:50:55.010Z"
 review_passes: 8
@@ -256,4 +256,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T16:04:12Z · watchdog: check wait escalated · waiting: system load is high (6.6× per CPU, limit 3×) — waiting for headroom before starting more work; additional signals: macOS memory_pressure reports warn (advisory); memory compressor is holding 38% of RAM (9.1 GB of RAM) — not holding on occupancy alone; wait exceeds the handoff deadline for 33m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-15T16:50:01Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-15T16:50:55Z · close-out gate completed in 1052s
-
+- 2026-12-15T16:53:18Z · status done→done, release:success
