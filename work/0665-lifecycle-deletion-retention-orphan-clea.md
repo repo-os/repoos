@@ -3,6 +3,8 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: review-rounds-exhausted
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -220,3 +222,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T08:22:14Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-15T08:26:14Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-15T08:26:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Formatting passed. My first targeted test command used the repository wrapper’s UI test root, so it found no matching core tests; I stopped it and the required changed-path `repoos check` is now running on the remote validator. I’ll use th… · stderr: Reading additional input from stdin... 2026-12-15T08:23:19.534246Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/lifecycle-deletion-retention-orphan-clea/docs/attachment-lifecycle.md: There is no durable retry queue …
+- 2026-12-15T08:26:15Z · needs_input
