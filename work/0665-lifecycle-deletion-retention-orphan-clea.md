@@ -20,7 +20,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T13:49:36Z"
+updated_at: "2026-12-15T14:37:44Z"
 review_passes: 7
 review_failed_report_retries: 0
 review_rounds: 2
@@ -233,3 +233,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T13:48:28Z · note: review pass 12: needs some work
 - 2026-12-15T13:48:28Z · needs_input
 - 2026-12-15T13:49:36Z · model_override
+- 2026-12-15T14:37:44Z · message_overdue: still queued after 60m without being delivered
