@@ -215,3 +215,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T05:39:59Z · status review→active
 - 2026-12-15T05:43:47Z · note: handoff requested (ui-review)
 - 2026-12-15T06:11:24Z · message_queued at 2026-12-15T06:11:24.618Z
+- 2026-12-15T06:11:24Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
