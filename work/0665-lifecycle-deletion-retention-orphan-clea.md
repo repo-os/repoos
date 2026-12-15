@@ -3,8 +3,6 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -19,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T13:35:02Z"
+updated_at: "2026-12-15T13:45:21Z"
 review_passes: 5
 review_failed_report_retries: 0
 review_rounds: 2
@@ -225,3 +223,5 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T13:34:53Z · status active→review
 - 2026-12-15T13:34:59Z · message_queued at 2026-12-15T13:34:59.316Z
 - 2026-12-15T13:35:02Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-15T13:45:05Z · note: review pass 11: needs some work
+- 2026-12-15T13:45:21Z · needs_input
