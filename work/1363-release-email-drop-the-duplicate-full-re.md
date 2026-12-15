@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T15:09:53Z"
+updated_at: "2026-12-15T15:10:31Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: rendered-contrast (600.1s)"
 last_handoff_failure_sha: f400b1ac20c1a34abaaca2103a8e11d95b80ea85
 review_passes: 3
@@ -234,3 +234,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T15:05:40Z · handoff failed · ui-review handoff failed at check · repoos check failed: rendered-contrast (600.1s)
 - 2026-12-15T15:05:55Z · orphaned run process stopped · pid 45293 · bun run smoke · cpu 0s · age 14s
 - 2026-12-15T15:09:53Z · message_delivered: 1 message(s)
+- 2026-12-15T15:10:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff failed because `rendered-contrast` ran for 600 seconds without passing. The engineer needs to inspect that check’s output and retry the gate. This review session is read-only and cannot modify the branch or request hando… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
