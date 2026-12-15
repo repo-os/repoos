@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 0b050b7ff558970ee7792b1d736e4e3e149e49ef
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -248,3 +250,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T15:24:40Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-15T15:42:00Z · message_queued at 2026-12-15T15:42:00.157Z
 - 2026-12-15T15:42:02Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+
