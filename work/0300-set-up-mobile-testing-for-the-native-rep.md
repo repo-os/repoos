@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
+last_handoff_failure_sha: 0cd8b46c7d0b987c7f7af1083bbf67a8ed747821
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -229,3 +231,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-15T14:46:19Z · message_delivered: 2 message(s)
 - 2026-12-15T15:07:56Z · message_queued at 2026-12-15T15:07:56.463Z
 - 2026-12-15T15:07:57Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
+
