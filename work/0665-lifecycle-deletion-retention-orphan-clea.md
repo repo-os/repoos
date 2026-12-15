@@ -2,7 +2,7 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 human_step_decision: agent
@@ -19,7 +19,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T13:06:59Z"
+updated_at: "2026-12-15T13:34:53Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
 last_handoff_failure_sha: 83158576bb833d425e170955108f1c2503f66784
 review_passes: 5
@@ -224,3 +224,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T08:26:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Formatting passed. My first targeted test command used the repository wrapper’s UI test root, so it found no matching core tests; I stopped it and the required changed-path `repoos check` is now running on the remote validator. I’ll use th… · stderr: Reading additional input from stdin... 2026-12-15T08:23:19.534246Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/lifecycle-deletion-retention-orphan-clea/docs/attachment-lifecycle.md: There is no durable retry queue …
 - 2026-12-15T08:26:15Z · needs_input
 - 2026-12-15T08:26:15Z · message_delivered: 1 message(s)
+- 2026-12-15T13:34:53Z · status active→review
