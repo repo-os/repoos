@@ -241,3 +241,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T17:24:59Z · note: handoff requested (ui-review)
 - 2026-12-15T17:29:00Z · CTO nudge: held — handoff gate is running
 - 2026-12-15T17:46:56Z · message_queued at 2026-12-15T17:46:56.371Z
+- 2026-12-15T17:46:56Z · handoff failed · ui-review handoff failed at review · Engineering report narrative is 0 words; the hard limit is 1,200 words of narrative. Shorten it and request handoff again.
