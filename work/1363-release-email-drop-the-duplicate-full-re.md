@@ -249,3 +249,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T17:47:09Z · status active→review, needs_input
 - 2026-12-15T17:47:11Z · note: handoff requested (cli)
 - 2026-12-15T18:05:51Z · message_queued at 2026-12-15T18:05:51.318Z
+- 2026-12-15T18:05:51Z · handoff failed · task-file handoff failed at review · Engineering report narrative is 0 words; the hard limit is 1,200 words of narrative. Shorten it and request handoff again.
