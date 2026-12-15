@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-13T14:19:18Z"
+updated_at: "2026-12-15T05:41:03Z"
 last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > handles a touch flick and fills the phone height at 360×800 on bee — fix it in the feature branch and re-run the gate"
 last_handoff_failure_sha: a56472ebab9219d70677f66dfbe8645a73d7daef
 review_passes: 3
