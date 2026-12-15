@@ -2,7 +2,9 @@
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +19,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T15:23:27Z"
+updated_at: "2026-12-15T15:23:31Z"
 review_passes: 7
 review_failed_report_retries: 0
 review_rounds: 2
@@ -242,3 +244,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T15:11:58Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-15T15:15:52Z · message_delivered: 3 message(s)
 - 2026-12-15T15:23:27Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I couldn’t safely apply the #0662 isolation fix or start another check: RepoOS still reports #0665’s handoff at `check`, and the worktree is clean. The handoff runner is waiting for a validation slot; RepoOS status calls have also begun ti… · stderr: 2026-12-15T15:23:20.450353Z ERROR codex_core::session: failed to record rollout items: thread 01a26c47-bfc2-7981-aac9-c62708fb8886 not found
+- 2026-12-15T15:23:31Z · status active→review, needs_input
