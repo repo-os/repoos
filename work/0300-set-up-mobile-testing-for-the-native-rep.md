@@ -3,9 +3,6 @@ id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — XCTest and Espresso bridge/biometric coverage is skipped, and the changed screens have no visual evidence."
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -17,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-15T06:46:04Z"
+updated_at: "2026-12-15T06:46:05Z"
 review_passes: 4
 review_rounds: 2
 review_failed_report_retries: 0
@@ -196,3 +193,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-15T06:36:52Z · message_queued at 2026-12-15T06:36:52.530Z
 - 2026-12-15T06:36:54Z · note: shots: skipped — visible change, no screenshots — the diff (35 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-15T06:46:04Z · note: review pass 8: needs some work
+- 2026-12-15T06:46:05Z · needs_input
