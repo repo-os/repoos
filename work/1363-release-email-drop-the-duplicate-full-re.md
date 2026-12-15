@@ -211,3 +211,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T08:12:36Z · note: handoff requested (ui-review)
 - 2026-12-15T08:31:36Z · message_queued at 2026-12-15T08:31:36.580Z
 - 2026-12-15T08:31:36Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
+- 2026-12-15T08:31:36Z · message_delivered: 1 message(s)
