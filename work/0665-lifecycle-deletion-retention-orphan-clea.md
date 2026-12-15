@@ -3,6 +3,9 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-human-attention
+needs_input_detail: Review pass 7 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -228,3 +231,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T13:45:24Z · needs_input
 - 2026-12-15T13:46:18Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-15T13:48:28Z · note: review pass 12: needs some work
+- 2026-12-15T13:48:28Z · needs_input
