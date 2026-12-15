@@ -1,0 +1,63 @@
+---
+id: "1367"
+title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
+type: feature
+status: inbox
+priority: p2
+area: [core, server]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-14T17:21:59Z"
+updated_at: "2026-12-14T17:22:33Z"
+---
+## Problem
+
+Drivers that live in chat sessions (a Codex remote-control thread, a Claude Code remote-control session) only act when a message arrives, so they can't keep `repoos watch --needs-driver` running. Today that needs a sidecar.
+
+## Prototype (proven 14 Dec 2026)
+
+`~/.local/bin/repoos-driver-wake.py`, run as systemd user units `calendar-catt-driver-wake.service` (thinkpad) and `jainotes-driver-wake.service` (bee).
+
+- Runs `repoos watch --needs-driver --as <driver> --json` and ignores `attention.updated`.
+- Batches events in a 60 s window (unique "type #task: cause" lines, max 12).
+- Sends at most one wake per 180 s, and waits while the thread has a turn in progress.
+- Reconnects to the Codex app-server control socket (`~/.codex/app-server-control/app-server-control.sock`) for each delivery, with `thread/resume` and then a new turn.
+- Restarts the watch with backoff.
+
+Real events delivered:
+
+- calendar-catt: "landable 0003 review ready to land", turn delivered at 23:19 UTC+7.
+- jainotes: "landable 0266", turns at 23:17 and 23:20 UTC+7.
+
+No restarts and no errors.
+
+## Proposal
+
+- `repoos driver register` takes a wake method, for example `codex-thread:<id>` (using the machine's app-server socket), `claude-rc:<session>`, or `command:<shell>`.
+- The RepoOS server delivers debounced wakes itself, with the same batching, minimum-interval and busy-thread rules as the prototype.
+- Codex allows one app-server socket per machine, so delivery has to work across several projects on one machine.
+
+## Lessons from the prototype
+
+- A second watch registered under the same driver name is confusing (we found a stale one on bee).
+- The driver chat should be told not to start its own watch.
+- Test messages ping the user's phone.
+
+## Acceptance criteria
+
+- [ ] Registering a Codex driver with a thread id gets a wake turn within about 1 minute of a needs-driver event, with no sidecar.
+- [ ] Bursts of events coalesce into one wake.
+- [ ] No wake is sent while a turn is in progress.
+- [ ] A socket outage queues events and delivers one batch later.
+
+## Notes for AI
+Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/server/board-events.ts) and driver registration (#1360, #1361). Port the prototype's behaviour (ignore `attention.updated`, 60 s batch window, max 12 lines, 180 s minimum interval, wait while a turn is in progress, reconnect per delivery, backoff) into the server rather than shipping the sidecar. Keep wake delivery advisory and optional: a driver without a wake method behaves as today. Store the wake method with the driver registration under `.repoos/` (gitignored), never in git. Document the wake methods in `docs/driver-notes.md` and `user-docs/cli.md`, and tell chat-based drivers not to start their own watch. Use fakes or recorded sessions in tests; do not send test wakes to a real user's Codex or Claude chat, because each wake pings their phone.
+
+
+## Activity
+
+- 2026-12-14T17:21:59Z · created · t@t
+- 2026-12-14T17:22:01Z · needs_input
+- 2026-12-14T17:22:33Z · body: Notes for AI (added)
+- 2026-12-14T17:22:33Z · needs_input

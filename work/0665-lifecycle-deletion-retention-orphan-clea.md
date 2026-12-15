@@ -3,6 +3,9 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: active
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: `needs some work` — orphaned cloud objects can remain indefinitely when no later deletion triggers a sweep.
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -15,15 +18,17 @@ assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
-model_override: gpt-6.1-terra
+model_override: gpt-6-luna
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-12T19:36:15Z"
-review_rounds: 1
-review_passes: 1
+updated_at: "2026-12-15T05:39:59Z"
+review_passes: 5
 review_failed_report_retries: 0
+last_handoff_failure_fingerprint: "check|repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1"
+last_handoff_failure_sha: 48ce24c5e9f6f6cefdaa8f75de5ea5831a7db4e6
+review_rounds: 2
 handoff_signal_retry_count: 2
 engineer_stall_resume_log: "[{\"at\":\"2026-12-12T16:13:55.421Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:19:40.136Z\",\"reason\":\"clean-exit-without-handoff\"},{\"at\":\"2026-12-12T16:25:25.185Z\",\"reason\":\"clean-exit-without-handoff\"}]"
-dev_error_count: 6
+dev_error_count: 9
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
 ---
@@ -120,3 +125,91 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-12T19:33:45Z · cli_override, model_override
 - 2026-12-12T19:33:59Z · message_queued at 2026-12-12T19:33:59.538Z
 - 2026-12-12T19:36:15Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T19:40:03Z · body
+- 2026-12-12T19:43:41Z · queued message undelivered for 10m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T19:48:42Z · watchdog: auto-surfaced stuck task · status active→review · agent exited without emitting the handoff signal · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-12T19:48:42Z · note: handoff requested (cli)
+- 2026-12-12T19:49:30Z · status active→review
+- 2026-12-12T19:49:30Z · message_queued at 2026-12-12T19:49:30.714Z
+- 2026-12-12T19:49:31Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-12T19:50:13Z · note: review pass 6: needs some work
+- 2026-12-12T19:50:13Z · message_queued at 2026-12-12T19:50:13.862Z
+- 2026-12-12T19:50:14Z · status review→active
+- 2026-12-12T19:50:17Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T19:50:54Z · message_delivered: 1 message(s)
+- 2026-12-12T19:54:26Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T19:54:27Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The requested scoped check is running on the remote validation runner. The fixes are checkpointed; I’ll wait for its result before reporting the remaining work. · stderr: (empty)
+- 2026-12-12T19:54:28Z · note: handoff requested (cli)
+- 2026-12-12T19:56:15Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T19:58:23Z · message_delivered: 2 message(s)
+- 2026-12-12T20:18:42Z · message_queued at 2026-12-12T20:18:42.960Z
+- 2026-12-12T20:18:43Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0665.md
+- 2026-12-12T20:20:01Z · agent exited with an error (codex) · Codex hit a provider quota or rate limit. Wait for the provider limit to reset, then retry. (CLI: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 8:34 AM.)
+- 2026-12-12T20:20:16Z · cli_override, model_override
+- 2026-12-12T20:20:20Z · needs_input
+- 2026-12-12T20:21:16Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T20:21:59Z · message_delivered: 1 message(s)
+- 2026-12-12T20:50:38Z · agent exited with an error (copilot) · the agent process exited with an error — open the task to see the full output. Open Raw CLI error for details. (CLI: the agent process exited with an error — open the task to see the full output)
+- 2026-12-12T21:19:09Z · needs_input
+- 2026-12-12T21:19:26Z · cli_override
+- 2026-12-12T22:02:12Z · body
+- 2026-12-12T22:02:45Z · status active→review
+- 2026-12-12T22:02:46Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-12T22:03:21Z · message_queued at 2026-12-12T22:03:21.891Z
+- 2026-12-12T22:03:24Z · note: review pass 7: needs some work
+- 2026-12-12T22:03:24Z · needs_input
+- 2026-12-12T22:03:50Z · status review→active
+- 2026-12-12T22:03:52Z · needs_input
+- 2026-12-12T22:05:14Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T22:10:26Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/0665.md · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-12T22:10:27Z · note: handoff requested (cli)
+- 2026-12-12T22:11:16Z · CTO nudge: held — handoff gate is running
+- 2026-12-12T22:19:55Z · message_delivered: 1 message(s)
+- 2026-12-12T22:28:53Z · message_queued at 2026-12-12T22:28:53.445Z
+- 2026-12-12T22:28:54Z · handoff failed · task-file handoff failed at check · the worktree changed while the gate was running (appeared: docs/attachment-lifecycle.md, docs/neon-object-storage.md, src/core/attachment-lifecycle.test.ts, src/core/storage/neon.test.ts, src/core/storage/neon.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
+- 2026-12-12T22:31:17Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-12T22:33:11Z · queued message undelivered for 4m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-12T22:33:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The scoped check has passed formatting, lint, build, safety guards, and the changed-path test files processed so far. It is continuing through the expanded test set; once it exits I’ll confirm the worktree state and request review through … · stderr: 2026-12-12T22:22:12.291485Z ERROR codex_core::tools::router: error=Exit code: 1 Wall time: 0 seconds Output: Failed to write file /Users/nick/code/nick/repoos-worktrees/feat/lifecycle-deletion-retention-orphan-clea/src/core/storage/neon.ts
+- 2026-12-12T22:46:57Z · message_delivered: 1 message(s)
+- 2026-12-12T23:29:52Z · body
+- 2026-12-12T23:31:02Z · status active→review
+- 2026-12-12T23:31:04Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-12T23:31:43Z · message_queued at 2026-12-12T23:31:43.662Z
+- 2026-12-12T23:31:51Z · note: review pass 8: needs some work
+- 2026-12-12T23:31:51Z · needs_input
+- 2026-12-13T00:50:42Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-13T02:57:39Z · status review→active
+- 2026-12-13T02:57:45Z · needs_input
+- 2026-12-13T02:57:46Z · message_delivered: 1 message(s)
+- 2026-12-13T03:12:09Z · message_queued at 2026-12-13T03:12:09.969Z
+- 2026-12-13T03:12:10Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-13T03:15:11Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-13T03:15:12Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The remote build completed and the changed-path test selection is still running. Tests reported so far are passing; the check is exercising a broader selection than the new lifecycle tests alone. · stderr: 2026-12-13T03:00:39.437774Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/lifecycle-deletion-retention-orphan-clea/docs/attachment-lifecycle.md: There is no retry queue or periodic cleanup for failed deletions or orp…
+- 2026-12-13T03:15:12Z · status active→review
+- 2026-12-13T03:15:12Z · message_delivered: 1 message(s)
+- 2026-12-13T03:15:12Z · note: handoff requested (cli)
+- 2026-12-13T03:17:09Z · CTO nudge: held — handoff gate is running
+- 2026-12-13T03:19:13Z · message_queued at 2026-12-13T03:19:13.786Z
+- 2026-12-13T03:19:13Z · handoff failed · task-file handoff failed at check · repoos check failed: check-fmt:check — Formatting failed — run `bun run fmt` to fix:
+- 2026-12-13T03:22:09Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-13T05:47:58Z · queued message undelivered for 149m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-13T05:47:59Z · status active→review
+- 2026-12-13T05:47:59Z · message_delivered: 1 message(s)
+- 2026-12-13T05:48:01Z · CTO nudge: held — handoff gate is running
+- 2026-12-13T06:20:17Z · note: handoff requested (cli)
+- 2026-12-13T06:27:59Z · agent exited with an error (codex) · handoff finalization was interrupted (server reload) — restart work to hand off again. If the conversation is poisoned (the same failure repeats every turn), reset it with `repoos start <id> --fresh`
+- 2026-12-13T06:27:59Z · status active→review
+- 2026-12-13T06:28:03Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-13T06:31:26Z · orphaned run process stopped · pid 69295 · sleep 60 · cpu 0s · age 17s
+- 2026-12-13T06:31:26Z · orphaned run process stopped · pid 69370 · sleep 60 · cpu 0s · age 11s
+- 2026-12-13T06:31:26Z · orphaned run process stopped · pid 69425 · sleep 60 · cpu 0s · age 11s
+- 2026-12-13T06:31:56Z · orphaned run process stopped · pid 69636 · sleep 60 · cpu 0s · age 35s
+- 2026-12-13T06:31:56Z · orphaned run process stopped · pid 70161 · sleep 60 · cpu 0s · age 10s
+- 2026-12-13T06:44:01Z · message_queued at 2026-12-13T06:44:01.178Z
+- 2026-12-13T06:44:01Z · handoff failed · task-file handoff failed at check · repoos check failed: tests — tests/sign-in-users-qa-browser.test.ts > sign-in, users and user menu QA (#1239) > user menu at 375px > opens from the keyboard, closes on Escape and returns focus, and logs out — at expectNoHorizontalOverflow tests/sign-in-users-qa-browser.test.ts:208:57 — AssertionError: horizontal overflow at 375px: expected 1787 to be less than or equal to 1
+- 2026-12-13T06:44:02Z · note: review pass 9: failed — no usable report
+- 2026-12-13T10:39:42Z · needs_input (dev-error) cleared for review again by human
+- 2026-12-13T10:40:32Z · note: review pass 10: needs some work
+- 2026-12-13T10:40:33Z · needs_input
+- 2026-12-13T11:39:29Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-15T05:39:59Z · status review→active
