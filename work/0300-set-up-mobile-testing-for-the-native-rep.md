@@ -2,7 +2,7 @@
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — XCTest and Espresso bridge/biometric coverage is skipped, and the changed screens have no visual evidence."
@@ -17,7 +17,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-15T05:40:03Z"
+updated_at: "2026-12-15T06:36:44Z"
 review_passes: 4
 review_rounds: 2
 review_failed_report_retries: 0
@@ -182,3 +182,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-13T07:00:28Z · needs_input
 - 2026-12-13T11:39:30Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-15T05:40:03Z · status review→active
+- 2026-12-15T06:36:44Z · status active→review
