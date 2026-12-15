@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T07:59:54Z"
+updated_at: "2026-12-15T07:59:55Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 0f6edcde2294087969bda059e1ba596bc7b0f341
 review_passes: 3
@@ -206,3 +206,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T07:42:06Z · note: handoff requested (ui-review)
 - 2026-12-15T07:59:54Z · message_queued at 2026-12-15T07:59:54.759Z
 - 2026-12-15T07:59:54Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
+- 2026-12-15T07:59:55Z · message_delivered: 1 message(s)
