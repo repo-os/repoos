@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-15T13:48:30Z"
-review_passes: 7
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
@@ -20,8 +18,10 @@ assigned_to: ai
 created_by: ""
 branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
-model_override: gpt-6-luna
+model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
+updated_at: "2026-12-15T13:49:36Z"
+review_passes: 7
 review_failed_report_retries: 0
 review_rounds: 2
 handoff_signal_retry_count: 2
@@ -232,4 +232,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T13:46:18Z · needs_input (review-rounds-exhausted) cleared for review again by human
 - 2026-12-15T13:48:28Z · note: review pass 12: needs some work
 - 2026-12-15T13:48:28Z · needs_input
-
+- 2026-12-15T13:49:36Z · model_override
