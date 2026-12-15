@@ -3,6 +3,9 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — Instance isolation is optional, and expiry replay is only simulated in the test."
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +20,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-15T14:51:58Z"
+updated_at: "2026-12-15T14:52:07Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
@@ -157,3 +160,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-15T14:51:41Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The fixes are **not yet implemented**. An earlier #0662 handoff is still running its check against the worktree. I requested cancellation through `repoos review cancel`, but RepoOS still reports the handoff as running, so the worktree is n… · stderr: (empty)
 - 2026-12-15T14:51:43Z · status active→review
 - 2026-12-15T14:51:58Z · note: shots: skipped — visible change, no screenshots — the diff (26 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-15T14:52:07Z · needs_input
