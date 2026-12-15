@@ -11,7 +11,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T17:46:56Z"
+updated_at: "2026-12-15T17:46:57Z"
 review_rounds: 2
 review_passes: 4
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -242,3 +242,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-15T17:29:00Z · CTO nudge: held — handoff gate is running
 - 2026-12-15T17:46:56Z · message_queued at 2026-12-15T17:46:56.371Z
 - 2026-12-15T17:46:56Z · handoff failed · ui-review handoff failed at review · Engineering report narrative is 0 words; the hard limit is 1,200 words of narrative. Shorten it and request handoff again.
+- 2026-12-15T17:46:57Z · message_delivered: 1 message(s)
