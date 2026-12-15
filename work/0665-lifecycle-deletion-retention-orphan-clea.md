@@ -3,8 +3,6 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -19,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T15:52:38Z"
+updated_at: "2026-12-15T15:52:41Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 0b050b7ff558970ee7792b1d736e4e3e149e49ef
 review_passes: 7
@@ -251,3 +249,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T15:42:00Z · message_queued at 2026-12-15T15:42:00.157Z
 - 2026-12-15T15:42:02Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-15T15:52:38Z · note: review pass 13: good to go
+- 2026-12-15T15:52:41Z · needs_input
