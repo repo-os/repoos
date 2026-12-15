@@ -3,9 +3,6 @@ id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
 status: active
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — pass 11's contradictory lifecycle docs and `neon.remove` failure-masking are still unfixed.
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -20,7 +17,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T14:40:02Z"
+updated_at: "2026-12-15T14:48:28Z"
 review_passes: 7
 review_failed_report_retries: 0
 review_rounds: 2
@@ -235,3 +232,5 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T13:49:36Z · model_override
 - 2026-12-15T14:37:44Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-15T14:37:45Z · status review→active
+- 2026-12-15T14:40:04Z · note: handoff requested (cli)
+- 2026-12-15T14:48:28Z · needs_input
