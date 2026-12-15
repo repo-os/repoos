@@ -14,7 +14,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-15T14:47:06Z"
+updated_at: "2026-12-15T14:47:09Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
 last_handoff_failure_sha: 2766d831911b061958c2babf5172ccdc83cced33
 review_passes: 3
