@@ -19,7 +19,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T15:42:00Z"
+updated_at: "2026-12-15T15:42:02Z"
 review_passes: 7
 review_failed_report_retries: 0
 review_rounds: 2
@@ -247,3 +247,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T15:23:31Z · status active→review, needs_input
 - 2026-12-15T15:24:40Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-15T15:42:00Z · message_queued at 2026-12-15T15:42:00.157Z
+- 2026-12-15T15:42:02Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
