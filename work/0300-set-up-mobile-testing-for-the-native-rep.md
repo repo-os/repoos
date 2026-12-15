@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-15T06:46:06Z"
-review_passes: 5
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -19,6 +17,8 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
+updated_at: "2026-12-15T07:59:54Z"
+review_passes: 5
 review_rounds: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -198,4 +198,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-15T06:46:04Z · note: review pass 8: needs some work
 - 2026-12-15T06:46:05Z · needs_input
 - 2026-12-15T06:46:05Z · needs_input
-
+- 2026-12-15T07:59:54Z · message_overdue: still queued after 60m without being delivered
