@@ -14,7 +14,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-15T08:21:26Z"
+updated_at: "2026-12-15T08:25:26Z"
 review_passes: 5
 review_rounds: 2
 review_failed_report_retries: 0
@@ -61,7 +61,7 @@ Establish a repeatable test strategy and automation harness for the native mobil
 Start with the pieces that need no device: Vitest for native-shell logic, the HTTPS fixture server with deterministic auth hooks, and the PR vs nightly/release test tiers with documented commands. Add the Appium/WebdriverIO, XCTest and Espresso scaffolding and scenarios, but do not claim a native E2E passes unless it actually ran on an emulator or simulator; use the shared simulator guide (user-docs/shared-ios-host.md) and never stop a shared emulator. Anything that needs a real device goes in a held human task. Add no runtime dependency to the main package.
 
 ## Native validation status
-No emulator or simulator scenarios were run during this implementation turn. Appium coverage is now written for all required native flows; Android PR CI and iOS nightly/release CI install the fixture CA and run the platform suite. XCTest/Espresso lifecycle/smoke checks run where configured; their bridge/biometric test entries are explicitly skipped/ignored because those behaviors require the packaged isolated InAppBrowser and enrolled device biometrics. Android biometric E2E remains conditional on a pre-enrolled fingerprint. The held human follow-up is #1366; it owns actual simulator/emulator results and any fixes. Do not treat source or CI configuration as proof of a native pass.
+No emulator or simulator scenarios were run during this implementation turn. The native XCTest hostile-origin and biometric cases remain XCTSkip, and the matching Espresso cases remain @Ignore, because this host did not have an available Android emulator and the iOS Simulator runtime was still initializing when checked. The XCTest/Espresso targets alone cannot exercise the packaged isolated InAppBrowser or a deterministically enrolled biometric prompt. Appium scenarios and CI wiring are present, but no native pass is claimed. Held human task #1366 owns provisioning/running the emulator and simulator cases, enrolling biometrics, and recording actionable results. Physical-device release checks remain in #1364.
 
 ## Activity
 
@@ -199,3 +199,4 @@ No emulator or simulator scenarios were run during this implementation turn. App
 - 2026-12-15T08:21:22Z · status review→active
 - 2026-12-15T08:21:25Z · needs_input
 - 2026-12-15T08:21:26Z · message_delivered: 1 message(s)
+- 2026-12-15T08:25:26Z · body: Native validation status (added 1, removed 1)
