@@ -325,6 +325,7 @@ describe("Neon provider implements the StorageProvider contract", () => {
       const { provider, calls } = (() => {
         const { calls, transport } = fakeTransport([
           () => ({ status: 404 }),
+          () => ({ status: 404 }),
           () => ({ status: 200, body: Buffer.from("legacy bytes") }),
         ]);
         return {
@@ -334,8 +335,13 @@ describe("Neon provider implements the StorageProvider contract", () => {
       })();
       expect(stable).not.toBe(legacy);
       expect(provider.get("0123", "a.png")?.toString()).toBe("legacy bytes");
+      const remoteLegacy = createHash("sha256")
+        .update("remotes:origin\thttps://github.com/example/project.git\0work")
+        .digest("hex")
+        .slice(0, 16);
       expect(calls.map(({ request }) => request.url)).toEqual([
         `${CRED.endpoint}/${CRED.bucket}/${stable}/0123/a.png`,
+        `${CRED.endpoint}/${CRED.bucket}/${remoteLegacy}/0123/a.png`,
         `${CRED.endpoint}/${CRED.bucket}/${legacy}/0123/a.png`,
       ]);
     } finally {
@@ -348,7 +354,7 @@ describe("Neon provider implements the StorageProvider contract", () => {
     try {
       const base = gitCheckout(join(root, "project"), "https://github.com/example/project.git");
       const legacy = createHash("sha256")
-        .update("remotes:origin https://github.com/example/project.git\0work")
+        .update("remotes:origin\thttps://github.com/example/project.git\0work")
         .digest("hex")
         .slice(0, 16);
       const { provider, calls } = (() => {
@@ -419,9 +425,14 @@ describe("Neon provider implements the StorageProvider contract", () => {
     const { provider, calls } = build([
       () => ({ status: 200, body: Buffer.from(page1) }),
       () => ({ status: 200, body: Buffer.from(page2) }),
+      // The path-derived legacy prefix is listed too and has no objects here.
+      () => ({
+        status: 200,
+        body: Buffer.from("<ListBucketResult><IsTruncated>false</IsTruncated></ListBucketResult>"),
+      }),
     ]);
     expect(provider.list("0123").sort()).toEqual(["a.png", "b.png"]);
-    expect(calls).toHaveLength(2);
+    expect(calls).toHaveLength(3);
     expect(calls[0].request.url).toContain(`/${CRED.bucket}?`);
     expect(calls[0].request.url).not.toContain(`${CRED.bucket}/${CRED.bucket}`);
     expect(calls[0].request.url).toContain("list-type=2");
@@ -434,6 +445,12 @@ describe("Neon provider implements the StorageProvider contract", () => {
     const xml = `<ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>${root}orphan/a.png</Key></Contents><Contents><Key>${root}live/b.png</Key></Contents></ListBucketResult>`;
     const { provider } = build([() => ({ status: 200, body: Buffer.from(xml) })]);
     expect(provider.listNamespaces?.()).toEqual(["live", "orphan"]);
+  });
+
+  it("REMOVE reports failure when the current-key delete fails, even if a legacy delete answers 204", () => {
+    const { provider, calls } = build([() => ({ status: 500 }), () => ({ status: 204 })]);
+    expect(provider.remove("0123", "a.png")).toBe(false);
+    expect(calls.map(({ request }) => request.method)).toEqual(["DELETE", "DELETE"]);
   });
 
   it("REMOVE deletes one object and reports success on 204", () => {
@@ -451,7 +468,18 @@ describe("Neon provider implements the StorageProvider contract", () => {
     const listXml = `<ListBucketResult><IsTruncated>false</IsTruncated>${keys}</ListBucketResult>`;
     const { provider, calls } = build([
       (req) => {
-        if (req.method === "GET") return { status: 200, body: Buffer.from(listXml) };
+        if (req.method === "GET") {
+          // Only the current prefix holds objects; the legacy prefix lists empty.
+          const holdsObjects = decodeURIComponent(req.url).includes(`prefix=${prefix}/`);
+          return {
+            status: 200,
+            body: Buffer.from(
+              holdsObjects
+                ? listXml
+                : "<ListBucketResult><IsTruncated>false</IsTruncated></ListBucketResult>",
+            ),
+          };
+        }
         return { status: 200, body: Buffer.from("<DeleteResult/>") };
       },
     ]);

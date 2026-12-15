@@ -1901,9 +1901,10 @@ attachment bytes; cloud-mode deletion attempts to remove remote objects and
 retains local originals. There is no soft-delete grace period. Remote namespace
 removal is best-effort. Each task/input deletion triggers an inventory sweep
 that removes unreferenced cloud namespaces and retries failed namespace removal
-once. There is no scheduled sweep or durable retry queue, so persistent provider
-failures can leave objects until a later deletion trigger or operator cleanup.
-The sweep never deletes local originals. Before task cleanup,
+once. The control-plane server also runs the same sweep at startup and every six
+hours, and `repoos attachments sweep` runs it on demand, so objects left by
+persistent provider failures are cleaned up eventually. There is no durable retry
+queue between sweeps. The sweep never deletes local originals. Before task cleanup,
 RepoOS checks remaining task Markdown and preserves the namespace if another
 task still references it.
 
@@ -1914,11 +1915,12 @@ to resolve; local-only deletion and input restoration do not recreate missing
 bytes. Keep independent backups of local originals and cloud objects; a cloud
 provider's own recovery features are outside RepoOS's guarantees.
 
-Neon object keys use the configured Git `origin` remote and logical attachment
-base, so a clone or task worktree with the same origin resolves the same cloud
-objects when configured with the same provider credentials, endpoint/bucket and
-prefix. Repositories without an origin use a path-derived fallback and are not
-portable. Git does not transfer local originals or credentials. Objects written
+Neon object keys use the stable repository identity from
+`REPOOS_NEON_STORAGE_REPOSITORY_ID` and the logical attachment base, so a clone or
+task worktree configured with the same repository ID, provider credentials,
+endpoint/bucket and prefix resolves the same cloud objects, while forks that use
+a different ID never share objects. Cloud mode requires the repository ID; the
+Git `origin` URL is not used. Git does not transfer local originals or credentials. Objects written
 under the former path-derived key remain readable at their original path; move
 them while the original checkout or its local mirror is available.
 

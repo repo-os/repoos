@@ -388,15 +388,16 @@ export function neonStorageProvider(
         // the only case that reports false.
         removed = res.status >= 200 && res.status < 300;
       } catch {
-        // Try the legacy path key as well; callers treat false as a miss.
+        // A failed current-key delete stays false below; still try the legacy keys.
       }
+      // Legacy keys are cleaned up best-effort only. A legacy 204 (S3 answers 2xx for
+      // absent keys) must never turn a failed current-key delete into success.
       for (const legacyKey of legacyNeonObjectKeys(credential, baseDir, namespace, name)) {
         if (legacyKey === key) continue;
         try {
-          const res = send(credential, "DELETE", `/${legacyKey}`);
-          removed ||= res.status >= 200 && res.status < 300;
+          send(credential, "DELETE", `/${legacyKey}`);
         } catch {
-          // Try other legacy formats; the current key may already be deleted.
+          // Other legacy formats are best-effort too.
         }
       }
       return removed;

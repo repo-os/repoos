@@ -94,7 +94,7 @@ opaque reference.
 In a task worktree, Markdown contains the same
 `/api/tasks/<id>/attachments/<objectName>` route. Its resolver is rooted in
 that worktree's own configured `work` directory, but Neon derives the same key
-from the shared Git origin and logical base. Cloud-backed reads therefore do
+from the configured repository ID (`REPOOS_NEON_STORAGE_REPOSITORY_ID`) and logical base. Cloud-backed reads therefore do
 not depend on a path present only in the main checkout. Local originals remain
 filesystem-local and are not copied merely by checking out a worktree.
 
@@ -109,6 +109,6 @@ access to it.
 repository snapshot sweeps of task and input namespaces, and
 record restore from the retained local mirror, input namespace deletion,
 preservation of local mirrors, and isolation from other inputs.
-`src/core/storage/neon.test.ts` verifies same-origin clone/worktree key
-stability, separation between repositories and attachment bases, and fallback
-reads for objects written under the former path-derived key.
+`src/core/storage/neon.test.ts` verifies same-repository-ID clone/worktree key
+stability, separation between repository IDs (including forks) and attachment
+bases, and fallback reads for objects written under the former path-derived key.
