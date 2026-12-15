@@ -18,7 +18,7 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T16:53:18Z"
+updated_at: "2026-12-15T17:14:50Z"
 last_close_out_gate_ms: 1052467
 last_close_out_gate_at: "2026-12-15T16:50:55.010Z"
 review_passes: 8
@@ -257,3 +257,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T16:50:01Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-15T16:50:55Z · close-out gate completed in 1052s
 - 2026-12-15T16:53:18Z · status done→done, release:success
+- 2026-12-15T17:14:50Z · message_dropped: 1 queued message(s) discarded — task is done
