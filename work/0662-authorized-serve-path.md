@@ -151,3 +151,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-15T14:16:50Z · needs_input
 - 2026-12-15T14:23:20Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-15T14:37:51Z · watchdog: auto-surfaced stuck task · status active→review · agent crashed or was interrupted mid-turn — ui-review handoff failed at check · server-side finalization timed out (deadline exceeded) · next step: the handoff signal may not have been detected — ask the agent to put `::repoos-handoff-ready::` at the start of a line (preferably alone) after checks pass
+- 2026-12-15T14:37:51Z · note: handoff requested (cli)
