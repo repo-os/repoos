@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-15T15:05:06Z"
-review_passes: 4
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -22,6 +20,8 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
+updated_at: "2026-12-15T16:04:07Z"
+review_passes: 4
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 5d3276275"
 last_handoff_failure_sha: 914212137f2a4036955e08ff420f1d3921b7b428
 check_retry_count: 2
@@ -166,4 +166,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-15T15:03:17Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 5d3276275
 - 2026-12-15T15:05:01Z · note: review pass 7: needs some work
 - 2026-12-15T15:05:04Z · needs_input
-
+- 2026-12-15T16:04:07Z · message_overdue: still queued after 60m without being delivered
