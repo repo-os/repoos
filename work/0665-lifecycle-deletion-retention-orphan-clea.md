@@ -1,10 +1,8 @@
 ---
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 6dec9946a87565e1693dade33f80012b8d978800
 id: "0665"
 title: "Lifecycle: deletion, retention, orphan cleanup, recovery"
 type: feature
-status: active
+status: review
 human_step_decision: agent
 human_step_decision_key: 1160349a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -19,7 +17,9 @@ branch: feat/lifecycle-deletion-retention-orphan-clea
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:30Z"
-updated_at: "2026-12-15T15:10:10Z"
+updated_at: "2026-12-15T15:11:47Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 6dec9946a87565e1693dade33f80012b8d978800
 review_passes: 7
 review_failed_report_retries: 0
 review_rounds: 2
@@ -240,4 +240,4 @@ This is slice 8 of the Cloud attachment storage story; it depends on 0661 (stabl
 - 2026-12-15T14:51:49Z · CTO nudge: held — handoff gate is running
 - 2026-12-15T15:10:05Z · message_queued at 2026-12-15T15:10:05.870Z
 - 2026-12-15T15:10:10Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
-
+- 2026-12-15T15:11:47Z · status active→review
