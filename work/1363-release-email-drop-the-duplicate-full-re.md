@@ -14,8 +14,6 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
 updated_at: "2026-12-16T10:59:57Z"
-last_handoff_failure_fingerprint: "check|repoos check failed: tests (1094.2s)"
-last_handoff_failure_sha: 5105c69825eac29f33de75bd238d1b828fefab9e
 review_rounds: 2
 review_passes: 4
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -272,3 +270,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-16T10:50:41Z · orphaned run process stopped · pid 91124 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun --experimental-import-meta-resolve --require /Users/nick/code · cpu 1s · age 42s
 - 2026-12-16T10:50:53Z · orphaned run process stopped · pid 94879 · sleep 60 · cpu 0s · age 33s
 - 2026-12-16T10:59:57Z · status active→review
+
