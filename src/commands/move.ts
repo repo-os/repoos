@@ -42,11 +42,12 @@ function ssh(remote: string, script: string) {
   return run("ssh", ["--", remote, `sh -c ${shellQuote(remoteScript)}`]);
 }
 
+export function buildIncompleteDestinationCleanupScript(remotePath: string): string {
+  return `if cd ${shellQuote(remotePath)} 2>/dev/null; then repoos service stop >/dev/null 2>&1 || true; repoos service remove >/dev/null 2>&1 || true; fi; cd /; rm -rf -- ${shellQuote(remotePath)}`;
+}
+
 function removeIncompleteDestination(remote: string, remotePath: string): boolean {
-  const result = ssh(
-    remote,
-    `if test -d ${shellQuote(remotePath)}; then cd ${shellQuote(remotePath)}; if repoos service status >/dev/null 2>&1; then repoos service stop >/dev/null 2>&1 || exit 1; repoos service remove >/dev/null 2>&1 || exit 1; fi; cd /; rm -rf -- ${shellQuote(remotePath)}; fi`,
-  );
+  const result = ssh(remote, buildIncompleteDestinationCleanupScript(remotePath));
   return result.status === 0;
 }
 

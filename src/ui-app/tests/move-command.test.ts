@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -44,7 +44,7 @@ vi.mock("../../core/repoos.js", () => ({
 vi.mock("../../server/close-out-lock.js", () => ({ isTaskClosingOut: () => false }));
 vi.mock("../../core/service-manager.js", () => services);
 
-import { cmdMove } from "../../commands/move.js";
+import { buildIncompleteDestinationCleanupScript, cmdMove } from "../../commands/move.js";
 
 describe("repoos move", () => {
   let root: string;
@@ -186,6 +186,24 @@ describe("repoos move", () => {
       ),
     ).toBe(true);
     expect(error.mock.calls.flat().join(" ")).toContain("Incomplete destination removed");
+  });
+
+  it("reaches rm when no service is installed and stop and remove fail", async () => {
+    const destination = join(root, "incomplete destination");
+    mkdirSync(destination);
+    writeFileSync(join(destination, ".env"), "TOKEN=fake\n");
+    const cleanup = buildIncompleteDestinationCleanupScript(destination);
+    const actualChildProcess = await vi.importActual<typeof import("node:child_process")>(
+      "node:child_process",
+    );
+    const result = actualChildProcess.spawnSync(
+      "sh",
+      ["-c", `repoos() { if [ "$2" = status ]; then return 0; fi; return 1; }; ${cleanup}`],
+      { encoding: "utf8" },
+    );
+
+    expect(result.status).toBe(0);
+    expect(existsSync(destination)).toBe(false);
   });
 
   it("restarts destination when its stopped idle check finds active work", async () => {
