@@ -4,8 +4,8 @@ title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: review
 needs_input: true
-needs_input_reason: review-human-attention
-needs_input_detail: Review pass 6 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — Required XCTest/Espresso bridge and biometric cases are still skipped placeholders, and changed screens have no visual …"
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
