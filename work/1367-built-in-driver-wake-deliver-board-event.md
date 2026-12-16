@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T19:11:58Z"
+updated_at: "2026-12-16T19:11:59Z"
 handoff_signal_retry_count: 1
 review_rounds: 1
 review_passes: 1
@@ -96,3 +96,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T19:08:43Z · message_queued at 2026-12-16T19:08:43.771Z
 - 2026-12-16T19:08:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-16T19:11:58Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-16T19:11:59Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The timing case passes when it retries locally, but the test runner still reports the first timeout as a suite failure. It’s an unrelated fake-timer test; I’m doing one final full check so RepoOS can verify the current tree cleanly. · stderr: 2026-12-16T18:01:04.574321Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/built-in-driver-wake-deliver-board-event/src/ui-app/tests/driver-wake-queue.test.ts: const sender = vi.fn(() => new Promise<void>((resolve) =>…
