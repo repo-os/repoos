@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-16T14:35:39.572Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
@@ -77,3 +79,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T14:35:37Z · needs_input
 - 2026-12-16T14:35:37Z · needs_input
 - 2026-12-16T14:35:39Z · message_delivered: 1 message(s)
+
