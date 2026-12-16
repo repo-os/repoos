@@ -445,6 +445,12 @@ export const GROUPS: readonly CommandGroup[] = [
         flags: "--json · --prune · --tailscale",
       },
       {
+        name: "move",
+        usage: "move prepare <user@host:/path> | move rollback <user@host>",
+        desc: "Prepare an additive project copy on another host",
+        flags: "prepare · rollback",
+      },
+      {
         name: "service",
         usage: "service <sub>",
         desc: "Manage background services",
