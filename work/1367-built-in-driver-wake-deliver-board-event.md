@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T21:09:26Z"
+updated_at: "2026-12-16T21:09:33Z"
 last_check_failure: "repoos check at 2026-12-16T20:16:26.973Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 2
 review_passes: 2
@@ -116,3 +116,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T20:58:47Z · note: handoff requested (cli)
 - 2026-12-16T20:58:49Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-16T21:09:26Z · watchdog: restarting engineer after 11m with no live process
+- 2026-12-16T21:09:33Z · message_queued at 2026-12-16T21:09:33.085Z
