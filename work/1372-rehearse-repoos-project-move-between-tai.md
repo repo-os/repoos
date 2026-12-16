@@ -4,6 +4,8 @@ title: Rehearse RepoOS project move between Tailscale hosts
 type: feature
 status: inbox
 hold: true
+hold_reason: Waiting for a human to run and record the required two-host Tailscale migration and rollback rehearsal.
+hold_at: "2026-12-16T13:36:47.611Z"
 priority: p1
 area: [cli, infra]
 depends_on: ["1370"]
@@ -11,7 +13,7 @@ assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-16T13:35:51Z"
-updated_at: "2026-12-16T13:35:51Z"
+updated_at: "2026-12-16T13:36:47Z"
 ---
 ## Human task
 
@@ -29,3 +31,4 @@ This held task supplies the real two-host Tailscale rehearsal required by task #
 ## Activity
 
 - 2026-12-16T13:35:51Z · created · t@t
+- 2026-12-16T13:36:47Z · held-reason, held-at
