@@ -234,16 +234,34 @@ describe("Neon object-key mapping", () => {
   });
 
   it("isolates identical object references across repositories and instances", () => {
-    const repoA = neonObjectKey({ prefix: "instance-a" }, "/repo-a/work", "0123", "att.png");
-    const repoB = neonObjectKey({ prefix: "instance-a" }, "/repo-b/work", "0123", "att.png");
+    const repoA = neonObjectKey(
+      { prefix: "instance-a", repositoryId: "repo-a" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    const repoB = neonObjectKey(
+      { prefix: "instance-a", repositoryId: "repo-b" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
     const otherInstance = neonObjectKey(
-      { prefix: "instance-b" },
-      "/repo-a/work",
+      { prefix: "instance-b", repositoryId: "repo-a" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    const sameRepoOtherClone = neonObjectKey(
+      { prefix: "instance-a", repositoryId: "repo-a" },
+      "/y/work",
       "0123",
       "att.png",
     );
     expect(repoA).not.toBe(repoB);
     expect(repoA).not.toBe(otherInstance);
+    // The same repository ID keeps the same key from another clone or worktree.
+    expect(repoA).toBe(sameRepoOtherClone);
   });
 
   it("denies serving a stored object through another repository or instance", () => {
@@ -260,7 +278,10 @@ describe("Neon object-key mapping", () => {
         : { status: 404, statusText: "Not Found", headers: {}, body: Buffer.alloc(0) };
     };
     const writer = neonStorageProvider("/repo-a/work", { credentials: CRED, transport });
-    const otherRepo = neonStorageProvider("/repo-b/work", { credentials: CRED, transport });
+    const otherRepo = neonStorageProvider("/repo-b/work", {
+      credentials: { ...CRED, repositoryId: "another-repository" },
+      transport,
+    });
     const otherInstance = neonStorageProvider("/repo-a/work", {
       credentials: { ...CRED, prefix: "instance-b" },
       transport,
