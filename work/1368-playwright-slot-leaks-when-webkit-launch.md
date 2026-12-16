@@ -99,3 +99,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T13:03:02Z · status active→review
 - 2026-12-16T13:03:08Z · note: shots: skipped — visible change, no screenshots — the diff (7 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-16T13:07:21Z · message_queued at 2026-12-16T13:07:21.359Z
+- 2026-12-16T13:07:21Z · handoff failed · task-file handoff failed at check · reused check inputs changed during handoff — run the check again
