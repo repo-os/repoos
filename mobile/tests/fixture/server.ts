@@ -45,7 +45,7 @@ const hubReturnLink = (url: URL) => {
   return `<a data-testid="fixture-return" href="/__repoos_hub/return-to-picker#hub-return=${encodeURIComponent(token)}">Return to Hub</a>`;
 };
 const server = Bun.serve({
-  hostname: process.env.FIXTURE_HOST ?? "0.0.0.0",
+  hostname: process.env.FIXTURE_HOST ?? "127.0.0.1",
   port,
   tls: { key: readFileSync(key), cert: readFileSync(cert) },
   fetch(req) {
@@ -56,7 +56,7 @@ const server = Bun.serve({
       else offlineHosts.delete(url.hostname);
       return Response.json({ offline: offlineHosts.has(url.hostname) }, { headers });
     }
-    if (offlineHosts.has(url.hostname))
+    if (offlineHosts.has(url.hostname) && url.pathname !== "/__repoos_hub/return-to-picker")
       return new Response("Fixture host is offline", { status: 503 });
     if (url.pathname.endsWith("/api/health")) return Response.json({ ok: true }, { headers });
     if (url.pathname === "/api/bridge-attempt" && req.method === "POST") {

@@ -65,7 +65,7 @@ substitute for running the Capacitor container:
 | Fast local | Picker logic, Vue components | `bun run test:mobile` |
 | Browser | HTTPS fixture sign-in and responsive shell | `bun run test:mobile:browser` |
 | Android PR | Espresso shell smoke and Appium picker, fixture session, origin isolation, Android Back, bridge denial, and offline checks on an emulator | GitHub Actions `Android Hub` |
-| iOS nightly / release candidate | XCTest lifecycle scaffold and Appium shell, fixture, and enrolled biometric checks on an iOS simulator | Scheduled `Android Hub` workflow or release tag |
+| iOS nightly / release candidate | XCTest lifecycle scaffold and Appium shell, fixture, and biometric checks on an iOS simulator (flow not yet verified) | Scheduled `Android Hub` workflow or release tag |
 
 For local Appium runs, build and sync the native project, start an emulator or
 simulator, run the fixture server, trust its generated certificate on that
@@ -74,7 +74,7 @@ test device, install the matching Appium driver, then set `HUB_PLATFORM`,
 `mobile/`. The workflow uses
 `bash scripts/trust-test-fixture-ca.sh android <cert.pem>` or
 `bash scripts/trust-test-fixture-ca.sh ios <cert.pem> <simulator-name>` for
-that test-only CA setup. Android uses the debug APK and `uiautomator2`; iOS
+that test-only CA setup. Android requires a rootable emulator started with `-writable-system`; the script waits for boot completion after installing the CA. The fixture binds loopback by default; set `FIXTURE_HOST` explicitly for a test device that cannot use port forwarding. Android uses the debug APK and `uiautomator2`; iOS
 uses the simulator `.app` and `xcuitest`. `HUB_DEVICE_NAME` and (on iOS)
 `HUB_PLATFORM_VERSION` select a device. Failed Appium cases save screenshots
 under `mobile/test-results/native/`; CI uploads those, Espresso reports, and
@@ -97,7 +97,7 @@ simulator biometric. Appium owns those integration scenarios. Espresso has
 equivalent named skips for the same integration limits and runs the packaged
 Android WebView smoke test. This app has no custom Swift/JavaScript bridge:
 user server pages must use the isolated `@capacitor/inappbrowser` container.
-Android biometric Appium checks skip unless
+Android biometric Appium checks skip in PR CI and unless
 `HUB_ANDROID_BIOMETRICS_ENROLLED=1` is set on an emulator with a fingerprint
 already enrolled; Android CI does not enroll one.
 

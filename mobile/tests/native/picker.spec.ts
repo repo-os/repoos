@@ -1,11 +1,28 @@
 import { expect } from "expect-webdriverio";
 import { $, $$, browser } from "@wdio/globals";
 import { beforeEach, describe, it } from "mocha";
+import { get } from "node:https";
 
 const platform = process.env.HUB_PLATFORM ?? "android";
 const fixtureOrigin = process.env.HUB_FIXTURE_ORIGIN;
 const fixtureTest = fixtureOrigin ? it : it.skip;
 const androidFixtureTest = platform === "android" && fixtureOrigin ? it : it.skip;
+
+// The fixture uses a temporary self-signed CA; this control request stays on the test host.
+async function resetFixtureOffline() {
+  if (!fixtureOrigin) return;
+  const url = new URL("/__fixture/offline?enabled=0", fixtureOrigin);
+  await new Promise<void>((resolve, reject) => {
+    get(url, { rejectUnauthorized: false }, (response) => {
+      response.resume();
+      response.on("end", () =>
+        response.statusCode === 200
+          ? resolve()
+          : reject(new Error(`Fixture reset: ${response.statusCode}`)),
+      );
+    }).on("error", reject);
+  });
+}
 
 async function useHubWebView() {
   await browser.waitUntil(
@@ -233,27 +250,31 @@ describe("native Hub shell", () => {
     "keeps the picker usable and marks a saved server unreachable when it goes offline",
     async () => {
       const name = `Offline ${Date.now()}`;
-      await openFixture(name, new URL(fixtureOrigin!).toString(), "[data-testid='fixture-root']");
-      await browser.execute(async () => {
-        await fetch("/__fixture/offline?enabled=1");
-      });
-      await returnToPicker();
-      await browser.terminateApp(appId());
-      await browser.activateApp(appId());
-      await useHubWebView();
-      await browser.waitUntil(
-        async () => {
-          for (const label of await $$(".reachability")) {
-            if ((await label.getText()) === "Unreachable") return true;
-          }
-          return false;
-        },
-        {
-          timeout: 15_000,
-          timeoutMsg: `Saved server ${name} was not marked Unreachable`,
-        },
-      );
-      await expect($(`[data-testid='hub-add-server']`)).toBeDisplayed();
+      try {
+        await openFixture(name, new URL(fixtureOrigin!).toString(), "[data-testid='fixture-root']");
+        await browser.execute(async () => {
+          await fetch("/__fixture/offline?enabled=1");
+        });
+        await returnToPicker();
+        await browser.terminateApp(appId());
+        await browser.activateApp(appId());
+        await useHubWebView();
+        await browser.waitUntil(
+          async () => {
+            for (const label of await $$(".reachability")) {
+              if ((await label.getText()) === "Unreachable") return true;
+            }
+            return false;
+          },
+          {
+            timeout: 15_000,
+            timeoutMsg: `Saved server ${name} was not marked Unreachable`,
+          },
+        );
+        await expect($(`[data-testid='hub-add-server']`)).toBeDisplayed();
+      } finally {
+        await resetFixtureOffline();
+      }
     },
   );
 

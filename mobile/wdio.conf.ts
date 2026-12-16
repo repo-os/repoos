@@ -43,15 +43,19 @@ export const config = {
   connectionRetryCount: 1,
   afterTest: async function (_test, _context, result) {
     if (result.passed) return;
-    const screenshot = await browser.takeScreenshot();
-    const fs = await import("node:fs/promises");
-    const path = await import("node:path");
-    const dir = resolve("test-results/native");
-    await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(
-      path.join(dir, `failure-${Date.now()}.png`),
-      Buffer.from(screenshot, "base64"),
-    );
-    console.error("Native test failed; screenshot saved under mobile/test-results/native.");
+    try {
+      const screenshot = await browser.takeScreenshot();
+      const fs = await import("node:fs/promises");
+      const path = await import("node:path");
+      const dir = resolve("test-results/native");
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(
+        path.join(dir, `failure-${Date.now()}.png`),
+        Buffer.from(screenshot, "base64"),
+      );
+      console.error("Native test failed; screenshot saved under mobile/test-results/native.");
+    } catch (error) {
+      console.error("Could not capture native failure screenshot:", error);
+    }
   },
 };
