@@ -119,6 +119,7 @@ export class DriverWakeQueue {
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private lastSent = 0;
   private sending = false;
+  private retryDelayMs = 5_000;
 
   constructor(
     private readonly root: string,
@@ -169,13 +170,15 @@ export class DriverWakeQueue {
       );
       for (const line of batch) this.lines.delete(line);
       this.lastSent = this.now();
+      this.retryDelayMs = 5_000;
       if (this.lines.size) void this.deliver();
     } catch {
       // Keep events queued through socket/command outages and retry with backoff.
       this.retryTimer = setTimeout(() => {
         this.retryTimer = undefined;
         void this.deliver();
-      }, 30_000);
+      }, this.retryDelayMs);
+      this.retryDelayMs = Math.min(this.retryDelayMs * 2, 180_000);
       this.retryTimer.unref?.();
     } finally {
       this.sending = false;
