@@ -1,20 +1,25 @@
 ---
-updated_at: "2026-12-16T11:01:46Z"
-review_passes: 5
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
 status: review
+needs_input: true
+needs_input_reason: evidence-gap-exhausted
+needs_input_detail: No handoff screenshots or concrete manual visual check are recorded for the changed email layout.
 priority: p2
 area: server
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
-model_override: gpt-6.1-terra
+model_override: gpt-6-luna
 created_at: "2026-12-12T18:29:36Z"
-review_rounds: 2
+updated_at: "2026-12-15T17:14:46Z"
+last_handoff_failure_fingerprint: "check|remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > handles a touch flick and fills the phone height at 360×800 on bee — fix it in the feature branch and re-run the gate"
+last_handoff_failure_sha: a56472ebab9219d70677f66dfbe8645a73d7daef
+review_passes: 3
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
+review_rounds: 1
 handoff_signal_retry_count: 2
 dev_error_count: 4
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -188,88 +193,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-13T14:18:59Z · handoff failed · task-file handoff failed at check · remote validation failed: test failure: tests/work-board-large-perf-browser.test.ts > Work board with 1200 tasks (WebKit, generated fixture) > handles a touch flick and fills the phone height at 360×800 on bee — fix it in the feature branch and re-run the gate
 - 2026-12-13T14:18:59Z · message_delivered: 1 message(s)
 - 2026-12-13T14:19:17Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: ## Verdict needs some work — Handoff check failed in the 1200-task WebKit board test; no diagnosis is available yet. ## Relevance still relevant — The release email still needs to remove duplicate notes while preserving the full notes else… · stderr: 2026-12-12T23:43:17.932164Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_cor…
-- 2026-12-15T05:41:03Z · note: handoff requested (cli)
-- 2026-12-15T06:11:03Z · message_queued at 2026-12-15T06:11:03.904Z
-- 2026-12-15T06:11:04Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
-- 2026-12-15T06:11:07Z · message_delivered: 1 message(s)
-- 2026-12-15T06:11:29Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: ## Verdict needs some work — Handoff check timed out, and visual verification for the changed email layout is missing. ## Relevance still relevant — The release email still needs to remove duplicate notes while preserving the full notes el… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T07:12:32Z · note: handoff requested (ui-review)
-- 2026-12-15T07:34:03Z · message_queued at 2026-12-15T07:34:03.291Z
-- 2026-12-15T07:34:03Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
-- 2026-12-15T07:35:14Z · message_delivered: 1 message(s)
-- 2026-12-15T07:35:25Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS still requires `.repoos/engineering-report-drafts/1363.md`. This read-only review session can’t create it or rerun `repoos check`; the engineer needs to restore the draft and retry handoff. · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T07:42:06Z · note: handoff requested (ui-review)
-- 2026-12-15T07:59:54Z · message_queued at 2026-12-15T07:59:54.759Z
-- 2026-12-15T07:59:54Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
-- 2026-12-15T07:59:55Z · message_delivered: 1 message(s)
-- 2026-12-15T08:00:05Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Same handoff blocker: the engineering-report draft is missing. The engineer must restore it and retry handoff; I can’t edit files in this read-only review session. · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T08:12:36Z · note: handoff requested (ui-review)
-- 2026-12-15T08:31:36Z · message_queued at 2026-12-15T08:31:36.580Z
-- 2026-12-15T08:31:36Z · handoff failed · ui-review handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1363.md
-- 2026-12-15T08:31:36Z · message_delivered: 1 message(s)
-- 2026-12-15T08:31:49Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The handoff remains blocked by the missing draft at `.repoos/engineering-report-drafts/1363.md`. I can’t create it from this read-only review session. · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T08:32:18Z · note: handoff requested (ui-review)
-- 2026-12-15T13:02:42Z · message_queued at 2026-12-15T13:02:42.412Z
-- 2026-12-15T13:02:44Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
-- 2026-12-15T13:06:31Z · message_delivered: 1 message(s)
-- 2026-12-15T13:06:37Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff failed because server-side finalization timed out. I can’t rerun the gate or change the branch from this read-only review session. · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T13:40:22Z · note: handoff requested (ui-review)
-- 2026-12-15T13:59:47Z · model_override
-- 2026-12-15T14:10:21Z · message_queued at 2026-12-15T14:10:21.156Z
-- 2026-12-15T14:10:21Z · handoff failed · ui-review handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
-- 2026-12-15T14:40:35Z · note: handoff requested (ui-review)
-- 2026-12-15T14:46:15Z · message_delivered: 1 message(s)
-- 2026-12-15T14:47:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff check failed, but the message gives no failing step beyond the 20-step check summary. This read-only review session can’t modify the branch or rerun the gate; the engineer needs to inspect the check output and resolve th… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T15:01:17Z · orphaned run process stopped · pid 38658 · sleep 60 · cpu 0s · age 19s
-- 2026-12-15T15:01:21Z · orphaned run process stopped · pid 38812 · sleep 60 · cpu 0s · age 14s
-- 2026-12-15T15:01:24Z · orphaned run process stopped · pid 38912 · sleep 60 · cpu 0s · age 11s
-- 2026-12-15T15:01:27Z · orphaned run process stopped · pid 38973 · sleep 60 · cpu 0s · age 10s
-- 2026-12-15T15:01:44Z · orphaned run process stopped · pid 39242 · sleep 60 · cpu 0s · age 28s
-- 2026-12-15T15:05:39Z · message_queued at 2026-12-15T15:05:39.212Z
-- 2026-12-15T15:05:40Z · handoff failed · ui-review handoff failed at check · repoos check failed: rendered-contrast (600.1s)
-- 2026-12-15T15:05:55Z · orphaned run process stopped · pid 45293 · bun run smoke · cpu 0s · age 14s
-- 2026-12-15T15:09:53Z · message_delivered: 1 message(s)
-- 2026-12-15T15:10:31Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff failed because `rendered-contrast` ran for 600 seconds without passing. The engineer needs to inspect that check’s output and retry the gate. This review session is read-only and cannot modify the branch or request hando… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T16:53:30Z · note: handoff requested (ui-review)
 - 2026-12-15T17:14:46Z · status active→review
-- 2026-12-15T17:14:51Z · message_queued at 2026-12-15T17:14:51.437Z
-- 2026-12-15T17:14:52Z · note: shots: skipped — visible change, no screenshots — the diff (10 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-15T17:18:52Z · note: review pass 4: needs some work
-- 2026-12-15T17:18:52Z · needs_input
-- 2026-12-15T17:18:54Z · message_delivered: 1 message(s)
-- 2026-12-15T17:18:57Z · status review→active
-- 2026-12-15T17:24:59Z · note: handoff requested (ui-review)
-- 2026-12-15T17:29:00Z · CTO nudge: held — handoff gate is running
-- 2026-12-15T17:46:56Z · message_queued at 2026-12-15T17:46:56.371Z
-- 2026-12-15T17:46:56Z · handoff failed · ui-review handoff failed at review · Engineering report narrative is 0 words; the hard limit is 1,200 words of narrative. Shorten it and request handoff again.
-- 2026-12-15T17:46:57Z · message_delivered: 1 message(s)
-- 2026-12-15T17:47:09Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS reports that the engineering report narrative is invalid: it counted **0 words**, despite citing a 1,200-word limit. The handoff remains blocked. The engineer needs to inspect the draft and its expected format, then rerun the check … · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T17:47:09Z · status active→review, needs_input
-- 2026-12-15T17:47:11Z · note: handoff requested (cli)
-- 2026-12-15T18:05:51Z · message_queued at 2026-12-15T18:05:51.318Z
-- 2026-12-15T18:05:51Z · handoff failed · task-file handoff failed at review · Engineering report narrative is 0 words; the hard limit is 1,200 words of narrative. Shorten it and request handoff again.
-- 2026-12-15T18:05:51Z · message_delivered: 1 message(s)
-- 2026-12-15T18:06:10Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The same handoff failure remains: RepoOS counted the engineering report narrative as 0 words. The engineer needs to inspect the draft and its expected format, then rerun the check and request handoff. The review instructions keep this sess… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-15T18:06:10Z · note: handoff requested (cli)
-- 2026-12-16T10:12:12Z · note: handoff requested (ui-review)
-- 2026-12-16T10:18:47Z · orphaned run process stopped · pid 20925 · bash /Users/nick/.local/bin/muse --version · cpu 0s · age 17s
-- 2026-12-16T10:19:02Z · orphaned run process stopped · pid 21084 · bash /Users/nick/.local/bin/muse --version · cpu 0s · age 31s
-- 2026-12-16T10:19:17Z · orphaned run process stopped · pid 21241 · bash /Users/nick/.local/bin/muse --version · cpu 0s · age 44s
-- 2026-12-16T10:38:47Z · message_queued at 2026-12-16T10:38:47.446Z
-- 2026-12-16T10:38:48Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests (1094.2s)
-- 2026-12-16T10:38:49Z · message_delivered: 1 message(s)
-- 2026-12-16T10:39:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff failed at the test step after 1094.2 seconds; the message does not identify the failing test. The engineer needs to inspect the check output, resolve the failure, and retry handoff. The review instructions keep this sess… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
-- 2026-12-16T10:42:08Z · note: handoff requested (ui-review)
-- 2026-12-16T10:50:14Z · orphaned run process stopped · pid 91060 · bun run test · cpu 0s · age 11s
-- 2026-12-16T10:50:22Z · orphaned run process stopped · pid 91067 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos-worktrees/feat/release-email-dro · cpu 2s · age 26s
-- 2026-12-16T10:50:23Z · orphaned run process stopped · pid 93762 · sleep 60 · cpu 0s · age 13s
-- 2026-12-16T10:50:23Z · orphaned run process stopped · pid 94204 · sleep 60 · cpu 0s · age 8s
-- 2026-12-16T10:50:24Z · orphaned run process stopped · pid 94337 · sleep 60 · cpu 0s · age 8s
-- 2026-12-16T10:50:41Z · orphaned run process stopped · pid 91124 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun --experimental-import-meta-resolve --require /Users/nick/code · cpu 1s · age 42s
-- 2026-12-16T10:50:53Z · orphaned run process stopped · pid 94879 · sleep 60 · cpu 0s · age 33s
-- 2026-12-16T10:59:57Z · status active→review
-- 2026-12-16T10:59:58Z · message_queued at 2026-12-16T10:59:58.358Z
-- 2026-12-16T10:59:59Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-16T11:01:45Z · note: review pass 5: good to go
-- 2026-12-16T11:01:46Z · needs_input
-
