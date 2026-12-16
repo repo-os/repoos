@@ -3,6 +3,9 @@ id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-human-attention
+needs_input_detail: Review pass 6 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -239,4 +242,5 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-16T12:09:34Z · message_queued at 2026-12-16T12:09:34.240Z
 - 2026-12-16T12:09:41Z · note: shots: skipped — visible change, no screenshots — the diff (37 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-16T12:13:18Z · note: review pass 9: needs some work
+- 2026-12-16T12:13:19Z · needs_input
 - 2026-12-16T12:13:19Z · needs_input
