@@ -264,6 +264,23 @@ describe("Neon object-key mapping", () => {
     expect(repoA).toBe(sameRepoOtherClone);
   });
 
+  it("keeps instances apart by repository ID even with the default empty prefix", () => {
+    const a = neonObjectKey(
+      { prefix: "", repositoryId: "instance-one" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    const b = neonObjectKey(
+      { prefix: "", repositoryId: "instance-two" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    expect(a).not.toBeNull();
+    expect(a).not.toBe(b);
+  });
+
   it("denies serving a stored object through another repository or instance", () => {
     const objects = new Map<string, Buffer>();
     const transport = (request: SyncHttpRequest): SyncHttpResponse => {
