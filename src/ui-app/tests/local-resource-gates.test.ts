@@ -838,6 +838,30 @@ describe("playwright cross-process slots", () => {
 });
 
 describe("localFallback serialize", () => {
+  it("clears the local-check marker when waiting for the serialize slot rejects", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-serialize-queue-"));
+    dirs.push(root);
+    const config = cfg(root, 1);
+    config.cacheDir = ".repoos";
+    config.remoteValidation = { localFallback: "serialize" };
+    const env = { REPOOS_TASK_ID: "1368", REPOOS_LOCAL_FALLBACK_RUN: "1" };
+    const acquireSpy = vi
+      .spyOn(crossProcessSlots, "acquireLocalFallbackSerializeSlot")
+      .mockImplementation(async (_repoRoot, _cacheDir, _waitMs, onQueued) => {
+        onQueued?.(0);
+        throw new Error("serialize wait ended");
+      });
+
+    try {
+      await expect(
+        acquireLocalCheckSlot({ repoRoot: root, config, env, skipPressure: true }),
+      ).rejects.toThrow("serialize wait ended");
+      expect(readQueueMarkers(root, ".repoos")).toEqual([]);
+    } finally {
+      acquireSpy.mockRestore();
+    }
+  });
+
   it("caps local check concurrency at 1 during remote fallback", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-serialize-"));
     dirs.push(root);

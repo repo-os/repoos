@@ -51,4 +51,17 @@ describe("launchWebkit", () => {
     expect(acquireSlot).toHaveBeenCalledTimes(2);
     expect(releaseSlot).toHaveBeenCalledTimes(2);
   });
+
+  it("releases the Playwright slot when browser.close rejects", async () => {
+    const closeError = new Error("browser close failed");
+    const browser = { close: vi.fn().mockRejectedValue(closeError) };
+    const launch = vi.fn().mockResolvedValue(browser);
+
+    await expect(
+      launchWebkit({ repoRoot: "/repo", playwright: { webkit: { launch } } }),
+    ).resolves.toBe(browser);
+    await expect(browser.close()).rejects.toBe(closeError);
+
+    expect(releaseSlot).toHaveBeenCalledOnce();
+  });
 });

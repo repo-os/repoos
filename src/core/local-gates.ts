@@ -129,29 +129,34 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
   }
 
   let releaseSerialize: (() => void) | null = null;
-  if (isSerializeFallbackRun(opts.config, opts.env)) {
-    releaseSerialize = await acquireLocalFallbackSerializeSlot(board, cacheDir, waitMs, (ahead) => {
-      const position = ahead + 1;
-      const msg =
-        ahead === 0
-          ? "waiting for serialized local fallback slot"
-          : `waiting for serialized local fallback (${ahead} ahead, position ${position})`;
-      emit(`[queue] ${msg}`);
-      markQueue(
+  try {
+    if (isSerializeFallbackRun(opts.config, opts.env)) {
+      releaseSerialize = await acquireLocalFallbackSerializeSlot(
         board,
         cacheDir,
-        opts.env,
-        "local-check",
-        ahead,
-        position,
-        msg,
-        "local-fallback-serialize",
+        waitMs,
+        (ahead) => {
+          const position = ahead + 1;
+          const msg =
+            ahead === 0
+              ? "waiting for serialized local fallback slot"
+              : `waiting for serialized local fallback (${ahead} ahead, position ${position})`;
+          emit(`[queue] ${msg}`);
+          markQueue(
+            board,
+            cacheDir,
+            opts.env,
+            "local-check",
+            ahead,
+            position,
+            msg,
+            "local-fallback-serialize",
+          );
+        },
       );
-    });
-  }
+    }
 
-  const androidCheck = opts.env.REPOOS_SHARED_ANDROID_CHECK === "1";
-  try {
+    const androidCheck = opts.env.REPOOS_SHARED_ANDROID_CHECK === "1";
     const releaseCheck = await acquireCrossProcessSlot({
       slots: limit,
       lockRoot: localCheckLockRoot(board, cacheDir),
@@ -194,8 +199,6 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
       onWaiterCleared: () => unmarkQueue(board, cacheDir, opts.env, "local-check"),
     });
 
-    unmarkQueue(board, cacheDir, opts.env, "local-check");
-
     return () => {
       releaseCheck();
       releaseSerialize?.();
@@ -203,6 +206,10 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
   } catch (err) {
     releaseSerialize?.();
     throw err;
+  } finally {
+    // Clear markers for rejected serialize waits and unexpected local-check
+    // wait failures as well as successful acquisition.
+    unmarkQueue(board, cacheDir, opts.env, "local-check");
   }
 }
 

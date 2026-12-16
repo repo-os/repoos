@@ -187,8 +187,11 @@ export async function launchWebkit(opts: LaunchWebkitOptions = {}): Promise<Smok
   if (releaseSlot) {
     const origClose = browser.close.bind(browser);
     browser.close = async () => {
-      await origClose();
-      releaseSlot!();
+      try {
+        await origClose();
+      } finally {
+        releaseSlot!();
+      }
     };
   }
   return browser;
