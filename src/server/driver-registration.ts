@@ -10,6 +10,7 @@ export interface DriverRegistration {
   name: string | null;
   listeningSince: string;
   lastSeen: string;
+  wakeMethod?: string | null;
 }
 
 function isDriverRegistration(value: unknown): value is DriverRegistration {
@@ -26,7 +27,8 @@ function isDriverRegistration(value: unknown): value is DriverRegistration {
     Number.isFinite(Date.parse(value.listeningSince)) &&
     "lastSeen" in value &&
     typeof value.lastSeen === "string" &&
-    Number.isFinite(Date.parse(value.lastSeen))
+    Number.isFinite(Date.parse(value.lastSeen)) &&
+    (!('wakeMethod' in value) || value.wakeMethod === null || typeof value.wakeMethod === "string")
   );
 }
 
@@ -64,9 +66,9 @@ export class DriverRegistrationStore {
     return registration;
   }
 
-  register(name: string | null, now = Date.now()): DriverRegistration {
+  register(name: string | null, now = Date.now(), wakeMethod: string | null = null): DriverRegistration {
     const at = new Date(now).toISOString();
-    const registration = { id: randomUUID(), name, listeningSince: at, lastSeen: at };
+    const registration = { id: randomUUID(), name, listeningSince: at, lastSeen: at, wakeMethod };
     this.write(registration);
     return registration;
   }

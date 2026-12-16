@@ -1,4 +1,5 @@
 import { resumePendingReleaseEmails } from "./release-email.js";
+import { DriverWakeQueue } from "./driver-wake.js";
 /**
  * The RepoOS local server. Dependency-free: built on the Node/Bun `http`
  * module (Bun implements the same API, so this runs unchanged on both).
@@ -1720,6 +1721,8 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
     bumpAttention();
   };
   const unsubscribe = index.on(emitEvent);
+  const driverWakeQueue = new DriverWakeQueue(config.root);
+  const unsubscribeDriverWake = isControlPlane ? index.on((event) => driverWakeQueue.onEvent(event)) : () => {};
 
   // Re-read `repoos.toml` when it changes on disk (#0681). A hand edit, or a
   // close-out merging a branch that added a `[[preview.targets]]`/services
@@ -5090,6 +5093,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         offGitMutation();
         try {
           unsubscribe();
+          unsubscribeDriverWake();
         } catch {
           /* ignore */
         }
@@ -5220,6 +5224,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           // with a paid-for idle VM as short as possible.
           void remoteValidator?.dispose();
           unsubscribe();
+          unsubscribeDriverWake();
           unsubscribeCleanup();
           unsubscribeNotifications();
           unsubscribeCTOEvents();

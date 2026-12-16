@@ -34,4 +34,12 @@ describe("driver registration", () => {
     expect(store.unregister()).toBe(true);
     expect(store.current(5000)).toBeNull();
   });
+
+  it("persists an optional wake method", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-driver-wake-"));
+    roots.push(root);
+    const store = new DriverRegistrationStore(root);
+    store.register("chat", 1000, "command:echo");
+    expect(store.current(1000)?.wakeMethod).toBe("command:echo");
+  });
 });

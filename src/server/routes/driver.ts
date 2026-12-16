@@ -37,11 +37,15 @@ export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
 };
 
 export const registerDriver: RouteHandler = async (ctx, req, res) => {
-  const body = (await readBody(req)) as { name?: unknown } | null;
+  const body = (await readBody(req)) as { name?: unknown; wakeMethod?: unknown } | null;
   if (body?.name !== undefined && (typeof body.name !== "string" || !body.name.trim()))
     return json(res, 400, { ok: false, error: "name must be a non-empty string" });
+  if (body?.wakeMethod !== undefined && body.wakeMethod !== null && (typeof body.wakeMethod !== "string" || !/^(codex-thread|claude-rc|command):.+$/s.test(body.wakeMethod.trim())))
+    return json(res, 400, { ok: false, error: "wakeMethod must be codex-thread:<id>, claude-rc:<session>, or command:<shell>" });
   const driver = new DriverRegistrationStore(ctx.config.root).register(
     typeof body?.name === "string" ? body.name.trim() : null,
+    Date.now(),
+    typeof body?.wakeMethod === "string" ? body.wakeMethod.trim() : null,
   );
   await reconcileNoDriverListening({
     config: ctx.config,

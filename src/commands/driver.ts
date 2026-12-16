@@ -323,9 +323,11 @@ export async function cmdDriver(args: string[]): Promise<number> {
   const sub = args[0];
   if (sub === "register" || sub === "unregister") {
     let name: string | undefined;
+    let wakeMethod: string | undefined;
     let port: number | undefined;
     for (let i = 1; i < args.length; i++) {
       if (args[i] === "--as" && sub === "register") name = args[++i]?.trim();
+      else if (args[i] === "--wake" && sub === "register") wakeMethod = args[++i]?.trim();
       else if (args[i] === "--port") port = Number(args[++i]);
       else {
         printErr(`Unknown argument: ${args[i]}`);
@@ -333,6 +335,7 @@ export async function cmdDriver(args: string[]): Promise<number> {
       }
       if (
         (args[i - 1] === "--as" && (!name || name.startsWith("--"))) ||
+        (args[i - 1] === "--wake" && (!wakeMethod || wakeMethod.startsWith("--"))) ||
         (args[i - 1] === "--port" && (!Number.isInteger(port) || port! <= 0))
       ) {
         printErr("Invalid option value");
@@ -342,7 +345,7 @@ export async function cmdDriver(args: string[]): Promise<number> {
     const api = new RepoOsApi({ port });
     try {
       await ensureServer(api);
-      await api.requestOk("POST", `/api/driver/${sub}`, name ? { name } : {});
+      await api.requestOk("POST", `/api/driver/${sub}`, name || wakeMethod ? { ...(name ? { name } : {}), ...(wakeMethod ? { wakeMethod } : {}) } : {});
       console.log(
         sub === "register" ? `Driver registered${name ? `: ${name}` : ""}` : "Driver unregistered",
       );

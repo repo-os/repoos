@@ -306,3 +306,10 @@ not produce output. A resolved item can be reported again if it recurs.
 Use `--once` to exit after the first batch, `--json` for one JSON object per
 line, and `--task <id>` to restrict output. Re-read live board state before
 taking action.
+
+An explicit registration may include `--wake "command:<shell>"`. The shell
+receives the advisory batch in `REPOOS_DRIVER_WAKE`; the message tells the chat
+driver not to start its own watch. Wake methods are stored in the server's
+gitignored `.repoos/` registration file. `codex-thread:<id>` and
+`claude-rc:<session>` are reserved method names; their transports are not yet
+implemented.

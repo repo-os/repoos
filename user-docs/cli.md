@@ -1198,3 +1198,10 @@ needs-input failure after a retry is also reported. Use `--all` to print all
 currently waiting conditions at startup. Use `--once` to exit after the first
 new batch, `--json` for one JSON object per line, and `--task <id>` to restrict
 output. Re-read live board state before taking action.
+
+An explicit registration may include `--wake "command:<shell>"`. The shell
+receives the advisory batch in `REPOOS_DRIVER_WAKE`; the message tells the chat
+driver not to start its own watch. Wake methods are stored under the server's
+gitignored `.repoos/` directory. `codex-thread:<id>` and
+`claude-rc:<session>` are reserved method names; their transports are not yet
+implemented.
