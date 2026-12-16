@@ -2,7 +2,7 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: review
+status: active
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -11,7 +11,8 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T17:42:07Z"
+updated_at: "2026-12-16T17:42:08Z"
+review_rounds: 1
 review_passes: 1
 ---
 ## Problem
@@ -89,3 +90,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T17:38:45Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-16T17:42:06Z · note: review pass 1: needs some work
 - 2026-12-16T17:42:07Z · message_delivered: 1 message(s)
+- 2026-12-16T17:42:08Z · status review→active
