@@ -85,3 +85,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T17:38:43Z · CTO nudge: held — handoff gate is running
 - 2026-12-16T17:38:44Z · status active→review
 - 2026-12-16T17:38:45Z · message_queued at 2026-12-16T17:38:45.142Z
+- 2026-12-16T17:38:45Z · note: shots: skipped — Docs site skipped: no docs shot declared
