@@ -12,8 +12,6 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
 updated_at: "2026-12-16T22:56:10Z"
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 8ea02ff632d5dd2da9ab71ae794617fa51857700
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 2
@@ -157,3 +155,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T22:52:13Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-16T22:55:29Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-16T22:56:10Z · note: handoff requested (cli)
+
