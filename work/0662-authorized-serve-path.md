@@ -2,7 +2,7 @@
 id: "0662"
 title: Authorized serve path
 type: feature
-status: review
+status: active
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-16T10:14:09Z"
+updated_at: "2026-12-16T11:32:21Z"
 review_passes: 5
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 5d3276275"
 last_handoff_failure_sha: 914212137f2a4036955e08ff420f1d3921b7b428
@@ -169,3 +169,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-15T16:47:33Z · note: review pass 8: needs some work
 - 2026-12-16T01:30:50Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-16T10:14:09Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-16T11:32:21Z · status review→active
