@@ -3,6 +3,9 @@ id: "1371"
 title: "Verify Neon presigned-URL expiry against a real bucket (human step for #0662)"
 type: chore
 status: inbox
+hold: true
+hold_reason: Needs a real Neon bucket; human step
+hold_at: "2026-12-16T11:42:35.311Z"
 priority: p2
 area: core
 depends_on: ["0662"]
@@ -10,7 +13,7 @@ assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-16T11:42:30Z"
-updated_at: "2026-12-16T11:42:34Z"
+updated_at: "2026-12-16T11:42:35Z"
 ---
 ## Problem
 #0662's tests check that an expired presigned attachment URL is rejected using a local timestamp check. They cannot prove the provider (the real Neon bucket) rejects an expired URL. That needs a real bucket and credentials.
@@ -26,3 +29,4 @@ updated_at: "2026-12-16T11:42:34Z"
 - 2026-12-16T11:42:30Z · created · t@t
 - 2026-12-16T11:42:31Z · needs_input
 - 2026-12-16T11:42:34Z · needs_input, assigned_to
+- 2026-12-16T11:42:35Z · held, held-reason, held-at
