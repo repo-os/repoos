@@ -445,6 +445,12 @@ export const GROUPS: readonly CommandGroup[] = [
         flags: "--json · --prune · --tailscale",
       },
       {
+        name: "move",
+        usage: "move prepare <user@host:/path> | move rollback <user@host:/destination/path>",
+        desc: "Prepare an additive project copy on another host",
+        flags: "prepare · rollback",
+      },
+      {
         name: "service",
         usage: "service <sub>",
         desc: "Manage background services",
@@ -516,7 +522,6 @@ const EXAMPLES: readonly Example[] = [
 const ALIASES: Record<string, string> = {
   ls: "list",
   cat: "show",
-  move: "mv",
   add: "new",
   reindex: "index",
   server: "serve",

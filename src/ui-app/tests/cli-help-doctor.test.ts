@@ -106,7 +106,8 @@ describe("commandUsage / printCommandHelp", () => {
   it("resolves aliases to their canonical command", () => {
     expect(commandUsage("ls")).toBe(commandUsage("list"));
     expect(commandUsage("server")).toBe(commandUsage("serve"));
-    expect(commandUsage("move")).toBe(commandUsage("mv"));
+    expect(commandUsage("move")).toContain("move prepare");
+    expect(commandUsage("move")).not.toBe(commandUsage("mv"));
   });
 
   it("prints help for an alias", () => {
