@@ -2,7 +2,7 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: review
+status: active
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T21:49:13Z"
+updated_at: "2026-12-16T21:49:14Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 4c986b95645ab8192cc051ff1e4f397e74e3825e
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -141,4 +141,3 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T21:47:18Z · message_delivered: 2 message(s)
 - 2026-12-16T21:48:49Z · CTO nudge: held — remote validation is running
 - 2026-12-16T21:49:13Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I can’t safely complete the handoff yet. The previous full `repoos check` passed, and this rerun passed through rendered contrast, but changed-test discovery timed out and expanded to the full suite; that run was interrupted before a final… · stderr: 2026-12-16T21:47:29.482197Z ERROR codex_core::util: Custom tool call output is missing for call id: call_d443153558994878857a96d3492bec31 2026-12-16T21:47:34.927852Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 43688 2026-12-16T21:47:37.134122Z ERROR codex_core::util: Custom tool call …
-- 2026-12-16T21:49:13Z · status active→review
