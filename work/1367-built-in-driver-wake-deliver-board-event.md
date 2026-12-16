@@ -2,7 +2,7 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: active
+status: review
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -156,4 +156,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T22:52:11Z · message_queued at 2026-12-16T22:52:11.985Z
 - 2026-12-16T22:52:13Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-16T22:55:29Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-16T22:56:08Z · engineer stopped by request
+- 2026-12-16T22:56:08Z · status active→review
