@@ -605,6 +605,14 @@ Other flags: `--no-tailscale-https` (silence the "Tailscale HTTPS unavailable" n
 `--preview-overrides` / `--no-preview-overrides`, and `--quiet` (don't stream the
 live activity log to the terminal).
 
+### `repoos move prepare` / `repoos move rollback`
+
+Prepare an additive copy on another host with `repoos move prepare user@host:/absolute/path`.
+It refuses while task files are active, in review, or closing out. The source is
+never deleted or stopped. See [Moving a project](moving-a-project.md) for the
+full clone, secrets, cutover, and rollback procedure. `repoos move rollback`
+prints the safe manual switchback steps; it does not remotely stop a service.
+
 ### `repoos service` / `repoos service <subcommand>`
 
 Manages a background service for this repo (install, start, stop, restart,
