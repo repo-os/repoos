@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -66,6 +66,12 @@ describe("Claude Remote Control driver wake transport", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-fake-claude-"));
     roots.push(root);
     const socketPath = join(root, "claude.sock");
+    const sessionRegistryPath = join(root, "sessions");
+    mkdirSync(sessionRegistryPath);
+    writeFileSync(
+      join(sessionRegistryPath, "42.json"),
+      JSON.stringify({ messagingSocketPath: socketPath, status: "idle" }),
+    );
     const lines: unknown[] = [];
     const server = createServer((socket) => {
       let buffer = "";
@@ -75,7 +81,15 @@ describe("Claude Remote Control driver wake transport", () => {
         for (;;) {
           const newline = buffer.indexOf("\n");
           if (newline < 0) return;
-          lines.push(JSON.parse(buffer.slice(0, newline)) as unknown);
+          const frame = JSON.parse(buffer.slice(0, newline)) as {
+            msg_id?: string;
+            type?: string;
+          };
+          lines.push(frame);
+          if (frame.type === "user")
+            socket.write(
+              `${JSON.stringify({ type: "control", action: "peer_message_status", status: "delivered", orig_msg_id: frame.msg_id })}\n`,
+            );
           buffer = buffer.slice(newline + 1);
         }
       });
@@ -85,16 +99,40 @@ describe("Claude Remote Control driver wake transport", () => {
       await sendDriverWake("claude-rc:session-123", "RepoOS wake batch", {
         socketPath,
         token: "fake-token",
+        sessionRegistryPath,
       });
       expect(lines[0]).toEqual({ type: "auth", token: "fake-token" });
       expect(lines[1]).toMatchObject({
         msgV: 1,
         type: "user",
-        session_id: "session-123",
+        from: `uds:${socketPath}`,
         message: { role: "user", content: expect.stringContaining("RepoOS wake batch") },
       });
+      expect(lines[1]).not.toHaveProperty("session_id");
+      expect((lines[1] as { message: { content: string } }).message.content).toContain(
+        `from="uds:${socketPath}"`,
+      );
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
+  });
+
+  it("does not inject into a busy Claude session", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-fake-claude-busy-"));
+    roots.push(root);
+    const socketPath = join(root, "claude.sock");
+    const sessionRegistryPath = join(root, "sessions");
+    mkdirSync(sessionRegistryPath);
+    writeFileSync(
+      join(sessionRegistryPath, "42.json"),
+      JSON.stringify({ messagingSocketPath: socketPath, status: "busy" }),
+    );
+    await expect(
+      sendDriverWake("claude-rc:session-label", "batch", {
+        socketPath,
+        token: "fake-token",
+        sessionRegistryPath,
+      }),
+    ).rejects.toThrow("busy");
   });
 });

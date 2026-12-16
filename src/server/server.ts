@@ -1723,18 +1723,20 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
     bumpAttention();
   };
   const unsubscribe = index.on(emitEvent);
-  const driverWakeApi = new RepoOsApi({ root: config.root });
-  const driverWakeQueue = new DriverWakeQueue(
-    config.root,
-    undefined,
-    undefined,
-    undefined,
-    undefined,
-    () => driverItems(driverWakeApi),
-  );
-  driverWakeQueue.start();
-  const unsubscribeDriverWake = isControlPlane
-    ? index.on((event) => driverWakeQueue.onEvent(event))
+  const driverWakeQueue = isControlPlane
+    ? new DriverWakeQueue(config.root, undefined, undefined, undefined, undefined, () =>
+        driverItems(new RepoOsApi({ root: config.root, port: requestedPort })),
+      )
+    : null;
+  driverWakeQueue?.start();
+  const unsubscribeDriverWake = driverWakeQueue
+    ? (() => {
+        const unsubscribe = index.on((event) => driverWakeQueue.onEvent(event));
+        return () => {
+          unsubscribe();
+          driverWakeQueue.stop();
+        };
+      })()
     : () => {};
 
   // Re-read `repoos.toml` when it changes on disk (#0681). A hand edit, or a

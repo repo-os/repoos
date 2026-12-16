@@ -45,7 +45,7 @@ describe("driver registration", () => {
     const watch = store.register("chat", 2000);
     expect(watch.wakeMethod).toBe("command:echo");
     expect(store.unregister(watch.id, true)).toBe(true);
-    expect(store.current(2000 + DRIVER_LEASE_MS)).toBeNull();
+    expect(store.current(2000 + DRIVER_LEASE_MS)?.wakeMethod).toBe("command:echo");
     expect(store.currentWake()?.wakeMethod).toBe("command:echo");
   });
 });

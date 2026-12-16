@@ -55,7 +55,11 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
       error: "wakeMethod must be codex-thread:<id>, claude-rc:<session>, or command:<shell>",
     });
   if (body?.wakeEndpoint !== undefined) {
-    const endpoint = body.wakeEndpoint as { socketPath?: unknown; token?: unknown } | null;
+    const endpoint = body.wakeEndpoint as {
+      socketPath?: unknown;
+      token?: unknown;
+      sessionRegistryPath?: unknown;
+    } | null;
     if (
       !body?.wakeMethod ||
       typeof body.wakeMethod !== "string" ||
@@ -63,13 +67,23 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
       typeof endpoint?.socketPath !== "string" ||
       !endpoint.socketPath.startsWith("/") ||
       typeof endpoint.token !== "string" ||
-      endpoint.token.length === 0
+      endpoint.token.length === 0 ||
+      typeof endpoint.sessionRegistryPath !== "string" ||
+      !endpoint.sessionRegistryPath.startsWith("/")
     )
       return json(res, 400, {
         ok: false,
         error: "wakeEndpoint is only valid for claude-rc with a local socket and token",
       });
   }
+  if (
+    body &&
+    "wakeMethod" in body &&
+    typeof body.wakeMethod === "string" &&
+    body.wakeMethod.startsWith("claude-rc:") &&
+    !body.wakeEndpoint
+  )
+    return json(res, 400, { ok: false, error: "claude-rc requires a session inbox endpoint" });
   const driver = new DriverRegistrationStore(ctx.config.root).register(
     typeof body?.name === "string" ? body.name.trim() : null,
     Date.now(),

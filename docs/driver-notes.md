@@ -321,5 +321,8 @@ batch through `REPOOS_DRIVER_WAKE`. Wake methods live in the gitignored
 `.repoos/` registration file. Codex reconnects for each batch and leaves events
 queued while its thread has an in-progress turn or the socket is unavailable.
 The message tells the chat driver not to start its own watch. Claude remote
-control inboxes are reconnected for each delivery; delivery failures keep the
-batch queued for retry.
+control inboxes are reconnected for each delivery. RepoOS checks the session
+registry and waits while the Claude session is busy; it keeps the batch queued
+until the inbox reports delivery. After Claude Code `/clear` or a session
+restart changes the inbox, register again from inside that session. Delivery
+failures keep the batch queued for retry.

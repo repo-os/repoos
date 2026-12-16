@@ -50,4 +50,23 @@ describe("driver CLI", () => {
     expect(request).toHaveBeenNthCalledWith(1, "POST", "/api/driver/register", { name: "Claude" });
     expect(request).toHaveBeenNthCalledWith(2, "POST", "/api/driver/unregister", {});
   });
+
+  it("registers Claude inbox and session-status details from the target session", async () => {
+    vi.stubEnv("CLAUDE_CODE_MESSAGING_SOCKET", "/tmp/claude-target.sock");
+    vi.stubEnv("CLAUDE_CODE_MESSAGING_TOKEN", "fake-token");
+    vi.stubEnv("CLAUDE_CONFIG_DIR", "/tmp/claude-config");
+    vi.spyOn(RepoOsApi.prototype, "health").mockResolvedValue(true);
+    const request = vi.spyOn(RepoOsApi.prototype, "requestOk").mockResolvedValue({});
+    vi.spyOn(console, "log").mockImplementation(() => {});
+
+    expect(await cmdDriver(["register", "--wake", "claude-rc:my-session"])).toBe(0);
+    expect(request).toHaveBeenCalledWith("POST", "/api/driver/register", {
+      wakeMethod: "claude-rc:my-session",
+      wakeEndpoint: {
+        socketPath: "/tmp/claude-target.sock",
+        token: "fake-token",
+        sessionRegistryPath: "/tmp/claude-config/sessions",
+      },
+    });
+  });
 });

@@ -7,6 +7,8 @@
  */
 import { c } from "../cli/colors.js";
 import { RepoOsApi, RepoOsApiError } from "../cli/repoos-api.js";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 interface CommonOpts {
   json: boolean;
@@ -347,6 +349,10 @@ export async function cmdDriver(args: string[]): Promise<number> {
         ? {
             socketPath: process.env.CLAUDE_CODE_MESSAGING_SOCKET,
             token: process.env.CLAUDE_CODE_MESSAGING_TOKEN,
+            sessionRegistryPath: join(
+              process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude"),
+              "sessions",
+            ),
           }
         : null
       : undefined;

@@ -5,6 +5,7 @@ import { connect } from "node:net";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
 import { DriverRegistrationStore } from "./driver-registration.js";
 import { projectBoardWatchEvent } from "./board-events.js";
 import { driverItemIdentity } from "../commands/watch.js";
@@ -16,7 +17,68 @@ export const DRIVER_WAKE_BATCH_MS = 60_000;
 export const DRIVER_WAKE_MIN_INTERVAL_MS = 180_000;
 const MAX_LINES = 12;
 
-export type ClaudeWakeEndpoint = { socketPath: string; token: string };
+export type ClaudeWakeEndpoint = {
+  socketPath: string;
+  token: string;
+  sessionRegistryPath?: string;
+};
+
+export class WakeBusyError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "WakeBusyError";
+  }
+}
+
+class WakeUnavailableError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "WakeUnavailableError";
+  }
+}
+
+function assertClaudeSessionIdle(endpoint: ClaudeWakeEndpoint): void {
+  if (!endpoint.sessionRegistryPath)
+    throw new WakeUnavailableError(
+      "Claude session status is unavailable; register its current inbox again",
+    );
+  let names: string[];
+  try {
+    names = readdirSync(endpoint.sessionRegistryPath);
+  } catch {
+    throw new WakeUnavailableError("Claude session registry is unavailable");
+  }
+  for (const name of names) {
+    if (!name.endsWith(".json")) continue;
+    try {
+      const session = JSON.parse(
+        readFileSync(join(endpoint.sessionRegistryPath, name), "utf8"),
+      ) as { messagingSocketPath?: unknown; status?: unknown };
+      if (session.messagingSocketPath !== endpoint.socketPath) continue;
+      if (session.status !== "idle")
+        throw new WakeBusyError("Claude session is busy or unavailable");
+      return;
+    } catch (error) {
+      if (error instanceof WakeBusyError) throw error;
+    }
+  }
+  throw new WakeUnavailableError(
+    "Claude session is no longer registered; register its current inbox again",
+  );
+}
+
+function encodeUdsAddress(path: string): string {
+  return `uds:${Array.from(new TextEncoder().encode(path), (byte) => {
+    const char = String.fromCharCode(byte);
+    return /^[A-Za-z0-9:_/.\\-]$/.test(char)
+      ? char
+      : `%${byte.toString(16).toUpperCase().padStart(2, "0")}`;
+  }).join("")}`;
+}
+
+function escapePeerText(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 export type WakeSender = (
   method: string,
   message: string,
@@ -94,7 +156,7 @@ async function sendCodexThreadWake(threadId: string, message: string): Promise<v
     };
     const turns = resumed?.thread?.turns ?? resumed?.turns ?? [];
     if (turns.some((turn) => turn.status === "inProgress" || turn.status === "in_progress")) {
-      throw new Error("Codex thread is busy");
+      throw new WakeBusyError("Codex thread is busy");
     }
     await rpc("turn/start", { threadId, input: [{ type: "text", text: message }] });
   } finally {
@@ -104,45 +166,93 @@ async function sendCodexThreadWake(threadId: string, message: string): Promise<v
 
 /** Post a wake through the target Claude session's own inbox socket. */
 async function sendClaudeRemoteControlWake(
-  sessionId: string,
   message: string,
   endpoint?: ClaudeWakeEndpoint | null,
 ): Promise<void> {
   if (!endpoint) throw new Error("Claude wake registration has no session inbox socket");
+  assertClaudeSessionIdle(endpoint);
   const socket = connect(endpoint.socketPath);
   socket.setTimeout(15_000);
+  const from = encodeUdsAddress(endpoint.socketPath);
+  const msgId = randomUUID();
   const frame = {
     msgV: 1,
-    msg_id: randomUUID(),
+    msg_id: msgId,
     type: "user",
     message: {
       role: "user",
-      content: `<cross-session-message from="repoos" from-name="RepoOS" from-mode="prompting">\n${message}\n</cross-session-message>`,
+      content: `<cross-session-message from="${from}" from-name="RepoOS" from-mode="prompting">\n${escapePeerText(message)}\n</cross-session-message>`,
     },
     priority: "next",
-    session_id: sessionId,
+    from,
   };
   await new Promise<void>((resolve, reject) => {
     let settled = false;
+    let buffer = "";
     const fail = (error: Error) => {
       if (settled) return;
       settled = true;
       reject(error);
     };
+    socket.setEncoding("utf8");
+    socket.on("data", (chunk: string) => {
+      buffer += chunk;
+      for (;;) {
+        const newline = buffer.indexOf("\n");
+        if (newline < 0) return;
+        const line = buffer.slice(0, newline).trim();
+        buffer = buffer.slice(newline + 1);
+        if (!line) continue;
+        let receipt: { type?: unknown; action?: unknown; status?: unknown; orig_msg_id?: unknown };
+        try {
+          receipt = JSON.parse(line) as typeof receipt;
+        } catch {
+          continue;
+        }
+        if (
+          receipt.type !== "control" ||
+          receipt.action !== "peer_message_status" ||
+          receipt.orig_msg_id !== msgId
+        )
+          continue;
+        if (receipt.status === "delivered") {
+          if (!settled) {
+            settled = true;
+            resolve();
+            socket.destroy();
+          }
+        } else if (receipt.status === "held") {
+          // Keep this connection open for a later delivered/denied receipt.
+        } else if (["denied", "expired"].includes(String(receipt.status))) {
+          const error = new WakeUnavailableError(
+            `Claude held or refused the wake (${String(receipt.status)})`,
+          );
+          fail(error);
+          socket.destroy(error);
+        }
+      }
+    });
     socket.once("error", fail);
     socket.once("timeout", () => socket.destroy(new Error("Claude inbox socket timed out")));
     socket.once("connect", () => {
       const auth = `${JSON.stringify({ type: "auth", token: endpoint.token })}\n`;
-      socket.write(`${auth}${JSON.stringify(frame)}\n`, (error) => {
-        if (error) return fail(error);
-        socket.end();
+      socket.write(auth, (authError) => {
+        if (authError) return fail(authError);
+        socket.write(`${JSON.stringify(frame)}\n`, (writeError) => {
+          if (writeError) return fail(writeError);
+          socket.end();
+        });
       });
     });
     socket.once("close", (hadError) => {
       if (settled) return;
-      settled = true;
-      if (hadError) reject(new Error("Claude inbox socket closed during delivery"));
-      else resolve();
+      fail(
+        new Error(
+          hadError
+            ? "Claude inbox socket closed during delivery"
+            : "Claude inbox closed without a delivery receipt",
+        ),
+      );
     });
   });
 }
@@ -166,7 +276,7 @@ export async function sendDriverWake(
     return;
   }
   if (method.startsWith("claude-rc:")) {
-    await sendClaudeRemoteControlWake(method.slice("claude-rc:".length), message, endpoint);
+    await sendClaudeRemoteControlWake(message, endpoint);
     return;
   }
   throw new Error(`${method.split(":", 1)[0]} wake transport is unavailable`);
@@ -183,8 +293,10 @@ export class DriverWakeQueue {
   private refreshingActions = false;
   private refreshAgain = false;
   private seenActions = new Map<string, string>();
+  private stopped = false;
 
   private scheduleRetry(delay: number): void {
+    if (this.stopped) return;
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.retryTimer = setTimeout(() => {
       this.retryTimer = undefined;
@@ -204,10 +316,25 @@ export class DriverWakeQueue {
 
   /** Initial reconcile mirrors `watch --needs-driver` after its SSE subscription. */
   start(): void {
-    if (this.getDriverItems) this.scheduleActionRefresh(1_000);
+    if (this.hasWakeMethod() && this.getDriverItems) this.scheduleActionRefresh(1_000);
+  }
+
+  stop(): void {
+    this.stopped = true;
+    if (this.batchTimer) clearTimeout(this.batchTimer);
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    if (this.actionTimer) clearTimeout(this.actionTimer);
+    this.batchTimer = undefined;
+    this.retryTimer = undefined;
+    this.actionTimer = undefined;
+  }
+
+  private hasWakeMethod(): boolean {
+    return !!new DriverRegistrationStore(this.root).currentWake()?.wakeMethod;
   }
 
   onEvent(event: RepoEvent): void {
+    if (this.stopped || !this.hasWakeMethod()) return;
     if (this.getDriverItems) {
       if (["hello", "agent.output", "task.progress", "system.stats"].includes(event.type)) return;
       if (this.refreshingActions) this.refreshAgain = true;
@@ -224,7 +351,7 @@ export class DriverWakeQueue {
   }
 
   private scheduleActionRefresh(delay: number): void {
-    if (!this.getDriverItems || this.actionTimer) return;
+    if (this.stopped || !this.hasWakeMethod() || !this.getDriverItems || this.actionTimer) return;
     this.actionTimer = setTimeout(() => {
       this.actionTimer = undefined;
       void this.refreshActions();
@@ -233,10 +360,11 @@ export class DriverWakeQueue {
   }
 
   private async refreshActions(): Promise<void> {
-    if (!this.getDriverItems) return;
+    if (this.stopped || !this.hasWakeMethod() || !this.getDriverItems) return;
     this.refreshingActions = true;
     try {
       const items = await this.getDriverItems();
+      if (this.stopped) return;
       const next = new Map(
         items.map((item) => [`${item.type}:${item.taskId}`, driverItemIdentity(item)]),
       );
@@ -262,6 +390,7 @@ export class DriverWakeQueue {
   }
 
   private addLine(line: string): void {
+    if (this.stopped) return;
     this.lines.add(line);
     if (this.lines.size > MAX_LINES) this.lines.delete(this.lines.values().next().value!);
     if (!this.batchTimer) {
@@ -274,7 +403,7 @@ export class DriverWakeQueue {
   }
 
   private async deliver(): Promise<void> {
-    if (this.sending || this.lines.size === 0) return;
+    if (this.stopped || this.sending || this.lines.size === 0) return;
     const registration = new DriverRegistrationStore(this.root).currentWake();
     if (!registration?.wakeMethod) {
       this.lines.clear();
@@ -297,11 +426,16 @@ export class DriverWakeQueue {
       this.lastSent = this.now();
       this.retryDelayMs = 5_000;
       if (this.lines.size) this.scheduleRetry(this.minIntervalMs);
-    } catch {
+    } catch (error) {
       // Keep events queued through socket/command outages and retry with backoff.
       for (const line of batch) this.lines.add(line);
-      this.scheduleRetry(this.retryDelayMs);
-      this.retryDelayMs = Math.min(this.retryDelayMs * 2, 180_000);
+      if (this.stopped) return;
+      if (error instanceof WakeBusyError) {
+        this.scheduleRetry(5_000);
+      } else {
+        this.scheduleRetry(this.retryDelayMs);
+        this.retryDelayMs = Math.min(this.retryDelayMs * 2, 180_000);
+      }
     } finally {
       this.sending = false;
     }

@@ -1210,4 +1210,7 @@ RepoOS server. Wake details are stored under the server's gitignored `.repoos/`
 directory with owner-only file permissions. The shell bridge receives the
 advisory batch in `REPOOS_DRIVER_WAKE`. The message tells chat drivers not to
 start their own watch. Codex reconnects for each batch and waits when its thread
-already has an in-progress turn. Delivery failures retain the batch for retry.
+already has an in-progress turn. Claude checks its session registry before
+delivery and waits while the session is busy; the batch stays queued until the
+inbox confirms delivery. Re-register from the target session after `/clear` or a
+session restart changes its inbox. Delivery failures retain the batch for retry.

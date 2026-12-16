@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DriverRegistrationStore } from "../../server/driver-registration.js";
-import { DriverWakeQueue, type WakeSender } from "../../server/driver-wake.js";
+import { DriverWakeQueue, WakeBusyError, type WakeSender } from "../../server/driver-wake.js";
 import type { RepoEvent } from "../../server/live-index.js";
 import type { BoardWatchEvent } from "../../server/board-events.js";
 
@@ -18,10 +18,14 @@ const event = (id: string, cause = "status is active"): RepoEvent =>
 
 describe("DriverWakeQueue", () => {
   const roots: string[] = [];
-  const root = () => {
+  const root = (withWake = true) => {
     const path = mkdtempSync(join(tmpdir(), "repoos-wake-"));
     roots.push(path);
-    new DriverRegistrationStore(path).register("driver", Date.now(), "command:test");
+    new DriverRegistrationStore(path).register(
+      "driver",
+      Date.now(),
+      withWake ? "command:test" : null,
+    );
     return path;
   };
   afterEach(() => {
@@ -78,6 +82,21 @@ describe("DriverWakeQueue", () => {
     expect(sender.mock.calls[1]?.[1]).toContain("#1");
   });
 
+  it("retries a busy driver quickly without escalating the outage backoff", async () => {
+    vi.useFakeTimers();
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new WakeBusyError("session is busy"))
+      .mockResolvedValue(undefined);
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    await vi.advanceTimersByTimeAsync(4_999);
+    expect(sender).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(sender).toHaveBeenCalledTimes(2);
+  });
+
   it("wakes from the actionable driver snapshot instead of raw board updates", async () => {
     vi.useFakeTimers();
     const sender = vi.fn<WakeSender>(async () => {});
@@ -113,6 +132,30 @@ describe("DriverWakeQueue", () => {
     expect(store.unregister(watch.id, true)).toBe(true);
     expect(store.current()).toBeNull();
     expect(store.currentWake()?.wakeMethod).toBe("command:test");
+    expect(store.current(Date.now() + 100_000)?.wakeMethod).toBe("command:test");
+  });
+
+  it("does not reconcile snapshots when no wake method is configured", async () => {
+    vi.useFakeTimers();
+    const getItems = vi.fn(async () => []);
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(root(false), sender, Date.now, 10, 100, getItems);
+    queue.start();
+    queue.onEvent(event("routine"));
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(getItems).not.toHaveBeenCalled();
+    expect(sender).not.toHaveBeenCalled();
+    queue.stop();
+  });
+
+  it("cancels pending timers when stopped", async () => {
+    vi.useFakeTimers();
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    queue.stop();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(sender).not.toHaveBeenCalled();
   });
 
   it("sends no more often than the configured minimum interval", async () => {

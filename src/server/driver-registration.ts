@@ -11,7 +11,7 @@ export interface DriverRegistration {
   listeningSince: string;
   lastSeen: string;
   wakeMethod?: string | null;
-  wakeEndpoint?: { socketPath: string; token: string } | null;
+  wakeEndpoint?: { socketPath: string; token: string; sessionRegistryPath?: string } | null;
 }
 
 function isDriverRegistration(value: unknown): value is DriverRegistration {
@@ -39,7 +39,9 @@ function isDriverRegistration(value: unknown): value is DriverRegistration {
         "socketPath" in value.wakeEndpoint &&
         typeof value.wakeEndpoint.socketPath === "string" &&
         "token" in value.wakeEndpoint &&
-        typeof value.wakeEndpoint.token === "string"))
+        typeof value.wakeEndpoint.token === "string" &&
+        (!("sessionRegistryPath" in value.wakeEndpoint) ||
+          typeof value.wakeEndpoint.sessionRegistryPath === "string")))
   );
 }
 
@@ -74,7 +76,11 @@ export class DriverRegistrationStore {
 
   current(now = Date.now()): DriverRegistration | null {
     const registration = this.read();
-    if (!registration || now - Date.parse(registration.lastSeen) >= DRIVER_LEASE_MS) return null;
+    if (
+      !registration ||
+      (!registration.wakeMethod && now - Date.parse(registration.lastSeen) >= DRIVER_LEASE_MS)
+    )
+      return null;
     return registration;
   }
 
