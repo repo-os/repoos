@@ -1,5 +1,5 @@
 /** Advisory driver lease, persisted across server reloads. */
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 
@@ -11,6 +11,7 @@ export interface DriverRegistration {
   listeningSince: string;
   lastSeen: string;
   wakeMethod?: string | null;
+  wakeEndpoint?: { socketPath: string; token: string } | null;
 }
 
 function isDriverRegistration(value: unknown): value is DriverRegistration {
@@ -28,7 +29,17 @@ function isDriverRegistration(value: unknown): value is DriverRegistration {
     "lastSeen" in value &&
     typeof value.lastSeen === "string" &&
     Number.isFinite(Date.parse(value.lastSeen)) &&
-    (!("wakeMethod" in value) || value.wakeMethod === null || typeof value.wakeMethod === "string")
+    (!("wakeMethod" in value) ||
+      value.wakeMethod === null ||
+      typeof value.wakeMethod === "string") &&
+    (!("wakeEndpoint" in value) ||
+      value.wakeEndpoint === null ||
+      (typeof value.wakeEndpoint === "object" &&
+        value.wakeEndpoint !== null &&
+        "socketPath" in value.wakeEndpoint &&
+        typeof value.wakeEndpoint.socketPath === "string" &&
+        "token" in value.wakeEndpoint &&
+        typeof value.wakeEndpoint.token === "string"))
   );
 }
 
@@ -56,7 +67,8 @@ export class DriverRegistrationStore {
   private write(value: DriverRegistration | null): void {
     mkdirSync(join(this.path, ".."), { recursive: true });
     const temp = `${this.path}.${randomUUID()}.tmp`;
-    writeFileSync(temp, JSON.stringify(value));
+    writeFileSync(temp, JSON.stringify(value), { mode: 0o600 });
+    chmodSync(temp, 0o600);
     renameSync(temp, this.path);
   }
 
@@ -66,13 +78,33 @@ export class DriverRegistrationStore {
     return registration;
   }
 
+  /** Wake configuration is durable; the listening lease is intentionally short-lived. */
+  currentWake(): DriverRegistration | null {
+    const registration = this.read();
+    return registration?.wakeMethod ? registration : null;
+  }
+
   register(
     name: string | null,
     now = Date.now(),
-    wakeMethod: string | null = null,
+    wakeMethod?: string | null,
+    wakeEndpoint?: DriverRegistration["wakeEndpoint"],
   ): DriverRegistration {
     const at = new Date(now).toISOString();
-    const registration = { id: randomUUID(), name, listeningSince: at, lastSeen: at, wakeMethod };
+    const existing = this.read();
+    const registration = {
+      id: randomUUID(),
+      listeningSince: at,
+      lastSeen: at,
+      name: name ?? (wakeMethod === undefined ? (existing?.name ?? null) : null),
+      wakeMethod: wakeMethod === undefined ? (existing?.wakeMethod ?? null) : wakeMethod,
+      wakeEndpoint:
+        wakeMethod === undefined
+          ? (existing?.wakeEndpoint ?? null)
+          : wakeMethod === existing?.wakeMethod
+            ? (wakeEndpoint ?? existing?.wakeEndpoint ?? null)
+            : (wakeEndpoint ?? null),
+    };
     this.write(registration);
     return registration;
   }
@@ -87,11 +119,15 @@ export class DriverRegistrationStore {
     return registration;
   }
 
-  unregister(id?: string): boolean {
+  unregister(id?: string, preserveWake = false): boolean {
     const registration = this.read();
     if (!registration) return false;
     if (id !== undefined && (id.length === 0 || registration.id !== id)) return false;
-    this.write(null);
+    this.write(
+      preserveWake && registration.wakeMethod
+        ? { ...registration, lastSeen: new Date(Date.now() - DRIVER_LEASE_MS).toISOString() }
+        : null,
+    );
     return true;
   }
 }

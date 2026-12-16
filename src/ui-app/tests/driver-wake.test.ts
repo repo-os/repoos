@@ -60,3 +60,41 @@ describe("Codex driver wake transport", () => {
     });
   });
 });
+
+describe("Claude Remote Control driver wake transport", () => {
+  it("authenticates and posts a turn to the registered session inbox", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-fake-claude-"));
+    roots.push(root);
+    const socketPath = join(root, "claude.sock");
+    const lines: unknown[] = [];
+    const server = createServer((socket) => {
+      let buffer = "";
+      socket.setEncoding("utf8");
+      socket.on("data", (chunk: string) => {
+        buffer += chunk;
+        for (;;) {
+          const newline = buffer.indexOf("\n");
+          if (newline < 0) return;
+          lines.push(JSON.parse(buffer.slice(0, newline)) as unknown);
+          buffer = buffer.slice(newline + 1);
+        }
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(socketPath, resolve));
+    try {
+      await sendDriverWake("claude-rc:session-123", "RepoOS wake batch", {
+        socketPath,
+        token: "fake-token",
+      });
+      expect(lines[0]).toEqual({ type: "auth", token: "fake-token" });
+      expect(lines[1]).toMatchObject({
+        msgV: 1,
+        type: "user",
+        session_id: "session-123",
+        message: { role: "user", content: expect.stringContaining("RepoOS wake batch") },
+      });
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+});

@@ -292,8 +292,9 @@ A watch registers the listening driver; use `--as "name"` to identify the
 session. The latest registration replaces the previous one. While watch runs it
 renews its lease; it unregisters on exit, and a missed heartbeat expires after
 90 seconds. `repoos driver register --as "name"` registers explicitly and
-`repoos driver unregister` clears the current registration. An explicit
-registration also expires without heartbeats. Registration is advisory.
+`repoos driver unregister` clears the current registration. The listening lease
+expires without heartbeats, while an optional wake method remains configured
+until explicit unregister. Registration is advisory.
 
 `repoos watch --needs-driver` subscribes to board changes and prints actionable
 items already waiting at startup and when new ones arise: landable reviews,
@@ -309,10 +310,16 @@ taking action.
 
 An explicit registration may include `--wake "codex-thread:<id>"` to deliver a
 turn through the local Codex app-server control socket, or
+`--wake "claude-rc:<session>"` to post to the Claude Code session's local
+cross-session inbox. Run that registration command inside the target Claude
+session so its inbox socket and token are available to RepoOS. They are stored
+in the gitignored `.repoos/` registration file with owner-only file permissions.
+The session must be on the same machine as the RepoOS server.
+Alternatively, use
 `--wake "command:<shell>"` to call an installed bridge. The shell receives the
 batch through `REPOOS_DRIVER_WAKE`. Wake methods live in the gitignored
 `.repoos/` registration file. Codex reconnects for each batch and leaves events
 queued while its thread has an in-progress turn or the socket is unavailable.
 The message tells the chat driver not to start its own watch. Claude remote
-control has no implemented transport yet; `claude-rc:<session>` is reserved,
-and an explicit `command:` bridge is the current option.
+control inboxes are reconnected for each delivery; delivery failures keep the
+batch queued for retry.

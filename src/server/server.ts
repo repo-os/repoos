@@ -1,5 +1,7 @@
 import { resumePendingReleaseEmails } from "./release-email.js";
 import { DriverWakeQueue } from "./driver-wake.js";
+import { RepoOsApi } from "../cli/repoos-api.js";
+import { driverItems } from "../commands/watch.js";
 /**
  * The RepoOS local server. Dependency-free: built on the Node/Bun `http`
  * module (Bun implements the same API, so this runs unchanged on both).
@@ -1721,7 +1723,16 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
     bumpAttention();
   };
   const unsubscribe = index.on(emitEvent);
-  const driverWakeQueue = new DriverWakeQueue(config.root);
+  const driverWakeApi = new RepoOsApi({ root: config.root });
+  const driverWakeQueue = new DriverWakeQueue(
+    config.root,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    () => driverItems(driverWakeApi),
+  );
+  driverWakeQueue.start();
   const unsubscribeDriverWake = isControlPlane
     ? index.on((event) => driverWakeQueue.onEvent(event))
     : () => {};

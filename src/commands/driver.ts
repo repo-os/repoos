@@ -342,6 +342,20 @@ export async function cmdDriver(args: string[]): Promise<number> {
         return 1;
       }
     }
+    const wakeEndpoint = wakeMethod?.startsWith("claude-rc:")
+      ? process.env.CLAUDE_CODE_MESSAGING_SOCKET && process.env.CLAUDE_CODE_MESSAGING_TOKEN
+        ? {
+            socketPath: process.env.CLAUDE_CODE_MESSAGING_SOCKET,
+            token: process.env.CLAUDE_CODE_MESSAGING_TOKEN,
+          }
+        : null
+      : undefined;
+    if (wakeMethod?.startsWith("claude-rc:") && !wakeEndpoint) {
+      printErr(
+        "Register claude-rc from inside the target Claude Code session so its inbox socket is available",
+      );
+      return 1;
+    }
     const api = new RepoOsApi({ port });
     try {
       await ensureServer(api);
@@ -349,7 +363,11 @@ export async function cmdDriver(args: string[]): Promise<number> {
         "POST",
         `/api/driver/${sub}`,
         name || wakeMethod
-          ? { ...(name ? { name } : {}), ...(wakeMethod ? { wakeMethod } : {}) }
+          ? {
+              ...(name ? { name } : {}),
+              ...(wakeMethod ? { wakeMethod } : {}),
+              ...(wakeEndpoint ? { wakeEndpoint } : {}),
+            }
           : {},
       );
       console.log(
@@ -363,7 +381,7 @@ export async function cmdDriver(args: string[]): Promise<number> {
   }
   if (sub !== "brief") {
     printErr(
-      "Usage: repoos driver brief [--json] [--port N] | register [--as <name>] [--port N] | unregister [--port N]",
+      "Usage: repoos driver brief [--json] [--port N] | register [--as <name>] [--wake <method>] [--port N] | unregister [--port N]",
     );
     return 1;
   }

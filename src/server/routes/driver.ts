@@ -37,7 +37,11 @@ export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
 };
 
 export const registerDriver: RouteHandler = async (ctx, req, res) => {
-  const body = (await readBody(req)) as { name?: unknown; wakeMethod?: unknown } | null;
+  const body = (await readBody(req)) as {
+    name?: unknown;
+    wakeMethod?: unknown;
+    wakeEndpoint?: unknown;
+  } | null;
   if (body?.name !== undefined && (typeof body.name !== "string" || !body.name.trim()))
     return json(res, 400, { ok: false, error: "name must be a non-empty string" });
   if (
@@ -50,10 +54,31 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
       ok: false,
       error: "wakeMethod must be codex-thread:<id>, claude-rc:<session>, or command:<shell>",
     });
+  if (body?.wakeEndpoint !== undefined) {
+    const endpoint = body.wakeEndpoint as { socketPath?: unknown; token?: unknown } | null;
+    if (
+      !body?.wakeMethod ||
+      typeof body.wakeMethod !== "string" ||
+      !body.wakeMethod.startsWith("claude-rc:") ||
+      typeof endpoint?.socketPath !== "string" ||
+      !endpoint.socketPath.startsWith("/") ||
+      typeof endpoint.token !== "string" ||
+      endpoint.token.length === 0
+    )
+      return json(res, 400, {
+        ok: false,
+        error: "wakeEndpoint is only valid for claude-rc with a local socket and token",
+      });
+  }
   const driver = new DriverRegistrationStore(ctx.config.root).register(
     typeof body?.name === "string" ? body.name.trim() : null,
     Date.now(),
-    typeof body?.wakeMethod === "string" ? body.wakeMethod.trim() : null,
+    body && "wakeMethod" in body
+      ? typeof body.wakeMethod === "string"
+        ? body.wakeMethod.trim()
+        : null
+      : undefined,
+    body?.wakeEndpoint as { socketPath: string; token: string } | undefined,
   );
   await reconcileNoDriverListening({
     config: ctx.config,
@@ -95,10 +120,13 @@ export const heartbeatDriver: RouteHandler = async (ctx, req, res) => {
 };
 
 export const unregisterDriver: RouteHandler = async (ctx, req, res) => {
-  const body = (await readBody(req)) as { id?: unknown } | null;
+  const body = (await readBody(req)) as { id?: unknown; preserveWake?: unknown } | null;
   if (body?.id !== undefined && (typeof body.id !== "string" || body.id.length === 0))
     return json(res, 400, { ok: false, error: "invalid id" });
-  new DriverRegistrationStore(ctx.config.root).unregister(body?.id as string | undefined);
+  new DriverRegistrationStore(ctx.config.root).unregister(
+    body?.id as string | undefined,
+    body?.preserveWake === true,
+  );
   await reconcileNoDriverListening({
     config: ctx.config,
     index: ctx.index,

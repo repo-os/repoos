@@ -1,0 +1,144 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DriverRegistrationStore } from "../../server/driver-registration.js";
+import { DriverWakeQueue, type WakeSender } from "../../server/driver-wake.js";
+import type { RepoEvent } from "../../server/live-index.js";
+import type { BoardWatchEvent } from "../../server/board-events.js";
+
+const event = (id: string, cause = "status is active"): RepoEvent =>
+  ({
+    type: "task.updated",
+    at: new Date().toISOString(),
+    task: { id, status: "active" },
+    prev: { status: "ready" },
+    cause,
+  }) as unknown as RepoEvent;
+
+describe("DriverWakeQueue", () => {
+  const roots: string[] = [];
+  const root = () => {
+    const path = mkdtempSync(join(tmpdir(), "repoos-wake-"));
+    roots.push(path);
+    new DriverRegistrationStore(path).register("driver", Date.now(), "command:test");
+    return path;
+  };
+  afterEach(() => {
+    vi.useRealTimers();
+    for (const path of roots.splice(0)) rmSync(path, { recursive: true, force: true });
+  });
+
+  it("coalesces duplicate events, flattens causes, and caps a batch at twelve lines", async () => {
+    vi.useFakeTimers();
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
+    queue.onEvent(event("1", "first\nsecond"));
+    queue.onEvent(event("1", "first\nsecond"));
+    for (let id = 2; id <= 14; id++) queue.onEvent(event(String(id)));
+    await vi.advanceTimersByTimeAsync(10);
+    expect(sender).toHaveBeenCalledTimes(1);
+    const message = sender.mock.calls[0]?.[1] ?? "";
+    expect(message.split("\n").slice(1)).toHaveLength(12);
+    expect(message).toContain("task.updated #14: status ready → active");
+  });
+
+  it("keeps events arriving during delivery for the next batch", async () => {
+    vi.useFakeTimers();
+    let release!: () => void;
+    const sender = vi.fn<WakeSender>(
+      () =>
+        new Promise<void>((resolve) => {
+          release = resolve;
+        }),
+    );
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    queue.onEvent(event("2"));
+    expect(sender).toHaveBeenCalledTimes(1);
+    release();
+    await Promise.resolve();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sender).toHaveBeenCalledTimes(2);
+    expect(sender.mock.calls[1]?.[1]).toContain("#2");
+  });
+
+  it("retains a failed batch and retries with backoff", async () => {
+    vi.useFakeTimers();
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new Error("socket down"))
+      .mockResolvedValue(undefined);
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(sender).toHaveBeenCalledTimes(2);
+    expect(sender.mock.calls[1]?.[1]).toContain("#1");
+  });
+
+  it("wakes from the actionable driver snapshot instead of raw board updates", async () => {
+    vi.useFakeTimers();
+    const sender = vi.fn<WakeSender>(async () => {});
+    let items: BoardWatchEvent[] = [];
+    const getItems = vi.fn(async () => items);
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100, getItems);
+    queue.onEvent(event("routine"));
+    await vi.advanceTimersByTimeAsync(110);
+    expect(getItems).toHaveBeenCalledTimes(1);
+    expect(sender).not.toHaveBeenCalled();
+
+    items = [
+      {
+        type: "landable",
+        taskId: "123",
+        cause: "review ready to land",
+        at: new Date().toISOString(),
+        evidence: { task: "/work?task=123" },
+      },
+    ];
+    queue.onEvent(event("review"));
+    await vi.advanceTimersByTimeAsync(110);
+    await vi.advanceTimersByTimeAsync(10);
+    expect(sender).toHaveBeenCalledTimes(1);
+    expect(sender.mock.calls[0]?.[1]).toContain("landable #123: review ready to land");
+  });
+
+  it("keeps the wake method after the watch lease expires", () => {
+    const path = root();
+    const store = new DriverRegistrationStore(path);
+    const watch = store.register("driver", Date.now());
+    expect(watch.wakeMethod).toBe("command:test");
+    expect(store.unregister(watch.id, true)).toBe(true);
+    expect(store.current()).toBeNull();
+    expect(store.currentWake()?.wakeMethod).toBe("command:test");
+  });
+
+  it("sends no more often than the configured minimum interval", async () => {
+    vi.useFakeTimers();
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    queue.onEvent(event("2"));
+    await vi.advanceTimersByTimeAsync(10);
+    expect(sender).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(90);
+    expect(sender).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps multiline causes within one queue line", async () => {
+    vi.useFakeTimers();
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
+    queue.onEvent({
+      type: "board.alert", at: new Date().toISOString(), taskId: "99",
+      cause: "first line\nsecond line", evidence: {},
+    } as RepoEvent);
+    await vi.advanceTimersByTimeAsync(10);
+    const lines = (sender.mock.calls[0]?.[1] ?? "").split("\n");
+    expect(lines).toContain("board.alert #99: first line second line");
+    expect(lines).toHaveLength(2);
+  });
+});

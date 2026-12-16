@@ -41,5 +41,11 @@ describe("driver registration", () => {
     const store = new DriverRegistrationStore(root);
     store.register("chat", 1000, "command:echo");
     expect(store.current(1000)?.wakeMethod).toBe("command:echo");
+    expect(store.currentWake()?.wakeMethod).toBe("command:echo");
+    const watch = store.register("chat", 2000);
+    expect(watch.wakeMethod).toBe("command:echo");
+    expect(store.unregister(watch.id, true)).toBe(true);
+    expect(store.current(2000 + DRIVER_LEASE_MS)).toBeNull();
+    expect(store.currentWake()?.wakeMethod).toBe("command:echo");
   });
 });
