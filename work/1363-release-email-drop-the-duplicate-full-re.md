@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|repoos check failed: tests (1094.2s)"
-last_handoff_failure_sha: 5105c69825eac29f33de75bd238d1b828fefab9e
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -15,7 +13,9 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-16T10:38:48Z"
+updated_at: "2026-12-16T10:38:49Z"
+last_handoff_failure_fingerprint: "check|repoos check failed: tests (1094.2s)"
+last_handoff_failure_sha: 5105c69825eac29f33de75bd238d1b828fefab9e
 review_rounds: 2
 review_passes: 4
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
@@ -261,4 +261,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-16T10:19:17Z · orphaned run process stopped · pid 21241 · bash /Users/nick/.local/bin/muse --version · cpu 0s · age 44s
 - 2026-12-16T10:38:47Z · message_queued at 2026-12-16T10:38:47.446Z
 - 2026-12-16T10:38:48Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests (1094.2s)
-
+- 2026-12-16T10:38:49Z · message_delivered: 1 message(s)
