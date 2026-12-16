@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-16T13:03:08Z"
+updated_at: "2026-12-16T13:07:21Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -98,3 +98,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T13:02:51Z · note: handoff requested (cli)
 - 2026-12-16T13:03:02Z · status active→review
 - 2026-12-16T13:03:08Z · note: shots: skipped — visible change, no screenshots — the diff (7 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-16T13:07:21Z · message_queued at 2026-12-16T13:07:21.359Z
