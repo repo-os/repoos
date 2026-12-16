@@ -8,8 +8,10 @@ area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-15T17:08:10Z"
+updated_at: "2026-12-16T16:12:11Z"
 ---
 ## Problem
 
@@ -62,3 +64,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-14T17:22:33Z · body: Notes for AI (added)
 - 2026-12-14T17:22:33Z · needs_input
 - 2026-12-15T17:08:10Z · status inbox→ready
+- 2026-12-16T16:12:11Z · cli_override, model_override
