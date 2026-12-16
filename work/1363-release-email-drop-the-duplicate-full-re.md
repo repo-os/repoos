@@ -12,7 +12,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-16T11:18:03Z"
+updated_at: "2026-12-16T11:19:44Z"
 last_close_out_gate_ms: 947568
 last_close_out_gate_at: "2026-12-16T11:18:03.802Z"
 review_passes: 5
@@ -276,4 +276,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-16T11:01:45Z · note: review pass 5: good to go
 - 2026-12-16T11:01:46Z · needs_input
 - 2026-12-16T11:18:03Z · close-out gate completed in 948s
-
+- 2026-12-16T11:19:44Z · status done→done, release:success
