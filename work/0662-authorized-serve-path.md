@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-16T11:52:39Z"
-review_passes: 6
 id: "0662"
 title: Authorized serve path
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — Fixes are uncommitted; instance isolation and real expiry-replay proof remain missing.
@@ -22,6 +20,8 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
+updated_at: "2026-12-16T12:02:44Z"
+review_passes: 6
 last_handoff_failure_fingerprint: "check|repoos check failed: staleness — src/core/storage/neon.test.ts(237,33): error TS2345: Argument of type '{ prefix: string; }' is not assignable to parameter of type 'Pick<NeonStorageCredentials, \"prefix\" | \"repositoryId\">'."
 last_handoff_failure_sha: 7a4b2e8c939b45c9f387cc7e92e238e8542a5b11
 check_retry_count: 2
@@ -185,4 +185,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T11:52:36Z · handoff failed · ui-review handoff failed at check · repoos check failed: staleness — src/core/storage/neon.test.ts(237,33): error TS2345: Argument of type '{ prefix: string; }' is not assignable to parameter of type 'Pick<NeonStorageCredentials, "prefix" | "repositoryId">'.
 - 2026-12-16T11:52:37Z · note: review pass 9: needs some work
 - 2026-12-16T11:52:38Z · needs_input
-
+- 2026-12-16T12:02:44Z · status review→active
