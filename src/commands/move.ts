@@ -42,6 +42,14 @@ function ssh(remote: string, script: string) {
   return run("ssh", ["--", remote, `sh -c ${shellQuote(remoteScript)}`]);
 }
 
+function removeIncompleteDestination(remote: string, remotePath: string): boolean {
+  const result = ssh(
+    remote,
+    `if test -d ${shellQuote(remotePath)}; then cd ${shellQuote(remotePath)}; if repoos service status >/dev/null 2>&1; then repoos service stop >/dev/null 2>&1 || exit 1; repoos service remove >/dev/null 2>&1 || exit 1; fi; cd /; rm -rf -- ${shellQuote(remotePath)}; fi`,
+  );
+  return result.status === 0;
+}
+
 function stateDirectories(config: ReturnType<typeof loadConfig>): string[] {
   return [
     ...new Set([
@@ -82,6 +90,12 @@ export async function cmdMove(args: string[]): Promise<void> {
   }
 
   if (action === "rollback") {
+    const sourceService = await getServiceStatus(root);
+    if (!sourceService) {
+      console.error(c.red("Rollback refused: source service is not installed; destination was left running."));
+      process.exitCode = 1;
+      return;
+    }
     const stopped = ssh(remote, `cd ${shellQuote(remotePath)} && repoos service stop`);
     if (stopped.status !== 0) {
       console.error(c.red("Could not stop destination service; source was not started."));
@@ -206,7 +220,8 @@ export async function cmdMove(args: string[]): Promise<void> {
       `${remote}:${shellQuote(`${remotePath}/.repoos-move-secret/.env`)}`,
     ]).status !== 0
   ) {
-    console.error(c.red("Could not copy .env safely to the destination; source remains intact."));
+    const cleaned = removeIncompleteDestination(remote, remotePath);
+    console.error(c.red(`Could not copy .env safely to the destination; source remains intact. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`));
     process.exitCode = 1;
     return;
   }
@@ -216,15 +231,17 @@ export async function cmdMove(args: string[]): Promise<void> {
       `chmod 600 ${shellQuote(`${remotePath}/.repoos-move-secret/.env`)} && mv ${shellQuote(`${remotePath}/.repoos-move-secret/.env`)} ${shellQuote(`${remotePath}/.env`)} && rmdir ${shellQuote(`${remotePath}/.repoos-move-secret`)}`,
     ).status !== 0
   ) {
-    console.error(c.red("Could not finalize .env permissions; source remains intact."));
+    const cleaned = removeIncompleteDestination(remote, remotePath);
+    console.error(c.red(`Could not finalize .env permissions; source remains intact. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`));
     process.exitCode = 1;
     return;
   }
   const sourceService = await getServiceStatus(root);
   if (!sourceService) {
+    const cleaned = removeIncompleteDestination(remote, remotePath);
     console.error(
       c.red(
-        "Move refused: install a managed source service first so it can be stopped for a consistent state snapshot.",
+        `Move refused: install a managed source service first so it can be stopped for a consistent state snapshot. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`,
       ),
     );
     process.exitCode = 1;
@@ -232,7 +249,8 @@ export async function cmdMove(args: string[]): Promise<void> {
   }
   const sourceWasRunning = sourceService.status === "running";
   if (sourceWasRunning && !(await stopService(root)).ok) {
-    console.error(c.red("Could not stop source service for a consistent runtime-state snapshot."));
+    const cleaned = removeIncompleteDestination(remote, remotePath);
+    console.error(c.red(`Could not stop source service for a consistent runtime-state snapshot. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`));
     process.exitCode = 1;
     return;
   }
@@ -252,6 +270,8 @@ export async function cmdMove(args: string[]): Promise<void> {
   };
   if (refuseBusyTasks(root, config.cacheDir)) {
     await restoreSource();
+    if (!removeIncompleteDestination(remote, remotePath))
+      console.error(c.yellow("Could not remove the incomplete destination; remove it manually before retrying."));
     return;
   }
   for (const relative of stateDirectories(config)) {
@@ -268,13 +288,14 @@ export async function cmdMove(args: string[]): Promise<void> {
       ]).status !== 0
     ) {
       const restored = await restoreSource();
+      const cleaned = removeIncompleteDestination(remote, remotePath);
       console.error(
         c.red(
           sourceWasRunning
             ? restored
-              ? "Runtime state copy failed; source service was restored."
-              : "Runtime state copy failed and source service restoration failed."
-            : "Runtime state copy failed; the source service remains stopped as it was before migration.",
+              ? `Runtime state copy failed; source service was restored. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`
+              : `Runtime state copy failed and source service restoration failed. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`
+            : `Runtime state copy failed; the source service remains stopped as it was before migration. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`,
         ),
       );
       process.exitCode = 1;
@@ -293,9 +314,7 @@ export async function cmdMove(args: string[]): Promise<void> {
         : "Source service restoration failed"
       : "Source service remains stopped as it was before migration";
     console.error(
-      c.yellow(
-        `Destination build or service installation failed. ${recovery}; remove or repair the incomplete destination before retrying.`,
-      ),
+      c.yellow(`Destination build or service installation failed. ${recovery}. ${removeIncompleteDestination(remote, remotePath) ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`),
     );
     process.exitCode = 1;
     return;
@@ -303,6 +322,7 @@ export async function cmdMove(args: string[]): Promise<void> {
   if (ssh(remote, `cd ${shellQuote(remotePath)} && repoos service start`).status !== 0) {
     const stopped = ssh(remote, `cd ${shellQuote(remotePath)} && repoos service stop`);
     const restored = stopped.status === 0 ? await restoreSource() : false;
+    if (stopped.status === 0) removeIncompleteDestination(remote, remotePath);
     console.error(
       c.yellow(
         stopped.status === 0
@@ -320,6 +340,7 @@ export async function cmdMove(args: string[]): Promise<void> {
   if (ssh(remote, `cd ${shellQuote(remotePath)} && repoos service health`).status !== 0) {
     const stopped = ssh(remote, `cd ${shellQuote(remotePath)} && repoos service stop`);
     const restored = stopped.status === 0 ? await restoreSource() : false;
+    if (stopped.status === 0) removeIncompleteDestination(remote, remotePath);
     console.error(
       c.yellow(
         stopped.status === 0
@@ -336,7 +357,7 @@ export async function cmdMove(args: string[]): Promise<void> {
   }
   console.log(
     c.green(
-      `Destination is healthy on port ${port}. Source service is stopped for this consistent cutover; use "repoos move rollback ${remote}:${remotePath}" to switch back. Update client endpoints and verify the destination.`,
+      `Destination is healthy on port ${port}. Source service is stopped for this consistent cutover; use "repoos move rollback ${remote}:${remotePath}" to switch back. Update client endpoints and verify the destination. ${portConfig ? `The destination repoos.toml now pins servePort=${port}; commit that generated config change before future updates.` : ""}`,
     ),
   );
 }

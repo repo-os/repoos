@@ -165,6 +165,24 @@ describe("repoos move", () => {
     expect(services.startService).not.toHaveBeenCalled();
   });
 
+  it("checks that the source service exists before stopping the rollback destination", async () => {
+    services.getServiceStatus.mockResolvedValue(null);
+    await cmdMove(["rollback", "nick@host:/srv/project"]);
+    expect(error.mock.calls.flat().join(" ")).toContain("source service is not installed");
+    expect(child.spawnSync).not.toHaveBeenCalled();
+  });
+
+  it("removes a newly cloned destination when the private env transfer fails", async () => {
+    child.spawnSync.mockImplementation((bin: string) => {
+      if (bin === "rsync") return { status: 1, stdout: "", stderr: "copy failed" };
+      return { status: 0, stdout: "", stderr: "" };
+    });
+    await cmdMove(["prepare", "nick@host:/srv/project"]);
+    const calls = child.spawnSync.mock.calls as unknown as [string, string[]][];
+    expect(calls.some(([bin, argv]) => bin === "ssh" && argv[2]?.includes("rm -rf --") && argv[2]?.includes("/srv/project"))).toBe(true);
+    expect(error.mock.calls.flat().join(" ")).toContain("Incomplete destination removed");
+  });
+
   it("restarts destination when its stopped idle check finds active work", async () => {
     child.spawnSync.mockImplementation((bin: string, argv: string[]) => {
       if (bin === "ssh" && argv[2]?.includes("move check-idle"))

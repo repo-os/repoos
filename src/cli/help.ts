@@ -522,7 +522,6 @@ const EXAMPLES: readonly Example[] = [
 const ALIASES: Record<string, string> = {
   ls: "list",
   cat: "show",
-  move: "mv",
   add: "new",
   reindex: "index",
   server: "serve",

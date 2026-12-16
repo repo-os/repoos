@@ -230,8 +230,7 @@ function main(): void {
     case "cat":
       cmdShow(rest[0]);
       break;
-    case "mv":
-    case "move": {
+    case "mv": {
       let note: string | undefined;
       let force = false;
       const args = rest.slice();
