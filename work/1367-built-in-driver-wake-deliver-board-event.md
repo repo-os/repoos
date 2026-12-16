@@ -2,7 +2,7 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: active
+status: review
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -123,3 +123,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T21:23:44Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-16T21:25:21Z · queued message undelivered for 16m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-16T21:25:22Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: RepoOS fell back to the full local gate after both remote hosts were unavailable. Formatting, lint, build, CSS checks, and hard-coded-color checks have passed; it’s now in the rendered contrast audit. · stderr: Reading additional input from stdin...
+- 2026-12-16T21:25:22Z · status active→review
