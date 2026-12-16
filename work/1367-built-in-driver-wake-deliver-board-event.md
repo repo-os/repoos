@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T21:25:22Z"
+updated_at: "2026-12-16T21:25:23Z"
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 2
@@ -124,3 +124,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T21:25:21Z · queued message undelivered for 16m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-16T21:25:22Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: RepoOS fell back to the full local gate after both remote hosts were unavailable. Formatting, lint, build, CSS checks, and hard-coded-color checks have passed; it’s now in the rendered contrast audit. · stderr: Reading additional input from stdin...
 - 2026-12-16T21:25:22Z · status active→review
+- 2026-12-16T21:25:23Z · message_delivered: 2 message(s)
