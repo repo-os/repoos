@@ -82,19 +82,22 @@ export async function cmdMove(args: string[]): Promise<void> {
   }
 
   if (action === "rollback") {
-    const destinationGuard = ssh(remote, `cd ${shellQuote(remotePath)} && repoos move check-idle`);
-    if (destinationGuard.status !== 0) {
-      console.error(
-        c.red(
-          "Rollback refused: destination has active, review, or closing-out tasks, or its RepoOS state could not be read.",
-        ),
-      );
-      process.exitCode = 1;
-      return;
-    }
     const stopped = ssh(remote, `cd ${shellQuote(remotePath)} && repoos service stop`);
     if (stopped.status !== 0) {
       console.error(c.red("Could not stop destination service; source was not started."));
+      process.exitCode = 1;
+      return;
+    }
+    const destinationGuard = ssh(remote, `cd ${shellQuote(remotePath)} && repoos move check-idle`);
+    if (destinationGuard.status !== 0) {
+      const restarted = ssh(remote, `cd ${shellQuote(remotePath)} && repoos service start`);
+      console.error(
+        c.red(
+          restarted.status === 0
+            ? "Rollback refused: destination has active, review, or closing-out tasks, or its RepoOS state could not be read. Destination service was restarted."
+            : "Rollback refused: destination has active, review, or closing-out tasks, or its RepoOS state could not be read. Destination service could not be restarted; run `repoos service start` there.",
+        ),
+      );
       process.exitCode = 1;
       return;
     }
@@ -176,7 +179,8 @@ export async function cmdMove(args: string[]): Promise<void> {
     return;
   }
   const parent = remotePath.slice(0, remotePath.lastIndexOf("/")) || "/";
-  const preflightScript = `set -eu; for bin in bun git rsync; do command -v "$bin" >/dev/null; done; test ! -e ${shellQuote(remotePath)}; test -d ${shellQuote(parent)}; test -w ${shellQuote(parent)}; avail=$(df -Pk ${shellQuote(parent)} | awk 'END {print $4}'); test "$avail" -ge ${Math.ceil(sourceSize * 1.25)}; if command -v ss >/dev/null; then ! ss -ltn | grep -Eq '[:.]${port}[[:space:]]'; elif command -v lsof >/dev/null; then ! lsof -nP -iTCP:${port} -sTCP:LISTEN >/dev/null 2>&1; else echo 'Cannot verify destination port: install ss or lsof' >&2; exit 1; fi`;
+  const requiredKiB = Math.ceil(sourceSize * 1.25);
+  const preflightScript = `set -eu; for bin in bun git rsync repoos; do command -v "$bin" >/dev/null || { echo "Missing required command: $bin" >&2; exit 1; }; done; test ! -e ${shellQuote(remotePath)}; test -d ${shellQuote(parent)}; test -w ${shellQuote(parent)}; avail=$(df -Pk ${shellQuote(parent)} | awk 'END {print $4}'); echo "Destination free disk: $avail KiB; required: ${requiredKiB} KiB"; test "$avail" -ge ${requiredKiB}; if command -v ss >/dev/null; then ! ss -ltn | grep -Eq '[:.]${port}[[:space:]]'; elif command -v lsof >/dev/null; then ! lsof -nP -iTCP:${port} -sTCP:LISTEN >/dev/null 2>&1; else echo 'Cannot verify destination port: install ss or lsof' >&2; exit 1; fi`;
   if (ssh(remote, preflightScript).status !== 0) {
     console.error(c.red("Destination preflight failed (tools, path, disk, or port)."));
     process.exitCode = 1;
@@ -193,14 +197,26 @@ export async function cmdMove(args: string[]): Promise<void> {
     return;
   }
   if (
+    ssh(remote, `umask 077; mkdir -m 700 ${shellQuote(`${remotePath}/.repoos-move-secret`)}`)
+      .status !== 0 ||
     run("rsync", [
-      "-a",
-      "--chmod=F600",
+      "-rt",
       "--",
       `${resolve(root)}/.env`,
-      `${remote}:${shellQuote(`${remotePath}/.env`)}`,
+      `${remote}:${shellQuote(`${remotePath}/.repoos-move-secret/.env`)}`,
     ]).status !== 0
   ) {
+    console.error(c.red("Could not copy .env safely to the destination; source remains intact."));
+    process.exitCode = 1;
+    return;
+  }
+  if (
+    ssh(
+      remote,
+      `chmod 600 ${shellQuote(`${remotePath}/.repoos-move-secret/.env`)} && mv ${shellQuote(`${remotePath}/.repoos-move-secret/.env`)} ${shellQuote(`${remotePath}/.env`)} && rmdir ${shellQuote(`${remotePath}/.repoos-move-secret`)}`,
+    ).status !== 0
+  ) {
+    console.error(c.red("Could not finalize .env permissions; source remains intact."));
     process.exitCode = 1;
     return;
   }
@@ -221,8 +237,23 @@ export async function cmdMove(args: string[]): Promise<void> {
     return;
   }
   const restoreSource = async () => {
-    if (sourceWasRunning) await startService(root);
+    if (!sourceWasRunning) return true;
+    const restored = await startService(root);
+    if (!restored.ok) {
+      console.error(
+        c.red(
+          `Could not restore source service: ${restored.error ?? "start failed"}. Run \`repoos service start\` on the source.`,
+        ),
+      );
+      process.exitCode = 1;
+      return false;
+    }
+    return true;
   };
+  if (refuseBusyTasks(root, config.cacheDir)) {
+    await restoreSource();
+    return;
+  }
   for (const relative of stateDirectories(config)) {
     const source = join(root, relative);
     if (!existsSync(source)) continue;
@@ -236,7 +267,16 @@ export async function cmdMove(args: string[]): Promise<void> {
         `${remote}:${shellQuote(`${remotePath}/${relative}/`)}`,
       ]).status !== 0
     ) {
-      await restoreSource();
+      const restored = await restoreSource();
+      console.error(
+        c.red(
+          sourceWasRunning
+            ? restored
+              ? "Runtime state copy failed; source service was restored."
+              : "Runtime state copy failed and source service restoration failed."
+            : "Runtime state copy failed; the source service remains stopped as it was before migration.",
+        ),
+      );
       process.exitCode = 1;
       return;
     }
@@ -246,10 +286,15 @@ export async function cmdMove(args: string[]): Promise<void> {
     : `if ! grep -Eq '^[[:space:]]*servePort[[:space:]]*=' repoos.toml; then tmp=$(mktemp); { printf 'servePort = ${port}\\n'; cat repoos.toml; } > "$tmp"; mv "$tmp" repoos.toml; fi;`;
   const buildAndInstall = `cd ${shellQuote(remotePath)} && ${portConfig} bun install --frozen-lockfile && bun run build && repoos service install`;
   if (ssh(remote, buildAndInstall).status !== 0) {
-    await restoreSource();
+    const restored = await restoreSource();
+    const recovery = sourceWasRunning
+      ? restored
+        ? "Source service was restored"
+        : "Source service restoration failed"
+      : "Source service remains stopped as it was before migration";
     console.error(
       c.yellow(
-        "Destination build or service installation failed. Source service was restored; remove or repair the incomplete destination before retrying.",
+        `Destination build or service installation failed. ${recovery}; remove or repair the incomplete destination before retrying.`,
       ),
     );
     process.exitCode = 1;
@@ -257,11 +302,15 @@ export async function cmdMove(args: string[]): Promise<void> {
   }
   if (ssh(remote, `cd ${shellQuote(remotePath)} && repoos service start`).status !== 0) {
     const stopped = ssh(remote, `cd ${shellQuote(remotePath)} && repoos service stop`);
-    if (stopped.status === 0) await restoreSource();
+    const restored = stopped.status === 0 ? await restoreSource() : false;
     console.error(
       c.yellow(
         stopped.status === 0
-          ? "Destination start failed and its service is stopped; source service was restored."
+          ? !sourceWasRunning
+            ? "Destination start failed and its service is stopped; source remains stopped as it was before migration."
+            : restored
+              ? "Destination start failed and its service is stopped; source service was restored."
+              : "Destination start failed and its service is stopped; source service restoration failed."
           : "Destination start failed and could not be confirmed stopped; source remains stopped to avoid concurrent writers.",
       ),
     );
@@ -270,11 +319,15 @@ export async function cmdMove(args: string[]): Promise<void> {
   }
   if (ssh(remote, `cd ${shellQuote(remotePath)} && repoos service health`).status !== 0) {
     const stopped = ssh(remote, `cd ${shellQuote(remotePath)} && repoos service stop`);
-    if (stopped.status === 0) await restoreSource();
+    const restored = stopped.status === 0 ? await restoreSource() : false;
     console.error(
       c.yellow(
         stopped.status === 0
-          ? "Destination health check failed and its service is stopped; source service was restored."
+          ? !sourceWasRunning
+            ? "Destination health check failed and its service is stopped; source remains stopped as it was before migration."
+            : restored
+              ? "Destination health check failed and its service is stopped; source service was restored."
+              : "Destination health check failed and its service is stopped; source service restoration failed."
           : "Destination health failed and could not be confirmed stopped; source remains stopped to avoid concurrent writers.",
       ),
     );

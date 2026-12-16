@@ -105,13 +105,30 @@ describe("repoos move", () => {
     expect(remoteScripts).toContain("$HOME/.bun/bin");
     expect(remoteScripts).toContain("'\\''");
     expect(remoteScripts).toContain("servePort = 43127");
+    expect(remoteScripts).toContain("bun git rsync repoos");
+    expect(remoteScripts).toContain("Destination free disk:");
     const rsyncCalls = calls.filter(([bin]) => bin === "rsync").map(([, argv]) => argv.join(" "));
+    expect(rsyncCalls[0]).toContain("-rt");
+    expect(rsyncCalls[0]).not.toContain("--chmod");
     expect(rsyncCalls.some((args) => args.includes("records/.attachments"))).toBe(true);
     expect(rsyncCalls.some((args) => args.includes("source-inputs/.attachments"))).toBe(true);
     expect(rsyncCalls.some((args) => args.includes("runtime/cache"))).toBe(true);
   });
 
-  it("stops the source before snapshot transfer and restarts after destination setup failure", async () => {
+  it("stops and rechecks source idleness before state transfer", async () => {
+    services.stopService.mockImplementation(async () => {
+      project.tasks = [{ id: "0051", title: "Started during clone", status: "active" }];
+      return { ok: true };
+    });
+    await cmdMove(["prepare", "nick@host:/srv/project"]);
+    expect(error.mock.calls.flat().join(" ")).toContain("#0051 Started during clone (active)");
+    expect(services.startService).toHaveBeenCalledOnce();
+    expect(child.spawnSync.mock.calls.some(([, argv]) => argv?.includes("runtime/cache/"))).toBe(
+      false,
+    );
+  });
+
+  it("stops the source before snapshot transfer and restores after destination setup failure", async () => {
     child.spawnSync.mockImplementation((bin: string, argv: string[]) => {
       if (bin === "ssh" && argv.join(" ").includes("repoos service install"))
         return { status: 1, stdout: "", stderr: "failed" };
@@ -134,8 +151,8 @@ describe("repoos move", () => {
     project.tasks = [{ id: "0009", title: "Source active", status: "active" }];
     await cmdMove(["rollback", "nick@host:/srv/project"]);
     const calls = child.spawnSync.mock.calls as unknown as [string, string[]][];
-    expect(calls[0]![1]![2]).toContain("move check-idle");
-    expect(calls[1]![1]![2]).toContain("service stop");
+    expect(calls[0]![1]![2]).toContain("service stop");
+    expect(calls[1]![1]![2]).toContain("move check-idle");
     expect(child.spawnSync).toHaveBeenCalledTimes(2);
     expect(services.startService).toHaveBeenCalledOnce();
     expect(services.checkHealth).toHaveBeenCalledOnce();
@@ -146,5 +163,30 @@ describe("repoos move", () => {
     await cmdMove(["rollback", "nick@host:/srv/project"]);
     expect(child.spawnSync).toHaveBeenCalledTimes(1);
     expect(services.startService).not.toHaveBeenCalled();
+  });
+
+  it("restarts destination when its stopped idle check finds active work", async () => {
+    child.spawnSync.mockImplementation((bin: string, argv: string[]) => {
+      if (bin === "ssh" && argv[2]?.includes("move check-idle"))
+        return { status: 1, stdout: "", stderr: "busy" };
+      return { status: 0, stdout: "", stderr: "" };
+    });
+    await cmdMove(["rollback", "nick@host:/srv/project"]);
+    const calls = child.spawnSync.mock.calls as unknown as [string, string[]][];
+    expect(calls[0]![1]![2]).toContain("service stop");
+    expect(calls[2]![1]![2]).toContain("service start");
+    expect(services.startService).not.toHaveBeenCalled();
+  });
+
+  it("reports failed source recovery accurately", async () => {
+    child.spawnSync.mockImplementation((bin: string, argv: string[]) => {
+      if (bin === "ssh" && argv.join(" ").includes("repoos service install"))
+        return { status: 1, stdout: "", stderr: "failed" };
+      return { status: 0, stdout: "", stderr: "" };
+    });
+    services.startService.mockResolvedValue({ ok: false, error: "launchd refused" });
+    await cmdMove(["prepare", "nick@host:/srv/project"]);
+    expect(error.mock.calls.flat().join(" ")).toContain("Could not restore source service");
+    expect(error.mock.calls.flat().join(" ")).not.toContain("Source service was restored;");
   });
 });
