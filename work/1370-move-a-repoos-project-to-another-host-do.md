@@ -11,7 +11,7 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-16T12:15:46Z"
+updated_at: "2026-12-16T12:18:50Z"
 ---
 ## Problem
 There is no supported way to move a self-hosted RepoOS project from one machine to another. The pieces exist (`repoos service install`, remote engineers and runners, shared-host guides) but the move is a manual recipe. The repoos project itself is overloading the Mac it runs on (load average 300-600, handoffs and close-outs timing out for days), and a new machine is coming onto the tailscale network, so the move needs to be easy and safe.
@@ -34,3 +34,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T11:55:41Z · status ready→active, branch
 - 2026-12-16T12:08:39Z · body
 - 2026-12-16T12:15:46Z · body
+- 2026-12-16T12:18:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The scoped check passes on the latest tree, including build, lint, tests, UI smoke, and user-docs link checks. I’m stopping without requesting handoff because the migration command is not safe enough to call complete. It doesn’t clone Git … · stderr: Reading additional input from stdin... 2026-12-16T12:02:21.562612Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/move-a-repoos-project-to-another-host-do/user-docs/cli.md: ## Running it ### `repoos service` / `repoos…
