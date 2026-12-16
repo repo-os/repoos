@@ -2,7 +2,7 @@
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
-status: review
+status: active
 priority: p1
 area: [cli, infra]
 assigned_to: ai
@@ -80,3 +80,5 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T14:52:44Z · body
 - 2026-12-16T14:57:27Z · message_queued at 2026-12-16T14:57:27.408Z
 - 2026-12-16T15:12:12Z · note: message interrupts in-flight review — delivering to engineer first
+- 2026-12-16T15:12:12Z · status review→active
+- 2026-12-16T15:12:12Z · note: follow-up message — moved from review to active so work can be committed and re-handoffed
