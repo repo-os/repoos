@@ -2,7 +2,7 @@
 id: "1368"
 title: "Playwright slot leaks when WebKit launch fails: every later screenshot waits forever"
 type: bug
-status: review
+status: active
 priority: p2
 area: server
 assigned_to: ai
@@ -10,6 +10,8 @@ created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 created_at: "2026-12-14T18:37:17Z"
 updated_at: "2026-12-16T12:19:40Z"
+review_rounds: 1
+routing_switches: 1
 review_passes: 1
 ---
 ## Problem
@@ -80,3 +82,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T12:17:42Z · note: shots: skipped — visible change, no screenshots — the diff (6 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-16T12:19:39Z · note: review pass 1: needs some work
 - 2026-12-16T12:19:40Z · message_delivered: 1 message(s)
+- 2026-12-16T12:19:40Z · status review→active
