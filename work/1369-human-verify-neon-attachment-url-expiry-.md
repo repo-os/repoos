@@ -12,7 +12,7 @@ assigned_to: human
 created_by: t@t
 branch: ""
 created_at: "2026-12-15T14:49:10Z"
-updated_at: "2026-12-15T14:49:10Z"
+updated_at: "2026-12-16T12:42:22Z"
 ---
 ## Goal
 Verify that a real private Neon bucket rejects a signed attachment URL after its expiry. Automated tests cover the signed parameters and expiry window; they do not establish provider enforcement.
