@@ -17,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-16T11:32:23Z"
+updated_at: "2026-12-16T11:32:24Z"
 review_passes: 5
 last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 5d3276275"
 last_handoff_failure_sha: 914212137f2a4036955e08ff420f1d3921b7b428
@@ -171,3 +171,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T10:14:09Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-16T11:32:21Z · status review→active
 - 2026-12-16T11:32:23Z · watchdog: restarting engineer because a queued message waited 1229m with no live process
+- 2026-12-16T11:32:24Z · CTO nudge: held — an undelivered message is already queued
