@@ -186,3 +186,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T12:02:45Z · note: handoff requested (ui-review)
 - 2026-12-16T12:26:15Z · status active→review
 - 2026-12-16T12:26:16Z · message_queued at 2026-12-16T12:26:16.133Z
+- 2026-12-16T12:26:16Z · note: shots: skipped — visible change, no screenshots — the diff (31 changed paths) matches no capture target; configure a target or record a manual visual check
