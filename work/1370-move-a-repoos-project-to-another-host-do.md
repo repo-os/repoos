@@ -3,6 +3,9 @@ id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — incomplete-destination cleanup misreads `repoos service status` exit code, so partial copies (and their 0600 `.env`) re…"
 priority: p1
 area: [cli, infra]
 assigned_to: ai
@@ -71,4 +74,5 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T14:31:42Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-16T14:35:36Z · message_queued at 2026-12-16T14:35:36.486Z
 - 2026-12-16T14:35:37Z · note: review pass 4: needs some work
+- 2026-12-16T14:35:37Z · needs_input
 - 2026-12-16T14:35:37Z · needs_input
