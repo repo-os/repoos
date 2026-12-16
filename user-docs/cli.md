@@ -611,8 +611,9 @@ Prepare an additive copy on another host with `repoos move prepare user@host:/ab
 It requires a clean pushed branch, no linked worktrees, and no active, review,
 or closing-out tasks. It never deletes or stops the source. See
 [Moving a project](moving-a-project.md) for the clone, runtime state, cutover,
-and rollback procedure. `repoos move rollback user@host:/destination/path`
-stops the destination service and starts the source service.
+and rollback procedure. Preparation stops the source while it snapshots mutable
+state. `repoos move rollback user@host:/destination/path` checks the destination
+board, stops its service, then starts and health-checks the source.
 
 ### `repoos service` / `repoos service <subcommand>`
 

@@ -446,7 +446,7 @@ export const GROUPS: readonly CommandGroup[] = [
       },
       {
         name: "move",
-        usage: "move prepare <user@host:/path> | move rollback <user@host>",
+        usage: "move prepare <user@host:/path> | move rollback <user@host:/destination/path>",
         desc: "Prepare an additive project copy on another host",
         flags: "prepare · rollback",
       },
