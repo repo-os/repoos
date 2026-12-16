@@ -267,3 +267,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-16T10:50:14Z · orphaned run process stopped · pid 91060 · bun run test · cpu 0s · age 11s
 - 2026-12-16T10:50:22Z · orphaned run process stopped · pid 91067 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos-worktrees/feat/release-email-dro · cpu 2s · age 26s
 - 2026-12-16T10:50:23Z · orphaned run process stopped · pid 93762 · sleep 60 · cpu 0s · age 13s
+- 2026-12-16T10:50:23Z · orphaned run process stopped · pid 94204 · sleep 60 · cpu 0s · age 8s
