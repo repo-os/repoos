@@ -20,7 +20,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-16T12:42:33Z"
+updated_at: "2026-12-16T12:53:32Z"
 review_passes: 8
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -193,3 +193,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T12:37:52Z · needs_input
 - 2026-12-16T12:42:32Z · status review→active
 - 2026-12-16T12:42:33Z · note: handoff requested (ui-review)
+- 2026-12-16T12:53:32Z · message_overdue: still queued after 60m without being delivered
