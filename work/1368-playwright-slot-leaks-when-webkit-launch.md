@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-16T11:56:40Z"
+updated_at: "2026-12-16T11:56:41Z"
 ---
 ## Problem
 `launchWebkit()` in `src/commands/ui-harness.ts` acquires a cross-process Playwright slot (`acquirePlaywrightSlot`, #0836) and only releases it (a) when `@playwright/test` cannot be required, or (b) from the wrapped `browser.close()`. If `playwright.webkit.launch({ headless: true })` itself throws (WebKit installed but host libraries missing, corrupt browser cache, launch timeout), the slot is never released. The holder pid is the long-lived `repoos serve` process, so the heartbeat stays fresh and the slot is never reclaimed as dead. Every later shot capture, UI handoff gate and ui-smoke run queues forever behind it.
@@ -70,3 +70,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T11:55:46Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-16T11:56:40Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-16T11:56:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The scoped check has reached remote validation on the ThinkPad runner and is still running without a result. I’m letting that gate finish; the report draft will record the observed outcome from this run. · stderr: Reading additional input from stdin...
+- 2026-12-16T11:56:41Z · message_delivered: 1 message(s)
