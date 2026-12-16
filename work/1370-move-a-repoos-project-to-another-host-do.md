@@ -12,7 +12,7 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-16T16:01:26Z"
+updated_at: "2026-12-16T16:03:05Z"
 last_close_out_gate_ms: 430564
 last_close_out_gate_at: "2026-12-16T16:01:26.898Z"
 review_passes: 6
@@ -100,4 +100,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T15:49:48Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-16T15:50:56Z · note: review pass 6: good to go
 - 2026-12-16T16:01:26Z · close-out gate completed in 431s
-
+- 2026-12-16T16:03:05Z · status done→done, release:success
