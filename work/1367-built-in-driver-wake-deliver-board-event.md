@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T19:12:38Z"
+updated_at: "2026-12-16T19:16:41Z"
 handoff_signal_retry_count: 1
 review_rounds: 1
 review_passes: 1
