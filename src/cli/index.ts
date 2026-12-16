@@ -40,6 +40,7 @@ import { cmdCertify } from "../commands/certify.js";
 import { cmdSupport } from "../commands/support.js";
 import { cmdService } from "../commands/service.js";
 import { cmdServers } from "../commands/servers.js";
+import { cmdMove } from "../commands/move.js";
 import {
   cmdAgentsRunning,
   cmdAllowlist,
@@ -229,8 +230,7 @@ function main(): void {
     case "cat":
       cmdShow(rest[0]);
       break;
-    case "mv":
-    case "move": {
+    case "mv": {
       let note: string | undefined;
       let force = false;
       const args = rest.slice();
@@ -313,6 +313,9 @@ function main(): void {
       break;
     case "servers":
       void cmdServers(rest);
+      break;
+    case "move":
+      void cmdMove(rest);
       break;
     case "check":
       void cmdCheck(rest);

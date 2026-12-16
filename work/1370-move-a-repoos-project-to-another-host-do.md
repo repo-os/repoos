@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 430564
-last_close_out_gate_at: "2026-12-16T16:01:26.898Z"
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
-status: review
+status: done
 priority: p1
 area: [cli, infra]
+merged_commit: 5e9745eb72b2a6f53892f22e5286f768da630533
 assigned_to: ai
 created_by: t@t
 branch: feat/move-a-repoos-project-to-another-host-do
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
 updated_at: "2026-12-16T16:01:26Z"
+last_close_out_gate_ms: 430564
+last_close_out_gate_at: "2026-12-16T16:01:26.898Z"
 review_passes: 6
 last_check_failure: "repoos check at 2026-12-16T15:34:53.953Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
