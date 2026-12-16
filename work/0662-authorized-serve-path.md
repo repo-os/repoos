@@ -20,7 +20,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-16T13:02:32Z"
+updated_at: "2026-12-16T13:03:38Z"
 review_passes: 8
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
