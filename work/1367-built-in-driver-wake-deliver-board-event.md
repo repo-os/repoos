@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T17:28:46Z"
+updated_at: "2026-12-16T17:38:43Z"
 ---
 ## Problem
 
@@ -82,3 +82,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T16:53:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-16T17:10:22Z · body
 - 2026-12-16T17:28:46Z · body
+- 2026-12-16T17:38:43Z · CTO nudge: held — handoff gate is running
