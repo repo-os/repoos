@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T16:53:43Z"
+updated_at: "2026-12-16T17:10:22Z"
 ---
 ## Problem
 
@@ -80,3 +80,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T16:48:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-16T16:48:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Blocked; I’m not requesting handoff because Codex/Claude wake delivery and the busy-turn check are still missing. The scoped check’s process is no longer available, and I didn’t capture a final result, so I can’t report it as passing. · stderr: 2026-12-16T16:48:53.246519Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 93524
 - 2026-12-16T16:53:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-16T17:10:22Z · body
