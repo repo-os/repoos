@@ -1,4 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { join } from "node:path";
+import { DEFAULT_STORAGE_PROVIDER_ID, resolveStorageProvider } from "../core/storage/index.js";
 import type { RepoOSConfig } from "../core/types.js";
 import { getCurrentUser } from "./routes/auth.js";
 
@@ -9,7 +11,13 @@ export function authorizeAttachmentRequest(
   config: RepoOSConfig,
 ): boolean {
   if (config.auth?.enabled && getCurrentUser(req, config)) return true;
-  if (!config.auth?.enabled && config.storage?.provider !== "neon") return true;
+  if (!config.auth?.enabled) {
+    const effective = resolveStorageProvider(
+      join(config.root, config.workDir ?? "work"),
+      config.storage?.provider,
+    ).effective;
+    if (effective === DEFAULT_STORAGE_PROVIDER_ID) return true;
+  }
   res.writeHead(401, { "Cache-Control": "no-store", "Content-Type": "text/plain" });
   res.end("Authentication required");
   return false;

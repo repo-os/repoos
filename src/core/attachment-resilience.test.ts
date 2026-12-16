@@ -43,6 +43,24 @@ function downCloudProvider(id = "fake-cloud-down"): StorageProvider {
 }
 
 describe("attachment outage read fallback (#0666)", () => {
+  it("forwards temporary URL requests to the effective cloud provider", () => {
+    const calls: unknown[] = [];
+    registerStorageProvider("fake-url", () => ({
+      ...downCloudProvider("fake-url"),
+      temporaryUrl: (...args) => {
+        calls.push(args);
+        return "https://example.test/signed";
+      },
+    }));
+    try {
+      const store = createResilientAttachmentProvider(tempRoot(), "fake-url");
+      expect(store.temporaryUrl?.("0123", "att.png", 60)).toBe("https://example.test/signed");
+      expect(calls).toEqual([["0123", "att.png", 60]]);
+    } finally {
+      unregisterStorageProvider("fake-url");
+    }
+  });
+
   it("serves the local original when cloud get misses (simulated Neon down)", () => {
     const base = tempRoot();
     const local = localStorageProvider(base);
