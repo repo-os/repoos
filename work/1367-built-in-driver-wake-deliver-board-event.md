@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T17:38:45Z"
+updated_at: "2026-12-16T17:42:06Z"
 ---
 ## Problem
 
@@ -86,3 +86,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T17:38:44Z · status active→review
 - 2026-12-16T17:38:45Z · message_queued at 2026-12-16T17:38:45.142Z
 - 2026-12-16T17:38:45Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-16T17:42:06Z · note: review pass 1: needs some work
