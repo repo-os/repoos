@@ -3,6 +3,9 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-human-attention
+needs_input_detail: Review pass 8 still found issues (human flag after 5 passes). The reviewer was asked to summarise the repeated bug classes — read the newest report and decide whether to keep iterating or rescope.
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -187,3 +190,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T12:32:10Z · note: review pass 10: good to go
 - 2026-12-16T12:32:10Z · needs_input
 - 2026-12-16T12:37:52Z · note: review pass 11: needs some work
+- 2026-12-16T12:37:52Z · needs_input
