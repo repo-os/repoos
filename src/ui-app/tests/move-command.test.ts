@@ -12,7 +12,9 @@ const services = vi.hoisted(() => ({
   startService: vi.fn(),
 }));
 vi.mock("node:child_process", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("node:child_process")>();
+  const actual = (await importOriginal()) as typeof import("node:child_process") & {
+    default: typeof import("node:child_process");
+  };
   const mocked = {
     ...actual.default,
     spawnSync: child.spawnSync,
