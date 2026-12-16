@@ -1,10 +1,8 @@
 ---
-check_retry_count: 2
-last_check_failure: "repoos check at 2026-12-16T15:34:53.953Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
-status: review
+status: active
 priority: p1
 area: [cli, infra]
 assigned_to: ai
@@ -13,7 +11,9 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-16T15:34:53Z"
+updated_at: "2026-12-16T15:36:10Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-16T15:34:53.953Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 5
 review_rounds: 2
 handoff_signal_retry_count: 1
@@ -89,4 +89,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T15:34:50Z · message_queued at 2026-12-16T15:34:50.495Z
 - 2026-12-16T15:34:51Z · note: review pass 5: good to go
 - 2026-12-16T15:34:53Z · message_delivered: 1 message(s)
-
+- 2026-12-16T15:36:10Z · status review→active
