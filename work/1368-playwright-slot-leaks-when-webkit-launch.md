@@ -2,14 +2,14 @@
 id: "1368"
 title: "Playwright slot leaks when WebKit launch fails: every later screenshot waits forever"
 type: bug
-status: review
+status: active
 priority: p2
 area: server
 assigned_to: ai
 created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-16T13:02:48Z"
+updated_at: "2026-12-16T13:02:49Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
