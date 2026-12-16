@@ -193,9 +193,8 @@ describe("repoos move", () => {
     mkdirSync(destination);
     writeFileSync(join(destination, ".env"), "TOKEN=fake\n");
     const cleanup = buildIncompleteDestinationCleanupScript(destination);
-    const actualChildProcess = await vi.importActual<typeof import("node:child_process")>(
-      "node:child_process",
-    );
+    const actualChildProcess =
+      await vi.importActual<typeof import("node:child_process")>("node:child_process");
     const result = actualChildProcess.spawnSync(
       "sh",
       ["-c", `repoos() { if [ "$2" = status ]; then return 0; fi; return 1; }; ${cleanup}`],
