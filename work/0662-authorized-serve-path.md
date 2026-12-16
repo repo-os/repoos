@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-16T12:32:10Z"
+review_passes: 7
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -17,8 +19,6 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-16T12:32:10Z"
-review_passes: 6
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
 routing_switches: 1
@@ -186,3 +186,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T12:26:16Z · note: shots: skipped — visible change, no screenshots — the diff (31 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-16T12:32:10Z · note: review pass 10: good to go
 - 2026-12-16T12:32:10Z · needs_input
+
