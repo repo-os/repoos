@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: "check|repoos check failed: tests (1094.2s)"
+last_handoff_failure_sha: 5105c69825eac29f33de75bd238d1b828fefab9e
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
@@ -259,3 +261,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-16T10:19:17Z · orphaned run process stopped · pid 21241 · bash /Users/nick/.local/bin/muse --version · cpu 0s · age 44s
 - 2026-12-16T10:38:47Z · message_queued at 2026-12-16T10:38:47.446Z
 - 2026-12-16T10:38:48Z · handoff failed · ui-review handoff failed at check · repoos check failed: tests (1094.2s)
+
