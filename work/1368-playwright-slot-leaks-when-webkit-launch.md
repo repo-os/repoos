@@ -69,3 +69,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T11:53:39Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-16T11:55:46Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-16T11:56:40Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-16T11:56:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The scoped check has reached remote validation on the ThinkPad runner and is still running without a result. I’m letting that gate finish; the report draft will record the observed outcome from this run. · stderr: Reading additional input from stdin...
