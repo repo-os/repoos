@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T20:13:44Z"
+updated_at: "2026-12-16T20:16:23Z"
 review_rounds: 2
 review_passes: 2
 handoff_signal_retry_count: 1
@@ -106,3 +106,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T19:21:32Z · status review→active
 - 2026-12-16T20:05:33Z · body
 - 2026-12-16T20:13:44Z · CTO nudge: held — handoff gate is running
+- 2026-12-16T20:16:23Z · message_queued at 2026-12-16T20:16:23.408Z
