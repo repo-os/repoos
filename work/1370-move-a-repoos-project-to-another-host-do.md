@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
@@ -35,3 +36,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T12:08:39Z · body
 - 2026-12-16T12:15:46Z · body
 - 2026-12-16T12:18:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The scoped check passes on the latest tree, including build, lint, tests, UI smoke, and user-docs link checks. I’m stopping without requesting handoff because the migration command is not safe enough to call complete. It doesn’t clone Git … · stderr: Reading additional input from stdin... 2026-12-16T12:02:21.562612Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/move-a-repoos-project-to-another-host-do/user-docs/cli.md: ## Running it ### `repoos service` / `repoos…
+
