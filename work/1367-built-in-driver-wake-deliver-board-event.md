@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
@@ -91,3 +92,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T17:42:06Z · note: review pass 1: needs some work
 - 2026-12-16T17:42:07Z · message_delivered: 1 message(s)
 - 2026-12-16T17:42:08Z · status review→active
+
