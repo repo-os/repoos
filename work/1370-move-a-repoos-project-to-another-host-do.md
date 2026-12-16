@@ -11,7 +11,7 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-16T11:55:41Z"
+updated_at: "2026-12-16T12:08:39Z"
 ---
 ## Problem
 There is no supported way to move a self-hosted RepoOS project from one machine to another. The pieces exist (`repoos service install`, remote engineers and runners, shared-host guides) but the move is a manual recipe. The repoos project itself is overloading the Mac it runs on (load average 300-600, handoffs and close-outs timing out for days), and a new machine is coming onto the tailscale network, so the move needs to be easy and safe.
@@ -32,3 +32,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-15T17:07:47Z · status inbox→ready
 - 2026-12-16T11:55:38Z · cli_override, model_override
 - 2026-12-16T11:55:41Z · status ready→active, branch
+- 2026-12-16T12:08:39Z · body
