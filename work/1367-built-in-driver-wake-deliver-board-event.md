@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T21:34:34Z"
+updated_at: "2026-12-16T21:34:43Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 4c986b95645ab8192cc051ff1e4f397e74e3825e
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -133,3 +133,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T21:33:34Z · note: handoff requested (ui-review)
 - 2026-12-16T21:34:34Z · message_queued at 2026-12-16T21:34:34.000Z
 - 2026-12-16T21:34:34Z · handoff failed · ui-review handoff failed at commit · could not clear the staging index: fatal: Unable to create '/Users/nick/code/nick/repoos/.git/worktrees/built-in-driver-wake-deliver-board-event/index.lock': File exists. · Another git process seems to be running in this repository, or the lock file may be stale
+- 2026-12-16T21:34:43Z · note: handoff requested (ui-review)
