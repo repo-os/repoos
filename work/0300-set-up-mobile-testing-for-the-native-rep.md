@@ -17,8 +17,6 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-08-26T15:18:19Z"
 updated_at: "2026-12-16T12:09:22Z"
-last_handoff_failure_fingerprint: "check|repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 6475075b7"
-last_handoff_failure_sha: 0cd8b46c7d0b987c7f7af1083bbf67a8ed747821
 review_passes: 5
 review_rounds: 2
 review_failed_report_retries: 0
@@ -240,3 +238,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-16T11:45:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: **Task #0300 is not ready for handoff.** The required XCTest and Espresso coverage for the packaged WebView boundary and biometric lock remains skipped. I did not run an emulator or simulator, so there is no native test pass to report. I t… · stderr: Reading additional input from stdin... 2026-12-16T11:44:44.930861Z ERROR codex_core::session: failed to record rollout items: thread 01a27e9f-e2e2-71f3-86e7-3b6cf4ea4ee1 not found 2026-12-16T11:44:44.931670Z ERROR codex_core::session: failed to record rollout items: thread 01a27e9f-e2e2-71f3-86e7-3b6cf4ea4ee1 not found
 - 2026-12-16T11:45:12Z · note: handoff requested (cli)
 - 2026-12-16T12:09:22Z · status active→review
+
