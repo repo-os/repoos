@@ -11,7 +11,7 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-16T14:57:27Z"
+updated_at: "2026-12-16T15:12:12Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-16T14:35:39.572Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 4
@@ -79,3 +79,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T14:52:28Z · needs_input
 - 2026-12-16T14:52:44Z · body
 - 2026-12-16T14:57:27Z · message_queued at 2026-12-16T14:57:27.408Z
+- 2026-12-16T15:12:12Z · note: message interrupts in-flight review — delivering to engineer first
