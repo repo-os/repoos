@@ -1648,8 +1648,9 @@ when = "published"
 includePrereleases = false
 ```
 
-When a stable release goes out, RepoOS can email your team the version, the
-release notes, the known issues you typed in the release modal, and links. It
+When a stable release goes out, RepoOS can email your team the version, a
+one-line summary and the top highlights (with a link to the full release
+notes on the release page), the known issues you typed in the release modal, and links. It
 sends through `[auth.emailProvider]`, so the project needs email set up first
 (see [Authentication](#authentication)). Credentials stay in `.env` as
 described there; nothing about the provider goes in this block.

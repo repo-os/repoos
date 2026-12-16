@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 947568
-last_close_out_gate_at: "2026-12-16T11:18:03.802Z"
 id: "1363"
 title: "Release email: drop the duplicate Full release notes section"
 type: chore
-status: review
+status: done
 priority: p2
 area: server
+merged_commit: 7c5785c2ee7979b76d0a685b774a9ec76313fab2
 assigned_to: ai
 created_by: t@t
 branch: feat/release-email-drop-the-duplicate-full-re
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
 updated_at: "2026-12-16T11:18:03Z"
+last_close_out_gate_ms: 947568
+last_close_out_gate_at: "2026-12-16T11:18:03.802Z"
 review_passes: 5
 review_rounds: 2
 last_check_failure: "repoos check at 2026-12-12T23:42:56.491Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
