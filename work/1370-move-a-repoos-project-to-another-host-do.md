@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-16T14:35:38Z"
-review_passes: 4
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
@@ -16,6 +14,8 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
+updated_at: "2026-12-16T14:35:39Z"
+review_passes: 4
 review_rounds: 2
 handoff_signal_retry_count: 1
 ---
@@ -76,4 +76,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T14:35:37Z · note: review pass 4: needs some work
 - 2026-12-16T14:35:37Z · needs_input
 - 2026-12-16T14:35:37Z · needs_input
-
+- 2026-12-16T14:35:39Z · message_delivered: 1 message(s)
