@@ -25,6 +25,7 @@ an earlier metadata-only state change.
 | Spend alert | Provider-reported board spend reached your threshold (Settings → Notifications). |
 | Awaiting visual check | A UI-area task is in `review` — open the preview and verify it in a browser. |
 | Ran locally | Remote validation was enabled but a close-out used the full local gate instead. |
+| No driver listening | Driver-needed work has been waiting with nobody registered (only when **Expect a board driver** is on in Settings). |
 
 ### Machine-readable feed
 

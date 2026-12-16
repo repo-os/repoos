@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -23,6 +24,47 @@ describe("Hub GitHub Actions workflows", () => {
 
     const macosWorkflow = readFileSync(join(REPO_ROOT, ".github/workflows/macos-hub.yml"), "utf8");
     expect(macosWorkflow).not.toMatch(/^    env:\n(?:      .*\n)*?\s*\$\{\{\s*runner\./m);
+  });
+
+  it("maps stable and prerelease tags to Sparkle build versions", () => {
+    const script = join(REPO_ROOT, "macos/scripts/hub-build-version.sh");
+    for (const [tag, expected] of [
+      ["v1.2.3", "1.2.3"],
+      ["v1.2.3-alpha.1", "1.2.3b1"],
+      ["v1.2.3-beta.2", "1.2.3b1"],
+      ["v1.2.3-canary.3", "1.2.3b1"],
+      ["v1.2.3-rc.1", "1.2.3b1"],
+      ["v2.0.0-rc.1", "2.0.0b1"],
+      ["1.2.3", "1.2.3"],
+    ]) {
+      const result = spawnSync("bash", [script, tag], { encoding: "utf8" });
+      expect(result.status, tag).toBe(0);
+      expect(result.stdout.trim(), tag).toBe(expected);
+    }
+    for (const tag of ["v1.2", "v1.2.3-", "v1.2.3-rc..1", "v1.2.3+build", "other"]) {
+      const result = spawnSync("bash", [script, tag], { encoding: "utf8" });
+      expect(result.status, tag).not.toBe(0);
+      expect(result.stdout, tag).toBe("");
+    }
+  });
+
+  it("publishes verified Sparkle updates only after notarization and the DMG", () => {
+    const workflow = readFileSync(join(REPO_ROOT, ".github/workflows/macos-hub.yml"), "utf8");
+    const positions = [
+      "Notarize, staple and verify DMG",
+      "Generate and verify Sparkle appcast",
+      "Upload DMG to GitHub Release",
+      "Upload Sparkle appcast",
+    ].map((step) => workflow.indexOf(step));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(workflow).toContain("steps.notarization.outputs.notarized");
+    expect(workflow).toContain("steps.meta.outputs.prerelease == 'false'");
+    expect(workflow).toContain("--ed-key-file -");
+    expect(workflow).toContain("verify-sparkle-appcast.swift");
+    expect(workflow).toContain("Configure both SPARKLE_PUBLIC_KEY and SPARKLE_PRIVATE_KEY.");
+    expect(workflow).toContain('bash macos/scripts/hub-build-version.sh "$RELEASE_TAG"');
+    expect(workflow).toContain('CURRENT_PROJECT_VERSION="$BUILD_VERSION"');
   });
 
   it("keeps Developer ID signing optional and validates signing configuration", () => {

@@ -3,6 +3,11 @@ import type { RouteHandler } from "./types.js";
 import { json, readBody } from "./utils.js";
 import { DriverRegistrationStore } from "../driver-registration.js";
 import { assembleDriverBrief } from "../driver-brief.js";
+import {
+  driverNoListenerWarningActive,
+  driverRegistrationView,
+  reconcileNoDriverListening,
+} from "../driver-no-listener.js";
 
 export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
   await ctx.indexReady;
@@ -22,7 +27,13 @@ export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
     listeningSince: registration.listeningSince,
     lastSeen: registration.lastSeen,
   };
-  return json(res, 200, { ok: true, ...brief, driver });
+  return json(res, 200, {
+    ok: true,
+    ...brief,
+    driver,
+    driverRegistration: driverRegistrationView(ctx.config),
+    noDriverListeningWarning: driverNoListenerWarningActive(),
+  });
 };
 
 export const registerDriver: RouteHandler = async (ctx, req, res) => {
@@ -32,6 +43,16 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
   const driver = new DriverRegistrationStore(ctx.config.root).register(
     typeof body?.name === "string" ? body.name.trim() : null,
   );
+  await reconcileNoDriverListening({
+    config: ctx.config,
+    index: ctx.index,
+    runner: ctx.runner,
+    jobCoordinator: ctx.jobCoordinator,
+    closeOutOutcomes: ctx.closeOutOutcomes,
+    reviews: ctx.reviews,
+    attentionEvents: ctx.attentionEvents,
+    bumpAttention: () => ctx.emitEvent({ type: "attention.updated", at: new Date().toISOString() }),
+  });
   return json(res, 200, { ok: true, driver });
 };
 
@@ -45,6 +66,19 @@ export const heartbeatDriver: RouteHandler = async (ctx, req, res) => {
     Date.now(),
     body.resume === true,
   );
+  if (driver) {
+    await reconcileNoDriverListening({
+      config: ctx.config,
+      index: ctx.index,
+      runner: ctx.runner,
+      jobCoordinator: ctx.jobCoordinator,
+      closeOutOutcomes: ctx.closeOutOutcomes,
+      reviews: ctx.reviews,
+      attentionEvents: ctx.attentionEvents,
+      bumpAttention: () =>
+        ctx.emitEvent({ type: "attention.updated", at: new Date().toISOString() }),
+    });
+  }
   return json(res, driver ? 200 : 409, { ok: !!driver, driver });
 };
 
@@ -53,5 +87,15 @@ export const unregisterDriver: RouteHandler = async (ctx, req, res) => {
   if (body?.id !== undefined && (typeof body.id !== "string" || body.id.length === 0))
     return json(res, 400, { ok: false, error: "invalid id" });
   new DriverRegistrationStore(ctx.config.root).unregister(body?.id as string | undefined);
+  await reconcileNoDriverListening({
+    config: ctx.config,
+    index: ctx.index,
+    runner: ctx.runner,
+    jobCoordinator: ctx.jobCoordinator,
+    closeOutOutcomes: ctx.closeOutOutcomes,
+    reviews: ctx.reviews,
+    attentionEvents: ctx.attentionEvents,
+    bumpAttention: () => ctx.emitEvent({ type: "attention.updated", at: new Date().toISOString() }),
+  });
   return json(res, 200, { ok: true });
 };

@@ -121,7 +121,8 @@ import { readBuildMeta } from "../core/build.js";
 import { injectBuildHashIntoUiIndex } from "../core/ui-index.js";
 import { HUB_RETURN_PATH } from "../core/hub-return.js";
 import { createRepoOS } from "../core/repoos.js";
-import { ensureInputNumbers } from "../core/input.js";
+import { ensureInputNumbers, listInputs } from "../core/input.js";
+import { sweepRepositoryAttachmentOrphans } from "../core/attachment-resilience.js";
 import { ensureStoryNumbers } from "../core/story-definition-files.js";
 import { detectAgents, type DetectedAgent } from "../core/detect.js";
 import { listModelSources, type ModelSourceResult } from "../core/models.js";
@@ -343,6 +344,7 @@ import {
 } from "./notifications/index.js";
 import { AgentSupervisor } from "./supervisor.js";
 import { TaskWatchdog } from "./task-watchdog.js";
+import { reconcileNoDriverListening } from "./driver-no-listener.js";
 import { startTailnetDiscoveryListener } from "./tailnet-discovery-listener.js";
 import { startProviderUsageLimitProbes } from "./provider-usage-limit-probe.js";
 import {
@@ -1307,6 +1309,41 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   // `opts.indexBuildGate` is the #0330 test-only park point inside that build
   // — unset in production, see ServeOptions.
   const indexReady = index.refreshAllAsync({ indexBuildGate: opts.indexBuildGate });
+
+  // Cloud attachment inventory is provider-wide, so deletion triggers alone
+  // cannot recover objects left by persistent failures. Sweep once the live
+  // record index is trustworthy, then retry periodically on the control plane.
+  const attachmentOrphanSweepMs = 6 * 60 * 60 * 1000;
+  let attachmentOrphanSweepRunning = false;
+  const runAttachmentOrphanSweep = async (): Promise<void> => {
+    if (!isControlPlane || attachmentOrphanSweepRunning) return;
+    attachmentOrphanSweepRunning = true;
+    try {
+      const result = sweepRepositoryAttachmentOrphans(
+        config,
+        index.getTasks().map(({ id, body }) => ({ id, body })),
+        listInputs(config).map((input) => input.id),
+      );
+      const removed = result.tasks.length + result.inputs.length;
+      if (removed > 0) {
+        logger.system(
+          "info",
+          `Attachment orphan sweep removed ${removed} cloud namespace(s)`,
+          result,
+        );
+      }
+    } catch (err) {
+      logger.system("warn", `Attachment orphan sweep failed: ${(err as Error).message}`);
+    } finally {
+      attachmentOrphanSweepRunning = false;
+    }
+  };
+  void indexReady.then(() => runAttachmentOrphanSweep());
+  const attachmentOrphanSweepTimer = setInterval(
+    () => void runAttachmentOrphanSweep(),
+    attachmentOrphanSweepMs,
+  );
+  attachmentOrphanSweepTimer.unref?.();
 
   // `opts.port === 0` is the explicit "ephemeral, OS-assigned" marker used by
   // harnesses — keep it. Only fall through to the resolver when no port was
@@ -3333,6 +3370,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   };
 
   let reminderTimer: ReturnType<typeof setInterval> | undefined;
+  let driverNoListenerTimer: ReturnType<typeof setInterval> | undefined;
   if (shouldRunReminderAutomation(config, process.env, requestedPort)) {
     const tick = (): void => {
       try {
@@ -5065,6 +5103,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         setOrphanedRunProcessProvider(null);
         clearInterval(builtInTimer);
         if (reminderTimer) clearInterval(reminderTimer);
+        if (driverNoListenerTimer) clearInterval(driverNoListenerTimer);
         clearInterval(worktreeSweepTimer);
         clearTimeout(initialWorktreeSweep);
         ctoMonitor.stop();
@@ -5166,6 +5205,10 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           clearTimeout(initialWorktreeSweep);
           clearInterval(builtInTimer);
           if (reminderTimer) clearInterval(reminderTimer);
+          if (driverNoListenerTimer) {
+            clearInterval(driverNoListenerTimer);
+            driverNoListenerTimer = undefined;
+          }
           ctoMonitor.stop();
           runner.dispose();
           // Stop the Telegram polling transport (if armed) with the rest of
@@ -5357,6 +5400,36 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           },
         );
       if (watchdog && watchdogConfig.enabled !== false) watchdog.start();
+
+      const driverNoListenerReconcile = { inFlight: false };
+      const runDriverNoListenerReconcile = () => {
+        if (driverNoListenerReconcile.inFlight || isPreviewChild) return;
+        driverNoListenerReconcile.inFlight = true;
+        void reconcileNoDriverListening({
+          config,
+          index,
+          runner,
+          jobCoordinator,
+          closeOutOutcomes,
+          reviews,
+          attentionEvents,
+          bumpAttention,
+        })
+          .catch((err) => {
+            logger.system(
+              "warn",
+              `driver no-listener reconcile failed: ${err instanceof Error ? err.message : String(err)}`,
+            );
+          })
+          .finally(() => {
+            driverNoListenerReconcile.inFlight = false;
+          });
+      };
+      if (!isPreviewChild) {
+        runDriverNoListenerReconcile();
+        driverNoListenerTimer = setInterval(runDriverNoListenerReconcile, 60_000);
+        driverNoListenerTimer.unref?.();
+      }
 
       // Telegram transport resume (#0531): a stored `transport.mode =
       // "polling"` must survive a restart — re-arm the long-poll loop at

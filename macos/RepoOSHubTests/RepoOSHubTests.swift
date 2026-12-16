@@ -1,8 +1,43 @@
 import AppKit
+import Sparkle
 import XCTest
 @testable import RepoOSHub
 
 final class RepoOSHubTests: XCTestCase {
+    func testReleaseBuildVersionsOrderWithSparkle() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let script = root.appendingPathComponent("scripts/hub-build-version.sh")
+        func version(_ tag: String) throws -> String {
+            let process = Process()
+            let output = Pipe()
+            process.executableURL = URL(fileURLWithPath: "/bin/bash")
+            process.arguments = [script.path, tag]
+            process.standardOutput = output
+            try process.run()
+            process.waitUntilExit()
+            XCTAssertEqual(process.terminationStatus, 0, tag)
+            return String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let comparator = SUStandardVersionComparator.default
+        let cases = [
+            ("v1.2.3-alpha.1", "v1.2.3"),
+            ("v1.2.3-beta.2", "v1.2.3"),
+            ("v1.2.3-canary.3", "v1.2.3"),
+            ("v1.2.3-rc.1", "v1.2.3"),
+            ("v1.2.3", "v1.2.4-rc.1"),
+            ("v1.9.9", "v1.10.0-beta.1"),
+            ("v1.99.99", "v2.0.0-rc.1"),
+            ("v0.0.0-rc.1", "v0.0.0"),
+        ]
+        for (older, newer) in cases {
+            let olderVersion = try version(older)
+            let newerVersion = try version(newer)
+            XCTAssertEqual(comparator.compareVersion(olderVersion, toVersion: newerVersion), .orderedAscending,
+                           "\(older) (\(olderVersion)) must sort before \(newer) (\(newerVersion))")
+        }
+    }
+
     func testScaffoldHasStableAppIdentity() throws {
         XCTAssertEqual(Bundle(for: Self.self).bundleIdentifier, "org.repoos.hub.tests")
     }

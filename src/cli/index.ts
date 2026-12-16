@@ -22,6 +22,7 @@ import { cmdSchedule } from "../commands/schedule.js";
 import { cmdReminder } from "../commands/reminder.js";
 import { cmdGc } from "../commands/gc.js";
 import { cmdMigrate } from "../commands/migrate.js";
+import { cmdAttachments } from "../commands/attachments.js";
 import { cmdOutline } from "../commands/outline.js";
 import { cmdCheck } from "../commands/check.js";
 import { cmdChecks } from "../commands/checks.js";
@@ -290,6 +291,9 @@ function main(): void {
       break;
     case "migrate":
       cmdMigrate(rest);
+      break;
+    case "attachments":
+      cmdAttachments(rest);
       break;
     case "outline":
       cmdOutline(rest);

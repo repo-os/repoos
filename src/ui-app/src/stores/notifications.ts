@@ -39,7 +39,8 @@ export type NotificationType =
   | "remoteFallback"
   | "remoteHostDegraded"
   | "ctoAction"
-  | "gitLock";
+  | "gitLock"
+  | "noDriverListening";
 
 /** Every monitorable type, in Settings display order. */
 export const NOTIFICATION_TYPES: NotificationType[] = [
@@ -67,6 +68,7 @@ export const NOTIFICATION_TYPES: NotificationType[] = [
   "remoteHostDegraded",
   "ctoAction",
   "gitLock",
+  "noDriverListening",
 ];
 
 const STORAGE_KEY = "repoos.notifications";
@@ -263,6 +265,7 @@ export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
   remoteHostDegraded: "Remote runner degraded",
   ctoAction: "CTO safe action",
   gitLock: "Git index lock left open",
+  noDriverListening: "No driver is listening",
 };
 
 /** One-line Settings description per type; keyed like the labels. */
@@ -296,6 +299,8 @@ export const NOTIFICATION_TYPE_DESCRIPTIONS: Record<NotificationType, string> = 
   ctoAction:
     "The CTO or you ran an allowlisted recovery action (restart, refresh install, re-queue).",
   gitLock: "A live Git process is holding an old index lock and may block Git writes.",
+  noDriverListening:
+    "Driver-needed work has been waiting with nobody registered on `repoos watch --needs-driver`.",
 };
 
 export const useNotificationsStore = defineStore("notifications", () => {

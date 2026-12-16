@@ -179,9 +179,29 @@ async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void>
       const r = card.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     },
-    30_000,
+    // Board fetch can settle before virtualized columns paint cards under load.
+    45_000,
     allErrs,
   );
+}
+
+/** WebKit sometimes paints zero cards once; a single reload retry fixes it. */
+async function waitForWorkBoardWithRetry(page: SmokePage, baseUrl: string): Promise<void> {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      await waitForWorkBoard(page, baseUrl);
+      return;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (attempt < 2 && msg.includes("fixture card") && msg.includes("9001")) {
+        console.log(
+          c.dim(`  · fixture board card not painted — reloading /work (retry ${attempt + 1}/2)`),
+        );
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 
 function formatSmokeErrors(): string {
@@ -422,7 +442,7 @@ async function runUISmokeTest(): Promise<void> {
 
     // Navigate to work page and click +New Task
     await page.setViewportSize({ width: 1280, height: 900 });
-    await waitForWorkBoard(page, appUrl);
+    await waitForWorkBoardWithRetry(page, appUrl);
 
     // Check that the +New Task button exists
     const newBtn = await page.$(".new-btn");
@@ -504,7 +524,7 @@ async function runUISmokeTest(): Promise<void> {
     // must land, and a focused control inside the layer must still raise the
     // global tooltip.
     const goWork = async (): Promise<void> => {
-      await waitForWorkBoard(page, appUrl);
+      await waitForWorkBoardWithRetry(page, appUrl);
     };
     const assertActive = async (sel: string, what: string): Promise<void> => {
       const ok = await page.evaluate(

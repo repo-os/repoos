@@ -9,6 +9,11 @@
  * vectors in `sigv4.test.ts`.
  */
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   NEON_MAX_OBJECT_BYTES,
   baseDiscriminator,
@@ -22,6 +27,7 @@ import {
   NEON_ENDPOINT_ENV,
   NEON_PREFIX_ENV,
   NEON_REGION_ENV,
+  NEON_REPOSITORY_ID_ENV,
   NEON_SECRET_ACCESS_KEY_ENV,
   isNeonCredential,
   readNeonCredentials,
@@ -43,9 +49,17 @@ const CRED: NeonStorageCredentials = {
   accessKeyId: "AKIDEXAMPLE",
   secretAccessKey: "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
   prefix: "",
+  repositoryId: "repo-example",
 };
 
 const BASE = "/repo/work";
+
+function gitCheckout(root: string, remote: string): string {
+  mkdirSync(join(root, "work"), { recursive: true });
+  execFileSync("git", ["init", "-q"], { cwd: root });
+  execFileSync("git", ["remote", "add", "origin", remote], { cwd: root });
+  return join(root, "work");
+}
 
 /** A single recorded request/response pair from the fake transport. */
 interface Call {
@@ -92,6 +106,7 @@ describe("Neon credential model (#0660)", () => {
     [NEON_BUCKET_ENV]: "bucket",
     [NEON_ACCESS_KEY_ID_ENV]: "key",
     [NEON_SECRET_ACCESS_KEY_ENV]: "secret",
+    [NEON_REPOSITORY_ID_ENV]: "repo-example",
   };
 
   it("reads a complete credential from the environment", () => {
@@ -102,6 +117,7 @@ describe("Neon credential model (#0660)", () => {
       expect(cred.region).toBe("us-east-2");
       expect(cred.bucket).toBe("bucket");
       expect(cred.prefix).toBe("");
+      expect(cred.repositoryId).toBe("repo-example");
     }
   });
 
@@ -142,16 +158,79 @@ describe("Neon credential model (#0660)", () => {
 
 describe("Neon object-key mapping", () => {
   it("maps namespace/name under the prefix and base discriminator", () => {
-    const key = neonObjectKey({ prefix: "" }, BASE, "0123", "screenshot-1.png");
-    expect(key).toBe(`${baseDiscriminator(BASE)}/0123/screenshot-1.png`);
+    const key = neonObjectKey(
+      { prefix: "", repositoryId: CRED.repositoryId },
+      BASE,
+      "0123",
+      "screenshot-1.png",
+    );
+    expect(key).toBe(`${baseDiscriminator(BASE, CRED.repositoryId)}/0123/screenshot-1.png`);
   });
 
-  it("puts a configured prefix first and keeps bases apart", () => {
-    const work = neonObjectKey({ prefix: "inst1" }, "/repo/work", "0123", "a.png");
-    const inputs = neonObjectKey({ prefix: "inst1" }, "/repo/inputs", "0123", "a.png");
-    expect(work).toBe(`inst1/${baseDiscriminator("/repo/work")}/0123/a.png`);
-    expect(inputs).toBe(`inst1/${baseDiscriminator("/repo/inputs")}/0123/a.png`);
-    expect(work).not.toBe(inputs);
+  it("uses the same object keys for clones and worktrees of one remote repository", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-identity-"));
+    try {
+      const remote = "https://github.com/example/project.git";
+      const mainBase = gitCheckout(join(root, "machine-a", "project"), remote);
+      const movedBase = gitCheckout(join(root, "machine-b", "project"), remote);
+      const worktreeBase = gitCheckout(join(root, "task-worktree"), remote);
+      const key = (base: string) =>
+        neonObjectKey({ prefix: "instance", repositoryId: "repo-example" }, base, "0123", "a.png");
+      expect(key(mainBase)).toBe(key(movedBase));
+      expect(key(mainBase)).toBe(key(worktreeBase));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("isolates forks with identical remotes by stable repository ids", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-fork-identity-"));
+    try {
+      const origin = "https://github.com/upstream/project.git";
+      const forkA = gitCheckout(join(root, "fork-a", "project"), origin);
+      const forkB = gitCheckout(join(root, "fork-b", "project"), origin);
+      expect(baseDiscriminator(forkA, "repo-alice")).not.toBe(baseDiscriminator(forkB, "repo-bob"));
+      const clone = gitCheckout(join(root, "clone", "project"), origin);
+      expect(baseDiscriminator(forkA, "repo-alice")).toBe(baseDiscriminator(clone, "repo-alice"));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("puts a configured prefix first and keeps repositories and bases apart", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-isolation-"));
+    try {
+      const workBase = gitCheckout(join(root, "project"), "https://github.com/example/project.git");
+      const otherRepoBase = gitCheckout(
+        join(root, "other"),
+        "https://github.com/example/other.git",
+      );
+      const inputsBase = join(root, "project", "inputs");
+      mkdirSync(inputsBase, { recursive: true });
+      const work = neonObjectKey(
+        { prefix: "inst1", repositoryId: "repo-a" },
+        workBase,
+        "0123",
+        "a.png",
+      );
+      const inputs = neonObjectKey(
+        { prefix: "inst1", repositoryId: "repo-a" },
+        inputsBase,
+        "0123",
+        "a.png",
+      );
+      const otherRepo = neonObjectKey(
+        { prefix: "inst1", repositoryId: "repo-b" },
+        otherRepoBase,
+        "0123",
+        "a.png",
+      );
+      expect(work).toBe(`inst1/${baseDiscriminator(workBase, "repo-a")}/0123/a.png`);
+      expect(inputs).not.toBe(work);
+      expect(otherRepo).not.toBe(work);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("isolates identical object references across repositories and instances", () => {
@@ -194,9 +273,15 @@ describe("Neon object-key mapping", () => {
   });
 
   it("refuses unsafe names and namespaces", () => {
-    expect(neonObjectKey({ prefix: "" }, BASE, "..", "a.png")).toBeNull();
-    expect(neonObjectKey({ prefix: "" }, BASE, "0123", "../a.png")).toBeNull();
-    expect(neonObjectKey({ prefix: "" }, BASE, "0123", "a\\b")).toBeNull();
+    expect(
+      neonObjectKey({ prefix: "", repositoryId: CRED.repositoryId }, BASE, "..", "a.png"),
+    ).toBeNull();
+    expect(
+      neonObjectKey({ prefix: "", repositoryId: CRED.repositoryId }, BASE, "0123", "../a.png"),
+    ).toBeNull();
+    expect(
+      neonObjectKey({ prefix: "", repositoryId: CRED.repositoryId }, BASE, "0123", "a\\b"),
+    ).toBeNull();
   });
 
   it("parses ListObjectsV2 keys, decoding XML entities", () => {
@@ -311,7 +396,7 @@ describe("Neon provider implements the StorageProvider contract", () => {
     const { request } = calls[0];
     expect(request.method).toBe("PUT");
     expect(request.url).toBe(
-      `${CRED.endpoint}/${CRED.bucket}/${baseDiscriminator(BASE)}/0123/screenshot-1.png`,
+      `${CRED.endpoint}/${CRED.bucket}/${baseDiscriminator(BASE, CRED.repositoryId)}/0123/screenshot-1.png`,
     );
     expect(request.headers["authorization"]).toContain("AWS4-HMAC-SHA256");
     expect(request.headers["content-type"]).toBe("application/octet-stream");
@@ -349,6 +434,95 @@ describe("Neon provider implements the StorageProvider contract", () => {
     expect(boom.provider.get("0123", "a.png")).toBeNull();
   });
 
+  it("reads legacy path-keyed objects before falling back to a miss", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-legacy-"));
+    try {
+      mkdirSync(join(root, "work"), { recursive: true });
+      execFileSync("git", ["init", "-q"], { cwd: root });
+      execFileSync("git", ["remote", "add", "origin", "https://github.com/example/project.git"], {
+        cwd: root,
+      });
+      const base = join(root, "work");
+      const legacy = createHash("sha256").update(base).digest("hex").slice(0, 16);
+      const stable = baseDiscriminator(base, CRED.repositoryId);
+      const { provider, calls } = (() => {
+        const { calls, transport } = fakeTransport([
+          () => ({ status: 404 }),
+          () => ({ status: 404 }),
+          () => ({ status: 200, body: Buffer.from("legacy bytes") }),
+        ]);
+        return {
+          provider: neonStorageProvider(base, { credentials: CRED, transport }),
+          calls,
+        };
+      })();
+      expect(stable).not.toBe(legacy);
+      expect(provider.get("0123", "a.png")?.toString()).toBe("legacy bytes");
+      const remoteLegacy = createHash("sha256")
+        .update("remotes:origin\thttps://github.com/example/project.git\0work")
+        .digest("hex")
+        .slice(0, 16);
+      expect(calls.map(({ request }) => request.url)).toEqual([
+        `${CRED.endpoint}/${CRED.bucket}/${stable}/0123/a.png`,
+        `${CRED.endpoint}/${CRED.bucket}/${remoteLegacy}/0123/a.png`,
+        `${CRED.endpoint}/${CRED.bucket}/${legacy}/0123/a.png`,
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("reads objects written under the prior remote-set discriminator", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-remote-legacy-"));
+    try {
+      const base = gitCheckout(join(root, "project"), "https://github.com/example/project.git");
+      const legacy = createHash("sha256")
+        .update("remotes:origin\thttps://github.com/example/project.git\0work")
+        .digest("hex")
+        .slice(0, 16);
+      const { provider, calls } = (() => {
+        const { calls, transport } = fakeTransport([
+          () => ({ status: 404 }),
+          () => ({ status: 200, body: Buffer.from("remote legacy bytes") }),
+        ]);
+        return { provider: neonStorageProvider(base, { credentials: CRED, transport }), calls };
+      })();
+      expect(provider.get("0123", "a.png")?.toString()).toBe("remote legacy bytes");
+      expect(calls.map(({ request }) => request.url)).toEqual([
+        `${CRED.endpoint}/${CRED.bucket}/${baseDiscriminator(base, CRED.repositoryId)}/0123/a.png`,
+        `${CRED.endpoint}/${CRED.bucket}/${legacy}/0123/a.png`,
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("promotes a legacy object only after a definite stable-key miss", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-neon-promote-"));
+    try {
+      const base = gitCheckout(root, "https://example.test/repo.git");
+      const { calls, transport } = fakeTransport([
+        () => ({ status: 404 }),
+        () => ({ status: 200, body: Buffer.from("old") }),
+        () => ({ status: 200 }),
+      ]);
+      const provider = neonStorageProvider(base, { credentials: CRED, transport });
+      expect(provider.promoteLegacy("0123", "a.png")).toBe("promoted");
+      expect(calls.map((call) => call.request.method)).toEqual(["GET", "GET", "PUT"]);
+      expect(calls[2]!.request.body?.toString()).toBe("old");
+      const failed = fakeTransport([() => ({ status: 503 })]);
+      expect(
+        neonStorageProvider(base, { credentials: CRED, transport: failed.transport }).promoteLegacy(
+          "0123",
+          "a.png",
+        ),
+      ).toBe("error");
+      expect(failed.calls).toHaveLength(1);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("get/list return null/[] and never throw when unconfigured", () => {
     const provider = neonStorageProvider(BASE, {
       credentials: { problem: "not configured" },
@@ -363,7 +537,7 @@ describe("Neon provider implements the StorageProvider contract", () => {
   });
 
   it("LIST pages ListObjectsV2 and strips the namespace prefix", () => {
-    const prefix = `${baseDiscriminator(BASE)}/0123`;
+    const prefix = `${baseDiscriminator(BASE, CRED.repositoryId)}/0123`;
     const page1 =
       "<ListBucketResult><IsTruncated>true</IsTruncated>" +
       `<Contents><Key>${prefix}/a.png</Key></Contents>` +
@@ -374,14 +548,32 @@ describe("Neon provider implements the StorageProvider contract", () => {
     const { provider, calls } = build([
       () => ({ status: 200, body: Buffer.from(page1) }),
       () => ({ status: 200, body: Buffer.from(page2) }),
+      // The path-derived legacy prefix is listed too and has no objects here.
+      () => ({
+        status: 200,
+        body: Buffer.from("<ListBucketResult><IsTruncated>false</IsTruncated></ListBucketResult>"),
+      }),
     ]);
     expect(provider.list("0123").sort()).toEqual(["a.png", "b.png"]);
-    expect(calls).toHaveLength(2);
+    expect(calls).toHaveLength(3);
     expect(calls[0].request.url).toContain(`/${CRED.bucket}?`);
     expect(calls[0].request.url).not.toContain(`${CRED.bucket}/${CRED.bucket}`);
     expect(calls[0].request.url).toContain("list-type=2");
     expect(calls[0].request.url).toContain(`prefix=${encodeURIComponent(`${prefix}/`)}`);
     expect(calls[1].request.url).toContain("continuation-token=TOK");
+  });
+
+  it("lists namespaces for the explicit orphan sweep", () => {
+    const root = `${baseDiscriminator(BASE, CRED.repositoryId)}/`;
+    const xml = `<ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>${root}orphan/a.png</Key></Contents><Contents><Key>${root}live/b.png</Key></Contents></ListBucketResult>`;
+    const { provider } = build([() => ({ status: 200, body: Buffer.from(xml) })]);
+    expect(provider.listNamespaces?.()).toEqual(["live", "orphan"]);
+  });
+
+  it("REMOVE reports failure when the current-key delete fails, even if a legacy delete answers 204", () => {
+    const { provider, calls } = build([() => ({ status: 500 }), () => ({ status: 204 })]);
+    expect(provider.remove("0123", "a.png")).toBe(false);
+    expect(calls.map(({ request }) => request.method)).toEqual(["DELETE", "DELETE"]);
   });
 
   it("REMOVE deletes one object and reports success on 204", () => {
@@ -391,7 +583,7 @@ describe("Neon provider implements the StorageProvider contract", () => {
   });
 
   it("removeNamespace lists then batch-deletes, chunking at 1,000 keys", () => {
-    const prefix = `${baseDiscriminator(BASE)}/0123`;
+    const prefix = `${baseDiscriminator(BASE, CRED.repositoryId)}/0123`;
     const keys = Array.from(
       { length: 1500 },
       (_, i) => `<Contents><Key>${prefix}/f${i}.png</Key></Contents>`,
@@ -399,7 +591,18 @@ describe("Neon provider implements the StorageProvider contract", () => {
     const listXml = `<ListBucketResult><IsTruncated>false</IsTruncated>${keys}</ListBucketResult>`;
     const { provider, calls } = build([
       (req) => {
-        if (req.method === "GET") return { status: 200, body: Buffer.from(listXml) };
+        if (req.method === "GET") {
+          // Only the current prefix holds objects; the legacy prefix lists empty.
+          const holdsObjects = decodeURIComponent(req.url).includes(`prefix=${prefix}/`);
+          return {
+            status: 200,
+            body: Buffer.from(
+              holdsObjects
+                ? listXml
+                : "<ListBucketResult><IsTruncated>false</IsTruncated></ListBucketResult>",
+            ),
+          };
+        }
         return { status: 200, body: Buffer.from("<DeleteResult/>") };
       },
     ]);
@@ -463,6 +666,7 @@ describe("Neon registers and integrates with the #0659 fallback", () => {
       [NEON_BUCKET_ENV]: "bucket",
       [NEON_ACCESS_KEY_ID_ENV]: "key",
       [NEON_SECRET_ACCESS_KEY_ENV]: "secret",
+      [NEON_REPOSITORY_ID_ENV]: "repo-example",
     });
     try {
       const { effective, available, provider } = resolveStorageProvider("/repo/work", "neon");
@@ -476,6 +680,7 @@ describe("Neon registers and integrates with the #0659 fallback", () => {
         NEON_BUCKET_ENV,
         NEON_ACCESS_KEY_ID_ENV,
         NEON_SECRET_ACCESS_KEY_ENV,
+        NEON_REPOSITORY_ID_ENV,
       ]) {
         delete process.env[name];
         if (saved[name] !== undefined) process.env[name] = saved[name];

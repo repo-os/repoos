@@ -278,6 +278,17 @@ const globalEngineers = computed(() => systemStats.value?.globalEngineers ?? nul
 /** git-derived codebase size (worktrees / tracked files / LOC). Absent on older servers. */
 const repoStats = computed(() => systemStats.value?.repo ?? null);
 
+const boardDriver = computed(() => systemStats.value?.driver ?? null);
+
+function fmtDriverSeen(iso: string | null): string {
+  if (!iso) return "?";
+  try {
+    return new Date(iso).toLocaleString();
+  } catch {
+    return iso;
+  }
+}
+
 /** True when the registered worktree count is over the advisory ceiling from config. */
 const worktreesOverLimit = computed(() => {
   const r = repoStats.value;
@@ -324,6 +335,19 @@ const serveMessage = computed(() => {
 <template>
   <Card class="resource-panel">
     <div class="panel-title">System Resources</div>
+    <div v-if="boardDriver" class="driver-status">
+      <span class="driver-status-label">Driver</span>
+      <span class="driver-status-value">
+        {{
+          boardDriver.registered
+            ? `${boardDriver.name || "unnamed"} · last seen ${fmtDriverSeen(boardDriver.lastSeen)}`
+            : "no driver"
+        }}
+      </span>
+      <span v-if="boardDriver.noDriverListeningWarning" class="driver-status-warn">
+        No driver is listening
+      </span>
+    </div>
 
     <template v-if="hasData">
       <div class="headlines">
@@ -738,6 +762,29 @@ const serveMessage = computed(() => {
   letter-spacing: 0.06em;
   color: var(--txt-dim);
   margin-bottom: 14px;
+}
+
+.driver-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: -6px 0 14px;
+  font-size: 13px;
+}
+
+.driver-status-label {
+  font-weight: 600;
+  color: var(--txt-dim);
+}
+
+.driver-status-value {
+  color: var(--txt);
+}
+
+.driver-status-warn {
+  color: var(--amber);
+  font-weight: 600;
 }
 
 .headlines {

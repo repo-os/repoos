@@ -57,6 +57,32 @@ function memCloudProvider(stores: Map<string, Map<string, Buffer>>): StorageProv
 }
 
 describe("attachment migration (#0663)", () => {
+  it("promotes already verified legacy objects even after the local source was backed up", () => {
+    const root = tempRoot();
+    const cloud = new Map<string, Map<string, Buffer>>();
+    const promoted: string[] = [];
+    registerStorageProvider("mem-cloud", () => ({
+      ...memCloudProvider(cloud),
+      promoteLegacy(namespace: string, name: string) {
+        promoted.push(`${namespace}/${name}`);
+        return "promoted";
+      },
+    }));
+    const repoos = createRepoOS(root);
+    const task = repoos.createTask({ title: "legacy promotion" });
+    repoos.config.storage = { provider: "mem-cloud" };
+    localStorageProvider(join(root, repoos.config.workDir)).put(
+      task.id,
+      "shot.png",
+      Buffer.from("bytes"),
+    );
+    expect(runAttachmentMigration(repoos.config).errors).toEqual([]);
+    expect(promoted).toEqual([]);
+    expect(runAttachmentMigration(repoos.config, { dryRun: true }).errors).toEqual([]);
+    expect(promoted).toEqual([]);
+    expect(runAttachmentMigration(repoos.config).errors).toEqual([]);
+    expect(promoted).toEqual([`${task.id}/shot.png`]);
+  });
   it("dry-run reports uploads without mutating local or cloud", () => {
     const root = tempRoot();
     const cloud = new Map<string, Map<string, Buffer>>();

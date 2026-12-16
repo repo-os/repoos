@@ -697,6 +697,8 @@ export interface RepoOSConfig {
    * Attention bell and `GET /api/attention` (#0687).
    */
   attention?: AttentionConfig;
+  /** Driver registration expectations (#1361). */
+  driver?: DriverConfig;
   /**
    * Opt-in auto-approval after a clean review (#0686). Off unless
    * `approval.enabled = true`. UI-facing areas stay human unless handoff
@@ -2284,6 +2286,18 @@ export interface CtoConfig {
    * (#0873). Default 60 minutes; values below 1 minute fall back to the default.
    */
   nudgeCooldownMs?: number;
+}
+
+/**
+ * Board driver registration expectations (#1361). A driver is optional; when
+ * `expected` is true, driver-needed work that waits longer than the threshold
+ * with no live listener raises an advisory notice.
+ */
+export interface DriverConfig {
+  /** When true, warn if nobody is registered while driver-needed work waits. */
+  expected?: boolean;
+  /** Minutes without a listener before the notice raises. Default 30. */
+  noListenerThresholdMinutes?: number;
 }
 
 /** Notification bell / attention feed (#0687). */
