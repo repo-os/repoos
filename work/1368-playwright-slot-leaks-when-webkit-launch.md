@@ -2,14 +2,14 @@
 id: "1368"
 title: "Playwright slot leaks when WebKit launch fails: every later screenshot waits forever"
 type: bug
-status: active
+status: review
 priority: p2
 area: server
 assigned_to: ai
 created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-16T12:02:46Z"
+updated_at: "2026-12-16T12:17:41Z"
 ---
 ## Problem
 `launchWebkit()` in `src/commands/ui-harness.ts` acquires a cross-process Playwright slot (`acquirePlaywrightSlot`, #0836) and only releases it (a) when `@playwright/test` cannot be required, or (b) from the wrapped `browser.close()`. If `playwright.webkit.launch({ headless: true })` itself throws (WebKit installed but host libraries missing, corrupt browser cache, launch timeout), the slot is never released. The holder pid is the long-lived `repoos serve` process, so the heartbeat stays fresh and the slot is never reclaimed as dead. Every later shot capture, UI handoff gate and ui-smoke run queues forever behind it.
@@ -74,3 +74,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T11:57:08Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The requested verification passed, and I already requested handoff with `::repoos-handoff-ready::`. · stderr: 2026-12-16T11:56:46.733956Z ERROR codex_core::util: Custom tool call output is missing for call id: call_1e9f2a5428b742b0b574fc7b64520075
 - 2026-12-16T11:58:38Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-16T12:02:46Z · CTO nudge: held — handoff gate is running
+- 2026-12-16T12:17:41Z · status active→review
