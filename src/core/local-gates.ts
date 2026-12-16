@@ -231,23 +231,29 @@ export async function acquirePlaywrightSlot(
     unmarkQueue(board, cacheDir, env, "pressure");
   }
 
-  return acquireCrossProcessSlot({
-    slots: limit,
-    lockRoot: playwrightLockRoot(board, cacheDir),
-    waitTimeoutMs: waitMs,
-    meta: { kind: "playwright", pid: process.pid, taskId: taskIdFromEnv(env) },
-    onQueued: (ahead, position) => {
-      const msg =
-        ahead === 0
-          ? `waiting for a Playwright slot (${limit} max)`
-          : `waiting for a Playwright slot — position ${position} (${ahead} ahead)`;
-      emit(`[queue] ${msg}`);
-      markQueue(board, cacheDir, env, "playwright", ahead, position, msg);
-    },
-  }).then((release) => {
+  let release: () => void;
+  try {
+    release = await acquireCrossProcessSlot({
+      slots: limit,
+      lockRoot: playwrightLockRoot(board, cacheDir),
+      waitTimeoutMs: waitMs,
+      meta: { kind: "playwright", pid: process.pid, taskId: taskIdFromEnv(env) },
+      onQueued: (ahead, position) => {
+        const msg =
+          ahead === 0
+            ? `waiting for a Playwright slot (${limit} max)`
+            : `waiting for a Playwright slot — position ${position} (${ahead} ahead)`;
+        emit(`[queue] ${msg}`);
+        markQueue(board, cacheDir, env, "playwright", ahead, position, msg);
+      },
+    });
+  } finally {
+    // A timed-out or aborted wait must not leave the watchdog showing a queue
+    // marker after this process has stopped waiting.
     unmarkQueue(board, cacheDir, env, "playwright");
-    return () => {
-      release();
-    };
-  });
+  }
+
+  return () => {
+    release();
+  };
 }

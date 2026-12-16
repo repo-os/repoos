@@ -150,6 +150,8 @@ export interface LaunchWebkitOptions {
   /** Repo root for cross-process Playwright slot (#0836). Omit in tests that mock launch. */
   repoRoot?: string;
   onQueueLine?: (line: string) => void;
+  /** Injectable structural API for testing launch and teardown failures. */
+  playwright?: SmokePlaywright;
 }
 
 export async function launchWebkit(opts: LaunchWebkitOptions = {}): Promise<SmokeBrowser> {
@@ -165,14 +167,22 @@ export async function launchWebkit(opts: LaunchWebkitOptions = {}): Promise<Smok
   // so `tsc` compiles even when the package is absent — the build must not fail
   // before the "not installed" skip can run.
   const require = createRequire(import.meta.url);
-  let playwright: SmokePlaywright;
-  try {
-    playwright = require("@playwright/test");
-  } catch {
-    releaseSlot?.();
-    throw new Error("Cannot find module @playwright/test (not installed)");
+  let playwright = opts.playwright;
+  if (!playwright) {
+    try {
+      playwright = require("@playwright/test");
+    } catch {
+      releaseSlot?.();
+      throw new Error("Cannot find module @playwright/test (not installed)");
+    }
   }
-  const browser = await playwright.webkit.launch({ headless: true });
+  let browser: SmokeBrowser;
+  try {
+    browser = await playwright.webkit.launch({ headless: true });
+  } catch (err) {
+    releaseSlot?.();
+    throw err;
+  }
   if (releaseSlot) {
     const origClose = browser.close.bind(browser);
     browser.close = async () => {
