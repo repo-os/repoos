@@ -22,8 +22,6 @@ model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
 updated_at: "2026-12-16T12:26:15Z"
 review_passes: 6
-last_handoff_failure_fingerprint: "check|repoos check failed: staleness — src/core/storage/neon.test.ts(237,33): error TS2345: Argument of type '{ prefix: string; }' is not assignable to parameter of type 'Pick<NeonStorageCredentials, \"prefix\" | \"repositoryId\">'."
-last_handoff_failure_sha: 7a4b2e8c939b45c9f387cc7e92e238e8542a5b11
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
 routing_switches: 1
@@ -187,3 +185,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T12:02:44Z · status review→active
 - 2026-12-16T12:02:45Z · note: handoff requested (ui-review)
 - 2026-12-16T12:26:15Z · status active→review
+
