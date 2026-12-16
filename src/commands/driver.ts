@@ -345,7 +345,13 @@ export async function cmdDriver(args: string[]): Promise<number> {
     const api = new RepoOsApi({ port });
     try {
       await ensureServer(api);
-      await api.requestOk("POST", `/api/driver/${sub}`, name || wakeMethod ? { ...(name ? { name } : {}), ...(wakeMethod ? { wakeMethod } : {}) } : {});
+      await api.requestOk(
+        "POST",
+        `/api/driver/${sub}`,
+        name || wakeMethod
+          ? { ...(name ? { name } : {}), ...(wakeMethod ? { wakeMethod } : {}) }
+          : {},
+      );
       console.log(
         sub === "register" ? `Driver registered${name ? `: ${name}` : ""}` : "Driver unregistered",
       );

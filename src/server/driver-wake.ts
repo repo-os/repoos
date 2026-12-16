@@ -16,7 +16,10 @@ export type WakeSender = (method: string, message: string) => Promise<void>;
 export async function sendDriverWake(method: string, message: string): Promise<void> {
   if (method.startsWith("command:")) {
     const command = method.slice("command:".length);
-    await execAsync(command, { timeout: 15_000, env: { ...process.env, REPOOS_DRIVER_WAKE: message } });
+    await execAsync(command, {
+      timeout: 15_000,
+      env: { ...process.env, REPOOS_DRIVER_WAKE: message },
+    });
     return;
   }
   // The remote-control transports are intentionally not guessed: an unknown
@@ -42,10 +45,15 @@ export class DriverWakeQueue {
   onEvent(event: RepoEvent): void {
     const projected = projectBoardWatchEvent(event);
     if (!projected || projected.type === "attention.updated") return;
-    this.lines.add(`${projected.type}${projected.taskId ? ` #${projected.taskId}` : ""}: ${projected.cause}`);
+    this.lines.add(
+      `${projected.type}${projected.taskId ? ` #${projected.taskId}` : ""}: ${projected.cause}`,
+    );
     if (this.lines.size > MAX_LINES) this.lines.delete(this.lines.values().next().value!);
     if (!this.batchTimer) {
-      this.batchTimer = setTimeout(() => { this.batchTimer = undefined; void this.deliver(); }, this.batchMs);
+      this.batchTimer = setTimeout(() => {
+        this.batchTimer = undefined;
+        void this.deliver();
+      }, this.batchMs);
       this.batchTimer.unref?.();
     }
   }
@@ -53,24 +61,38 @@ export class DriverWakeQueue {
   private async deliver(): Promise<void> {
     if (this.sending || this.lines.size === 0) return;
     const registration = new DriverRegistrationStore(this.root).current(this.now());
-    if (!registration?.wakeMethod) { this.lines.clear(); return; }
+    if (!registration?.wakeMethod) {
+      this.lines.clear();
+      return;
+    }
     const delay = this.minIntervalMs - (this.now() - this.lastSent);
     if (delay > 0) {
-      this.retryTimer = setTimeout(() => { this.retryTimer = undefined; void this.deliver(); }, delay);
+      this.retryTimer = setTimeout(() => {
+        this.retryTimer = undefined;
+        void this.deliver();
+      }, delay);
       this.retryTimer.unref?.();
       return;
     }
     const batch = [...this.lines].slice(0, MAX_LINES);
     this.sending = true;
     try {
-      await this.sender(registration.wakeMethod, `RepoOS board events (do not start a watch; the server delivers these):\n${batch.join("\n")}`);
+      await this.sender(
+        registration.wakeMethod,
+        `RepoOS board events (do not start a watch; the server delivers these):\n${batch.join("\n")}`,
+      );
       for (const line of batch) this.lines.delete(line);
       this.lastSent = this.now();
       if (this.lines.size) void this.deliver();
     } catch {
       // Keep events queued through socket/command outages and retry with backoff.
-      this.retryTimer = setTimeout(() => { this.retryTimer = undefined; void this.deliver(); }, 30_000);
+      this.retryTimer = setTimeout(() => {
+        this.retryTimer = undefined;
+        void this.deliver();
+      }, 30_000);
       this.retryTimer.unref?.();
-    } finally { this.sending = false; }
+    } finally {
+      this.sending = false;
+    }
   }
 }

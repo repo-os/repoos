@@ -1722,7 +1722,9 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   };
   const unsubscribe = index.on(emitEvent);
   const driverWakeQueue = new DriverWakeQueue(config.root);
-  const unsubscribeDriverWake = isControlPlane ? index.on((event) => driverWakeQueue.onEvent(event)) : () => {};
+  const unsubscribeDriverWake = isControlPlane
+    ? index.on((event) => driverWakeQueue.onEvent(event))
+    : () => {};
 
   // Re-read `repoos.toml` when it changes on disk (#0681). A hand edit, or a
   // close-out merging a branch that added a `[[preview.targets]]`/services
