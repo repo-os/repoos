@@ -3,9 +3,6 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — Expiry replay proof is only simulated, and default instance isolation remains optional."
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -20,7 +17,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-16T13:21:24Z"
+updated_at: "2026-12-16T13:21:25Z"
 review_passes: 8
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -202,3 +199,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T13:04:27Z · status active→review
 - 2026-12-16T13:04:28Z · note: shots: skipped — visible change, no screenshots — the diff (33 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-16T13:21:24Z · note: review pass 12: needs some work
+- 2026-12-16T13:21:25Z · needs_input
