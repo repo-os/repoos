@@ -11,7 +11,7 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-16T12:53:34Z"
+updated_at: "2026-12-16T13:13:13Z"
 review_rounds: 1
 review_passes: 1
 handoff_signal_retry_count: 1
@@ -48,3 +48,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T12:53:32Z · note: review pass 1: needs some work
 - 2026-12-16T12:53:33Z · message_delivered: 1 message(s)
 - 2026-12-16T12:53:34Z · status review→active
+- 2026-12-16T13:13:13Z · body
