@@ -11,7 +11,7 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
-updated_at: "2026-12-16T13:41:18Z"
+updated_at: "2026-12-16T13:48:41Z"
 review_rounds: 2
 review_passes: 2
 handoff_signal_retry_count: 1
@@ -57,3 +57,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T13:31:19Z · message_delivered: 1 message(s)
 - 2026-12-16T13:31:19Z · status review→active
 - 2026-12-16T13:41:18Z · body
+- 2026-12-16T13:48:41Z · CTO nudge: held — handoff gate is running
