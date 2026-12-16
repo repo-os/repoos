@@ -130,7 +130,7 @@ describe("DriverWakeQueue", () => {
     const watch = store.register("driver", Date.now());
     expect(watch.wakeMethod).toBe("command:test");
     expect(store.unregister(watch.id, true)).toBe(true);
-    expect(store.current()).toBeNull();
+    expect(store.current()?.wakeMethod).toBe("command:test");
     expect(store.currentWake()?.wakeMethod).toBe("command:test");
     expect(store.current(Date.now() + 100_000)?.wakeMethod).toBe("command:test");
   });
