@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T16:36:56Z"
+updated_at: "2026-12-16T16:38:21Z"
 ---
 ## Problem
 
@@ -72,3 +72,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T16:36:55Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-16T16:36:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The second check is still waiting on remote validation with no error reported yet. I’m allowing the RepoOS check to finish; regardless of its result, I’ll leave the task active because Codex and Claude delivery and busy-thread gating are s… · stderr: Reading additional input from stdin... 2026-12-16T16:14:25.312231Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/built-in-driver-wake-deliver-board-event/docs/driver-notes.md: Re-read live board state before taking a…
 - 2026-12-16T16:36:56Z · message_delivered: 1 message(s)
+- 2026-12-16T16:38:21Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: **Blocked; not ready for handoff.** This work adds optional wake registration, event batching, and a `command:` sender. It does not implement the required Codex or Claude transports, or the busy-thread check, so the main acceptance criteri… · stderr: 2026-12-16T16:37:06.039063Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 20037 2026-12-16T16:38:20.414718Z ERROR codex_core::session: failed to record rollout items: thread 01a27fa0-6684-7602-abeb-f358469d1f4f not found
