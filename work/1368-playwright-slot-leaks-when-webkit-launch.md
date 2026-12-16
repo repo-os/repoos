@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-16T13:07:23Z"
+review_passes: 2
 id: "1368"
 title: "Playwright slot leaks when WebKit launch fails: every later screenshot waits forever"
 type: bug
@@ -9,12 +11,10 @@ assigned_to: ai
 created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-16T13:07:23Z"
 last_handoff_failure_fingerprint: check|reused check inputs changed during handoff — run the check again
 last_handoff_failure_sha: 8817a0ed25573c50d705f4bf32a1f2cbab035e4a
 review_rounds: 1
 routing_switches: 1
-review_passes: 1
 ---
 ## Problem
 `launchWebkit()` in `src/commands/ui-harness.ts` acquires a cross-process Playwright slot (`acquirePlaywrightSlot`, #0836) and only releases it (a) when `@playwright/test` cannot be required, or (b) from the wrapped `browser.close()`. If `playwright.webkit.launch({ headless: true })` itself throws (WebKit installed but host libraries missing, corrupt browser cache, launch timeout), the slot is never released. The holder pid is the long-lived `repoos serve` process, so the heartbeat stays fresh and the slot is never reclaimed as dead. Every later shot capture, UI handoff gate and ui-smoke run queues forever behind it.
@@ -103,3 +103,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T13:07:21Z · message_queued at 2026-12-16T13:07:21.359Z
 - 2026-12-16T13:07:21Z · handoff failed · task-file handoff failed at check · reused check inputs changed during handoff — run the check again
 - 2026-12-16T13:07:23Z · note: review pass 2: good to go
+
