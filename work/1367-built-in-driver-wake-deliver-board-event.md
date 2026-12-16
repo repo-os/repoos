@@ -2,16 +2,16 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: ready
+status: active
 priority: p2
 area: [core, server]
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T16:12:11Z"
+updated_at: "2026-12-16T16:12:14Z"
 ---
 ## Problem
 
@@ -65,3 +65,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-14T17:22:33Z · needs_input
 - 2026-12-15T17:08:10Z · status inbox→ready
 - 2026-12-16T16:12:11Z · cli_override, model_override
+- 2026-12-16T16:12:14Z · status ready→active, branch
