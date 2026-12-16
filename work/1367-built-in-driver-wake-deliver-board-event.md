@@ -115,3 +115,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T20:23:44Z · CTO nudge: held — handoff gate is running
 - 2026-12-16T20:34:47Z · body
 - 2026-12-16T20:52:20Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
+- 2026-12-16T20:58:47Z · note: handoff requested (cli)
