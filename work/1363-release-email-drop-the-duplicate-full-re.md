@@ -13,7 +13,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-16T10:42:08Z"
+updated_at: "2026-12-16T10:50:14Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1094.2s)"
 last_handoff_failure_sha: 5105c69825eac29f33de75bd238d1b828fefab9e
 review_rounds: 2
@@ -264,3 +264,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-16T10:38:49Z · message_delivered: 1 message(s)
 - 2026-12-16T10:39:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The latest handoff failed at the test step after 1094.2 seconds; the message does not identify the failing test. The engineer needs to inspect the check output, resolve the failure, and retry handoff. The review instructions keep this sess… · stderr: 2026-12-12T23:43:22.485115Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:43:47.214264Z ERROR codex_core::util: Custom tool call output is missing for call id: call_bd7997f2faf54a01b2c78d1ebc295b62 2026-12-12T23:44:20.202537Z ERROR codex_cor…
 - 2026-12-16T10:42:08Z · note: handoff requested (ui-review)
+- 2026-12-16T10:50:14Z · orphaned run process stopped · pid 91060 · bun run test · cpu 0s · age 11s
