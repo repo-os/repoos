@@ -133,8 +133,11 @@ describe("DriverWakeQueue", () => {
     const sender = vi.fn<WakeSender>(async () => {});
     const queue = new DriverWakeQueue(root(), sender, Date.now, 10, 100);
     queue.onEvent({
-      type: "board.alert", at: new Date().toISOString(), taskId: "99",
-      cause: "first line\nsecond line", evidence: {},
+      type: "board.alert",
+      at: new Date().toISOString(),
+      taskId: "99",
+      cause: "first line\nsecond line",
+      evidence: {},
     } as RepoEvent);
     await vi.advanceTimersByTimeAsync(10);
     const lines = (sender.mock.calls[0]?.[1] ?? "").split("\n");
