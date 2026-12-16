@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-16T12:13:20Z"
-review_passes: 6
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
@@ -19,6 +17,8 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-08-26T15:18:19Z"
+updated_at: "2026-12-16T13:21:27Z"
+review_passes: 6
 review_rounds: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -244,4 +244,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-16T12:13:18Z · note: review pass 9: needs some work
 - 2026-12-16T12:13:19Z · needs_input
 - 2026-12-16T12:13:19Z · needs_input
-
+- 2026-12-16T13:21:27Z · message_overdue: still queued after 60m without being delivered
