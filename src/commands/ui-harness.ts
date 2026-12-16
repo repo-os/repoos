@@ -176,9 +176,10 @@ export async function launchWebkit(opts: LaunchWebkitOptions = {}): Promise<Smok
       throw new Error("Cannot find module @playwright/test (not installed)");
     }
   }
+  const activePlaywright = playwright as SmokePlaywright;
   let browser: SmokeBrowser;
   try {
-    browser = await playwright.webkit.launch({ headless: true });
+    browser = await activePlaywright.webkit.launch({ headless: true });
   } catch (err) {
     releaseSlot?.();
     throw err;

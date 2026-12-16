@@ -3,7 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as crossProcessSlots from "../../core/cross-process-slots.js";
-import { acquireLocalCheckSlot } from "../../core/local-gates.js";
+import { acquireLocalCheckSlot, acquirePlaywrightSlot } from "../../core/local-gates.js";
 import {
   chmodSync,
   existsSync,
@@ -41,7 +41,11 @@ import {
   playwrightMaxConcurrent,
 } from "../../core/resource-limits.js";
 import { REPOOS_REMOTE_FALLBACK_DETAIL } from "../../server/pre-review-remote-gate.js";
-import { currentQueueMarkers, type LocalQueueMarker } from "../../core/local-queue-marker.js";
+import {
+  currentQueueMarkers,
+  readQueueMarkers,
+  type LocalQueueMarker,
+} from "../../core/local-queue-marker.js";
 import { spawnTestProcess } from "./helpers";
 
 const dirs: string[] = [];
@@ -784,6 +788,28 @@ esac
 });
 
 describe("playwright cross-process slots", () => {
+  it("clears the task queue marker when a Playwright slot wait times out", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-pw-queue-"));
+    dirs.push(root);
+    const config = cfg(root, 1);
+    config.cacheDir = ".repoos";
+    config.playwright = { maxConcurrent: 1 };
+    const env = { REPOOS_TASK_ID: "1368" };
+    const acquireSpy = vi
+      .spyOn(crossProcessSlots, "acquireCrossProcessSlot")
+      .mockImplementation(async (options) => {
+        options.onQueued?.(0, 1);
+        throw new Error("wait ended");
+      });
+
+    try {
+      await expect(acquirePlaywrightSlot(root, config, env)).rejects.toThrow("wait ended");
+      expect(readQueueMarkers(root, ".repoos")).toEqual([]);
+    } finally {
+      acquireSpy.mockRestore();
+    }
+  });
+
   it("never exceeds playwright.maxConcurrent", async () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-pw-slots-"));
     dirs.push(root);
