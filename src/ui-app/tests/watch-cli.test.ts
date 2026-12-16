@@ -157,7 +157,10 @@ it("registers a named listener only after connecting and unregisters on exit", a
       id: "lease",
       resume: true,
     });
-    expect(request).toHaveBeenCalledWith("POST", "/api/driver/unregister", { id: "lease" });
+    expect(request).toHaveBeenCalledWith("POST", "/api/driver/unregister", {
+      id: "lease",
+      preserveWake: true,
+    });
   } finally {
     vi.restoreAllMocks();
     await rm(root, { recursive: true, force: true });
@@ -200,7 +203,10 @@ it("retries driver registration after a reconnect when the first request fails",
   try {
     expect(await cmdWatch(["--needs-driver", "--once"])).toBe(0);
     expect(request.mock.calls.filter((call) => call[1] === "/api/driver/register")).toHaveLength(2);
-    expect(request).toHaveBeenCalledWith("POST", "/api/driver/unregister", { id: "lease" });
+    expect(request).toHaveBeenCalledWith("POST", "/api/driver/unregister", {
+      id: "lease",
+      preserveWake: true,
+    });
     expect(stream).toHaveBeenCalledTimes(2);
   } finally {
     vi.restoreAllMocks();
