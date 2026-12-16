@@ -2,7 +2,7 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: review
+status: active
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T22:00:42Z"
+updated_at: "2026-12-16T22:00:43Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 4c986b95645ab8192cc051ff1e4f397e74e3825e
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
