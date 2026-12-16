@@ -608,10 +608,11 @@ live activity log to the terminal).
 ### `repoos move prepare` / `repoos move rollback`
 
 Prepare an additive copy on another host with `repoos move prepare user@host:/absolute/path`.
-It refuses while task files are active, in review, or closing out. The source is
-never deleted or stopped. See [Moving a project](moving-a-project.md) for the
-full clone, secrets, cutover, and rollback procedure. `repoos move rollback`
-prints the safe manual switchback steps; it does not remotely stop a service.
+It requires a clean pushed branch, no linked worktrees, and no active, review,
+or closing-out tasks. It never deletes or stops the source. See
+[Moving a project](moving-a-project.md) for the clone, runtime state, cutover,
+and rollback procedure. `repoos move rollback user@host:/destination/path`
+stops the destination service and starts the source service.
 
 ### `repoos service` / `repoos service <subcommand>`
 
