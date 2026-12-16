@@ -13,7 +13,7 @@ branch: feat/release-email-drop-the-duplicate-full-re
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-12-12T18:29:36Z"
-updated_at: "2026-12-16T10:50:23Z"
+updated_at: "2026-12-16T10:50:24Z"
 last_handoff_failure_fingerprint: "check|repoos check failed: tests (1094.2s)"
 last_handoff_failure_sha: 5105c69825eac29f33de75bd238d1b828fefab9e
 review_rounds: 2
@@ -268,3 +268,4 @@ Code is in src/server/release-email.ts; fixtures in src/ui-app/tests/fixtures/re
 - 2026-12-16T10:50:22Z · orphaned run process stopped · pid 91067 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos-worktrees/feat/release-email-dro · cpu 2s · age 26s
 - 2026-12-16T10:50:23Z · orphaned run process stopped · pid 93762 · sleep 60 · cpu 0s · age 13s
 - 2026-12-16T10:50:23Z · orphaned run process stopped · pid 94204 · sleep 60 · cpu 0s · age 8s
+- 2026-12-16T10:50:24Z · orphaned run process stopped · pid 94337 · sleep 60 · cpu 0s · age 8s
