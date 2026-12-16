@@ -160,3 +160,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T23:00:29Z · CTO nudge: held — handoff gate is running
 - 2026-12-16T23:14:42Z · message_queued at 2026-12-16T23:14:42.911Z
 - 2026-12-16T23:14:43Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1367.md
+- 2026-12-16T23:14:43Z · message_delivered: 2 message(s)
