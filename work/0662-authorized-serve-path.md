@@ -3,9 +3,6 @@ id: "0662"
 title: Authorized serve path
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — Fixes are uncommitted; instance isolation and real expiry-replay proof remain missing.
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -188,3 +185,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T12:26:16Z · message_queued at 2026-12-16T12:26:16.133Z
 - 2026-12-16T12:26:16Z · note: shots: skipped — visible change, no screenshots — the diff (31 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-16T12:32:10Z · note: review pass 10: good to go
+- 2026-12-16T12:32:10Z · needs_input
