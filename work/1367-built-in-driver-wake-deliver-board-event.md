@@ -12,8 +12,6 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
 updated_at: "2026-12-16T20:58:47Z"
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: ae57dd2afc5d07e3ff19ccd80fe06d83003e1704
 last_check_failure: "repoos check at 2026-12-16T20:16:26.973Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 2
 review_passes: 2
@@ -116,3 +114,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T20:34:47Z · body
 - 2026-12-16T20:52:20Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-16T20:58:47Z · note: handoff requested (cli)
+
