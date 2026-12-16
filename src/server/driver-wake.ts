@@ -1,6 +1,9 @@
 /** Debounced advisory wake delivery for chat-based board drivers. */
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
+import { connect } from "node:net";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { DriverRegistrationStore } from "./driver-registration.js";
 import { projectBoardWatchEvent } from "./board-events.js";
 import type { RepoEvent } from "./live-index.js";
@@ -12,8 +15,91 @@ const MAX_LINES = 12;
 
 export type WakeSender = (method: string, message: string) => Promise<void>;
 
+type RpcMessage = {
+  id?: number;
+  result?: unknown;
+  error?: { message?: string };
+  method?: string;
+  params?: unknown;
+};
+
+/** One short-lived app-server connection per wake, matching Codex's JSONL IPC. */
+async function sendCodexThreadWake(threadId: string, message: string): Promise<void> {
+  const socketPath = join(
+    process.env.CODEX_HOME || join(homedir(), ".codex"),
+    "app-server-control",
+    "app-server-control.sock",
+  );
+  const socket = connect(socketPath);
+  let buffer = "";
+  let nextId = 0;
+  const pending = new Map<number, { resolve(value: unknown): void; reject(error: Error): void }>();
+  let settledError: Error | undefined;
+  socket.setEncoding("utf8");
+  socket.setTimeout(15_000);
+  socket.on("data", (chunk: string) => {
+    buffer += chunk;
+    for (;;) {
+      const newline = buffer.indexOf("\n");
+      if (newline < 0) break;
+      const line = buffer.slice(0, newline).trim();
+      buffer = buffer.slice(newline + 1);
+      if (!line) continue;
+      let response: RpcMessage;
+      try {
+        response = JSON.parse(line) as RpcMessage;
+      } catch {
+        continue;
+      }
+      if (typeof response.id !== "number") continue;
+      const waiter = pending.get(response.id);
+      if (!waiter) continue;
+      pending.delete(response.id);
+      if (response.error)
+        waiter.reject(new Error(response.error.message || "Codex app-server RPC failed"));
+      else waiter.resolve(response.result);
+    }
+  });
+  const fail = (error: Error) => {
+    settledError = error;
+    for (const waiter of pending.values()) waiter.reject(error);
+    pending.clear();
+  };
+  socket.on("error", fail);
+  socket.on("timeout", () => socket.destroy(new Error("Codex app-server socket timed out")));
+  socket.on("close", () => fail(settledError || new Error("Codex app-server socket closed")));
+  const rpc = (method: string, params: unknown): Promise<unknown> => {
+    const id = ++nextId;
+    return new Promise((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      socket.write(`${JSON.stringify({ id, method, params })}\n`);
+    });
+  };
+  try {
+    await rpc("initialize", {
+      clientInfo: { name: "repoos-driver-wake", title: "RepoOS driver wake", version: "1" },
+    });
+    socket.write(`${JSON.stringify({ method: "initialized" })}\n`);
+    const resumed = (await rpc("thread/resume", { threadId })) as {
+      thread?: { turns?: Array<{ status?: string }> };
+      turns?: Array<{ status?: string }>;
+    };
+    const turns = resumed?.thread?.turns ?? resumed?.turns ?? [];
+    if (turns.some((turn) => turn.status === "inProgress" || turn.status === "in_progress")) {
+      throw new Error("Codex thread is busy");
+    }
+    await rpc("turn/start", { threadId, input: [{ type: "text", text: message }] });
+  } finally {
+    socket.end();
+  }
+}
+
 /** Sender injection keeps tests isolated from real user chat sessions. */
 export async function sendDriverWake(method: string, message: string): Promise<void> {
+  if (method.startsWith("codex-thread:")) {
+    await sendCodexThreadWake(method.slice("codex-thread:".length), message);
+    return;
+  }
   if (method.startsWith("command:")) {
     const command = method.slice("command:".length);
     await execAsync(command, {
@@ -22,8 +108,8 @@ export async function sendDriverWake(method: string, message: string): Promise<v
     });
     return;
   }
-  // The remote-control transports are intentionally not guessed: an unknown
-  // or unavailable transport must leave the advisory events queued for retry.
+  // Claude remote-control sessions do not expose a supported local wake API;
+  // command: remains available for installations with an explicit bridge.
   throw new Error(`${method.split(":", 1)[0]} wake transport is unavailable`);
 }
 

@@ -307,9 +307,12 @@ Use `--once` to exit after the first batch, `--json` for one JSON object per
 line, and `--task <id>` to restrict output. Re-read live board state before
 taking action.
 
-An explicit registration may include `--wake "command:<shell>"`. The shell
-receives the advisory batch in `REPOOS_DRIVER_WAKE`; the message tells the chat
-driver not to start its own watch. Wake methods are stored in the server's
-gitignored `.repoos/` registration file. `codex-thread:<id>` and
-`claude-rc:<session>` are reserved method names; their transports are not yet
-implemented.
+An explicit registration may include `--wake "codex-thread:<id>"` to deliver a
+turn through the local Codex app-server control socket, or
+`--wake "command:<shell>"` to call an installed bridge. The shell receives the
+batch through `REPOOS_DRIVER_WAKE`. Wake methods live in the gitignored
+`.repoos/` registration file. Codex reconnects for each batch and leaves events
+queued while its thread has an in-progress turn or the socket is unavailable.
+The message tells the chat driver not to start its own watch. Claude remote
+control has no implemented transport yet; `claude-rc:<session>` is reserved,
+and an explicit `command:` bridge is the current option.
