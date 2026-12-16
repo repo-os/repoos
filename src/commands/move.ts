@@ -92,7 +92,9 @@ export async function cmdMove(args: string[]): Promise<void> {
   if (action === "rollback") {
     const sourceService = await getServiceStatus(root);
     if (!sourceService) {
-      console.error(c.red("Rollback refused: source service is not installed; destination was left running."));
+      console.error(
+        c.red("Rollback refused: source service is not installed; destination was left running."),
+      );
       process.exitCode = 1;
       return;
     }
@@ -221,7 +223,11 @@ export async function cmdMove(args: string[]): Promise<void> {
     ]).status !== 0
   ) {
     const cleaned = removeIncompleteDestination(remote, remotePath);
-    console.error(c.red(`Could not copy .env safely to the destination; source remains intact. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`));
+    console.error(
+      c.red(
+        `Could not copy .env safely to the destination; source remains intact. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`,
+      ),
+    );
     process.exitCode = 1;
     return;
   }
@@ -232,7 +238,11 @@ export async function cmdMove(args: string[]): Promise<void> {
     ).status !== 0
   ) {
     const cleaned = removeIncompleteDestination(remote, remotePath);
-    console.error(c.red(`Could not finalize .env permissions; source remains intact. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`));
+    console.error(
+      c.red(
+        `Could not finalize .env permissions; source remains intact. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`,
+      ),
+    );
     process.exitCode = 1;
     return;
   }
@@ -250,7 +260,11 @@ export async function cmdMove(args: string[]): Promise<void> {
   const sourceWasRunning = sourceService.status === "running";
   if (sourceWasRunning && !(await stopService(root)).ok) {
     const cleaned = removeIncompleteDestination(remote, remotePath);
-    console.error(c.red(`Could not stop source service for a consistent runtime-state snapshot. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`));
+    console.error(
+      c.red(
+        `Could not stop source service for a consistent runtime-state snapshot. ${cleaned ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`,
+      ),
+    );
     process.exitCode = 1;
     return;
   }
@@ -271,7 +285,11 @@ export async function cmdMove(args: string[]): Promise<void> {
   if (refuseBusyTasks(root, config.cacheDir)) {
     await restoreSource();
     if (!removeIncompleteDestination(remote, remotePath))
-      console.error(c.yellow("Could not remove the incomplete destination; remove it manually before retrying."));
+      console.error(
+        c.yellow(
+          "Could not remove the incomplete destination; remove it manually before retrying.",
+        ),
+      );
     return;
   }
   for (const relative of stateDirectories(config)) {
@@ -314,7 +332,9 @@ export async function cmdMove(args: string[]): Promise<void> {
         : "Source service restoration failed"
       : "Source service remains stopped as it was before migration";
     console.error(
-      c.yellow(`Destination build or service installation failed. ${recovery}. ${removeIncompleteDestination(remote, remotePath) ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`),
+      c.yellow(
+        `Destination build or service installation failed. ${recovery}. ${removeIncompleteDestination(remote, remotePath) ? "Incomplete destination removed." : "Incomplete destination cleanup failed; remove it manually before retrying."}`,
+      ),
     );
     process.exitCode = 1;
     return;

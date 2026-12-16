@@ -179,7 +179,12 @@ describe("repoos move", () => {
     });
     await cmdMove(["prepare", "nick@host:/srv/project"]);
     const calls = child.spawnSync.mock.calls as unknown as [string, string[]][];
-    expect(calls.some(([bin, argv]) => bin === "ssh" && argv[2]?.includes("rm -rf --") && argv[2]?.includes("/srv/project"))).toBe(true);
+    expect(
+      calls.some(
+        ([bin, argv]) =>
+          bin === "ssh" && argv[2]?.includes("rm -rf --") && argv[2]?.includes("/srv/project"),
+      ),
+    ).toBe(true);
     expect(error.mock.calls.flat().join(" ")).toContain("Incomplete destination removed");
   });
 
