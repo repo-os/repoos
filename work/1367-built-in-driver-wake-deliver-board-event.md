@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T23:00:29Z"
+updated_at: "2026-12-16T23:14:42Z"
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 2
@@ -158,3 +158,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T22:56:12Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-16T22:56:29Z · orphaned run process stopped · pid 54377 · /opt/homebrew/Cellar/bun/1.4.2/bin/bun /Users/nick/code/nick/repoos-worktrees/feat/built-in-driver-w · cpu 6s · age 18s
 - 2026-12-16T23:00:29Z · CTO nudge: held — handoff gate is running
+- 2026-12-16T23:14:42Z · message_queued at 2026-12-16T23:14:42.911Z
