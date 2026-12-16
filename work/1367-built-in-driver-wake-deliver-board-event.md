@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T16:43:43Z"
+updated_at: "2026-12-16T16:46:13Z"
 ---
 ## Problem
 
@@ -76,3 +76,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T16:38:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-16T16:40:00Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Blocked; I did not request handoff. The task’s required Codex and Claude wake transports and busy-thread check are still missing, so the feature is incomplete. The formatter-only verification retry is stuck at remote validation; the latest… · stderr: 2026-12-16T16:38:53.110951Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 98972 2026-12-16T16:39:58.978968Z ERROR codex_core::session: failed to record rollout items: thread 01a27fa0-6684-7602-abeb-f358469d1f4f not found
 - 2026-12-16T16:43:43Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-16T16:46:13Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Blocked; I’m not requesting handoff. The implementation still lacks Codex/Claude wake delivery and the check that prevents waking a busy thread, so the acceptance criteria aren’t met. `REPOOS_CHECK_CHANGED=main repoos check` is still runni… · stderr: 2026-12-16T16:46:11.271551Z ERROR codex_core::session: failed to record rollout items: thread 01a27fa0-6684-7602-abeb-f358469d1f4f not found 2026-12-16T16:46:11.272398Z ERROR codex_core::session: failed to record rollout items: thread 01a27fa0-6684-7602-abeb-f358469d1f4f not found
