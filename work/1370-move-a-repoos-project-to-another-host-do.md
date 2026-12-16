@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-16T13:54:15Z"
-review_passes: 3
 id: "1370"
 title: "Move a RepoOS project to another host: documented, scripted, with rollback"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — `repoos move` is shadowed by the existing `move`→`mv` alias, so the CLI never runs `cmdMove`."
@@ -16,6 +14,8 @@ branch: feat/move-a-repoos-project-to-another-host-do
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-15T16:33:32Z"
+updated_at: "2026-12-16T14:12:15Z"
+review_passes: 3
 review_rounds: 2
 handoff_signal_retry_count: 1
 ---
@@ -66,4 +66,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T13:50:50Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-16T13:54:14Z · note: review pass 3: needs some work
 - 2026-12-16T13:54:15Z · needs_input
-
+- 2026-12-16T14:12:15Z · status review→active
