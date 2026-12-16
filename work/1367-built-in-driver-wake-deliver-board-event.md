@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
-last_handoff_failure_sha: 4c986b95645ab8192cc051ff1e4f397e74e3825e
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
@@ -13,7 +11,9 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T21:28:48Z"
+updated_at: "2026-12-16T21:33:34Z"
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 4c986b95645ab8192cc051ff1e4f397e74e3825e
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 2
@@ -130,4 +130,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T21:25:27Z · note: handoff requested (cli)
 - 2026-12-16T21:28:44Z · CTO nudge: held — handoff gate is running
 - 2026-12-16T21:28:48Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
-
+- 2026-12-16T21:33:34Z · note: handoff requested (ui-review)
