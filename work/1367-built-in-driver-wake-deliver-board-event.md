@@ -132,3 +132,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T21:28:48Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-16T21:33:34Z · note: handoff requested (ui-review)
 - 2026-12-16T21:34:34Z · message_queued at 2026-12-16T21:34:34.000Z
+- 2026-12-16T21:34:34Z · handoff failed · ui-review handoff failed at commit · could not clear the staging index: fatal: Unable to create '/Users/nick/code/nick/repoos/.git/worktrees/built-in-driver-wake-deliver-board-event/index.lock': File exists. · Another git process seems to be running in this repository, or the lock file may be stale
