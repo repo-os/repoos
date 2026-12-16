@@ -179,3 +179,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T11:35:03Z · status active→review
 - 2026-12-16T11:35:05Z · note: shots: skipped — visible change, no screenshots — the diff (30 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-16T11:52:36Z · message_queued at 2026-12-16T11:52:36.335Z
+- 2026-12-16T11:52:36Z · handoff failed · ui-review handoff failed at check · repoos check failed: staleness — src/core/storage/neon.test.ts(237,33): error TS2345: Argument of type '{ prefix: string; }' is not assignable to parameter of type 'Pick<NeonStorageCredentials, "prefix" | "repositoryId">'.
