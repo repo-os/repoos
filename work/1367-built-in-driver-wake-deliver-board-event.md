@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-16T16:33:43Z"
+updated_at: "2026-12-16T16:33:44Z"
 ---
 ## Problem
 
@@ -67,3 +67,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T16:12:14Z · status ready→active, branch
 - 2026-12-16T16:24:05Z · body
 - 2026-12-16T16:33:43Z · message_queued at 2026-12-16T16:33:43.684Z
+- 2026-12-16T16:33:44Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
