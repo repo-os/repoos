@@ -76,3 +76,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T12:02:46Z · CTO nudge: held — handoff gate is running
 - 2026-12-16T12:17:41Z · status active→review
 - 2026-12-16T12:17:42Z · message_queued at 2026-12-16T12:17:42.293Z
+- 2026-12-16T12:17:42Z · note: shots: skipped — visible change, no screenshots — the diff (6 changed paths) matches no capture target; configure a target or record a manual visual check
