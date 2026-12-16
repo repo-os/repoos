@@ -41,3 +41,4 @@ Read docs/adr/0009-remote-engineer-sessions.md, user-docs/remote-engineers.md an
 - 2026-12-16T12:45:18Z · body
 - 2026-12-16T12:48:40Z · CTO nudge: held — handoff gate is running
 - 2026-12-16T12:48:56Z · status active→review
+- 2026-12-16T12:48:56Z · message_queued at 2026-12-16T12:48:56.696Z
