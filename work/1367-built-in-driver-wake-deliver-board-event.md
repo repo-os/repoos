@@ -1,4 +1,6 @@
 ---
+last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
+last_handoff_failure_sha: 4c986b95645ab8192cc051ff1e4f397e74e3825e
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
@@ -128,3 +130,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-16T21:25:27Z · note: handoff requested (cli)
 - 2026-12-16T21:28:44Z · CTO nudge: held — handoff gate is running
 - 2026-12-16T21:28:48Z · handoff failed · task-file handoff failed at check · server-side finalization timed out (deadline exceeded)
+
