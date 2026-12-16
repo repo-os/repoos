@@ -205,3 +205,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T13:21:25Z · needs_input
 - 2026-12-16T13:21:25Z · needs_input
 - 2026-12-16T13:21:28Z · message_queued at 2026-12-16T13:21:28.015Z
+- 2026-12-16T13:21:28Z · handoff failed · ui-review handoff failed at validate · unexpected error: could not determine the dirty state of the checkout: git status exceeded its time budget
