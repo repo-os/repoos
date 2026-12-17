@@ -177,3 +177,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T00:53:33Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-17T00:53:34Z · message_queued at 2026-12-17T00:53:34.230Z
 - 2026-12-17T00:53:34Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1367.md
+- 2026-12-17T00:53:34Z · message_delivered: 3 message(s)
