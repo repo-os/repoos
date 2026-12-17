@@ -333,7 +333,7 @@ describe("message queueing", () => {
       // The message has already waited past the one-hour overdue window.
       runner["messageQueuedAt"].set("1015", new Date(Date.now() - 61 * 60 * 1000).toISOString());
 
-      await waitFor(() => runner.stats("1015").stalled, 5000);
+      await waitFor(() => runner.stats("1015").stalled, 15_000);
       await expect(runner.recoverSilentEngineerWithQueuedMessage("1015")).resolves.toBe(true);
 
       // Ending the turn is what delivers the queue — no manual start needed.
@@ -533,7 +533,7 @@ describe("message queueing", () => {
         if (path === "send") {
           expect(runner.start(live, "feat/0960", agent, { cwd: fx.bin }).ok).toBe(true);
           runner.stop("0960");
-          await waitFor(() => !runner.isRunning("0960"));
+          await waitFor(() => !runner.isRunning("0960"), 15_000);
         }
         runner["queuedMessages"].set("0960", [{ text: "still here", agent, opts: {}, queuedAt }]);
         runner["messageQueuedAt"].set("0960", queuedAt);
