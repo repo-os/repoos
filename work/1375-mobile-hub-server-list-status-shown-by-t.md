@@ -1,10 +1,8 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-17T14:18:00.688Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
-status: review
+status: active
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: aaaccf76
 priority: p1
@@ -15,7 +13,9 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T14:18:00Z"
+updated_at: "2026-12-17T14:18:48Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-17T14:18:00.688Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
 ---
 ## Problem
@@ -63,4 +63,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T14:17:57Z · message_queued at 2026-12-17T14:17:57.215Z
 - 2026-12-17T14:17:58Z · note: review pass 2: good to go
 - 2026-12-17T14:18:00Z · message_delivered: 1 message(s)
-
+- 2026-12-17T14:18:48Z · status review→active
