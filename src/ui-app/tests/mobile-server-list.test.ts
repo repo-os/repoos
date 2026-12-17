@@ -91,7 +91,7 @@ describe("mobile hub server list", () => {
     expect(wrapper.find('[data-testid="hub-add-server"]').exists()).toBe(true);
   });
 
-  it("shows every status in an accessible icon state and keeps the rows scrollable", () => {
+  it("shows distinct accessible status glyphs and keeps the rows scrollable", () => {
     const wrapper = mountList({
       reachability: { a: "reachable", b: "unreachable", c: "checking" },
     });
@@ -102,6 +102,11 @@ describe("mobile hub server list", () => {
       "Server status: Checking…",
     ]);
     expect(wrapper.findAll(".server-status-mark")).toHaveLength(3);
+    expect(wrapper.findAll("[data-status-icon]").map((icon) => icon.attributes("data-status-icon"))).toEqual([
+      "reachable",
+      "unreachable",
+      "checking",
+    ]);
     expect(wrapper.find(".reachability").exists()).toBe(false);
     const list = wrapper.find(".server-list");
     expect(list.element.tagName).toBe("UL");
@@ -110,9 +115,9 @@ describe("mobile hub server list", () => {
     expect(wrapper.find(".picker-actions").element.parentElement).toBe(list.element.parentElement);
     const unknown = mountList();
     expect(unknown.find(".server-avatar").attributes("aria-label")).toBe(
-      "Server status: Status unknown",
+      "Server status: Unknown",
     );
-    expect(unknown.find(".server-status-mark").exists()).toBe(true);
+    expect(unknown.find("[data-status-icon]").attributes("data-status-icon")).toBe("unknown");
   });
 
   it("opens a server on tap and edits it from the ⋮ menu", async () => {

@@ -86,7 +86,7 @@ function statusLabel(state: ReachabilityState | undefined): string {
   if (state === "reachable") return "Reachable";
   if (state === "unreachable") return "Unreachable";
   if (state === "checking") return "Checking…";
-  return "Status unknown";
+  return "Unknown";
 }
 
 function detachPointerListeners() {
@@ -379,10 +379,10 @@ onBeforeUnmount(() => {
               <Server v-if="platform === 'android'" :size="20" />
               <template v-else>{{ server.name.slice(0, 1).toUpperCase() }}</template>
               <span class="server-status-mark" aria-hidden="true">
-                <Check v-if="reachability[server.id] === 'reachable'" :size="11" />
-                <X v-else-if="reachability[server.id] === 'unreachable'" :size="11" />
-                <LoaderCircle v-else-if="reachability[server.id] === 'checking'" :size="11" />
-                <CircleHelp v-else :size="11" />
+                <Check v-if="reachability[server.id] === 'reachable'" :size="11" data-status-icon="reachable" />
+                <X v-else-if="reachability[server.id] === 'unreachable'" :size="11" data-status-icon="unreachable" />
+                <LoaderCircle v-else-if="reachability[server.id] === 'checking'" :size="11" data-status-icon="checking" />
+                <CircleHelp v-else :size="11" data-status-icon="unknown" />
               </span>
             </span>
             <span class="server-meta">
