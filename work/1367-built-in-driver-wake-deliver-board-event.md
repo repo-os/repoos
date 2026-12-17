@@ -232,3 +232,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T07:12:11Z · message_queued at 2026-12-17T07:12:11.512Z
 - 2026-12-17T08:22:16Z · status review→active
 - 2026-12-17T08:22:27Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-17T08:22:27Z · message_delivered: 1 message(s)
