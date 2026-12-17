@@ -2,7 +2,7 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — Wake queue listens only to `index.on`, missing emitEvent-only board events, and runtime wake registration never reconci…"
@@ -14,7 +14,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T04:53:52Z"
+updated_at: "2026-12-17T06:54:01Z"
 last_handoff_failure_fingerprint: check|server-side finalization timed out (deadline exceeded)
 last_handoff_failure_sha: 1bbcb10da6f71101a43b09461a8737c2285c126c
 review_passes: 3
@@ -226,3 +226,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T04:53:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code unknown · last assistant: The rerun passed: all 274 changed-path test files, UI smoke, and the remaining docs build completed successfully. I’m restoring the engineering report draft now; then I’ll request handoff so RepoOS can finalize it against this checked tree. · stderr: 2026-12-17T02:09:58.428931Z ERROR codex_core::util: Custom tool call output is missing for call id: call_cefbd378637e4e97a0b3fc49fdac2997 2026-12-17T02:09:58.429144Z ERROR codex_core::util: Custom tool call output is missing for call id: call_51355ddd19be4fe2b7f3a58442f6a65f 2026-12-17T02:10:12.206067Z ERROR codex_cor…
 - 2026-12-17T04:53:50Z · status active→review
 - 2026-12-17T04:53:51Z · message_delivered: 5 message(s)
+- 2026-12-17T06:54:01Z · status active→review
