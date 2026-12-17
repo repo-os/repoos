@@ -15,7 +15,7 @@ model_override: gpt-6-luna
 review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T16:32:02Z"
-updated_at: "2026-10-28T13:28:37Z"
+updated_at: "2026-12-17T09:52:20Z"
 review_passes: 3
 review_rounds: 2
 last_check_failure: "repoos check at 2026-10-04T23:41:37.441Z: server-side finalization timed out (deadline exceeded)"
