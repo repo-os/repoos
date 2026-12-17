@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T01:11:46Z"
+updated_at: "2026-12-17T01:15:55Z"
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 2
@@ -183,3 +183,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T01:11:11Z · message_queued at 2026-12-17T01:11:10.990Z
 - 2026-12-17T01:11:12Z · handoff failed · ui-review handoff failed at validate · unexpected error: git worker worktree-path timed out after 9000ms
 - 2026-12-17T01:11:46Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-17T01:15:55Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
