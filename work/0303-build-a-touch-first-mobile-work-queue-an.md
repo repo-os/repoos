@@ -12,8 +12,10 @@ depends_on: ["0302"]
 assigned_to: ai
 created_by: ""
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-08-26T16:45:58Z"
-updated_at: "2026-11-19T13:53:56Z"
+updated_at: "2026-12-17T09:52:21Z"
 ---
 ## Problem
 
@@ -50,3 +52,4 @@ Read `docs/mobile-ux-strategy.md` and the connected-server shell contract in tas
 - 2026-10-07T14:00:01Z · needs_input
 - 2026-10-07T14:01:49Z · body
 - 2026-11-19T13:53:56Z · archived: Superseded by ADR 0011: the server-served web UI provides the phone layout inside a connected server.
+- 2026-12-17T09:52:21Z · cli_override, model_override
