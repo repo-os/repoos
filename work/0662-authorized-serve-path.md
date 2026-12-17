@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 960331
+last_close_out_gate_at: "2026-12-17T15:44:00.487Z"
 id: "0662"
 title: Authorized serve path
 type: feature
@@ -20,7 +22,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-17T04:41:16Z"
+updated_at: "2026-12-17T15:44:00Z"
 review_passes: 9
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
@@ -208,3 +210,5 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-16T13:21:28Z · handoff failed · ui-review handoff failed at validate · unexpected error: could not determine the dirty state of the checkout: git status exceeded its time budget
 - 2026-12-16T14:35:36Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-17T04:41:16Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-17T15:44:00Z · close-out gate completed in 960s
+
