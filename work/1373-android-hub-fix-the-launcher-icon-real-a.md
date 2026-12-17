@@ -11,7 +11,7 @@ branch: feat/android-hub-fix-the-launcher-icon-real-a
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T05:53:25Z"
-updated_at: "2026-12-17T06:38:12Z"
+updated_at: "2026-12-17T06:38:13Z"
 ---
 ## Problem
 On Android the Hub launcher icon is cut through by launcher masks (circle, squircle), showing light slivers, and the system splash shows the same clipped circle. The old icon uses `mipmap/ic_launcher_foreground.png`, which is the whole square icon, as the adaptive foreground. Nick supplied a designed fix: a real vector adaptive icon, a themed monochrome icon, and a short animated "Trace" splash.
@@ -47,3 +47,4 @@ Area `mobile`. The XML parses and was rendered offline but has NOT run on a phon
 - 2026-12-17T05:53:52Z · status ready→active, branch
 - 2026-12-17T06:31:19Z · CTO nudge: held — handoff gate is running
 - 2026-12-17T06:38:12Z · status active→review
+- 2026-12-17T06:38:13Z · message_queued at 2026-12-17T06:38:13.256Z
