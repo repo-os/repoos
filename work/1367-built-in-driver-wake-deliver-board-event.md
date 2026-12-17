@@ -2,7 +2,7 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — Wake queue listens only to `index.on`, missing emitEvent-only board events, and runtime wake registration never reconci…"
@@ -14,7 +14,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T01:52:59Z"
+updated_at: "2026-12-17T01:53:00Z"
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
@@ -200,4 +200,3 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T01:52:13Z · status review→active
 - 2026-12-17T01:52:25Z · message_delivered: 1 message(s)
 - 2026-12-17T01:52:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS confirms task #1367’s handoff passed (`step: done`). The worktree is clean, and there’s no local review report for #1367 to address. Since the task is already in review, I left the reviewed branch unchanged. · stderr: Reading additional input from stdin...
-- 2026-12-17T01:52:59Z · status active→review
