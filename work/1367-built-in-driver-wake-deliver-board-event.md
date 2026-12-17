@@ -14,7 +14,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T02:42:17Z"
+updated_at: "2026-12-17T02:42:18Z"
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
@@ -206,3 +206,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T02:09:46Z · message_delivered: 1 message(s)
 - 2026-12-17T02:12:17Z · note: handoff requested (ui-review)
 - 2026-12-17T02:42:17Z · message_queued at 2026-12-17T02:42:17.568Z
+- 2026-12-17T02:42:18Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
