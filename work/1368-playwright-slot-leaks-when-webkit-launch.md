@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-16T14:12:26Z"
+updated_at: "2026-12-17T04:41:16Z"
 review_passes: 2
 last_handoff_failure_fingerprint: check|reused check inputs changed during handoff — run the check again
 last_handoff_failure_sha: 8817a0ed25573c50d705f4bf32a1f2cbab035e4a
@@ -104,3 +104,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T13:07:21Z · handoff failed · task-file handoff failed at check · reused check inputs changed during handoff — run the check again
 - 2026-12-16T13:07:23Z · note: review pass 2: good to go
 - 2026-12-16T14:12:26Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-17T04:41:16Z · message_overdue: still queued after 60m without being delivered
