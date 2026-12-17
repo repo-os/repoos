@@ -39,6 +39,9 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 
 ![Server list today: red/green text line per item, list does not scroll or fit, two bottom buttons](/api/tasks/1375/attachments/att_a25d40e2-2a53-47eb-93d5-9d2b0cf95a46.png)
 ![Add server page (where the tailnet button should move)](/api/tasks/1375/attachments/att_49403e30-8d9d-4706-aedc-94a0b21e5830.png)
+![Hub server list (3 servers): status badge on each server icon (green check = reachable), no status text line, single Add server button. Rendered headless, 390x560, ?fixture=many](/api/tasks/1375/attachments/att_83fa3271-9a2b-4489-9c7d-b67f2cfa2fa3.png)
+![Unreachable server: red badge on the icon instead of red text. Headless, ?fixture=unreachable](/api/tasks/1375/attachments/att_b1614eac-3947-44c7-af04-e770eea1a997.png)
+![Add server page with the Find servers on my tailnet button moved here. Headless, via Add server](/api/tasks/1375/attachments/att_4dc244b2-1ca7-4988-9cfc-3b18ad014e73.png)
 
 ## Activity
 
@@ -87,3 +90,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T15:24:06Z · note: review pass 5: needs some work
 - 2026-12-17T15:24:07Z · needs_input
 - 2026-12-17T15:26:42Z · orphaned run process stopped · pid 62150 · /Users/nick/.vite-plus/js_runtime/node/26.15.0/bin/node /Users/nick/code/nick/repoos-worktrees/feat/ · cpu 1s · age 10s
+- 2026-12-17T15:27:25Z · screenshots
