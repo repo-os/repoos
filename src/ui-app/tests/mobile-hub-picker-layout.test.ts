@@ -21,6 +21,19 @@ function ruleBody(selector: string): string {
 }
 
 describe("mobile hub server picker at phone width", () => {
+  it("lets the server list shrink into the viewport and scroll independently", () => {
+    const body = ruleBody(".server-list");
+    expect(body).toContain("min-height: 0");
+    expect(body).toContain("overflow-y: auto");
+    expect(body).toContain("flex: 1");
+  });
+
+  it("makes tailnet discovery fill the Add server form width", () => {
+    const body = ruleBody(".form-scroll .btn-ghost.block");
+    expect(body).toContain("width: 100%");
+    expect(body).toContain("margin: 0");
+  });
+
   it.each([
     [".server-row", "min-width: 0"],
     [".server-meta", "min-width: 0"],
