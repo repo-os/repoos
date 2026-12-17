@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T01:02:20Z"
+updated_at: "2026-12-17T01:06:46Z"
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 review_passes: 2
@@ -179,3 +179,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T00:53:34Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1367.md
 - 2026-12-17T00:53:34Z · message_delivered: 3 message(s)
 - 2026-12-17T01:02:20Z · note: handoff requested (ui-review)
+- 2026-12-17T01:06:46Z · CTO nudge: held — handoff gate is running
