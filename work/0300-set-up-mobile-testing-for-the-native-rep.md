@@ -15,7 +15,7 @@ branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-17T15:46:26Z"
+updated_at: "2026-12-17T19:01:06Z"
 last_close_out_gate_ms: 1212031
 last_close_out_gate_at: "2026-12-17T15:45:56.165Z"
 review_passes: 6
@@ -248,3 +248,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-17T04:41:15Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-17T15:45:56Z · close-out gate completed in 1212s
 - 2026-12-17T15:46:26Z · status done→done, release:success
+- 2026-12-17T19:01:06Z · message_dropped: 1 queued message(s) discarded — task is done
