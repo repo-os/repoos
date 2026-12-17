@@ -1,18 +1,14 @@
 ---
-last_close_out_gate_ms: 1212031
-last_close_out_gate_at: "2026-12-17T15:45:56.165Z"
 id: "0300"
 title: Set up mobile testing for the native RepoOS Hub
 type: feature
-status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — Required XCTest/Espresso bridge and biometric cases are still skipped placeholders, and changed screens have no visual …"
+status: done
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
 area: mobile
 story: RepoOS Hub for Mobile
+merged_commit: 15d0721341d328eeb82b13a2e978d0aac453670e
 assigned_to: ai
 created_by: ""
 branch: feat/set-up-mobile-testing-for-the-native-rep
@@ -20,6 +16,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-08-26T15:18:19Z"
 updated_at: "2026-12-17T15:45:56Z"
+last_close_out_gate_ms: 1212031
+last_close_out_gate_at: "2026-12-17T15:45:56.165Z"
 review_passes: 6
 review_rounds: 2
 review_failed_report_retries: 0
