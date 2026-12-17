@@ -11,7 +11,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T09:35:54Z"
+updated_at: "2026-12-17T09:35:55Z"
 last_close_out_gate_ms: 807726
 last_close_out_gate_at: "2026-12-17T09:35:53.410Z"
 review_passes: 5
@@ -241,5 +241,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T09:14:05Z · note: review pass 5: good to go
 - 2026-12-17T09:14:06Z · needs_input
 - 2026-12-17T09:35:53Z · close-out gate completed in 808s
-
-
+- 2026-12-17T09:35:55Z · message_queued at 2026-12-17T09:35:55.752Z
