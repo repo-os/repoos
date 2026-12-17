@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-17T14:18:00.688Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
@@ -61,3 +63,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T14:17:57Z · message_queued at 2026-12-17T14:17:57.215Z
 - 2026-12-17T14:17:58Z · note: review pass 2: good to go
 - 2026-12-17T14:18:00Z · message_delivered: 1 message(s)
+
