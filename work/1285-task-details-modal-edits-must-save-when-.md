@@ -16,7 +16,7 @@ branch: feat/task-details-modal-edits-must-save-when-
 cli_override: claude code
 model_override: haiku
 created_at: "2026-11-22T18:21:14Z"
-updated_at: "2026-12-16T10:14:09Z"
+updated_at: "2026-12-17T04:41:14Z"
 review_rounds: 1
 review_passes: 1
 ---
@@ -154,3 +154,4 @@ Modal and draft code is in src/ui-app/src/components/TaskDrawer.vue (metaModalOp
 - 2026-12-12T12:51:38Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-12T17:20:57Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-16T10:14:09Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-17T04:41:14Z · message_overdue: still queued after 60m without being delivered
