@@ -1,0 +1,12 @@
+{
+  "taskId": "1367",
+  "round": 8,
+  "at": "2026-12-17T04:49:18.215Z",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "branch": "feat/built-in-driver-wake-deliver-board-event",
+  "baseSha": "c63f9f4d095691ddbc82dde3f298e1c27ffa283b",
+  "sourceSha": "1bbcb10da6f71101a43b09461a8737c2285c126c",
+  "wordCount": 222,
+  "markdown": "## TL;DR\nThe RepoOS server now delivers debounced wake messages itself to chat-based drivers (a Codex thread or a Claude inbox) when a needs-driver board event happens, replacing the external wake script. Review round 3's bugs on wake queue start order, optional-path gating, the Claude inbox contract and busy-thread gating are addressed.\n\n## Work and rationale\nAdded server-side driver wake delivery: registering a driver with a wake method queues needs-driver events, batches bursts into one wake inside a window, sends at most one wake per minimum interval, waits while the thread has a turn in progress, and queues events during a socket outage for one later batch. The wake queue now starts after the control plane is listening and follows the needs-driver selection. The Claude inbox sender checks for a turn in progress and follows the inbox contract.\n\n## Approaches tried\nKept the batching, minimum-interval and busy-wait behaviour from the working prototype script and moved it into the server so no sidecar process is needed.\n\n## Challenges and blockers\nEarlier handoffs failed from machine load, a transient git index lock when the engineer and the handoff overlapped, and a headless UI smoke timeout unrelated to this change.\n\n## Key learnings\nHandoff retries must not overlap with a live engineer turn, and the report draft is consumed on handoff, so it must exist again before each retry.\n\n## Generated change summary\n\nBase tree: `c63f9f4d095691ddbc82dde3f298e1c27ffa283b`\nSource tree: `e86f66ebf359cf51b8ad819c3d9efa09f7e73d08`\n\n- M src/ui-app/tests/cli-control-api.test.ts: +1 / −1\n- M src/ui-app/tests/message-queueing.test.ts: +3 / −3"
+}

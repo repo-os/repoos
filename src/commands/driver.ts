@@ -7,6 +7,8 @@
  */
 import { c } from "../cli/colors.js";
 import { RepoOsApi, RepoOsApiError } from "../cli/repoos-api.js";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 interface CommonOpts {
   json: boolean;
@@ -323,9 +325,11 @@ export async function cmdDriver(args: string[]): Promise<number> {
   const sub = args[0];
   if (sub === "register" || sub === "unregister") {
     let name: string | undefined;
+    let wakeMethod: string | undefined;
     let port: number | undefined;
     for (let i = 1; i < args.length; i++) {
       if (args[i] === "--as" && sub === "register") name = args[++i]?.trim();
+      else if (args[i] === "--wake" && sub === "register") wakeMethod = args[++i]?.trim();
       else if (args[i] === "--port") port = Number(args[++i]);
       else {
         printErr(`Unknown argument: ${args[i]}`);
@@ -333,16 +337,45 @@ export async function cmdDriver(args: string[]): Promise<number> {
       }
       if (
         (args[i - 1] === "--as" && (!name || name.startsWith("--"))) ||
+        (args[i - 1] === "--wake" && (!wakeMethod || wakeMethod.startsWith("--"))) ||
         (args[i - 1] === "--port" && (!Number.isInteger(port) || port! <= 0))
       ) {
         printErr("Invalid option value");
         return 1;
       }
     }
+    const wakeEndpoint = wakeMethod?.startsWith("claude-rc:")
+      ? process.env.CLAUDE_CODE_MESSAGING_SOCKET && process.env.CLAUDE_CODE_MESSAGING_TOKEN
+        ? {
+            socketPath: process.env.CLAUDE_CODE_MESSAGING_SOCKET,
+            token: process.env.CLAUDE_CODE_MESSAGING_TOKEN,
+            sessionRegistryPath: join(
+              process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude"),
+              "sessions",
+            ),
+          }
+        : null
+      : undefined;
+    if (wakeMethod?.startsWith("claude-rc:") && !wakeEndpoint) {
+      printErr(
+        "Register claude-rc from inside the target Claude Code session so its inbox socket is available",
+      );
+      return 1;
+    }
     const api = new RepoOsApi({ port });
     try {
       await ensureServer(api);
-      await api.requestOk("POST", `/api/driver/${sub}`, name ? { name } : {});
+      await api.requestOk(
+        "POST",
+        `/api/driver/${sub}`,
+        name || wakeMethod
+          ? {
+              ...(name ? { name } : {}),
+              ...(wakeMethod ? { wakeMethod } : {}),
+              ...(wakeEndpoint ? { wakeEndpoint } : {}),
+            }
+          : {},
+      );
       console.log(
         sub === "register" ? `Driver registered${name ? `: ${name}` : ""}` : "Driver unregistered",
       );
@@ -354,7 +387,7 @@ export async function cmdDriver(args: string[]): Promise<number> {
   }
   if (sub !== "brief") {
     printErr(
-      "Usage: repoos driver brief [--json] [--port N] | register [--as <name>] [--port N] | unregister [--port N]",
+      "Usage: repoos driver brief [--json] [--port N] | register [--as <name>] [--wake <method>] [--port N] | unregister [--port N]",
     );
     return 1;
   }

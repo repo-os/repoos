@@ -2,9 +2,10 @@
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: review
+status: done
 priority: p2
 area: [core, server]
+merged_commit: aceb2ee4697c419e31448e10be360c0ce5b8cb11
 assigned_to: ai
 created_by: t@t
 branch: feat/built-in-driver-wake-deliver-board-event

@@ -873,7 +873,14 @@ if (!fs.existsSync(${JSON.stringify(marker)})) {
           resumePreamble: "RECOVERY INSTRUCTION #0869",
         }).ok,
       ).toBe(true);
-      await waitFor(() => existsSync(dump), "resumed turn argv");
+      await waitFor(() => {
+        if (!existsSync(dump)) return false;
+        try {
+          return Array.isArray(JSON.parse(readFileSync(dump, "utf8")));
+        } catch {
+          return false;
+        }
+      }, "resumed turn argv");
       const argv = JSON.parse(readFileSync(dump, "utf8")) as string[];
       const mission = argv.join("\n");
       expect(mission).toContain("queued follow-up");

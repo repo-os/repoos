@@ -1,4 +1,7 @@
 import { resumePendingReleaseEmails } from "./release-email.js";
+import { DriverWakeQueue } from "./driver-wake.js";
+import { RepoOsApi } from "../cli/repoos-api.js";
+import { driverItems } from "../commands/watch.js";
 /**
  * The RepoOS local server. Dependency-free: built on the Node/Bun `http`
  * module (Bun implements the same API, so this runs unchanged on both).
@@ -1611,9 +1614,11 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
 
   // active SSE clients
   const clients = new Set<ServerResponse>();
+  let driverWakeQueue: DriverWakeQueue | null = null;
   const emitEvent = (e: RepoEvent) => {
     // A drained runner unblocks a deferred reload immediately (0066).
     reload?.onEvent(e);
+    driverWakeQueue?.onEvent(e);
     const frame = `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`;
     for (const res of clients) {
       try {
@@ -1720,6 +1725,13 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
     bumpAttention();
   };
   const unsubscribe = index.on(emitEvent);
+  driverWakeQueue = isControlPlane
+    ? new DriverWakeQueue(config.root, undefined, undefined, undefined, undefined, () =>
+        driverItems(new RepoOsApi({ root: config.root, port: requestedPort })),
+      )
+    : null;
+  driverWakeQueue?.start();
+  const unsubscribeDriverWake = () => driverWakeQueue?.stop();
 
   // Re-read `repoos.toml` when it changes on disk (#0681). A hand edit, or a
   // close-out merging a branch that added a `[[preview.targets]]`/services
@@ -4893,6 +4905,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         repoos,
         logger,
         emitEvent: (e: RepoEvent) => {
+          driverWakeQueue?.onEvent(e);
           for (const client of clients) {
             try {
               client.write(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`);
@@ -4901,6 +4914,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
             }
           }
         },
+        reconcileDriverWake: () => driverWakeQueue?.reconcile(),
         closeOutLock,
         rootLock,
         jobCoordinator,
@@ -5090,6 +5104,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         offGitMutation();
         try {
           unsubscribe();
+          unsubscribeDriverWake();
         } catch {
           /* ignore */
         }
@@ -5220,6 +5235,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
           // with a paid-for idle VM as short as possible.
           void remoteValidator?.dispose();
           unsubscribe();
+          unsubscribeDriverWake();
           unsubscribeCleanup();
           unsubscribeNotifications();
           unsubscribeCTOEvents();
