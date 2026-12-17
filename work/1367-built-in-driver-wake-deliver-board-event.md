@@ -15,8 +15,6 @@ updated_at: "2026-12-17T09:35:54Z"
 last_close_out_gate_ms: 807726
 last_close_out_gate_at: "2026-12-17T09:35:53.410Z"
 review_passes: 5
-last_handoff_failure_fingerprint: check|reused check inputs changed during handoff — run the check again
-last_handoff_failure_sha: 7bde730111ab64b25c3b1160944698d94c3f2923
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 handoff_signal_retry_count: 1
@@ -243,4 +241,5 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T09:14:05Z · note: review pass 5: good to go
 - 2026-12-17T09:14:06Z · needs_input
 - 2026-12-17T09:35:53Z · close-out gate completed in 808s
+
 
