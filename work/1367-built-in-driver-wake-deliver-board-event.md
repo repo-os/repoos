@@ -200,3 +200,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T01:52:13Z · status review→active
 - 2026-12-17T01:52:25Z · message_delivered: 1 message(s)
 - 2026-12-17T01:52:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: RepoOS confirms task #1367’s handoff passed (`step: done`). The worktree is clean, and there’s no local review report for #1367 to address. Since the task is already in review, I left the reviewed branch unchanged. · stderr: Reading additional input from stdin...
+- 2026-12-17T01:53:00Z · note: handoff requested (cli)
