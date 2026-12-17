@@ -28,7 +28,6 @@ const emit = defineEmits<{
   add: [];
   edit: [server: ServerEntry];
   reorder: [id: string, toIndex: number];
-  discover: [];
   refresh: [];
 }>();
 

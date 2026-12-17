@@ -318,7 +318,6 @@ async function onLockScope(scope: "reopen" | "server") {
         @add="startAdd"
         @edit="openSheet"
         @reorder="onReorder"
-        @discover="startDiscovery"
         @refresh="refreshServerList"
       />
 
