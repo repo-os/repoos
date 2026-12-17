@@ -14,7 +14,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T16:31:37Z"
+updated_at: "2026-12-17T16:33:04Z"
 last_close_out_gate_ms: 1142364
 last_close_out_gate_at: "2026-12-17T16:31:37.793Z"
 review_passes: 6
@@ -95,4 +95,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T15:28:37Z · note: review pass 6: good to go
 - 2026-12-17T15:52:32Z · close-out gate completed in 505s
 - 2026-12-17T16:31:37Z · close-out gate completed in 1142s
-
+- 2026-12-17T16:33:04Z · status done→done, release:success
