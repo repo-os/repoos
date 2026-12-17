@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RepoOS Hub splash icon for the Android 12+ system splash: the fixed adaptive launcher icon,
+     its layers scaled from 108dp to the 288dp splash canvas and masked to the 192dp circle the system shows.
+     The static drawable is the finished icon (Android 8-11 show it without motion). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group android:name="tile" android:pivotX="144" android:pivotY="144">
+        <group android:name="ringclip">
+            <clip-path android:pathData="M144,48 A96,96 0 1,1 144,240 A96,96 0 1,1 144,48 Z" />
+            <group android:name="ring" android:pivotX="144" android:pivotY="144">
+                <path android:name="ringfill"
+                    android:pathData="M28,28 L260,28 L260,260 L28,260 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="sweep" android:centerX="144" android:centerY="144">
+                        <item android:offset="0.0000" android:color="#FF6045BF" />
+                        <item android:offset="0.4444" android:color="#FF0678B3" />
+                        <item android:offset="0.9444" android:color="#FF6B3FC0" />
+                        <item android:offset="1.0000" android:color="#FF6045BF" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+        </group>
+        <path android:name="tilebg"
+            android:pathData="M125.333,69.333 L162.667,69.333 C193.595,69.333 218.667,94.405 218.667,125.333 L218.667,162.667 C218.667,193.595 193.595,218.667 162.667,218.667 L125.333,218.667 C94.405,218.667 69.333,193.595 69.333,162.667 L69.333,125.333 C69.333,94.405 94.405,69.333 125.333,69.333 Z"
+            android:fillColor="#FFEEF0F6" />
+    </group>
+    <group android:name="hexes">
+        <path android:name="hex0_o"
+            android:pathData="M144,89.867 L121.6,103.867 L121.6,131.867 L144,145.867 L166.4,131.867 L166.4,103.867 Z"
+            android:strokeColor="#FF0678B3" android:strokeWidth="6.160"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <group android:name="bars0" android:pivotX="144.000" android:pivotY="117.867">
+            <path
+                android:pathData="M144,103.867 L144,131.867 M132.8,110.867 L132.8,124.867 M155.2,110.867 L155.2,124.867"
+                android:strokeColor="#FF6B3FC0" android:strokeWidth="4.760"
+                android:strokeLineCap="round" />
+        </group>
+        <path android:name="hex1_o"
+            android:pathData="M117.867,136.533 L95.467,150.533 L95.467,178.533 L117.867,192.533 L140.267,178.533 L140.267,150.533 Z"
+            android:strokeColor="#FF0678B3" android:strokeWidth="6.160"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <group android:name="bars1" android:pivotX="117.867" android:pivotY="164.533">
+            <path
+                android:pathData="M117.867,150.533 L117.867,178.533 M106.667,157.533 L106.667,171.533 M129.067,157.533 L129.067,171.533"
+                android:strokeColor="#FF6B3FC0" android:strokeWidth="4.760"
+                android:strokeLineCap="round" />
+        </group>
+        <path android:name="hex2_o"
+            android:pathData="M170.133,136.533 L147.733,150.533 L147.733,178.533 L170.133,192.533 L192.533,178.533 L192.533,150.533 Z"
+            android:strokeColor="#FF0678B3" android:strokeWidth="6.160"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <group android:name="bars2" android:pivotX="170.133" android:pivotY="164.533">
+            <path
+                android:pathData="M170.133,150.533 L170.133,178.533 M158.933,157.533 L158.933,171.533 M181.333,157.533 L181.333,171.533"
+                android:strokeColor="#FF6B3FC0" android:strokeWidth="4.760"
+                android:strokeLineCap="round" />
+        </group>
+    </group>
+</vector>

@@ -145,22 +145,12 @@ func writePNG(_ image: NSImage, size: Int, opaque: Bool = false, to url: URL) th
 
 let root = URL(fileURLWithPath: CommandLine.arguments[0])
   .deletingLastPathComponent().deletingLastPathComponent()
-let android = root.appendingPathComponent("android/app/src/main/res")
-for (density, pixels, adaptivePixels) in [
-  ("mdpi", 48, 108), ("hdpi", 72, 162), ("xhdpi", 96, 216),
-  ("xxhdpi", 144, 324), ("xxxhdpi", 192, 432),
-] {
-  let dir = android.appendingPathComponent("mipmap-\(density)")
-  try writePNG(icon(size: pixels), size: pixels, to: dir.appendingPathComponent("ic_launcher.png"))
-  try writePNG(icon(size: pixels), size: pixels, to: dir.appendingPathComponent("ic_launcher_round.png"))
-  // Adaptive icon foreground occupies the center safe zone so circular and squircle masks
-  // cannot clip the ring or any of the three marks.
-  let foreground = icon(size: adaptivePixels, insetFraction: 0.18)
-  try writePNG(foreground, size: adaptivePixels, to: dir.appendingPathComponent("ic_launcher_foreground.png"))
-}
+// The Android launcher icon is the adaptive icon in res/mipmap-anydpi-v26, built from the vector
+// layers res/drawable/ic_hub_launcher_{background,foreground,monochrome}.xml (gradient ring as the
+// background layer, tile + hexes inside the 66dp safe zone). minSdk is 26, so no launcher PNGs are needed.
 
 let iosDir = root.appendingPathComponent("ios/App/App/Assets.xcassets/AppIcon.appiconset")
 try writePNG(icon(size: 1024, opaque: true), size: 1024, opaque: true, to: iosDir.appendingPathComponent("AppIcon-512@2x.png"))
 let devIcon = root.appendingPathComponent("resources/icon.png")
 try writePNG(icon(size: 1024, opaque: true), size: 1024, opaque: true, to: devIcon)
-fputs("Generated Android launcher densities, iOS AppIcon, and mobile dev icon.\n", stderr)
+fputs("Generated iOS AppIcon and mobile dev icon.\n", stderr)
