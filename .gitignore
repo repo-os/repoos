@@ -6,6 +6,7 @@
 !.repoos/canary.txt
 node_modules/
 coverage/
+mobile/test-results/
 
 # local scratch (diagnostic logs) — never commit
 var/

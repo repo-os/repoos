@@ -1,0 +1,24 @@
+{
+  "originHash" : "93a90ac3c7241996b60637b6b09afc0677827f00e8e4eff40d37ba557469915c",
+  "pins" : [
+    {
+      "identity" : "capacitor-swift-pm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ionic-team/capacitor-swift-pm.git",
+      "state" : {
+        "revision" : "4f71d0b979f2f957326f04353eca7604ee937e1e",
+        "version" : "8.5.0"
+      }
+    },
+    {
+      "identity" : "osinappbrowserlib-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/OutSystems/OSInAppBrowserLib-iOS.git",
+      "state" : {
+        "revision" : "dba78d3eb49df762896aaa527f2a2581f9066c8f",
+        "version" : "2.3.2"
+      }
+    }
+  ],
+  "version" : 3
+}

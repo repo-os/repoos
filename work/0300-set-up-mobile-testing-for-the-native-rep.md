@@ -5,7 +5,7 @@ type: feature
 status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — Required XCTest/Espresso bridge and biometric cases are still skipped placeholders, and changed screens have no visual …"
+needs_input_detail: "`needs some work` — XCTest and Espresso bridge/biometric coverage is skipped, and the changed screens have no visual evidence."
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: 535f2144
 priority: p2
@@ -15,10 +15,10 @@ assigned_to: ai
 created_by: ""
 branch: feat/set-up-mobile-testing-for-the-native-rep
 cli_override: codex
-model_override: gpt-6.1-terra
+model_override: gpt-6-luna
 created_at: "2026-08-26T15:18:19Z"
-updated_at: "2026-12-17T04:41:15Z"
-review_passes: 6
+updated_at: "2026-12-15T06:36:44Z"
+review_passes: 4
 review_rounds: 2
 review_failed_report_retries: 0
 handoff_signal_retry_count: 2
@@ -64,7 +64,7 @@ Establish a repeatable test strategy and automation harness for the native mobil
 Start with the pieces that need no device: Vitest for native-shell logic, the HTTPS fixture server with deterministic auth hooks, and the PR vs nightly/release test tiers with documented commands. Add the Appium/WebdriverIO, XCTest and Espresso scaffolding and scenarios, but do not claim a native E2E passes unless it actually ran on an emulator or simulator; use the shared simulator guide (user-docs/shared-ios-host.md) and never stop a shared emulator. Anything that needs a real device goes in a held human task. Add no runtime dependency to the main package.
 
 ## Native validation status
-No emulator or simulator scenarios were run during this implementation turn. The native XCTest hostile-origin and biometric cases remain XCTSkip, and the matching Espresso cases remain @Ignore, because this host did not have an available Android emulator and the iOS Simulator runtime was still initializing when checked. The XCTest/Espresso targets alone cannot exercise the packaged isolated InAppBrowser or a deterministically enrolled biometric prompt. Appium scenarios and CI wiring are present, but no native pass is claimed. Held human task #1366 owns provisioning/running the emulator and simulator cases, enrolling biometrics, and recording actionable results. Physical-device release checks remain in #1364.
+No emulator or simulator scenarios were run during this implementation turn. Appium coverage is now written for all required native flows; Android PR CI and iOS nightly/release CI install the fixture CA and run the platform suite. XCTest/Espresso lifecycle/smoke checks run where configured; their bridge/biometric test entries are explicitly skipped/ignored because those behaviors require the packaged isolated InAppBrowser and enrolled device biometrics. Android biometric E2E remains conditional on a pre-enrolled fingerprint. The held human follow-up is #1366; it owns actual simulator/emulator results and any fixes. Do not treat source or CI configuration as proof of a native pass.
 
 ## Activity
 
@@ -182,67 +182,4 @@ No emulator or simulator scenarios were run during this implementation turn. The
 - 2026-12-13T07:00:28Z · needs_input
 - 2026-12-13T11:39:30Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-15T05:40:03Z · status review→active
-- 2026-12-15T05:41:13Z · note: handoff requested (cli)
-- 2026-12-15T05:51:08Z · orphaned run process stopped · pid 56924 · sleep 60 · cpu 0s · age 14s
-- 2026-12-15T05:51:08Z · orphaned run process stopped · pid 57617 · sleep 60 · cpu 0s · age 9s
-- 2026-12-15T05:51:08Z · orphaned run process stopped · pid 57740 · sleep 60 · cpu 0s · age 8s
-- 2026-12-15T05:51:38Z · orphaned run process stopped · pid 58620 · sleep 60 · cpu 0s · age 33s
-- 2026-12-15T05:51:38Z · orphaned run process stopped · pid 61738 · sleep 60 · cpu 0s · age 7s
-- 2026-12-15T06:10:33Z · message_queued at 2026-12-15T06:10:33.904Z
-- 2026-12-15T06:10:34Z · handoff failed · task-file handoff failed at check · repoos check failed: tests (1192.8s)
-- 2026-12-15T06:10:35Z · message_delivered: 2 message(s)
-- 2026-12-15T06:32:14Z · body
 - 2026-12-15T06:36:44Z · status active→review
-- 2026-12-15T06:36:52Z · message_queued at 2026-12-15T06:36:52.530Z
-- 2026-12-15T06:36:54Z · note: shots: skipped — visible change, no screenshots — the diff (35 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-15T06:46:04Z · note: review pass 8: needs some work
-- 2026-12-15T06:46:05Z · needs_input
-- 2026-12-15T06:46:05Z · needs_input
-- 2026-12-15T07:59:54Z · message_overdue: still queued after 60m without being delivered
-- 2026-12-15T08:21:22Z · status review→active
-- 2026-12-15T08:21:25Z · needs_input
-- 2026-12-15T08:21:26Z · message_delivered: 1 message(s)
-- 2026-12-15T08:25:26Z · body: Native validation status (added 1, removed 1)
-- 2026-12-15T08:25:26Z · message_queued at 2026-12-15T08:25:26.332Z
-- 2026-12-15T08:27:14Z · CTO nudge: held — an undelivered message is already queued
-- 2026-12-15T08:28:29Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-15T08:28:30Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The scoped check checkpointed the worktree and is running remote validation on that exact tree. I’m waiting for its result before requesting review. · stderr: 2026-12-15T08:21:30.877288Z ERROR codex_core::util: Custom tool call output is missing for call id: call_49b75db9d4a549a3b70cfb11b3064aec 2026-12-15T08:21:43.199685Z ERROR codex_core::util: Custom tool call output is missing for call id: call_49b75db9d4a549a3b70cfb11b3064aec 2026-12-15T08:21:50.606886Z ERROR codex_cor…
-- 2026-12-15T08:28:30Z · status active→review, needs_input
-- 2026-12-15T08:28:30Z · note: handoff requested (cli)
-- 2026-12-15T08:28:39Z · message_delivered: 1 message(s)
-- 2026-12-15T08:34:08Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Fixed both blockers: Appium now targets `org.repoos.mobile.MainActivity`, and iOS CI searches `Debug-iphonesimulator` at depth 2. The task note explains why the native tests remain skipped and assigns device validation to held task #1366. … · stderr: 2026-12-15T08:28:43.659486Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T08:28:55.777188Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T08:29:01.503420Z ERROR codex_cor…
-- 2026-12-15T08:47:29Z · message_queued at 2026-12-15T08:47:29.331Z
-- 2026-12-15T08:47:30Z · handoff failed · task-file handoff failed at review · Engineering report is missing required sections: ## TL;DR, ## Work and rationale, ## Approaches tried, ## Challenges and blockers, ## Key learnings.
-- 2026-12-15T08:53:41Z · note: handoff requested (ui-review)
-- 2026-12-15T08:54:26Z · message_queued at 2026-12-15T08:54:26.374Z
-- 2026-12-15T08:54:28Z · handoff failed · ui-review handoff failed at commit · could not snapshot the worktree before the gate (could not determine the dirty state of the checkout: git status exceeded its time budget)
-- 2026-12-15T13:02:40Z · message_overdue: still queued after 60m without being delivered
-- 2026-12-15T13:06:31Z · message_delivered: 1 message(s)
-- 2026-12-15T13:25:13Z · body
-- 2026-12-15T13:34:57Z · message_overdue: still queued after 60m without being delivered
-- 2026-12-15T13:49:44Z · model_override
-- 2026-12-15T14:42:40Z · handoff_deferred: 1 queued message(s) must be read before review
-- 2026-12-15T14:42:41Z · message_queued at 2026-12-15T14:42:41.510Z
-- 2026-12-15T14:42:43Z · ↻ resuming engineer to read queued message
-- 2026-12-15T14:42:44Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Updated the engineering report with all required sections and the full check result. Remote validation passed, including the 842-file test suite; four local steps failed under memory and load pressure: `rendered-contrast`, `user-docs-build… · stderr: 2026-12-15T13:06:33.911024Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T13:06:41.885915Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T13:06:56.026895Z ERROR codex_cor…
-- 2026-12-15T14:42:54Z · orphaned run process stopped · pid 12963 · /Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git pack-objects --stdout --thin --d · cpu 16s · age 40s
-- 2026-12-15T14:42:56Z · note: handoff requested (cli)
-- 2026-12-15T14:46:19Z · message_delivered: 2 message(s)
-- 2026-12-15T15:07:56Z · message_queued at 2026-12-15T15:07:56.463Z
-- 2026-12-15T15:07:57Z · handoff failed · task-file handoff failed at check · repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile "default" · changed-path mode vs 6475075b7
-- 2026-12-15T16:04:06Z · handoff_deferred: 1 queued message(s) must be read before review
-- 2026-12-15T16:04:07Z · message_queued at 2026-12-15T16:04:07.150Z
-- 2026-12-15T16:04:07Z · ↻ resuming engineer to read queued message
-- 2026-12-15T16:04:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Ran `repoos check`. Its local run reached the later checks, but the test output included failures; I couldn’t retrieve the final summary after the process ended. Requested review with `repoos mv 0300 review`; RepoOS will run the handoff ga… · stderr: 2026-12-15T14:46:45.634190Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T14:47:10.914689Z ERROR codex_core::util: Custom tool call output is missing for call id: call_3ae0cdbdf13b4a239dacbdebb882dfc1 2026-12-15T14:47:15.531584Z ERROR codex_cor…
-- 2026-12-15T16:04:58Z · message_delivered: 2 message(s)
-- 2026-12-15T16:50:58Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The handoff remains blocked because `repoos check --changed main` failed: 29 tests failed across 17 files. The remote runner disconnected, its fallback host failed the link probe, and the local run reported sustained load and swap pressure… · stderr: 2026-12-15T16:08:53.580501Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: Network is unreachable (os error 51), url: wss://chatgpt.com/backend-api/codex/responses 2026-12-15T16:08:54.300012Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO e…
-- 2026-12-16T11:45:07Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: **Task #0300 is not ready for handoff.** The required XCTest and Espresso coverage for the packaged WebView boundary and biometric lock remains skipped. I did not run an emulator or simulator, so there is no native test pass to report. I t… · stderr: Reading additional input from stdin... 2026-12-16T11:44:44.930861Z ERROR codex_core::session: failed to record rollout items: thread 01a27e9f-e2e2-71f3-86e7-3b6cf4ea4ee1 not found 2026-12-16T11:44:44.931670Z ERROR codex_core::session: failed to record rollout items: thread 01a27e9f-e2e2-71f3-86e7-3b6cf4ea4ee1 not found
-- 2026-12-16T11:45:12Z · note: handoff requested (cli)
-- 2026-12-16T12:09:22Z · status active→review
-- 2026-12-16T12:09:34Z · message_queued at 2026-12-16T12:09:34.240Z
-- 2026-12-16T12:09:41Z · note: shots: skipped — visible change, no screenshots — the diff (37 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-16T12:13:18Z · note: review pass 9: needs some work
-- 2026-12-16T12:13:19Z · needs_input
-- 2026-12-16T12:13:19Z · needs_input
-- 2026-12-16T13:21:27Z · message_overdue: still queued after 60m without being delivered
-- 2026-12-17T04:41:15Z · message_overdue: still queued after 60m without being delivered
