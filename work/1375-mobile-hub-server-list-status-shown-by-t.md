@@ -49,3 +49,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:28:03Z · status active→review
 - 2026-12-17T13:28:04Z · note: Task body is underspecified: missing sections: Acceptance criteria
 - 2026-12-17T13:28:04Z · message_queued at 2026-12-17T13:28:04.407Z
+- 2026-12-17T13:28:04Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
