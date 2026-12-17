@@ -197,6 +197,38 @@ describe("duplicate servers", () => {
 });
 
 describe("add-server error announcement", () => {
+  it("offers tailnet discovery on the Add server page", async () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "web",
+      },
+    });
+    await wrapper.find('[data-testid="hub-find-tailnet"]').trigger("click");
+    expect(wrapper.emitted("discover")).toHaveLength(1);
+  });
+
+  it("keeps tailnet discovery off the edit-server page", () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "edit",
+        name: "dev",
+        url: "https://dev.repoos.org",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "web",
+      },
+    });
+
+    expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(false);
+  });
+
   it("announces the inline error so a failed Save is read aloud", () => {
     const wrapper = mount(AddServerView, {
       props: {
