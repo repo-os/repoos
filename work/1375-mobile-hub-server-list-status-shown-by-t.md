@@ -13,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T15:19:05Z"
+updated_at: "2026-12-17T15:19:06Z"
 last_check_failure: "repoos check at 2026-12-17T14:50:40.789Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
 ---
@@ -78,3 +78,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T15:02:35Z · note: handoff requested (ui-review)
 - 2026-12-17T15:19:05Z · status active→review
 - 2026-12-17T15:19:05Z · note: Task body is underspecified: missing sections: Acceptance criteria
+- 2026-12-17T15:19:06Z · message_queued at 2026-12-17T15:19:06.045Z
