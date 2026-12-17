@@ -8,8 +8,10 @@ area: mobile
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-17T05:53:25Z"
-updated_at: "2026-12-17T05:53:26Z"
+updated_at: "2026-12-17T05:53:30Z"
 ---
 ## Problem
 On Android the Hub launcher icon is cut through by launcher masks (circle, squircle), showing light slivers, and the system splash shows the same clipped circle. The old icon uses `mipmap/ic_launcher_foreground.png`, which is the whole square icon, as the adaptive foreground. Nick supplied a designed fix: a real vector adaptive icon, a themed monochrome icon, and a short animated "Trace" splash.
@@ -40,3 +42,4 @@ Area `mobile`. The XML parses and was rendered offline but has NOT run on a phon
 
 - 2026-12-17T05:53:25Z · created · t@t
 - 2026-12-17T05:53:26Z · screenshots
+- 2026-12-17T05:53:30Z · cli_override, model_override
