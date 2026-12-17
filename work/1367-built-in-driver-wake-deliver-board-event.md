@@ -3,6 +3,9 @@ id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — Wake queue misses emitEvent-only board events, including review-ready, and never reconciles when a wake method is regis…"
 priority: p2
 area: [core, server]
 assigned_to: ai
@@ -226,4 +229,5 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T06:54:01Z · status active→review
 - 2026-12-17T06:54:05Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-17T07:12:07Z · note: review pass 4: needs some work
+- 2026-12-17T07:12:08Z · needs_input
 - 2026-12-17T07:12:08Z · needs_input
