@@ -3,9 +3,6 @@ id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
 status: review
-needs_input: true
-needs_input_reason: evidence-gap-exhausted
-needs_input_detail: "- Missing handoff capture of the Hub server picker showing status glyphs on avatars, scrollable rows, and the single Add server button (`shots: skipped`; no mobile capture target is configured, and no offscreen render is attached). - Missing handoff capture of the Add server page showing the moved \"Find servers on my tailnet\" button. - No concrete device/simulator visual check is recorded in the task or engineering report; engineer states no device was used. Held human task #1376 exists (\"Not yet performed\"), as the spec requested, but does not provide the evidence yet."
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: aaaccf76
 priority: p1
@@ -16,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T15:27:25Z"
+updated_at: "2026-12-17T15:27:32Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-17T14:50:40.789Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 ---
@@ -91,3 +88,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T15:24:07Z · needs_input
 - 2026-12-17T15:26:42Z · orphaned run process stopped · pid 62150 · /Users/nick/.vite-plus/js_runtime/node/26.15.0/bin/node /Users/nick/code/nick/repoos-worktrees/feat/ · cpu 1s · age 10s
 - 2026-12-17T15:27:25Z · screenshots
+- 2026-12-17T15:27:32Z · needs_input (evidence-gap-exhausted) cleared for review again by human
