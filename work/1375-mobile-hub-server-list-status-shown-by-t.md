@@ -1,6 +1,6 @@
 ---
-last_close_out_gate_ms: 504839
-last_close_out_gate_at: "2026-12-17T15:52:32.735Z"
+last_close_out_gate_ms: 1142364
+last_close_out_gate_at: "2026-12-17T16:31:37.793Z"
 id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
@@ -15,7 +15,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T15:52:32Z"
+updated_at: "2026-12-17T16:31:37Z"
 review_passes: 6
 last_check_failure: "repoos check at 2026-12-17T14:50:40.789Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 ---
@@ -93,4 +93,5 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T15:27:32Z · needs_input (evidence-gap-exhausted) cleared for review again by human
 - 2026-12-17T15:28:37Z · note: review pass 6: good to go
 - 2026-12-17T15:52:32Z · close-out gate completed in 505s
+- 2026-12-17T16:31:37Z · close-out gate completed in 1142s
 
