@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-17T01:43:09Z"
-review_passes: 3
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — Wake queue listens only to `index.on`, missing emitEvent-only board events, and runtime wake registration never reconci…"
@@ -16,6 +14,8 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
+updated_at: "2026-12-17T01:52:13Z"
+review_passes: 3
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
 handoff_signal_retry_count: 1
@@ -197,4 +197,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T01:34:53Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-17T01:43:09Z · note: review pass 3: needs some work
 - 2026-12-17T01:43:09Z · needs_input
-
+- 2026-12-17T01:52:13Z · status review→active
