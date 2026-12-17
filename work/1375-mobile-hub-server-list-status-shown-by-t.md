@@ -13,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T14:46:36Z"
+updated_at: "2026-12-17T14:46:38Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-17T14:18:00.688Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
@@ -70,3 +70,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T14:34:24Z · queued message undelivered for 8m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-17T14:34:25Z · message_delivered: 1 message(s)
 - 2026-12-17T14:46:36Z · status active→review
+- 2026-12-17T14:46:38Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
