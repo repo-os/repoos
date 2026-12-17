@@ -12,7 +12,7 @@ branch: feat/android-hub-fix-the-launcher-icon-real-a
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T05:53:25Z"
-updated_at: "2026-12-17T08:10:17Z"
+updated_at: "2026-12-17T08:10:50Z"
 last_close_out_gate_ms: 1376281
 last_close_out_gate_at: "2026-12-17T08:10:17.746Z"
 review_passes: 1
@@ -55,4 +55,4 @@ Area `mobile`. The XML parses and was rendered offline but has NOT run on a phon
 - 2026-12-17T06:38:14Z · note: shots: skipped — visible change, no screenshots — the diff (50 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-17T06:39:54Z · note: review pass 1: good to go
 - 2026-12-17T08:10:17Z · close-out gate completed in 1376s
-
+- 2026-12-17T08:10:50Z · status done→done, release:success
