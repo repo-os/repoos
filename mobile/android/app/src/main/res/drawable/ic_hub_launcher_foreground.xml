@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RepoOS Hub launcher icon, foreground layer: the light tile with the three-hex cluster.
+     Tile 56dp (corner 21dp) sits inside the 66dp safe zone, so circle, squircle and rounded masks
+     all leave an even gradient ring around it and never cut the hexes. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M47,26 L61,26 C72.598,26 82,35.402 82,47 L82,61 C82,72.598 72.598,82 61,82 L47,82 C35.402,82 26,72.598 26,61 L26,47 C26,35.402 35.402,26 47,26 Z"
+        android:fillColor="#FFEEF0F6" />
+    <path
+        android:pathData="M54,33.7 L45.6,38.95 L45.6,49.45 L54,54.7 L62.4,49.45 L62.4,38.95 Z"
+        android:strokeColor="#FF0678B3" android:strokeWidth="2.310"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M54,38.95 L54,49.45 M49.8,41.575 L49.8,46.825 M58.2,41.575 L58.2,46.825"
+        android:strokeColor="#FF6B3FC0" android:strokeWidth="1.785"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M44.2,51.2 L35.8,56.45 L35.8,66.95 L44.2,72.2 L52.6,66.95 L52.6,56.45 Z"
+        android:strokeColor="#FF0678B3" android:strokeWidth="2.310"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M44.2,56.45 L44.2,66.95 M40,59.075 L40,64.325 M48.4,59.075 L48.4,64.325"
+        android:strokeColor="#FF6B3FC0" android:strokeWidth="1.785"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M63.8,51.2 L55.4,56.45 L55.4,66.95 L63.8,72.2 L72.2,66.95 L72.2,56.45 Z"
+        android:strokeColor="#FF0678B3" android:strokeWidth="2.310"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M63.8,56.45 L63.8,66.95 M59.6,59.075 L59.6,64.325 M68,59.075 L68,64.325"
+        android:strokeColor="#FF6B3FC0" android:strokeWidth="1.785"
+        android:strokeLineCap="round" />
+</vector>

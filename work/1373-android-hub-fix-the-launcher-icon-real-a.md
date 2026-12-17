@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-17T06:39:55Z"
-review_passes: 1
 id: "1373"
 title: "Android Hub: fix the launcher icon (real adaptive icon) and add the animated Trace splash screen"
 type: feature
@@ -13,6 +11,7 @@ branch: feat/android-hub-fix-the-launcher-icon-real-a
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T05:53:25Z"
+updated_at: "2026-12-17T06:38:11Z"
 ---
 ## Problem
 On Android the Hub launcher icon is cut through by launcher masks (circle, squircle), showing light slivers, and the system splash shows the same clipped circle. The old icon uses `mipmap/ic_launcher_foreground.png`, which is the whole square icon, as the adaptive foreground. Nick supplied a designed fix: a real vector adaptive icon, a themed monochrome icon, and a short animated "Trace" splash.
@@ -46,9 +45,4 @@ Area `mobile`. The XML parses and was rendered offline but has NOT run on a phon
 - 2026-12-17T05:53:30Z · cli_override, model_override
 - 2026-12-17T05:53:37Z · status inbox→ready
 - 2026-12-17T05:53:52Z · status ready→active, branch
-- 2026-12-17T06:31:19Z · CTO nudge: held — handoff gate is running
-- 2026-12-17T06:38:12Z · status active→review
-- 2026-12-17T06:38:13Z · message_queued at 2026-12-17T06:38:13.256Z
-- 2026-12-17T06:38:14Z · note: shots: skipped — visible change, no screenshots — the diff (50 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-17T06:39:54Z · note: review pass 1: good to go
-
+- 2026-12-17T06:38:11Z · status active→review
