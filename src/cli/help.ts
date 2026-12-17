@@ -283,9 +283,9 @@ export const GROUPS: readonly CommandGroup[] = [
       {
         name: "driver",
         usage:
-          "driver brief [--json] [--port N] | driver register [--as <name>] [--port N] | driver unregister [--port N]",
+          "driver brief [--json] [--port N] | driver register [--as <name>] [--wake <method>] [--port N] | driver unregister [--port N]",
         desc: "Show the board brief or register and unregister a driver",
-        flags: "--as · --json · --port",
+        flags: "--as · --wake · --json · --port",
       },
       {
         name: "rm",

@@ -80,6 +80,11 @@ export async function runBoardWatchLoop(
 
 const occurrenceIds = new WeakMap<BoardWatchEvent, string>();
 
+/** Stable identity shared by the terminal watcher and server wake queue. */
+export function driverItemIdentity(item: BoardWatchEvent): string {
+  return occurrenceIds.get(item) ?? item.cause;
+}
+
 class DriverWatchStateError extends Error {
   constructor(path: string, cause: unknown) {
     super(
@@ -383,7 +388,9 @@ export async function cmdWatch(args: string[]): Promise<number> {
     } finally {
       stopHeartbeat();
       if (leaseId)
-        await api.requestOk("POST", "/api/driver/unregister", { id: leaseId }).catch(() => {});
+        await api
+          .requestOk("POST", "/api/driver/unregister", { id: leaseId, preserveWake: true })
+          .catch(() => {});
     }
     return 0;
   } catch (err) {

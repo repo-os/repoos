@@ -1182,8 +1182,9 @@ A watch registers the listening driver; use `--as "name"` to identify the
 session. The latest registration replaces the previous one. While watch runs it
 renews its lease; it unregisters on exit, and a missed heartbeat expires after
 90 seconds. `repoos driver register --as "name"` registers explicitly and
-`repoos driver unregister` clears the current registration. An explicit
-registration also expires without heartbeats. Registration is advisory.
+`repoos driver unregister` clears the current registration. The listening lease
+expires without heartbeats, while an optional wake method remains configured
+until explicit unregister. Registration is advisory.
 
 `repoos watch --needs-driver` subscribes to board changes and reports actionable
 landable reviews, crashed engineers, needs-input tasks, failed close-outs, and
@@ -1198,3 +1199,18 @@ needs-input failure after a retry is also reported. Use `--all` to print all
 currently waiting conditions at startup. Use `--once` to exit after the first
 new batch, `--json` for one JSON object per line, and `--task <id>` to restrict
 output. Re-read live board state before taking action.
+
+An explicit registration may include `--wake "codex-thread:<id>"` to send a
+turn through the local Codex app-server socket, `--wake "claude-rc:<session>"`
+to post to a Claude Code session's local cross-session inbox, or
+`--wake "command:<shell>"` to invoke an installed bridge. Run Claude's
+registration command inside the target session so its inbox socket and token
+are available to RepoOS. The Claude session must be on the same machine as the
+RepoOS server. Wake details are stored under the server's gitignored `.repoos/`
+directory with owner-only file permissions. The shell bridge receives the
+advisory batch in `REPOOS_DRIVER_WAKE`. The message tells chat drivers not to
+start their own watch. Codex reconnects for each batch and waits when its thread
+already has an in-progress turn. Claude checks its session registry before
+delivery and waits while the session is busy; the batch stays queued until the
+inbox confirms delivery. Re-register from the target session after `/clear` or a
+session restart changes its inbox. Delivery failures retain the batch for retry.
