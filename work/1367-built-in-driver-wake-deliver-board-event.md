@@ -14,7 +14,7 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T04:03:01Z"
+updated_at: "2026-12-17T04:03:02Z"
 last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/message-queueing.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
 last_handoff_failure_sha: 978f0f8f7ff307c8210187d350cb049d760526b4
 review_passes: 3
@@ -214,3 +214,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T03:16:48Z · handoff failed · ui-review handoff failed at check · the worktree changed while the gate was running (appeared: src/ui-app/tests/message-queueing.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
 - 2026-12-17T03:42:14Z · note: handoff requested (ui-review)
 - 2026-12-17T04:03:01Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-17T04:03:02Z · message_queued at 2026-12-17T04:03:02.961Z
