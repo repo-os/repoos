@@ -18,7 +18,7 @@ branch: feat/authorized-serve-path
 cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
-updated_at: "2026-12-17T16:10:23Z"
+updated_at: "2026-12-17T16:11:59Z"
 last_close_out_gate_ms: 1394092
 last_close_out_gate_at: "2026-12-17T16:10:23.340Z"
 review_passes: 9
@@ -210,4 +210,4 @@ This is Slice 5 of the Cloud attachment storage story. Do not implement without 
 - 2026-12-17T04:41:16Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-17T15:44:00Z · close-out gate completed in 960s
 - 2026-12-17T16:10:23Z · close-out gate completed in 1394s
-
+- 2026-12-17T16:11:59Z · status done→done, release:success
