@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trace: the bars of the left hex rise. -->
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="1100"
+    android:interpolator="@android:interpolator/linear"
+    android:valueType="floatType">
+    <propertyValuesHolder android:propertyName="scaleY">
+        <keyframe android:fraction="0.0000" android:value="0.0000" />
+        <keyframe android:fraction="0.5667" android:value="0.0000" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.5833" android:value="0.0760" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.6000" android:value="0.4140" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.6167" android:value="0.6692" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.6333" android:value="0.8431" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.6500" android:value="0.9542" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.6667" android:value="1.0230" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.6833" android:value="1.0651" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.7000" android:value="1.0903" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.7167" android:value="1.1050" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.7333" android:value="1.1133" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.7500" android:value="1.1175" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.7667" android:value="1.1193" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.7833" android:value="1.1199" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.8000" android:value="1.1200" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.8167" android:value="1.1139" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.8333" android:value="1.0934" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.8667" android:value="1.0266" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.8833" android:value="1.0061" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.9000" android:value="1.0000" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="1.0000" android:value="1.0000" android:interpolator="@android:interpolator/linear" />
+    </propertyValuesHolder>
+</objectAnimator>

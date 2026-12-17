@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trace: ring and tile fade in. -->
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="1100"
+    android:interpolator="@android:interpolator/linear"
+    android:valueType="floatType">
+    <propertyValuesHolder android:propertyName="fillAlpha">
+        <keyframe android:fraction="0.0000" android:value="0.0000" />
+        <keyframe android:fraction="0.0167" android:value="0.3426" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.0333" android:value="0.5975" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.0500" android:value="0.7649" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.0667" android:value="0.8667" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.0833" android:value="0.9267" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.1000" android:value="0.9614" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.1167" android:value="0.9810" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.1333" android:value="0.9916" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.1500" android:value="0.9969" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.1667" android:value="0.9992" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="0.1833" android:value="0.9999" android:interpolator="@android:interpolator/linear" />
+        <keyframe android:fraction="1.0000" android:value="1.0000" android:interpolator="@android:interpolator/linear" />
+    </propertyValuesHolder>
+</objectAnimator>

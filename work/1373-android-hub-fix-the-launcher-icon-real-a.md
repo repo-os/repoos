@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1376281
-last_close_out_gate_at: "2026-12-17T08:10:17.746Z"
 id: "1373"
 title: "Android Hub: fix the launcher icon (real adaptive icon) and add the animated Trace splash screen"
 type: feature
-status: review
+status: done
 priority: p2
 area: mobile
+merged_commit: f2c4cb3250798199b9c02e0b26f9ca776f176d75
 assigned_to: ai
 created_by: t@t
 branch: feat/android-hub-fix-the-launcher-icon-real-a
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T05:53:25Z"
 updated_at: "2026-12-17T08:10:17Z"
+last_close_out_gate_ms: 1376281
+last_close_out_gate_at: "2026-12-17T08:10:17.746Z"
 review_passes: 1
 ---
 ## Problem

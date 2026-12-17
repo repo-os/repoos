@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RepoOS Hub splash: Trace, 1100 ms. Set as windowSplashScreenAnimatedIcon. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_hub_splash">
+    <target android:name="tile" android:animation="@animator/hub_splash_tile" />
+    <target android:name="ringfill" android:animation="@animator/hub_splash_fade" />
+    <target android:name="tilebg" android:animation="@animator/hub_splash_fade" />
+    <target android:name="ring" android:animation="@animator/hub_splash_ring" />
+    <target android:name="hex0_o" android:animation="@animator/hub_splash_trace_hex0" />
+    <target android:name="bars0" android:animation="@animator/hub_splash_bars0" />
+    <target android:name="hex1_o" android:animation="@animator/hub_splash_trace_hex1" />
+    <target android:name="bars1" android:animation="@animator/hub_splash_bars1" />
+    <target android:name="hex2_o" android:animation="@animator/hub_splash_trace_hex2" />
+    <target android:name="bars2" android:animation="@animator/hub_splash_bars2" />
+</animated-vector>

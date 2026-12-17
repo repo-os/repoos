@@ -17,7 +17,12 @@
     </style>
 
 
+    <!-- Launch theme (androidx core-splashscreen). Same dark colour as the app window, so there is no
+         flash going into the app, and the Trace animation on the fixed adaptive icon. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/hub_window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_hub_splash</item>
+        <item name="windowSplashScreenAnimationDuration">1100</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>
