@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-17T13:29:53Z"
-review_passes: 1
 id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
-status: review
+status: active
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: aaaccf76
 priority: p1
@@ -15,6 +13,8 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
+updated_at: "2026-12-17T13:52:10Z"
+review_passes: 1
 ---
 ## Problem
 In the RepoOS Hub mobile app (Android shown; check iOS too) the server list screen has three defects, seen in the attached screenshots (first image: list, second image: Add server page):
@@ -52,4 +52,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:28:04Z · message_queued at 2026-12-17T13:28:04.407Z
 - 2026-12-17T13:28:04Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-17T13:29:53Z · note: review pass 1: needs some work
-
+- 2026-12-17T13:52:10Z · status review→active
