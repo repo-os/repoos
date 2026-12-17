@@ -77,3 +77,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T15:02:16Z · engineer stopped by request
 - 2026-12-17T15:02:35Z · note: handoff requested (ui-review)
 - 2026-12-17T15:19:05Z · status active→review
+- 2026-12-17T15:19:05Z · note: Task body is underspecified: missing sections: Acceptance criteria
