@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-17T14:50:38Z"
-review_passes: 3
 id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
@@ -15,6 +13,8 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
+updated_at: "2026-12-17T14:50:40Z"
+review_passes: 3
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-17T14:18:00.688Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 ---
@@ -73,4 +73,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T14:46:38Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-17T14:50:37Z · message_queued at 2026-12-17T14:50:37.431Z
 - 2026-12-17T14:50:38Z · note: review pass 3: good to go
-
+- 2026-12-17T14:50:40Z · message_delivered: 1 message(s)
