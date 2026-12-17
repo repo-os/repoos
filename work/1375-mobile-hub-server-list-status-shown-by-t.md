@@ -16,7 +16,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T15:26:17Z"
+updated_at: "2026-12-17T15:26:42Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-17T14:50:40.789Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 ---
@@ -86,3 +86,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T15:20:18Z · note: review pass 4: needs some work
 - 2026-12-17T15:24:06Z · note: review pass 5: needs some work
 - 2026-12-17T15:24:07Z · needs_input
+- 2026-12-17T15:26:42Z · orphaned run process stopped · pid 62150 · /Users/nick/.vite-plus/js_runtime/node/26.15.0/bin/node /Users/nick/code/nick/repoos-worktrees/feat/ · cpu 1s · age 10s
