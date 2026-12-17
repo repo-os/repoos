@@ -319,6 +319,16 @@ export class DriverWakeQueue {
     if (this.hasWakeMethod() && this.getDriverItems) this.scheduleActionRefresh(1_000);
   }
 
+  /** A registration may appear or change while the server is running. */
+  reconcile(): void {
+    if (this.stopped) return;
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    this.retryTimer = undefined;
+    if (this.actionTimer) clearTimeout(this.actionTimer);
+    this.actionTimer = undefined;
+    if (this.hasWakeMethod()) this.scheduleActionRefresh(0);
+  }
+
   stop(): void {
     this.stopped = true;
     if (this.batchTimer) clearTimeout(this.batchTimer);

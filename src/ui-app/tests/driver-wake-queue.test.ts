@@ -130,7 +130,7 @@ describe("DriverWakeQueue", () => {
     const watch = store.register("driver", Date.now());
     expect(watch.wakeMethod).toBe("command:test");
     expect(store.unregister(watch.id, true)).toBe(true);
-    expect(store.current()?.wakeMethod).toBe("command:test");
+    expect(store.current()).toBeNull();
     expect(store.currentWake()?.wakeMethod).toBe("command:test");
     expect(store.current(Date.now() + 100_000)?.wakeMethod).toBe("command:test");
   });
@@ -145,6 +145,24 @@ describe("DriverWakeQueue", () => {
     await vi.advanceTimersByTimeAsync(1_000);
     expect(getItems).not.toHaveBeenCalled();
     expect(sender).not.toHaveBeenCalled();
+    queue.stop();
+  });
+
+  it("reconciles immediately when a wake registration is added at runtime", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    const store = new DriverRegistrationStore(path);
+    const getItems = vi.fn(async () => []);
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100, getItems);
+    queue.start();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(getItems).not.toHaveBeenCalled();
+
+    store.register("driver", Date.now(), "command:test");
+    queue.reconcile();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(getItems).toHaveBeenCalledTimes(1);
     queue.stop();
   });
 

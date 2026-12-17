@@ -1614,9 +1614,11 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
 
   // active SSE clients
   const clients = new Set<ServerResponse>();
+  let driverWakeQueue: DriverWakeQueue | null = null;
   const emitEvent = (e: RepoEvent) => {
     // A drained runner unblocks a deferred reload immediately (0066).
     reload?.onEvent(e);
+    driverWakeQueue?.onEvent(e);
     const frame = `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`;
     for (const res of clients) {
       try {
@@ -1723,21 +1725,13 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
     bumpAttention();
   };
   const unsubscribe = index.on(emitEvent);
-  const driverWakeQueue = isControlPlane
+  driverWakeQueue = isControlPlane
     ? new DriverWakeQueue(config.root, undefined, undefined, undefined, undefined, () =>
         driverItems(new RepoOsApi({ root: config.root, port: requestedPort })),
       )
     : null;
   driverWakeQueue?.start();
-  const unsubscribeDriverWake = driverWakeQueue
-    ? (() => {
-        const unsubscribe = index.on((event) => driverWakeQueue.onEvent(event));
-        return () => {
-          unsubscribe();
-          driverWakeQueue.stop();
-        };
-      })()
-    : () => {};
+  const unsubscribeDriverWake = () => driverWakeQueue?.stop();
 
   // Re-read `repoos.toml` when it changes on disk (#0681). A hand edit, or a
   // close-out merging a branch that added a `[[preview.targets]]`/services
@@ -4911,6 +4905,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
         repoos,
         logger,
         emitEvent: (e: RepoEvent) => {
+          driverWakeQueue?.onEvent(e);
           for (const client of clients) {
             try {
               client.write(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`);
@@ -4919,6 +4914,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
             }
           }
         },
+        reconcileDriverWake: () => driverWakeQueue?.reconcile(),
         closeOutLock,
         rootLock,
         jobCoordinator,

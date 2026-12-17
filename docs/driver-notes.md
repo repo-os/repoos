@@ -317,8 +317,7 @@ in the gitignored `.repoos/` registration file with owner-only file permissions.
 The session must be on the same machine as the RepoOS server.
 Alternatively, use
 `--wake "command:<shell>"` to call an installed bridge. The shell receives the
-batch through `REPOOS_DRIVER_WAKE`. Wake methods live in the gitignored
-`.repoos/` registration file. Codex reconnects for each batch and leaves events
+batch through `REPOOS_DRIVER_WAKE`. Codex reconnects for each batch and leaves events
 queued while its thread has an in-progress turn or the socket is unavailable.
 The message tells the chat driver not to start its own watch. Claude remote
 control inboxes are reconnected for each delivery. RepoOS checks the session

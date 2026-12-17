@@ -94,6 +94,7 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
       : undefined,
     body?.wakeEndpoint as { socketPath: string; token: string } | undefined,
   );
+  ctx.reconcileDriverWake?.();
   await reconcileNoDriverListening({
     config: ctx.config,
     index: ctx.index,
@@ -141,6 +142,7 @@ export const unregisterDriver: RouteHandler = async (ctx, req, res) => {
     body?.id as string | undefined,
     body?.preserveWake === true,
   );
+  ctx.reconcileDriverWake?.();
   await reconcileNoDriverListening({
     config: ctx.config,
     index: ctx.index,
