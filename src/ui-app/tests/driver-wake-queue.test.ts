@@ -132,7 +132,8 @@ describe("DriverWakeQueue", () => {
     expect(store.unregister(watch.id, true)).toBe(true);
     expect(store.current()).toBeNull();
     expect(store.currentWake()?.wakeMethod).toBe("command:test");
-    expect(store.current(Date.now() + 100_000)?.wakeMethod).toBe("command:test");
+    expect(store.current(Date.now() + 100_000)).toBeNull();
+    expect(store.currentWake()?.wakeMethod).toBe("command:test");
   });
 
   it("does not reconcile snapshots when no wake method is configured", async () => {
