@@ -223,3 +223,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T04:41:18Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-17T04:53:48Z · handoff_deferred: 4 queued message(s) must be read before review
 - 2026-12-17T04:53:49Z · message_queued at 2026-12-17T04:53:49.253Z
+- 2026-12-17T04:53:49Z · ↻ resuming engineer to read queued message
