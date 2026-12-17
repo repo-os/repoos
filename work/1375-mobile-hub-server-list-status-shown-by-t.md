@@ -3,16 +3,15 @@ id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: needs-human-step
-needs_input_detail: "Decision model unavailable; keyword result used. Acceptance criteria mention a real device, physical hardware, accounts, credentials, or third-party registration — split that verification into a separate human-only task. (matched: on-device verification — \"say in the report what you could and could not check on a device.\")"
+human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
+human_step_override_key: aaaccf76
 priority: p1
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T13:07:00Z"
+updated_at: "2026-12-17T13:07:03Z"
 ---
 ## Problem
 In the RepoOS Hub mobile app (Android shown; check iOS too) the server list screen has three defects, seen in the attached screenshots (first image: list, second image: Add server page):
@@ -39,3 +38,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:06:58Z · created · t@t
 - 2026-12-17T13:06:59Z · screenshots
 - 2026-12-17T13:07:00Z · needs_input
+- 2026-12-17T13:07:03Z · needs_input
