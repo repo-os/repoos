@@ -192,6 +192,7 @@ export function signRequest(
   if (!Object.keys(headers).some((h) => h.toLowerCase() === "host")) {
     headers["host"] = url.host;
   }
+
   if (!Object.keys(headers).some((h) => h.toLowerCase() === "x-amz-date")) {
     headers["x-amz-date"] = amz;
   }
@@ -210,7 +211,7 @@ export function signRequest(
 
   const canonicalRequest = [
     request.method.toUpperCase(),
-    canonicalUri(url.pathname),
+    canonicalUri(decodeURIComponent(url.pathname)),
     canonicalQuery(url.search),
     canonicalHeaders(headers),
     signedHeaderNames(headers).join(";"),
@@ -233,6 +234,44 @@ export function signRequest(
     `SignedHeaders=${signedHeaderNames(headers).join(";")}, Signature=${signature}`;
 
   return { headers: { ...headers, authorization } };
+}
+
+/** Create a query-authenticated SigV4 URL with a bounded lifetime. */
+export function presignGet(
+  urlString: string,
+  credentials: SigV4Credentials,
+  region: string,
+  expiresSeconds: number,
+  date: Date = new Date(),
+): string {
+  if (!Number.isInteger(expiresSeconds) || expiresSeconds < 1 || expiresSeconds > 600)
+    throw new Error("presigned URL expiry must be between 1 and 600 seconds");
+  const url = new URL(urlString);
+  const amz = amzDate(date);
+  const stamp = amzDateStamp(amz);
+  const scope = `${stamp}/${region}/s3/aws4_request`;
+  url.searchParams.set("X-Amz-Algorithm", ALGORITHM);
+  url.searchParams.set("X-Amz-Credential", `${credentials.accessKeyId}/${scope}`);
+  url.searchParams.set("X-Amz-Date", amz);
+  url.searchParams.set("X-Amz-Expires", String(expiresSeconds));
+  url.searchParams.set("X-Amz-SignedHeaders", "host");
+  if (credentials.sessionToken)
+    url.searchParams.set("X-Amz-Security-Token", credentials.sessionToken);
+  const canonical = [
+    "GET",
+    canonicalUri(decodeURIComponent(url.pathname)),
+    canonicalQuery(url.search),
+    `host:${url.host}\n`,
+    "host",
+    "UNSIGNED-PAYLOAD",
+  ].join("\n");
+  const stringToSign = [ALGORITHM, amz, scope, sha256Hex(canonical)].join("\n");
+  const signature = hmac(
+    deriveSigningKey(credentials.secretAccessKey, stamp, region, "s3"),
+    stringToSign,
+  ).toString("hex");
+  url.searchParams.set("X-Amz-Signature", signature);
+  return url.toString();
 }
 
 /**

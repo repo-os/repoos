@@ -80,6 +80,22 @@ export function taskAttachmentStore(config: RepoOSConfig) {
   );
 }
 
+/** Return a short-lived provider URL for one task attachment, when supported. */
+export function taskAttachmentTemporaryUrl(
+  config: RepoOSConfig,
+  taskId: string,
+  fileParam: string,
+): string | null {
+  let objectName: string;
+  try {
+    objectName = decodeURIComponent(fileParam);
+  } catch {
+    return null;
+  }
+  if (!isResolvableAttachmentObjectName(objectName)) return null;
+  return taskAttachmentStore(config).temporaryUrl?.(taskId, objectName, 300) ?? null;
+}
+
 /**
  * Remove the deleted task's namespace unless another task still references it.
  * The namespace is shared by every file belonging to the deleted task.

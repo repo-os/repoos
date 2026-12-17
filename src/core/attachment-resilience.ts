@@ -112,6 +112,9 @@ export function createResilientAttachmentProvider(
     get(namespace, name) {
       return readWithLocalOriginalFallback(remote, local, namespace, name);
     },
+    temporaryUrl(namespace, name, expiresSeconds) {
+      return remote.temporaryUrl?.(namespace, name, expiresSeconds) ?? null;
+    },
     list(namespace) {
       const names = new Set([...remote.list(namespace), ...local.list(namespace)]);
       return [...names].sort();

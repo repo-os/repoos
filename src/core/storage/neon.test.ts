@@ -32,6 +32,7 @@ import {
   isNeonCredential,
   readNeonCredentials,
 } from "./neon-credentials.js";
+import { presignGet } from "./sigv4.js";
 import {
   describeStorage,
   getStorageProviderFactory,
@@ -232,6 +233,83 @@ describe("Neon object-key mapping", () => {
     }
   });
 
+  it("isolates identical object references across repositories and instances", () => {
+    const repoA = neonObjectKey(
+      { prefix: "instance-a", repositoryId: "repo-a" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    const repoB = neonObjectKey(
+      { prefix: "instance-a", repositoryId: "repo-b" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    const otherInstance = neonObjectKey(
+      { prefix: "instance-b", repositoryId: "repo-a" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    const sameRepoOtherClone = neonObjectKey(
+      { prefix: "instance-a", repositoryId: "repo-a" },
+      "/y/work",
+      "0123",
+      "att.png",
+    );
+    expect(repoA).not.toBe(repoB);
+    expect(repoA).not.toBe(otherInstance);
+    // The same repository ID keeps the same key from another clone or worktree.
+    expect(repoA).toBe(sameRepoOtherClone);
+  });
+
+  it("keeps instances apart by repository ID even with the default empty prefix", () => {
+    const a = neonObjectKey(
+      { prefix: "", repositoryId: "instance-one" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    const b = neonObjectKey(
+      { prefix: "", repositoryId: "instance-two" },
+      "/x/work",
+      "0123",
+      "att.png",
+    );
+    expect(a).not.toBeNull();
+    expect(a).not.toBe(b);
+  });
+
+  it("denies serving a stored object through another repository or instance", () => {
+    const objects = new Map<string, Buffer>();
+    const transport = (request: SyncHttpRequest): SyncHttpResponse => {
+      const path = new URL(request.url).pathname;
+      if (request.method === "PUT") {
+        objects.set(path, request.body ?? Buffer.alloc(0));
+        return { status: 200, statusText: "OK", headers: {}, body: Buffer.alloc(0) };
+      }
+      const data = objects.get(path);
+      return data
+        ? { status: 200, statusText: "OK", headers: {}, body: data }
+        : { status: 404, statusText: "Not Found", headers: {}, body: Buffer.alloc(0) };
+    };
+    const writer = neonStorageProvider("/repo-a/work", { credentials: CRED, transport });
+    const otherRepo = neonStorageProvider("/repo-b/work", {
+      credentials: { ...CRED, repositoryId: "another-repository" },
+      transport,
+    });
+    const otherInstance = neonStorageProvider("/repo-a/work", {
+      credentials: { ...CRED, prefix: "instance-b" },
+      transport,
+    });
+
+    expect(writer.put("0123", "att.png", Buffer.from("private bytes"))).toEqual({});
+    expect(writer.get("0123", "att.png")?.toString()).toBe("private bytes");
+    expect(otherRepo.get("0123", "att.png")).toBeNull();
+    expect(otherInstance.get("0123", "att.png")).toBeNull();
+  });
+
   it("refuses unsafe names and namespaces", () => {
     expect(
       neonObjectKey({ prefix: "", repositoryId: CRED.repositoryId }, BASE, "..", "a.png"),
@@ -254,6 +332,89 @@ describe("Neon object-key mapping", () => {
 });
 
 describe("Neon provider implements the StorageProvider contract", () => {
+  it("issues signed read URLs that expire within the tested lifetime", () => {
+    const issued = new Date("2026-12-13T00:00:00.000Z");
+    const signedProvider = neonStorageProvider(BASE, {
+      credentials: CRED,
+      transport: (request) => {
+        const handler = request.method === "HEAD" ? 200 : 403;
+        return {
+          status: handler,
+          statusText: handler === 200 ? "OK" : "Forbidden",
+          headers: {},
+          body: Buffer.alloc(0),
+        };
+      },
+      now: () => issued,
+    });
+    const url = new URL(signedProvider.temporaryUrl!("0123", "att.png", 300)!);
+    expect(url.searchParams.get("X-Amz-Expires")).toBe("300");
+    const expiresAt =
+      Date.parse(
+        url.searchParams
+          .get("X-Amz-Date")!
+          .replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/, "$1-$2-$3T$4:$5:$6Z"),
+      ) +
+      Number(url.searchParams.get("X-Amz-Expires")) * 1000;
+    expect(expiresAt).toBe(issued.getTime() + 300_000);
+    expect(url.searchParams.get("X-Amz-Signature")).toMatch(/^[a-f0-9]{64}$/);
+    expect(signedProvider.temporaryUrl!("0123", "att.png", 601)).toBeNull();
+
+    const replay = (at: Date): number => {
+      const signature = url.searchParams.get("X-Amz-Signature");
+      const issuedAt = url.searchParams
+        .get("X-Amz-Date")!
+        .replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/, "$1-$2-$3T$4:$5:$6Z");
+      const expiresAt = Date.parse(issuedAt) + Number(url.searchParams.get("X-Amz-Expires")) * 1000;
+      if (!signature || at.getTime() >= expiresAt) return 403;
+
+      const unsigned = new URL(url);
+      unsigned.searchParams.delete("X-Amz-Signature");
+      const expected = new URL(
+        presignGet(
+          unsigned.toString(),
+          { accessKeyId: CRED.accessKeyId, secretAccessKey: CRED.secretAccessKey },
+          CRED.region,
+          Number(url.searchParams.get("X-Amz-Expires")),
+          new Date(issuedAt),
+        ),
+      );
+      return expected.searchParams.get("X-Amz-Signature") === signature ? 200 : 403;
+    };
+    expect(replay(new Date(issued.getTime() + 299_999))).toBe(200);
+    expect(replay(new Date(issued.getTime() + 300_000))).toBe(403);
+  });
+
+  it("refuses to issue a URL when an existing object is anonymously readable", () => {
+    const provider = neonStorageProvider(BASE, {
+      credentials: CRED,
+      transport: (request) => ({
+        status: request.method === "HEAD" ? 200 : 200,
+        statusText: "OK",
+        headers: {},
+        body: Buffer.from("public bytes"),
+      }),
+    });
+    expect(provider.temporaryUrl!("0123", "att.png")).toBeNull();
+  });
+
+  it("refuses to issue a URL when the bucket can be anonymously listed", () => {
+    const provider = neonStorageProvider(BASE, {
+      credentials: CRED,
+      transport: (request) => {
+        const publiclyListable = new URL(request.url).searchParams.has("list-type");
+        const status = request.method === "HEAD" ? 200 : publiclyListable ? 200 : 403;
+        return {
+          status,
+          statusText: status === 200 ? "OK" : "Forbidden",
+          headers: {},
+          body: Buffer.alloc(0),
+        };
+      },
+    });
+    expect(provider.temporaryUrl!("0123", "att.png")).toBeNull();
+  });
+
   it("reports available with complete credentials, unavailable without", () => {
     const ok = neonStorageProvider(BASE, { credentials: CRED, transport: () => ({}) as never });
     expect(ok.status?.()).toEqual({ available: true });

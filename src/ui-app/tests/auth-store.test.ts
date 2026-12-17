@@ -94,6 +94,17 @@ describe("AuthStore sessions", () => {
     expect(session!.revokedAt).toBeNull();
   });
 
+  it("checks current user membership and role for every authorization", () => {
+    store.upsertUser("alice@test.com", "admin", null);
+    const token = store.createSession("alice@test.com", "admin", 3600);
+    expect(store.getAuthorizedSession(token)?.role).toBe("admin");
+    store.upsertUser("alice@test.com", "member", null);
+    expect(store.getAuthorizedSession(token)?.role).toBe("member");
+    store.deleteUser("alice@test.com");
+    expect(store.getSession(token)).not.toBeNull();
+    expect(store.getAuthorizedSession(token)).toBeNull();
+  });
+
   it("returns null for an invalid token", () => {
     expect(store.getSession("nonexistent-token")).toBeNull();
   });
