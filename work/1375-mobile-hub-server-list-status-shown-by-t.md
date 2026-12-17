@@ -48,3 +48,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:26:24Z · CTO nudge: held — handoff gate is running
 - 2026-12-17T13:28:03Z · status active→review
 - 2026-12-17T13:28:04Z · note: Task body is underspecified: missing sections: Acceptance criteria
+- 2026-12-17T13:28:04Z · message_queued at 2026-12-17T13:28:04.407Z
