@@ -211,3 +211,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T02:42:18Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-17T02:52:17Z · note: handoff requested (ui-review)
 - 2026-12-17T03:16:48Z · message_queued at 2026-12-17T03:16:48.276Z
+- 2026-12-17T03:16:48Z · handoff failed · ui-review handoff failed at check · the worktree changed while the gate was running (appeared: src/ui-app/tests/message-queueing.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
