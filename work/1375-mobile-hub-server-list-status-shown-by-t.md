@@ -2,7 +2,7 @@
 id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
-status: active
+status: review
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: aaaccf76
 priority: p1
@@ -13,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T15:02:35Z"
+updated_at: "2026-12-17T15:19:05Z"
 last_check_failure: "repoos check at 2026-12-17T14:50:40.789Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
 ---
@@ -76,4 +76,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T14:51:32Z · status review→active
 - 2026-12-17T15:02:16Z · engineer stopped by request
 - 2026-12-17T15:02:35Z · note: handoff requested (ui-review)
-
+- 2026-12-17T15:19:05Z · status active→review
