@@ -1,14 +1,13 @@
 ---
-last_close_out_gate_ms: 1142364
-last_close_out_gate_at: "2026-12-17T16:31:37.793Z"
 id: "1375"
 title: "Mobile Hub server list: status shown by the server icon, list scrolls, one Add server button"
 type: bug
-status: review
+status: done
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
 human_step_override_key: aaaccf76
 priority: p1
 area: mobile
+merged_commit: 34aef855878980fa4a63ed7e91444afeab52ead7
 assigned_to: ai
 created_by: t@t
 branch: feat/mobile-hub-server-list-status-shown-by-t
@@ -16,6 +15,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
 updated_at: "2026-12-17T16:31:37Z"
+last_close_out_gate_ms: 1142364
+last_close_out_gate_at: "2026-12-17T16:31:37.793Z"
 review_passes: 6
 last_check_failure: "repoos check at 2026-12-17T14:50:40.789Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 ---

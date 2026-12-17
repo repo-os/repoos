@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
-import { ChevronRight, MoreVertical, Plus, Radar, Server } from "lucide-vue-next";
+import {
+  Check,
+  ChevronRight,
+  CircleHelp,
+  LoaderCircle,
+  MoreVertical,
+  Plus,
+  Server,
+  X,
+} from "lucide-vue-next";
 import type { ServerEntry, ReachabilityState } from "../types";
 import HubLogo from "./HubLogo.vue";
 import { impactLight, impactMedium } from "../haptics";
@@ -19,7 +28,6 @@ const emit = defineEmits<{
   add: [];
   edit: [server: ServerEntry];
   reorder: [id: string, toIndex: number];
-  discover: [];
   refresh: [];
 }>();
 
@@ -77,7 +85,7 @@ function statusLabel(state: ReachabilityState | undefined): string {
   if (state === "reachable") return "Reachable";
   if (state === "unreachable") return "Unreachable";
   if (state === "checking") return "Checking…";
-  return "";
+  return "Unknown";
 }
 
 function detachPointerListeners() {
@@ -361,21 +369,36 @@ onBeforeUnmount(() => {
             @pointerdown="onPointerDown(server, $event)"
             @click="onRowClick(server)"
           >
-            <span class="server-avatar" aria-hidden="true">
+            <span
+              class="server-avatar"
+              :class="`status-${reachability[server.id] ?? 'unknown'}`"
+              role="img"
+              :aria-label="`Server status: ${statusLabel(reachability[server.id])}`"
+            >
               <Server v-if="platform === 'android'" :size="20" />
               <template v-else>{{ server.name.slice(0, 1).toUpperCase() }}</template>
+              <span class="server-status-mark" aria-hidden="true">
+                <Check
+                  v-if="reachability[server.id] === 'reachable'"
+                  :size="11"
+                  data-status-icon="reachable"
+                />
+                <X
+                  v-else-if="reachability[server.id] === 'unreachable'"
+                  :size="11"
+                  data-status-icon="unreachable"
+                />
+                <LoaderCircle
+                  v-else-if="reachability[server.id] === 'checking'"
+                  :size="11"
+                  data-status-icon="checking"
+                />
+                <CircleHelp v-else :size="11" data-status-icon="unknown" />
+              </span>
             </span>
             <span class="server-meta">
               <span class="server-name">{{ server.name }}</span>
               <span class="server-host">{{ hostLabel(server.url) }}</span>
-              <span
-                v-if="statusLabel(reachability[server.id])"
-                class="reachability"
-                :class="reachability[server.id]"
-              >
-                <span class="reach-dot" aria-hidden="true" />
-                {{ statusLabel(reachability[server.id]) }}
-              </span>
             </span>
             <ChevronRight class="chevron" :size="20" />
           </button>
@@ -392,15 +415,6 @@ onBeforeUnmount(() => {
       </ul>
 
       <div class="picker-actions">
-        <button
-          type="button"
-          class="btn-ghost block"
-          data-testid="hub-find-tailnet"
-          @click="emit('discover')"
-        >
-          <Radar :size="18" stroke-width="2.2" />
-          Find servers on my tailnet
-        </button>
         <button
           type="button"
           class="btn-primary block"
