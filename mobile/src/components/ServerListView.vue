@@ -379,9 +379,21 @@ onBeforeUnmount(() => {
               <Server v-if="platform === 'android'" :size="20" />
               <template v-else>{{ server.name.slice(0, 1).toUpperCase() }}</template>
               <span class="server-status-mark" aria-hidden="true">
-                <Check v-if="reachability[server.id] === 'reachable'" :size="11" data-status-icon="reachable" />
-                <X v-else-if="reachability[server.id] === 'unreachable'" :size="11" data-status-icon="unreachable" />
-                <LoaderCircle v-else-if="reachability[server.id] === 'checking'" :size="11" data-status-icon="checking" />
+                <Check
+                  v-if="reachability[server.id] === 'reachable'"
+                  :size="11"
+                  data-status-icon="reachable"
+                />
+                <X
+                  v-else-if="reachability[server.id] === 'unreachable'"
+                  :size="11"
+                  data-status-icon="unreachable"
+                />
+                <LoaderCircle
+                  v-else-if="reachability[server.id] === 'checking'"
+                  :size="11"
+                  data-status-icon="checking"
+                />
                 <CircleHelp v-else :size="11" data-status-icon="unknown" />
               </span>
             </span>
