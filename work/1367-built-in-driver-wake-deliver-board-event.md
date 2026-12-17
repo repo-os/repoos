@@ -1,6 +1,4 @@
 ---
-last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/message-queueing.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
-last_handoff_failure_sha: 978f0f8f7ff307c8210187d350cb049d760526b4
 id: "1367"
 title: "Built-in driver wake: deliver board events to chat-based drivers (Codex threads, Claude remote-control)"
 type: feature
@@ -16,7 +14,9 @@ branch: feat/built-in-driver-wake-deliver-board-event
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-14T17:21:59Z"
-updated_at: "2026-12-17T03:16:48Z"
+updated_at: "2026-12-17T03:42:14Z"
+last_handoff_failure_fingerprint: "check|the worktree changed while the gate was running (appeared: src/ui-app/tests/message-queueing.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable."
+last_handoff_failure_sha: 978f0f8f7ff307c8210187d350cb049d760526b4
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-16T21:09:33.751Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 review_rounds: 2
@@ -212,4 +212,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T02:52:17Z · note: handoff requested (ui-review)
 - 2026-12-17T03:16:48Z · message_queued at 2026-12-17T03:16:48.276Z
 - 2026-12-17T03:16:48Z · handoff failed · ui-review handoff failed at check · the worktree changed while the gate was running (appeared: src/ui-app/tests/message-queueing.test.ts) — the check result no longer describes what is committed, so the handoff was refused. Nothing was lost: the change is still in the worktree. Re-run the handoff once the worktree is stable.
-
+- 2026-12-17T03:42:14Z · note: handoff requested (ui-review)
