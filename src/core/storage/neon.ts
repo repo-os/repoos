@@ -54,7 +54,7 @@ import {
   readNeonCredentials,
   type NeonStorageCredentials,
 } from "./neon-credentials.js";
-import { signRequest } from "./sigv4.js";
+import { presignGet, signRequest } from "./sigv4.js";
 import { syncHttpRequest, type SyncHttpTransport } from "./sync-http.js";
 
 /**
@@ -468,6 +468,41 @@ export function neonStorageProvider(
         }
       }
       return null;
+    },
+    temporaryUrl(namespace, name, expiresSeconds = 300) {
+      if (!isNeonCredential(credential)) return null;
+      if (!Number.isInteger(expiresSeconds) || expiresSeconds < 1 || expiresSeconds > 600)
+        return null;
+      const key = neonObjectKey(credential, baseDir, namespace, name);
+      if (!key) return null;
+      try {
+        const keyPath = `/${key}`;
+        // A valid signed HEAD proves this object exists. Its anonymous GET
+        // must then be denied; otherwise the bucket is public and a presigned
+        // URL would add no access control.
+        if (send(credential, "HEAD", keyPath).status !== 200) return null;
+        const publicRead = transport({
+          method: "GET",
+          url: `${credential.endpoint}/${encodeURIComponent(credential.bucket)}/${encodeKeyPath(key)}`,
+          headers: {},
+        });
+        if (publicRead.status !== 401 && publicRead.status !== 403) return null;
+        const publicList = transport({
+          method: "GET",
+          url: `${credential.endpoint}/${encodeURIComponent(credential.bucket)}?list-type=2&max-keys=1`,
+          headers: {},
+        });
+        if (publicList.status !== 401 && publicList.status !== 403) return null;
+        return presignGet(
+          `${credential.endpoint}/${encodeURIComponent(credential.bucket)}/${encodeKeyPath(key)}`,
+          { accessKeyId: credential.accessKeyId, secretAccessKey: credential.secretAccessKey },
+          credential.region,
+          expiresSeconds,
+          now(),
+        );
+      } catch {
+        return null;
+      }
     },
   };
 

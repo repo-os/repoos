@@ -92,6 +92,11 @@ export interface StorageProvider {
    * this and have callers fall back to `get().length`.
    */
   size?(namespace: string, name: string): number | null;
+  /**
+   * Create a read URL that expires shortly. Remote providers may expose this
+   * for authorized redirects; local storage continues to be served by RepoOS.
+   */
+  temporaryUrl?(namespace: string, name: string, expiresSeconds?: number): string | null;
 }
 
 /** True when a provider exposes stored objects as files on this machine. */

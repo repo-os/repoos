@@ -82,7 +82,7 @@ export function getCurrentUser(
   if (!store) return null;
   const token = getSessionTokenFromRequest(req);
   if (!token) return null;
-  const session = store.getSession(token);
+  const session = store.getAuthorizedSession(token);
   if (!session) return null;
   return { email: session.email, role: session.role };
 }

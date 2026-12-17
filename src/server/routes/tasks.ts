@@ -150,7 +150,13 @@ import {
   readTaskFromDisk,
   summaryReleaseGate,
 } from "../task-summary.js";
-import { mimeForExtension, readAttachment, saveScreenshot } from "../attachments.js";
+import {
+  mimeForExtension,
+  readAttachment,
+  saveScreenshot,
+  temporaryAttachmentUrl,
+} from "../attachments.js";
+import { authorizeAttachmentRequest, redirectAttachment } from "../attachment-access.js";
 import { taskAttachmentCloudStates } from "../../core/attachment-resilience.js";
 import {
   readUiHandoffGateEvidence,
@@ -1320,17 +1326,21 @@ export const deleteTask: RouteHandler = async (ctx, _req, res, params) => {
   return json(res, 200, { ok: true });
 };
 
-export const getScreenshot: RouteHandler = (ctx, _req, res, params) => {
+export const getScreenshot: RouteHandler = (ctx, req, res, params) => {
   const { config } = ctx;
   const taskId = params.param1;
   const filename = params.param2;
+  if (!authorizeAttachmentRequest(req, res, config)) return;
+  if (!ctx.index.getTask(taskId)) return json(res, 404, { error: "Attachment not found" });
+  const url = temporaryAttachmentUrl(config, taskId, filename);
+  if (url) return redirectAttachment(res, url);
   const stored = readAttachment(config, taskId, filename);
   if (!stored) {
     return json(res, 404, { error: "Attachment not found" });
   }
   res.writeHead(200, {
     "Content-Type": stored.mime,
-    "Cache-Control": "no-cache",
+    "Cache-Control": "private, no-store",
     "Access-Control-Allow-Origin": "*",
   });
   res.end(stored.data);

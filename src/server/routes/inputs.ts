@@ -27,6 +27,8 @@ import {
   recordOneShotSession,
 } from "../agents.js";
 import { getCurrentUser } from "./auth.js";
+import { authorizeAttachmentRequest, redirectAttachment } from "../attachment-access.js";
+import { inputAttachmentTemporaryUrl } from "../../core/input.js";
 
 /**
  * Commit an input's markdown file to `main`, the same fail-soft way task
@@ -297,12 +299,22 @@ export const deleteInput: RouteHandler = async (ctx, _req, res, p) => {
   return json(res, 200, { ok: true });
 };
 
-export const getInputAttachment: RouteHandler = (ctx, _req, res, p) => {
+export const getInputAttachment: RouteHandler = (ctx, req, res, p) => {
+  if (!authorizeAttachmentRequest(req, res, ctx.config)) return;
+  let name: string;
+  try {
+    name = decodeURIComponent(p.param2);
+  } catch {
+    return json(res, 404, { error: "Not found" });
+  }
+  const url = inputAttachmentTemporaryUrl(ctx.config, p.param1, name);
+  if (url) return redirectAttachment(res, url);
   try {
     const file = readInputAttachment(ctx.config, p.param1, decodeURIComponent(p.param2));
     res.writeHead(200, {
       "Content-Type": file.mime,
       "Content-Length": file.data.length,
+      "Cache-Control": "private, no-store",
       "Content-Disposition": `inline; filename="${decodeURIComponent(p.param2)}"`,
       "Access-Control-Allow-Origin": "*",
     });

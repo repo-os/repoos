@@ -17,6 +17,7 @@ import {
   resolveTaskAttachmentReference,
   taskAttachmentApiPath,
   taskAttachmentStore,
+  taskAttachmentTemporaryUrl,
 } from "../core/attachment-reference.js";
 import {
   type AttachmentCloudDelivery,
@@ -196,6 +197,15 @@ export function readAttachment(
     data: resolved.data,
     mime: mimeForExtension(resolved.objectName) ?? "application/octet-stream",
   };
+}
+
+/** Provider-backed short-lived URL for cloud attachments; null for local storage. */
+export function temporaryAttachmentUrl(
+  config: RepoOSConfig,
+  taskId: string,
+  file: string,
+): string | null {
+  return taskAttachmentTemporaryUrl(config, taskId, file);
 }
 
 /** File names in a task's attachment folder (empty when it has none). */

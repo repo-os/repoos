@@ -526,6 +526,15 @@ export class AuthStore {
     }
   }
 
+  /** Resolve both session validity and the user’s current authorization on every request. */
+  getAuthorizedSession(token: string): AuthSessionRow | null {
+    const session = this.getSession(token);
+    if (!session) return null;
+    const user = this.getUser(session.email);
+    if (!user || (user.role !== "admin" && user.role !== "member")) return null;
+    return { ...session, role: user.role };
+  }
+
   revokeSession(token: string): boolean {
     if (!this.available) return false;
     const tokenHash = hashSessionToken(token);

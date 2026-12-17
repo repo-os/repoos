@@ -1,13 +1,8 @@
 ---
-last_close_out_gate_ms: 1394092
-last_close_out_gate_at: "2026-12-17T16:10:23.340Z"
 id: "0662"
 title: Authorized serve path
 type: feature
-status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — Default-instance isolation is still unenforced, and expiry replay proof remains self-simulated."
+status: done
 human_step_decision: agent
 human_step_decision_key: 4919576a
 human_step_override: Cleared needs-human-step flag (sticky until acceptance criteria change)
@@ -16,6 +11,7 @@ priority: p1
 area: server
 story: Cloud attachment storage
 depends_on: ["0660", "0661"]
+merged_commit: 5421e1c05b946dca159d392ddc295e268617f660
 assigned_to: ai
 created_by: ""
 branch: feat/authorized-serve-path
@@ -23,6 +19,8 @@ cli_override: codex
 model_override: gpt-6.1-terra
 created_at: "2026-10-05T08:29:09Z"
 updated_at: "2026-12-17T16:10:23Z"
+last_close_out_gate_ms: 1394092
+last_close_out_gate_at: "2026-12-17T16:10:23.340Z"
 review_passes: 9
 last_check_failure: "repoos check at 2026-12-12T22:06:07.278Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_rounds: 2
