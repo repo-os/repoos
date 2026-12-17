@@ -10,8 +10,10 @@ area: mobile
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T13:07:03Z"
+updated_at: "2026-12-17T13:07:04Z"
 ---
 ## Problem
 In the RepoOS Hub mobile app (Android shown; check iOS too) the server list screen has three defects, seen in the attached screenshots (first image: list, second image: Add server page):
@@ -39,3 +41,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:06:59Z · screenshots
 - 2026-12-17T13:07:00Z · needs_input
 - 2026-12-17T13:07:03Z · needs_input
+- 2026-12-17T13:07:04Z · cli_override, model_override
