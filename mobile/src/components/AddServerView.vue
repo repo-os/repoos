@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft } from "lucide-vue-next";
+import { ChevronLeft, Radar } from "lucide-vue-next";
 
 defineProps<{
   mode: "add" | "edit";
@@ -15,6 +15,7 @@ const emit = defineEmits<{
   back: [];
   submit: [];
   delete: [];
+  discover: [];
   "update:name": [v: string];
   "update:url": [v: string];
 }>();
@@ -61,6 +62,17 @@ const emit = defineEmits<{
       <p v-if="mode === 'edit'" class="hint">
         URL can't be changed here — delete and re-add to point elsewhere.
       </p>
+
+      <button
+        v-if="mode === 'add'"
+        type="button"
+        class="btn-ghost block"
+        data-testid="hub-find-tailnet"
+        @click="emit('discover')"
+      >
+        <Radar :size="18" stroke-width="2.2" />
+        Find servers on my tailnet
+      </button>
 
       <div class="form-actions">
         <button

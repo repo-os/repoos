@@ -225,6 +225,7 @@ select {
   gap: 10px;
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
   overscroll-behavior-y: contain;
   touch-action: pan-y;
 }
@@ -396,6 +397,7 @@ select {
 }
 
 .server-avatar {
+  position: relative;
   width: 44px;
   height: 44px;
   border-radius: 12px;
@@ -407,6 +409,39 @@ select {
   font-weight: 700;
   font-size: 17px;
   flex-shrink: 0;
+}
+
+.server-avatar.status-reachable {
+  color: var(--green);
+}
+.server-avatar.status-unreachable {
+  color: var(--shell-danger);
+}
+.server-avatar.status-checking,
+.server-avatar.status-unknown {
+  color: var(--txt-dim);
+}
+.server-status-mark {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--panel-solid);
+  background: var(--txt-faint);
+  border: 2px solid var(--panel-solid);
+}
+.status-reachable .server-status-mark {
+  background: var(--green);
+}
+.status-unreachable .server-status-mark {
+  background: var(--shell-danger);
+}
+.status-checking .server-status-mark {
+  background: var(--txt-dim);
 }
 
 .server-meta {

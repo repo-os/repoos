@@ -366,6 +366,7 @@ async function onLockScope(scope: "reopen" | "server") {
         :error="formError"
         :platform="platform"
         @back="backToPicker"
+        @discover="startDiscovery"
         @update:name="(v) => (formName = v)"
         @update:url="
           (v) => {

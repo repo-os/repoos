@@ -70,27 +70,49 @@ describe("mobile hub server list", () => {
     delete (document as { elementFromPoint?: unknown }).elementFromPoint;
   });
 
-  it("has no Edit mode and puts Find servers next to Add server", () => {
+  it("has no Edit mode and keeps only Add server at the bottom", () => {
     const wrapper = mountList();
 
     expect(wrapper.find('[data-testid="hub-edit-toggle"]').exists()).toBe(false);
     expect(wrapper.find(".drag-handle").exists()).toBe(false);
 
-    const find = wrapper.find('[data-testid="hub-find-tailnet"]');
-    expect(find.exists()).toBe(true);
-    expect(find.element.closest(".picker-actions")).not.toBeNull();
-    expect(wrapper.findAll('[data-testid="hub-find-tailnet"]')).toHaveLength(1);
+    expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(false);
+    expect(wrapper.findAll('[data-testid="hub-add-server"]')).toHaveLength(1);
     expect(
       wrapper.find('[data-testid="hub-add-server"]').element.closest(".picker-actions"),
     ).not.toBeNull();
   });
 
-  it("keeps both add actions when the list is empty", () => {
+  it("keeps one Add server action when the list is empty", () => {
     const wrapper = mountList({ servers: [] });
 
     expect(wrapper.find('[data-testid="hub-empty-state"]').exists()).toBe(true);
-    expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="hub-add-server"]').exists()).toBe(true);
+  });
+
+  it("shows every status in an accessible icon state and keeps the rows scrollable", () => {
+    const wrapper = mountList({
+      reachability: { a: "reachable", b: "unreachable", c: "checking" },
+    });
+    const avatars = wrapper.findAll(".server-avatar");
+    expect(avatars.map((avatar) => avatar.attributes("aria-label"))).toEqual([
+      "Server status: Reachable",
+      "Server status: Unreachable",
+      "Server status: Checking…",
+    ]);
+    expect(wrapper.findAll(".server-status-mark")).toHaveLength(3);
+    expect(wrapper.find(".reachability").exists()).toBe(false);
+    const list = wrapper.find(".server-list");
+    expect(list.element.tagName).toBe("UL");
+    expect(list.classes()).toContain("server-list");
+    expect(list.findAll(".server-row")).toHaveLength(3);
+    expect(wrapper.find(".picker-actions").element.parentElement).toBe(list.element.parentElement);
+    const unknown = mountList();
+    expect(unknown.find(".server-avatar").attributes("aria-label")).toBe(
+      "Server status: Status unknown",
+    );
+    expect(unknown.find(".server-status-mark").exists()).toBe(true);
   });
 
   it("opens a server on tap and edits it from the ⋮ menu", async () => {

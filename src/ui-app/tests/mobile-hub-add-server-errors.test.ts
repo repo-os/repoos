@@ -197,6 +197,22 @@ describe("duplicate servers", () => {
 });
 
 describe("add-server error announcement", () => {
+  it("offers tailnet discovery on the Add server page", async () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "web",
+      },
+    });
+    await wrapper.find('[data-testid="hub-find-tailnet"]').trigger("click");
+    expect(wrapper.emitted("discover")).toHaveLength(1);
+  });
+
   it("announces the inline error so a failed Save is read aloud", () => {
     const wrapper = mount(AddServerView, {
       props: {
