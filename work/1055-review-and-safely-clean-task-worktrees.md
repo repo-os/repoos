@@ -12,8 +12,10 @@ area: [core, server]
 assigned_to: ai
 created_by: schedule
 branch: feat/review-and-safely-clean-task-worktrees
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-11-07T22:37:10Z"
-updated_at: "2026-12-17T04:41:14Z"
+updated_at: "2026-12-17T09:52:28Z"
 review_rounds: 1
 routing_switches: 1
 routing_escalations: 1
@@ -318,3 +320,4 @@ Context: `repoos gc` is the only sanctioned way to remove worktrees and branches
 - 2026-12-12T17:20:57Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-16T10:14:08Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-17T04:41:14Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-17T09:52:28Z · cli_override, model_override
