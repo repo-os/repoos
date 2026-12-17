@@ -13,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T13:52:10Z"
+updated_at: "2026-12-17T13:52:12Z"
 review_passes: 1
 ---
 ## Problem
@@ -53,3 +53,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:28:04Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-17T13:29:53Z · note: review pass 1: needs some work
 - 2026-12-17T13:52:10Z · status review→active
+- 2026-12-17T13:52:12Z · CTO nudge: held — an undelivered message is already queued
