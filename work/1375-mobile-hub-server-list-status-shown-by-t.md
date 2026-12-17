@@ -13,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T14:31:24Z"
+updated_at: "2026-12-17T14:34:24Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-17T14:18:00.688Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 2
@@ -67,3 +67,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T14:26:24Z · message_queued at 2026-12-17T14:26:24.771Z
 - 2026-12-17T14:26:25Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-17T14:31:24Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-17T14:34:24Z · queued message undelivered for 8m and the engineer produced no output — ending the turn so it is delivered
