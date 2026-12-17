@@ -173,3 +173,4 @@ Builds on `repoos watch --needs-driver` (#1348, src/commands/watch.ts, src/serve
 - 2026-12-17T00:32:27Z · message_queued at 2026-12-17T00:32:27.244Z
 - 2026-12-17T00:32:28Z · handoff failed · ui-review handoff failed at check · server-side finalization timed out (deadline exceeded)
 - 2026-12-17T00:36:45Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-17T00:37:18Z · note: handoff requested (cli)
