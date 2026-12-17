@@ -9,8 +9,10 @@ depends_on: ["0912"]
 assigned_to: ai
 created_by: njachowski@gmail.com
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-10-22T01:41:44Z"
-updated_at: "2026-10-22T01:41:56Z"
+updated_at: "2026-12-17T12:59:16Z"
 ---
 ## Problem
 ADR 0009 (docs/adr/0009-remote-engineer-sessions.md, landed with #0904) decides the design for running engineer sessions on remote runners with bundle-in / bundle-out sync, but nothing is implemented. The laptop is still the throughput limit.
@@ -32,3 +34,4 @@ Do not start before #0912 (ADR acceptance). Read the ADR first and implement it 
 ## Activity
 
 - 2026-10-22T01:41:44Z · created · njachowski@gmail.com
+- 2026-12-17T12:59:16Z · cli_override, model_override
