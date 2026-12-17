@@ -76,11 +76,7 @@ export class DriverRegistrationStore {
 
   current(now = Date.now()): DriverRegistration | null {
     const registration = this.read();
-    if (
-      !registration ||
-      now - Date.parse(registration.lastSeen) >= DRIVER_LEASE_MS
-    )
-      return null;
+    if (!registration || now - Date.parse(registration.lastSeen) >= DRIVER_LEASE_MS) return null;
     return registration;
   }
 
