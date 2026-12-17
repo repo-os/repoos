@@ -13,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T13:19:29Z"
+updated_at: "2026-12-17T13:26:24Z"
 ---
 ## Problem
 In the RepoOS Hub mobile app (Android shown; check iOS too) the server list screen has three defects, seen in the attached screenshots (first image: list, second image: Add server page):
@@ -45,3 +45,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:07:07Z · status inbox→ready
 - 2026-12-17T13:07:10Z · status ready→active, branch
 - 2026-12-17T13:19:29Z · body
+- 2026-12-17T13:26:24Z · CTO nudge: held — handoff gate is running
