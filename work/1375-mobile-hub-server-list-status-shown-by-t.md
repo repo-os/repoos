@@ -13,7 +13,7 @@ branch: feat/mobile-hub-server-list-status-shown-by-t
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-17T13:06:58Z"
-updated_at: "2026-12-17T13:52:21Z"
+updated_at: "2026-12-17T13:59:19Z"
 review_passes: 1
 ---
 ## Problem
@@ -55,3 +55,4 @@ Area `mobile` (Hub app, Capacitor; the Android icon and splash work landed in #1
 - 2026-12-17T13:52:10Z · status review→active
 - 2026-12-17T13:52:12Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-17T13:52:21Z · message_delivered: 1 message(s)
+- 2026-12-17T13:59:19Z · body
