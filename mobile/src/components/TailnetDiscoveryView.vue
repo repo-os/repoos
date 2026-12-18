@@ -48,16 +48,19 @@ function isSelected(key: string): boolean {
       <div class="discovery-trust">
         <Radar :size="18" aria-hidden="true" />
         <div class="discovery-trust-copy">
-          <p class="hint">
-            Asks <strong>{{ trustedName || "your trusted server" }}</strong> for the RepoOS servers
-            it can see on your tailnet. Your phone doesn't scan or broadcast anything.
-          </p>
+          <span class="searching-label">Searching via</span>
+          <strong class="searching-name">{{ trustedName || "your trusted server" }}</strong>
           <span class="discovery-trust-host">{{ trustedUrl }}</span>
+          <p class="hint">Checks for servers it can reach; your phone doesn't scan or broadcast anything.</p>
         </div>
       </div>
 
       <div v-if="busy" class="discovery-message" data-testid="hub-discovery-busy" role="status">
-        <Radar class="discovery-spin" :size="34" aria-hidden="true" />
+        <span class="radar-visual" data-testid="hub-discovery-radar" aria-label="Radar searching">
+          <Radar class="discovery-spin" :size="54" aria-hidden="true" />
+          <span class="radar-sweep" aria-hidden="true" />
+          <span class="radar-center" aria-hidden="true" />
+        </span>
         <span>{{ servers.length ? "Refreshing results…" : "Looking for RepoOS servers…" }}</span>
       </div>
 
@@ -140,7 +143,7 @@ function isSelected(key: string): boolean {
       </template>
     </div>
 
-    <div v-if="!busy || selected.length" class="discovery-actions">
+    <div class="discovery-actions">
       <button
         v-if="projectServers.length"
         type="button"
@@ -151,15 +154,7 @@ function isSelected(key: string): boolean {
       >
         {{ selected.length ? `Add ${selected.length} selected` : "Select servers to add" }}
       </button>
-      <button
-        v-else
-        type="button"
-        class="btn-ghost block"
-        data-testid="hub-discovery-add-manual"
-        @click="emit('manual')"
-      >
-        Add server by URL
-      </button>
+      <button type="button" class="manual-url-link" data-testid="hub-discovery-add-manual" @click="emit('manual')">Add server by URL</button>
       <p v-if="projectServers.length && !selectableCount" class="hint discovery-footnote">
         Nothing left to add. Saved and non-HTTPS servers stay listed so you can see why.
       </p>

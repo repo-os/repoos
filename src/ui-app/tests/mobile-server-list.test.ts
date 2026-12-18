@@ -8,6 +8,8 @@
  * against the component so that distinction stays honest.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import type { ServerEntry } from "../../../mobile/src/types";
@@ -114,6 +116,13 @@ describe("mobile hub server list", () => {
     const unknown = mountList();
     expect(unknown.find(".server-avatar").attributes("aria-label")).toBe("Server status: Unknown");
     expect(unknown.find("[data-status-icon]").attributes("data-status-icon")).toBe("unknown");
+  });
+
+  it("summarizes only servers with a known online or offline result", () => {
+    const wrapper = mountList({ reachability: { a: "reachable", b: "unreachable", c: "checking" } });
+    expect(wrapper.find('[data-testid="hub-server-summary"]').text()).toContain("1 online·1 offline");
+    expect(wrapper.findAll(".server-card")).toHaveLength(3);
+    expect(wrapper.findAll(".server-host").map((host) => host.text())).toEqual(SERVERS.map((server) => server.url));
   });
 
   it("opens a server on tap and edits it from the ⋮ menu", async () => {
@@ -373,9 +382,10 @@ describe("mobile tailnet discovery message", () => {
     expect(wrapper.emitted("manual")).toHaveLength(1);
   });
 
-  it("keeps manual add out of the way while discovery runs and with results", () => {
+  it("keeps manual add reachable while discovery runs and with results", () => {
     const busy = mountDiscovery({ busy: true });
-    expect(busy.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(false);
+    expect(busy.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(true);
+    expect(busy.find('[data-testid="hub-discovery-radar"]').exists()).toBe(true);
 
     const results = mountDiscovery({
       servers: [
@@ -390,8 +400,21 @@ describe("mobile tailnet discovery message", () => {
         },
       ],
     });
-    expect(results.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(false);
+    expect(results.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(true);
     expect(results.find('[data-testid="hub-add-discovered"]').exists()).toBe(true);
+  });
+
+  it("identifies the trusted server and explains the phone does not scan", () => {
+    const wrapper = mountDiscovery({ busy: true });
+    expect(wrapper.text()).toContain("Searching via");
+    expect(wrapper.text()).toContain("bee");
+    expect(wrapper.text()).toContain("https://bee.example:7499");
+    expect(wrapper.text()).toContain("your phone doesn't scan or broadcast anything");
+  });
+
+  it("keeps the radar static when the system requests reduced motion", () => {
+    const css = readFileSync(resolve(process.cwd(), "../mobile/src/style.css"), "utf8");
+    expect(css).toMatch(/prefers-reduced-motion:\s*reduce[\s\S]*?\.radar-sweep\s*\{\s*animation:\s*none/);
   });
 
   it("shows failed machines only inside the collapsed failure group", () => {

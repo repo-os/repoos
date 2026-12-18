@@ -2,12 +2,10 @@
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
 import {
   Check,
-  ChevronRight,
   CircleHelp,
   LoaderCircle,
   MoreVertical,
   Plus,
-  Server,
   X,
 } from "lucide-vue-next";
 import type { ServerEntry, ReachabilityState } from "../types";
@@ -50,6 +48,8 @@ let pullTracking = false;
 let pullTriggered = false;
 
 const isEmpty = computed(() => props.loaded && props.servers.length === 0);
+const onlineCount = computed(() => props.servers.filter((s) => props.reachability[s.id] === "reachable").length);
+const offlineCount = computed(() => props.servers.filter((s) => props.reachability[s.id] === "unreachable").length);
 
 const displayed = computed<ServerEntry[]>(() => {
   const order = dragOrder.value;
@@ -76,10 +76,6 @@ let pointerY = 0;
 let scrollFrame: number | null = null;
 /** Clicks landing right after a drop must not open the server. */
 let ignoreClickUntil = 0;
-
-function hostLabel(url: string): string {
-  return url.replace(/^https:\/\//, "");
-}
 
 function statusLabel(state: ReachabilityState | undefined): string {
   if (state === "reachable") return "Reachable";
@@ -332,6 +328,11 @@ onBeforeUnmount(() => {
         @touchcancel="onTouchEnd"
         @contextmenu.prevent
       >
+        <li class="server-summary" data-testid="hub-server-summary" aria-live="polite">
+          <span><strong>{{ onlineCount }}</strong> online</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>{{ offlineCount }}</strong> offline</span>
+        </li>
         <li
           class="pull-refresh-indicator"
           :class="{ 'is-visible': refreshing || pullDistance > 0 }"
@@ -375,8 +376,10 @@ onBeforeUnmount(() => {
               role="img"
               :aria-label="`Server status: ${statusLabel(reachability[server.id])}`"
             >
-              <Server v-if="platform === 'android'" :size="20" />
-              <template v-else>{{ server.name.slice(0, 1).toUpperCase() }}</template>
+              <Check v-if="reachability[server.id] === 'reachable'" :size="20" aria-hidden="true" />
+              <X v-else-if="reachability[server.id] === 'unreachable'" :size="20" aria-hidden="true" />
+              <LoaderCircle v-else-if="reachability[server.id] === 'checking'" :size="20" aria-hidden="true" />
+              <CircleHelp v-else :size="20" aria-hidden="true" />
               <span class="server-status-mark" aria-hidden="true">
                 <Check
                   v-if="reachability[server.id] === 'reachable'"
@@ -398,9 +401,9 @@ onBeforeUnmount(() => {
             </span>
             <span class="server-meta">
               <span class="server-name">{{ server.name }}</span>
-              <span class="server-host">{{ hostLabel(server.url) }}</span>
+              <span class="server-host">{{ server.url }}</span>
             </span>
-            <ChevronRight class="chevron" :size="20" />
+            <span class="server-state-label">{{ statusLabel(reachability[server.id]) }}</span>
           </button>
           <button
             type="button"

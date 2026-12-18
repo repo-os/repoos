@@ -213,6 +213,21 @@ describe("add-server error announcement", () => {
     expect(wrapper.emitted("discover")).toHaveLength(1);
   });
 
+  it("offers a paste control inside the URL field and uses stacked save/cancel actions", async () => {
+    const readText = vi.fn(async () => " https://paste.repoos.org ");
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { readText } });
+    const wrapper = mount(AddServerView, {
+      props: { mode: "add", name: "", url: "", busy: false, validating: false, error: "", platform: "web" },
+    });
+    const paste = wrapper.find('[data-testid="hub-paste-url"]');
+    expect(paste.exists()).toBe(true);
+    expect(paste.element.parentElement?.classList.contains("url-input-wrap")).toBe(true);
+    await paste.trigger("click");
+    expect(wrapper.emitted("update:url")?.[0]).toEqual(["https://paste.repoos.org"]);
+    expect(wrapper.find('[data-testid="hub-save-server"]').text()).toContain("Save server");
+    expect(wrapper.find(".cancel-form").text()).toBe("Cancel");
+  });
+
   it("keeps tailnet discovery off the edit-server page", () => {
     const wrapper = mount(AddServerView, {
       props: {

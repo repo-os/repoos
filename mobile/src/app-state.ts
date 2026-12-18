@@ -110,7 +110,9 @@ export async function refreshReachability(): Promise<void> {
     return;
   }
   if (readHubFixture() && readHubFixture() !== "unreachable") {
-    for (const s of servers.value) reachability.value[s.id] = "reachable";
+    for (const [index, s] of servers.value.entries()) {
+      reachability.value[s.id] = readHubFixture() === "many" && index >= 7 ? "unreachable" : "reachable";
+    }
     return;
   }
   const ids = servers.value.map((s) => s.id);
@@ -194,7 +196,7 @@ export async function discoverTailnet(): Promise<void> {
   if (readHubFixture() === "discover") {
     const rows = fixtureTailnetRows();
     discovery.value = {
-      status: "ready",
+      status: "loading",
       trustedName: trusted.name,
       trustedUrl: trusted.url,
       message: "",

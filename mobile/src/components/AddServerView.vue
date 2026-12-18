@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, Radar } from "lucide-vue-next";
+import { ClipboardPaste, ChevronLeft, Radar } from "lucide-vue-next";
 
 defineProps<{
   mode: "add" | "edit";
@@ -19,6 +19,15 @@ const emit = defineEmits<{
   "update:name": [v: string];
   "update:url": [v: string];
 }>();
+
+async function pasteUrl() {
+  try {
+    const value = await navigator.clipboard?.readText();
+    if (value) emit("update:url", value.trim());
+  } catch {
+    // Clipboard access can be denied by the browser or operating system.
+  }
+}
 </script>
 
 <template>
@@ -37,6 +46,18 @@ const emit = defineEmits<{
     </header>
 
     <div class="form-scroll">
+      <button
+        v-if="mode === 'add'"
+        type="button"
+        class="discovery-entry"
+        data-testid="hub-find-tailnet"
+        @click="emit('discover')"
+      >
+        <span class="discovery-entry-icon"><Radar :size="22" /></span>
+        <span class="discovery-entry-copy"><strong>Find servers on my tailnet</strong><small>Search from a server you trust</small></span>
+        <ChevronLeft class="discovery-entry-chevron" :size="18" />
+      </button>
+      <div v-if="mode === 'add'" class="manual-divider"><span>or enter manually</span></div>
       <label class="field">
         <span class="field-label">Display name</span>
         <input
@@ -51,35 +72,27 @@ const emit = defineEmits<{
       </label>
       <label class="field">
         <span class="field-label">Server URL (HTTPS)</span>
-        <input
-          data-testid="hub-server-url"
-          :value="url"
-          type="url"
-          placeholder="https://dev.repoos.org"
-          inputmode="url"
-          autocapitalize="none"
-          autocorrect="off"
-          spellcheck="false"
-          :readonly="mode === 'edit'"
-          enterkeyhint="go"
-          @input="emit('update:url', ($event.target as HTMLInputElement).value)"
-        />
+        <span class="url-input-wrap">
+          <input
+            data-testid="hub-server-url"
+            :value="url"
+            type="url"
+            placeholder="https://dev.repoos.org"
+            inputmode="url"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            :readonly="mode === 'edit'"
+            enterkeyhint="go"
+            @input="emit('update:url', ($event.target as HTMLInputElement).value)"
+          />
+          <button v-if="mode === 'add'" type="button" class="paste-url" aria-label="Paste server URL" data-testid="hub-paste-url" @click="pasteUrl"><ClipboardPaste :size="18" /></button>
+        </span>
       </label>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
       <p v-if="mode === 'edit'" class="hint">
         URL can't be changed here — delete and re-add to point elsewhere.
       </p>
-
-      <button
-        v-if="mode === 'add'"
-        type="button"
-        class="btn-ghost block"
-        data-testid="hub-find-tailnet"
-        @click="emit('discover')"
-      >
-        <Radar :size="18" stroke-width="2.2" />
-        Find servers on my tailnet
-      </button>
 
       <div class="form-actions">
         <button
@@ -91,8 +104,6 @@ const emit = defineEmits<{
         >
           Delete server
         </button>
-        <span class="spacer" />
-        <button type="button" class="btn-ghost" @click="emit('back')">Cancel</button>
         <button
           type="button"
           class="btn-primary"
@@ -100,9 +111,10 @@ const emit = defineEmits<{
           data-testid="hub-save-server"
           @click="emit('submit')"
         >
-          {{ validating ? "Checking…" : mode === "add" ? "Save" : "Done" }}
+          {{ validating ? "Checking…" : mode === "add" ? "Save server" : "Done" }}
         </button>
       </div>
+      <button v-if="mode === 'add'" type="button" class="cancel-form" @click="emit('back')">Cancel</button>
     </div>
   </div>
 </template>

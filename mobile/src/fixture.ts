@@ -51,6 +51,13 @@ const FIXTURE_SERVERS: Record<
       order: 2,
       createdAt: 3,
     },
+    ...Array.from({ length: 6 }, (_, index) => ({
+      id: `fx-${index + 4}`,
+      url: `https://node-${index + 4}.repoos.org`,
+      name: `node-${index + 4}`,
+      order: index + 3,
+      createdAt: index + 4,
+    })),
   ],
   unreachable: [
     {
