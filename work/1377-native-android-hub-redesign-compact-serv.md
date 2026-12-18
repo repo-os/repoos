@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T10:52:12Z"
+updated_at: "2026-12-18T13:15:46Z"
 review_rounds: 1
 review_passes: 1
 dev_error_count: 19
@@ -107,6 +107,54 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 ![add · clear light](/api/tasks/1377/attachments/att_c9b9a213-640e-413a-9cb9-32824da62f19.png)
 ![discover · gen z](/api/tasks/1377/attachments/att_e493fcf1-044a-4f91-8ce2-de2187424060.png)
 ![many · hypercolor dark](/api/tasks/1377/attachments/att_428b855f-7b58-477d-8aec-6a38653b7d6d.png)
+![add catppuccin dark](/api/tasks/1377/attachments/att_d2ee1cb0-b257-44f9-87c6-00e3bc1e703a.png)
+![add catppuccin light](/api/tasks/1377/attachments/att_fed744ce-180d-4131-a22d-a4ee127ddca6.png)
+![add classic dark](/api/tasks/1377/attachments/att_d68c59b1-cdb3-45be-8029-a55e2d46d9c2.png)
+![add classic light](/api/tasks/1377/attachments/att_2a6ea9cb-6ba7-4fb4-823b-4dffb053e5c5.png)
+![add clear dark](/api/tasks/1377/attachments/att_2e71e38e-8c21-419d-8a88-348b1e1e15be.png)
+![add clear light](/api/tasks/1377/attachments/att_4ed694b7-e6ad-4ad4-84e2-83fd95125c01.png)
+![add gen z dark](/api/tasks/1377/attachments/att_d5c774c9-0431-49fd-a80a-cced290d214b.png)
+![add gen z light](/api/tasks/1377/attachments/att_685ed2b4-21fd-49df-95e0-47f791f9c5f6.png)
+![add gruvbox dark](/api/tasks/1377/attachments/att_025ec3a2-25ad-4227-9feb-4449688e3182.png)
+![add gruvbox light](/api/tasks/1377/attachments/att_f0c1ec49-3c4b-482e-a906-f361f54e5617.png)
+![add hypercolor dark](/api/tasks/1377/attachments/att_40df2c07-c17e-4ec9-843a-0ac5723d805e.png)
+![add hypercolor light](/api/tasks/1377/attachments/att_94312b42-5e15-4713-937d-f3195fe9bffa.png)
+![add jelly dark](/api/tasks/1377/attachments/att_c14c61c9-8564-4b8a-a7b2-d9c7af895fa4.png)
+![add jelly light](/api/tasks/1377/attachments/att_72823c31-d883-4c9b-b7d2-606c092c075b.png)
+![add solarized dark](/api/tasks/1377/attachments/att_5dce27c2-c830-425e-84ed-f53072a92eb9.png)
+![add solarized light](/api/tasks/1377/attachments/att_19eb6fe8-84c9-437e-8bdb-4f775084cc6b.png)
+![discover catppuccin dark](/api/tasks/1377/attachments/att_69c13c60-838d-4562-a7d2-87efc81d70c8.png)
+![discover catppuccin light](/api/tasks/1377/attachments/att_28b7fcaf-108e-44fd-aa1c-0bcdaa3b970d.png)
+![discover classic dark](/api/tasks/1377/attachments/att_8af3b62e-5e05-4a3f-8133-2a33a4937c09.png)
+![discover classic light](/api/tasks/1377/attachments/att_b49da40e-66dd-4b13-9f26-64ede5990719.png)
+![discover clear dark](/api/tasks/1377/attachments/att_c57a3965-8db2-440b-8e2f-1fa736886c44.png)
+![discover clear light](/api/tasks/1377/attachments/att_539fe52d-4a55-4152-b582-14a4551a3b27.png)
+![discover gen z dark](/api/tasks/1377/attachments/att_3f898659-0599-4887-a218-55024522b20c.png)
+![discover gen z light](/api/tasks/1377/attachments/att_4f761d63-732d-4b8d-9f3f-92b61aa7cf0b.png)
+![discover gruvbox dark](/api/tasks/1377/attachments/att_1f70777f-7bc6-4496-9528-42a84dc1ded3.png)
+![discover gruvbox light](/api/tasks/1377/attachments/att_6b14b3c4-c941-4622-b06c-31644e845000.png)
+![discover hypercolor dark](/api/tasks/1377/attachments/att_82c590d9-5050-4cb0-9d08-71ab4004bd35.png)
+![discover hypercolor light](/api/tasks/1377/attachments/att_f16f1ab7-1ca8-4bd9-956f-d8f708d6c6f8.png)
+![discover jelly dark](/api/tasks/1377/attachments/att_a6f302a3-0f3d-4aff-a494-9ae4bee23b3a.png)
+![discover jelly light](/api/tasks/1377/attachments/att_aada5d84-20db-4ef9-9b3f-31b84a4c8475.png)
+![discover solarized dark](/api/tasks/1377/attachments/att_972bbfa2-75cc-493f-b23d-e365b6fb104e.png)
+![discover solarized light](/api/tasks/1377/attachments/att_f5d40344-683f-46b6-8c56-ea52b07e25ec.png)
+![many catppuccin dark](/api/tasks/1377/attachments/att_29907bc5-e5bd-40e5-9ffb-166e8d7e7b08.png)
+![many catppuccin light](/api/tasks/1377/attachments/att_d70c6ff0-57b4-4264-8616-7a2722ab777c.png)
+![many classic dark](/api/tasks/1377/attachments/att_0867981a-90f4-47c7-94eb-b576f6ae8e63.png)
+![many classic light](/api/tasks/1377/attachments/att_d7c485d7-1e6a-4478-8e9e-f8e7e0c96e76.png)
+![many clear dark](/api/tasks/1377/attachments/att_cbbb7feb-6b03-4050-8a41-957d98aa1b1e.png)
+![many clear light](/api/tasks/1377/attachments/att_e8f6f03b-8996-4440-b3bf-83e654a78555.png)
+![many gen z dark](/api/tasks/1377/attachments/att_f8b1c242-764f-4b4b-a58d-c588b6ac1896.png)
+![many gen z light](/api/tasks/1377/attachments/att_27ccec31-e4a6-4426-b8cf-d68618b43340.png)
+![many gruvbox dark](/api/tasks/1377/attachments/att_e7b78bd1-afd7-44b7-a180-1b1b5efd0692.png)
+![many gruvbox light](/api/tasks/1377/attachments/att_e75dae53-7b1b-4d1e-8c2b-2b6015a48d0c.png)
+![many hypercolor dark](/api/tasks/1377/attachments/att_579caa92-ee07-4e1c-b3e3-44723e69d5a7.png)
+![many hypercolor light](/api/tasks/1377/attachments/att_e00cdf65-004b-4a9e-893c-e9d0945c941c.png)
+![many jelly dark](/api/tasks/1377/attachments/att_784f5ad9-820b-4289-b821-9d0f635605ba.png)
+![many jelly light](/api/tasks/1377/attachments/att_e9396673-6336-4719-8078-8cd0261fa145.png)
+![many solarized dark](/api/tasks/1377/attachments/att_7f186962-ed92-4433-a7df-bde8449cfb66.png)
+![many solarized light](/api/tasks/1377/attachments/att_92b93360-3304-41a8-845d-e8072d118cae.png)
 
 ## Activity
 
@@ -203,3 +251,10 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T10:52:10Z · note: review pass 1: needs some work
 - 2026-12-18T10:52:11Z · message_delivered: 1 message(s)
 - 2026-12-18T10:52:12Z · status review→active
+- 2026-12-18T11:02:27Z · screenshots
+- 2026-12-18T11:02:35Z · screenshots
+- 2026-12-18T11:02:43Z · screenshots
+- 2026-12-18T11:02:50Z · screenshots
+- 2026-12-18T11:51:27Z · message_queued at 2026-12-18T11:51:27.908Z
+- 2026-12-18T11:51:28Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-18T13:15:46Z · CTO nudge: held — an undelivered message is already queued
