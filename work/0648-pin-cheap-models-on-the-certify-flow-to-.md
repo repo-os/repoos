@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 1233224
+last_close_out_gate_at: "2026-12-18T14:20:06.997Z"
 id: "0648"
 title: Pin cheap models on the certify flow to keep probe costs low
 type: feature
@@ -13,7 +15,7 @@ model_override: opencode-go/deepseek-v4.1-flash
 review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T11:51:27Z"
+updated_at: "2026-12-18T14:20:06Z"
 review_passes: 1
 dev_error_count: 3
 ---
@@ -100,3 +102,7 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T10:50:05Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-18T10:51:07Z · note: review pass 1: good to go
 - 2026-12-18T11:51:27Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-18T13:15:42Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 1h 43m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-18T14:19:29Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-18T14:20:06Z · close-out gate completed in 1233s
+
