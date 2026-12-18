@@ -15,7 +15,6 @@ review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
 updated_at: "2026-12-18T10:42:46Z"
 dev_error_count: 3
-engineer_crash_log: "[{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:21:16.395Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:22:46.688Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:24:23.201Z\",\"kind\":\"dev-error\"}]"
 ---
 ## Problem
 `repoos certify <cli>` (src/commands/certify.ts → runAdapterContract in src/core/agent-contract.ts) makes 2–3 live model calls per harness (one-shot, resume, cancellation) with the prompt 'Reply with the single word OK.'. Only `pi` receives a model flag today (templates.modelArgs); the other nine harnesses (antigravity, claude code, codex, crush, cursor, github copilot, kiro, opencode, qwen code) run on whatever their configured default is — possibly a flagship model. Certifying all ten can cost real money for no benefit.
