@@ -13,7 +13,7 @@ model_override: opencode-go/deepseek-v4.1-flash
 review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T09:49:13Z"
+updated_at: "2026-12-18T10:01:04Z"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:21:16.395Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:22:46.688Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:24:23.201Z\",\"kind\":\"dev-error\"}]"
 ---
@@ -54,3 +54,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T09:48:20Z · needs_input
 - 2026-12-18T09:49:11Z · review_cli_override
 - 2026-12-18T09:49:13Z · review_model_override
+- 2026-12-18T10:01:04Z · message_queued at 2026-12-18T10:01:04.689Z
