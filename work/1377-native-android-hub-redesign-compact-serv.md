@@ -301,3 +301,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T16:25:30Z · body
 - 2026-12-18T16:30:07Z · CTO nudge: held — handoff gate is running
 - 2026-12-18T16:30:28Z · status active→review
+- 2026-12-18T16:30:28Z · note: Task body is underspecified: missing sections: Acceptance criteria
