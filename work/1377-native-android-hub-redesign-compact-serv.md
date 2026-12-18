@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T09:52:15Z"
+updated_at: "2026-12-18T10:36:05Z"
 dev_error_count: 19
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
@@ -193,3 +193,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T09:49:45Z · screenshots
 - 2026-12-18T09:50:04Z · screenshots
 - 2026-12-18T09:52:15Z · body
+- 2026-12-18T10:36:05Z · CTO nudge: held — handoff gate is running
