@@ -9,11 +9,12 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import type { ServerEntry } from "../../../mobile/src/types";
 
-const hubStyles = readFileSync(`${process.env.PWD}/mobile/src/style.css`, "utf8");
+const hubStyles = readFileSync(join(import.meta.dirname, "../../../mobile/src/style.css"), "utf8");
 
 vi.mock("../../../mobile/src/haptics", () => ({
   impactLight: vi.fn(),
@@ -138,8 +139,54 @@ describe("mobile hub server list", () => {
     );
     expect(wrapper.find('[data-testid="hub-save-server"]').text()).toBe("Save server");
     expect(wrapper.find(".cancel-form").text()).toBe("Cancel");
+    await wrapper.find('[data-testid="hub-cancel-server"]').trigger("click");
+    expect(wrapper.emitted("back")).toHaveLength(1);
     await wrapper.find('[data-testid="hub-find-tailnet"]').trigger("click");
     expect(wrapper.emitted("discover")).toHaveLength(1);
+  });
+
+  it.each([
+    ["empty clipboard", async () => "", "Clipboard is empty"],
+    ["denied clipboard", async () => { throw new Error("denied"); }, "access is unavailable"],
+  ])("explains %s instead of silently ignoring paste", async (_label, readText, expected) => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { readText },
+    });
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
+      },
+    });
+
+    await wrapper.find('[data-testid="hub-paste-url"]').trigger("click");
+
+    expect(wrapper.find('[data-testid="hub-paste-error"]').text()).toContain(expected);
+  });
+
+  it("keeps Cancel available while editing an existing server", async () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "edit",
+        name: "dev",
+        url: "https://dev.example",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
+      },
+    });
+
+    expect(wrapper.find('[data-testid="hub-save-server"]').text()).toBe("Done");
+    expect(wrapper.find('[data-testid="hub-cancel-server"]').isVisible()).toBe(true);
+    await wrapper.find('[data-testid="hub-cancel-server"]').trigger("click");
+    expect(wrapper.emitted("back")).toHaveLength(1);
   });
 
   it("summarizes only servers with a known online or offline result", () => {
@@ -410,6 +457,26 @@ describe("mobile tailnet discovery message", () => {
 
     await manual.trigger("click");
     expect(wrapper.emitted("manual")).toHaveLength(1);
+  });
+
+  it("renders discovery results as visible list content", () => {
+    const results = mountDiscovery({
+      servers: [
+        {
+          key: "https://new.example",
+          url: "https://new.example",
+          name: "new",
+          host: "new",
+          https: true,
+          saved: false,
+          selectable: true,
+        },
+      ],
+    });
+
+    expect(results.find("template").exists()).toBe(false);
+    expect(results.find(".discovery-list").isVisible()).toBe(true);
+    expect(results.find('[data-testid="hub-tailnet-result"]').isVisible()).toBe(true);
   });
 
   it("keeps manual add reachable while discovery runs and with results", () => {

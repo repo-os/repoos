@@ -103,6 +103,13 @@ export function readHubThemeFixture(): {
   return design && appearance ? { design, appearance } : null;
 }
 
+/** Discovery sub-state for exercising completed, empty, and failed dev views. */
+export function readHubDiscoveryFixture(): "results" | "empty" | "error" {
+  if (typeof window === "undefined" || !import.meta.env.DEV) return "results";
+  const raw = new URLSearchParams(window.location.search).get("discovery")?.trim().toLowerCase();
+  return raw === "empty" || raw === "error" ? raw : "results";
+}
+
 export function fixtureServers(fixture: HubFixture | null): ServerEntry[] | null {
   if (!fixture || fixture === "settings" || fixture === "add") return null;
   if (fixture === "discover" || fixture === "lock") return FIXTURE_SERVERS.many;

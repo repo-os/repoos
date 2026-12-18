@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import { ClipboardPaste, ChevronLeft, Radar } from "lucide-vue-next";
+
+const pasteError = ref("");
 
 defineProps<{
   mode: "add" | "edit";
@@ -21,12 +24,19 @@ const emit = defineEmits<{
 }>();
 
 async function pasteUrl() {
+  pasteError.value = "";
   try {
     const value = await navigator.clipboard?.readText();
-    if (value) emit("update:url", value.trim());
+    if (value?.trim()) emit("update:url", value.trim());
+    else pasteError.value = "Clipboard is empty. Copy a server URL and try again.";
   } catch {
-    // Clipboard access can be denied by the browser or operating system.
+    pasteError.value = "Clipboard access is unavailable. Enter the server URL manually.";
   }
+}
+
+function updateUrl(value: string) {
+  pasteError.value = "";
+  emit("update:url", value);
 }
 </script>
 
@@ -87,7 +97,7 @@ async function pasteUrl() {
             spellcheck="false"
             :readonly="mode === 'edit'"
             enterkeyhint="go"
-            @input="emit('update:url', ($event.target as HTMLInputElement).value)"
+            @input="updateUrl(($event.target as HTMLInputElement).value)"
           />
           <button
             v-if="mode === 'add'"
@@ -102,6 +112,9 @@ async function pasteUrl() {
         </span>
       </label>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
+      <p v-if="pasteError" class="form-error" role="alert" data-testid="hub-paste-error">
+        {{ pasteError }}
+      </p>
       <p v-if="mode === 'edit'" class="hint">
         URL can't be changed here — delete and re-add to point elsewhere.
       </p>
@@ -126,7 +139,7 @@ async function pasteUrl() {
           {{ validating ? "Checking…" : mode === "add" ? "Save server" : "Done" }}
         </button>
       </div>
-      <button v-if="mode === 'add'" type="button" class="cancel-form" @click="emit('back')">
+      <button type="button" class="cancel-form" data-testid="hub-cancel-server" @click="emit('back')">
         Cancel
       </button>
     </div>

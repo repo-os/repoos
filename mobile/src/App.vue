@@ -41,6 +41,7 @@ import DevUpdateDialog from "./components/DevUpdateDialog.vue";
 import LockOverlay from "./components/LockOverlay.vue";
 import { loadHubDevUpdateConfig, resolveShellPlatform } from "./platform";
 import { fixtureInitialRoute, readHubFixture, readHubThemeFixture } from "./fixture";
+import { applyThemesToDocument } from "./theme-core";
 import { impactHeavy } from "./haptics";
 import { installHubBackButton, type HubRoute } from "./back-navigation";
 import { errorAfterServerUrlInput } from "./form-validation";
@@ -119,8 +120,9 @@ onMounted(async () => {
   await init();
   const themeFixture = readHubThemeFixture();
   if (themeFixture) {
-    await setDesignTheme(themeFixture.design);
-    await setAppearanceMode(themeFixture.appearance);
+    designTheme.value = themeFixture.design;
+    appearanceMode.value = themeFixture.appearance;
+    applyThemesToDocument(themeFixture.design, themeFixture.appearance);
   }
   const updateConfig = await loadHubDevUpdateConfig();
   installedCommit.value = updateConfig.installedCommit;

@@ -66,7 +66,6 @@ function isSelected(key: string): boolean {
         <span>{{ servers.length ? "Refreshing results…" : "Looking for RepoOS servers…" }}</span>
       </div>
 
-      <template>
         <p v-if="message" class="discovery-message" data-testid="hub-discovery-message">
           {{ message }}
         </p>
@@ -142,7 +141,6 @@ function isSelected(key: string): boolean {
         >
           No RepoOS servers answered from this server's tailnet.
         </p>
-      </template>
     </div>
 
     <div class="discovery-actions">

@@ -16,7 +16,12 @@ import {
   type TailnetServer,
 } from "./tailnet";
 import { probeDeviceLock } from "./lock";
-import { fixtureServers, fixtureTailnetRows, readHubFixture } from "./fixture";
+import {
+  fixtureServers,
+  fixtureTailnetRows,
+  readHubDiscoveryFixture,
+  readHubFixture,
+} from "./fixture";
 import {
   applyThemesToDocument,
   loadThemePrefs,
@@ -195,15 +200,24 @@ export async function discoverTailnet(): Promise<void> {
     selected: discovery.value.selected,
   };
   if (readHubFixture() === "discover") {
-    const rows = fixtureTailnetRows();
+    const fixtureState = readHubDiscoveryFixture();
+    const rows = fixtureState === "results" ? fixtureTailnetRows() : [];
+    const results = mergeTailnetResults(rows, servers.value);
+    const selectable = results.filter((result) => result.selectable);
     discovery.value = {
-      status: "loading",
+      status: "ready",
       trustedName: trusted.name,
       trustedUrl: trusted.url,
-      message: "",
-      error: "",
+      message:
+        fixtureState === "results"
+          ? tailnetDiscoveryMessage(results, selectable.length, "")
+          : "",
+      error:
+        fixtureState === "error"
+          ? "The trusted server couldn't check its tailnet right now. Try again or add a server by URL."
+          : "",
       rows,
-      results: mergeTailnetResults(rows, servers.value),
+      results,
       selected: [],
     };
     return;

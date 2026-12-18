@@ -11,7 +11,12 @@ import {
   bootThemeFromStorage,
   mirrorThemePrefs,
 } from "../../../mobile/src/theme-core";
-import { fixtureServers, fixtureInitialRoute, readHubFixture } from "../../../mobile/src/fixture";
+import {
+  fixtureServers,
+  fixtureInitialRoute,
+  readHubDiscoveryFixture,
+  readHubFixture,
+} from "../../../mobile/src/fixture";
 import { resolveShotTargets } from "../../core/shot-targets.js";
 
 function stubMatchMedia(dark = true) {
@@ -165,6 +170,11 @@ describe("mobile hub settings navigation", () => {
     expect(readHubFixture()).toBe("discover");
     expect(fixtureInitialRoute(readHubFixture())).toBe("discover");
     expect(fixtureServers(readHubFixture())).toHaveLength(9);
+    expect(readHubDiscoveryFixture()).toBe("results");
+    setLocationSearch("?fixture=discover&discovery=empty");
+    expect(readHubDiscoveryFixture()).toBe("empty");
+    setLocationSearch("?fixture=discover&discovery=error");
+    expect(readHubDiscoveryFixture()).toBe("error");
   });
 
   it("opens settings and add flows from fixture query params", () => {
