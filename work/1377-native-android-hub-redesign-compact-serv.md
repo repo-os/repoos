@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T14:04:50Z"
+updated_at: "2026-12-18T14:26:47Z"
 review_rounds: 1
 review_passes: 1
 dev_error_count: 19
@@ -262,3 +262,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T14:03:46Z · message_delivered: 1 message(s)
 - 2026-12-18T14:04:48Z · status active→review
 - 2026-12-18T14:04:50Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-18T14:26:47Z · note: review pass 2: needs some work
