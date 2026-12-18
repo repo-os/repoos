@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T11:02:42Z"
+updated_at: "2026-12-18T11:02:43Z"
 review_rounds: 1
 review_passes: 1
 dev_error_count: 19
@@ -131,6 +131,18 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 ![discover clear light](/api/tasks/1377/attachments/att_539fe52d-4a55-4152-b582-14a4551a3b27.png)
 ![discover gen z dark](/api/tasks/1377/attachments/att_3f898659-0599-4887-a218-55024522b20c.png)
 ![discover gen z light](/api/tasks/1377/attachments/att_4f761d63-732d-4b8d-9f3f-92b61aa7cf0b.png)
+![discover gruvbox dark](/api/tasks/1377/attachments/att_1f70777f-7bc6-4496-9528-42a84dc1ded3.png)
+![discover gruvbox light](/api/tasks/1377/attachments/att_6b14b3c4-c941-4622-b06c-31644e845000.png)
+![discover hypercolor dark](/api/tasks/1377/attachments/att_82c590d9-5050-4cb0-9d08-71ab4004bd35.png)
+![discover hypercolor light](/api/tasks/1377/attachments/att_f16f1ab7-1ca8-4bd9-956f-d8f708d6c6f8.png)
+![discover jelly dark](/api/tasks/1377/attachments/att_a6f302a3-0f3d-4aff-a494-9ae4bee23b3a.png)
+![discover jelly light](/api/tasks/1377/attachments/att_aada5d84-20db-4ef9-9b3f-31b84a4c8475.png)
+![discover solarized dark](/api/tasks/1377/attachments/att_972bbfa2-75cc-493f-b23d-e365b6fb104e.png)
+![discover solarized light](/api/tasks/1377/attachments/att_f5d40344-683f-46b6-8c56-ea52b07e25ec.png)
+![many catppuccin dark](/api/tasks/1377/attachments/att_29907bc5-e5bd-40e5-9ffb-166e8d7e7b08.png)
+![many catppuccin light](/api/tasks/1377/attachments/att_d70c6ff0-57b4-4264-8616-7a2722ab777c.png)
+![many classic dark](/api/tasks/1377/attachments/att_0867981a-90f4-47c7-94eb-b576f6ae8e63.png)
+![many classic light](/api/tasks/1377/attachments/att_d7c485d7-1e6a-4478-8e9e-f8e7e0c96e76.png)
 
 ## Activity
 
@@ -229,3 +241,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T10:52:12Z · status review→active
 - 2026-12-18T11:02:27Z · screenshots
 - 2026-12-18T11:02:35Z · screenshots
+- 2026-12-18T11:02:43Z · screenshots
