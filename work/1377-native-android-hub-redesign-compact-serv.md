@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T11:02:34Z"
+updated_at: "2026-12-18T11:02:35Z"
 review_rounds: 1
 review_passes: 1
 dev_error_count: 19
@@ -119,6 +119,18 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 ![add gruvbox light](/api/tasks/1377/attachments/att_f0c1ec49-3c4b-482e-a906-f361f54e5617.png)
 ![add hypercolor dark](/api/tasks/1377/attachments/att_40df2c07-c17e-4ec9-843a-0ac5723d805e.png)
 ![add hypercolor light](/api/tasks/1377/attachments/att_94312b42-5e15-4713-937d-f3195fe9bffa.png)
+![add jelly dark](/api/tasks/1377/attachments/att_c14c61c9-8564-4b8a-a7b2-d9c7af895fa4.png)
+![add jelly light](/api/tasks/1377/attachments/att_72823c31-d883-4c9b-b7d2-606c092c075b.png)
+![add solarized dark](/api/tasks/1377/attachments/att_5dce27c2-c830-425e-84ed-f53072a92eb9.png)
+![add solarized light](/api/tasks/1377/attachments/att_19eb6fe8-84c9-437e-8bdb-4f775084cc6b.png)
+![discover catppuccin dark](/api/tasks/1377/attachments/att_69c13c60-838d-4562-a7d2-87efc81d70c8.png)
+![discover catppuccin light](/api/tasks/1377/attachments/att_28b7fcaf-108e-44fd-aa1c-0bcdaa3b970d.png)
+![discover classic dark](/api/tasks/1377/attachments/att_8af3b62e-5e05-4a3f-8133-2a33a4937c09.png)
+![discover classic light](/api/tasks/1377/attachments/att_b49da40e-66dd-4b13-9f26-64ede5990719.png)
+![discover clear dark](/api/tasks/1377/attachments/att_c57a3965-8db2-440b-8e2f-1fa736886c44.png)
+![discover clear light](/api/tasks/1377/attachments/att_539fe52d-4a55-4152-b582-14a4551a3b27.png)
+![discover gen z dark](/api/tasks/1377/attachments/att_3f898659-0599-4887-a218-55024522b20c.png)
+![discover gen z light](/api/tasks/1377/attachments/att_4f761d63-732d-4b8d-9f3f-92b61aa7cf0b.png)
 
 ## Activity
 
@@ -216,3 +228,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T10:52:11Z · message_delivered: 1 message(s)
 - 2026-12-18T10:52:12Z · status review→active
 - 2026-12-18T11:02:27Z · screenshots
+- 2026-12-18T11:02:35Z · screenshots
