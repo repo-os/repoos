@@ -1,10 +1,8 @@
 ---
-updated_at: "2026-12-18T15:26:26Z"
-review_passes: 4
 id: "1377"
 title: "Native Android Hub redesign: compact server list, tailnet-first Add server, animated radar Find servers"
 type: feature
-status: review
+status: active
 priority: p2
 area: mobile
 assigned_to: ai
@@ -13,6 +11,8 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
+updated_at: "2026-12-18T15:30:14Z"
+review_passes: 4
 review_rounds: 2
 dev_error_count: 19
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
