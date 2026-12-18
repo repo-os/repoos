@@ -37,7 +37,7 @@ export interface DoctorCliArgs {
   probe: string | null;
   /** True when `--probe` was given without a value (or before another flag). */
   probeMissingValue: boolean;
-  /** Model for the probe's runs (`--model <id>`), or null for the harness default. */
+  /** Model for the probe's runs (`--model <id>`), or null for the pinned cheap default. */
   model: string | null;
   /** Explicit binary path for the probe — bypasses PATH resolution. */
   binary: string | null;
@@ -302,6 +302,7 @@ async function cmdProbe(
           c.dim(" — " + result.cli) +
           c.dim(" (" + result.binary + ")"),
       );
+      console.log("    " + c.dim("model: " + (result.model ?? "harness default")));
       for (const cap of result.capabilities) {
         const icon = cap.ok ? c.green("✔") : c.red("✗");
         console.log("    " + icon + " " + cap.label + c.dim("  (" + cap.id + ")"));
