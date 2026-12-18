@@ -87,6 +87,45 @@ against the real installed binary — `repoos doctor --probe`). The one-shot,
 resume, and cancellation seams each start a real harness run in live mode, so
 all three can consume provider tokens. The Codex one-shot additionally requires a successful shell command event with the expected output, using the engineer permission flag. Plain doctor warns when distinct Codex installations are found on PATH, since an older code-mode host can break a newer CLI.
 
+### Probe model pins and cost expectations
+
+Every probe pins a cheap model by default instead of running the user's
+configured (possibly flagship) default. The pin applies to the one-shot, resume,
+and cancellation runs, is printed as `model: <id>` in `doctor --probe` /
+`certify` output (JSON results carry `model`), and is recorded in the manifest's
+`verificationSource` (or `harness default model` when no pin applies).
+`DEFAULT_PROBE_MODELS` in `src/core/agent-contract.ts` is the source of truth;
+the fixture suite resolves the same pins, so its argument-shape assertions cover
+the live argv.
+
+| Harness | Pinned probe model | Argument shape / notes |
+| --- | --- | --- |
+| `opencode` | `deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731` | `run --model <id> …` (both v1 and v2 templates) |
+| `claude code` | `claude-haiku-4-5-20251001` | `--model <id>` (Haiku 4.5) |
+| `qwen code` | `qwen3.8-flash` | `--model <id>` before `-p` (the prompt flag consumes the next token) |
+| `kiro` | `auto` | `chat --model auto …` (Kiro's portable auto selector; no account-specific pin) |
+| `codex` | `gpt-5.6-luna` | `--model <id>` |
+| `cursor` | `composer-2.5` | `--model <id>` (Cursor's fast Composer tier) |
+| `antigravity` | `gemini-3.8-flash-low` | `--model <id>` |
+| `github copilot` | `copilot-auto-efficiency` | maps to `--model auto --auto-tier balance`; GitHub retired the efficiency tier (#1088) |
+| `crush` | harness default | no portable pin: Crush model ids are provider-qualified per user configuration. The contract still supports `run --model <model\|provider/model>` for explicit overrides. |
+| `pi` | `openrouter/deepseek/deepseek-v4.1-flash` | splits into `--provider openrouter --model deepseek/deepseek-v4.1-flash` |
+| `muse` | `muse-spark-1.3` | `exec --model <id> …` (after the subcommand) |
+
+`--model <id>` overrides any pin for every harness with a model flag;
+`--model default` skips the pin and uses the harness's own configured default
+(for example Crush's configured model, or a user's selected model). Pins are
+cheap, not free: a live probe still starts 2–3 real harness runs (one-shot,
+resume where supported, cancellation) and each harness sends its own system
+prompt and tool definitions, so tokens can be several thousand per run even on a
+tiny model. The probe remains opt-in, `certify` skips already-certified versions
+unless `--force` is passed, and fixture mode makes no provider calls. If a pinned
+model is unavailable on your account/plan, rerun with `--model <available-id>`.
+
+The probe pins are deliberately separate from the Debugger built-in agent's
+default model in `src/server/agents.ts` (`debuggerAgent`): that is a code default
+for the Agents page, overridable per user there, not a probe setting.
+
 Where a seam's output is opencode-specific (`--format json` events), the
 validator lives in the same module: `parseEventStream` /
 `validateEventStream` / `extractSessionId`. They check *shape* (JSON lines,
@@ -124,7 +163,9 @@ contract check, not a reimplementation.
    passes before the change lands.
 
 Adding a *harness*: add its command templates to `CONTRACT_TEMPLATES` in
-`src/core/agent-contract.ts`, add a manifest entry (start with `verifiedAt:
+`src/core/agent-contract.ts` (including `modelArgs` and a cheap pin in
+`DEFAULT_PROBE_MODELS`, or a documented reason no portable pin exists), add a
+manifest entry (start with `verifiedAt:
 null` — honest "pending"), and add fixture coverage in
 `src/ui-app/tests/agent-contract.test.ts` that proves the argument shapes.
 Contract fixtures must stay credential-free and deterministic; where a harness
@@ -151,9 +192,9 @@ manifest entry pending.
 ## Worked example: OpenCode v2
 
 Templates in `OPENCODE_CONTRACT` mirror `agents.ts`:
-`run --format json --dir <dir> --auto <prompt>` for turns (the real runner also
-appends `--model <model>` when one is configured, but the probe deliberately
-omits it so certification does not depend on a chosen model),
+`run --format json --dir <dir> --auto <prompt>` for turns (the probe inserts
+the pinned `--model deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731` right after
+`run`, unless `--model` overrides it),
 `run --format json --dir <dir> --session <id>` for follow-up. The fixture
 opencode in `agent-contract.test.ts` echoes `--auto`/`--session` shapes and a
 four-event `--format json` stream. The manifest entry stays

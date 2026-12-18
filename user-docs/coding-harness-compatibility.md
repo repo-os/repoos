@@ -61,7 +61,9 @@ directory, exercising eight seams: version detection, help/flag shape, model
 discovery, a headless one-shot, structured event parsing, permission/auto mode,
 session continuation, and cancellation. The one-shot, resume, and cancellation
 seams each start a real harness run, so the probe **may consume provider
-tokens**. The command warns clearly about this, asks for confirmation when you
+tokens** even though it defaults to a cheap model (see
+[Probe model defaults](#probe-model-defaults)). The command
+warns clearly about this, asks for confirmation when you
 are at a terminal (pass `--yes` to skip the prompt), and cleans up the fixture
 when it finishes. The Codex probe also runs a shell command and checks its output. Plain doctor warns about multiple Codex installations on PATH, which can expose a stale code-mode host.
 
@@ -84,19 +86,54 @@ repoos certify opencode --binary ~/.opencode/bin/opencode --yes
 This is useful when you have multiple versions installed or the binary is not
 on `PATH` under the expected name.
 
+### Probe model defaults
+
+Live probes no longer run whatever flagship model a harness is configured to
+use. Each harness has a pinned cheap model for the one-shot, resume, and
+cancellation runs, printed as `model: <id>` in the probe output and recorded in
+the manifest's `verificationSource` when `repoos certify` writes evidence.
+
+| Harness | Default probe model | Notes |
+| --- | --- | --- |
+| OpenCode | `deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731` | `run --model …` |
+| Claude Code | `claude-haiku-4-5-20251001` | Haiku 4.5 (`--model …`) |
+| Qwen Code | `qwen3.8-flash` | smallest current Flash tier (`--model …`) |
+| Kiro | `auto` | Kiro's portable auto selector (`chat --model auto`) |
+| Codex | `gpt-5.6-luna` | `--model …` |
+| Cursor | `composer-2.5` | Cursor's fast Composer tier (`--model …`) |
+| Antigravity | `gemini-3.8-flash-low` | smallest Flash tier (`--model …`) |
+| GitHub Copilot | `copilot-auto-efficiency` | Auto tier; maps to `--model auto --auto-tier balance` because GitHub retired the efficiency tier |
+| Crush | harness default | Crush model ids are provider-specific per user config, so it uses its configured default; `--model <model\|provider/model>` still overrides |
+| pi | `openrouter/deepseek/deepseek-v4.1-flash` | passed as `--provider openrouter --model deepseek/deepseek-v4.1-flash` |
+| Muse Code | `muse-spark-1.3` | `muse exec --model …` |
+
 ### `--model` override
 
-Both commands also accept an optional `--model <id>` that pins the model used
-for the probe's one-shot and resume runs. Use it when a harness picks its default
-model from your environment and that default is not usable — for example pi
-prefers a provider whose API key is set in your shell over its stored login, so a
-stray `OPENAI_API_KEY` can make the one-shot fail with a 401. Currently only pi
-honours it; other harnesses ignore it.
+Both commands accept `--model <id>` to override the pin for any harness with a
+model flag. Use it when a pinned model is not available on your account/plan, or
+when a harness picks its default from your environment and that default is not
+usable — for example pi prefers a provider whose API key is set in your shell
+over its stored login, so a stray `OPENAI_API_KEY` can make the one-shot fail
+with a 401.
 
 ```
 repoos doctor --probe pi --model openrouter/deepseek/deepseek-v4.1-flash --yes
 repoos certify pi --model openrouter/deepseek/deepseek-v4.1-flash --yes
+repoos doctor --probe opencode --model opencode-go/mimo-v2.5 --yes
 ```
+
+Passing `--model default` skips the cheap pin and uses the harness's own
+configured default instead.
+
+Pins keep probe **cost** low, not zero: a live probe still starts 2–3 real
+harness runs (one-shot, resume where supported, cancellation), and each run
+sends the harness's system prompt and tool definitions, which can be several
+thousand input tokens even for a one-word answer. Subscription-backed harnesses
+may draw from your plan's quota; pay-as-you-go harnesses (OpenCode, Qwen Code,
+Crush, pi) bill tokens. The probe is opt-in, `repoos certify` skips
+already-certified versions unless `--force` is passed, and fixture tests make no
+provider calls. The probe pins are separate from any built-in agent's configured
+model (for example the Debugger, which you can change on the Agents page).
 
 ### Shared machine-wide detect cache
 
@@ -135,7 +172,7 @@ spent) when the installed version is already covered by the manifest's
 When certify passes all seams it:
 
 1. Updates `newestCertifiedVersion`, `verifiedAt`, and `verificationSource` in
-   the manifest.
+   the manifest (including the probe model actually used).
 2. Prints the path of the updated file and suggests the commit command.
 3. Exits 0.
 
@@ -171,6 +208,7 @@ To add contract templates for a new harness:
 2. Add a `ContractCommandTemplates` entry in `src/core/agent-contract.ts`:
    - `version()`, `help()`, `models()` (return `null` when no listing command exists)
    - `run(dir, prompt)`, `resume(dir, sessionId, prompt)` — use the exact flags the driver uses
+   - `modelArgs(model)` — model flag shape, with a cheap pin in `DEFAULT_PROBE_MODELS` (or a documented reason none applies)
    - `parseRun(stdout)` — extract `sessionId`, `hasAnswer`, recognized event count
 3. Register it in `CONTRACT_TEMPLATES`.
 4. Add a stub entry in `src/core/agent-compatibility.json` with `newestCertifiedVersion: null`.
