@@ -217,7 +217,15 @@ describe("add-server error announcement", () => {
     const readText = vi.fn(async () => " https://paste.repoos.org ");
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { readText } });
     const wrapper = mount(AddServerView, {
-      props: { mode: "add", name: "", url: "", busy: false, validating: false, error: "", platform: "web" },
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "web",
+      },
     });
     const paste = wrapper.find('[data-testid="hub-paste-url"]');
     expect(paste.exists()).toBe(true);

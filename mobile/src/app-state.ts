@@ -111,7 +111,8 @@ export async function refreshReachability(): Promise<void> {
   }
   if (readHubFixture() && readHubFixture() !== "unreachable") {
     for (const [index, s] of servers.value.entries()) {
-      reachability.value[s.id] = readHubFixture() === "many" && index >= 7 ? "unreachable" : "reachable";
+      reachability.value[s.id] =
+        readHubFixture() === "many" && index >= 7 ? "unreachable" : "reachable";
     }
     return;
   }

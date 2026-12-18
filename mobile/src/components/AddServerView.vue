@@ -54,7 +54,10 @@ async function pasteUrl() {
         @click="emit('discover')"
       >
         <span class="discovery-entry-icon"><Radar :size="22" /></span>
-        <span class="discovery-entry-copy"><strong>Find servers on my tailnet</strong><small>Search from a server you trust</small></span>
+        <span class="discovery-entry-copy"
+          ><strong>Find servers on my tailnet</strong
+          ><small>Search from a server you trust</small></span
+        >
         <ChevronLeft class="discovery-entry-chevron" :size="18" />
       </button>
       <div v-if="mode === 'add'" class="manual-divider"><span>or enter manually</span></div>
@@ -86,7 +89,16 @@ async function pasteUrl() {
             enterkeyhint="go"
             @input="emit('update:url', ($event.target as HTMLInputElement).value)"
           />
-          <button v-if="mode === 'add'" type="button" class="paste-url" aria-label="Paste server URL" data-testid="hub-paste-url" @click="pasteUrl"><ClipboardPaste :size="18" /></button>
+          <button
+            v-if="mode === 'add'"
+            type="button"
+            class="paste-url"
+            aria-label="Paste server URL"
+            data-testid="hub-paste-url"
+            @click="pasteUrl"
+          >
+            <ClipboardPaste :size="18" />
+          </button>
         </span>
       </label>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
@@ -114,7 +126,9 @@ async function pasteUrl() {
           {{ validating ? "Checking…" : mode === "add" ? "Save server" : "Done" }}
         </button>
       </div>
-      <button v-if="mode === 'add'" type="button" class="cancel-form" @click="emit('back')">Cancel</button>
+      <button v-if="mode === 'add'" type="button" class="cancel-form" @click="emit('back')">
+        Cancel
+      </button>
     </div>
   </div>
 </template>

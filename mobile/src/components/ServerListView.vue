@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
-import {
-  Check,
-  CircleHelp,
-  LoaderCircle,
-  MoreVertical,
-  Plus,
-  X,
-} from "lucide-vue-next";
+import { Check, CircleHelp, LoaderCircle, MoreVertical, Plus, X } from "lucide-vue-next";
 import type { ServerEntry, ReachabilityState } from "../types";
 import HubLogo from "./HubLogo.vue";
 import { impactLight, impactMedium } from "../haptics";
@@ -48,8 +41,12 @@ let pullTracking = false;
 let pullTriggered = false;
 
 const isEmpty = computed(() => props.loaded && props.servers.length === 0);
-const onlineCount = computed(() => props.servers.filter((s) => props.reachability[s.id] === "reachable").length);
-const offlineCount = computed(() => props.servers.filter((s) => props.reachability[s.id] === "unreachable").length);
+const onlineCount = computed(
+  () => props.servers.filter((s) => props.reachability[s.id] === "reachable").length,
+);
+const offlineCount = computed(
+  () => props.servers.filter((s) => props.reachability[s.id] === "unreachable").length,
+);
 
 const displayed = computed<ServerEntry[]>(() => {
   const order = dragOrder.value;
@@ -329,9 +326,13 @@ onBeforeUnmount(() => {
         @contextmenu.prevent
       >
         <li class="server-summary" data-testid="hub-server-summary" aria-live="polite">
-          <span><strong>{{ onlineCount }}</strong> online</span>
+          <span
+            ><strong>{{ onlineCount }}</strong> online</span
+          >
           <span aria-hidden="true">·</span>
-          <span><strong>{{ offlineCount }}</strong> offline</span>
+          <span
+            ><strong>{{ offlineCount }}</strong> offline</span
+          >
         </li>
         <li
           class="pull-refresh-indicator"
@@ -377,8 +378,16 @@ onBeforeUnmount(() => {
               :aria-label="`Server status: ${statusLabel(reachability[server.id])}`"
             >
               <Check v-if="reachability[server.id] === 'reachable'" :size="20" aria-hidden="true" />
-              <X v-else-if="reachability[server.id] === 'unreachable'" :size="20" aria-hidden="true" />
-              <LoaderCircle v-else-if="reachability[server.id] === 'checking'" :size="20" aria-hidden="true" />
+              <X
+                v-else-if="reachability[server.id] === 'unreachable'"
+                :size="20"
+                aria-hidden="true"
+              />
+              <LoaderCircle
+                v-else-if="reachability[server.id] === 'checking'"
+                :size="20"
+                aria-hidden="true"
+              />
               <CircleHelp v-else :size="20" aria-hidden="true" />
               <span class="server-status-mark" aria-hidden="true">
                 <Check

@@ -142,7 +142,11 @@ describe("mobile hub server list states", () => {
   it.each([
     ["empty", 0, [] as string[]],
     ["one", 1, ["dev"]],
-    ["many", 9, ["dev", "celleris", "staging", "node-4", "node-5", "node-6", "node-7", "node-8", "node-9"]],
+    [
+      "many",
+      9,
+      ["dev", "celleris", "staging", "node-4", "node-5", "node-6", "node-7", "node-8", "node-9"],
+    ],
     ["unreachable", 1, ["offline"]],
   ] as const)("%s fixture seeds %i servers", (fixture, count, names) => {
     const servers = fixtureServers(fixture) ?? [];

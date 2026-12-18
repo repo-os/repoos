@@ -51,7 +51,9 @@ function isSelected(key: string): boolean {
           <span class="searching-label">Searching via</span>
           <strong class="searching-name">{{ trustedName || "your trusted server" }}</strong>
           <span class="discovery-trust-host">{{ trustedUrl }}</span>
-          <p class="hint">Checks for servers it can reach; your phone doesn't scan or broadcast anything.</p>
+          <p class="hint">
+            Checks for servers it can reach; your phone doesn't scan or broadcast anything.
+          </p>
         </div>
       </div>
 
@@ -154,7 +156,14 @@ function isSelected(key: string): boolean {
       >
         {{ selected.length ? `Add ${selected.length} selected` : "Select servers to add" }}
       </button>
-      <button type="button" class="manual-url-link" data-testid="hub-discovery-add-manual" @click="emit('manual')">Add server by URL</button>
+      <button
+        type="button"
+        class="manual-url-link"
+        data-testid="hub-discovery-add-manual"
+        @click="emit('manual')"
+      >
+        Add server by URL
+      </button>
       <p v-if="projectServers.length && !selectableCount" class="hint discovery-footnote">
         Nothing left to add. Saved and non-HTTPS servers stay listed so you can see why.
       </p>

@@ -119,10 +119,16 @@ describe("mobile hub server list", () => {
   });
 
   it("summarizes only servers with a known online or offline result", () => {
-    const wrapper = mountList({ reachability: { a: "reachable", b: "unreachable", c: "checking" } });
-    expect(wrapper.find('[data-testid="hub-server-summary"]').text()).toContain("1 online·1 offline");
+    const wrapper = mountList({
+      reachability: { a: "reachable", b: "unreachable", c: "checking" },
+    });
+    expect(wrapper.find('[data-testid="hub-server-summary"]').text()).toContain(
+      "1 online·1 offline",
+    );
     expect(wrapper.findAll(".server-card")).toHaveLength(3);
-    expect(wrapper.findAll(".server-host").map((host) => host.text())).toEqual(SERVERS.map((server) => server.url));
+    expect(wrapper.findAll(".server-host").map((host) => host.text())).toEqual(
+      SERVERS.map((server) => server.url),
+    );
   });
 
   it("opens a server on tap and edits it from the ⋮ menu", async () => {
@@ -413,12 +419,18 @@ describe("mobile tailnet discovery message", () => {
   });
 
   it("keeps the radar static when the system requests reduced motion", () => {
-    const cssPath = ["mobile/src/style.css", "../mobile/src/style.css", "../../mobile/src/style.css"]
+    const cssPath = [
+      "mobile/src/style.css",
+      "../mobile/src/style.css",
+      "../../mobile/src/style.css",
+    ]
       .map((path) => resolve(process.cwd(), path))
       .find(existsSync);
     if (!cssPath) throw new Error("Could not locate mobile/src/style.css from the test runner");
     const css = readFileSync(cssPath, "utf8");
-    expect(css).toMatch(/prefers-reduced-motion:\s*reduce[\s\S]*?\.radar-sweep\s*\{\s*animation:\s*none/);
+    expect(css).toMatch(
+      /prefers-reduced-motion:\s*reduce[\s\S]*?\.radar-sweep\s*\{\s*animation:\s*none/,
+    );
   });
 
   it("shows failed machines only inside the collapsed failure group", () => {
