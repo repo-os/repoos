@@ -58,6 +58,8 @@ export interface AdapterContractResult {
   /** Binary the probe ran (resolved from PATH, or the fixture binary). */
   binary: string;
   mode: "fixture" | "live";
+  /** Model the probe passed to run/resume, or null when the harness default is used. */
+  model: string | null;
   passed: boolean;
   capabilities: ContractProbeResult[];
   durationMs: number;
@@ -78,8 +80,9 @@ export interface AdapterContractOptions {
   workDir?: string;
   /** Per-invocation ceiling; live one-shots can be slow. */
   timeoutMs?: number;
-  /** Model passed to the one-shot and resume runs, for harnesses whose default
-   *  model depends on ambient env/auth (pi). Ignored where no `modelArgs` exists. */
+  /** Model passed to the one-shot and resume runs (`--model <id>`). Defaults to
+   *  the harness's pinned cheap probe model; `"default"` asks for the harness's
+   *  own configured default. Ignored where no `modelArgs` exists. */
   model?: string;
 }
 
@@ -345,6 +348,8 @@ const OPENCODE_V1_CONTRACT: ContractCommandTemplates = {
   version: () => ["--version"],
   help: () => ["--help"],
   models: () => ["models"],
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
+  modelAfterSubcommand: true,
   run: (dir, prompt) => ["run", "--format", "json", "--dir", dir, "--auto", prompt],
   resume: (dir, sessionId, prompt) => [
     "run",
@@ -369,6 +374,8 @@ const OPENCODE_V2_CONTRACT: ContractCommandTemplates = {
   help: () => ["--help"],
   // models starts a transient server on its own; --standalone suppresses output.
   models: () => ["models"],
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
+  modelAfterSubcommand: true,
   run: (_dir, prompt) => ["run", "--format", "json", "--standalone", "--auto", prompt],
   resume: (_dir, sessionId, prompt) => [
     "run",
@@ -407,7 +414,7 @@ const CLAUDE_CODE_CONTRACT: ContractCommandTemplates = {
   help: () => ["--help"],
   // No standalone `models` subcommand — model listing is via the UI/config.
   models: () => null,
-  modelArgs: (model) => ["--model", model],
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
   run: (_dir, prompt) => [
     "-p",
     prompt,
@@ -437,6 +444,9 @@ const QWEN_CODE_CONTRACT: ContractCommandTemplates = {
   version: () => ["--version"],
   help: () => ["--help"],
   models: () => null,
+  // `-p` consumes the next argv token as the prompt, so keep --model before it
+  // rather than using modelAfterSubcommand.
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
   run: (_dir, prompt) => ["-p", prompt, "--output-format", "stream-json", "--yolo"],
   resume: (_dir, sessionId, prompt) => [
     "--resume",
@@ -455,7 +465,7 @@ const CODEX_CONTRACT: ContractCommandTemplates = {
   version: () => ["--version"],
   help: () => ["--help"],
   models: () => null,
-  modelArgs: (model) => ["--model", model],
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
   run: (_dir, prompt) => ["exec", prompt, "--json", "--dangerously-bypass-approvals-and-sandbox"],
   // --approve-for-me must come before the `resume` subcommand (exec-level flag).
   resume: (_dir, sessionId, prompt) => [
@@ -474,6 +484,7 @@ const CURSOR_CONTRACT: ContractCommandTemplates = {
   version: () => ["--version"],
   help: () => ["--help"],
   models: () => ["models"],
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
   run: (_dir, prompt) => ["-p", prompt, "--output-format", "stream-json", "-f"],
   resume: (_dir, sessionId, prompt) => [
     "-p",
@@ -496,6 +507,10 @@ const KIRO_CONTRACT: ContractCommandTemplates = {
   version: () => ["--version"],
   help: () => ["chat", "--help"],
   models: () => ["chat", "--list-models"],
+  // --model is a `chat` subcommand flag in the Kiro driver; root-level placement
+  // would make it read `chat` as a prompt.
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
+  modelAfterSubcommand: true,
   run: (_dir, prompt) => ["chat", "--no-interactive", "--trust-all-tools", prompt],
   resume: (_dir, sessionId, prompt) => [
     "chat",
@@ -546,6 +561,9 @@ const CRUSH_CONTRACT: ContractCommandTemplates = {
   version: () => ["--version"],
   help: () => ["--help"],
   models: () => ["models"],
+  // `crush run --model <model-or-provider/model>`; the flag belongs after `run`.
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
+  modelAfterSubcommand: true,
   run: (_dir, prompt) => ["run", "--quiet", prompt],
   resume: (_dir, sessionId, prompt) => ["run", "--quiet", "--session", sessionId, prompt],
   parseRun: parseCrushRun,
@@ -652,6 +670,7 @@ const PI_CONTRACT: ContractCommandTemplates = {
   run: (_dir, prompt) => ["--mode", "json", prompt],
   // `provider/model` splits like `modelArgs()` in agents.ts; a bare id passes through.
   modelArgs: (model) => {
+    if (!model || model === "default") return [];
     const slash = model.indexOf("/");
     return slash > 0 && slash < model.length - 1
       ? ["--provider", model.slice(0, slash), "--model", model.slice(slash + 1)]
@@ -872,7 +891,7 @@ const MUSE_CONTRACT: ContractCommandTemplates = {
   // validation is `muse model-profile show <model>`, so discovery passes with
   // the claude-style note and the driver pins a fixed default list.
   models: () => null,
-  modelArgs: (model) => ["--model", model],
+  modelArgs: (model) => (model && model !== "default" ? ["--model", model] : []),
   // `muse --model m exec` treats "exec" as a prompt (live probe, 2026-11-05).
   modelAfterSubcommand: true,
   run: (_dir, prompt) => [
@@ -916,19 +935,28 @@ const CONTRACT_TEMPLATES: Record<string, (binary: string) => ContractCommandTemp
 };
 
 /**
- * Cheap model each harness is pinned to for live probes, so certifying all of
- * them doesn't run flagship models for "Reply with the single word OK."
- * Harnesses absent here (opencode, cursor, kiro, crush, qwen code) have no
- * model flag wired in the contract and run on their configured default.
- * `--model <id>` overrides.
+ * Cheap model each harness is pinned to for probes, so certifying all of them
+ * doesn't run flagship models for "Reply with the single word OK." Every
+ * harness with a model flag has a pin except crush: crush's model ids are
+ * provider-qualified per user configuration, so it runs on its configured
+ * default unless `--model <id>` is passed. `--model <id>` overrides any pin;
+ * `--model default` asks for the harness default instead of the pin.
  */
 export const DEFAULT_PROBE_MODELS: Record<string, string> = {
+  opencode: "deepinfra/deepseek-ai/DeepSeek-V4-Flash-0731",
   "claude code": "claude-haiku-4-5-20251001",
+  // Qwen Code's smallest current Flash tier (present in qwen-code 0.24.x).
+  "qwen code": "qwen3.8-flash",
+  // Kiro's portable auto selector avoids pinning an account-specific model id.
+  kiro: "auto",
   codex: "gpt-5.6-luna",
+  // Cursor's fast in-house Composer tier rather than a flagship model.
+  cursor: "composer-2.5",
   antigravity: "gemini-3.8-flash-low",
-  // Cheap named probe; Auto tiers remain the default pin (#1088 / #1122).
-  "github copilot": "gpt-6-luna",
-  pi: "openrouter/z-ai/glm-5.3-flash",
+  // Auto efficiency tier alias; maps to --model auto --auto-tier balance since
+  // GitHub retired the efficiency tier (#1088).
+  "github copilot": "copilot-auto-efficiency",
+  pi: "openrouter/deepseek/deepseek-v4.1-flash",
   muse: "muse-spark-1.3",
 };
 
@@ -945,14 +973,20 @@ export function withProbeModelArgs(
   return [...modelArgs, ...argv];
 }
 
-/** The model a live probe of `cli` runs on: explicit, else the cheap pin, else harness default. */
+/**
+ * The model a probe of `cli` runs on: explicit `--model`, else the cheap pin,
+ * else the harness default (null). Both fixture and live modes resolve the
+ * same pin, so fixture tests prove the argument shapes live probes use.
+ */
 export function resolveProbeModel(
   cli: string,
   mode: "fixture" | "live",
   explicit?: string | null,
 ): string | null {
+  void mode;
+  if (explicit === "default") return null;
   if (explicit) return explicit;
-  return mode === "live" ? (DEFAULT_PROBE_MODELS[cli] ?? null) : null;
+  return DEFAULT_PROBE_MODELS[cli] ?? null;
 }
 
 const DEFAULT_TIMEOUT_MS: Record<"fixture" | "live", number> = {
@@ -1199,11 +1233,13 @@ export async function runAdapterContract(
   const startedAt = new Date().toISOString();
   const t0 = Date.now();
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS[mode];
+  const probeModel = resolveProbeModel(cli, mode, opts.model);
 
   const fail = (reason: string): AdapterContractResult => ({
     cli,
     binary: opts.bin ?? "",
     mode,
+    model: probeModel,
     passed: false,
     capabilities: [{ id: "version", label: "Adapter availability", ok: false, detail: reason }],
     durationMs: Date.now() - t0,
@@ -1313,7 +1349,6 @@ export async function runAdapterContract(
     }
 
     // ── headless one-shot (shared with structured-events + auto) ───────
-    const probeModel = resolveProbeModel(cli, mode, opts.model);
     const modelArgs = probeModel && templates.modelArgs ? templates.modelArgs(probeModel) : [];
     const runArgs = withProbeModelArgs(
       templates,
@@ -1494,13 +1529,14 @@ export async function runAdapterContract(
     const passed = capabilities.every((c) => c.ok);
     const contract = contractFrom(AGENT_COMPATIBILITY_MANIFEST, cli);
     const evidence = passed
-      ? `${contract?.name ?? cli} adapter contract suite passed ${capabilities.length}/${capabilities.length} seams (${mode} probe, ${startedAt}, binary ${binary}). Record this run against ${contract?.newestCertifiedVersion ?? "the certified release"} in src/core/agent-compatibility.json — set verifiedAt and verificationSource together.`
+      ? `${contract?.name ?? cli} adapter contract suite passed ${capabilities.length}/${capabilities.length} seams (${mode} probe, ${startedAt}, binary ${binary}, ${probeModel ? `model ${probeModel}` : "harness default model"}). Record this run against ${contract?.newestCertifiedVersion ?? "the certified release"} in src/core/agent-compatibility.json — set verifiedAt and verificationSource together.`
       : null;
 
     return {
       cli,
       binary,
       mode,
+      model: probeModel,
       passed,
       capabilities,
       durationMs: Date.now() - t0,

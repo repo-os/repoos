@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import { resolveProbeModel, runAdapterContract } from "../core/agent-contract.js";
+import { runAdapterContract } from "../core/agent-contract.js";
 import type { AgentCompatibilityContract } from "../core/agent-compatibility.js";
 import { parseAgentVersion } from "../core/agent-compatibility.js";
 import { KNOWN_AGENTS, resolveAgentBinary, agentBinaryEnv } from "../core/detect.js";
@@ -30,7 +30,7 @@ export interface CertifyCliArgs {
   missingCli: boolean;
   /** Explicit binary path — skips PATH resolution and probes this binary directly. */
   binary: string | null;
-  /** Model for the probe's runs (`--model <id>`), or null for the harness default. */
+  /** Model for the probe's runs (`--model <id>`), or null for the pinned cheap default. */
   model: string | null;
 }
 
@@ -219,6 +219,7 @@ export async function cmdCertify(argv: string[]): Promise<void> {
       c.dim(" — " + result.cli) +
       c.dim(" (" + result.binary + ")"),
   );
+  console.log("    " + c.dim("model: " + (result.model ?? "harness default")));
   for (const cap of result.capabilities) {
     const icon = cap.ok ? c.green("✔") : c.red("✗");
     console.log("    " + icon + " " + cap.label + c.dim("  (" + cap.id + ")"));
@@ -251,8 +252,7 @@ export async function cmdCertify(argv: string[]): Promise<void> {
   const manifest = loadManifest(manifestPath);
   const versionStr = result.detectedVersion ? result.detectedVersion.join(".") : null;
   const now = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-  const probeModelUsed = resolveProbeModel(cli, "live", model);
-  const source = `repoos certify ${cli} live probe — ${result.capabilities.length}/${result.capabilities.length} seams passed on ${result.startedAt} against binary ${result.binary}${probeModelUsed ? ` on model ${probeModelUsed}` : ""}`;
+  const source = `repoos certify ${cli} live probe — ${result.capabilities.length}/${result.capabilities.length} seams passed on ${result.startedAt} against binary ${result.binary} on ${result.model ? `model ${result.model}` : "the harness default model"}`;
 
   let contract = manifest.contracts.find((c) => c.cli === cli);
   if (!contract) {

@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 1233224
-last_close_out_gate_at: "2026-12-18T14:20:06.997Z"
 id: "0648"
 title: Pin cheap models on the certify flow to keep probe costs low
 type: feature
-status: review
+status: done
 priority: p2
 area: core
+merged_commit: cc6046af0b6d4fcc58d14db71f680be499dd557f
 assigned_to: ai
 created_by: ""
 branch: feat/pin-cheap-models-on-the-certify-flow-to-
@@ -16,6 +15,8 @@ review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
 updated_at: "2026-12-18T14:20:06Z"
+last_close_out_gate_ms: 1233224
+last_close_out_gate_at: "2026-12-18T14:20:06.997Z"
 review_passes: 1
 dev_error_count: 3
 ---
