@@ -10,8 +10,9 @@ created_by: ""
 branch: feat/pin-cheap-models-on-the-certify-flow-to-
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
+review_cli_override: cursor
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T09:48:20Z"
+updated_at: "2026-12-18T09:49:11Z"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:21:16.395Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:22:46.688Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:24:23.201Z\",\"kind\":\"dev-error\"}]"
 ---
@@ -50,3 +51,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T07:24:23Z · agent exited with an error (opencode) · OpenCode exited with an error. Open Raw CLI error for details. (CLI: network problem reaching the model provider, not a code issue: ConnectionRefused: Unable to connect. Is the computer able to access the url?)
 - 2026-12-18T07:24:23Z · engineer crash recovery: surfaced instead of switching — a human-set task override (opencode + opencode-go/deepseek-v4.1-flash) is pinned, so RepoOS did not replace it (3/3 crashes in 30m)
 - 2026-12-18T09:48:20Z · needs_input
+- 2026-12-18T09:49:11Z · review_cli_override
