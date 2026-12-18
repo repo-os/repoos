@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T16:30:28Z"
+updated_at: "2026-12-18T16:30:29Z"
 last_check_failure: "repoos check at 2026-12-18T16:16:00.227Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_passes: 4
 review_rounds: 2
@@ -302,3 +302,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T16:30:07Z · CTO nudge: held — handoff gate is running
 - 2026-12-18T16:30:28Z · status active→review
 - 2026-12-18T16:30:28Z · note: Task body is underspecified: missing sections: Acceptance criteria
+- 2026-12-18T16:30:29Z · message_queued at 2026-12-18T16:30:29.944Z
