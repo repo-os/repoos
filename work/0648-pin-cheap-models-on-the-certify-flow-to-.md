@@ -90,3 +90,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T10:37:51Z · body
 - 2026-12-18T10:39:14Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-18T10:39:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 130) · last assistant: The scoped check is queued behind another local fallback job; while it waits I'll write the required engineering report draft. · stderr: (empty)
+- 2026-12-18T10:39:15Z · message_delivered: 1 message(s)
