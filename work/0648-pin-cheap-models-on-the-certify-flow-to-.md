@@ -83,3 +83,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T10:31:04Z · message_queued at 2026-12-18T10:31:04.821Z
 - 2026-12-18T10:31:05Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-18T10:34:10Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-18T10:34:10Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 130) · last assistant: The scoped check is queued behind another local fallback job; while it waits I'll write the required engineering report draft. · stderr: (empty)
