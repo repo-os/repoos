@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T13:15:46Z"
+updated_at: "2026-12-18T14:03:45Z"
 review_rounds: 1
 review_passes: 1
 dev_error_count: 19
@@ -258,3 +258,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T11:51:27Z · message_queued at 2026-12-18T11:51:27.908Z
 - 2026-12-18T11:51:28Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-18T13:15:46Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-18T14:03:45Z · queued message undelivered for 132m and the engineer produced no output — ending the turn so it is delivered
