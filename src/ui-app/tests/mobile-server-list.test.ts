@@ -8,11 +8,12 @@
  * against the component so that distinction stays honest.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import type { ServerEntry } from "../../../mobile/src/types";
+
+const hubStyles = readFileSync(`${process.env.PWD}/mobile/src/style.css`, "utf8");
 
 vi.mock("../../../mobile/src/haptics", () => ({
   impactLight: vi.fn(),
@@ -20,6 +21,7 @@ vi.mock("../../../mobile/src/haptics", () => ({
 }));
 
 import ServerListView from "../../../mobile/src/components/ServerListView.vue";
+import AddServerView from "../../../mobile/src/components/AddServerView.vue";
 import TailnetDiscoveryView from "../../../mobile/src/components/TailnetDiscoveryView.vue";
 
 const SERVERS: ServerEntry[] = [
@@ -97,13 +99,12 @@ describe("mobile hub server list", () => {
     const wrapper = mountList({
       reachability: { a: "reachable", b: "unreachable", c: "checking" },
     });
-    const avatars = wrapper.findAll(".server-avatar");
-    expect(avatars.map((avatar) => avatar.attributes("aria-label"))).toEqual([
+    const indicators = wrapper.findAll(".server-avatar");
+    expect(indicators.map((avatar) => avatar.attributes("aria-label"))).toEqual([
       "Server status: Reachable",
       "Server status: Unreachable",
       "Server status: Checking…",
     ]);
-    expect(wrapper.findAll(".server-status-mark")).toHaveLength(3);
     expect(
       wrapper.findAll("[data-status-icon]").map((icon) => icon.attributes("data-status-icon")),
     ).toEqual(["reachable", "unreachable", "checking"]);
@@ -116,6 +117,23 @@ describe("mobile hub server list", () => {
     const unknown = mountList();
     expect(unknown.find(".server-avatar").attributes("aria-label")).toBe("Server status: Unknown");
     expect(unknown.find("[data-status-icon]").attributes("data-status-icon")).toBe("unknown");
+  });
+
+  it("keeps automatic tailnet discovery first and offers paste in the URL field", async () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add", name: "", url: "", busy: false, validating: false, error: "", platform: "android",
+      },
+    });
+    expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(true);
+    expect(wrapper.find(".manual-divider").text()).toBe("or enter manually");
+    expect(wrapper.find('[data-testid="hub-paste-url"]').element.parentElement).toBe(
+      wrapper.find('[data-testid="hub-server-url"]').element.parentElement,
+    );
+    expect(wrapper.find('[data-testid="hub-save-server"]').text()).toBe("Save server");
+    expect(wrapper.find(".cancel-form").text()).toBe("Cancel");
+    await wrapper.find('[data-testid="hub-find-tailnet"]').trigger("click");
+    expect(wrapper.emitted("discover")).toHaveLength(1);
   });
 
   it("summarizes only servers with a known online or offline result", () => {
@@ -419,17 +437,32 @@ describe("mobile tailnet discovery message", () => {
   });
 
   it("keeps the radar static when the system requests reduced motion", () => {
-    const cssPath = [
-      "mobile/src/style.css",
-      "../mobile/src/style.css",
-      "../../mobile/src/style.css",
-    ]
-      .map((path) => resolve(process.cwd(), path))
-      .find(existsSync);
-    if (!cssPath) throw new Error("Could not locate mobile/src/style.css from the test runner");
-    const css = readFileSync(cssPath, "utf8");
-    expect(css).toMatch(
+    expect(hubStyles).toMatch(
       /prefers-reduced-motion:\s*reduce[\s\S]*?\.radar-sweep\s*\{\s*animation:\s*none/,
+    );
+  });
+
+  it("uses theme tokens for every redesigned surface and status color", () => {
+    const selectors = [
+      ".server-summary", ".server-summary strong", ".server-state-label",
+      ".searching-label", ".searching-name", ".radar-visual", ".radar-visual::before",
+      ".radar-visual::after", ".radar-sweep", ".radar-center", ".manual-url-link",
+      ".discovery-entry", ".discovery-entry-icon", ".discovery-entry-copy",
+      ".discovery-entry-chevron", ".manual-divider", ".manual-divider::before",
+      ".manual-divider::after", ".url-input-wrap input", ".paste-url", ".cancel-form",
+      ".server-avatar.status-reachable", ".server-avatar.status-unreachable",
+    ];
+    const rules = [...hubStyles.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    const matched = new Set<string>();
+    const blocks = rules.flatMap(([, head, body]) => {
+      const ruleSelectors = (head ?? "").split(",").map((selector) => selector.trim());
+      const targets = selectors.filter((selector) => ruleSelectors.includes(selector));
+      targets.forEach((selector) => matched.add(selector));
+      return targets.length ? [body ?? ""] : [];
+    });
+    expect([...matched].sort()).toEqual([...selectors].sort());
+    expect(blocks.join("\n")).not.toMatch(
+      /(?:^|;)\s*(?:color|background(?:-color)?|border(?:-[a-z-]+)?|outline(?:-color)?)\s*:\s*[^;]*(?:#[\da-f]{3,8}\b|rgba?\(|hsla?\()/im,
     );
   });
 

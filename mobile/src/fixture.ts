@@ -4,6 +4,8 @@
  */
 import type { ServerEntry } from "./types";
 import type { TailnetServer } from "./tailnet";
+import { normalizeAppearanceMode, normalizeDesignThemeId } from "./theme-core";
+import type { AppearanceMode, DesignThemeId } from "./theme-core";
 
 export type HubFixture =
   | "empty"
@@ -87,6 +89,15 @@ export function readHubFixture(): HubFixture | null {
     "lock",
   ];
   return allowed.includes(raw as HubFixture) ? (raw as HubFixture) : null;
+}
+
+/** Theme override for repeatable browser-only visual review across all Hub themes. */
+export function readHubThemeFixture(): { design: DesignThemeId; appearance: AppearanceMode } | null {
+  if (typeof window === "undefined" || !import.meta.env.DEV) return null;
+  const params = new URLSearchParams(window.location.search);
+  const design = normalizeDesignThemeId(params.get("theme"));
+  const appearance = normalizeAppearanceMode(params.get("appearance"));
+  return design && appearance ? { design, appearance } : null;
 }
 
 export function fixtureServers(fixture: HubFixture | null): ServerEntry[] | null {

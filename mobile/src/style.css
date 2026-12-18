@@ -256,7 +256,7 @@ select {
   height: 22px;
   overflow: visible;
   fill: none;
-  stroke: url(#hub-refresh-gradient);
+  stroke: var(--primary, var(--cyan));
   stroke-width: 2.6;
   stroke-linecap: round;
 }
@@ -266,7 +266,7 @@ select {
 }
 
 .pull-refresh-spinner .spinner-progress {
-  stroke: var(--accent, #d946ef);
+  stroke: var(--primary, var(--cyan));
   stroke-dasharray: 56.55;
   stroke-dashoffset: calc(56.55 * (1 - var(--pull-progress, 0.7)));
   transform: rotate(-90deg);
@@ -274,7 +274,7 @@ select {
 }
 
 .pull-refresh-spinner.spinning .spinner-progress {
-  stroke: url(#hub-refresh-gradient);
+  stroke: var(--primary, var(--cyan));
   stroke-dasharray: 43 14;
   animation: hub-refresh-spin 800ms linear infinite;
 }
@@ -413,8 +413,8 @@ select {
 
 .server-avatar {
   position: relative;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: transparent;
   color: var(--shell-accent-fg);
@@ -436,44 +436,10 @@ select {
 .server-avatar.status-unknown {
   color: var(--txt-dim);
 }
-.server-status-mark {
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  width: 18px;
-  height: 18px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--panel-solid);
-  background: var(--txt-faint);
-  border: 2px solid var(--panel-solid);
-}
 .server-state-label {
   color: var(--txt-faint);
   font-size: 11px;
   flex-shrink: 0;
-}
-.server-avatar.status-reachable .server-status-mark {
-  display: none;
-}
-.server-avatar.status-unreachable .server-status-mark {
-  display: none;
-}
-.server-avatar.status-reachable {
-  color: var(--green);
-}
-.server-avatar.status-unreachable {
-  color: var(--shell-danger);
-}
-.status-reachable .server-status-mark {
-  background: var(--green);
-}
-.status-unreachable .server-status-mark {
-  background: var(--shell-danger);
-}
-.status-checking .server-status-mark {
-  background: var(--txt-dim);
 }
 
 .server-meta {

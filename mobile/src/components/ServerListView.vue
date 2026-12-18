@@ -347,12 +347,6 @@ onBeforeUnmount(() => {
             viewBox="0 0 24 24"
             aria-hidden="true"
           >
-            <defs>
-              <linearGradient id="hub-refresh-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f472b6" />
-                <stop offset="100%" stop-color="#8b5cf6" />
-              </linearGradient>
-            </defs>
             <circle class="spinner-track" cx="12" cy="12" r="9" />
             <circle class="spinner-progress" cx="12" cy="12" r="9" />
           </svg>
@@ -377,36 +371,25 @@ onBeforeUnmount(() => {
               role="img"
               :aria-label="`Server status: ${statusLabel(reachability[server.id])}`"
             >
-              <Check v-if="reachability[server.id] === 'reachable'" :size="20" aria-hidden="true" />
+              <Check
+                v-if="reachability[server.id] === 'reachable'"
+                :size="18"
+                data-status-icon="reachable"
+                aria-hidden="true"
+              />
               <X
                 v-else-if="reachability[server.id] === 'unreachable'"
-                :size="20"
+                :size="18"
+                data-status-icon="unreachable"
                 aria-hidden="true"
               />
               <LoaderCircle
                 v-else-if="reachability[server.id] === 'checking'"
-                :size="20"
+                :size="18"
+                data-status-icon="checking"
                 aria-hidden="true"
               />
-              <CircleHelp v-else :size="20" aria-hidden="true" />
-              <span class="server-status-mark" aria-hidden="true">
-                <Check
-                  v-if="reachability[server.id] === 'reachable'"
-                  :size="11"
-                  data-status-icon="reachable"
-                />
-                <X
-                  v-else-if="reachability[server.id] === 'unreachable'"
-                  :size="11"
-                  data-status-icon="unreachable"
-                />
-                <LoaderCircle
-                  v-else-if="reachability[server.id] === 'checking'"
-                  :size="11"
-                  data-status-icon="checking"
-                />
-                <CircleHelp v-else :size="11" data-status-icon="unknown" />
-              </span>
+              <CircleHelp v-else :size="18" data-status-icon="unknown" aria-hidden="true" />
             </span>
             <span class="server-meta">
               <span class="server-name">{{ server.name }}</span>
