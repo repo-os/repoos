@@ -2,7 +2,7 @@
 id: "1377"
 title: "Native Android Hub redesign: compact server list, tailnet-first Add server, animated radar Find servers"
 type: feature
-status: review
+status: active
 priority: p2
 area: mobile
 assigned_to: ai
@@ -12,8 +12,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
 updated_at: "2026-12-18T14:26:48Z"
+review_rounds: 2
 review_passes: 2
-review_rounds: 1
 dev_error_count: 19
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
 ---
@@ -264,3 +264,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T14:04:50Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-18T14:26:47Z · note: review pass 2: needs some work
 - 2026-12-18T14:26:48Z · message_queued at 2026-12-18T14:26:48.570Z
+- 2026-12-18T14:26:48Z · status review→active
