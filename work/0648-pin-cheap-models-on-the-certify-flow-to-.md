@@ -96,3 +96,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T10:46:04Z · CTO nudge: held — handoff gate is running
 - 2026-12-18T10:50:04Z · status active→review
 - 2026-12-18T10:50:05Z · message_queued at 2026-12-18T10:50:05.071Z
+- 2026-12-18T10:50:05Z · note: shots: skipped — Docs site skipped: no docs shot declared
