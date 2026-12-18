@@ -266,3 +266,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T14:26:48Z · message_queued at 2026-12-18T14:26:48.570Z
 - 2026-12-18T14:26:48Z · status review→active
 - 2026-12-18T14:26:50Z · status active→review
+- 2026-12-18T14:26:50Z · note: Task body is underspecified: missing sections: Acceptance criteria
