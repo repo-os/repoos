@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-18T16:33:48Z"
-review_passes: 5
+last_close_out_gate_ms: 862142
+last_close_out_gate_at: "2026-12-18T16:49:03.689Z"
 id: "1377"
 title: "Native Android Hub redesign: compact server list, tailnet-first Add server, animated radar Find servers"
 type: feature
@@ -13,6 +13,8 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
+updated_at: "2026-12-18T16:49:03Z"
+review_passes: 5
 last_check_failure: "repoos check at 2026-12-18T16:16:00.227Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 2
 dev_error_count: 19
@@ -305,4 +307,5 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T16:30:29Z · message_queued at 2026-12-18T16:30:29.944Z
 - 2026-12-18T16:30:30Z · note: shots: skipped — visible change, no screenshots — the diff (20 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-18T16:33:47Z · note: review pass 5: good to go
+- 2026-12-18T16:49:03Z · close-out gate completed in 862s
 
