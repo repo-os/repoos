@@ -16,7 +16,12 @@ import {
   type TailnetServer,
 } from "./tailnet";
 import { probeDeviceLock } from "./lock";
-import { fixtureServers, fixtureTailnetRows, readHubFixture } from "./fixture";
+import {
+  fixtureServers,
+  fixtureTailnetRows,
+  readHubDiscoveryFixture,
+  readHubFixture,
+} from "./fixture";
 import {
   applyThemesToDocument,
   loadThemePrefs,
@@ -110,7 +115,10 @@ export async function refreshReachability(): Promise<void> {
     return;
   }
   if (readHubFixture() && readHubFixture() !== "unreachable") {
-    for (const s of servers.value) reachability.value[s.id] = "reachable";
+    for (const [index, s] of servers.value.entries()) {
+      reachability.value[s.id] =
+        readHubFixture() === "many" && index >= 7 ? "unreachable" : "reachable";
+    }
     return;
   }
   const ids = servers.value.map((s) => s.id);
@@ -192,15 +200,22 @@ export async function discoverTailnet(): Promise<void> {
     selected: discovery.value.selected,
   };
   if (readHubFixture() === "discover") {
-    const rows = fixtureTailnetRows();
+    const fixtureState = readHubDiscoveryFixture();
+    const rows = fixtureState === "results" ? fixtureTailnetRows() : [];
+    const results = mergeTailnetResults(rows, servers.value);
+    const selectable = results.filter((result) => result.selectable);
     discovery.value = {
-      status: "ready",
+      status: fixtureState === "loading" ? "loading" : "ready",
       trustedName: trusted.name,
       trustedUrl: trusted.url,
-      message: "",
-      error: "",
+      message:
+        fixtureState === "results" ? tailnetDiscoveryMessage(results, selectable.length, "") : "",
+      error:
+        fixtureState === "error"
+          ? "The trusted server couldn't check its tailnet right now. Try again or add a server by URL."
+          : "",
       rows,
-      results: mergeTailnetResults(rows, servers.value),
+      results,
       selected: [],
     };
     return;
@@ -264,7 +279,7 @@ export async function addSelectedDiscovered(): Promise<void> {
     (result) => result.selectable && discovery.value.selected.includes(result.key),
   );
   if (picks.length === 0) return;
-  discovery.value = { ...discovery.value, status: "loading", error: "" };
+  discovery.value = { ...discovery.value, status: "loading", message: "", error: "" };
   const errors: string[] = [];
   let added = 0;
   for (const pick of picks) {

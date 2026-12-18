@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 862142
-last_close_out_gate_at: "2026-12-18T16:49:03.689Z"
 id: "1377"
 title: "Native Android Hub redesign: compact server list, tailnet-first Add server, animated radar Find servers"
 type: feature
-status: review
+status: done
 priority: p2
 area: mobile
+merged_commit: cc769e15fcf8d0d80b7273654f17afc002d19f1f
 assigned_to: ai
 created_by: t@t
 branch: feat/native-android-hub-redesign-compact-serv
@@ -14,6 +13,8 @@ cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
 updated_at: "2026-12-18T16:49:03Z"
+last_close_out_gate_ms: 862142
+last_close_out_gate_at: "2026-12-18T16:49:03.689Z"
 review_passes: 5
 last_check_failure: "repoos check at 2026-12-18T16:16:00.227Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 review_rounds: 2
