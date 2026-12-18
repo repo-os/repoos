@@ -2,7 +2,7 @@
 id: "0648"
 title: Pin cheap models on the certify flow to keep probe costs low
 type: feature
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: opencode-go/deepseek-v4.1-flash
 review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T10:46:04Z"
+updated_at: "2026-12-18T10:50:04Z"
 dev_error_count: 3
 ---
 ## Problem
@@ -94,3 +94,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T10:41:05Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-18T10:42:46Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-18T10:46:04Z · CTO nudge: held — handoff gate is running
+- 2026-12-18T10:50:04Z · status active→review
