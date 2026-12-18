@@ -64,3 +64,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T07:11:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Formatting is clean now. The check is still waiting on a slower Tailscale link to the remote runner; it has not reported a failure, and I’m leaving the validation active rather than interrupting it. · stderr: Reading additional input from stdin...
 - 2026-12-18T07:11:57Z · message_delivered: 1 message(s)
 - 2026-12-18T07:42:41Z · message_queued at 2026-12-18T07:42:41.148Z
+- 2026-12-18T07:42:41Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
