@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T07:11:56Z"
+updated_at: "2026-12-18T07:11:57Z"
 ---
 ## Problem
 Nick supplied a target design for three screens of the native Android RepoOS Hub app (attached image, left to right: Servers, Add server, Find servers). The current screens (after #1375) are functional but use cards and a plain form. This task redesigns them to match the attached image. It applies to the shared Hub web UI in `mobile/src/` so iOS follows; do not fork Android-only code.
@@ -62,3 +62,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T07:11:28Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-18T07:11:56Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-18T07:11:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Formatting is clean now. The check is still waiting on a slower Tailscale link to the remote runner; it has not reported a failure, and I’m leaving the validation active rather than interrupting it. · stderr: Reading additional input from stdin...
+- 2026-12-18T07:11:57Z · message_delivered: 1 message(s)
