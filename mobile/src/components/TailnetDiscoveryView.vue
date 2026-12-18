@@ -135,7 +135,10 @@ function isSelected(key: string): boolean {
         </ul>
       </details>
 
-      <p v-if="!projectServers.length && !failedServers.length && !message && !error" class="hint">
+      <p
+        v-if="!busy && !projectServers.length && !failedServers.length && !message && !error"
+        class="hint"
+      >
         No RepoOS servers answered from this server's tailnet.
       </p>
     </div>
@@ -159,7 +162,7 @@ function isSelected(key: string): boolean {
       >
         Add server by URL
       </button>
-      <p v-if="projectServers.length && !selectableCount" class="hint discovery-footnote">
+      <p v-if="!busy && projectServers.length && !selectableCount" class="hint discovery-footnote">
         Nothing left to add. Saved and non-HTTPS servers stay listed so you can see why.
       </p>
     </div>

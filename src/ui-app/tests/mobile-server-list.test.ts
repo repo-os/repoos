@@ -176,6 +176,27 @@ describe("mobile hub server list", () => {
     expect(wrapper.find('[data-testid="hub-paste-error"]').text()).toContain(expected);
   });
 
+  it("reports an absent Clipboard API as unavailable, not as an empty clipboard", async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
+      },
+    });
+
+    await wrapper.find('[data-testid="hub-paste-url"]').trigger("click");
+
+    const text = wrapper.find('[data-testid="hub-paste-error"]').text();
+    expect(text).toContain("access is unavailable");
+    expect(text).not.toContain("Clipboard is empty");
+  });
+
   it("keeps Cancel available while editing an existing server", async () => {
     const wrapper = mount(AddServerView, {
       props: {
@@ -463,6 +484,30 @@ describe("mobile tailnet discovery message", () => {
 
     await manual.trigger("click");
     expect(wrapper.emitted("manual")).toHaveLength(1);
+  });
+
+  it("does not show empty-result hints while discovery is still running", () => {
+    const loading = mountDiscovery({ busy: true });
+    expect(loading.text()).not.toContain("No RepoOS servers answered");
+
+    const refreshing = mountDiscovery({
+      busy: true,
+      servers: [
+        {
+          key: "https://old.example",
+          url: "https://old.example",
+          name: "old",
+          host: "old",
+          https: true,
+          saved: true,
+          selectable: false,
+        },
+      ],
+    });
+    expect(refreshing.text()).not.toContain("Nothing left to add");
+
+    const done = mountDiscovery({ busy: false });
+    expect(done.text()).toContain("No RepoOS servers answered");
   });
 
   it("renders discovery results as visible list content", () => {

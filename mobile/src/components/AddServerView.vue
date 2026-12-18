@@ -25,8 +25,12 @@ const emit = defineEmits<{
 
 async function pasteUrl() {
   pasteError.value = "";
+  if (typeof navigator === "undefined" || typeof navigator.clipboard?.readText !== "function") {
+    pasteError.value = "Clipboard access is unavailable. Enter the server URL manually.";
+    return;
+  }
   try {
-    const value = await navigator.clipboard?.readText();
+    const value = await navigator.clipboard.readText();
     if (value?.trim()) emit("update:url", value.trim());
     else pasteError.value = "Clipboard is empty. Copy a server URL and try again.";
   } catch {
