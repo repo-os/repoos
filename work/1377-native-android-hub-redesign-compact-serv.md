@@ -287,3 +287,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T15:46:19Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-18T15:46:19Z · message_queued at 2026-12-18T15:46:19.658Z
 - 2026-12-18T15:46:20Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1377.md
+- 2026-12-18T15:46:20Z · message_delivered: 4 message(s)
