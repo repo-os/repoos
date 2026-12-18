@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T09:50:04Z"
+updated_at: "2026-12-18T09:52:15Z"
 dev_error_count: 19
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:35:31.826Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:35:47.771Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:36:03.400Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:36:18.386Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:36:42.247Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:37:05.804Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:37:30.025Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:37:46.627Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:03.787Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:22.314Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:38.708Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:56.822Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:39:20.160Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:39:41.731Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:40:01.890Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:40:25.419Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:40:46.507Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:41:06.491Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:41:26.966Z\",\"kind\":\"usage-limit\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -49,26 +49,7 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 
 ## Shots
 ```json
-[
-{
-"label": "Compact server list in light mode",
-"target": "default",
-"route": "/?fixture=many&theme=classic&appearance=light",
-"highlight": "[data-testid=\"hub-server-list\"]"
-},
-{
-"label": "Tailnet-first add server form",
-"target": "default",
-"route": "/?fixture=add&theme=classic&appearance=dark",
-"highlight": "[data-testid=\"hub-add-server-form\"]"
-},
-{
-"label": "Tailnet discovery radar and privacy copy",
-"target": "default",
-"route": "/?fixture=discover&theme=classic&appearance=dark",
-"highlight": "[data-testid=\"hub-discovery-radar\"]"
-}
-]
+[]
 ```
 
 ## Screenshots
@@ -212,3 +193,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T09:49:28Z · screenshots
 - 2026-12-18T09:49:45Z · screenshots
 - 2026-12-18T09:50:04Z · screenshots
+- 2026-12-18T09:52:15Z · body
