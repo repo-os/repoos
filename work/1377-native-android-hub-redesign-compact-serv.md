@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T07:01:20Z"
+updated_at: "2026-12-18T07:08:52Z"
 ---
 ## Problem
 Nick supplied a target design for three screens of the native Android RepoOS Hub app (attached image, left to right: Servers, Add server, Find servers). The current screens (after #1375) are functional but use cards and a plain form. This task redesigns them to match the attached image. It applies to the shared Hub web UI in `mobile/src/` so iOS follows; do not fork Android-only code.
@@ -58,3 +58,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T07:01:09Z · screenshots
 - 2026-12-18T07:01:15Z · screenshots
 - 2026-12-18T07:01:20Z · screenshots
+- 2026-12-18T07:08:52Z · message_queued at 2026-12-18T07:08:52.066Z
