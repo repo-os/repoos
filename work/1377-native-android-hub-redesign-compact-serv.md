@@ -298,3 +298,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T16:15:56Z · message_queued at 2026-12-18T16:15:56.495Z
 - 2026-12-18T16:15:59Z · message_delivered: 1 message(s)
 - 2026-12-18T16:25:07Z · message_queued at 2026-12-18T16:25:07.514Z
+- 2026-12-18T16:25:07Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
