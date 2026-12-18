@@ -3,6 +3,9 @@ id: "1377"
 title: "Native Android Hub redesign: compact server list, tailnet-first Add server, animated radar Find servers"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — Both open findings from review pass 2 (loading-state gating, clipboard availability fallback) remain unfixed at HEAD."
 priority: p2
 area: mobile
 assigned_to: ai
@@ -11,7 +14,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T15:00:15Z"
+updated_at: "2026-12-18T15:00:16Z"
 review_rounds: 2
 review_passes: 2
 dev_error_count: 19
@@ -273,3 +276,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T14:54:58Z · body: Acceptance criteria (Nick's wording, approved UI for this task) (added); Requested changes (Nick's wording, approved UI for this task) (removed)
 - 2026-12-18T14:54:59Z · needs_input
 - 2026-12-18T15:00:15Z · note: review pass 3: needs some work
+- 2026-12-18T15:00:16Z · needs_input
