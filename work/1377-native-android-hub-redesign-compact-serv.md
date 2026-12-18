@@ -281,3 +281,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T15:03:41Z · note: handoff requested (ui-review)
 - 2026-12-18T15:23:58Z · status active→review
 - 2026-12-18T15:23:59Z · note: Task body is underspecified: missing sections: Acceptance criteria
+- 2026-12-18T15:23:59Z · message_queued at 2026-12-18T15:23:59.769Z
