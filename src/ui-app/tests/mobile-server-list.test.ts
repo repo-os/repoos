@@ -147,7 +147,13 @@ describe("mobile hub server list", () => {
 
   it.each([
     ["empty clipboard", async () => "", "Clipboard is empty"],
-    ["denied clipboard", async () => { throw new Error("denied"); }, "access is unavailable"],
+    [
+      "denied clipboard",
+      async () => {
+        throw new Error("denied");
+      },
+      "access is unavailable",
+    ],
   ])("explains %s instead of silently ignoring paste", async (_label, readText, expected) => {
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,

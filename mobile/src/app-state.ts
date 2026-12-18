@@ -209,9 +209,7 @@ export async function discoverTailnet(): Promise<void> {
       trustedName: trusted.name,
       trustedUrl: trusted.url,
       message:
-        fixtureState === "results"
-          ? tailnetDiscoveryMessage(results, selectable.length, "")
-          : "",
+        fixtureState === "results" ? tailnetDiscoveryMessage(results, selectable.length, "") : "",
       error:
         fixtureState === "error"
           ? "The trusted server couldn't check its tailnet right now. Try again or add a server by URL."

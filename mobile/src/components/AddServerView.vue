@@ -139,7 +139,12 @@ function updateUrl(value: string) {
           {{ validating ? "Checking…" : mode === "add" ? "Save server" : "Done" }}
         </button>
       </div>
-      <button type="button" class="cancel-form" data-testid="hub-cancel-server" @click="emit('back')">
+      <button
+        type="button"
+        class="cancel-form"
+        data-testid="hub-cancel-server"
+        @click="emit('back')"
+      >
         Cancel
       </button>
     </div>
