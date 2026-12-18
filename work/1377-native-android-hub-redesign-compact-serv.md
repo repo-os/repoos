@@ -1,0 +1,47 @@
+---
+id: "1377"
+title: "Native Android Hub redesign: compact server list, tailnet-first Add server, animated radar Find servers"
+type: feature
+status: inbox
+priority: p2
+area: mobile
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-18T06:51:43Z"
+updated_at: "2026-12-18T06:51:44Z"
+---
+## Problem
+Nick supplied a target design for three screens of the native Android RepoOS Hub app (attached image, left to right: Servers, Add server, Find servers). The current screens (after #1375) are functional but use cards and a plain form. This task redesigns them to match the attached image. It applies to the shared Hub web UI in `mobile/src/` so iOS follows; do not fork Android-only code.
+
+## Requested changes (Nick's wording, approved UI for this task)
+### 1. Servers
+- [ ] Replace the individual cards with a compact, continuous list (rows separated by thin dividers).
+- [ ] Replace the oversized server icons with clear status indicators (green check = online, red cross = offline, neutral for checking/unknown). Status must not rely on colour alone.
+- [ ] Add an online/offline summary at the top, e.g. "7 online · 2 offline".
+- [ ] Keep each server's full address and its individual action menu (the three dots).
+- [ ] Keep it scrolling when there are many servers, with the single bottom "Add server" button (from #1375).
+
+### 2. Add server
+- [ ] Put automatic tailnet discovery first: a prominent "Find servers on my tailnet" row at the top.
+- [ ] Clearly separate automatic discovery from manual entry with an "or enter manually" divider.
+- [ ] Add a clipboard paste button inside the Server URL field.
+- [ ] Use a full-width primary "Save server" button, with a secondary Cancel below it.
+
+### 3. Find servers
+- [ ] Show an animated radar while discovery runs (respect reduced-motion: show a static radar instead of animating).
+- [ ] Clearly identify which server is performing the discovery ("Searching via" plus its name and address).
+- [ ] Keep the privacy explanation ("checks for servers it can reach; your phone doesn't scan or broadcast anything").
+- [ ] Keep manual URL entry reachable at the bottom ("Add server by URL").
+
+## Notes for AI
+Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue, AddServerView.vue, TailnetDiscoveryView.vue, style.css and design tokens). The attached image is a design target, not a pixel spec: match the layout and behaviour, and use the existing dark/light theme tokens, not hard-coded colours. Do not touch the launcher icon or splash. Update the tests from #1375 and add ones for the summary counts, the paste button and the radar's reduced-motion fallback. Capture headless screenshots of all three screens (the Vite dev server with `?fixture=many`, `?fixture=add`, `?fixture=discover`, as a headless Playwright run) and attach them to the task so the reviewer has visual evidence. The on-device look is a human step, so open a held human task for it and do not touch any phone.
+
+## Screenshots
+
+![Target design (3 screens): Servers, Add server, Find servers](/api/tasks/1377/attachments/att_9b5bea5b-8dda-4a45-afa4-54ccac33ee9d.png)
+
+## Activity
+
+- 2026-12-18T06:51:43Z · created · t@t
+- 2026-12-18T06:51:44Z · screenshots
