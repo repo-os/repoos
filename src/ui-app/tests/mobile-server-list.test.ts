@@ -8,7 +8,7 @@
  * against the component so that distinction stays honest.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
@@ -413,7 +413,11 @@ describe("mobile tailnet discovery message", () => {
   });
 
   it("keeps the radar static when the system requests reduced motion", () => {
-    const css = readFileSync(resolve(process.cwd(), "../mobile/src/style.css"), "utf8");
+    const cssPath = ["mobile/src/style.css", "../mobile/src/style.css", "../../mobile/src/style.css"]
+      .map((path) => resolve(process.cwd(), path))
+      .find(existsSync);
+    if (!cssPath) throw new Error("Could not locate mobile/src/style.css from the test runner");
+    const css = readFileSync(cssPath, "utf8");
     expect(css).toMatch(/prefers-reduced-motion:\s*reduce[\s\S]*?\.radar-sweep\s*\{\s*animation:\s*none/);
   });
 
