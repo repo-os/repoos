@@ -2,7 +2,7 @@
 id: "0648"
 title: Pin cheap models on the certify flow to keep probe costs low
 type: feature
-status: active
+status: review
 priority: p2
 area: core
 assigned_to: ai
@@ -11,7 +11,7 @@ branch: feat/pin-cheap-models-on-the-certify-flow-to-
 cli_override: opencode
 model_override: opencode-go/deepseek-v4.1-flash
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T06:50:03Z"
+updated_at: "2026-12-18T10:50:03Z"
 ---
 ## Problem
 `repoos certify <cli>` (src/commands/certify.ts → runAdapterContract in src/core/agent-contract.ts) makes 2–3 live model calls per harness (one-shot, resume, cancellation) with the prompt 'Reply with the single word OK.'. Only `pi` receives a model flag today (templates.modelArgs); the other nine harnesses (antigravity, claude code, codex, crush, cursor, github copilot, kiro, opencode, qwen code) run on whatever their configured default is — possibly a flagship model. Certifying all ten can cost real money for no benefit.
@@ -39,3 +39,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T06:49:56Z · unarchived
 - 2026-12-18T06:50:00Z · status inbox→ready
 - 2026-12-18T06:50:03Z · status ready→active, branch
+- 2026-12-18T10:50:03Z · status active→review
