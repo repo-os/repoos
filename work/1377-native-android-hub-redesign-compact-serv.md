@@ -155,6 +155,9 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 ![many jelly light](/api/tasks/1377/attachments/att_e9396673-6336-4719-8078-8cd0261fa145.png)
 ![many solarized dark](/api/tasks/1377/attachments/att_7f186962-ed92-4433-a7df-bde8449cfb66.png)
 ![many solarized light](/api/tasks/1377/attachments/att_92b93360-3304-41a8-845d-e8072d118cae.png)
+![Find servers loading radar, Classic light](/api/tasks/1377/attachments/att_b50b641f-11f5-431d-a92f-5929837879f3.png)
+![Find servers static radar, reduced motion](/api/tasks/1377/attachments/att_3504d740-379a-4d08-8270-b250ab5448bc.png)
+![Add server clipboard fallback, Classic light](/api/tasks/1377/attachments/att_7ed16482-f1e3-4c8e-ae9d-90565ea7ef7c.png)
 
 ## Activity
 
@@ -288,3 +291,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T15:46:19Z · message_queued at 2026-12-18T15:46:19.658Z
 - 2026-12-18T15:46:20Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1377.md
 - 2026-12-18T15:46:20Z · message_delivered: 4 message(s)
+- 2026-12-18T15:52:07Z · screenshots
