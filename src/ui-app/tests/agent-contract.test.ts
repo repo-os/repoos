@@ -714,9 +714,10 @@ describe("probe model pins", () => {
         const defaultRuns = runInvocations(fx);
         expect(defaultRuns.length).toBeGreaterThan(0);
         for (const args of defaultRuns) {
-          expect(args.slice(0, defaultPrefix.length), `default ${cli} argv: ${args.join(" ")}`).toEqual(
-            defaultPrefix,
-          );
+          expect(
+            args.slice(0, defaultPrefix.length),
+            `default ${cli} argv: ${args.join(" ")}`,
+          ).toEqual(defaultPrefix);
           if (pin === null) expect(args).not.toContain("--model");
         }
 
