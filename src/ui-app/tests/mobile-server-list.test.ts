@@ -122,7 +122,13 @@ describe("mobile hub server list", () => {
   it("keeps automatic tailnet discovery first and offers paste in the URL field", async () => {
     const wrapper = mount(AddServerView, {
       props: {
-        mode: "add", name: "", url: "", busy: false, validating: false, error: "", platform: "android",
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
       },
     });
     expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(true);
@@ -444,13 +450,29 @@ describe("mobile tailnet discovery message", () => {
 
   it("uses theme tokens for every redesigned surface and status color", () => {
     const selectors = [
-      ".server-summary", ".server-summary strong", ".server-state-label",
-      ".searching-label", ".searching-name", ".radar-visual", ".radar-visual::before",
-      ".radar-visual::after", ".radar-sweep", ".radar-center", ".manual-url-link",
-      ".discovery-entry", ".discovery-entry-icon", ".discovery-entry-copy",
-      ".discovery-entry-chevron", ".manual-divider", ".manual-divider::before",
-      ".manual-divider::after", ".url-input-wrap input", ".paste-url", ".cancel-form",
-      ".server-avatar.status-reachable", ".server-avatar.status-unreachable",
+      ".server-summary",
+      ".server-summary strong",
+      ".server-state-label",
+      ".searching-label",
+      ".searching-name",
+      ".radar-visual",
+      ".radar-visual::before",
+      ".radar-visual::after",
+      ".radar-sweep",
+      ".radar-center",
+      ".manual-url-link",
+      ".discovery-entry",
+      ".discovery-entry-icon",
+      ".discovery-entry-copy",
+      ".discovery-entry-chevron",
+      ".manual-divider",
+      ".manual-divider::before",
+      ".manual-divider::after",
+      ".url-input-wrap input",
+      ".paste-url",
+      ".cancel-form",
+      ".server-avatar.status-reachable",
+      ".server-avatar.status-unreachable",
     ];
     const rules = [...hubStyles.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
     const matched = new Set<string>();

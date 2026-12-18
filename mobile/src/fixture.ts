@@ -92,7 +92,10 @@ export function readHubFixture(): HubFixture | null {
 }
 
 /** Theme override for repeatable browser-only visual review across all Hub themes. */
-export function readHubThemeFixture(): { design: DesignThemeId; appearance: AppearanceMode } | null {
+export function readHubThemeFixture(): {
+  design: DesignThemeId;
+  appearance: AppearanceMode;
+} | null {
   if (typeof window === "undefined" || !import.meta.env.DEV) return null;
   const params = new URLSearchParams(window.location.search);
   const design = normalizeDesignThemeId(params.get("theme"));
