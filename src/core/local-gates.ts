@@ -129,29 +129,34 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
   }
 
   let releaseSerialize: (() => void) | null = null;
-  if (isSerializeFallbackRun(opts.config, opts.env)) {
-    releaseSerialize = await acquireLocalFallbackSerializeSlot(board, cacheDir, waitMs, (ahead) => {
-      const position = ahead + 1;
-      const msg =
-        ahead === 0
-          ? "waiting for serialized local fallback slot"
-          : `waiting for serialized local fallback (${ahead} ahead, position ${position})`;
-      emit(`[queue] ${msg}`);
-      markQueue(
+  try {
+    if (isSerializeFallbackRun(opts.config, opts.env)) {
+      releaseSerialize = await acquireLocalFallbackSerializeSlot(
         board,
         cacheDir,
-        opts.env,
-        "local-check",
-        ahead,
-        position,
-        msg,
-        "local-fallback-serialize",
+        waitMs,
+        (ahead) => {
+          const position = ahead + 1;
+          const msg =
+            ahead === 0
+              ? "waiting for serialized local fallback slot"
+              : `waiting for serialized local fallback (${ahead} ahead, position ${position})`;
+          emit(`[queue] ${msg}`);
+          markQueue(
+            board,
+            cacheDir,
+            opts.env,
+            "local-check",
+            ahead,
+            position,
+            msg,
+            "local-fallback-serialize",
+          );
+        },
       );
-    });
-  }
+    }
 
-  const androidCheck = opts.env.REPOOS_SHARED_ANDROID_CHECK === "1";
-  try {
+    const androidCheck = opts.env.REPOOS_SHARED_ANDROID_CHECK === "1";
     const releaseCheck = await acquireCrossProcessSlot({
       slots: limit,
       lockRoot: localCheckLockRoot(board, cacheDir),
@@ -194,8 +199,6 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
       onWaiterCleared: () => unmarkQueue(board, cacheDir, opts.env, "local-check"),
     });
 
-    unmarkQueue(board, cacheDir, opts.env, "local-check");
-
     return () => {
       releaseCheck();
       releaseSerialize?.();
@@ -203,6 +206,10 @@ export async function acquireLocalCheckSlot(opts: AcquireLocalCheckSlotOpts): Pr
   } catch (err) {
     releaseSerialize?.();
     throw err;
+  } finally {
+    // Clear markers for rejected serialize waits and unexpected local-check
+    // wait failures as well as successful acquisition.
+    unmarkQueue(board, cacheDir, opts.env, "local-check");
   }
 }
 
@@ -231,23 +238,29 @@ export async function acquirePlaywrightSlot(
     unmarkQueue(board, cacheDir, env, "pressure");
   }
 
-  return acquireCrossProcessSlot({
-    slots: limit,
-    lockRoot: playwrightLockRoot(board, cacheDir),
-    waitTimeoutMs: waitMs,
-    meta: { kind: "playwright", pid: process.pid, taskId: taskIdFromEnv(env) },
-    onQueued: (ahead, position) => {
-      const msg =
-        ahead === 0
-          ? `waiting for a Playwright slot (${limit} max)`
-          : `waiting for a Playwright slot — position ${position} (${ahead} ahead)`;
-      emit(`[queue] ${msg}`);
-      markQueue(board, cacheDir, env, "playwright", ahead, position, msg);
-    },
-  }).then((release) => {
+  let release: () => void;
+  try {
+    release = await acquireCrossProcessSlot({
+      slots: limit,
+      lockRoot: playwrightLockRoot(board, cacheDir),
+      waitTimeoutMs: waitMs,
+      meta: { kind: "playwright", pid: process.pid, taskId: taskIdFromEnv(env) },
+      onQueued: (ahead, position) => {
+        const msg =
+          ahead === 0
+            ? `waiting for a Playwright slot (${limit} max)`
+            : `waiting for a Playwright slot — position ${position} (${ahead} ahead)`;
+        emit(`[queue] ${msg}`);
+        markQueue(board, cacheDir, env, "playwright", ahead, position, msg);
+      },
+    });
+  } finally {
+    // A timed-out or aborted wait must not leave the watchdog showing a queue
+    // marker after this process has stopped waiting.
     unmarkQueue(board, cacheDir, env, "playwright");
-    return () => {
-      release();
-    };
-  });
+  }
+
+  return () => {
+    release();
+  };
 }
