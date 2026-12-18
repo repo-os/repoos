@@ -28,10 +28,10 @@ describe("mobile hub server picker at phone width", () => {
     expect(body).toContain("flex: 1");
   });
 
-  it("makes tailnet discovery fill the Add server form width", () => {
-    const body = ruleBody(".form-scroll .btn-ghost.block");
+  it("makes the automatic tailnet discovery action fill the Add server form width", () => {
+    const body = ruleBody(".discovery-entry");
     expect(body).toContain("width: 100%");
-    expect(body).toContain("margin: 0");
+    expect(body).toContain("min-height: 76px");
   });
 
   it.each([
@@ -41,7 +41,7 @@ describe("mobile hub server picker at phone width", () => {
     expect(ruleBody(selector)).toContain(declaration);
   });
 
-  it.each([".more-btn", ".chevron", ".server-avatar"])(
+  it.each([".more-btn", ".discovery-entry-chevron", ".server-avatar"])(
     "%s keeps its size so it stays on the card",
     (selector) => {
       expect(ruleBody(selector)).toContain("flex-shrink: 0");

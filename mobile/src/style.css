@@ -383,9 +383,7 @@ select {
   z-index: 2;
   transform: scale(1.02);
   border-color: var(--border-bright);
-  box-shadow:
-    var(--card-glow),
-    0 10px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--card-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -837,6 +835,7 @@ select {
 .discovery-entry-chevron {
   transform: rotate(180deg);
   color: var(--txt-faint);
+  flex-shrink: 0;
 }
 .manual-divider {
   display: flex;

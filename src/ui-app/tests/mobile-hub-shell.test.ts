@@ -171,6 +171,8 @@ describe("mobile hub settings navigation", () => {
     expect(fixtureInitialRoute(readHubFixture())).toBe("discover");
     expect(fixtureServers(readHubFixture())).toHaveLength(9);
     expect(readHubDiscoveryFixture()).toBe("results");
+    setLocationSearch("?fixture=discover&discovery=loading");
+    expect(readHubDiscoveryFixture()).toBe("loading");
     setLocationSearch("?fixture=discover&discovery=empty");
     expect(readHubDiscoveryFixture()).toBe("empty");
     setLocationSearch("?fixture=discover&discovery=error");

@@ -205,7 +205,7 @@ export async function discoverTailnet(): Promise<void> {
     const results = mergeTailnetResults(rows, servers.value);
     const selectable = results.filter((result) => result.selectable);
     discovery.value = {
-      status: "ready",
+      status: fixtureState === "loading" ? "loading" : "ready",
       trustedName: trusted.name,
       trustedUrl: trusted.url,
       message:
@@ -279,7 +279,7 @@ export async function addSelectedDiscovered(): Promise<void> {
     (result) => result.selectable && discovery.value.selected.includes(result.key),
   );
   if (picks.length === 0) return;
-  discovery.value = { ...discovery.value, status: "loading", error: "" };
+  discovery.value = { ...discovery.value, status: "loading", message: "", error: "" };
   const errors: string[] = [];
   let added = 0;
   for (const pick of picks) {

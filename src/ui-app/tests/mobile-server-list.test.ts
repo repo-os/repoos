@@ -570,6 +570,15 @@ describe("mobile tailnet discovery message", () => {
     const selectors = [
       ".server-summary",
       ".server-summary strong",
+      ".server-card",
+      ".server-card.selected",
+      ".server-card.dragging",
+      ".server-row",
+      ".more-btn",
+      ".reach-dot",
+      ".pull-refresh-spinner",
+      ".pull-refresh-spinner .spinner-track",
+      ".pull-refresh-spinner .spinner-progress",
       ".server-state-label",
       ".searching-label",
       ".searching-name",
@@ -579,6 +588,12 @@ describe("mobile tailnet discovery message", () => {
       ".radar-sweep",
       ".radar-center",
       ".manual-url-link",
+      ".discovery-message",
+      ".discovery-failures",
+      ".discovery-card",
+      ".discovery-card.selected",
+      ".discovery-failure-row",
+      ".discovery-footnote",
       ".discovery-entry",
       ".discovery-entry-icon",
       ".discovery-entry-copy",
@@ -588,9 +603,12 @@ describe("mobile tailnet discovery message", () => {
       ".manual-divider::after",
       ".url-input-wrap input",
       ".paste-url",
+      ".form-error",
       ".cancel-form",
       ".server-avatar.status-reachable",
       ".server-avatar.status-unreachable",
+      ".server-avatar.status-checking",
+      ".server-avatar.status-unknown",
     ];
     const rules = [...hubStyles.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
     const matched = new Set<string>();
@@ -601,9 +619,19 @@ describe("mobile tailnet discovery message", () => {
       return targets.length ? [body ?? ""] : [];
     });
     expect([...matched].sort()).toEqual([...selectors].sort());
-    expect(blocks.join("\n")).not.toMatch(
-      /(?:^|;)\s*(?:color|background(?:-color)?|border(?:-[a-z-]+)?|outline(?:-color)?)\s*:\s*[^;]*(?:#[\da-f]{3,8}\b|rgba?\(|hsla?\()/im,
+    const declarations = blocks.join("\n");
+    const colorValues = [...declarations.matchAll(
+      /(?:^|;)\s*(?:color|background(?:-color)?|border(?:-[a-z-]+)?|outline(?:-[a-z-]+)?|stroke|fill|box-shadow|text-shadow)\s*:\s*([^;}]+)/gim,
+    )].map(([, value]) => (value ?? "").replace(/var\([^)]*\)/g, ""));
+    const namedColors =
+      "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split(
+        " ",
+      );
+    const literals = new RegExp(
+      `(?:#[\\da-f]{3,8}\\b|\\b(?:rgb|rgba|hsl|hsla)\\s*\\(|\\b(?:${namedColors.join("|")})\\b)`,
+      "i",
     );
+    expect(colorValues).not.toEqual(expect.arrayContaining([expect.stringMatching(literals)]));
   });
 
   it("shows failed machines only inside the collapsed failure group", () => {
