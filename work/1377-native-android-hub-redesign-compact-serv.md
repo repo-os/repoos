@@ -3,16 +3,13 @@ id: "1377"
 title: "Native Android Hub redesign: compact server list, tailnet-first Add server, animated radar Find servers"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Acceptance criteria"
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T06:51:45Z"
+updated_at: "2026-12-18T06:51:49Z"
 ---
 ## Problem
 Nick supplied a target design for three screens of the native Android RepoOS Hub app (attached image, left to right: Servers, Add server, Find servers). The current screens (after #1375) are functional but use cards and a plain form. This task redesigns them to match the attached image. It applies to the shared Hub web UI in `mobile/src/` so iOS follows; do not fork Android-only code.
@@ -49,3 +46,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T06:51:43Z · created · t@t
 - 2026-12-18T06:51:44Z · screenshots
 - 2026-12-18T06:51:45Z · needs_input
+- 2026-12-18T06:51:49Z · needs_input
