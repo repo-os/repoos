@@ -61,3 +61,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T07:08:52Z · message_queued at 2026-12-18T07:08:52.066Z
 - 2026-12-18T07:11:28Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-18T07:11:56Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-18T07:11:56Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: Formatting is clean now. The check is still waiting on a slower Tailscale link to the remote runner; it has not reported a failure, and I’m leaving the validation active rather than interrupting it. · stderr: Reading additional input from stdin...
