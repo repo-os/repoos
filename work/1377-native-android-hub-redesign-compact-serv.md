@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T09:50:03Z"
+updated_at: "2026-12-18T09:50:04Z"
 dev_error_count: 19
 engineer_crash_log: "[{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:35:31.826Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:35:47.771Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:36:03.400Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:36:18.386Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:36:42.247Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:37:05.804Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:37:30.025Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:37:46.627Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:03.787Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:22.314Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:38.708Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:38:56.822Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:39:20.160Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:39:41.731Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:40:01.890Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:40:25.419Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:40:46.507Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:41:06.491Z\",\"kind\":\"usage-limit\"},{\"cli\":\"codex\",\"model\":\"gpt-6-luna\",\"at\":\"2026-12-18T09:41:26.966Z\",\"kind\":\"usage-limit\"}]"
 engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\"}"
@@ -80,6 +80,51 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 ![Servers · Classic light](/api/tasks/1377/attachments/att_5f69d21b-d71a-4c14-a395-94ce4dbd5b68.png)
 ![Add server · Classic light](/api/tasks/1377/attachments/att_51734240-5801-4252-be23-ce0460542d95.png)
 ![Find servers · Classic light](/api/tasks/1377/attachments/att_72a0fae9-f2a0-4d30-8610-aab601db0144.png)
+![add · clear dark](/api/tasks/1377/attachments/att_1749dede-6efa-4832-acfd-fd6e2288d834.png)
+![many · jelly dark](/api/tasks/1377/attachments/att_03338c29-bc80-4296-b1e4-f4f6c9019437.png)
+![discover · catppuccin light](/api/tasks/1377/attachments/att_ea540513-49fe-45c6-9afe-bd0f9dc5dd66.png)
+![discover · jelly light](/api/tasks/1377/attachments/att_15f834b7-3759-4c67-ac31-769d55917f6e.png)
+![discover · hypercolor light](/api/tasks/1377/attachments/att_0a18ac3d-4f10-4a85-b5ad-cd245d35d51a.png)
+![add · hypercolor dark](/api/tasks/1377/attachments/att_65bcc8c5-1505-42d9-a3ef-d13740a74c1f.png)
+![many · clear light](/api/tasks/1377/attachments/att_addbf984-1d2e-45e2-83d6-6830fb8b6cce.png)
+![many · clear dark](/api/tasks/1377/attachments/att_27bc2eda-fcca-41a3-9a9e-c726f79def6e.png)
+![add · jelly dark](/api/tasks/1377/attachments/att_086bcb5e-f857-49a7-9fc7-1995019d0833.png)
+![many · solarized dark](/api/tasks/1377/attachments/att_2a1a2ad3-74ff-423e-9414-1f83d5360670.png)
+![discover · solarized light](/api/tasks/1377/attachments/att_a3b87258-aa9b-44c1-bc74-33018de58257.png)
+![add · jelly light](/api/tasks/1377/attachments/att_31e27c6d-7e65-490f-99f5-19adfa5e87fc.png)
+![add · catppuccin light](/api/tasks/1377/attachments/att_3f8cbc01-f32d-4d96-9296-0c92778030ea.png)
+![many · gen z](/api/tasks/1377/attachments/att_ce60d600-2c97-4f55-803b-f716bfb8f16d.png)
+![add · hypercolor light](/api/tasks/1377/attachments/att_389d33a9-0511-4b3f-9e04-ae1d597e2192.png)
+![discover · gruvbox dark](/api/tasks/1377/attachments/att_f1874118-f4f7-44b2-be3f-00d65ac017d9.png)
+![many · catppuccin dark](/api/tasks/1377/attachments/att_a2c69813-9be4-44d2-8514-fcc1b3a66601.png)
+![many · gruvbox dark](/api/tasks/1377/attachments/att_db8aa36b-782f-47b3-b45b-6172ebefd5b9.png)
+![add · gen z](/api/tasks/1377/attachments/att_4ad7e360-7805-4f14-aeec-d48457572d93.png)
+![discover · hypercolor dark](/api/tasks/1377/attachments/att_b7b8adde-888f-4b8f-a30b-0fb455ba7f4a.png)
+![add · solarized light](/api/tasks/1377/attachments/att_48de24f3-6a1e-4729-adf1-777a8a7b0e0b.png)
+![many · gen z](/api/tasks/1377/attachments/att_e1f45ee8-df44-4588-9ac7-142aa993c966.png)
+![discover · classic dark](/api/tasks/1377/attachments/att_cadcd8db-d4e2-4329-a3a8-3e41a1dc3299.png)
+![many · classic dark](/api/tasks/1377/attachments/att_ab8882c8-0629-437b-8216-7d6f996285fc.png)
+![add · solarized dark](/api/tasks/1377/attachments/att_0316be2c-f7c1-4521-8685-c73b673f495b.png)
+![discover · jelly dark](/api/tasks/1377/attachments/att_6cec3e3a-1327-4d5c-af18-e6bc71ff806b.png)
+![discover · solarized dark](/api/tasks/1377/attachments/att_fa957556-5d84-446a-99dc-61805e0f5431.png)
+![add · gruvbox light](/api/tasks/1377/attachments/att_0538a1a5-96cb-4435-80f2-09169ae4660f.png)
+![many · solarized light](/api/tasks/1377/attachments/att_f524ecac-419f-4742-a3ff-403c287c431f.png)
+![many · gruvbox light](/api/tasks/1377/attachments/att_53c4baf5-0863-4963-b905-bb771ae657b6.png)
+![discover · clear dark](/api/tasks/1377/attachments/att_5ff18088-12d7-4310-873c-be9eebe409ad.png)
+![add · catppuccin dark](/api/tasks/1377/attachments/att_8970bbf5-20ff-4b3e-a6c5-8b4f48bda030.png)
+![discover · clear light](/api/tasks/1377/attachments/att_d09c20c4-0821-44bd-84ae-277be0f44e4f.png)
+![add · gen z](/api/tasks/1377/attachments/att_bdebe2de-d09d-4d96-85c1-fe8cf92c1ea5.png)
+![add · gruvbox dark](/api/tasks/1377/attachments/att_e2f06af8-80bf-4cdb-afbb-e0681f0ca2ce.png)
+![many · hypercolor light](/api/tasks/1377/attachments/att_995a9ce5-8ea0-4931-9ed1-f66ab056ff48.png)
+![many · jelly light](/api/tasks/1377/attachments/att_00476f35-5071-4245-8201-9b4b5160a59d.png)
+![many · catppuccin light](/api/tasks/1377/attachments/att_80865c43-f4d3-473c-b719-8a20639834ca.png)
+![add · classic dark](/api/tasks/1377/attachments/att_261c3d47-df1d-4728-a898-321b10ca2b38.png)
+![discover · gen z](/api/tasks/1377/attachments/att_a22b64e3-edce-4b6c-8edc-cf2a464edf3e.png)
+![discover · catppuccin dark](/api/tasks/1377/attachments/att_47d864ea-e4b7-4435-8f58-8ce830b6e6c7.png)
+![discover · gruvbox light](/api/tasks/1377/attachments/att_c67405ac-f49c-4ab9-a90d-7fa8d36b0432.png)
+![add · clear light](/api/tasks/1377/attachments/att_c9b9a213-640e-413a-9cb9-32824da62f19.png)
+![discover · gen z](/api/tasks/1377/attachments/att_e493fcf1-044a-4f91-8ce2-de2187424060.png)
+![many · hypercolor dark](/api/tasks/1377/attachments/att_428b855f-7b58-477d-8aec-6a38653b7d6d.png)
 
 ## Activity
 
@@ -166,3 +211,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T09:43:53Z · body
 - 2026-12-18T09:49:28Z · screenshots
 - 2026-12-18T09:49:45Z · screenshots
+- 2026-12-18T09:50:04Z · screenshots
