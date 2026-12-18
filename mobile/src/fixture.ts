@@ -4,6 +4,8 @@
  */
 import type { ServerEntry } from "./types";
 import type { TailnetServer } from "./tailnet";
+import { normalizeAppearanceMode, normalizeDesignThemeId } from "./theme-core";
+import type { AppearanceMode, DesignThemeId } from "./theme-core";
 
 export type HubFixture =
   | "empty"
@@ -51,6 +53,13 @@ const FIXTURE_SERVERS: Record<
       order: 2,
       createdAt: 3,
     },
+    ...Array.from({ length: 6 }, (_, index) => ({
+      id: `fx-${index + 4}`,
+      url: `https://node-${index + 4}.repoos.org`,
+      name: `node-${index + 4}`,
+      order: index + 3,
+      createdAt: index + 4,
+    })),
   ],
   unreachable: [
     {
@@ -80,6 +89,25 @@ export function readHubFixture(): HubFixture | null {
     "lock",
   ];
   return allowed.includes(raw as HubFixture) ? (raw as HubFixture) : null;
+}
+
+/** Theme override for repeatable browser-only visual review across all Hub themes. */
+export function readHubThemeFixture(): {
+  design: DesignThemeId;
+  appearance: AppearanceMode;
+} | null {
+  if (typeof window === "undefined" || !import.meta.env.DEV) return null;
+  const params = new URLSearchParams(window.location.search);
+  const design = normalizeDesignThemeId(params.get("theme"));
+  const appearance = normalizeAppearanceMode(params.get("appearance"));
+  return design && appearance ? { design, appearance } : null;
+}
+
+/** Discovery sub-state for exercising loading, completed, empty, and failed dev views. */
+export function readHubDiscoveryFixture(): "loading" | "results" | "empty" | "error" {
+  if (typeof window === "undefined" || !import.meta.env.DEV) return "results";
+  const raw = new URLSearchParams(window.location.search).get("discovery")?.trim().toLowerCase();
+  return raw === "loading" || raw === "empty" || raw === "error" ? raw : "results";
 }
 
 export function fixtureServers(fixture: HubFixture | null): ServerEntry[] | null {

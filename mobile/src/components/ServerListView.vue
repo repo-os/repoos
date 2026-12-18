@@ -1,15 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
-import {
-  Check,
-  ChevronRight,
-  CircleHelp,
-  LoaderCircle,
-  MoreVertical,
-  Plus,
-  Server,
-  X,
-} from "lucide-vue-next";
+import { Check, CircleHelp, LoaderCircle, MoreVertical, Plus, X } from "lucide-vue-next";
 import type { ServerEntry, ReachabilityState } from "../types";
 import HubLogo from "./HubLogo.vue";
 import { impactLight, impactMedium } from "../haptics";
@@ -50,6 +41,12 @@ let pullTracking = false;
 let pullTriggered = false;
 
 const isEmpty = computed(() => props.loaded && props.servers.length === 0);
+const onlineCount = computed(
+  () => props.servers.filter((s) => props.reachability[s.id] === "reachable").length,
+);
+const offlineCount = computed(
+  () => props.servers.filter((s) => props.reachability[s.id] === "unreachable").length,
+);
 
 const displayed = computed<ServerEntry[]>(() => {
   const order = dragOrder.value;
@@ -76,10 +73,6 @@ let pointerY = 0;
 let scrollFrame: number | null = null;
 /** Clicks landing right after a drop must not open the server. */
 let ignoreClickUntil = 0;
-
-function hostLabel(url: string): string {
-  return url.replace(/^https:\/\//, "");
-}
 
 function statusLabel(state: ReachabilityState | undefined): string {
   if (state === "reachable") return "Reachable";
@@ -332,6 +325,15 @@ onBeforeUnmount(() => {
         @touchcancel="onTouchEnd"
         @contextmenu.prevent
       >
+        <li class="server-summary" data-testid="hub-server-summary" aria-live="polite">
+          <span
+            ><strong>{{ onlineCount }}</strong> online</span
+          >
+          <span aria-hidden="true">·</span>
+          <span
+            ><strong>{{ offlineCount }}</strong> offline</span
+          >
+        </li>
         <li
           class="pull-refresh-indicator"
           :class="{ 'is-visible': refreshing || pullDistance > 0 }"
@@ -345,12 +347,6 @@ onBeforeUnmount(() => {
             viewBox="0 0 24 24"
             aria-hidden="true"
           >
-            <defs>
-              <linearGradient id="hub-refresh-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f472b6" />
-                <stop offset="100%" stop-color="#8b5cf6" />
-              </linearGradient>
-            </defs>
             <circle class="spinner-track" cx="12" cy="12" r="9" />
             <circle class="spinner-progress" cx="12" cy="12" r="9" />
           </svg>
@@ -375,32 +371,31 @@ onBeforeUnmount(() => {
               role="img"
               :aria-label="`Server status: ${statusLabel(reachability[server.id])}`"
             >
-              <Server v-if="platform === 'android'" :size="20" />
-              <template v-else>{{ server.name.slice(0, 1).toUpperCase() }}</template>
-              <span class="server-status-mark" aria-hidden="true">
-                <Check
-                  v-if="reachability[server.id] === 'reachable'"
-                  :size="11"
-                  data-status-icon="reachable"
-                />
-                <X
-                  v-else-if="reachability[server.id] === 'unreachable'"
-                  :size="11"
-                  data-status-icon="unreachable"
-                />
-                <LoaderCircle
-                  v-else-if="reachability[server.id] === 'checking'"
-                  :size="11"
-                  data-status-icon="checking"
-                />
-                <CircleHelp v-else :size="11" data-status-icon="unknown" />
-              </span>
+              <Check
+                v-if="reachability[server.id] === 'reachable'"
+                :size="18"
+                data-status-icon="reachable"
+                aria-hidden="true"
+              />
+              <X
+                v-else-if="reachability[server.id] === 'unreachable'"
+                :size="18"
+                data-status-icon="unreachable"
+                aria-hidden="true"
+              />
+              <LoaderCircle
+                v-else-if="reachability[server.id] === 'checking'"
+                :size="18"
+                data-status-icon="checking"
+                aria-hidden="true"
+              />
+              <CircleHelp v-else :size="18" data-status-icon="unknown" aria-hidden="true" />
             </span>
             <span class="server-meta">
               <span class="server-name">{{ server.name }}</span>
-              <span class="server-host">{{ hostLabel(server.url) }}</span>
+              <span class="server-host">{{ server.url }}</span>
             </span>
-            <ChevronRight class="chevron" :size="20" />
+            <span class="server-state-label">{{ statusLabel(reachability[server.id]) }}</span>
           </button>
           <button
             type="button"

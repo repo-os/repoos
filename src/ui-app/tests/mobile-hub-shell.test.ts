@@ -11,7 +11,12 @@ import {
   bootThemeFromStorage,
   mirrorThemePrefs,
 } from "../../../mobile/src/theme-core";
-import { fixtureServers, fixtureInitialRoute, readHubFixture } from "../../../mobile/src/fixture";
+import {
+  fixtureServers,
+  fixtureInitialRoute,
+  readHubDiscoveryFixture,
+  readHubFixture,
+} from "../../../mobile/src/fixture";
 import { resolveShotTargets } from "../../core/shot-targets.js";
 
 function stubMatchMedia(dark = true) {
@@ -114,7 +119,7 @@ describe("mobile hub fixtures and navigation", () => {
   it("seeds server list states for browser shots", () => {
     expect(fixtureServers("empty")).toEqual([]);
     expect(fixtureServers("one")).toHaveLength(1);
-    expect(fixtureServers("many")).toHaveLength(3);
+    expect(fixtureServers("many")).toHaveLength(9);
     expect(fixtureServers("unreachable")).toHaveLength(1);
     expect(fixtureServers("unreachable")?.[0]?.name).toBe("offline");
     expect(fixtureServers("settings")).toBeNull();
@@ -142,7 +147,11 @@ describe("mobile hub server list states", () => {
   it.each([
     ["empty", 0, [] as string[]],
     ["one", 1, ["dev"]],
-    ["many", 3, ["dev", "celleris", "staging"]],
+    [
+      "many",
+      9,
+      ["dev", "celleris", "staging", "node-4", "node-5", "node-6", "node-7", "node-8", "node-9"],
+    ],
     ["unreachable", 1, ["offline"]],
   ] as const)("%s fixture seeds %i servers", (fixture, count, names) => {
     const servers = fixtureServers(fixture) ?? [];
@@ -160,7 +169,14 @@ describe("mobile hub settings navigation", () => {
     setLocationSearch("?fixture=discover");
     expect(readHubFixture()).toBe("discover");
     expect(fixtureInitialRoute(readHubFixture())).toBe("discover");
-    expect(fixtureServers(readHubFixture())).toHaveLength(3);
+    expect(fixtureServers(readHubFixture())).toHaveLength(9);
+    expect(readHubDiscoveryFixture()).toBe("results");
+    setLocationSearch("?fixture=discover&discovery=loading");
+    expect(readHubDiscoveryFixture()).toBe("loading");
+    setLocationSearch("?fixture=discover&discovery=empty");
+    expect(readHubDiscoveryFixture()).toBe("empty");
+    setLocationSearch("?fixture=discover&discovery=error");
+    expect(readHubDiscoveryFixture()).toBe("error");
   });
 
   it("opens settings and add flows from fixture query params", () => {

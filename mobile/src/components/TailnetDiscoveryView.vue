@@ -48,99 +48,102 @@ function isSelected(key: string): boolean {
       <div class="discovery-trust">
         <Radar :size="18" aria-hidden="true" />
         <div class="discovery-trust-copy">
-          <p class="hint">
-            Asks <strong>{{ trustedName || "your trusted server" }}</strong> for the RepoOS servers
-            it can see on your tailnet. Your phone doesn't scan or broadcast anything.
-          </p>
+          <span class="searching-label">Searching via</span>
+          <strong class="searching-name">{{ trustedName || "your trusted server" }}</strong>
           <span class="discovery-trust-host">{{ trustedUrl }}</span>
+          <p class="hint">
+            Checks for servers it can reach; your phone doesn't scan or broadcast anything.
+          </p>
         </div>
       </div>
 
       <div v-if="busy" class="discovery-message" data-testid="hub-discovery-busy" role="status">
-        <Radar class="discovery-spin" :size="34" aria-hidden="true" />
+        <span class="radar-visual" data-testid="hub-discovery-radar" aria-label="Radar searching">
+          <Radar class="discovery-spin" :size="54" aria-hidden="true" />
+          <span class="radar-sweep" aria-hidden="true" />
+          <span class="radar-center" aria-hidden="true" />
+        </span>
         <span>{{ servers.length ? "Refreshing results…" : "Looking for RepoOS servers…" }}</span>
       </div>
 
-      <template>
-        <p v-if="message" class="discovery-message" data-testid="hub-discovery-message">
-          {{ message }}
-        </p>
-        <p v-if="error" class="warn" role="alert" data-testid="hub-discovery-error">
-          {{ error }}
-        </p>
+      <p v-if="message" class="discovery-message" data-testid="hub-discovery-message">
+        {{ message }}
+      </p>
+      <p v-if="error" class="warn" role="alert" data-testid="hub-discovery-error">
+        {{ error }}
+      </p>
 
-        <ul v-if="projectServers.length" class="discovery-list">
-          <li v-for="server in projectServers" :key="server.key">
-            <button
-              type="button"
-              class="discovery-card"
-              :class="{
-                selected: isSelected(server.key),
-                saved: server.saved,
-                'not-selectable': !server.selectable,
-              }"
-              :disabled="!server.selectable"
-              :aria-pressed="isSelected(server.key)"
-              data-testid="hub-tailnet-result"
-              @click="emit('toggle', server.key)"
-            >
-              <span v-if="platform === 'android'" class="discovery-avatar" aria-hidden="true">
-                <Server :size="20" />
-              </span>
-              <span v-else class="discovery-avatar" aria-hidden="true">
-                {{ server.name.slice(0, 1).toUpperCase() }}
-              </span>
-              <span class="server-meta">
-                <span class="server-name">{{ server.name }}</span>
-                <span class="server-host">{{ server.url || server.host }}</span>
-                <span
-                  v-if="server.note"
-                  class="reachability"
-                  :class="server.saved ? 'reachable' : 'unreachable'"
-                >
-                  <span class="reach-dot" aria-hidden="true" />
-                  {{ server.note }}
-                </span>
-              </span>
+      <ul v-if="projectServers.length" class="discovery-list">
+        <li v-for="server in projectServers" :key="server.key">
+          <button
+            type="button"
+            class="discovery-card"
+            :class="{
+              selected: isSelected(server.key),
+              saved: server.saved,
+              'not-selectable': !server.selectable,
+            }"
+            :disabled="!server.selectable"
+            :aria-pressed="isSelected(server.key)"
+            data-testid="hub-tailnet-result"
+            @click="emit('toggle', server.key)"
+          >
+            <span v-if="platform === 'android'" class="discovery-avatar" aria-hidden="true">
+              <Server :size="20" />
+            </span>
+            <span v-else class="discovery-avatar" aria-hidden="true">
+              {{ server.name.slice(0, 1).toUpperCase() }}
+            </span>
+            <span class="server-meta">
+              <span class="server-name">{{ server.name }}</span>
+              <span class="server-host">{{ server.url || server.host }}</span>
               <span
-                class="discovery-check"
-                :class="{ checked: isSelected(server.key), saved: server.saved }"
-                aria-hidden="true"
+                v-if="server.note"
+                class="reachability"
+                :class="server.saved ? 'reachable' : 'unreachable'"
               >
-                <Check v-if="isSelected(server.key) || server.saved" :size="16" />
+                <span class="reach-dot" aria-hidden="true" />
+                {{ server.note }}
               </span>
-            </button>
+            </span>
+            <span
+              class="discovery-check"
+              :class="{ checked: isSelected(server.key), saved: server.saved }"
+              aria-hidden="true"
+            >
+              <Check v-if="isSelected(server.key) || server.saved" :size="16" />
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <details
+        v-if="failedServers.length"
+        class="discovery-failures"
+        data-testid="hub-tailnet-failures"
+      >
+        <summary>Couldn't check these machines ({{ failedServers.length }})</summary>
+        <ul class="discovery-list">
+          <li v-for="server in failedServers" :key="server.key" class="discovery-failure-row">
+            <span class="server-meta">
+              <span class="server-name">{{ server.name }}</span>
+              <span class="reachability unreachable">{{
+                server.note?.replace(/^Unreachable\s*—?\s*/, "")
+              }}</span>
+            </span>
           </li>
         </ul>
+      </details>
 
-        <details
-          v-if="failedServers.length"
-          class="discovery-failures"
-          data-testid="hub-tailnet-failures"
-        >
-          <summary>Couldn't check these machines ({{ failedServers.length }})</summary>
-          <ul class="discovery-list">
-            <li v-for="server in failedServers" :key="server.key" class="discovery-failure-row">
-              <span class="server-meta">
-                <span class="server-name">{{ server.name }}</span>
-                <span class="reachability unreachable">{{
-                  server.note?.replace(/^Unreachable\s*—?\s*/, "")
-                }}</span>
-              </span>
-            </li>
-          </ul>
-        </details>
-
-        <p
-          v-if="!projectServers.length && !failedServers.length && !message && !error"
-          class="hint"
-        >
-          No RepoOS servers answered from this server's tailnet.
-        </p>
-      </template>
+      <p
+        v-if="!busy && !projectServers.length && !failedServers.length && !message && !error"
+        class="hint"
+      >
+        No RepoOS servers answered from this server's tailnet.
+      </p>
     </div>
 
-    <div v-if="!busy || selected.length" class="discovery-actions">
+    <div class="discovery-actions">
       <button
         v-if="projectServers.length"
         type="button"
@@ -152,15 +155,14 @@ function isSelected(key: string): boolean {
         {{ selected.length ? `Add ${selected.length} selected` : "Select servers to add" }}
       </button>
       <button
-        v-else
         type="button"
-        class="btn-ghost block"
+        class="manual-url-link"
         data-testid="hub-discovery-add-manual"
         @click="emit('manual')"
       >
         Add server by URL
       </button>
-      <p v-if="projectServers.length && !selectableCount" class="hint discovery-footnote">
+      <p v-if="!busy && projectServers.length && !selectableCount" class="hint discovery-footnote">
         Nothing left to add. Saved and non-HTTPS servers stay listed so you can see why.
       </p>
     </div>

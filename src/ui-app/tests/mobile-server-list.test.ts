@@ -8,9 +8,13 @@
  * against the component so that distinction stays honest.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import type { ServerEntry } from "../../../mobile/src/types";
+
+const hubStyles = readFileSync(join(import.meta.dirname, "../../../mobile/src/style.css"), "utf8");
 
 vi.mock("../../../mobile/src/haptics", () => ({
   impactLight: vi.fn(),
@@ -18,6 +22,7 @@ vi.mock("../../../mobile/src/haptics", () => ({
 }));
 
 import ServerListView from "../../../mobile/src/components/ServerListView.vue";
+import AddServerView from "../../../mobile/src/components/AddServerView.vue";
 import TailnetDiscoveryView from "../../../mobile/src/components/TailnetDiscoveryView.vue";
 
 const SERVERS: ServerEntry[] = [
@@ -95,13 +100,12 @@ describe("mobile hub server list", () => {
     const wrapper = mountList({
       reachability: { a: "reachable", b: "unreachable", c: "checking" },
     });
-    const avatars = wrapper.findAll(".server-avatar");
-    expect(avatars.map((avatar) => avatar.attributes("aria-label"))).toEqual([
+    const indicators = wrapper.findAll(".server-avatar");
+    expect(indicators.map((avatar) => avatar.attributes("aria-label"))).toEqual([
       "Server status: Reachable",
       "Server status: Unreachable",
       "Server status: Checking…",
     ]);
-    expect(wrapper.findAll(".server-status-mark")).toHaveLength(3);
     expect(
       wrapper.findAll("[data-status-icon]").map((icon) => icon.attributes("data-status-icon")),
     ).toEqual(["reachable", "unreachable", "checking"]);
@@ -114,6 +118,115 @@ describe("mobile hub server list", () => {
     const unknown = mountList();
     expect(unknown.find(".server-avatar").attributes("aria-label")).toBe("Server status: Unknown");
     expect(unknown.find("[data-status-icon]").attributes("data-status-icon")).toBe("unknown");
+  });
+
+  it("keeps automatic tailnet discovery first and offers paste in the URL field", async () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
+      },
+    });
+    expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(true);
+    expect(wrapper.find(".manual-divider").text()).toBe("or enter manually");
+    expect(wrapper.find('[data-testid="hub-paste-url"]').element.parentElement).toBe(
+      wrapper.find('[data-testid="hub-server-url"]').element.parentElement,
+    );
+    expect(wrapper.find('[data-testid="hub-save-server"]').text()).toBe("Save server");
+    expect(wrapper.find(".cancel-form").text()).toBe("Cancel");
+    await wrapper.find('[data-testid="hub-cancel-server"]').trigger("click");
+    expect(wrapper.emitted("back")).toHaveLength(1);
+    await wrapper.find('[data-testid="hub-find-tailnet"]').trigger("click");
+    expect(wrapper.emitted("discover")).toHaveLength(1);
+  });
+
+  it.each([
+    ["empty clipboard", async () => "", "Clipboard is empty"],
+    [
+      "denied clipboard",
+      async () => {
+        throw new Error("denied");
+      },
+      "access is unavailable",
+    ],
+  ])("explains %s instead of silently ignoring paste", async (_label, readText, expected) => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { readText },
+    });
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
+      },
+    });
+
+    await wrapper.find('[data-testid="hub-paste-url"]').trigger("click");
+
+    expect(wrapper.find('[data-testid="hub-paste-error"]').text()).toContain(expected);
+  });
+
+  it("reports an absent Clipboard API as unavailable, not as an empty clipboard", async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
+      },
+    });
+
+    await wrapper.find('[data-testid="hub-paste-url"]').trigger("click");
+
+    const text = wrapper.find('[data-testid="hub-paste-error"]').text();
+    expect(text).toContain("access is unavailable");
+    expect(text).not.toContain("Clipboard is empty");
+  });
+
+  it("keeps Cancel available while editing an existing server", async () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "edit",
+        name: "dev",
+        url: "https://dev.example",
+        busy: false,
+        validating: false,
+        error: "",
+        platform: "android",
+      },
+    });
+
+    expect(wrapper.find('[data-testid="hub-save-server"]').text()).toBe("Done");
+    expect(wrapper.find('[data-testid="hub-cancel-server"]').isVisible()).toBe(true);
+    await wrapper.find('[data-testid="hub-cancel-server"]').trigger("click");
+    expect(wrapper.emitted("back")).toHaveLength(1);
+  });
+
+  it("summarizes only servers with a known online or offline result", () => {
+    const wrapper = mountList({
+      reachability: { a: "reachable", b: "unreachable", c: "checking" },
+    });
+    expect(wrapper.find('[data-testid="hub-server-summary"]').text()).toContain(
+      "1 online·1 offline",
+    );
+    expect(wrapper.findAll(".server-card")).toHaveLength(3);
+    expect(wrapper.findAll(".server-host").map((host) => host.text())).toEqual(
+      SERVERS.map((server) => server.url),
+    );
   });
 
   it("opens a server on tap and edits it from the ⋮ menu", async () => {
@@ -373,9 +486,54 @@ describe("mobile tailnet discovery message", () => {
     expect(wrapper.emitted("manual")).toHaveLength(1);
   });
 
-  it("keeps manual add out of the way while discovery runs and with results", () => {
+  it("does not show empty-result hints while discovery is still running", () => {
+    const loading = mountDiscovery({ busy: true });
+    expect(loading.text()).not.toContain("No RepoOS servers answered");
+
+    const refreshing = mountDiscovery({
+      busy: true,
+      servers: [
+        {
+          key: "https://old.example",
+          url: "https://old.example",
+          name: "old",
+          host: "old",
+          https: true,
+          saved: true,
+          selectable: false,
+        },
+      ],
+    });
+    expect(refreshing.text()).not.toContain("Nothing left to add");
+
+    const done = mountDiscovery({ busy: false });
+    expect(done.text()).toContain("No RepoOS servers answered");
+  });
+
+  it("renders discovery results as visible list content", () => {
+    const results = mountDiscovery({
+      servers: [
+        {
+          key: "https://new.example",
+          url: "https://new.example",
+          name: "new",
+          host: "new",
+          https: true,
+          saved: false,
+          selectable: true,
+        },
+      ],
+    });
+
+    expect(results.find("template").exists()).toBe(false);
+    expect(results.find(".discovery-list").isVisible()).toBe(true);
+    expect(results.find('[data-testid="hub-tailnet-result"]').isVisible()).toBe(true);
+  });
+
+  it("keeps manual add reachable while discovery runs and with results", () => {
     const busy = mountDiscovery({ busy: true });
-    expect(busy.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(false);
+    expect(busy.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(true);
+    expect(busy.find('[data-testid="hub-discovery-radar"]').exists()).toBe(true);
 
     const results = mountDiscovery({
       servers: [
@@ -390,8 +548,92 @@ describe("mobile tailnet discovery message", () => {
         },
       ],
     });
-    expect(results.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(false);
+    expect(results.find('[data-testid="hub-discovery-add-manual"]').exists()).toBe(true);
     expect(results.find('[data-testid="hub-add-discovered"]').exists()).toBe(true);
+  });
+
+  it("identifies the trusted server and explains the phone does not scan", () => {
+    const wrapper = mountDiscovery({ busy: true });
+    expect(wrapper.text()).toContain("Searching via");
+    expect(wrapper.text()).toContain("bee");
+    expect(wrapper.text()).toContain("https://bee.example:7499");
+    expect(wrapper.text()).toContain("your phone doesn't scan or broadcast anything");
+  });
+
+  it("keeps the radar static when the system requests reduced motion", () => {
+    expect(hubStyles).toMatch(
+      /prefers-reduced-motion:\s*reduce[\s\S]*?\.radar-sweep\s*\{\s*animation:\s*none/,
+    );
+  });
+
+  it("uses theme tokens for every redesigned surface and status color", () => {
+    const selectors = [
+      ".server-summary",
+      ".server-summary strong",
+      ".server-card",
+      ".server-card.selected",
+      ".server-card.dragging",
+      ".server-row",
+      ".more-btn",
+      ".reach-dot",
+      ".pull-refresh-spinner",
+      ".pull-refresh-spinner .spinner-track",
+      ".pull-refresh-spinner .spinner-progress",
+      ".server-state-label",
+      ".searching-label",
+      ".searching-name",
+      ".radar-visual",
+      ".radar-visual::before",
+      ".radar-visual::after",
+      ".radar-sweep",
+      ".radar-center",
+      ".manual-url-link",
+      ".discovery-message",
+      ".discovery-failures",
+      ".discovery-card",
+      ".discovery-card.selected",
+      ".discovery-failure-row",
+      ".discovery-footnote",
+      ".discovery-entry",
+      ".discovery-entry-icon",
+      ".discovery-entry-copy",
+      ".discovery-entry-chevron",
+      ".manual-divider",
+      ".manual-divider::before",
+      ".manual-divider::after",
+      ".url-input-wrap input",
+      ".paste-url",
+      ".form-error",
+      ".cancel-form",
+      ".server-avatar.status-reachable",
+      ".server-avatar.status-unreachable",
+      ".server-avatar.status-checking",
+      ".server-avatar.status-unknown",
+    ];
+    const rules = [...hubStyles.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    const matched = new Set<string>();
+    const blocks = rules.flatMap(([, head, body]) => {
+      const ruleSelectors = (head ?? "").split(",").map((selector) => selector.trim());
+      const targets = selectors.filter((selector) => ruleSelectors.includes(selector));
+      targets.forEach((selector) => matched.add(selector));
+      return targets.length ? [body ?? ""] : [];
+    });
+    expect([...matched].sort()).toEqual([...selectors].sort());
+    const declarations = blocks.join("\n");
+    const colorValues = [
+      ...declarations.matchAll(
+        /(?:^|;)\s*(?:color|background(?:-color)?|border(?:-[a-z-]+)?|outline(?:-[a-z-]+)?|stroke|fill|box-shadow|text-shadow)\s*:\s*([^;}]+)/gim,
+      ),
+    ].map(([, value]) => (value ?? "").replace(/var\([^)]*\)/g, ""));
+    const namedColors =
+      "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split(
+        " ",
+      );
+    const literals = new RegExp(
+      `(?:#[\\da-f]{3,8}\\b|\\b(?:rgb|rgba|hsl|hsla)\\s*\\(|\\b(?:${namedColors.join("|")})\\b)`,
+      "i",
+    );
+    expect(colorValues).not.toEqual(expect.arrayContaining([expect.stringMatching(literals)]));
   });
 
   it("shows failed machines only inside the collapsed failure group", () => {
