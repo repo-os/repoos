@@ -8,8 +8,10 @@ area: mobile
 assigned_to: ai
 created_by: t@t
 branch: ""
+cli_override: codex
+model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T06:51:49Z"
+updated_at: "2026-12-18T06:51:50Z"
 ---
 ## Problem
 Nick supplied a target design for three screens of the native Android RepoOS Hub app (attached image, left to right: Servers, Add server, Find servers). The current screens (after #1375) are functional but use cards and a plain form. This task redesigns them to match the attached image. It applies to the shared Hub web UI in `mobile/src/` so iOS follows; do not fork Android-only code.
@@ -47,3 +49,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T06:51:44Z · screenshots
 - 2026-12-18T06:51:45Z · needs_input
 - 2026-12-18T06:51:49Z · needs_input
+- 2026-12-18T06:51:50Z · cli_override, model_override
