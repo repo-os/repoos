@@ -14,7 +14,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T14:26:53Z"
+updated_at: "2026-12-18T14:54:58Z"
 review_rounds: 2
 review_passes: 2
 dev_error_count: 19
@@ -23,7 +23,7 @@ engineer_failover: "{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-
 ## Problem
 Nick supplied a target design for three screens of the native Android RepoOS Hub app (attached image, left to right: Servers, Add server, Find servers). The current screens (after #1375) are functional but use cards and a plain form. This task redesigns them to match the attached image. It applies to the shared Hub web UI in `mobile/src/` so iOS follows; do not fork Android-only code.
 
-## Requested changes (Nick's wording, approved UI for this task)
+## Acceptance criteria (Nick's wording, approved UI for this task)
 ### 1. Servers
 - [ ] Replace the individual cards with a compact, continuous list (rows separated by thin dividers).
 - [ ] Replace the oversized server icons with clear status indicators (green check = online, red cross = offline, neutral for checking/unknown). Status must not rely on colour alone.
@@ -273,3 +273,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T14:26:51Z · message_queued at 2026-12-18T14:26:51.635Z
 - 2026-12-18T14:26:52Z · note: shots: skipped — visible change, no screenshots — the diff (15 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-18T14:26:53Z · needs_input
+- 2026-12-18T14:54:58Z · body: Acceptance criteria (Nick's wording, approved UI for this task) (added); Requested changes (Nick's wording, approved UI for this task) (removed)
