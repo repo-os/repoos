@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 1490016
+last_close_out_gate_at: "2026-12-18T14:25:28.054Z"
 id: "1368"
 title: "Playwright slot leaks when WebKit launch fails: every later screenshot waits forever"
 type: bug
@@ -10,7 +12,7 @@ created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 model_override: gpt-5.6-terra
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-18T09:48:54Z"
+updated_at: "2026-12-18T14:25:28Z"
 review_passes: 2
 last_handoff_failure_fingerprint: check|reused check inputs changed during handoff — run the check again
 last_handoff_failure_sha: 8817a0ed25573c50d705f4bf32a1f2cbab035e4a
@@ -107,3 +109,5 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-16T14:12:26Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-17T04:41:16Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-18T09:48:54Z · model_override
+- 2026-12-18T14:25:28Z · close-out gate completed in 1490s
+
