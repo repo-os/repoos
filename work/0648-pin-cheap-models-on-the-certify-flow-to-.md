@@ -14,7 +14,7 @@ model_override: opencode-go/deepseek-v4.1-flash
 review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T14:21:47Z"
+updated_at: "2026-12-18T14:26:48Z"
 last_close_out_gate_ms: 1233224
 last_close_out_gate_at: "2026-12-18T14:20:06.997Z"
 review_passes: 1
@@ -107,3 +107,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T14:19:29Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-18T14:20:06Z · close-out gate completed in 1233s
 - 2026-12-18T14:21:47Z · status done→done, release:success
+- 2026-12-18T14:26:48Z · message_dropped: 1 queued message(s) discarded — task is done
