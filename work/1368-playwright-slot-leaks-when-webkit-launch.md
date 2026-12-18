@@ -11,7 +11,7 @@ created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 model_override: gpt-5.6-terra
 created_at: "2026-12-14T18:37:17Z"
-updated_at: "2026-12-18T15:30:12Z"
+updated_at: "2026-12-18T15:32:36Z"
 last_close_out_gate_ms: 1285366
 last_close_out_gate_at: "2026-12-18T15:30:12.523Z"
 review_passes: 2
@@ -112,4 +112,4 @@ calendar-catt on thinkpad (RepoOS v0.5.103, Arch Linux): WebKit 2405 could not s
 - 2026-12-18T09:48:54Z · model_override
 - 2026-12-18T14:25:28Z · close-out gate completed in 1490s
 - 2026-12-18T15:30:12Z · close-out gate completed in 1285s
-
+- 2026-12-18T15:32:36Z · status done→done, release:success
