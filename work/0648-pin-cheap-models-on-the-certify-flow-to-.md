@@ -13,7 +13,7 @@ model_override: opencode-go/deepseek-v4.1-flash
 review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T10:39:14Z"
+updated_at: "2026-12-18T10:39:15Z"
 dev_error_count: 3
 engineer_crash_log: "[{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:21:16.395Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:22:46.688Z\",\"kind\":\"dev-error\"},{\"cli\":\"opencode\",\"model\":\"opencode-go/deepseek-v4.1-flash\",\"at\":\"2026-12-18T07:24:23.201Z\",\"kind\":\"dev-error\"}]"
 ---
@@ -89,3 +89,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T10:36:05Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-18T10:37:51Z · body
 - 2026-12-18T10:39:14Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-18T10:39:15Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 130) · last assistant: The scoped check is queued behind another local fallback job; while it waits I'll write the required engineering report draft. · stderr: (empty)
