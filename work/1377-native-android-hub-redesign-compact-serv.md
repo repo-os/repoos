@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T09:34:19Z"
+updated_at: "2026-12-18T09:35:22Z"
 ---
 ## Problem
 Nick supplied a target design for three screens of the native Android RepoOS Hub app (attached image, left to right: Servers, Add server, Find servers). The current screens (after #1375) are functional but use cards and a plain form. This task redesigns them to match the attached image. It applies to the shared Hub web UI in `mobile/src/` so iOS follows; do not fork Android-only code.
@@ -35,6 +35,11 @@ Nick supplied a target design for three screens of the native Android RepoOS Hub
 - [ ] Clearly identify which server is performing the discovery ("Searching via" plus its name and address).
 - [ ] Keep the privacy explanation ("checks for servers it can reach; your phone doesn't scan or broadcast anything").
 - [ ] Keep manual URL entry reachable at the bottom ("Add server by URL").
+
+### 4. Colour schemes and light/dark mode (added by Nick)
+- [ ] All three redesigned screens obey the app's existing colour schemes and light/dark mode. Use only the existing theme tokens: no hard-coded colours, including the status indicators, the radar, the divider and the paste button.
+- [ ] Check every screen in BOTH light and dark, and in each colour scheme the Hub offers. Attach headless screenshots of each (light and dark, plus a second scheme if there is one) to the task.
+- [ ] Add a test that fails when the new components hard-code colours.
 
 ## Notes for AI
 Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue, AddServerView.vue, TailnetDiscoveryView.vue, style.css and design tokens). The attached image is a design target, not a pixel spec: match the layout and behaviour, and use the existing dark/light theme tokens, not hard-coded colours. Do not touch the launcher icon or splash. Update the tests from #1375 and add ones for the summary counts, the paste button and the radar's reduced-motion fallback. Capture headless screenshots of all three screens (the Vite dev server with `?fixture=many`, `?fixture=add`, `?fixture=discover`, as a headless Playwright run) and attach them to the task so the reviewer has visual evidence. The on-device look is a human step, so open a held human task for it and do not touch any phone.
@@ -68,3 +73,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T09:34:18Z · queued message undelivered for 112m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-18T09:34:18Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The Hub offers eight design themes, so I added a dev-only `theme`/`appearance` fixture override to make the visual check repeatable without altering native or production preferences. I’ll exercise all eight themes, both appearance modes, a… · stderr: 2026-12-18T07:12:04.190950Z ERROR codex_core::util: Custom tool call output is missing for call id: call_94f840c2928649c5b7255940d5f64127 2026-12-18T07:12:15.702993Z ERROR codex_core::util: Custom tool call output is missing for call id: call_94f840c2928649c5b7255940d5f64127 2026-12-18T07:12:20.928606Z ERROR codex_cor…
 - 2026-12-18T09:34:19Z · message_delivered: 1 message(s)
+- 2026-12-18T09:35:22Z · body: Requested changes (Nick's wording, approved UI for this task) (added 4)
