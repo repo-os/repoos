@@ -13,7 +13,7 @@ model_override: opencode-go/deepseek-v4.1-flash
 review_cli_override: cursor
 review_model_override: composer-2.5
 created_at: "2026-10-04T11:37:21Z"
-updated_at: "2026-12-18T10:50:05Z"
+updated_at: "2026-12-18T10:51:07Z"
 dev_error_count: 3
 ---
 ## Problem
@@ -97,3 +97,4 @@ Related: certify now skips already-certified versions unless --force.
 - 2026-12-18T10:50:04Z · status active→review
 - 2026-12-18T10:50:05Z · message_queued at 2026-12-18T10:50:05.071Z
 - 2026-12-18T10:50:05Z · note: shots: skipped — Docs site skipped: no docs shot declared
+- 2026-12-18T10:51:07Z · note: review pass 1: good to go
