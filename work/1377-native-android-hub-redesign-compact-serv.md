@@ -11,7 +11,7 @@ branch: feat/native-android-hub-redesign-compact-serv
 cli_override: codex
 model_override: gpt-6-luna
 created_at: "2026-12-18T06:51:43Z"
-updated_at: "2026-12-18T14:54:59Z"
+updated_at: "2026-12-18T15:00:15Z"
 review_rounds: 2
 review_passes: 2
 dev_error_count: 19
@@ -272,3 +272,4 @@ Area `mobile`, files under `mobile/src/` (App.vue, components/ServerListView.vue
 - 2026-12-18T14:26:53Z · needs_input
 - 2026-12-18T14:54:58Z · body: Acceptance criteria (Nick's wording, approved UI for this task) (added); Requested changes (Nick's wording, approved UI for this task) (removed)
 - 2026-12-18T14:54:59Z · needs_input
+- 2026-12-18T15:00:15Z · note: review pass 3: needs some work
