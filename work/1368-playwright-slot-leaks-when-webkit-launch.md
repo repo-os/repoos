@@ -1,18 +1,19 @@
 ---
-last_close_out_gate_ms: 1285366
-last_close_out_gate_at: "2026-12-18T15:30:12.523Z"
 id: "1368"
 title: "Playwright slot leaks when WebKit launch fails: every later screenshot waits forever"
 type: bug
-status: review
+status: done
 priority: p2
 area: server
+merged_commit: 0ed4f3b1947ef455134c8baeeea6816dd528e7bd
 assigned_to: ai
 created_by: t@t
 branch: feat/playwright-slot-leaks-when-webkit-launch
 model_override: gpt-5.6-terra
 created_at: "2026-12-14T18:37:17Z"
 updated_at: "2026-12-18T15:30:12Z"
+last_close_out_gate_ms: 1285366
+last_close_out_gate_at: "2026-12-18T15:30:12.523Z"
 review_passes: 2
 last_handoff_failure_fingerprint: check|reused check inputs changed during handoff — run the check again
 last_handoff_failure_sha: 8817a0ed25573c50d705f4bf32a1f2cbab035e4a
