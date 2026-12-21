@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-21T19:14:19.006Z: repoos check failed: rendered-contrast — rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
 id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
@@ -11,7 +9,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T19:14:18Z"
+updated_at: "2026-12-21T19:26:01Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-21T19:14:19.006Z: repoos check failed: rendered-contrast — rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -53,4 +53,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T19:13:27Z · CTO nudge: held — handoff gate is running
 - 2026-12-21T19:14:15Z · message_queued at 2026-12-21T19:14:15.425Z
 - 2026-12-21T19:14:18Z · message_delivered: 1 message(s)
-
+- 2026-12-21T19:26:01Z · body
