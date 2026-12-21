@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-21T18:44:22Z"
+review_passes: 1
 id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
@@ -9,7 +11,6 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T18:44:22Z"
 ---
 ## Problem
 On Nick's bee server (Tiao project, task #0214) a handoff that PASSES moves the task `active→review` and, within the same second, `review→active` again. The reviewer never starts. It repeats for hours: pass → bounce → engineer restarted → new handoff (consumes the engineering-report draft) → next handoff fails with "Engineering report draft is missing" → engineer rewrites it → pass → bounce.
@@ -42,3 +43,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T18:41:59Z · message_queued at 2026-12-21T18:41:59.991Z
 - 2026-12-21T18:42:00Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-21T18:44:22Z · note: review pass 1: needs some work
+
