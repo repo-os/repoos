@@ -69,3 +69,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T19:18:27Z · CTO nudge: held — handoff gate is running
 - 2026-12-21T19:21:02Z · status active→review
 - 2026-12-21T19:21:03Z · message_queued at 2026-12-21T19:21:03.032Z
+- 2026-12-21T19:21:03Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
