@@ -157,7 +157,8 @@ describe("add-server reachability problems", () => {
     expect(result).toMatchObject({
       ok: false,
       saveAnywayAvailable: false,
-      error: "Can't reach that server right now. Check the address and your connection, then try again.",
+      error:
+        "Can't reach that server right now. Check the address and your connection, then try again.",
     });
   });
 
