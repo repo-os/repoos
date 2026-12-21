@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T21:13:15Z"
+updated_at: "2026-12-21T21:15:41Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -91,3 +91,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T21:13:13Z · status active→review
 - 2026-12-21T21:13:13Z · message_queued at 2026-12-21T21:13:13.858Z
 - 2026-12-21T21:13:15Z · note: shots: skipped — visible change, no screenshots — the diff (21 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-21T21:15:41Z · note: review pass 3: needs some work
