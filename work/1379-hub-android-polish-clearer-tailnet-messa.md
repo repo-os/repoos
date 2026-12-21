@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T12:44:03Z"
+updated_at: "2026-12-21T12:44:04Z"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
 
