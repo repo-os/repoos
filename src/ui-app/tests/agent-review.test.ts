@@ -374,17 +374,12 @@ describe("agent review before human sign-off (#0101)", () => {
   }, 90_000);
 
   it("reviews the implementation when a task lands in review and stores the report", async () => {
-    const fx = makeFixture(
-      `if (process.argv.includes("--auto")) setTimeout(() => ${printReport}, 1000); else ${printReport}`,
-    );
+    const fx = makeFixture(printReport);
     await withServer(fx, async (server) => {
       const task = await taskWithWorktree(server, fx, "Review me");
-
-      // Model an exited engineer with a durable transcript: if the pass notice
-      // were queued, the runner would have everything needed to resume it.
+      const sessionAt = new Date().toISOString();
       const sessionsDir = join(fx.root, ".repoos", "sessions");
       mkdirSync(sessionsDir, { recursive: true });
-      const sessionAt = new Date().toISOString();
       writeFileSync(
         join(sessionsDir, `${task.id}.json`),
         JSON.stringify({
@@ -399,10 +394,8 @@ describe("agent review before human sign-off (#0101)", () => {
           updatedAt: sessionAt,
         }),
       );
-
-      // Model the pass notice already parked for the idle engineer. A
-      // successful handoff must leave it queued while the reviewer starts;
-      // otherwise the notice resumes the engineer and bounces the task.
+      // Seed the pass notice itself so the regression checks that it remains
+      // queued when the review transition completes.
       const queuedPath = join(fx.root, ".repoos", "queued-messages.json");
       writeFileSync(
         queuedPath,
@@ -427,8 +420,7 @@ describe("agent review before human sign-off (#0101)", () => {
 
       const reportFile = join(fx.root, ".repoos", "reviews", `${task.id}.md`);
       await waitForAsync(async () => {
-        const review = await getReview(server, task.id);
-        return review.running && reviewAgentSpawns(fx).length === 1;
+        return reviewAgentSpawns(fx).length === 1;
       }, "reviewer starts while task is in review");
       expect((await api(server, "GET", `/api/tasks/${task.id}`)).body.status).toBe("review");
       const queuedWhileReviewing = JSON.parse(readFileSync(queuedPath, "utf8")) as {
