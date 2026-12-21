@@ -2,18 +2,19 @@
 id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
-status: review
+status: active
 priority: p1
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T21:20:00Z"
+updated_at: "2026-12-21T21:20:01Z"
+review_rounds: 2
+routing_switches: 1
+routing_escalations: 1
 review_passes: 2
 last_check_failure: "repoos check at 2026-12-21T19:14:19.006Z: repoos check failed: rendered-contrast — rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
-review_rounds: 1
-routing_switches: 1
 ---
 ## Problem
 On Nick's bee server (Tiao project, task #0214) a handoff that PASSES moves the task `active→review` and, within the same second, `review→active` again. The reviewer never starts. It repeats for hours: pass → bounce → engineer restarted → new handoff (consumes the engineering-report draft) → next handoff fails with "Engineering report draft is missing" → engineer rewrites it → pass → bounce.
@@ -60,3 +61,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T21:13:14Z · note: shots: skipped — visible change, no screenshots — the diff (12 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-21T21:19:59Z · note: review pass 2: needs some work
 - 2026-12-21T21:20:00Z · message_delivered: 1 message(s)
+- 2026-12-21T21:20:01Z · status review→active
