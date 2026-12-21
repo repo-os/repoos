@@ -156,10 +156,13 @@ export async function addServer(name: string, url: string, saveAnyway = false): 
   if (nameError) return { error: nameError };
   // Duplicates are refused before the network check, so a repeat never waits on a server.
   const reach = await validateServer(url);
-  if (!reach.ok && !saveAnyway) {
-    const saveAnywayAvailable =
-      !!reach.error && /didn.t answer within|Can.t reach that server/i.test(reach.error);
-    return { error: reach.error ?? "Can’t reach that server.", saveAnywayAvailable };
+  if (!reach.ok) {
+    if (!saveAnyway || !reach.saveAnywayAvailable) {
+      return {
+        error: reach.error ?? "Can’t reach that server.",
+        saveAnywayAvailable: reach.saveAnywayAvailable === true,
+      };
+    }
   }
 
   const entry: ServerEntry = {
@@ -214,10 +217,12 @@ export async function discoverTailnet(): Promise<void> {
       trustedName: trusted.name,
       trustedUrl: trusted.url,
       message:
-        fixtureState === "results" ? tailnetDiscoveryMessage(results, selectable.length, "") : "",
+        fixtureState === "results"
+          ? tailnetDiscoveryMessage(results, selectable.length, "", trusted.name)
+          : "",
       error:
         fixtureState === "error"
-          ? "The trusted server couldn't check its tailnet right now. Try again or add a server by URL."
+          ? `${trusted.name} couldn't check its tailnet right now. Try again or add a server by URL.`
           : "",
       rows,
       results,
@@ -249,12 +254,17 @@ export async function discoverTailnet(): Promise<void> {
   }
   const results = mergeTailnetResults(outcome.servers, servers.value);
   const selectable = results.filter((result) => result.selectable);
-  const message = tailnetDiscoveryMessage(results, selectable.length, outcome.message);
+  const message = tailnetDiscoveryMessage(
+    results,
+    selectable.length,
+    outcome.message,
+    trusted.name,
+  );
   discovery.value = {
     status: "ready",
     trustedName: trusted.name,
     trustedUrl: trusted.url,
-    message: message ? `${trusted.name}: ${message}` : "",
+    message,
     error: "",
     rows: outcome.servers,
     results,

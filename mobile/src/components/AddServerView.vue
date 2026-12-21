@@ -12,6 +12,7 @@ defineProps<{
   validating: boolean;
   error: string;
   saveAnywayAvailable?: boolean;
+  canDiscover?: boolean;
   platform: "ios" | "android" | "web";
 }>();
 
@@ -66,12 +67,17 @@ function updateUrl(value: string) {
         type="button"
         class="discovery-entry"
         data-testid="hub-find-tailnet"
+        :disabled="!canDiscover"
         @click="emit('discover')"
       >
         <span class="discovery-entry-icon"><Radar :size="22" /></span>
         <span class="discovery-entry-copy"
           ><strong>Find servers on my tailnet</strong
-          ><small>Search from a server you trust</small></span
+          ><small>{{
+            canDiscover
+              ? "Search from a server you trust"
+              : "Save a server first to search its tailnet"
+          }}</small></span
         >
         <ChevronLeft class="discovery-entry-chevron" :size="18" />
       </button>

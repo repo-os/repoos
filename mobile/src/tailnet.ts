@@ -68,10 +68,11 @@ export function tailnetDiscoveryMessage(
   results: DiscoveredServer[],
   selectableCount: number,
   serverMessage?: string,
+  serverName?: string,
 ): string {
   if (serverMessage) return serverMessage;
   if (results.length === 0)
-    return "No RepoOS servers answered from this server’s tailnet. Add a server by URL instead.";
+    return `${serverName?.trim() || "This server"} didn't find any RepoOS servers on its tailnet. Add a server by URL to connect directly.`;
   const hasProjects = results.some((result) => !result.note?.startsWith("Unreachable"));
   if (selectableCount === 0 && hasProjects)
     return "Every server found is already saved or needs HTTPS. Add another server by URL if needed.";
@@ -88,6 +89,11 @@ function outdatedMessage(label: string): string {
     `${label} is running an older RepoOS that can't list tailnet servers yet. ` +
     "Update RepoOS on that machine, or add servers by URL."
   );
+}
+
+function namedMessage(label: string, message: string): string {
+  if (message.startsWith(`${label}:`) || message.startsWith(`${label} `)) return message;
+  return `${label}: ${message}`;
 }
 
 /** Normalize a discovered URL for display, allowing `http://` rows so Hub can
@@ -321,18 +327,23 @@ export async function fetchTailnetServers(
       return {
         kind: "auth",
         message:
-          "This server needs a signed-in session before it can list your tailnet. " +
-          "Open the server in a browser, sign in, and use the web Hub from that same origin — " +
-          "or add a server manually.",
+          `${label} needs a signed-in session before it can list your tailnet. ` +
+          `Sign in on that server and try again, or add a server by URL.`,
       };
     }
     if (res.status === 404) {
       return { kind: "outdated", message: outdatedMessage(label) };
     }
     if (!res.ok) {
+      if (res.status === 502 || res.status === 503) {
+        return {
+          kind: "error",
+          message: `${label} is temporarily unavailable (HTTP ${res.status}). Try again later, or add a server by URL.`,
+        };
+      }
       return {
         kind: "error",
-        message: `The server answered ${res.status}. Add a server manually, or try again later.`,
+        message: `${label} answered with HTTP ${res.status}, so tailnet discovery couldn't run. Try again, or add a server by URL.`,
       };
     }
     let body: TailnetPayload | null = null;
@@ -366,7 +377,12 @@ export async function fetchTailnetServers(
         }
         if (done) break;
       }
-      if (streamError) return { kind: "error", message: streamError };
+      if (streamError) {
+        return {
+          kind: "error",
+          message: `${namedMessage(label, streamError)} Try again, or add a server by URL.`,
+        };
+      }
     } else {
       body = (await res.json().catch(() => null)) as TailnetPayload | null;
     }
@@ -376,9 +392,12 @@ export async function fetchTailnetServers(
     if (body.disabled) {
       return {
         kind: "disabled",
-        message:
-          body.reason ??
-          `${label} has tailnet discovery turned off. Add another server by URL instead.`,
+        message: namedMessage(
+          label,
+          body.reason
+            ? `${body.reason}${/add (another )?server by url/i.test(body.reason) ? "" : " Add a server by URL instead."}`
+            : "has tailnet discovery turned off. Add another server by URL instead.",
+        ),
       };
     }
     return {
@@ -403,7 +422,7 @@ export async function fetchTailnetServers(
       kind: "error",
       message: aborted
         ? `${label} took too long to answer. Try again, or add a server by URL.`
-        : `Couldn’t reach ${label}. Check your connection and try again, or add a server by URL.`,
+        : `${label} couldn't be reached. Check your connection and try again, or add a server by URL.`,
     };
   } finally {
     clearTimeout(timer);

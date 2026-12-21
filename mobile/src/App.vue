@@ -204,6 +204,7 @@ function startAdd() {
 }
 
 async function startDiscovery() {
+  if (servers.value.length === 0) return;
   void impactLight();
   route.value = "discover";
   await discoverTailnet();
@@ -381,6 +382,7 @@ async function onLockScope(scope: "reopen" | "server") {
         :validating="formValidating"
         :error="formError"
         :save-anyway-available="saveAnywayAvailable"
+        :can-discover="servers.length > 0"
         :platform="platform"
         @back="backToPicker"
         @discover="startDiscovery"
@@ -388,6 +390,7 @@ async function onLockScope(scope: "reopen" | "server") {
         @update:url="
           (v) => {
             formUrl = v;
+            saveAnywayAvailable = false;
             formError = errorAfterServerUrlInput(formError, v);
           }
         "

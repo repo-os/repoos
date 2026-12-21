@@ -11,6 +11,8 @@
 export interface Reachability {
   ok: boolean;
   error?: string;
+  /** The person may keep the address and retry after the service comes back. */
+  saveAnywayAvailable?: boolean;
 }
 
 /** `name:` at the start of the input, unless it is `host:port` (`dev:7171`). */
@@ -116,7 +118,8 @@ export async function validateServer(
   fetchImpl: typeof fetch = fetch,
 ): Promise<Reachability> {
   const parsed = parseServerInput(input);
-  if (parsed.url === undefined) return { ok: false, error: parsed.problem };
+  if (parsed.url === undefined)
+    return { ok: false, saveAnywayAvailable: false, error: parsed.problem };
   const serverUrl = parsed.url;
 
   const controller = new AbortController();
@@ -127,8 +130,16 @@ export async function validateServer(
       headers: { Accept: "application/json" },
     });
     if (!res.ok) {
+      if (res.status === 502 || res.status === 503) {
+        return {
+          ok: false,
+          saveAnywayAvailable: true,
+          error: `The server returned HTTP ${res.status}, so its service may be temporarily unavailable. Check the address, then save it and try again later.`,
+        };
+      }
       return {
         ok: false,
+        saveAnywayAvailable: false,
         error: `That address answered with HTTP ${res.status}, so it isn't a RepoOS server. Check the address, including any path after the host.`,
       };
     }
@@ -138,17 +149,24 @@ export async function validateServer(
     if (body?.ok !== true) {
       return {
         ok: false,
+        saveAnywayAvailable: false,
         error: "That address answered, but it isn't a RepoOS server. Check the address.",
       };
     }
     return { ok: true };
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
+    const detail = err instanceof Error ? err.message : String(err);
+    const certificate =
+      /certificate|self[- ]signed|cert.?authority|tls|ssl|secure connection/i.test(detail);
     return {
       ok: false,
-      error: aborted
-        ? `The server didn't answer within ${Math.round(timeoutMs / 1000)} seconds. Check that it's running and reachable from this phone, then try again.`
-        : "Can't reach that server. Check the address and your connection, then try again.",
+      saveAnywayAvailable: !certificate,
+      error: certificate
+        ? "Hub couldn't verify the server's security certificate. Check the certificate and server address before saving."
+        : aborted
+          ? `The server didn't answer within ${Math.round(timeoutMs / 1000)} seconds. Check that it's running and reachable from this phone, then try again.`
+          : "Can't reach that server right now. Check the address and your connection, then try again.",
     };
   } finally {
     clearTimeout(timer);

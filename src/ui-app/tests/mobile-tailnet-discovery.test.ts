@@ -128,9 +128,13 @@ describe("mobile tailnet discovery", () => {
     const fetchImpl = vi.fn(
       async () => new Response(body, { headers: { "Content-Type": "text/event-stream" } }),
     );
-    await expect(fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl })).resolves.toEqual({
+    await expect(
+      fetchTailnetServers("https://bee.tail.ts.net", { fetchImpl }),
+    ).resolves.toMatchObject({
       kind: "error",
-      message: "Discovery interrupted.",
+      message: expect.stringMatching(
+        /bee\.tail\.ts\.net: Discovery interrupted.*add a server by URL/i,
+      ),
     });
   });
 
@@ -451,9 +455,29 @@ describe("mobile tailnet discovery", () => {
 
     expect(result.kind).toBe("auth");
     expect(result.kind === "auth" && result.message).toMatch(/signed-in session/i);
-    expect(result.kind === "auth" && result.message).toMatch(/web Hub/i);
-    expect(result.kind === "auth" && result.message).toMatch(/add a server manually/i);
+    expect(result.kind === "auth" && result.message).toMatch(/bee\.tailc0c173\.ts\.net:7499/i);
+    expect(result.kind === "auth" && result.message).toMatch(/sign in/i);
+    expect(result.kind === "auth" && result.message).toMatch(/add a server by URL/i);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("names temporary HTTP failures and says how to continue", async () => {
+    const fetchImpl = vi.fn(async () => new Response("Unavailable", { status: 503 }));
+    const result = await fetchTailnetServers("https://bee.tail.ts.net", {
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      serverName: "Home",
+    });
+    expect(result).toMatchObject({
+      kind: "error",
+      message:
+        "Home is temporarily unavailable (HTTP 503). Try again later, or add a server by URL.",
+    });
+  });
+
+  it("names empty discovery results and offers direct URL entry", () => {
+    expect(tailnetDiscoveryMessage([], 0, undefined, "Home")).toBe(
+      "Home didn't find any RepoOS servers on its tailnet. Add a server by URL to connect directly.",
+    );
   });
 
   it("names an older server instead of saying the reply was unexpected", async () => {
@@ -512,7 +536,8 @@ describe("mobile tailnet discovery", () => {
 
     expect(result).toEqual({
       kind: "disabled",
-      message: "Tailnet discovery is turned off on this server.",
+      message:
+        "bee.tailc0c173.ts.net:7499: Tailnet discovery is turned off on this server. Add a server by URL instead.",
     });
   });
 });

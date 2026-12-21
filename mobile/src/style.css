@@ -959,7 +959,7 @@ select {
 
 .switch {
   width: 52px;
-  height: 32px;
+  height: var(--shell-touch);
   border-radius: 16px;
   background: var(--border);
   position: relative;
@@ -972,7 +972,7 @@ select {
 
 .knob {
   position: absolute;
-  top: 3px;
+  top: 11px;
   left: 3px;
   width: 26px;
   height: 26px;
@@ -1189,7 +1189,7 @@ select {
   margin-top: 22px;
 }
 .settings-action {
-  min-height: 44px;
+  min-height: var(--shell-touch);
   padding: 0 14px;
   border: 1px solid currentColor;
   border-radius: 10px;

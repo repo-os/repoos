@@ -6,18 +6,28 @@
  * unsafe scheme must never be rewritten into an https request to some host. The
  * network is always an injected fetch here; nothing contacts a real server.
  */
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { serverUrlOf, serverUrlProblem, validateServer } from "../../../mobile/src/reachability";
 import { duplicateNameProblem, duplicateUrlProblem } from "../../../mobile/src/server-entries";
 import type { ServerEntry } from "../../../mobile/src/types";
 import AddServerView from "../../../mobile/src/components/AddServerView.vue";
 import TailnetDiscoveryView from "../../../mobile/src/components/TailnetDiscoveryView.vue";
+import { addServer, servers } from "../../../mobile/src/app-state";
 
 const SAVED: ServerEntry[] = [
   { id: "a", url: "https://dev.repoos.org", name: "dev", order: 0, createdAt: 1 },
   { id: "b", url: "https://bee.tail.ts.net/alpha", name: "alpha", order: 1, createdAt: 2 },
 ];
+
+beforeEach(() => {
+  servers.value = [];
+});
+
+afterEach(() => {
+  servers.value = [];
+  vi.unstubAllGlobals();
+});
 
 describe("add-server URL problems", () => {
   it.each([
@@ -126,10 +136,32 @@ describe("add-server reachability problems", () => {
       throw new TypeError("Failed to fetch");
     });
     const result = await validateServer("https://offline.example.test", 500, fetchImpl);
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       ok: false,
-      error: "Can't reach that server. Check the address and your connection, then try again.",
+      saveAnywayAvailable: true,
+      error:
+        "Can't reach that server right now. Check the address and your connection, then try again.",
     });
+  });
+
+  it("offers Save anyway for a temporary 503, but not for other HTTP failures", async () => {
+    const unavailable = await validateServer("https://offline.example.test", 500, healthy({}, 503));
+    expect(unavailable).toMatchObject({ ok: false, saveAnywayAvailable: true });
+    expect(unavailable.error).toContain("temporarily unavailable");
+
+    const invalid = await validateServer("https://wrong.example.test", 500, healthy({}, 500));
+    expect(invalid).toMatchObject({ ok: false, saveAnywayAvailable: false });
+    expect(invalid.error).toContain("isn't a RepoOS server");
+  });
+
+  it("explains certificate failures and does not offer Save anyway", async () => {
+    const fetchImpl = vi.fn(async () => {
+      throw new TypeError("TLS certificate is self-signed");
+    });
+    const result = await validateServer("https://unsafe.example.test", 500, fetchImpl);
+    expect(result.ok).toBe(false);
+    expect(result.saveAnywayAvailable).toBe(false);
+    expect(result.error).toContain("security certificate");
   });
 
   it("says the server didn't answer in time when a slow server aborts", async () => {
@@ -148,6 +180,7 @@ describe("add-server reachability problems", () => {
     expect(result.ok).toBe(false);
     expect(result.error).toContain("didn't answer within 2 seconds");
     expect(result.error).toContain("Check that it's running");
+    expect(result.saveAnywayAvailable).toBe(true);
   });
 
   it("does not contact the network for an unsafe address", async () => {
@@ -156,6 +189,25 @@ describe("add-server reachability problems", () => {
     expect(result.ok).toBe(false);
     expect(result.error).toContain("file:");
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("does not let Save anyway bypass a non-RepoOS HTTP response", async () => {
+    vi.stubGlobal("fetch", healthy({ ok: true }, 404));
+    const result = await addServer("Wrong server", "https://wrong.example.test", true);
+    expect(result.error).toContain("HTTP 404");
+    expect(result.saveAnywayAvailable).toBe(false);
+    expect(servers.value).toHaveLength(0);
+  });
+
+  it("allows Save anyway after a temporary service response", async () => {
+    vi.stubGlobal("fetch", healthy({}, 503));
+    const failed = await addServer("Offline server", "https://offline.example.test");
+    expect(failed.saveAnywayAvailable).toBe(true);
+    expect(servers.value).toHaveLength(0);
+
+    const saved = await addServer("Offline server", "https://offline.example.test", true);
+    expect(saved.server?.url).toBe("https://offline.example.test");
+    expect(servers.value).toHaveLength(1);
   });
 });
 
@@ -206,6 +258,7 @@ describe("add-server error announcement", () => {
         busy: false,
         validating: false,
         error: "",
+        canDiscover: true,
         platform: "web",
       },
     });
