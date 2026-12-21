@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T18:32:07Z"
+updated_at: "2026-12-21T18:53:27Z"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
 
@@ -52,3 +52,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T18:07:55Z · body
 - 2026-12-21T18:25:18Z · body
 - 2026-12-21T18:32:07Z · body
+- 2026-12-21T18:53:27Z · CTO nudge: held — handoff gate is running
