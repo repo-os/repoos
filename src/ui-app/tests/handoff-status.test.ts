@@ -191,7 +191,7 @@ describe("handoff status store (#1028)", () => {
 });
 
 describe("handoff outcome message (#1028)", () => {
-  it("queues exactly one message per attempt, and one per later attempt", () => {
+  it("queues failure outcomes but leaves a passing task quiet in review", () => {
     const config = makeConfig();
     const runner = fakeRunner();
 
@@ -213,8 +213,8 @@ describe("handoff outcome message (#1028)", () => {
     // A genuinely new attempt gets its own outcome.
     beginHandoffStatus(config, "1", { attemptKey: "run-2" });
     const passed = finishHandoffStatus(config, "1", "run-2", { ok: true, step: "done" });
-    expect(deliverHandoffOutcome(config, "1", passed, runner, engineer)).toBe(true);
-    expect(runner.queueTaskMessage).toHaveBeenCalledTimes(2);
+    expect(deliverHandoffOutcome(config, "1", passed, runner, engineer)).toBe(false);
+    expect(runner.queueTaskMessage).toHaveBeenCalledTimes(1);
   });
 
   it("does not queue another message for a deferred attempt replayed with the same key", () => {
@@ -254,6 +254,16 @@ describe("handoff outcome message (#1028)", () => {
     });
     expect(deferred).toContain("handoff deferred");
     expect(deferred).toContain("Read the queued message(s)");
+  });
+
+  it("does not queue a passing outcome that can wake an idle engineer", () => {
+    const config = makeConfig();
+    const runner = fakeRunner();
+    const passed = finishHandoffStatus(config, "1028", "run-pass", { ok: true, step: "done" });
+
+    expect(deliverHandoffOutcome(config, "1028", passed, runner, engineer)).toBe(false);
+    expect(runner.queueTaskMessage).not.toHaveBeenCalled();
+    expect(readHandoffStatus(config, "1028").outcomeQueued).toBe(true);
   });
 
   it("collapses whitespace and caps the reason", () => {

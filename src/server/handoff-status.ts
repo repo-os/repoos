@@ -433,6 +433,13 @@ export function deliverHandoffOutcome(
   if (!agent) return false;
   if (!OUTCOME_STATES.has(status.state)) return false;
   if (status.outcomeQueued) return false;
+  // A passing handoff has already completed the engineer's work. Queueing its
+  // notice can wake an idle runner after the task entered review; that resumed
+  // turn may edit status back to active before the reviewer starts.
+  if (status.state === "passed") {
+    markHandoffOutcomeQueued(config, taskId, status.attemptKey ?? "");
+    return false;
+  }
   const text = formatHandoffOutcomeMessage(status);
   if (!text) return false;
   try {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RepoOSConfig, Task } from "../../core/types";
@@ -250,6 +250,9 @@ describe("trusted server-side handoff", { timeout: 15_000 }, () => {
 
       const repeated = await handoffTask(fx.config, readTask(fx), request(fx));
       expect(repeated).toMatchObject({ ok: true, detail: "handoff was already finalized" });
+      expect(
+        existsSync(join(fx.worktree, ".repoos", "engineering-report-drafts", "0001.md")),
+      ).toBe(false);
       expect(Number(git(fx.worktree, ["rev-list", "--count", "HEAD"]))).toBe(count);
     } finally {
       process.env.PATH = oldPath;

@@ -7813,6 +7813,10 @@ export class AgentRunner {
       this.discardQueuedMessagesForDoneTask(id);
       return;
     }
+    // A message cannot resume engineering while the task awaits review. Keep
+    // it durable for a later active turn; waking an engineer here can bounce
+    // a just-passed handoff back to active before the reviewer starts.
+    if (live?.status === "review") return;
     if (this.entries.has(id) || this.queuedIds.has(id) || this.handoffsInFlight.has(id)) return;
     const first = msgs[0];
     if (!DRIVABLE_CLIS.has(first.agent.cli)) {

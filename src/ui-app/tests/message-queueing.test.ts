@@ -416,6 +416,29 @@ describe("message queueing", () => {
     }
   });
 
+  it("keeps an idle engineer's queued message parked while the task is in review", () => {
+    const fx = makeFixture();
+    const absPath = setupTaskFile(fx.root, "review-queue", "review");
+    const queuedAt = new Date().toISOString();
+    const runner = new AgentRunner(config(fx.root), () => {}, {
+      getTask: () => parseFile(fx.root, absPath),
+    });
+    try {
+      runner["queuedMessages"].set("review-queue", [
+        { text: "a queued notice", agent, opts: {}, queuedAt },
+      ]);
+      runner["messageQueuedAt"].set("review-queue", queuedAt);
+
+      runner["deliverQueuedMessages"]("review-queue");
+
+      expect(runner.isRunning("review-queue")).toBe(false);
+      expect(runner["queuedMessages"].get("review-queue")?.[0]?.text).toBe("a queued notice");
+    } finally {
+      runner.dispose();
+      fx.clean();
+    }
+  });
+
   it("delivers a message queued while the task is in review when the engineer next runs (#0821)", () => {
     const fx = makeFixture();
     const oldPath = withFakePath(fx);
