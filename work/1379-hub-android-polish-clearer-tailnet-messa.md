@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T12:43:59Z"
+updated_at: "2026-12-21T12:44:03Z"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
 
@@ -41,7 +41,11 @@ Keep all colour schemes and light/dark working. Update tests in `src/ui-app/test
 - Settings has no internal-history line; theme choice shows swatches.
 - Checked on an emulator in light and dark; tests pass.
 
+## Notes for AI
+Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-android`, install on an emulator, check light and dark. Tailnet code: `mobile/src/tailnet.ts`, `mobile/src/components/TailnetDiscoveryView.vue`, `mobile/src/app-state.ts`.
+
 ## Activity
 
 - 2026-12-21T12:43:58Z · created · t@t
 - 2026-12-21T12:43:59Z · needs_input
+- 2026-12-21T12:44:03Z · body: Notes for AI (added)
