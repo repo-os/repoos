@@ -10,7 +10,6 @@ created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
 updated_at: "2026-12-21T19:18:27Z"
-check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-21T18:57:06.167Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
@@ -68,3 +67,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T19:16:34Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The isolated smoke rerun passed, including light/dark responsive checks. The failed handoff report is dated earlier than this rerun, so I’m rerunning the required scoped RepoOS check now to get fresh end to end verification before requesti… · stderr: 2026-12-21T19:11:46.056303Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 53865
 - 2026-12-21T19:16:35Z · message_delivered: 1 message(s)
 - 2026-12-21T19:18:27Z · CTO nudge: held — handoff gate is running
+
