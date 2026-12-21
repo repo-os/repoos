@@ -2,7 +2,7 @@
 id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
-status: review
+status: active
 priority: p1
 area: core
 assigned_to: ai
@@ -10,6 +10,8 @@ created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
 updated_at: "2026-12-21T18:44:23Z"
+review_rounds: 1
+routing_switches: 1
 review_passes: 1
 ---
 ## Problem
@@ -44,3 +46,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T18:42:00Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-21T18:44:22Z · note: review pass 1: needs some work
 - 2026-12-21T18:44:23Z · message_delivered: 1 message(s)
+- 2026-12-21T18:44:23Z · status review→active
