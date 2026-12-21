@@ -117,7 +117,16 @@ function updateUrl(value: string) {
         </span>
       </label>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
-      <button v-if="saveAnywayAvailable" type="button" class="btn-ghost save-anyway" data-testid="hub-save-anyway" :disabled="busy" @click="emit('submit', true)">Save anyway</button>
+      <button
+        v-if="saveAnywayAvailable"
+        type="button"
+        class="btn-ghost save-anyway"
+        data-testid="hub-save-anyway"
+        :disabled="busy"
+        @click="emit('submit', true)"
+      >
+        Save anyway
+      </button>
       <p v-if="pasteError" class="form-error" role="alert" data-testid="hub-paste-error">
         {{ pasteError }}
       </p>

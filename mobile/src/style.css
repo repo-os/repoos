@@ -1198,10 +1198,12 @@ select {
   font: inherit;
 }
 
-
 /* Clear touch feedback and first-run actions, using the active theme tokens. */
 button:not(:disabled) {
-  transition: transform 120ms ease, filter 120ms ease, background-color 120ms ease;
+  transition:
+    transform 120ms ease,
+    filter 120ms ease,
+    background-color 120ms ease;
 }
 button:not(:disabled):active {
   transform: scale(0.98);
@@ -1249,14 +1251,52 @@ button:not(:disabled):active {
   border-radius: 10px;
   font-size: 11px;
 }
-.theme-swatch.active { border-color: var(--primary, var(--cyan)); box-shadow: 0 0 0 1px var(--primary, var(--cyan)); }
-.theme-swatch-color { width: 24px; height: 24px; border-radius: 50%; background: var(--swatch); border: 2px solid var(--panel-solid); outline: 1px solid var(--border); }
-.save-anyway { width: 100%; margin-top: 4px; }
-.discovery-entry, .discovery-card, .back-btn, .manual-url-link, .cancel-form, .paste-url, .theme-swatch { min-height: 48px; }
+.theme-swatch.active {
+  border-color: var(--primary, var(--cyan));
+  box-shadow: 0 0 0 1px var(--primary, var(--cyan));
+}
+.theme-swatch-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 2px solid var(--panel-solid);
+  outline: 1px solid var(--border);
+}
+.save-anyway {
+  width: 100%;
+  margin-top: 4px;
+}
+.discovery-entry,
+.discovery-card,
+.back-btn,
+.manual-url-link,
+.cancel-form,
+.paste-url,
+.theme-swatch {
+  min-height: 48px;
+}
 @media (prefers-reduced-motion: reduce) {
-  button:not(:disabled) { transition: none; }
+  button:not(:disabled) {
+    transition: none;
+  }
 }
 
-.main-pane > * { animation: screen-arrive 160ms ease-out; }
-@keyframes screen-arrive { from { opacity: 0.72; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .main-pane > * { animation: none; } }
+.main-pane > * {
+  animation: screen-arrive 160ms ease-out;
+}
+@keyframes screen-arrive {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-pane > * {
+    animation: none;
+  }
+}

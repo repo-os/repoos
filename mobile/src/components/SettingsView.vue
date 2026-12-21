@@ -23,7 +23,16 @@ const emit = defineEmits<{
   checkDevUpdates: [];
 }>();
 
-const swatches: Record<DesignThemeId, string> = { classic: "#4db6d5", clear: "#7398c9", "gen z": "#ba82e8", jelly: "#66b7c9", gruvbox: "#d79921", catppuccin: "#cba6f7", solarized: "#268bd2", hypercolor: "#f05b9a" };
+const swatches: Record<DesignThemeId, string> = {
+  classic: "#4db6d5",
+  clear: "#7398c9",
+  "gen z": "#ba82e8",
+  jelly: "#66b7c9",
+  gruvbox: "#d79921",
+  catppuccin: "#cba6f7",
+  solarized: "#268bd2",
+  hypercolor: "#f05b9a",
+};
 
 const appearanceOptions: { id: AppearanceMode; label: string }[] = [
   { id: "system", label: "System" },
@@ -68,8 +77,20 @@ const appearanceOptions: { id: AppearanceMode; label: string }[] = [
 
         <fieldset class="theme-picker" data-testid="hub-theme-picker">
           <legend>Color theme</legend>
-          <button v-for="t in DESIGN_THEMES" :key="t.id" type="button" class="theme-swatch" :class="{ active: designTheme === t.id }" :aria-pressed="designTheme === t.id" @click="emit('update:designTheme', t.id)">
-            <span class="theme-swatch-color" :style="{ '--swatch': swatches[t.id] }" aria-hidden="true" />
+          <button
+            v-for="t in DESIGN_THEMES"
+            :key="t.id"
+            type="button"
+            class="theme-swatch"
+            :class="{ active: designTheme === t.id }"
+            :aria-pressed="designTheme === t.id"
+            @click="emit('update:designTheme', t.id)"
+          >
+            <span
+              class="theme-swatch-color"
+              :style="{ '--swatch': swatches[t.id] }"
+              aria-hidden="true"
+            />
             <span>{{ t.label }}</span>
           </button>
         </fieldset>

@@ -308,8 +308,23 @@ onBeforeUnmount(() => {
           Enter a self-hosted RepoOS address. Your server list stays on this device.
         </p>
         <div class="empty-actions">
-          <button type="button" class="btn-primary" data-testid="hub-empty-add" @click="emit('add')"><Plus :size="18" /> Add server</button>
-          <button type="button" class="btn-ghost" disabled aria-describedby="hub-find-reason" data-testid="hub-empty-find"><Radar :size="18" /> Find on tailnet</button>
+          <button
+            type="button"
+            class="btn-primary"
+            data-testid="hub-empty-add"
+            @click="emit('add')"
+          >
+            <Plus :size="18" /> Add server
+          </button>
+          <button
+            type="button"
+            class="btn-ghost"
+            disabled
+            aria-describedby="hub-find-reason"
+            data-testid="hub-empty-find"
+          >
+            <Radar :size="18" /> Find on tailnet
+          </button>
           <p id="hub-find-reason" class="hint">Save a server first to search its tailnet.</p>
         </div>
       </div>

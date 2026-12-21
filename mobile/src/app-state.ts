@@ -157,7 +157,8 @@ export async function addServer(name: string, url: string, saveAnyway = false): 
   // Duplicates are refused before the network check, so a repeat never waits on a server.
   const reach = await validateServer(url);
   if (!reach.ok && !saveAnyway) {
-    const saveAnywayAvailable = !!reach.error && (/didn.t answer within|Can.t reach that server/i.test(reach.error));
+    const saveAnywayAvailable =
+      !!reach.error && /didn.t answer within|Can.t reach that server/i.test(reach.error);
     return { error: reach.error ?? "Can’t reach that server.", saveAnywayAvailable };
   }
 
