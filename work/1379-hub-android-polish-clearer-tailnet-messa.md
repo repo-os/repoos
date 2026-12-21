@@ -1,0 +1,47 @@
+---
+id: "1379"
+title: "Hub Android polish: clearer tailnet messages and smoother first run"
+type: feature
+status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Notes for AI"
+priority: p2
+area: mobile
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-21T12:43:58Z"
+updated_at: "2026-12-21T12:43:59Z"
+---
+Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
+
+## Problem
+- Tailnet messages read like app faults and don't say what to do. Sources: `mobile/src/tailnet.ts` ("This server's Tailscale discovery isn't available…", "Couldn't reach that server…"), `TailnetDiscoveryView.vue` ("No RepoOS servers answered from this server's tailnet."). When a trusted server has no Tailscale, the app should explain it and offer a next step (add by URL), not look broken.
+- First run: the Find servers button on Add server leads to a dead end ("Add one server you trust before finding others", `app-state.ts`).
+- Add server: grey "dev" / "https://dev.repoos.org" placeholders look like real values; "Display name" doesn't say it's optional.
+- A failed save shows "Can't reach that server" with no reason (no network, certificate, timeout) and no way to save a server that is temporarily offline.
+- Empty first screen: lots of empty space, the only button at the bottom edge.
+- Settings: the "renamed to RepoOS Hub in 2025" line is internal history; the Classic theme picker is a small plain dropdown.
+- General polish: press feedback, haptics, screen transitions, 48dp tap targets.
+
+## Plan
+1. Tailnet wording first: say what happened, name the server, mute the note (not red), one clear next-step button.
+2. Hide or disable Find servers until a server is saved, with a one-line reason.
+3. Add server: neutral placeholders, mark Display name optional, specific failure reasons, a "Save anyway" option.
+4. Empty state: put Add server and Find on tailnet together under the text.
+5. Settings: remove the rename line; theme swatches instead of the dropdown.
+6. Press feedback, haptics, transitions, tap-target sizes.
+Keep all colour schemes and light/dark working. Update tests in `src/ui-app/tests/mobile-server-list.test.ts`. Do not build UI beyond what is listed.
+
+## Acceptance criteria
+- Each tailnet message states what happened and the next step; none shows as a red error unless the action actually failed.
+- With no saved servers, Find servers is hidden or disabled with a reason.
+- Add server placeholders are clearly examples; failed save gives a specific reason and a Save anyway option.
+- Settings has no internal-history line; theme choice shows swatches.
+- Checked on an emulator in light and dark; tests pass.
+
+## Activity
+
+- 2026-12-21T12:43:58Z · created · t@t
+- 2026-12-21T12:43:59Z · needs_input
