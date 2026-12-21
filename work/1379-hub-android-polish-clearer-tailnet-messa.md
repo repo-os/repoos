@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T19:08:28Z"
+updated_at: "2026-12-21T19:11:33Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-21T18:57:06.167Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
@@ -59,3 +59,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T18:57:05Z · message_delivered: 1 message(s)
 - 2026-12-21T19:08:27Z · message_queued at 2026-12-21T19:08:27.734Z
 - 2026-12-21T19:08:28Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-21T19:11:33Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
