@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T19:10:17Z"
+updated_at: "2026-12-21T19:13:27Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -48,3 +48,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T18:44:23Z · message_delivered: 1 message(s)
 - 2026-12-21T18:44:23Z · status review→active
 - 2026-12-21T19:10:17Z · body
+- 2026-12-21T19:13:27Z · CTO nudge: held — handoff gate is running
