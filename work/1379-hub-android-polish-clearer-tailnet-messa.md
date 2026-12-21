@@ -65,3 +65,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T19:13:27Z · message_queued at 2026-12-21T19:13:27.986Z
 - 2026-12-21T19:13:28Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-21T19:16:34Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-21T19:16:34Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The isolated smoke rerun passed, including light/dark responsive checks. The failed handoff report is dated earlier than this rerun, so I’m rerunning the required scoped RepoOS check now to get fresh end to end verification before requesti… · stderr: 2026-12-21T19:11:46.056303Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 53865
