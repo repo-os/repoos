@@ -4402,7 +4402,7 @@ export function missionFor(
     "   your task out of `active` cannot kill the turn you are standing in (#0505).",
     "   Do NOT call the blocking `repoos review <id>` yourself — it waits for the same server-owned handoff and races it. If you need to check without waiting, run `repoos handoff-status <this task's id>`.",
     "5. Stop. RepoOS re-runs `repoos check`, commits the implementation, moves the worktree task to review, and updates the canonical board copy. It does that when your turn ends — you never set `status: review` yourself.",
-    '   A passing handoff leaves the task in review and starts the reviewer; it does not start another engineer turn. After a failure, read the queued reason, fix it, and request handoff again.',
+    "   A passing handoff leaves the task in review and starts the reviewer; it does not start another engineer turn. After a failure, read the queued reason, fix it, and request handoff again.",
     "",
     "If you are blocked or need a decision from the human:",
     "1. Explain the blocker clearly and do NOT emit the handoff-ready signal.",
