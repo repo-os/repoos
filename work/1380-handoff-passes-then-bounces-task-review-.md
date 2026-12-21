@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T21:34:01Z"
+updated_at: "2026-12-21T21:34:02Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -63,3 +63,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T21:20:00Z · message_delivered: 1 message(s)
 - 2026-12-21T21:20:01Z · status review→active
 - 2026-12-21T21:34:01Z · message_queued at 2026-12-21T21:34:01.367Z
+- 2026-12-21T21:34:02Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
