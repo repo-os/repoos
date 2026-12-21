@@ -1256,3 +1256,7 @@ button:not(:disabled):active {
 @media (prefers-reduced-motion: reduce) {
   button:not(:disabled) { transition: none; }
 }
+
+.main-pane > * { animation: screen-arrive 160ms ease-out; }
+@keyframes screen-arrive { from { opacity: 0.72; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .main-pane > * { animation: none; } }

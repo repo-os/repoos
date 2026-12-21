@@ -42,7 +42,7 @@ import LockOverlay from "./components/LockOverlay.vue";
 import { loadHubDevUpdateConfig, resolveShellPlatform } from "./platform";
 import { fixtureInitialRoute, readHubFixture, readHubThemeFixture } from "./fixture";
 import { applyThemesToDocument } from "./theme-core";
-import { impactHeavy } from "./haptics";
+import { impactHeavy, impactLight } from "./haptics";
 import { installHubBackButton, type HubRoute } from "./back-navigation";
 import { errorAfterServerUrlInput } from "./form-validation";
 import type { AppearanceMode, DesignThemeId } from "./theme";
@@ -190,10 +190,12 @@ async function onSelect(server: ServerEntry) {
 }
 
 function openSettings() {
+  void impactLight();
   route.value = "settings";
 }
 
 function startAdd() {
+  void impactLight();
   formName.value = "";
   formUrl.value = "";
   formError.value = "";
@@ -202,6 +204,7 @@ function startAdd() {
 }
 
 async function startDiscovery() {
+  void impactLight();
   route.value = "discover";
   await discoverTailnet();
 }
@@ -272,10 +275,12 @@ async function onReorder(id: string, toIndex: number) {
 }
 
 async function onDesignTheme(id: DesignThemeId) {
+  void impactLight();
   await setDesignTheme(id);
 }
 
 async function onAppearanceMode(mode: AppearanceMode) {
+  void impactLight();
   await setAppearanceMode(mode);
 }
 

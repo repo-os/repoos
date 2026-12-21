@@ -70,10 +70,10 @@ export function tailnetDiscoveryMessage(
   serverMessage?: string,
 ): string {
   if (serverMessage) return serverMessage;
-  if (results.length === 0) return "No RepoOS servers were found on the tailnet from this server.";
+  if (results.length === 0) return "No RepoOS servers answered from this server’s tailnet. Add a server by URL instead.";
   const hasProjects = results.some((result) => !result.note?.startsWith("Unreachable"));
   if (selectableCount === 0 && hasProjects)
-    return "Every server found is already saved or can't be added yet.";
+    return "Every server found is already saved or needs HTTPS. Add another server by URL if needed.";
   return "";
 }
 

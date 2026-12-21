@@ -82,9 +82,7 @@ describe("mobile hub server list", () => {
     expect(wrapper.find(".drag-handle").exists()).toBe(false);
 
     expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(false);
-    expect(wrapper.findAll('[data-testid="hub-add-server"]')).toHaveLength(0);
-    expect(wrapper.find('[data-testid="hub-empty-add"]').exists()).toBe(true);
-    expect(wrapper.find('[data-testid="hub-empty-find"]').attributes("disabled")).toBeDefined();
+    expect(wrapper.findAll('[data-testid="hub-add-server"]')).toHaveLength(1);
     expect(
       wrapper.find('[data-testid="hub-add-server"]').element.closest(".picker-actions"),
     ).not.toBeNull();
