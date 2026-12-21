@@ -2361,8 +2361,8 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
               index.applyFileChange(absPath, { guarded: true }),
             );
           }
-          // #1028: the engineer's next turn opens with the outcome, so it never
-          // has to guess (or run the blocking `repoos review`) to learn it.
+          // #1028: actionable failure/deferral outcomes go to the engineer;
+          // passing outcomes stay quiet while the reviewer owns the task.
           deliverHandoffOutcome(
             config,
             task.id,
@@ -3549,8 +3549,8 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
       },
     })
       .then((result) => {
-        // #1028: queue the outcome for the engineer's next turn (never a new
-        // turn of its own) before the pass/fail branches below.
+        // #1028: notify the engineer about actionable failures/deferrals.
+        // A pass stays quiet because the reviewer starts on the review transition.
         deliverHandoffOutcome(
           config,
           task.id,

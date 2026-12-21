@@ -17,9 +17,9 @@ they need an engineer response.
 
 The report draft is intentionally consumed after its immutable engineering
 report and both task status updates have succeeded. A repeated handoff request
-against the already-finalized review task is idempotent: it recognizes the
-stored report and returns success without needing the draft again. A new
-engineering round after review feedback still needs a newly authored draft.
+against the already-finalized review task is idempotent because both task copies
+already have `status: review`; it returns success without requiring a stored
+report or draft. A new engineering round after review feedback still needs a newly authored draft.
 This preserves the retry boundary: an interrupted finalization retains its
 draft until all status writes complete, while a completed handoff does not
 reuse a stale narrative for later work.

@@ -228,13 +228,11 @@ describe("handoff outcome message (#1028)", () => {
     expect(runner.queueTaskMessage).toHaveBeenCalledTimes(1);
   });
 
-  it("says what to do next on pass, fail and deferral", () => {
+  it("formats actionable failure and deferral outcomes, while a pass stays quiet", () => {
     const base = readHandoffStatus(makeConfig(), "1028");
 
     const pass = formatHandoffOutcomeMessage({ ...base, state: "passed", step: "done" });
-    expect(pass).toContain("handoff passed");
-    expect(pass).toContain("in review");
-    expect(pass).toContain("Nothing further is needed");
+    expect(pass).toBeNull();
 
     const fail = formatHandoffOutcomeMessage({
       ...base,
@@ -405,6 +403,6 @@ describe("engineer prompt handoff guidance (#1028)", () => {
     expect(prompt).toContain("request handoff and END YOUR TURN");
     expect(prompt).toContain("Do NOT call the blocking `repoos review <id>`");
     expect(prompt).toContain("repoos handoff-status");
-    expect(prompt).toContain("queues the outcome for your next turn");
+    expect(prompt).toContain("A passing handoff leaves the task in review and starts the reviewer");
   });
 });

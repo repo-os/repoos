@@ -60,6 +60,13 @@ ${body}
 `,
     { mode: 0o755 },
   );
+  writeFileSync(
+    join(bin, "qwen"),
+    `#!/usr/bin/env node
+require("node:fs").appendFileSync(process.env.REPOOS_FAKEBIN_ENGINEER_LOG, "engineer resumed\\n");
+`,
+    { mode: 0o755 },
+  );
   git(root, ["init", "-q"]);
   git(root, ["config", "user.email", "t@example.com"]);
   git(root, ["config", "user.name", "Test"]);
@@ -307,8 +314,10 @@ async function requestReviewExpectingBounce(
 /** Run `fn` with the fixture's fake binaries on PATH and the server booted. */
 async function withServer(fx: Fixture, fn: (server: ServerHandle) => Promise<void>): Promise<void> {
   const oldPath = process.env.PATH ?? "";
+  const oldEngineerLog = process.env.REPOOS_FAKEBIN_ENGINEER_LOG;
   process.env.PATH = `${fx.bin}:${oldPath}`;
   process.env.REPOOS_FAKEBIN_LOG = fx.log;
+  process.env.REPOOS_FAKEBIN_ENGINEER_LOG = `${fx.log}.engineer`;
   const server = await startServer({ root: fx.root, host: "127.0.0.1", port: 0 });
   try {
     await fn(server);
@@ -318,6 +327,8 @@ async function withServer(fx: Fixture, fn: (server: ServerHandle) => Promise<voi
     delete process.env.REPOOS_FAKEBIN_TASKFILE;
     delete process.env.REPOOS_FAKEBIN_REVIEW_STARTED;
     delete process.env.REPOOS_FAKEBIN_REVIEW_RELEASE;
+    if (oldEngineerLog === undefined) delete process.env.REPOOS_FAKEBIN_ENGINEER_LOG;
+    else process.env.REPOOS_FAKEBIN_ENGINEER_LOG = oldEngineerLog;
     await server.close();
     fx.clean();
   }
@@ -367,6 +378,26 @@ describe("agent review before human sign-off (#0101)", () => {
     await withServer(fx, async (server) => {
       const task = await taskWithWorktree(server, fx, "Review me");
 
+      // Model an exited engineer with a durable transcript: if the pass notice
+      // were queued, the runner would have everything needed to resume it.
+      const sessionsDir = join(fx.root, ".repoos", "sessions");
+      mkdirSync(sessionsDir, { recursive: true });
+      const sessionAt = new Date().toISOString();
+      writeFileSync(
+        join(sessionsDir, `${task.id}.json`),
+        JSON.stringify({
+          version: 1,
+          lines: [],
+          engine: "qwen",
+          workdir: task.worktree,
+          createdAt: sessionAt,
+          agent: "engineer",
+          model: "default",
+          cli: "qwen code",
+          updatedAt: sessionAt,
+        }),
+      );
+
       await requestReview(server, task.id, task.absPath);
 
       const reportFile = join(fx.root, ".repoos", "reviews", `${task.id}.md`);
@@ -377,6 +408,15 @@ describe("agent review before human sign-off (#0101)", () => {
       // --dir was removed in opencode v2; working directory is set via spawn cwd.
       const spawn = spawns(fx).find((s) => s.args.includes("--auto"));
       expect(spawn).toBeDefined();
+      expect(reviewAgentSpawns(fx)).toHaveLength(1);
+      expect(existsSync(`${fx.log}.engineer`)).toBe(false);
+      const queuedPath = join(fx.root, ".repoos", "queued-messages.json");
+      if (existsSync(queuedPath)) {
+        const queued = JSON.parse(readFileSync(queuedPath, "utf8")) as {
+          entries?: Array<{ id: string; messages: Array<{ text: string }> }>;
+        };
+        expect(queued.entries?.find((entry) => entry.id === task.id)).toBeUndefined();
+      }
       // realpath-normalized: on macOS the fixture's /var path is git's
       // /private/var path, and the review still runs in the right worktree.
       expect(realpathSync(spawn!.cwd)).toBe(realpathSync(task.worktree));
