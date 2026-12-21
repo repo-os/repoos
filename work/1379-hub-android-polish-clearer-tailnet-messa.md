@@ -2,14 +2,14 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: active
+status: review
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T20:59:00Z"
+updated_at: "2026-12-21T21:13:13Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -88,3 +88,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T20:19:14Z · message_delivered: 1 message(s)
 - 2026-12-21T20:19:16Z · status review→active
 - 2026-12-21T20:59:00Z · CTO nudge: held — handoff gate is running
+- 2026-12-21T21:13:13Z · status active→review
