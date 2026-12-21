@@ -2,14 +2,14 @@
 id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
-status: active
+status: review
 priority: p1
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T20:06:35Z"
+updated_at: "2026-12-21T21:13:12Z"
 last_check_failure: "repoos check at 2026-12-21T19:14:19.006Z: repoos check failed: rendered-contrast — rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
 review_rounds: 1
 routing_switches: 1
@@ -55,4 +55,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T19:26:01Z · body
 - 2026-12-21T19:45:12Z · body
 - 2026-12-21T20:06:35Z · body
-
+- 2026-12-21T21:13:12Z · status active→review
