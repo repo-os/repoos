@@ -3,6 +3,9 @@ id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
 status: review
+needs_input: true
+needs_input_reason: review-rounds-exhausted
+needs_input_detail: "`needs some work` — offline/certificate Save anyway missing, paste button breaks 48dp target, emulator evidence missing."
 priority: p2
 area: mobile
 assigned_to: ai
@@ -92,3 +95,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T21:13:13Z · message_queued at 2026-12-21T21:13:13.858Z
 - 2026-12-21T21:13:15Z · note: shots: skipped — visible change, no screenshots — the diff (21 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-21T21:15:41Z · note: review pass 3: needs some work
+- 2026-12-21T21:15:41Z · needs_input
