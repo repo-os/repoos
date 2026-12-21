@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
-import { Check, CircleHelp, LoaderCircle, MoreVertical, Plus, X } from "lucide-vue-next";
+import { Check, CircleHelp, LoaderCircle, MoreVertical, Plus, Radar, X } from "lucide-vue-next";
 import type { ServerEntry, ReachabilityState } from "../types";
 import HubLogo from "./HubLogo.vue";
 import { impactLight, impactMedium } from "../haptics";
@@ -17,6 +17,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   select: [server: ServerEntry];
   add: [];
+  discover: [];
   edit: [server: ServerEntry];
   reorder: [id: string, toIndex: number];
   refresh: [];
@@ -304,9 +305,13 @@ onBeforeUnmount(() => {
         <HubLogo :size="56" />
         <h1 class="hero-title">Add your first server</h1>
         <p class="hero-sub">
-          Enter the address of a self-hosted RepoOS instance. It's saved on this device only — never
-          sent anywhere.
+          Enter a self-hosted RepoOS address. Your server list stays on this device.
         </p>
+        <div class="empty-actions">
+          <button type="button" class="btn-primary" data-testid="hub-empty-add" @click="emit('add')"><Plus :size="18" /> Add server</button>
+          <button type="button" class="btn-ghost" disabled aria-describedby="hub-find-reason" data-testid="hub-empty-find"><Radar :size="18" /> Find on tailnet</button>
+          <p id="hub-find-reason" class="hint">Save a server first to search its tailnet.</p>
+        </div>
       </div>
 
       <ul
@@ -411,6 +416,7 @@ onBeforeUnmount(() => {
 
       <div class="picker-actions">
         <button
+          v-if="!isEmpty"
           type="button"
           class="btn-primary block"
           data-testid="hub-add-server"

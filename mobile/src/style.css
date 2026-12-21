@@ -478,7 +478,7 @@ select {
 }
 
 .reachability.unreachable {
-  color: var(--shell-danger);
+  color: var(--txt-dim);
 }
 
 .reach-dot {
@@ -1196,4 +1196,63 @@ select {
   background: transparent;
   color: inherit;
   font: inherit;
+}
+
+
+/* Clear touch feedback and first-run actions, using the active theme tokens. */
+button:not(:disabled) {
+  transition: transform 120ms ease, filter 120ms ease, background-color 120ms ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.98);
+  filter: brightness(0.94);
+}
+.empty-state {
+  justify-content: flex-start;
+  padding-top: clamp(32px, 10vh, 88px);
+}
+.empty-actions {
+  width: min(100%, 340px);
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.empty-actions .btn-primary,
+.empty-actions .btn-ghost {
+  width: 100%;
+  min-height: 48px;
+}
+.empty-actions .hint {
+  text-align: center;
+}
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.theme-picker legend {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.theme-swatch {
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 11px;
+}
+.theme-swatch.active { border-color: var(--primary, var(--cyan)); box-shadow: 0 0 0 1px var(--primary, var(--cyan)); }
+.theme-swatch-color { width: 24px; height: 24px; border-radius: 50%; background: var(--swatch); border: 2px solid var(--panel-solid); outline: 1px solid var(--border); }
+.save-anyway { width: 100%; margin-top: 4px; }
+.discovery-entry, .discovery-card, .back-btn, .manual-url-link, .cancel-form, .paste-url, .theme-swatch { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled) { transition: none; }
 }

@@ -64,6 +64,7 @@ const formName = ref("");
 const formUrl = ref("");
 const formBusy = ref(false);
 const formError = ref("");
+const saveAnywayAvailable = ref(false);
 const formValidating = ref(false);
 
 const lockOpen = ref(false);
@@ -196,6 +197,7 @@ function startAdd() {
   formName.value = "";
   formUrl.value = "";
   formError.value = "";
+  saveAnywayAvailable.value = false;
   route.value = "add";
 }
 
@@ -228,19 +230,21 @@ function backToPicker() {
   formError.value = "";
 }
 
-async function submitAdd() {
+async function submitAdd(saveAnyway = false) {
   formError.value = "";
+  saveAnywayAvailable.value = false;
   if (!formUrl.value.trim()) {
     formError.value = "Enter a server URL.";
     return;
   }
   formBusy.value = true;
   formValidating.value = true;
-  const res = await addServer(formName.value, formUrl.value);
+  const res = await addServer(formName.value, formUrl.value, saveAnyway);
   formValidating.value = false;
   formBusy.value = false;
   if (res.error) {
     formError.value = res.error;
+    saveAnywayAvailable.value = res.saveAnywayAvailable ?? false;
     return;
   }
   route.value = "picker";
@@ -323,6 +327,7 @@ async function onLockScope(scope: "reopen" | "server") {
         :refreshing="refreshingReachability"
         @select="onSelect"
         @add="startAdd"
+        @discover="startDiscovery"
         @edit="openSheet"
         @reorder="onReorder"
         @refresh="refreshServerList"
@@ -370,6 +375,7 @@ async function onLockScope(scope: "reopen" | "server") {
         :busy="formBusy"
         :validating="formValidating"
         :error="formError"
+        :save-anyway-available="saveAnywayAvailable"
         :platform="platform"
         @back="backToPicker"
         @discover="startDiscovery"

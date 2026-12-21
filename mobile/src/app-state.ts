@@ -139,13 +139,14 @@ function uuid(): string {
 export interface AddResult {
   server?: ServerEntry;
   error?: string;
+  saveAnywayAvailable?: boolean;
 }
 
 /**
  * Add a server after validating HTTPS + reachability. Returns the new entry
  * or an error string. The caller persists via `persist()`.
  */
-export async function addServer(name: string, url: string): Promise<AddResult> {
+export async function addServer(name: string, url: string, saveAnyway = false): Promise<AddResult> {
   const serverUrl = serverUrlOf(url);
   if (!serverUrl) return { error: serverUrlProblem(url) ?? "Enter a server URL." };
   const urlError = duplicateUrlProblem(servers.value, serverUrl);
@@ -155,7 +156,10 @@ export async function addServer(name: string, url: string): Promise<AddResult> {
   if (nameError) return { error: nameError };
   // Duplicates are refused before the network check, so a repeat never waits on a server.
   const reach = await validateServer(url);
-  if (!reach.ok) return { error: reach.error ?? "Can't reach that server." };
+  if (!reach.ok && !saveAnyway) {
+    const saveAnywayAvailable = !!reach.error && (/didn.t answer within|Can.t reach that server/i.test(reach.error));
+    return { error: reach.error ?? "Can’t reach that server.", saveAnywayAvailable };
+  }
 
   const entry: ServerEntry = {
     id: uuid(),
@@ -181,7 +185,7 @@ export async function discoverTailnet(): Promise<void> {
       status: "ready",
       trustedName: "",
       trustedUrl: "",
-      message: "Add one server you trust before finding others on your tailnet.",
+      message: "Save a server first. Hub uses it to check for other servers on its tailnet.",
       error: "",
       rows: [],
       results: [],
@@ -249,7 +253,7 @@ export async function discoverTailnet(): Promise<void> {
     status: "ready",
     trustedName: trusted.name,
     trustedUrl: trusted.url,
-    message,
+    message: message ? `${trusted.name}: ${message}` : "",
     error: "",
     rows: outcome.servers,
     results,

@@ -377,7 +377,7 @@ export async function fetchTailnetServers(
         kind: "disabled",
         message:
           body.reason ??
-          "Tailnet discovery is turned off on this server. Add a server manually instead.",
+          `${label} has tailnet discovery turned off. Add another server by URL instead.`,
       };
     }
     return {
@@ -388,11 +388,11 @@ export async function fetchTailnetServers(
         ? {
             message:
               body.discoverySource === "configured-hosts"
-                ? "This server's Tailscale discovery isn't available; it listed servers from its configured hosts instead."
+                ? `${label} can’t use Tailscale discovery, so it checked its configured hosts instead. Add another server by URL if it isn’t listed.`
                 : body.discoverySource === "local-only"
-                  ? "This server's Tailscale discovery isn't available and it has no configured hosts, so only its local servers were listed."
+                  ? `${label} can’t use Tailscale discovery and has no other hosts configured. Add another server by URL.`
                   : // Older server: the source is unknowable, so no claim either way.
-                    "This server's Tailscale discovery isn't available; it used its configured hosts or listed local servers only.",
+                    `${label} can’t use Tailscale discovery, so it checked the hosts available to it. Add another server by URL if it isn’t listed.`,
           }
         : {}),
     };
@@ -401,8 +401,8 @@ export async function fetchTailnetServers(
     return {
       kind: "error",
       message: aborted
-        ? "The server took too long to answer. Try again, or add a server manually."
-        : "Couldn't reach that server. Try again, or add a server manually.",
+        ? `${label} took too long to answer. Try again, or add a server by URL.`
+        : `Couldn’t reach ${label}. Check your connection and try again, or add a server by URL.`,
     };
   } finally {
     clearTimeout(timer);
