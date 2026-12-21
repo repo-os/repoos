@@ -5,7 +5,7 @@
   --shell-accent-fg: var(--btn-primary-color, var(--primary-foreground));
   --shell-danger: var(--destructive, var(--red));
   --shell-danger-tint: var(--red-tint);
-  --shell-touch: var(--touch-target, 44px);
+  --shell-touch: max(48px, var(--touch-target, 44px));
 }
 
 * {

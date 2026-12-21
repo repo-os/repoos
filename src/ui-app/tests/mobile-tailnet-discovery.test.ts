@@ -407,8 +407,9 @@ describe("mobile tailnet discovery", () => {
 
     expect(result.kind).toBe("ok");
     if (result.kind === "ok") {
-      expect(result.message).toMatch(/used its configured hosts or listed local servers only/);
-      expect(result.message).not.toMatch(/only its local servers/);
+      expect(result.message).toMatch(/can.t use Tailscale discovery/);
+      expect(result.message).toMatch(/Add another server by URL/);
+      expect(result.message).not.toMatch(/configured hosts or listed local servers only/);
     }
   });
 
@@ -432,7 +433,8 @@ describe("mobile tailnet discovery", () => {
 
     expect(result.kind).toBe("ok");
     if (result.kind === "ok") {
-      expect(result.message).toMatch(/no configured hosts/);
+      expect(result.message).toMatch(/no other hosts configured/);
+      expect(result.message).toMatch(/Add another server by URL/);
       expect(result.message).not.toMatch(/configured hosts instead/);
     }
   });
