@@ -1,0 +1,36 @@
+---
+id: "1380"
+title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
+type: bug
+status: inbox
+priority: p1
+area: core
+assigned_to: ""
+created_by: t@t
+branch: ""
+created_at: "2026-12-21T16:19:48Z"
+updated_at: "2026-12-21T16:19:48Z"
+---
+## Problem
+On Nick's bee server (Tiao project, task #0214) a handoff that PASSES moves the task `active→review` and, within the same second, `review→active` again. The reviewer never starts. It repeats for hours: pass → bounce → engineer restarted → new handoff (consumes the engineering-report draft) → next handoff fails with "Engineering report draft is missing" → engineer rewrites it → pass → bounce.
+
+Evidence from the task activity log (every pass looks the same):
+- `status active→review`, `message_queued`, `message_delivered: 2 message(s)`, `status review→active`, all at the same second.
+- The agent prompt says RepoOS queues "handoff passed — task is now in review" for the engineer's next turn. Delivering that queued message appears to relaunch the engineer and flip the task back to active (compare the review-guard comment in server.js: "the task bounces back to active with a green check behind it").
+- Related: the engineering-report draft is consumed by the first successful handoff, so any later handoff (watchdog-restarted engineer, my `repoos mv review`) fails until the engineer rewrites it.
+- Separately the server was OOM-killed twice (21:20, 22:58 SGT) while a handoff check ran Android unit tests, which also produced "no live handoff process" supersedes.
+
+## Desired UX
+A passing handoff leaves the task in `review` and starts the reviewer. The "handoff passed" notice must not wake the engineer or change status. A queued message never moves a task out of `review`.
+
+## Acceptance criteria
+- Test: handoff passes with an idle (no live process) engineer and a queued message; the task stays `review` and the reviewer starts.
+- Test: a second handoff request after a pass does not fail because the report draft was consumed (draft is kept or re-derived from the stored round).
+- Document the cause and fix in docs/.
+
+## Notes for AI
+Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFlight), prepareQueuedMessages and the watchdog "queued message waited 5m with no live process" restart in src/server/agents.ts, and the handoff-status pass notice. Do not touch any project's tasks.
+
+## Activity
+
+- 2026-12-21T16:19:48Z · created · t@t
