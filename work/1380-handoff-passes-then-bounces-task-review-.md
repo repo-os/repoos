@@ -39,3 +39,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T18:18:18Z · body
 - 2026-12-21T18:23:26Z · CTO nudge: held — handoff gate is running
 - 2026-12-21T18:41:59Z · status active→review
+- 2026-12-21T18:41:59Z · message_queued at 2026-12-21T18:41:59.991Z
