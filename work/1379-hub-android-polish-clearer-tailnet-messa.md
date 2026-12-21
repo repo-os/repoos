@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T20:19:16Z"
+updated_at: "2026-12-21T20:59:00Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -87,3 +87,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T20:19:13Z · note: review pass 2: needs some work
 - 2026-12-21T20:19:14Z · message_delivered: 1 message(s)
 - 2026-12-21T20:19:16Z · status review→active
+- 2026-12-21T20:59:00Z · CTO nudge: held — handoff gate is running
