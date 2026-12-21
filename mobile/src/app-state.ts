@@ -6,7 +6,12 @@
 import { ref, computed } from "vue";
 import type { ServerEntry, LockSettings, ReachabilityState } from "./types";
 import * as store from "./store";
-import { validateServer, serverUrlOf, serverUrlProblem } from "./reachability";
+import {
+  validateServer,
+  serverUrlOf,
+  serverUrlProblem,
+  maySaveServerAfterCheck,
+} from "./reachability";
 import { duplicateNameProblem, duplicateUrlProblem } from "./server-entries";
 import {
   fetchTailnetServers,
@@ -156,13 +161,11 @@ export async function addServer(name: string, url: string, saveAnyway = false): 
   if (nameError) return { error: nameError };
   // Duplicates are refused before the network check, so a repeat never waits on a server.
   const reach = await validateServer(url);
-  if (!reach.ok) {
-    if (!saveAnyway || !reach.saveAnywayAvailable) {
-      return {
-        error: reach.error ?? "Can’t reach that server.",
-        saveAnywayAvailable: reach.saveAnywayAvailable === true,
-      };
-    }
+  if (!maySaveServerAfterCheck(reach, saveAnyway)) {
+    return {
+      error: reach.error ?? "Can’t reach that server.",
+      saveAnywayAvailable: reach.saveAnywayAvailable === true,
+    };
   }
 
   const entry: ServerEntry = {

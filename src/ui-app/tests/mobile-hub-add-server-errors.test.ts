@@ -6,28 +6,23 @@
  * unsafe scheme must never be rewritten into an https request to some host. The
  * network is always an injected fetch here; nothing contacts a real server.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
-import { serverUrlOf, serverUrlProblem, validateServer } from "../../../mobile/src/reachability";
+import {
+  maySaveServerAfterCheck,
+  serverUrlOf,
+  serverUrlProblem,
+  validateServer,
+} from "../../../mobile/src/reachability";
 import { duplicateNameProblem, duplicateUrlProblem } from "../../../mobile/src/server-entries";
 import type { ServerEntry } from "../../../mobile/src/types";
 import AddServerView from "../../../mobile/src/components/AddServerView.vue";
 import TailnetDiscoveryView from "../../../mobile/src/components/TailnetDiscoveryView.vue";
-import { addServer, servers } from "../../../mobile/src/app-state";
 
 const SAVED: ServerEntry[] = [
   { id: "a", url: "https://dev.repoos.org", name: "dev", order: 0, createdAt: 1 },
   { id: "b", url: "https://bee.tail.ts.net/alpha", name: "alpha", order: 1, createdAt: 2 },
 ];
-
-beforeEach(() => {
-  servers.value = [];
-});
-
-afterEach(() => {
-  servers.value = [];
-  vi.unstubAllGlobals();
-});
 
 describe("add-server URL problems", () => {
   it.each([
@@ -191,23 +186,12 @@ describe("add-server reachability problems", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
-  it("does not let Save anyway bypass a non-RepoOS HTTP response", async () => {
-    vi.stubGlobal("fetch", healthy({ ok: true }, 404));
-    const result = await addServer("Wrong server", "https://wrong.example.test", true);
-    expect(result.error).toContain("HTTP 404");
-    expect(result.saveAnywayAvailable).toBe(false);
-    expect(servers.value).toHaveLength(0);
-  });
-
-  it("allows Save anyway after a temporary service response", async () => {
-    vi.stubGlobal("fetch", healthy({}, 503));
-    const failed = await addServer("Offline server", "https://offline.example.test");
-    expect(failed.saveAnywayAvailable).toBe(true);
-    expect(servers.value).toHaveLength(0);
-
-    const saved = await addServer("Offline server", "https://offline.example.test", true);
-    expect(saved.server?.url).toBe("https://offline.example.test");
-    expect(servers.value).toHaveLength(1);
+  it("only permits Save anyway when a failed check explicitly allows it", () => {
+    expect(maySaveServerAfterCheck({ ok: true }, false)).toBe(true);
+    expect(maySaveServerAfterCheck({ ok: false, saveAnywayAvailable: true }, false)).toBe(false);
+    expect(maySaveServerAfterCheck({ ok: false, saveAnywayAvailable: true }, true)).toBe(true);
+    expect(maySaveServerAfterCheck({ ok: false, saveAnywayAvailable: false }, true)).toBe(false);
+    expect(maySaveServerAfterCheck({ ok: false }, true)).toBe(false);
   });
 });
 

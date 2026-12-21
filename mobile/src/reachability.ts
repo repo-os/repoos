@@ -15,6 +15,11 @@ export interface Reachability {
   saveAnywayAvailable?: boolean;
 }
 
+/** Keep optional offline saves behind a failed check that explicitly allows it. */
+export function maySaveServerAfterCheck(result: Reachability, saveAnyway: boolean): boolean {
+  return result.ok || (saveAnyway && result.saveAnywayAvailable === true);
+}
+
 /** `name:` at the start of the input, unless it is `host:port` (`dev:7171`). */
 const SCHEME = /^([a-z][a-z0-9+.-]*):/i;
 
