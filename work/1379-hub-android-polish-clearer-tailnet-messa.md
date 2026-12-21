@@ -2,14 +2,14 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: active
+status: review
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T18:02:16Z"
+updated_at: "2026-12-21T19:21:02Z"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
 
@@ -49,3 +49,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T12:44:03Z · needs_input
 - 2026-12-21T18:02:11Z · status inbox→ready
 - 2026-12-21T18:02:16Z · status ready→active, branch
+- 2026-12-21T19:21:02Z · status active→review
