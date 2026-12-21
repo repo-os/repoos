@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T21:13:12Z"
+updated_at: "2026-12-21T21:13:13Z"
 last_check_failure: "repoos check at 2026-12-21T19:14:19.006Z: repoos check failed: rendered-contrast — rendered contrast audit errored: evaluate: Target page, context or browser has been closed"
 review_rounds: 1
 routing_switches: 1
@@ -56,3 +56,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T19:45:12Z · body
 - 2026-12-21T20:06:35Z · body
 - 2026-12-21T21:13:12Z · status active→review
+- 2026-12-21T21:13:13Z · message_queued at 2026-12-21T21:13:13.514Z
