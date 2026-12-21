@@ -2,17 +2,18 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: review
+status: active
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-21T20:19:14Z"
-review_passes: 2
-review_rounds: 1
+updated_at: "2026-12-21T20:19:16Z"
+review_rounds: 2
 routing_switches: 1
+routing_escalations: 1
+review_passes: 2
 last_check_failure: "repoos check at 2026-12-21T18:57:06.167Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
@@ -85,3 +86,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T20:17:06Z · note: shots: skipped — visible change, no screenshots — the diff (17 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-21T20:19:13Z · note: review pass 2: needs some work
 - 2026-12-21T20:19:14Z · message_delivered: 1 message(s)
+- 2026-12-21T20:19:16Z · status review→active
