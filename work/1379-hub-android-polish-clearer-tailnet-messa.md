@@ -78,3 +78,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T19:23:22Z · status review→active
 - 2026-12-21T19:45:11Z · body
 - 2026-12-21T20:06:00Z · body
+- 2026-12-21T20:06:00Z · body
