@@ -161,17 +161,15 @@ export async function validateServer(
     return { ok: true };
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
-    const detail = err instanceof Error ? err.message : String(err);
-    const certificate =
-      /certificate|self[- ]signed|cert.?authority|tls|ssl|secure connection/i.test(detail);
     return {
       ok: false,
-      saveAnywayAvailable: !certificate,
-      error: certificate
-        ? "Hub couldn't verify the server's security certificate. Check the certificate and server address before saving."
-        : aborted
-          ? `The server didn't answer within ${Math.round(timeoutMs / 1000)} seconds. Check that it's running and reachable from this phone, then try again.`
-          : "Can't reach that server right now. Check the address and your connection, then try again.",
+      // WebView fetch collapses TLS/certificate failures into a generic
+      // TypeError, so they cannot safely be distinguished from network errors.
+      // Don't offer an offline-save bypass for an unclassified fetch failure.
+      saveAnywayAvailable: aborted,
+      error: aborted
+        ? `The server didn't answer within ${Math.round(timeoutMs / 1000)} seconds. Check that it's running and reachable from this phone, then try again.`
+        : "Can't reach that server right now. Check the address and your connection, then try again.",
     };
   } finally {
     clearTimeout(timer);

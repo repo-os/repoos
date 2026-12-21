@@ -126,14 +126,14 @@ describe("add-server reachability problems", () => {
     expect(result.error).toContain(reason);
   });
 
-  it("says the server can't be reached when the network fails", async () => {
+  it("doesn't offer an offline save for an unclassified WebView fetch failure", async () => {
     const fetchImpl = vi.fn(async () => {
       throw new TypeError("Failed to fetch");
     });
     const result = await validateServer("https://offline.example.test", 500, fetchImpl);
     expect(result).toMatchObject({
       ok: false,
-      saveAnywayAvailable: true,
+      saveAnywayAvailable: false,
       error:
         "Can't reach that server right now. Check the address and your connection, then try again.",
     });
@@ -149,14 +149,16 @@ describe("add-server reachability problems", () => {
     expect(invalid.error).toContain("isn't a RepoOS server");
   });
 
-  it("explains certificate failures and does not offer Save anyway", async () => {
+  it("treats certificate-like fetch messages as unclassified in WebView", async () => {
     const fetchImpl = vi.fn(async () => {
       throw new TypeError("TLS certificate is self-signed");
     });
     const result = await validateServer("https://unsafe.example.test", 500, fetchImpl);
-    expect(result.ok).toBe(false);
-    expect(result.saveAnywayAvailable).toBe(false);
-    expect(result.error).toContain("security certificate");
+    expect(result).toMatchObject({
+      ok: false,
+      saveAnywayAvailable: false,
+      error: "Can't reach that server right now. Check the address and your connection, then try again.",
+    });
   });
 
   it("says the server didn't answer in time when a slow server aborts", async () => {

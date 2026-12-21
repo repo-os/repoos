@@ -44,7 +44,7 @@ import { fixtureInitialRoute, readHubFixture, readHubThemeFixture } from "./fixt
 import { applyThemesToDocument } from "./theme-core";
 import { impactHeavy, impactLight } from "./haptics";
 import { installHubBackButton, type HubRoute } from "./back-navigation";
-import { errorAfterServerUrlInput } from "./form-validation";
+import { errorAfterServerUrlInput, serverUrlInputMatches } from "./form-validation";
 import type { AppearanceMode, DesignThemeId } from "./theme";
 import {
   checkForDevUpdate,
@@ -235,6 +235,7 @@ function backToPicker() {
 }
 
 async function submitAdd(saveAnyway = false) {
+  const submittedUrl = formUrl.value;
   formError.value = "";
   saveAnywayAvailable.value = false;
   if (!formUrl.value.trim()) {
@@ -246,6 +247,9 @@ async function submitAdd(saveAnyway = false) {
   const res = await addServer(formName.value, formUrl.value, saveAnyway);
   formValidating.value = false;
   formBusy.value = false;
+  // A response belongs only to the address that was checked. The URL remains
+  // editable while the request runs, so discard stale results after edits.
+  if (!serverUrlInputMatches(submittedUrl, formUrl.value)) return;
   if (res.error) {
     formError.value = res.error;
     saveAnywayAvailable.value = res.saveAnywayAvailable ?? false;
