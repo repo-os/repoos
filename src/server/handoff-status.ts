@@ -40,7 +40,6 @@ export interface HandoffStatus {
   attempt: number;
   /** Identity of the attempt; outcome messaging is deduplicated on this. */
   attemptKey: string | null;
-  /** True once the outcome message was queued for this attempt. */
   /** True once the outcome was delivered or intentionally suppressed. */
   outcomeQueued: boolean;
   /** ISO timestamp of the last state change, or null when never requested. */

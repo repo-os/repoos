@@ -374,7 +374,9 @@ describe("agent review before human sign-off (#0101)", () => {
   }, 90_000);
 
   it("reviews the implementation when a task lands in review and stores the report", async () => {
-    const fx = makeFixture(printReport);
+    const fx = makeFixture(
+      `if (process.argv.includes("--auto")) setTimeout(() => ${printReport}, 1000); else ${printReport}`,
+    );
     await withServer(fx, async (server) => {
       const task = await taskWithWorktree(server, fx, "Review me");
 
@@ -388,19 +390,54 @@ describe("agent review before human sign-off (#0101)", () => {
         JSON.stringify({
           version: 1,
           lines: [],
-          engine: "qwen",
+          engine: "opencode",
           workdir: task.worktree,
           createdAt: sessionAt,
           agent: "engineer",
           model: "default",
-          cli: "qwen code",
+          cli: "opencode",
           updatedAt: sessionAt,
+        }),
+      );
+
+      // Model the pass notice already parked for the idle engineer. A
+      // successful handoff must leave it queued while the reviewer starts;
+      // otherwise the notice resumes the engineer and bounces the task.
+      const queuedPath = join(fx.root, ".repoos", "queued-messages.json");
+      writeFileSync(
+        queuedPath,
+        JSON.stringify({
+          entries: [
+            {
+              id: task.id,
+              messages: [
+                {
+                  text: "handoff passed — task is now in review",
+                  agent: { name: "engineer", cli: "opencode", model: "default", enabled: true },
+                  opts: {},
+                  queuedAt: sessionAt,
+                },
+              ],
+            },
+          ],
         }),
       );
 
       await requestReview(server, task.id, task.absPath);
 
       const reportFile = join(fx.root, ".repoos", "reviews", `${task.id}.md`);
+      await waitForAsync(async () => {
+        const review = await getReview(server, task.id);
+        return review.running && reviewAgentSpawns(fx).length === 1;
+      }, "reviewer starts while task is in review");
+      expect((await api(server, "GET", `/api/tasks/${task.id}`)).body.status).toBe("review");
+      const queuedWhileReviewing = JSON.parse(readFileSync(queuedPath, "utf8")) as {
+        entries: Array<{ id: string; messages: Array<{ text: string }> }>;
+      };
+      expect(queuedWhileReviewing.entries.find((entry) => entry.id === task.id)?.messages).toEqual([
+        expect.objectContaining({ text: "handoff passed — task is now in review" }),
+      ]);
+
       await waitFor(() => existsSync(reportFile), "the review report is written");
 
       // The agent was pointed at the task's own worktree, with permission
@@ -409,14 +446,8 @@ describe("agent review before human sign-off (#0101)", () => {
       const spawn = spawns(fx).find((s) => s.args.includes("--auto"));
       expect(spawn).toBeDefined();
       expect(reviewAgentSpawns(fx)).toHaveLength(1);
-      expect(existsSync(`${fx.log}.engineer`)).toBe(false);
-      const queuedPath = join(fx.root, ".repoos", "queued-messages.json");
-      if (existsSync(queuedPath)) {
-        const queued = JSON.parse(readFileSync(queuedPath, "utf8")) as {
-          entries?: Array<{ id: string; messages: Array<{ text: string }> }>;
-        };
-        expect(queued.entries?.find((entry) => entry.id === task.id)).toBeUndefined();
-      }
+      expect(spawns(fx).filter((s) => !s.args.includes("--auto"))).toEqual([]);
+      expect((await api(server, "GET", `/api/tasks/${task.id}`)).body.status).toBe("review");
       // realpath-normalized: on macOS the fixture's /var path is git's
       // /private/var path, and the review still runs in the right worktree.
       expect(realpathSync(spawn!.cwd)).toBe(realpathSync(task.worktree));
