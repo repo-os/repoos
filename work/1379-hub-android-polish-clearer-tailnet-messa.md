@@ -3,9 +3,6 @@ id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Notes for AI"
 priority: p2
 area: mobile
 assigned_to: ai
@@ -49,3 +46,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T12:43:58Z · created · t@t
 - 2026-12-21T12:43:59Z · needs_input
 - 2026-12-21T12:44:03Z · body: Notes for AI (added)
+- 2026-12-21T12:44:03Z · needs_input
