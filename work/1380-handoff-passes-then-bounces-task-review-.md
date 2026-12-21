@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T22:16:56Z"
+updated_at: "2026-12-21T22:21:03Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -69,3 +69,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T22:12:11Z · body
 - 2026-12-21T22:16:53Z · status active→review
 - 2026-12-21T22:16:56Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-21T22:21:03Z · message_queued at 2026-12-21T22:21:03.767Z
