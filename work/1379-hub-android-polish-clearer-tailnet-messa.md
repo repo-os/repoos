@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T14:26:34Z"
+updated_at: "2026-12-22T14:26:35Z"
 review_passes: 6
 close_out_repair_count: 1
 review_rounds: 2
@@ -142,3 +142,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T12:19:14Z · note: review pass 6: good to go
 - 2026-12-22T14:26:34Z · status review→active
 - 2026-12-22T14:26:34Z · note: close-out repair: gate-failure
+- 2026-12-22T14:26:35Z · message_overdue: still queued after 60m without being delivered
