@@ -60,13 +60,6 @@ ${body}
 `,
     { mode: 0o755 },
   );
-  writeFileSync(
-    join(bin, "qwen"),
-    `#!/usr/bin/env node
-require("node:fs").appendFileSync(process.env.REPOOS_FAKEBIN_ENGINEER_LOG, "engineer resumed\\n");
-`,
-    { mode: 0o755 },
-  );
   git(root, ["init", "-q"]);
   git(root, ["config", "user.email", "t@example.com"]);
   git(root, ["config", "user.name", "Test"]);
@@ -394,28 +387,7 @@ describe("agent review before human sign-off (#0101)", () => {
           updatedAt: sessionAt,
         }),
       );
-      // Seed the pass notice itself so the regression checks that it remains
-      // queued when the review transition completes.
       const queuedPath = join(fx.root, ".repoos", "queued-messages.json");
-      writeFileSync(
-        queuedPath,
-        JSON.stringify({
-          entries: [
-            {
-              id: task.id,
-              messages: [
-                {
-                  text: "handoff passed — task is now in review",
-                  agent: { name: "engineer", cli: "opencode", model: "default", enabled: true },
-                  opts: {},
-                  queuedAt: sessionAt,
-                },
-              ],
-            },
-          ],
-        }),
-      );
-
       await requestReview(server, task.id, task.absPath);
 
       const reportFile = join(fx.root, ".repoos", "reviews", `${task.id}.md`);
@@ -423,22 +395,27 @@ describe("agent review before human sign-off (#0101)", () => {
         return reviewAgentSpawns(fx).length === 1;
       }, "reviewer starts while task is in review");
       expect((await api(server, "GET", `/api/tasks/${task.id}`)).body.status).toBe("review");
-      const queuedWhileReviewing = JSON.parse(readFileSync(queuedPath, "utf8")) as {
-        entries: Array<{ id: string; messages: Array<{ text: string }> }>;
-      };
-      expect(queuedWhileReviewing.entries.find((entry) => entry.id === task.id)?.messages).toEqual([
-        expect.objectContaining({ text: "handoff passed — task is now in review" }),
-      ]);
+      // Passing outcomes are recorded in handoff-status.json, never queued as
+      // an engineer message. An idle engineer therefore cannot be resumed by
+      // delivery of the pass notice between the status write and reviewer start.
+      const queuedMessages = existsSync(queuedPath)
+        ? (JSON.parse(readFileSync(queuedPath, "utf8")) as {
+            entries: Array<{ id: string; messages: Array<{ text: string }> }>;
+          })
+        : { entries: [] };
+      expect(queuedMessages.entries.find((entry) => entry.id === task.id)?.messages ?? []).toEqual(
+        [],
+      );
 
       await waitFor(() => existsSync(reportFile), "the review report is written");
 
       // The agent was pointed at the task's own worktree, with permission
       // gating resolved — a prompt nobody can answer would hang the review.
       // --dir was removed in opencode v2; working directory is set via spawn cwd.
-      const spawn = spawns(fx).find((s) => s.args.includes("--auto"));
+      const spawn = reviewAgentSpawns(fx)[0];
       expect(spawn).toBeDefined();
       expect(reviewAgentSpawns(fx)).toHaveLength(1);
-      expect(spawns(fx).filter((s) => !s.args.includes("--auto"))).toEqual([]);
+      expect(spawns(fx)).toEqual([spawn]);
       expect((await api(server, "GET", `/api/tasks/${task.id}`)).body.status).toBe("review");
       // realpath-normalized: on macOS the fixture's /var path is git's
       // /private/var path, and the review still runs in the right worktree.
