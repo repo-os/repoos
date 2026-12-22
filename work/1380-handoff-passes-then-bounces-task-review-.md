@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-22T05:01:56Z"
+updated_at: "2026-12-22T05:05:53Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T04:48:08.456Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 4
@@ -89,3 +89,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-22T04:48:06Z · needs_input
 - 2026-12-22T04:48:08Z · message_delivered: 1 message(s)
 - 2026-12-22T05:01:56Z · body
+- 2026-12-22T05:05:53Z · message_queued at 2026-12-22T05:05:53.446Z
