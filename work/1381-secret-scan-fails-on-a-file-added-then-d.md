@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-22T16:46:24Z"
+updated_at: "2026-12-22T16:46:38Z"
 ---
 ## Why
 #1379 failed close-out ten times on 2026-12-22. The branch added a test file in one commit and deleted it in the next. The branch-artifacts step then reported: Secret scan did not finish (fail-closed): src/ui-app/tests/mobile-hub-add-server-stale.test.ts: could not read blob at adding commit (.repoos/logs/integration/1379-1.log). See gitAddingCommitForPath / readBranchIntroducedBlob in src/core/branch-artifact-guard.ts. The pre-squash branch is kept at refs/backup/1379-before-squash.
@@ -54,3 +54,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-22T16:46:07Z · message_delivered: 1 message(s)
 - 2026-12-22T16:46:23Z · message_queued at 2026-12-22T16:46:23.712Z
 - 2026-12-22T16:46:24Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T16:46:38Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The implementation and regression tests are in place, and the report draft is at [1381.md](/Users/nick/code/nick/repoos-worktrees/feat/secret-scan-fails-on-a-file-added-then-d/.repoos/engineering-report-drafts/1381.md). I can’t confirm the… · stderr: 2026-12-22T16:46:25.204119Z ERROR codex_core::util: Custom tool call output is missing for call id: call_0b2d39d5c5014ebbb46f0dffd0ea0035
