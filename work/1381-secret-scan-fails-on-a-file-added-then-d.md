@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-22T16:46:05Z"
+updated_at: "2026-12-22T16:46:06Z"
 ---
 ## Why
 #1379 failed close-out ten times on 2026-12-22. The branch added a test file in one commit and deleted it in the next. The branch-artifacts step then reported: Secret scan did not finish (fail-closed): src/ui-app/tests/mobile-hub-add-server-stale.test.ts: could not read blob at adding commit (.repoos/logs/integration/1379-1.log). See gitAddingCommitForPath / readBranchIntroducedBlob in src/core/branch-artifact-guard.ts. The pre-squash branch is kept at refs/backup/1379-before-squash.
@@ -50,3 +50,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-22T16:41:21Z · message_queued at 2026-12-22T16:41:21.942Z
 - 2026-12-22T16:41:22Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-22T16:46:05Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-22T16:46:06Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The second attempt is retrying on the alternate remote runner after the first host failed. It has not produced a check verdict yet, so I’m waiting for the retry rather than handing off an unverified tree. · stderr: 2026-12-22T16:40:52.013574Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 18536
