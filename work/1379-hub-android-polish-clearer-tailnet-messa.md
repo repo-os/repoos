@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T11:30:12Z"
+updated_at: "2026-12-22T11:35:32Z"
 close_out_repair_count: 1
 review_passes: 5
 review_rounds: 2
@@ -126,3 +126,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T11:01:10Z · message_delivered: 2 message(s)
 - 2026-12-22T11:12:13Z · body
 - 2026-12-22T11:30:12Z · body
+- 2026-12-22T11:35:32Z · message_queued at 2026-12-22T11:35:32.723Z
