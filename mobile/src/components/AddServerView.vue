@@ -11,12 +11,14 @@ defineProps<{
   busy: boolean;
   validating: boolean;
   error: string;
+  saveAnywayAvailable?: boolean;
+  canDiscover?: boolean;
   platform: "ios" | "android" | "web";
 }>();
 
 const emit = defineEmits<{
   back: [];
-  submit: [];
+  submit: [saveAnyway?: boolean];
   delete: [];
   discover: [];
   "update:name": [v: string];
@@ -65,23 +67,28 @@ function updateUrl(value: string) {
         type="button"
         class="discovery-entry"
         data-testid="hub-find-tailnet"
+        :disabled="!canDiscover"
         @click="emit('discover')"
       >
         <span class="discovery-entry-icon"><Radar :size="22" /></span>
         <span class="discovery-entry-copy"
           ><strong>Find servers on my tailnet</strong
-          ><small>Search from a server you trust</small></span
+          ><small>{{
+            canDiscover
+              ? "Search from a server you trust"
+              : "Save a server first to search its tailnet"
+          }}</small></span
         >
-        <ChevronLeft class="discovery-entry-chevron" :size="18" />
+        <ChevronLeft v-if="canDiscover" class="discovery-entry-chevron" :size="18" />
       </button>
       <div v-if="mode === 'add'" class="manual-divider"><span>or enter manually</span></div>
       <label class="field">
-        <span class="field-label">Display name</span>
+        <span class="field-label">Display name (optional)</span>
         <input
           data-testid="hub-server-name"
           :value="name"
           type="text"
-          placeholder="dev"
+          placeholder="Example: Home server"
           autocomplete="off"
           enterkeyhint="done"
           @input="emit('update:name', ($event.target as HTMLInputElement).value)"
@@ -94,7 +101,7 @@ function updateUrl(value: string) {
             data-testid="hub-server-url"
             :value="url"
             type="url"
-            placeholder="https://dev.repoos.org"
+            placeholder="Example: https://repoos.example.com"
             inputmode="url"
             autocapitalize="none"
             autocorrect="off"
@@ -116,6 +123,16 @@ function updateUrl(value: string) {
         </span>
       </label>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
+      <button
+        v-if="saveAnywayAvailable"
+        type="button"
+        class="btn-ghost save-anyway"
+        data-testid="hub-save-anyway"
+        :disabled="busy"
+        @click="emit('submit', true)"
+      >
+        Save anyway
+      </button>
       <p v-if="pasteError" class="form-error" role="alert" data-testid="hub-paste-error">
         {{ pasteError }}
       </p>
@@ -138,7 +155,7 @@ function updateUrl(value: string) {
           class="btn-primary"
           :disabled="busy"
           data-testid="hub-save-server"
-          @click="emit('submit')"
+          @click="emit('submit', false)"
         >
           {{ validating ? "Checking…" : mode === "add" ? "Save server" : "Done" }}
         </button>

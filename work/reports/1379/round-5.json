@@ -1,0 +1,12 @@
+{
+  "taskId": "1379",
+  "round": 5,
+  "at": "2026-12-22T08:37:18.887Z",
+  "agent": "claude code",
+  "model": "sonnet",
+  "branch": "feat/hub-android-polish-clearer-tailnet-messa",
+  "baseSha": "675451a452055e87017fa28c8055211836320838",
+  "sourceSha": "82ebf91ddc4c9b28d3e5910da64ef1135d10dafe",
+  "wordCount": 211,
+  "markdown": "## TL;DR\nHand-finish after four review rounds: an add-server check that finishes after the form was edited or left now saves nothing, and four defects seen on an emulator are fixed.\n\n## Work and rationale\n- `addServer` takes an `isCurrent` callback and returns before saving when the attempt is out of date. `App.vue` bumps the attempt on any change to route, URL or name.\n- A non-HTTPS saved address now names the server and the next step.\n- The empty first screen no longer draws an empty footer; the disabled tailnet entry looks disabled.\n- The device-lock switch had become a square: the track is 32px again with a 48px hit area.\n\n## Approaches tried\nA unit test importing `app-state` was added and then removed: the web type check cannot resolve the Capacitor packages it pulls in. The stale-save guard is therefore not covered by a unit test.\n\n## Challenges and blockers\nChecked on an emulator: empty state, Add server, failed save with Save anyway, server list, discovery failure, Settings light and dark. The in-flight edit case was not exercised by hand.\n\n## Key learnings\nTests that only match CSS text passed while the switch rendered wrongly; look at the screen. Existing behaviour not changed here: System theme does not follow a live OS theme switch until restart.\n\n## Generated change summary\n\nBase tree: `675451a452055e87017fa28c8055211836320838`\nSource tree: `94b1c861884bf2ddfd350c1e6f524ec3ebc8657b`\n\n- M mobile/src/App.vue: +19 / −7\n- M mobile/src/app-state.ts: +8 / −1\n- M mobile/src/components/AddServerView.vue: +1 / −1\n- M mobile/src/components/ServerListView.vue: +1 / −2\n- M mobile/src/form-validation.ts: +0 / −5\n- M mobile/src/style.css: +12 / −2\n- M mobile/src/tailnet.ts: +5 / −1\n- M src/ui-app/tests/mobile-form-error.test.ts: +1 / −11\n- M src/ui-app/tests/mobile-server-list.test.ts: +3 / −1"
+}

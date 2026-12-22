@@ -1,10 +1,11 @@
 ---
-updated_at: "2026-12-22T16:55:13Z"
-review_passes: 7
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
 status: review
+hold: true
+hold_reason: driver is restoring branch history
+hold_at: "2026-12-22T16:30:34.527Z"
 priority: p2
 area: mobile
 assigned_to: ai
@@ -15,8 +16,11 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
+updated_at: "2026-12-22T16:54:22Z"
+check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-22T16:30:29.761Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 15af18e24"
 close_out_repair_count: 2
+review_passes: 6
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -176,12 +180,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T16:30:27Z · message_delivered: 1 message(s)
 - 2026-12-22T16:30:34Z · engineer stopped by request
 - 2026-12-22T16:30:36Z · held, held-reason, held-at
-- 2026-12-22T16:31:18Z · released
-- 2026-12-22T16:31:19Z · note: handoff requested (ui-review)
-- 2026-12-22T16:40:26Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
-- 2026-12-22T16:53:54Z · watchdog: check wait ended or recovered — cleared needs_input
-- 2026-12-22T16:54:23Z · status active→review
-- 2026-12-22T16:54:24Z · message_queued at 2026-12-22T16:54:24.475Z
-- 2026-12-22T16:54:28Z · note: shots: skipped — visible change, no screenshots — the diff (28 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-22T16:55:12Z · note: review pass 7: good to go
-
+- 2026-12-22T16:54:22Z · status active→review

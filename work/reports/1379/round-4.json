@@ -1,0 +1,12 @@
+{
+  "taskId": "1379",
+  "round": 4,
+  "at": "2026-12-22T07:55:57.983Z",
+  "agent": "claude code",
+  "model": "sonnet",
+  "branch": "feat/hub-android-polish-clearer-tailnet-messa",
+  "baseSha": "fb8ead407ad9b12f25240467b3a6b7d66f4b5aa9",
+  "sourceSha": "7fee6e70f9fb8e6cf1e7a7553a989dde26b3f05b",
+  "wordCount": 205,
+  "markdown": "## TL;DR\nRound 4 fixes the two review bugs: failed reachability checks now offer Save anyway for offline/certificate/server-error cases, and the paste button is a true 48×48 target.\n\n## Work and rationale\n- `mobile/src/reachability.ts`: a generic WebView fetch rejection (offline, DNS, TLS) can't be told apart, so it now returns `saveAnywayAvailable: true` with honest \"couldn't verify\" wording that names offline, wrong address and untrusted certificate. 504 is classified as temporarily unavailable; other 5xx get an \"error on its side\" message with Save anyway; 4xx still says it isn't a RepoOS server and offers no bypass.\n- `mobile/src/tailnet.ts`: the temporary-unavailable copy now includes 504.\n- `mobile/src/style.css`: `.paste-url` is 48×48, vertically centred in the field, and the input has more right padding.\n- Tests in `mobile-hub-add-server-errors.test.ts` updated for the new classification.\n\n## Approaches tried\nConsidered inspecting error messages for certificate text; WebView gives none reliably, so the copy covers the possibilities instead.\n\n## Challenges and blockers\nNo emulator run this round; light/dark visual checks of the changed screens still need a human or a later emulator pass.\n\n## Key learnings\nSaving an address only stores it; later requests are still validated, so the bypass is safe for unclassified failures.\n\n## Generated change summary\n\nBase tree: `fb8ead407ad9b12f25240467b3a6b7d66f4b5aa9`\nSource tree: `675451a452055e87017fa28c8055211836320838`\n\n- M mobile/src/reachability.ts: +13 / −6\n- M mobile/src/style.css: +6 / −5\n- M mobile/src/tailnet.ts: +1 / −1\n- M src/ui-app/tests/mobile-hub-add-server-errors.test.ts: +17 / −8"
+}

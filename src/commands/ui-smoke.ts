@@ -105,7 +105,9 @@ const allErrs = (): string[] => collectErrors();
 
 /** Work view is lazy-loaded; under a contended gate the first board fetch can take >30s. */
 async function waitForWorkBoard(page: SmokePage, baseUrl: string): Promise<void> {
-  await page.goto(`${baseUrl}/work`, { waitUntil: "load", timeout: 60_000 });
+  // Focus the review column so its single fixture card cannot be hidden by
+  // the board's saved collapse state while the smoke test waits to open it.
+  await page.goto(`${baseUrl}/work?status=review`, { waitUntil: "load", timeout: 60_000 });
   await waitForReady(
     page,
     "the app loading shell to clear on /work",

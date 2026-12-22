@@ -11,6 +11,13 @@
 export interface Reachability {
   ok: boolean;
   error?: string;
+  /** The person may keep the address and retry after the service comes back. */
+  saveAnywayAvailable?: boolean;
+}
+
+/** Keep optional offline saves behind a failed check that explicitly allows it. */
+export function maySaveServerAfterCheck(result: Reachability, saveAnyway: boolean): boolean {
+  return result.ok || (saveAnyway && result.saveAnywayAvailable === true);
 }
 
 /** `name:` at the start of the input, unless it is `host:port` (`dev:7171`). */
@@ -116,7 +123,8 @@ export async function validateServer(
   fetchImpl: typeof fetch = fetch,
 ): Promise<Reachability> {
   const parsed = parseServerInput(input);
-  if (parsed.url === undefined) return { ok: false, error: parsed.problem };
+  if (parsed.url === undefined)
+    return { ok: false, saveAnywayAvailable: false, error: parsed.problem };
   const serverUrl = parsed.url;
 
   const controller = new AbortController();
@@ -127,8 +135,23 @@ export async function validateServer(
       headers: { Accept: "application/json" },
     });
     if (!res.ok) {
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        return {
+          ok: false,
+          saveAnywayAvailable: true,
+          error: `The server returned HTTP ${res.status}, so its service may be temporarily unavailable. Check the address, then save it and try again later.`,
+        };
+      }
+      if (res.status >= 500) {
+        return {
+          ok: false,
+          saveAnywayAvailable: true,
+          error: `The server answered with HTTP ${res.status}, an error on its side. Save it and try again later, or check the address.`,
+        };
+      }
       return {
         ok: false,
+        saveAnywayAvailable: false,
         error: `That address answered with HTTP ${res.status}, so it isn't a RepoOS server. Check the address, including any path after the host.`,
       };
     }
@@ -138,6 +161,7 @@ export async function validateServer(
     if (body?.ok !== true) {
       return {
         ok: false,
+        saveAnywayAvailable: false,
         error: "That address answered, but it isn't a RepoOS server. Check the address.",
       };
     }
@@ -146,9 +170,13 @@ export async function validateServer(
     const aborted = err instanceof Error && err.name === "AbortError";
     return {
       ok: false,
+      // WebView fetch collapses offline, DNS and TLS/certificate failures into
+      // one generic TypeError, so we can't tell them apart. Saving only stores
+      // the address (every later request is still checked), so offer it.
+      saveAnywayAvailable: true,
       error: aborted
         ? `The server didn't answer within ${Math.round(timeoutMs / 1000)} seconds. Check that it's running and reachable from this phone, then try again.`
-        : "Can't reach that server. Check the address and your connection, then try again.",
+        : "Couldn't verify that server. It may be offline, the address may be wrong, or its certificate isn't trusted by this phone. Check the address and your connection, or save it and check again later.",
     };
   } finally {
     clearTimeout(timer);

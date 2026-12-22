@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, computed } from "vue";
+import { onMounted, onUnmounted, ref, computed, watch } from "vue";
 import { Settings } from "lucide-vue-next";
 import { App } from "@capacitor/app";
 import {
@@ -42,7 +42,7 @@ import LockOverlay from "./components/LockOverlay.vue";
 import { loadHubDevUpdateConfig, resolveShellPlatform } from "./platform";
 import { fixtureInitialRoute, readHubFixture, readHubThemeFixture } from "./fixture";
 import { applyThemesToDocument } from "./theme-core";
-import { impactHeavy } from "./haptics";
+import { impactHeavy, impactLight } from "./haptics";
 import { installHubBackButton, type HubRoute } from "./back-navigation";
 import { errorAfterServerUrlInput } from "./form-validation";
 import type { AppearanceMode, DesignThemeId } from "./theme";
@@ -64,6 +64,7 @@ const formName = ref("");
 const formUrl = ref("");
 const formBusy = ref(false);
 const formError = ref("");
+const saveAnywayAvailable = ref(false);
 const formValidating = ref(false);
 
 const lockOpen = ref(false);
@@ -189,17 +190,22 @@ async function onSelect(server: ServerEntry) {
 }
 
 function openSettings() {
+  void impactLight();
   route.value = "settings";
 }
 
 function startAdd() {
+  void impactLight();
   formName.value = "";
   formUrl.value = "";
   formError.value = "";
+  saveAnywayAvailable.value = false;
   route.value = "add";
 }
 
 async function startDiscovery() {
+  if (servers.value.length === 0) return;
+  void impactLight();
   route.value = "discover";
   await discoverTailnet();
 }
@@ -228,19 +234,37 @@ function backToPicker() {
   formError.value = "";
 }
 
-async function submitAdd() {
+// Editing the form or leaving it abandons the check in flight, so its answer
+// can neither save an outdated address nor move the user to another screen.
+let addAttempt = 0;
+watch(
+  [route, formUrl, formName],
+  () => {
+    addAttempt++;
+    formBusy.value = false;
+    formValidating.value = false;
+  },
+  { flush: "sync" },
+);
+
+async function submitAdd(saveAnyway = false) {
   formError.value = "";
+  saveAnywayAvailable.value = false;
   if (!formUrl.value.trim()) {
     formError.value = "Enter a server URL.";
     return;
   }
   formBusy.value = true;
   formValidating.value = true;
-  const res = await addServer(formName.value, formUrl.value);
+  const attempt = ++addAttempt;
+  const isCurrent = () => attempt === addAttempt;
+  const res = await addServer(formName.value, formUrl.value, saveAnyway, isCurrent);
+  if (!isCurrent()) return;
   formValidating.value = false;
   formBusy.value = false;
   if (res.error) {
     formError.value = res.error;
+    saveAnywayAvailable.value = res.saveAnywayAvailable ?? false;
     return;
   }
   route.value = "picker";
@@ -268,10 +292,12 @@ async function onReorder(id: string, toIndex: number) {
 }
 
 async function onDesignTheme(id: DesignThemeId) {
+  void impactLight();
   await setDesignTheme(id);
 }
 
 async function onAppearanceMode(mode: AppearanceMode) {
+  void impactLight();
   await setAppearanceMode(mode);
 }
 
@@ -323,6 +349,7 @@ async function onLockScope(scope: "reopen" | "server") {
         :refreshing="refreshingReachability"
         @select="onSelect"
         @add="startAdd"
+        @discover="startDiscovery"
         @edit="openSheet"
         @reorder="onReorder"
         @refresh="refreshServerList"
@@ -370,6 +397,8 @@ async function onLockScope(scope: "reopen" | "server") {
         :busy="formBusy"
         :validating="formValidating"
         :error="formError"
+        :save-anyway-available="saveAnywayAvailable"
+        :can-discover="servers.length > 0"
         :platform="platform"
         @back="backToPicker"
         @discover="startDiscovery"
@@ -377,6 +406,7 @@ async function onLockScope(scope: "reopen" | "server") {
         @update:url="
           (v) => {
             formUrl = v;
+            saveAnywayAvailable = false;
             formError = errorAfterServerUrlInput(formError, v);
           }
         "

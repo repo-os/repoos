@@ -23,6 +23,17 @@ const emit = defineEmits<{
   checkDevUpdates: [];
 }>();
 
+const swatches: Record<DesignThemeId, string> = {
+  classic: "#4db6d5",
+  clear: "#7398c9",
+  "gen z": "#ba82e8",
+  jelly: "#66b7c9",
+  gruvbox: "#d79921",
+  catppuccin: "#cba6f7",
+  solarized: "#268bd2",
+  hypercolor: "#f05b9a",
+};
+
 const appearanceOptions: { id: AppearanceMode; label: string }[] = [
   { id: "system", label: "System" },
   { id: "light", label: "Light" },
@@ -64,22 +75,25 @@ const appearanceOptions: { id: AppearanceMode; label: string }[] = [
           Appearance
         </div>
 
-        <label class="field-row">
-          <span>Color theme</span>
-          <select
-            class="styled-select"
-            data-testid="hub-theme-picker"
-            :value="designTheme"
-            @change="
-              emit(
-                'update:designTheme',
-                ($event.target as HTMLSelectElement).value as DesignThemeId,
-              )
-            "
+        <fieldset class="theme-picker" data-testid="hub-theme-picker">
+          <legend>Color theme</legend>
+          <button
+            v-for="t in DESIGN_THEMES"
+            :key="t.id"
+            type="button"
+            class="theme-swatch"
+            :class="{ active: designTheme === t.id }"
+            :aria-pressed="designTheme === t.id"
+            @click="emit('update:designTheme', t.id)"
           >
-            <option v-for="t in DESIGN_THEMES" :key="t.id" :value="t.id">{{ t.label }}</option>
-          </select>
-        </label>
+            <span
+              class="theme-swatch-color"
+              :style="{ '--swatch': swatches[t.id] }"
+              aria-hidden="true"
+            />
+            <span>{{ t.label }}</span>
+          </button>
+        </fieldset>
 
         <div
           class="segmented"
@@ -156,10 +170,6 @@ const appearanceOptions: { id: AppearanceMode; label: string }[] = [
           <span class="kv-label">Version</span>
           <span class="kv-value" data-testid="hub-about-version">{{ appVersion }}</span>
         </div>
-        <p class="hint about-note">
-          The app was renamed to <strong>RepoOS Hub</strong> in 2025 — a private client for your own
-          servers, not a hosted directory.
-        </p>
       </section>
     </div>
   </div>
