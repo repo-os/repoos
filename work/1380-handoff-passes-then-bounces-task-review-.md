@@ -1,6 +1,4 @@
 ---
-check_retry_count: 2
-last_check_failure: "repoos check at 2026-12-22T04:48:08.456Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
@@ -11,7 +9,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-22T04:48:08Z"
+updated_at: "2026-12-22T05:01:56Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-22T04:48:08.456Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
@@ -88,4 +88,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-22T04:48:06Z · note: review pass 4: good to go
 - 2026-12-22T04:48:06Z · needs_input
 - 2026-12-22T04:48:08Z · message_delivered: 1 message(s)
-
+- 2026-12-22T05:01:56Z · body
