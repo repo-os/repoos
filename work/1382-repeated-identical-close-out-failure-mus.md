@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-22T15:38:16Z"
+updated_at: "2026-12-22T16:46:25Z"
 ---
 ## Why
 #1379 (2026-12-22, about 16:53 to 23:01 SGT) failed close-out ten times, mostly on the same deterministic secret-scan error. The engineer ended seven turns in a row saying it was blocked by a RepoOS bug it should not fix. The CTO nudged it every 5 minutes. The task was never flagged needs_input and nothing alerted the human or the driver. Logs: .repoos/logs/integration/1379-*.log and the task Activity section.
@@ -34,3 +34,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-22T15:27:56Z · needs_input
 - 2026-12-22T15:37:59Z · status inbox→ready
 - 2026-12-22T15:38:16Z · status ready→active, branch
+- 2026-12-22T16:46:25Z · message_queued at 2026-12-22T16:46:25.911Z
