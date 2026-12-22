@@ -2,7 +2,7 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: active
+status: review
 priority: p2
 area: mobile
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T12:16:20Z"
+updated_at: "2026-12-22T12:18:33Z"
 close_out_repair_count: 1
 review_passes: 5
 review_rounds: 2
@@ -136,3 +136,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T12:14:26Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped check is running again, and I'll hand off only if it comes back green. · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
 - 2026-12-22T12:14:27Z · message_delivered: 1 message(s)
 - 2026-12-22T12:16:20Z · CTO nudge: held — handoff gate is running
+- 2026-12-22T12:18:33Z · status active→review
