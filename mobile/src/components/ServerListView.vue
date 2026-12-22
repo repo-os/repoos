@@ -429,9 +429,8 @@ onBeforeUnmount(() => {
         </li>
       </ul>
 
-      <div class="picker-actions">
+      <div v-if="!isEmpty" class="picker-actions">
         <button
-          v-if="!isEmpty"
           type="button"
           class="btn-primary block"
           data-testid="hub-add-server"

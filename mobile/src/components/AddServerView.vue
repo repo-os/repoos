@@ -79,7 +79,7 @@ function updateUrl(value: string) {
               : "Save a server first to search its tailnet"
           }}</small></span
         >
-        <ChevronLeft class="discovery-entry-chevron" :size="18" />
+        <ChevronLeft v-if="canDiscover" class="discovery-entry-chevron" :size="18" />
       </button>
       <div v-if="mode === 'add'" class="manual-divider"><span>or enter manually</span></div>
       <label class="field">

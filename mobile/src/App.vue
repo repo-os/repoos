@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, computed } from "vue";
+import { onMounted, onUnmounted, ref, computed, watch } from "vue";
 import { Settings } from "lucide-vue-next";
 import { App } from "@capacitor/app";
 import {
@@ -44,7 +44,7 @@ import { fixtureInitialRoute, readHubFixture, readHubThemeFixture } from "./fixt
 import { applyThemesToDocument } from "./theme-core";
 import { impactHeavy, impactLight } from "./haptics";
 import { installHubBackButton, type HubRoute } from "./back-navigation";
-import { errorAfterServerUrlInput, serverUrlInputMatches } from "./form-validation";
+import { errorAfterServerUrlInput } from "./form-validation";
 import type { AppearanceMode, DesignThemeId } from "./theme";
 import {
   checkForDevUpdate,
@@ -234,8 +234,20 @@ function backToPicker() {
   formError.value = "";
 }
 
+// Editing the form or leaving it abandons the check in flight, so its answer
+// can neither save an outdated address nor move the user to another screen.
+let addAttempt = 0;
+watch(
+  [route, formUrl, formName],
+  () => {
+    addAttempt++;
+    formBusy.value = false;
+    formValidating.value = false;
+  },
+  { flush: "sync" },
+);
+
 async function submitAdd(saveAnyway = false) {
-  const submittedUrl = formUrl.value;
   formError.value = "";
   saveAnywayAvailable.value = false;
   if (!formUrl.value.trim()) {
@@ -244,12 +256,12 @@ async function submitAdd(saveAnyway = false) {
   }
   formBusy.value = true;
   formValidating.value = true;
-  const res = await addServer(formName.value, formUrl.value, saveAnyway);
+  const attempt = ++addAttempt;
+  const isCurrent = () => attempt === addAttempt;
+  const res = await addServer(formName.value, formUrl.value, saveAnyway, isCurrent);
+  if (!isCurrent()) return;
   formValidating.value = false;
   formBusy.value = false;
-  // A response belongs only to the address that was checked. The URL remains
-  // editable while the request runs, so discard stale results after edits.
-  if (!serverUrlInputMatches(submittedUrl, formUrl.value)) return;
   if (res.error) {
     formError.value = res.error;
     saveAnywayAvailable.value = res.saveAnywayAvailable ?? false;

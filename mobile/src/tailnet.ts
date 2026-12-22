@@ -306,7 +306,11 @@ export async function fetchTailnetServers(
 ): Promise<TailnetFetchResult> {
   const serverBase = serverUrlOf(serverUrl);
   if (!serverBase) {
-    return { kind: "error", message: "That server needs an HTTPS URL." };
+    const name = options.serverName?.trim() || serverUrl;
+    return {
+      kind: "error",
+      message: `${name} needs an HTTPS address. Remove it and add it again with https://.`,
+    };
   }
   const fetchImpl = options.fetchImpl ?? fetch;
   const label = options.serverName?.trim() || serverBase.replace(/^https:\/\//, "");

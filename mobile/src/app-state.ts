@@ -151,7 +151,12 @@ export interface AddResult {
  * Add a server after validating HTTPS + reachability. Returns the new entry
  * or an error string. The caller persists via `persist()`.
  */
-export async function addServer(name: string, url: string, saveAnyway = false): Promise<AddResult> {
+export async function addServer(
+  name: string,
+  url: string,
+  saveAnyway = false,
+  isCurrent: () => boolean = () => true,
+): Promise<AddResult> {
   const serverUrl = serverUrlOf(url);
   if (!serverUrl) return { error: serverUrlProblem(url) ?? "Enter a server URL." };
   const urlError = duplicateUrlProblem(servers.value, serverUrl);
@@ -161,6 +166,8 @@ export async function addServer(name: string, url: string, saveAnyway = false): 
   if (nameError) return { error: nameError };
   // Duplicates are refused before the network check, so a repeat never waits on a server.
   const reach = await validateServer(url);
+  // The form can change or be left while the check runs; save nothing then.
+  if (!isCurrent()) return {};
   if (!maySaveServerAfterCheck(reach, saveAnyway)) {
     return {
       error: reach.error ?? "Can’t reach that server.",

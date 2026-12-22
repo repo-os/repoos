@@ -810,6 +810,9 @@ select {
   min-height: 76px;
   margin-bottom: 10px;
 }
+.discovery-entry:disabled {
+  opacity: 0.55;
+}
 .discovery-entry-icon {
   width: 42px;
   height: 42px;
@@ -960,7 +963,7 @@ select {
 
 .switch {
   width: 52px;
-  height: var(--shell-touch);
+  height: 32px;
   border-radius: 16px;
   background: var(--border);
   position: relative;
@@ -971,9 +974,16 @@ select {
   background: var(--primary, var(--cyan));
 }
 
+/* The track stays slim; the tap target around it meets the touch size. */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
 .knob {
   position: absolute;
-  top: 11px;
+  top: 3px;
   left: 3px;
   width: 26px;
   height: 26px;
