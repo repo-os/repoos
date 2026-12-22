@@ -588,6 +588,7 @@ export function gitAddingCommitForPath(repoRoot: string, rel: string): string | 
       "git",
       [
         "log",
+        "--full-history",
         "--no-renames",
         "--diff-filter=A",
         "-n",
@@ -681,7 +682,15 @@ export function gitAddedPathsOnBranch(repoRoot: string, ref: string): string[] |
   try {
     const raw = execFileSync(
       "git",
-      ["log", "--no-renames", "--pretty=format:", "--name-only", "--diff-filter=A", `${ref}..HEAD`],
+      [
+        "log",
+        "--full-history",
+        "--no-renames",
+        "--pretty=format:",
+        "--name-only",
+        "--diff-filter=A",
+        `${ref}..HEAD`,
+      ],
       {
         cwd: repoRoot,
         encoding: "utf8",
