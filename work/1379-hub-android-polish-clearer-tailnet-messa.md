@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-22T08:38:02Z"
+review_passes: 5
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
@@ -13,8 +15,6 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T08:38:02Z"
-review_passes: 4
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -119,3 +119,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T08:37:20Z · message_queued at 2026-12-22T08:37:20.061Z
 - 2026-12-22T08:37:20Z · note: shots: skipped — visible change, no screenshots — the diff (23 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-22T08:38:02Z · note: review pass 5: good to go
+
