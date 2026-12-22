@@ -269,10 +269,19 @@ const engineer: Agent = { name: "engineer", cli: "opencode", model: "default", e
 
 describe("stuck detection", () => {
   it("recognizes the same explicit blocker in two consecutive engineer exits", () => {
-    const entry = "engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS gate bug · stderr: (empty)";
+    const entry =
+      "engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS gate bug · stderr: (empty)";
     expect(repeatedEngineerBlocker(`${entry}\n${entry}`)).toBe("blocked on the RepoOS gate bug");
-    expect(repeatedEngineerBlocker(`${entry}\n${entry.replace("RepoOS gate bug", "missing credentials")}`)).toBeNull();
-    expect(repeatedEngineerBlocker(`${entry}\nengineer turn ended without a handoff: last assistant: finished work · stderr: (empty)`)).toBeNull();
+    expect(
+      repeatedEngineerBlocker(
+        `${entry}\n${entry.replace("RepoOS gate bug", "missing credentials")}`,
+      ),
+    ).toBeNull();
+    expect(
+      repeatedEngineerBlocker(
+        `${entry}\nengineer turn ended without a handoff: last assistant: finished work · stderr: (empty)`,
+      ),
+    ).toBeNull();
   });
   it("flags an active task with no activity past its transition for the threshold", () => {
     const now = Date.now();

@@ -199,12 +199,14 @@ export function isStuckReviewTask(body: string, stalenessMs: number, now: number
 
 /** Detect two consecutive clean engineer exits that report the same blocker. */
 export function repeatedEngineerBlocker(body: string): string | null {
-  const reports = [...body.matchAll(/engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g)]
-    .map((match) => (match[1] ?? "").replace(/\s+/g, " ").trim())
-    .filter((text) => /\b(?:blocked|stuck|cannot proceed|can't proceed|unable to continue)\b/i.test(text));
+  const reports = [
+    ...body.matchAll(/engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g),
+  ].map((match) => (match[1] ?? "").replace(/\s+/g, " ").trim());
   if (reports.length < 2) return null;
   const latest = reports.at(-1)!;
   const previous = reports.at(-2)!;
+  if (!/\b(?:blocked|stuck|cannot proceed|can't proceed|unable to continue)\b/i.test(latest))
+    return null;
   return latest.toLowerCase() === previous.toLowerCase() ? latest : null;
 }
 

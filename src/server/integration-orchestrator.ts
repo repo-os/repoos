@@ -1695,7 +1695,8 @@ export class CloseOutOrchestrator {
     if (
       failedPhase === "validating" &&
       /^(?:repoos\s+)?(?:check|build) failed:/i.test(reason ?? "") &&
-      checkFailureSignature(undefined, previous) === checkFailureSignature(undefined, reason ?? "") &&
+      checkFailureSignature(undefined, previous) ===
+        checkFailureSignature(undefined, reason ?? "") &&
       /^(?:repoos\s+)?(?:check|build) failed:/i.test(previous)
     ) {
       const task = this.getTask?.(job.taskId) ?? null;
@@ -1708,9 +1709,14 @@ export class CloseOutOrchestrator {
             note: "close-out stopped after the same gate failure occurred twice",
           });
         } catch (err) {
-          this.logger?.integration(job.taskId, "error", "could not flag repeated close-out gate failure", {
-            error: (err as Error).message,
-          });
+          this.logger?.integration(
+            job.taskId,
+            "error",
+            "could not flag repeated close-out gate failure",
+            {
+              error: (err as Error).message,
+            },
+          );
         }
       }
     }
