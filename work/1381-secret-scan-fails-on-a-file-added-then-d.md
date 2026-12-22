@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-22T18:01:27Z"
+updated_at: "2026-12-22T18:37:20Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-22T17:34:49.138Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 155091efa"
 ---
@@ -67,3 +67,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-22T17:34:45Z · message_queued at 2026-12-22T17:34:45.995Z
 - 2026-12-22T17:34:48Z · message_delivered: 1 message(s)
 - 2026-12-22T18:01:27Z · CTO nudge: held — handoff gate is running
+- 2026-12-22T18:37:20Z · message_queued at 2026-12-22T18:37:20.310Z
