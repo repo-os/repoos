@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T15:52:54Z"
+updated_at: "2026-12-22T15:52:55Z"
 close_out_repair_count: 2
 review_passes: 6
 review_rounds: 2
@@ -169,3 +169,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T15:22:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I rewrote the missing engineering report draft at `.repoos/engineering-report-drafts/1379.md`, so that handoff failure is fixed. I'm still not requesting handoff, because the close-out gate would fail again. **Blocker:** the secret scan fa… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
 - 2026-12-22T15:38:28Z · note: handoff requested (ui-review)
 - 2026-12-22T15:52:54Z · message_queued at 2026-12-22T15:52:54.283Z
+- 2026-12-22T15:52:55Z · handoff failed · ui-review handoff failed at review · the previous engineering report's source commit (e4c97be4a0fc7a242038b683f741581c1e16e13b) is not an ancestor of this round's source, so a round-relative diff base cannot be determined (was the branch rebased or reset?). Restore the branch history that contains the reviewed round before requesting handoff.
