@@ -3,9 +3,6 @@ id: "1381"
 title: Secret scan fails on a file added then deleted on the same branch
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Problem"
 priority: p1
 area: core
 assigned_to: ai
@@ -36,3 +33,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-22T15:27:39Z · created · t@t
 - 2026-12-22T15:27:40Z · needs_input
 - 2026-12-22T15:27:55Z · body: Problem (added)
+- 2026-12-22T15:27:55Z · needs_input
