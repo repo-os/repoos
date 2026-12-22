@@ -3,9 +3,6 @@ id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
 status: active
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — an in-flight save can persist an outdated address or interrupt later navigation.
 priority: p2
 area: mobile
 assigned_to: ai
@@ -16,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T08:13:40Z"
+updated_at: "2026-12-22T08:13:42Z"
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
@@ -116,3 +113,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T07:56:44Z · needs_input
 - 2026-12-22T07:56:44Z · needs_input
 - 2026-12-22T08:13:40Z · status review→active
+- 2026-12-22T08:13:42Z · needs_input
