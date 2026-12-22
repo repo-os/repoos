@@ -1,0 +1,32 @@
+---
+id: "1382"
+title: Repeated identical close-out failure must stop and alert the human
+type: bug
+status: inbox
+needs_input: true
+needs_input_reason: underspecified
+needs_input_detail: "missing sections: Problem"
+priority: p1
+area: [core, server]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-22T15:27:41Z"
+updated_at: "2026-12-22T15:27:42Z"
+---
+## Why
+#1379 (2026-12-22, about 16:53 to 23:01 SGT) failed close-out ten times, mostly on the same deterministic secret-scan error. The engineer ended seven turns in a row saying it was blocked by a RepoOS bug it should not fix. The CTO nudged it every 5 minutes. The task was never flagged needs_input and nothing alerted the human or the driver. Logs: .repoos/logs/integration/1379-*.log and the task Activity section.
+
+## Acceptance criteria
+- The same close-out gate step failing twice with the same error stops automatic retries and flags the task needs_input with that error in plain words.
+- An engineer that ends two turns in a row reporting the same blocker is not nudged again; the task is flagged needs_input.
+- repoos watch --needs-driver reports both cases.
+- Tests cover both.
+
+## Notes for AI
+Timeouts and other non-deterministic failures may still be retried, with a limit.
+
+## Activity
+
+- 2026-12-22T15:27:41Z · created · t@t
+- 2026-12-22T15:27:42Z · needs_input
