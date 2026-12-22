@@ -13,9 +13,21 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execSync } from "node:child_process";
 import { createJobCoordinator } from "../../server/integration-job.js";
-import { CloseOutOrchestrator, tailLine } from "../../server/integration-orchestrator.js";
+import {
+  CloseOutOrchestrator,
+  repeatedGateFailureSignature,
+  tailLine,
+} from "../../server/integration-orchestrator.js";
 
 describe("close-out gate retry (0216)", () => {
+  it("recognizes a repeated gate failure across the first attempt's explanatory suffix", () => {
+    const raw = "repoos check failed: check-secrets:check";
+    const first = `${raw} — reproduced identically on retry, so this is a real failure in the branch, not machine load`;
+    expect(repeatedGateFailureSignature(first)).toBe(repeatedGateFailureSignature(raw));
+    expect(repeatedGateFailureSignature("repoos check failed: check-format:check")).not.toBe(
+      repeatedGateFailureSignature(raw),
+    );
+  });
   let repo: string;
 
   beforeEach(() => {

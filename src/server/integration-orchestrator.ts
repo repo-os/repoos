@@ -284,6 +284,15 @@ export function closeOutMonotonicElapsedMs(job: IntegrationJob): number | null {
  */
 const MAX_PUBLISH_DRIFT_RETRIES = 5;
 
+/** Stable gate signature across retries, excluding explanatory retry prose. */
+export function repeatedGateFailureSignature(reason: string): string {
+  const failure = reason.replace(
+    / — (?:reproduced identically on retry, so this is a real failure in the branch, not machine load|NOTE: the first attempt failed differently \([\s\S]*?Two unrelated failures point at machine load or infrastructure rather than a regression in this branch; check for stray serve processes and retry\.)$/,
+    "",
+  );
+  return checkFailureSignature(undefined, failure);
+}
+
 /**
  * Cap on consecutive validate-time "main advanced" resyncs (#0399). The
  * validate-phase resync has the same exposure as its publish-time twin above:
@@ -1695,8 +1704,7 @@ export class CloseOutOrchestrator {
     if (
       failedPhase === "validating" &&
       /^(?:repoos\s+)?(?:check|build) failed:/i.test(reason ?? "") &&
-      checkFailureSignature(undefined, previous) ===
-        checkFailureSignature(undefined, reason ?? "") &&
+      repeatedGateFailureSignature(previous) === repeatedGateFailureSignature(reason ?? "") &&
       /^(?:repoos\s+)?(?:check|build) failed:/i.test(previous)
     ) {
       const task = this.getTask?.(job.taskId) ?? null;
