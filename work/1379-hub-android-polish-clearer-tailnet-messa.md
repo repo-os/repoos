@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-22T16:30:29.761Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 15af18e24"
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
@@ -19,7 +21,6 @@ review_passes: 6
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
-last_check_failure: "repoos check at 2026-12-21T18:57:06.167Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
 
@@ -174,3 +175,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T16:06:21Z · CTO nudge: held — handoff gate is running
 - 2026-12-22T16:30:23Z · message_queued at 2026-12-22T16:30:23.785Z
 - 2026-12-22T16:30:27Z · message_delivered: 1 message(s)
+
