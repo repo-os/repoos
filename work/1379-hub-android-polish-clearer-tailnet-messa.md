@@ -2,7 +2,7 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: active
+status: review
 hold: true
 hold_reason: driver is restoring branch history
 hold_at: "2026-12-22T16:30:34.527Z"
@@ -16,7 +16,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T16:30:36Z"
+updated_at: "2026-12-22T16:54:22Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-22T16:30:29.761Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 15af18e24"
 close_out_repair_count: 2
@@ -180,3 +180,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T16:30:27Z · message_delivered: 1 message(s)
 - 2026-12-22T16:30:34Z · engineer stopped by request
 - 2026-12-22T16:30:36Z · held, held-reason, held-at
+- 2026-12-22T16:54:22Z · status active→review
