@@ -2,7 +2,7 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: active
+status: review
 priority: p2
 area: mobile
 assigned_to: ai
@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T16:53:54Z"
+updated_at: "2026-12-22T16:54:23Z"
 last_check_failure: "repoos check at 2026-12-22T16:30:29.761Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 15af18e24"
 close_out_repair_count: 2
 review_passes: 6
@@ -180,4 +180,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T16:31:19Z · note: handoff requested (ui-review)
 - 2026-12-22T16:40:26Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-22T16:53:54Z · watchdog: check wait ended or recovered — cleared needs_input
-
+- 2026-12-22T16:54:23Z · status active→review
