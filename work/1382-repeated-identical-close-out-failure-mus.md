@@ -2,14 +2,14 @@
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
-status: inbox
+status: ready
 priority: p1
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-22T15:27:58Z"
+updated_at: "2026-12-22T15:37:59Z"
 ---
 ## Why
 #1379 (2026-12-22, about 16:53 to 23:01 SGT) failed close-out ten times, mostly on the same deterministic secret-scan error. The engineer ended seven turns in a row saying it was blocked by a RepoOS bug it should not fix. The CTO nudged it every 5 minutes. The task was never flagged needs_input and nothing alerted the human or the driver. Logs: .repoos/logs/integration/1379-*.log and the task Activity section.
@@ -32,3 +32,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-22T15:27:42Z · needs_input
 - 2026-12-22T15:27:56Z · body: Problem (added)
 - 2026-12-22T15:27:56Z · needs_input
+- 2026-12-22T15:37:59Z · status inbox→ready
