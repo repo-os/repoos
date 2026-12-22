@@ -1,9 +1,11 @@
 ---
-close_out_repair_count: 2
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
 status: active
+hold: true
+hold_reason: driver is restoring branch history
+hold_at: "2026-12-22T16:30:34.527Z"
 priority: p2
 area: mobile
 assigned_to: ai
@@ -14,12 +16,14 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T14:26:35Z"
+updated_at: "2026-12-22T16:30:36Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-22T16:30:29.761Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 15af18e24"
+close_out_repair_count: 2
 review_passes: 6
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
-last_check_failure: "repoos check at 2026-12-21T18:57:06.167Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
 
@@ -144,4 +148,35 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T14:26:34Z · note: close-out repair: gate-failure
 - 2026-12-22T14:26:35Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-22T14:26:35Z · message_delivered: 1 message(s)
-
+- 2026-12-22T14:27:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The merge gate is failing on a bug in the secret scanner, not on anything in the task's code. I haven't fixed it, and the task isn't ready to hand off. **Cause.** I rebuilt the merge gate's candidate (main plus this branch) and ran the gua… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T14:31:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T14:31:26Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I'm blocked, and I'm not handing off. The merge-gate secret scan fails closed on this branch. The cause is a bug in `gitAddingCommitForPath` in `src/core/branch-artifact-guard.ts`. A file that was added and later deleted on the branch (`sr… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T14:36:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T14:36:26Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Still blocked, so I'm not handing off. Nothing has changed since my last report. - **Blocker:** the merge gate's secret scan fails closed on `src/ui-app/tests/mobile-hub-add-server-stale.test.ts`. That file was added and later deleted on t… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T14:41:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T14:41:25Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Still blocked, with nothing changed since my last two reports, so I'm not handing off. The merge-gate secret scan fails closed on this branch. A test file (`src/ui-app/tests/mobile-hub-add-server-stale.test.ts`) was added and later deleted… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T14:46:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T14:46:25Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Still blocked, and nothing has changed since my last three reports. I'm not handing off, because the merge gate would fail again. **Blocker:** the secret scan fails closed on `src/ui-app/tests/mobile-hub-add-server-stale.test.ts`. That fil… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T14:51:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T14:51:25Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Still blocked. Nothing has changed since my last four reports, and I'm not handing off, because the merge gate would fail again. **Blocker:** the secret scan fails closed on `src/ui-app/tests/mobile-hub-add-server-stale.test.ts`, a file ad… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T14:56:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T14:56:25Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Still blocked, with nothing changed since my last five reports. I'm not handing off, because the merge gate would fail again. **Blocker:** the secret scan fails closed on `src/ui-app/tests/mobile-hub-add-server-stale.test.ts`, a file added… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T15:01:21Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T15:01:26Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Still blocked, and nothing has changed since my last six reports. I'm not handing off, because the merge gate would fail again. **Blocker:** the secret scan fails closed on `src/ui-app/tests/mobile-hub-add-server-stale.test.ts`, a file add… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T15:01:41Z · status active→review
+- 2026-12-22T15:01:41Z · note: close-out failed — restored review status for retry (#0838)
+- 2026-12-22T15:01:42Z · note: handoff requested (cli)
+- 2026-12-22T15:06:21Z · CTO nudge: held — handoff gate is running
+- 2026-12-22T15:22:36Z · message_queued at 2026-12-22T15:22:36.505Z
+- 2026-12-22T15:22:36Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1379.md
+- 2026-12-22T15:22:37Z · message_delivered: 1 message(s)
+- 2026-12-22T15:22:50Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: I rewrote the missing engineering report draft at `.repoos/engineering-report-drafts/1379.md`, so that handoff failure is fixed. I'm still not requesting handoff, because the close-out gate would fail again. **Blocker:** the secret scan fa… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T15:38:28Z · note: handoff requested (ui-review)
+- 2026-12-22T15:52:54Z · message_queued at 2026-12-22T15:52:54.283Z
+- 2026-12-22T15:52:55Z · handoff failed · ui-review handoff failed at review · the previous engineering report's source commit (e4c97be4a0fc7a242038b683f741581c1e16e13b) is not an ancestor of this round's source, so a round-relative diff base cannot be determined (was the branch rebased or reset?). Restore the branch history that contains the reviewed round before requesting handoff.
+- 2026-12-22T15:52:56Z · message_delivered: 1 message(s)
+- 2026-12-22T16:06:21Z · CTO nudge: held — handoff gate is running
+- 2026-12-22T16:30:23Z · message_queued at 2026-12-22T16:30:23.785Z
+- 2026-12-22T16:30:27Z · message_delivered: 1 message(s)
+- 2026-12-22T16:30:34Z · engineer stopped by request
+- 2026-12-22T16:30:36Z · held, held-reason, held-at

@@ -1,0 +1,39 @@
+---
+id: "1381"
+title: Secret scan fails on a file added then deleted on the same branch
+type: bug
+status: active
+priority: p1
+area: core
+assigned_to: ai
+created_by: t@t
+branch: feat/secret-scan-fails-on-a-file-added-then-d
+created_at: "2026-12-22T15:27:39Z"
+updated_at: "2026-12-22T15:50:21Z"
+---
+## Why
+#1379 failed close-out ten times on 2026-12-22. The branch added a test file in one commit and deleted it in the next. The branch-artifacts step then reported: Secret scan did not finish (fail-closed): src/ui-app/tests/mobile-hub-add-server-stale.test.ts: could not read blob at adding commit (.repoos/logs/integration/1379-1.log). See gitAddingCommitForPath / readBranchIntroducedBlob in src/core/branch-artifact-guard.ts. The pre-squash branch is kept at refs/backup/1379-before-squash.
+
+The handoff and review also passed, so the failure only appeared at close-out.
+
+## Acceptance criteria
+- A branch that adds a file and later deletes it passes the scan when the content is clean, including in the close-out merge candidate.
+- The added-then-deleted content is still scanned: a secret in it still fails.
+- The same check runs before review sign-off (handoff or repoos landable), so it cannot first appear at close-out.
+- A regression test covers each of the above.
+
+## Notes for AI
+Stay fail-closed for blobs that are really unreadable. Find the actual reason the blob read fails before changing it.
+
+## Problem
+#1379 failed close-out repeatedly on 2026-12-22. The branch added a test file in one commit and deleted it in the next, and the branch-artifacts secret scan failed closed: could not read blob at adding commit. Review had already passed.
+
+## Activity
+
+- 2026-12-22T15:27:39Z · created · t@t
+- 2026-12-22T15:27:40Z · needs_input
+- 2026-12-22T15:27:55Z · body: Problem (added)
+- 2026-12-22T15:27:55Z · needs_input
+- 2026-12-22T15:37:56Z · status inbox→ready
+- 2026-12-22T15:38:02Z · status ready→active, branch
+- 2026-12-22T15:50:21Z · body
