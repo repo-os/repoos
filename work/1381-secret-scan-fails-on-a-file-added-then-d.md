@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-22T17:34:49.138Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 155091efa"
 id: "1381"
 title: Secret scan fails on a file added then deleted on the same branch
 type: bug
@@ -64,3 +66,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-22T17:10:09Z · CTO nudge: held — handoff gate is running
 - 2026-12-22T17:34:45Z · message_queued at 2026-12-22T17:34:45.995Z
 - 2026-12-22T17:34:48Z · message_delivered: 1 message(s)
+
