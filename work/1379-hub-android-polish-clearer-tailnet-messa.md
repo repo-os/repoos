@@ -117,3 +117,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T08:33:17Z · note: handoff requested (ui-review)
 - 2026-12-22T08:37:19Z · status active→review
 - 2026-12-22T08:37:20Z · message_queued at 2026-12-22T08:37:20.061Z
+- 2026-12-22T08:37:20Z · note: shots: skipped — visible change, no screenshots — the diff (23 changed paths) matches no capture target; configure a target or record a manual visual check
