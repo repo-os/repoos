@@ -164,3 +164,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T15:01:42Z · note: handoff requested (cli)
 - 2026-12-22T15:06:21Z · CTO nudge: held — handoff gate is running
 - 2026-12-22T15:22:36Z · message_queued at 2026-12-22T15:22:36.505Z
+- 2026-12-22T15:22:36Z · handoff failed · task-file handoff failed at review · Engineering report draft is missing: .repoos/engineering-report-drafts/1379.md
