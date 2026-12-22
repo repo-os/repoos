@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-21T22:42:08Z"
+updated_at: "2026-12-22T02:31:18Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-21T22:21:06.676Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 3
