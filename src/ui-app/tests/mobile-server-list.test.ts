@@ -687,6 +687,8 @@ describe("mobile tailnet discovery message", () => {
 describe("mobile Hub touch targets", () => {
   it("keeps settings actions and the device-lock switch at the 48px target", () => {
     expect(hubStyles).toMatch(/\.settings-action\s*\{[^}]*min-height:\s*var\(--shell-touch\)/s);
-    expect(hubStyles).toMatch(/\.switch\s*\{[^}]*height:\s*var\(--shell-touch\)/s);
+    // A 32px track with 8px of extra hit area above and below is 48px to the finger.
+    expect(hubStyles).toMatch(/\.switch\s*\{[^}]*height:\s*32px/s);
+    expect(hubStyles).toMatch(/\.switch::before\s*\{[^}]*inset:\s*-8px 0/s);
   });
 });
