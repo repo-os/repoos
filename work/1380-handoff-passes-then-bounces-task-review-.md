@@ -3,9 +3,6 @@ id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — the code fix is sound, but the acceptance-criterion-1 integration test never exercises the queued message and its no-sp…"
 priority: p1
 area: core
 assigned_to: ai
@@ -89,3 +86,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-22T04:43:53Z · note: shots: skipped — Docs site skipped: no docs shot declared
 - 2026-12-22T04:48:05Z · message_queued at 2026-12-22T04:48:05.054Z
 - 2026-12-22T04:48:06Z · note: review pass 4: good to go
+- 2026-12-22T04:48:06Z · needs_input
