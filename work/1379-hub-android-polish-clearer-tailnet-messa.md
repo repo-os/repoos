@@ -2,7 +2,7 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: review
+status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: "`needs some work` — offline/certificate Save anyway missing, paste button breaks 48dp target, emulator evidence missing."
@@ -16,7 +16,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T07:26:37Z"
+updated_at: "2026-12-22T07:26:41Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -107,3 +107,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T07:26:22Z · model_override
 - 2026-12-22T07:26:35Z · review_cli_override, review_model_override
 - 2026-12-22T07:26:37Z · review_model_override
+- 2026-12-22T07:26:41Z · status review→active
