@@ -131,3 +131,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T11:38:33Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-22T11:38:39Z · message_delivered: 1 message(s)
 - 2026-12-22T12:11:20Z · message_queued at 2026-12-22T12:11:20.597Z
+- 2026-12-22T12:11:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
