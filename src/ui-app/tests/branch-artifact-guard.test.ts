@@ -243,30 +243,33 @@ describe("branch diff guard", () => {
   it.each([
     ["clean content passes", "clean content\n", "passed"],
     ["secret content fails", fakeStripeTestSecret(), "failed"],
-  ] as const)("scans add/delete content in a merged candidate: %s", async (_label, content, expected) => {
-    const root = mkdtempSync(join(tmpdir(), "repoos-merge-deleted-"));
-    dirs.push(root);
-    initRepo(root);
-    git(root, "checkout", "-q", "-b", "feat/add-delete");
-    writeFileSync(join(root, "candidate.txt"), content);
-    git(root, "add", "candidate.txt");
-    git(root, "commit", "-qm", "add candidate");
-    git(root, "rm", "-f", "candidate.txt");
-    git(root, "commit", "-qm", "delete candidate");
-    git(root, "checkout", "-q", "main");
-    writeFileSync(join(root, "README.md"), "main advanced\n");
-    git(root, "commit", "-qam", "advance main");
-    git(root, "merge", "--no-ff", "-qm", "merge feature", "feat/add-delete");
+  ] as const)(
+    "scans add/delete content in a merged candidate: %s",
+    async (_label, content, expected) => {
+      const root = mkdtempSync(join(tmpdir(), "repoos-merge-deleted-"));
+      dirs.push(root);
+      initRepo(root);
+      git(root, "checkout", "-q", "-b", "feat/add-delete");
+      writeFileSync(join(root, "candidate.txt"), content);
+      git(root, "add", "candidate.txt");
+      git(root, "commit", "-qm", "add candidate");
+      git(root, "rm", "-f", "candidate.txt");
+      git(root, "commit", "-qm", "delete candidate");
+      git(root, "checkout", "-q", "main");
+      writeFileSync(join(root, "README.md"), "main advanced\n");
+      git(root, "commit", "-qam", "advance main");
+      git(root, "merge", "--no-ff", "-qm", "merge feature", "feat/add-delete");
 
-    const cfg = loadConfig(root);
-    const outcome = await stepBranchArtifacts({
-      repoRoot: root,
-      cfg: { ...cfg, root },
-      changedRef: "main~1",
-    } as Parameters<typeof stepBranchArtifacts>[0]);
-    expect(outcome.status).toBe(expected);
-    if (expected === "failed") expect(outcome.detail).toMatch(/Secret pattern/);
-  });
+      const cfg = loadConfig(root);
+      const outcome = await stepBranchArtifacts({
+        repoRoot: root,
+        cfg: { ...cfg, root },
+        changedRef: "main~1",
+      } as Parameters<typeof stepBranchArtifacts>[0]);
+      expect(outcome.status).toBe(expected);
+      if (expected === "failed") expect(outcome.detail).toMatch(/Secret pattern/);
+    },
+  );
 
   it("fails when more paths are added than maxScanFiles", () => {
     const root = mkdtempSync(join(tmpdir(), "repoos-scan-cap-"));
