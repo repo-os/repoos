@@ -139,7 +139,8 @@ function isSelected(key: string): boolean {
         v-if="!busy && !projectServers.length && !failedServers.length && !message && !error"
         class="hint"
       >
-        No RepoOS servers answered from this server's tailnet.
+        This server didn't find any RepoOS servers on its tailnet. Add a server by URL to connect
+        directly.
       </p>
     </div>
 

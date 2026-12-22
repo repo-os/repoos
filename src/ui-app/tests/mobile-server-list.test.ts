@@ -93,7 +93,8 @@ describe("mobile hub server list", () => {
 
     expect(wrapper.find('[data-testid="hub-empty-state"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="hub-find-tailnet"]').exists()).toBe(false);
-    expect(wrapper.find('[data-testid="hub-add-server"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="hub-empty-add"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="hub-empty-find"]').text()).toContain("Find on tailnet");
   });
 
   it("shows distinct accessible status glyphs and keeps the rows scrollable", () => {
@@ -129,6 +130,7 @@ describe("mobile hub server list", () => {
         busy: false,
         validating: false,
         error: "",
+        canDiscover: true,
         platform: "android",
       },
     });
@@ -143,6 +145,26 @@ describe("mobile hub server list", () => {
     expect(wrapper.emitted("back")).toHaveLength(1);
     await wrapper.find('[data-testid="hub-find-tailnet"]').trigger("click");
     expect(wrapper.emitted("discover")).toHaveLength(1);
+  });
+
+  it("disables tailnet discovery when no saved server can search", async () => {
+    const wrapper = mount(AddServerView, {
+      props: {
+        mode: "add",
+        name: "",
+        url: "",
+        busy: false,
+        validating: false,
+        error: "",
+        canDiscover: false,
+        platform: "android",
+      },
+    });
+    const find = wrapper.find('[data-testid="hub-find-tailnet"]');
+    expect((find.element as HTMLButtonElement).disabled).toBe(true);
+    expect(find.text()).toContain("Save a server first");
+    await find.trigger("click");
+    expect(wrapper.emitted("discover")).toBeUndefined();
   });
 
   it.each([
@@ -507,7 +529,8 @@ describe("mobile tailnet discovery message", () => {
     expect(refreshing.text()).not.toContain("Nothing left to add");
 
     const done = mountDiscovery({ busy: false });
-    expect(done.text()).toContain("No RepoOS servers answered");
+    expect(done.text()).toContain("This server didn't find any RepoOS servers");
+    expect(done.text()).toContain("Add a server by URL");
   });
 
   it("renders discovery results as visible list content", () => {
@@ -658,5 +681,14 @@ describe("mobile tailnet discovery message", () => {
     expect(group.text()).toContain("SSH is off on muse");
     expect(wrapper.find('[data-testid="hub-tailnet-result"]').exists()).toBe(false);
     expect(wrapper.text()).not.toContain("Every server found is already saved");
+  });
+});
+
+describe("mobile Hub touch targets", () => {
+  it("keeps settings actions and the device-lock switch at the 48px target", () => {
+    expect(hubStyles).toMatch(/\.settings-action\s*\{[^}]*min-height:\s*var\(--shell-touch\)/s);
+    // A 32px track with 8px of extra hit area above and below is 48px to the finger.
+    expect(hubStyles).toMatch(/\.switch\s*\{[^}]*height:\s*32px/s);
+    expect(hubStyles).toMatch(/\.switch::before\s*\{[^}]*inset:\s*-8px 0/s);
   });
 });

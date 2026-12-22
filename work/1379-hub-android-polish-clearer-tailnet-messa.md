@@ -1,12 +1,11 @@
 ---
-last_close_out_gate_ms: 822648
-last_close_out_gate_at: "2026-12-22T17:09:48.650Z"
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: review
+status: done
 priority: p2
 area: mobile
+merged_commit: 39fff8b79532a476a942d3f401db0af49f32c6b1
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
@@ -16,6 +15,8 @@ review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
 updated_at: "2026-12-22T17:09:48Z"
+last_close_out_gate_ms: 822648
+last_close_out_gate_at: "2026-12-22T17:09:48.650Z"
 review_passes: 7
 last_check_failure: "repoos check at 2026-12-22T16:30:29.761Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 15af18e24"
 close_out_repair_count: 2

@@ -1,0 +1,12 @@
+{
+  "taskId": "1379",
+  "round": 7,
+  "at": "2026-12-22T16:54:22.298Z",
+  "agent": "claude code",
+  "model": "sonnet",
+  "branch": "feat/hub-android-polish-clearer-tailnet-messa",
+  "baseSha": "f3e646fb26454aacebbaca9fd46f61ce9a4191ca",
+  "sourceSha": "a445d30a07d875640f0c3144ea155835c633bc8e",
+  "wordCount": 112,
+  "markdown": "## TL;DR\nThe reviewed code, with the branch history restored and a small source-level test for the out-of-date add-server attempt.\n\n## Work and rationale\nClose-out failed because a test file was added and then deleted on this branch. The file is now present again with a test that only reads source, so it needs no mobile packages. The earlier review rounds stay in the branch history.\n\n## Approaches tried\nSquashing the branch passed the secret scan but removed the previous round's source commit, which review requires.\n\n## Challenges and blockers\nThe scanner behavior is filed as #1381 and the missing alert as #1382.\n\n## Key learnings\nThe new test checks wiring in the source, not behavior.\n\n## Generated change summary\n\nBase tree: `f3e646fb26454aacebbaca9fd46f61ce9a4191ca`\nSource tree: `a952c70e1777d87ab6fb9a10a8e9a7bd727d7d28`\n\n- A src/ui-app/tests/mobile-hub-add-server-stale.test.ts: +27 / −0\n- A work/1381-secret-scan-fails-on-a-file-added-then-d.md: +39 / −0\n- A work/1382-repeated-identical-close-out-failure-mus.md: +36 / −0"
+}

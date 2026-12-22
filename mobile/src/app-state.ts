@@ -6,7 +6,12 @@
 import { ref, computed } from "vue";
 import type { ServerEntry, LockSettings, ReachabilityState } from "./types";
 import * as store from "./store";
-import { validateServer, serverUrlOf, serverUrlProblem } from "./reachability";
+import {
+  validateServer,
+  serverUrlOf,
+  serverUrlProblem,
+  maySaveServerAfterCheck,
+} from "./reachability";
 import { duplicateNameProblem, duplicateUrlProblem } from "./server-entries";
 import {
   fetchTailnetServers,
@@ -139,13 +144,19 @@ function uuid(): string {
 export interface AddResult {
   server?: ServerEntry;
   error?: string;
+  saveAnywayAvailable?: boolean;
 }
 
 /**
  * Add a server after validating HTTPS + reachability. Returns the new entry
  * or an error string. The caller persists via `persist()`.
  */
-export async function addServer(name: string, url: string): Promise<AddResult> {
+export async function addServer(
+  name: string,
+  url: string,
+  saveAnyway = false,
+  isCurrent: () => boolean = () => true,
+): Promise<AddResult> {
   const serverUrl = serverUrlOf(url);
   if (!serverUrl) return { error: serverUrlProblem(url) ?? "Enter a server URL." };
   const urlError = duplicateUrlProblem(servers.value, serverUrl);
@@ -155,7 +166,14 @@ export async function addServer(name: string, url: string): Promise<AddResult> {
   if (nameError) return { error: nameError };
   // Duplicates are refused before the network check, so a repeat never waits on a server.
   const reach = await validateServer(url);
-  if (!reach.ok) return { error: reach.error ?? "Can't reach that server." };
+  // The form can change or be left while the check runs; save nothing then.
+  if (!isCurrent()) return {};
+  if (!maySaveServerAfterCheck(reach, saveAnyway)) {
+    return {
+      error: reach.error ?? "Can’t reach that server.",
+      saveAnywayAvailable: reach.saveAnywayAvailable === true,
+    };
+  }
 
   const entry: ServerEntry = {
     id: uuid(),
@@ -181,7 +199,7 @@ export async function discoverTailnet(): Promise<void> {
       status: "ready",
       trustedName: "",
       trustedUrl: "",
-      message: "Add one server you trust before finding others on your tailnet.",
+      message: "Save a server first. Hub uses it to check for other servers on its tailnet.",
       error: "",
       rows: [],
       results: [],
@@ -209,10 +227,12 @@ export async function discoverTailnet(): Promise<void> {
       trustedName: trusted.name,
       trustedUrl: trusted.url,
       message:
-        fixtureState === "results" ? tailnetDiscoveryMessage(results, selectable.length, "") : "",
+        fixtureState === "results"
+          ? tailnetDiscoveryMessage(results, selectable.length, "", trusted.name)
+          : "",
       error:
         fixtureState === "error"
-          ? "The trusted server couldn't check its tailnet right now. Try again or add a server by URL."
+          ? `${trusted.name} couldn't check its tailnet right now. Try again or add a server by URL.`
           : "",
       rows,
       results,
@@ -244,7 +264,12 @@ export async function discoverTailnet(): Promise<void> {
   }
   const results = mergeTailnetResults(outcome.servers, servers.value);
   const selectable = results.filter((result) => result.selectable);
-  const message = tailnetDiscoveryMessage(results, selectable.length, outcome.message);
+  const message = tailnetDiscoveryMessage(
+    results,
+    selectable.length,
+    outcome.message,
+    trusted.name,
+  );
   discovery.value = {
     status: "ready",
     trustedName: trusted.name,

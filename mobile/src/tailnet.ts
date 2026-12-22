@@ -68,12 +68,14 @@ export function tailnetDiscoveryMessage(
   results: DiscoveredServer[],
   selectableCount: number,
   serverMessage?: string,
+  serverName?: string,
 ): string {
   if (serverMessage) return serverMessage;
-  if (results.length === 0) return "No RepoOS servers were found on the tailnet from this server.";
+  if (results.length === 0)
+    return `${serverName?.trim() || "This server"} didn't find any RepoOS servers on its tailnet. Add a server by URL to connect directly.`;
   const hasProjects = results.some((result) => !result.note?.startsWith("Unreachable"));
   if (selectableCount === 0 && hasProjects)
-    return "Every server found is already saved or can't be added yet.";
+    return "Every server found is already saved or needs HTTPS. Add another server by URL if needed.";
   return "";
 }
 
@@ -87,6 +89,11 @@ function outdatedMessage(label: string): string {
     `${label} is running an older RepoOS that can't list tailnet servers yet. ` +
     "Update RepoOS on that machine, or add servers by URL."
   );
+}
+
+function namedMessage(label: string, message: string): string {
+  if (message.startsWith(`${label}:`) || message.startsWith(`${label} `)) return message;
+  return `${label}: ${message}`;
 }
 
 /** Normalize a discovered URL for display, allowing `http://` rows so Hub can
@@ -299,7 +306,11 @@ export async function fetchTailnetServers(
 ): Promise<TailnetFetchResult> {
   const serverBase = serverUrlOf(serverUrl);
   if (!serverBase) {
-    return { kind: "error", message: "That server needs an HTTPS URL." };
+    const name = options.serverName?.trim() || serverUrl;
+    return {
+      kind: "error",
+      message: `${name} needs an HTTPS address. Remove it and add it again with https://.`,
+    };
   }
   const fetchImpl = options.fetchImpl ?? fetch;
   const label = options.serverName?.trim() || serverBase.replace(/^https:\/\//, "");
@@ -320,18 +331,23 @@ export async function fetchTailnetServers(
       return {
         kind: "auth",
         message:
-          "This server needs a signed-in session before it can list your tailnet. " +
-          "Open the server in a browser, sign in, and use the web Hub from that same origin — " +
-          "or add a server manually.",
+          `${label} needs a signed-in session before it can list your tailnet. ` +
+          `Sign in on that server and try again, or add a server by URL.`,
       };
     }
     if (res.status === 404) {
       return { kind: "outdated", message: outdatedMessage(label) };
     }
     if (!res.ok) {
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        return {
+          kind: "error",
+          message: `${label} is temporarily unavailable (HTTP ${res.status}). Try again later, or add a server by URL.`,
+        };
+      }
       return {
         kind: "error",
-        message: `The server answered ${res.status}. Add a server manually, or try again later.`,
+        message: `${label} answered with HTTP ${res.status}, so tailnet discovery couldn't run. Try again, or add a server by URL.`,
       };
     }
     let body: TailnetPayload | null = null;
@@ -365,7 +381,12 @@ export async function fetchTailnetServers(
         }
         if (done) break;
       }
-      if (streamError) return { kind: "error", message: streamError };
+      if (streamError) {
+        return {
+          kind: "error",
+          message: `${namedMessage(label, streamError)} Try again, or add a server by URL.`,
+        };
+      }
     } else {
       body = (await res.json().catch(() => null)) as TailnetPayload | null;
     }
@@ -375,9 +396,12 @@ export async function fetchTailnetServers(
     if (body.disabled) {
       return {
         kind: "disabled",
-        message:
-          body.reason ??
-          "Tailnet discovery is turned off on this server. Add a server manually instead.",
+        message: namedMessage(
+          label,
+          body.reason
+            ? `${body.reason}${/add (another )?server by url/i.test(body.reason) ? "" : " Add a server by URL instead."}`
+            : "has tailnet discovery turned off. Add another server by URL instead.",
+        ),
       };
     }
     return {
@@ -388,11 +412,11 @@ export async function fetchTailnetServers(
         ? {
             message:
               body.discoverySource === "configured-hosts"
-                ? "This server's Tailscale discovery isn't available; it listed servers from its configured hosts instead."
+                ? `${label} can’t use Tailscale discovery, so it checked its configured hosts instead. Add another server by URL if it isn’t listed.`
                 : body.discoverySource === "local-only"
-                  ? "This server's Tailscale discovery isn't available and it has no configured hosts, so only its local servers were listed."
+                  ? `${label} can’t use Tailscale discovery and has no other hosts configured. Add another server by URL.`
                   : // Older server: the source is unknowable, so no claim either way.
-                    "This server's Tailscale discovery isn't available; it used its configured hosts or listed local servers only.",
+                    `${label} can’t use Tailscale discovery, so it checked the hosts available to it. Add another server by URL if it isn’t listed.`,
           }
         : {}),
     };
@@ -401,8 +425,8 @@ export async function fetchTailnetServers(
     return {
       kind: "error",
       message: aborted
-        ? "The server took too long to answer. Try again, or add a server manually."
-        : "Couldn't reach that server. Try again, or add a server manually.",
+        ? `${label} took too long to answer. Try again, or add a server by URL.`
+        : `${label} couldn't be reached. Check your connection and try again, or add a server by URL.`,
     };
   } finally {
     clearTimeout(timer);

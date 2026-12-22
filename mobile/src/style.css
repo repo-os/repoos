@@ -5,7 +5,7 @@
   --shell-accent-fg: var(--btn-primary-color, var(--primary-foreground));
   --shell-danger: var(--destructive, var(--red));
   --shell-danger-tint: var(--red-tint);
-  --shell-touch: var(--touch-target, 44px);
+  --shell-touch: max(48px, var(--touch-target, 44px));
 }
 
 * {
@@ -478,7 +478,7 @@ select {
 }
 
 .reachability.unreachable {
-  color: var(--shell-danger);
+  color: var(--txt-dim);
 }
 
 .reach-dot {
@@ -810,6 +810,9 @@ select {
   min-height: 76px;
   margin-bottom: 10px;
 }
+.discovery-entry:disabled {
+  opacity: 0.55;
+}
 .discovery-entry-icon {
   width: 42px;
   height: 42px;
@@ -859,14 +862,15 @@ select {
   position: relative;
 }
 .url-input-wrap input {
-  padding-right: 52px;
+  padding-right: 56px;
 }
 .paste-url {
   position: absolute;
-  right: 5px;
-  top: 5px;
-  width: 40px;
-  height: 40px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
   border-radius: 10px;
   display: grid;
   place-items: center;
@@ -968,6 +972,13 @@ select {
 
 .switch.on {
   background: var(--primary, var(--cyan));
+}
+
+/* The track stays slim; the tap target around it meets the touch size. */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
 }
 
 .knob {
@@ -1189,11 +1200,114 @@ select {
   margin-top: 22px;
 }
 .settings-action {
-  min-height: 44px;
+  min-height: var(--shell-touch);
   padding: 0 14px;
   border: 1px solid currentColor;
   border-radius: 10px;
   background: transparent;
   color: inherit;
   font: inherit;
+}
+
+/* Clear touch feedback and first-run actions, using the active theme tokens. */
+button:not(:disabled) {
+  transition:
+    transform 120ms ease,
+    filter 120ms ease,
+    background-color 120ms ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.98);
+  filter: brightness(0.94);
+}
+.empty-state {
+  justify-content: flex-start;
+  padding-top: clamp(32px, 10vh, 88px);
+}
+.empty-actions {
+  width: min(100%, 340px);
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.empty-actions .btn-primary,
+.empty-actions .btn-ghost {
+  width: 100%;
+  min-height: 48px;
+}
+.empty-actions .hint {
+  text-align: center;
+}
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.theme-picker legend {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.theme-swatch {
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 11px;
+}
+.theme-swatch.active {
+  border-color: var(--primary, var(--cyan));
+  box-shadow: 0 0 0 1px var(--primary, var(--cyan));
+}
+.theme-swatch-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 2px solid var(--panel-solid);
+  outline: 1px solid var(--border);
+}
+.save-anyway {
+  width: 100%;
+  margin-top: 4px;
+}
+.discovery-entry,
+.discovery-card,
+.back-btn,
+.manual-url-link,
+.cancel-form,
+.paste-url,
+.theme-swatch {
+  min-height: 48px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled) {
+    transition: none;
+  }
+}
+
+.main-pane > * {
+  animation: screen-arrive 160ms ease-out;
+}
+@keyframes screen-arrive {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-pane > * {
+    animation: none;
+  }
 }
