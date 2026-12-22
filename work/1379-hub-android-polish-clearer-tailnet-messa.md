@@ -2,7 +2,7 @@
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: review
+status: active
 priority: p2
 area: mobile
 assigned_to: ai
