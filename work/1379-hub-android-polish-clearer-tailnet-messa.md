@@ -11,10 +11,10 @@ area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
-cli_override: claude code
+cli_override: opencode
 model_override: default
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T07:24:44Z"
+updated_at: "2026-12-22T07:24:58Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -100,3 +100,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T21:15:41Z · needs_input
 - 2026-12-21T22:21:03Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-22T07:24:44Z · cli_override, model_override
+- 2026-12-22T07:24:58Z · cli_override
