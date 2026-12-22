@@ -859,14 +859,15 @@ select {
   position: relative;
 }
 .url-input-wrap input {
-  padding-right: 52px;
+  padding-right: 56px;
 }
 .paste-url {
   position: absolute;
-  right: 5px;
-  top: 5px;
-  width: 40px;
-  height: 40px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
   border-radius: 10px;
   display: grid;
   place-items: center;

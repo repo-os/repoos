@@ -335,7 +335,7 @@ export async function fetchTailnetServers(
       return { kind: "outdated", message: outdatedMessage(label) };
     }
     if (!res.ok) {
-      if (res.status === 502 || res.status === 503) {
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
         return {
           kind: "error",
           message: `${label} is temporarily unavailable (HTTP ${res.status}). Try again later, or add a server by URL.`,

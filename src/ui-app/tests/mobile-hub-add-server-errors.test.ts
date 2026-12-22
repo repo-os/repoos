@@ -126,39 +126,48 @@ describe("add-server reachability problems", () => {
     expect(result.error).toContain(reason);
   });
 
-  it("doesn't offer an offline save for an unclassified WebView fetch failure", async () => {
+  it("offers Save anyway for an unclassified WebView fetch failure (offline or certificate)", async () => {
     const fetchImpl = vi.fn(async () => {
       throw new TypeError("Failed to fetch");
     });
     const result = await validateServer("https://offline.example.test", 500, fetchImpl);
     expect(result).toMatchObject({
       ok: false,
-      saveAnywayAvailable: false,
+      saveAnywayAvailable: true,
       error:
-        "Can't reach that server right now. Check the address and your connection, then try again.",
+        "Couldn't verify that server. It may be offline, the address may be wrong, or its certificate isn't trusted by this phone. Check the address and your connection, or save it and check again later.",
     });
   });
 
-  it("offers Save anyway for a temporary 503, but not for other HTTP failures", async () => {
+  it("offers Save anyway for temporary 503/504 and HTTP 500, but not for a 404", async () => {
+    for (const status of [502, 504]) {
+      const r = await validateServer("https://offline.example.test", 500, healthy({}, status));
+      expect(r).toMatchObject({ ok: false, saveAnywayAvailable: true });
+      expect(r.error).toContain("temporarily unavailable");
+    }
     const unavailable = await validateServer("https://offline.example.test", 500, healthy({}, 503));
     expect(unavailable).toMatchObject({ ok: false, saveAnywayAvailable: true });
     expect(unavailable.error).toContain("temporarily unavailable");
 
-    const invalid = await validateServer("https://wrong.example.test", 500, healthy({}, 500));
+    const broken = await validateServer("https://wrong.example.test", 500, healthy({}, 500));
+    expect(broken).toMatchObject({ ok: false, saveAnywayAvailable: true });
+    expect(broken.error).toContain("error on its side");
+
+    const invalid = await validateServer("https://wrong.example.test", 500, healthy({}, 404));
     expect(invalid).toMatchObject({ ok: false, saveAnywayAvailable: false });
     expect(invalid.error).toContain("isn't a RepoOS server");
   });
 
-  it("treats certificate-like fetch messages as unclassified in WebView", async () => {
+  it("treats certificate-like fetch messages as unclassified in WebView but still savable", async () => {
     const fetchImpl = vi.fn(async () => {
       throw new TypeError("TLS certificate is self-signed");
     });
     const result = await validateServer("https://unsafe.example.test", 500, fetchImpl);
     expect(result).toMatchObject({
       ok: false,
-      saveAnywayAvailable: false,
+      saveAnywayAvailable: true,
       error:
-        "Can't reach that server right now. Check the address and your connection, then try again.",
+        "Couldn't verify that server. It may be offline, the address may be wrong, or its certificate isn't trusted by this phone. Check the address and your connection, or save it and check again later.",
     });
   });
 
