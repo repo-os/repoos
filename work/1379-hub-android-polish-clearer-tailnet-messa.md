@@ -1,4 +1,5 @@
 ---
+close_out_repair_count: 1
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
@@ -123,3 +124,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T11:01:09Z · note: close-out repair: gate-failure
 - 2026-12-22T11:01:09Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-22T11:01:10Z · message_delivered: 2 message(s)
+
