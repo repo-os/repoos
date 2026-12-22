@@ -1,8 +1,9 @@
 ---
+close_out_repair_count: 2
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: review
+status: active
 priority: p2
 area: mobile
 assigned_to: ai
@@ -13,9 +14,8 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T12:18:32Z"
-close_out_repair_count: 1
-review_passes: 5
+updated_at: "2026-12-22T14:26:35Z"
+review_passes: 6
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -124,4 +124,24 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T11:01:09Z · note: close-out repair: gate-failure
 - 2026-12-22T11:01:09Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-22T11:01:10Z · message_delivered: 2 message(s)
-- 2026-12-22T12:18:32Z · status active→review
+- 2026-12-22T11:12:13Z · body
+- 2026-12-22T11:30:12Z · body
+- 2026-12-22T11:35:32Z · message_queued at 2026-12-22T11:35:32.723Z
+- 2026-12-22T11:36:19Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-22T11:38:33Z · watchdog: restarting engineer because a queued message waited 3m with no live process
+- 2026-12-22T11:38:39Z · message_delivered: 1 message(s)
+- 2026-12-22T12:11:20Z · message_queued at 2026-12-22T12:11:20.597Z
+- 2026-12-22T12:11:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T12:14:25Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-22T12:14:26Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code 143) · last assistant: The scoped check is running again, and I'll hand off only if it comes back green. · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
+- 2026-12-22T12:14:27Z · message_delivered: 1 message(s)
+- 2026-12-22T12:16:20Z · CTO nudge: held — handoff gate is running
+- 2026-12-22T12:18:33Z · status active→review
+- 2026-12-22T12:18:33Z · message_queued at 2026-12-22T12:18:33.798Z
+- 2026-12-22T12:18:34Z · note: shots: skipped — visible change, no screenshots — the diff (25 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-22T12:19:14Z · note: review pass 6: good to go
+- 2026-12-22T14:26:34Z · status review→active
+- 2026-12-22T14:26:34Z · note: close-out repair: gate-failure
+- 2026-12-22T14:26:35Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-22T14:26:35Z · message_delivered: 1 message(s)
+
