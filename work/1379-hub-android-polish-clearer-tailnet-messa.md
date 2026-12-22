@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T15:01:41Z"
+updated_at: "2026-12-22T15:01:42Z"
 close_out_repair_count: 2
 review_passes: 6
 review_rounds: 2
@@ -161,3 +161,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T15:01:26Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: Still blocked, and nothing has changed since my last six reports. I'm not handing off, because the merge gate would fail again. **Blocker:** the secret scan fails closed on `src/ui-app/tests/mobile-hub-add-server-stale.test.ts`, a file add… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
 - 2026-12-22T15:01:41Z · status active→review
 - 2026-12-22T15:01:41Z · note: close-out failed — restored review status for retry (#0838)
+- 2026-12-22T15:01:42Z · note: handoff requested (cli)
