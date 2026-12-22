@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T15:52:56Z"
+updated_at: "2026-12-22T16:06:21Z"
 close_out_repair_count: 2
 review_passes: 6
 review_rounds: 2
@@ -171,3 +171,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T15:52:54Z · message_queued at 2026-12-22T15:52:54.283Z
 - 2026-12-22T15:52:55Z · handoff failed · ui-review handoff failed at review · the previous engineering report's source commit (e4c97be4a0fc7a242038b683f741581c1e16e13b) is not an ancestor of this round's source, so a round-relative diff base cannot be determined (was the branch rebased or reset?). Restore the branch history that contains the reviewed round before requesting handoff.
 - 2026-12-22T15:52:56Z · message_delivered: 1 message(s)
+- 2026-12-22T16:06:21Z · CTO nudge: held — handoff gate is running
