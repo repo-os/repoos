@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T16:54:24Z"
+updated_at: "2026-12-22T16:54:28Z"
 last_check_failure: "repoos check at 2026-12-22T16:30:29.761Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 15af18e24"
 close_out_repair_count: 2
 review_passes: 6
@@ -182,3 +182,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T16:53:54Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-22T16:54:23Z · status active→review
 - 2026-12-22T16:54:24Z · message_queued at 2026-12-22T16:54:24.475Z
+- 2026-12-22T16:54:28Z · note: shots: skipped — visible change, no screenshots — the diff (28 changed paths) matches no capture target; configure a target or record a manual visual check
