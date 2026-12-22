@@ -16,7 +16,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T07:55:59Z"
+updated_at: "2026-12-22T07:56:00Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -111,3 +111,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T07:26:52Z · message_delivered: 1 message(s)
 - 2026-12-22T07:55:59Z · status active→review
 - 2026-12-22T07:55:59Z · message_queued at 2026-12-22T07:55:59.828Z
+- 2026-12-22T07:56:00Z · note: shots: skipped — visible change, no screenshots — the diff (23 changed paths) matches no capture target; configure a target or record a manual visual check
