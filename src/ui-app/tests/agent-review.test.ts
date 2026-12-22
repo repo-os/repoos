@@ -366,17 +366,53 @@ describe("agent review before human sign-off (#0101)", () => {
     const fx = makeFixture(printReport);
     await withServer(fx, async (server) => {
       const task = await taskWithWorktree(server, fx, "Review me");
-
+      const sessionAt = new Date().toISOString();
+      const sessionsDir = join(fx.root, ".repoos", "sessions");
+      mkdirSync(sessionsDir, { recursive: true });
+      writeFileSync(
+        join(sessionsDir, `${task.id}.json`),
+        JSON.stringify({
+          version: 1,
+          lines: [],
+          engine: "opencode",
+          workdir: task.worktree,
+          createdAt: sessionAt,
+          agent: "engineer",
+          model: "default",
+          cli: "opencode",
+          updatedAt: sessionAt,
+        }),
+      );
+      const queuedPath = join(fx.root, ".repoos", "queued-messages.json");
       await requestReview(server, task.id, task.absPath);
 
       const reportFile = join(fx.root, ".repoos", "reviews", `${task.id}.md`);
+      await waitForAsync(async () => {
+        return reviewAgentSpawns(fx).length === 1;
+      }, "reviewer starts while task is in review");
+      expect((await api(server, "GET", `/api/tasks/${task.id}`)).body.status).toBe("review");
+      // Passing outcomes are recorded in handoff-status.json, never queued as
+      // an engineer message. An idle engineer therefore cannot be resumed by
+      // delivery of the pass notice between the status write and reviewer start.
+      const queuedMessages = existsSync(queuedPath)
+        ? (JSON.parse(readFileSync(queuedPath, "utf8")) as {
+            entries: Array<{ id: string; messages: Array<{ text: string }> }>;
+          })
+        : { entries: [] };
+      expect(queuedMessages.entries.find((entry) => entry.id === task.id)?.messages ?? []).toEqual(
+        [],
+      );
+
       await waitFor(() => existsSync(reportFile), "the review report is written");
 
       // The agent was pointed at the task's own worktree, with permission
       // gating resolved — a prompt nobody can answer would hang the review.
       // --dir was removed in opencode v2; working directory is set via spawn cwd.
-      const spawn = spawns(fx).find((s) => s.args.includes("--auto"));
+      const spawn = reviewAgentSpawns(fx)[0];
       expect(spawn).toBeDefined();
+      expect(reviewAgentSpawns(fx)).toHaveLength(1);
+      expect(spawns(fx)).toEqual([spawn]);
+      expect((await api(server, "GET", `/api/tasks/${task.id}`)).body.status).toBe("review");
       // realpath-normalized: on macOS the fixture's /var path is git's
       // /private/var path, and the review still runs in the right worktree.
       expect(realpathSync(spawn!.cwd)).toBe(realpathSync(task.worktree));

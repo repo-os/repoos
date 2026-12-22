@@ -1,15 +1,25 @@
 ---
+close_out_repair_count: 1
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
-status: review
+status: active
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-polish-clearer-tailnet-messa
+cli_override: claude code
+model_override: sonnet
+review_cli_override: codex
+review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T07:55:58Z"
+updated_at: "2026-12-22T11:01:10Z"
+review_passes: 5
+review_rounds: 2
+routing_switches: 1
+routing_escalations: 1
+last_check_failure: "repoos check at 2026-12-21T18:57:06.167Z: repoos check failed: ui-smoke — UI smoke test failed: Timed out after 45000ms waiting for a visible fixture card .task-card[data-task-id=\"9001\"] after the board fetch settles (waitForFunction: Timeout 45000ms exceeded.)"
 ---
 Nick ran the latest Hub debug build on an Android emulator (Pixel 7, Android 16) and reviewed it. He also saw a confusing tailnet message on his phone.
 
@@ -49,6 +59,69 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-21T12:44:03Z · needs_input
 - 2026-12-21T18:02:11Z · status inbox→ready
 - 2026-12-21T18:02:16Z · status ready→active, branch
+- 2026-12-21T18:07:55Z · body
+- 2026-12-21T18:25:18Z · body
+- 2026-12-21T18:32:07Z · body
+- 2026-12-21T18:53:27Z · CTO nudge: held — handoff gate is running
+- 2026-12-21T18:57:02Z · message_queued at 2026-12-21T18:57:02.632Z
+- 2026-12-21T18:57:05Z · message_delivered: 1 message(s)
+- 2026-12-21T19:08:27Z · message_queued at 2026-12-21T19:08:27.734Z
+- 2026-12-21T19:08:28Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-21T19:11:33Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-21T19:11:35Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The full check has started remote validation and is still running. I’m letting it complete; if the smoke failure reproduces locally, I’ll use its diagnostics to make a durable fixture or readiness fix. · stderr: (empty)
+- 2026-12-21T19:11:36Z · message_delivered: 1 message(s)
+- 2026-12-21T19:13:27Z · message_queued at 2026-12-21T19:13:27.986Z
+- 2026-12-21T19:13:28Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-21T19:16:34Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
+- 2026-12-21T19:16:34Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The isolated smoke rerun passed, including light/dark responsive checks. The failed handoff report is dated earlier than this rerun, so I’m rerunning the required scoped RepoOS check now to get fresh end to end verification before requesti… · stderr: 2026-12-21T19:11:46.056303Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 53865
+- 2026-12-21T19:16:35Z · message_delivered: 1 message(s)
+- 2026-12-21T19:18:27Z · CTO nudge: held — handoff gate is running
 - 2026-12-21T19:21:02Z · status active→review
+- 2026-12-21T19:21:03Z · message_queued at 2026-12-21T19:21:03.032Z
+- 2026-12-21T19:21:03Z · note: shots: skipped — visible change, no screenshots — the diff (11 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-21T19:23:20Z · note: review pass 1: needs some work
+- 2026-12-21T19:23:21Z · message_delivered: 1 message(s)
+- 2026-12-21T19:23:22Z · status review→active
+- 2026-12-21T19:45:11Z · body
+- 2026-12-21T20:06:00Z · body
+- 2026-12-21T20:06:00Z · body
+- 2026-12-21T20:13:27Z · CTO nudge: held — handoff gate is running
+- 2026-12-21T20:17:05Z · status active→review
+- 2026-12-21T20:17:06Z · message_queued at 2026-12-21T20:17:06.110Z
+- 2026-12-21T20:17:06Z · note: shots: skipped — visible change, no screenshots — the diff (17 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-21T20:19:13Z · note: review pass 2: needs some work
+- 2026-12-21T20:19:14Z · message_delivered: 1 message(s)
+- 2026-12-21T20:19:16Z · status review→active
+- 2026-12-21T20:59:00Z · CTO nudge: held — handoff gate is running
+- 2026-12-21T21:13:13Z · status active→review
+- 2026-12-21T21:13:13Z · message_queued at 2026-12-21T21:13:13.858Z
+- 2026-12-21T21:13:15Z · note: shots: skipped — visible change, no screenshots — the diff (21 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-21T21:15:41Z · note: review pass 3: needs some work
+- 2026-12-21T21:15:41Z · needs_input
+- 2026-12-21T22:21:03Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-22T07:24:44Z · cli_override, model_override
+- 2026-12-22T07:24:58Z · cli_override
+- 2026-12-22T07:26:17Z · cli_override
+- 2026-12-22T07:26:22Z · model_override
+- 2026-12-22T07:26:35Z · review_cli_override, review_model_override
+- 2026-12-22T07:26:37Z · review_model_override
 - 2026-12-22T07:26:41Z · status review→active
-- 2026-12-22T07:55:58Z · status active→review
+- 2026-12-22T07:26:52Z · message_delivered: 1 message(s)
+- 2026-12-22T07:55:59Z · status active→review
+- 2026-12-22T07:55:59Z · message_queued at 2026-12-22T07:55:59.828Z
+- 2026-12-22T07:56:00Z · note: shots: skipped — visible change, no screenshots — the diff (23 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-22T07:56:43Z · note: review pass 4: needs some work
+- 2026-12-22T07:56:44Z · needs_input
+- 2026-12-22T07:56:44Z · needs_input
+- 2026-12-22T08:13:40Z · status review→active
+- 2026-12-22T08:13:42Z · needs_input
+- 2026-12-22T08:33:17Z · note: handoff requested (ui-review)
+- 2026-12-22T08:37:19Z · status active→review
+- 2026-12-22T08:37:20Z · message_queued at 2026-12-22T08:37:20.061Z
+- 2026-12-22T08:37:20Z · note: shots: skipped — visible change, no screenshots — the diff (23 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-22T08:38:02Z · note: review pass 5: good to go
+- 2026-12-22T11:01:09Z · status review→active
+- 2026-12-22T11:01:09Z · note: close-out repair: gate-failure
+- 2026-12-22T11:01:09Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-22T11:01:10Z · message_delivered: 2 message(s)
+
