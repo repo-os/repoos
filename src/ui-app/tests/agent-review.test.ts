@@ -307,10 +307,8 @@ async function requestReviewExpectingBounce(
 /** Run `fn` with the fixture's fake binaries on PATH and the server booted. */
 async function withServer(fx: Fixture, fn: (server: ServerHandle) => Promise<void>): Promise<void> {
   const oldPath = process.env.PATH ?? "";
-  const oldEngineerLog = process.env.REPOOS_FAKEBIN_ENGINEER_LOG;
   process.env.PATH = `${fx.bin}:${oldPath}`;
   process.env.REPOOS_FAKEBIN_LOG = fx.log;
-  process.env.REPOOS_FAKEBIN_ENGINEER_LOG = `${fx.log}.engineer`;
   const server = await startServer({ root: fx.root, host: "127.0.0.1", port: 0 });
   try {
     await fn(server);
@@ -320,8 +318,6 @@ async function withServer(fx: Fixture, fn: (server: ServerHandle) => Promise<voi
     delete process.env.REPOOS_FAKEBIN_TASKFILE;
     delete process.env.REPOOS_FAKEBIN_REVIEW_STARTED;
     delete process.env.REPOOS_FAKEBIN_REVIEW_RELEASE;
-    if (oldEngineerLog === undefined) delete process.env.REPOOS_FAKEBIN_ENGINEER_LOG;
-    else process.env.REPOOS_FAKEBIN_ENGINEER_LOG = oldEngineerLog;
     await server.close();
     fx.clean();
   }
