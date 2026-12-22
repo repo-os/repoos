@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-22T15:27:42Z"
+updated_at: "2026-12-22T15:27:56Z"
 ---
 ## Why
 #1379 (2026-12-22, about 16:53 to 23:01 SGT) failed close-out ten times, mostly on the same deterministic secret-scan error. The engineer ended seven turns in a row saying it was blocked by a RepoOS bug it should not fix. The CTO nudged it every 5 minutes. The task was never flagged needs_input and nothing alerted the human or the driver. Logs: .repoos/logs/integration/1379-*.log and the task Activity section.
@@ -26,7 +26,11 @@ updated_at: "2026-12-22T15:27:42Z"
 ## Notes for AI
 Timeouts and other non-deterministic failures may still be retried, with a limit.
 
+## Problem
+#1379 failed close-out about ten times over six hours on 2026-12-22, mostly on one deterministic error. The engineer kept reporting it was blocked, and nobody was alerted.
+
 ## Activity
 
 - 2026-12-22T15:27:41Z · created · t@t
 - 2026-12-22T15:27:42Z · needs_input
+- 2026-12-22T15:27:56Z · body: Problem (added)
