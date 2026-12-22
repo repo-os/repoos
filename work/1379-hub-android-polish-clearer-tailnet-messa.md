@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T15:22:50Z"
+updated_at: "2026-12-22T15:22:52Z"
 close_out_repair_count: 2
 review_passes: 6
 review_rounds: 2
