@@ -1,5 +1,4 @@
 ---
-close_out_repair_count: 2
 id: "1379"
 title: "Hub Android polish: clearer tailnet messages and smoother first run"
 type: feature
@@ -14,7 +13,8 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T14:26:35Z"
+updated_at: "2026-12-22T14:27:40Z"
+close_out_repair_count: 2
 review_passes: 6
 review_rounds: 2
 routing_switches: 1
@@ -144,4 +144,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T14:26:34Z · note: close-out repair: gate-failure
 - 2026-12-22T14:26:35Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-22T14:26:35Z · message_delivered: 1 message(s)
-
+- 2026-12-22T14:27:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The merge gate is failing on a bug in the secret scanner, not on anything in the task's code. I haven't fixed it, and the task isn't ready to hand off. **Cause.** I rebuilt the merge gate's candidate (main plus this branch) and ran the gua… · stderr: 2026-12-21T20:54:26.296709Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /Users/nick/code/nick/repoos-worktrees/feat/hub-android-polish-clearer-tailnet-messa/.repoos/engineering-report-drafts/1379.md: The first scoped check in the prior round needed a fixture…
