@@ -3,9 +3,6 @@ id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
 status: inbox
-needs_input: true
-needs_input_reason: underspecified
-needs_input_detail: "missing sections: Problem"
 priority: p1
 area: [core, server]
 assigned_to: ai
@@ -34,3 +31,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-22T15:27:41Z · created · t@t
 - 2026-12-22T15:27:42Z · needs_input
 - 2026-12-22T15:27:56Z · body: Problem (added)
+- 2026-12-22T15:27:56Z · needs_input
