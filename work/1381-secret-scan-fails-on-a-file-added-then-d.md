@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-22T16:54:29Z"
+updated_at: "2026-12-22T16:54:30Z"
 ---
 ## Why
 #1379 failed close-out ten times on 2026-12-22. The branch added a test file in one commit and deleted it in the next. The branch-artifacts step then reported: Secret scan did not finish (fail-closed): src/ui-app/tests/mobile-hub-add-server-stale.test.ts: could not read blob at adding commit (.repoos/logs/integration/1379-1.log). See gitAddingCommitForPath / readBranchIntroducedBlob in src/core/branch-artifact-guard.ts. The pre-squash branch is kept at refs/backup/1379-before-squash.
@@ -59,3 +59,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-22T16:49:53Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); slot holder 23327 is dead for 4m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-22T16:51:38Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-22T16:54:29Z · message_queued at 2026-12-22T16:54:29.727Z
+- 2026-12-22T16:54:30Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
