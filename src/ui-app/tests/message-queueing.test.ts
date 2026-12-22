@@ -3,7 +3,7 @@
  * refused, and delivered at the start of the next turn in order.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { AgentRunner } from "../../server/agents";
@@ -412,6 +412,55 @@ describe("message queueing", () => {
       expect(summary.items[0]).toMatchObject({ text: "survive the restart", source: "you" });
     } finally {
       second.dispose();
+      fx.clean();
+    }
+  });
+
+  it("keeps an idle engineer's queued message parked while the task is in review", async () => {
+    const fx = makeFixture();
+    const oldPath = withFakePath(fx);
+    const oldLog = process.env.REPOOS_FAKEBIN_LOG;
+    process.env.REPOOS_FAKEBIN_LOG = fx.log;
+    const absPath = setupTaskFile(fx.root, "review-queue", "review");
+    const queuedAt = new Date().toISOString();
+    const sessionsDir = join(fx.root, ".repoos", "sessions");
+    mkdirSync(sessionsDir, { recursive: true });
+    writeFileSync(
+      join(sessionsDir, "review-queue.json"),
+      JSON.stringify({
+        version: 1,
+        lines: [],
+        engine: "qwen",
+        workdir: fx.root,
+        createdAt: queuedAt,
+        agent: agent.name,
+        model: agent.model,
+        cli: agent.cli,
+        updatedAt: queuedAt,
+      }),
+    );
+    const runner = new AgentRunner(config(fx.root), () => {}, {
+      getTask: () => parseFile(fx.root, absPath),
+    });
+    try {
+      expect(runner["sessions"].has("review-queue")).toBe(true);
+      runner["queuedMessages"].set("review-queue", [
+        { text: "a queued notice", agent, opts: {}, queuedAt },
+      ]);
+      runner["messageQueuedAt"].set("review-queue", queuedAt);
+
+      runner["deliverQueuedMessages"]("review-queue");
+      await new Promise((resolve) => setTimeout(resolve, 150));
+
+      expect(runner.isRunning("review-queue")).toBe(false);
+      expect(existsSync(fx.log)).toBe(false);
+      expect(parseFile(fx.root, absPath).status).toBe("review");
+      expect(runner["queuedMessages"].get("review-queue")?.[0]?.text).toBe("a queued notice");
+    } finally {
+      runner.dispose();
+      process.env.PATH = oldPath;
+      if (oldLog === undefined) delete process.env.REPOOS_FAKEBIN_LOG;
+      else process.env.REPOOS_FAKEBIN_LOG = oldLog;
       fx.clean();
     }
   });

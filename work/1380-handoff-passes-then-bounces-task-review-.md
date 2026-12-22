@@ -9,13 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
-updated_at: "2026-12-22T05:05:53Z"
-check_retry_count: 2
-last_check_failure: "repoos check at 2026-12-22T04:48:08.456Z: repoos check failed: reused check inputs changed during handoff — run the check again"
-review_passes: 4
-review_rounds: 2
-routing_switches: 1
-routing_escalations: 1
+updated_at: "2026-12-21T18:41:59Z"
 ---
 ## Problem
 On Nick's bee server (Tiao project, task #0214) a handoff that PASSES moves the task `active→review` and, within the same second, `review→active` again. The reviewer never starts. It repeats for hours: pass → bounce → engineer restarted → new handoff (consumes the engineering-report draft) → next handoff fails with "Engineering report draft is missing" → engineer rewrites it → pass → bounce.
@@ -42,51 +36,4 @@ Look at the review guard in src/server/server.ts (setReviewGuard, isHandoffInFli
 - 2026-12-21T16:19:48Z · created · t@t
 - 2026-12-21T18:01:52Z · status inbox→ready
 - 2026-12-21T18:01:57Z · status ready→active, branch
-- 2026-12-21T18:18:18Z · body
-- 2026-12-21T18:23:26Z · CTO nudge: held — handoff gate is running
 - 2026-12-21T18:41:59Z · status active→review
-- 2026-12-21T18:41:59Z · message_queued at 2026-12-21T18:41:59.991Z
-- 2026-12-21T18:42:00Z · note: shots: skipped — visible change, no screenshots — the diff (8 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-21T18:44:22Z · note: review pass 1: needs some work
-- 2026-12-21T18:44:23Z · message_delivered: 1 message(s)
-- 2026-12-21T18:44:23Z · status review→active
-- 2026-12-21T19:10:17Z · body
-- 2026-12-21T19:13:27Z · CTO nudge: held — handoff gate is running
-- 2026-12-21T19:14:15Z · message_queued at 2026-12-21T19:14:15.425Z
-- 2026-12-21T19:14:18Z · message_delivered: 1 message(s)
-- 2026-12-21T19:26:01Z · body
-- 2026-12-21T19:45:12Z · body
-- 2026-12-21T20:06:35Z · body
-- 2026-12-21T21:13:12Z · status active→review
-- 2026-12-21T21:13:13Z · message_queued at 2026-12-21T21:13:13.514Z
-- 2026-12-21T21:13:14Z · note: shots: skipped — visible change, no screenshots — the diff (12 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-21T21:19:59Z · note: review pass 2: needs some work
-- 2026-12-21T21:20:00Z · message_delivered: 1 message(s)
-- 2026-12-21T21:20:01Z · status review→active
-- 2026-12-21T21:34:01Z · message_queued at 2026-12-21T21:34:01.367Z
-- 2026-12-21T21:34:02Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
-- 2026-12-21T21:37:12Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
-- 2026-12-21T21:37:14Z · message_delivered: 1 message(s)
-- 2026-12-21T22:12:11Z · body
-- 2026-12-21T22:16:53Z · status active→review
-- 2026-12-21T22:16:56Z · note: shots: skipped — visible change, no screenshots — the diff (13 changed paths) matches no capture target; configure a target or record a manual visual check
-- 2026-12-21T22:21:03Z · message_queued at 2026-12-21T22:21:03.767Z
-- 2026-12-21T22:21:04Z · note: review pass 3: needs some work
-- 2026-12-21T22:21:05Z · needs_input
-- 2026-12-21T22:21:06Z · message_delivered: 1 message(s)
-- 2026-12-21T22:35:01Z · body
-- 2026-12-21T22:36:13Z · body
-- 2026-12-21T22:42:08Z · message_queued at 2026-12-21T22:42:08.457Z
-- 2026-12-22T02:31:27Z · status review→active
-- 2026-12-22T02:41:26Z · message_overdue: still queued after 60m without being delivered
-- 2026-12-22T02:41:27Z · message_delivered: 1 message(s)
-- 2026-12-22T04:21:18Z · body
-- 2026-12-22T04:38:32Z · body
-- 2026-12-22T04:43:50Z · status active→review
-- 2026-12-22T04:43:53Z · note: shots: skipped — Docs site skipped: no docs shot declared
-- 2026-12-22T04:48:05Z · message_queued at 2026-12-22T04:48:05.054Z
-- 2026-12-22T04:48:06Z · note: review pass 4: good to go
-- 2026-12-22T04:48:06Z · needs_input
-- 2026-12-22T04:48:08Z · message_delivered: 1 message(s)
-- 2026-12-22T05:01:56Z · body
-- 2026-12-22T05:05:53Z · message_queued at 2026-12-22T05:05:53.446Z

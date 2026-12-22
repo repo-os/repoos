@@ -40,7 +40,7 @@ export interface HandoffStatus {
   attempt: number;
   /** Identity of the attempt; outcome messaging is deduplicated on this. */
   attemptKey: string | null;
-  /** True once the outcome message was queued for this attempt. */
+  /** True once the outcome was delivered or intentionally suppressed. */
   outcomeQueued: boolean;
   /** ISO timestamp of the last state change, or null when never requested. */
   updatedAt: string | null;
@@ -381,7 +381,7 @@ export function deferHandoffStatus(
   return next;
 }
 
-/** Mark the outcome message as queued, so retries/resumes do not queue it again. */
+/** Mark an outcome handled so retries/resumes do not deliver it again. */
 export function markHandoffOutcomeQueued(
   config: RepoOSConfig,
   taskId: string,
@@ -394,15 +394,10 @@ export function markHandoffOutcomeQueued(
   return next;
 }
 
-/** The one message an engineer receives on its next turn after a handoff attempt. */
+/** Actionable failure or deferral message; a pass needs no engineer turn. */
 export function formatHandoffOutcomeMessage(status: HandoffStatus): string | null {
   if (!OUTCOME_STATES.has(status.state)) return null;
-  if (status.state === "passed") {
-    return [
-      `handoff passed — task #${status.taskId} is now in review.`,
-      "Nothing further is needed from you.",
-    ].join(" ");
-  }
+  if (status.state === "passed") return null;
   if (status.state === "deferred") {
     return [
       `handoff deferred for task #${status.taskId}: ${status.reason ?? "the handoff could not start yet"}.`,
@@ -433,6 +428,13 @@ export function deliverHandoffOutcome(
   if (!agent) return false;
   if (!OUTCOME_STATES.has(status.state)) return false;
   if (status.outcomeQueued) return false;
+  // A passing handoff has already completed the engineer's work. Queueing its
+  // notice can wake an idle runner after the task entered review; that resumed
+  // turn may edit status back to active before the reviewer starts.
+  if (status.state === "passed") {
+    markHandoffOutcomeQueued(config, taskId, status.attemptKey ?? "");
+    return false;
+  }
   const text = formatHandoffOutcomeMessage(status);
   if (!text) return false;
   try {
