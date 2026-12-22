@@ -1686,6 +1686,34 @@ export class CloseOutOrchestrator {
       reason ?? "",
       recorded?.failedAt ?? new Date().toISOString(),
     );
+    // A second close-out attempt that fails the same named gate is actionable
+    // evidence of a deterministic blocker. Stop the retry loop at the task
+    // level and surface the plain failure through the existing needs-input
+    // notification/driver brief path. Timeouts and failures without a named
+    // gate remain retryable.
+    const previous = job.previousFailure?.reason ?? "";
+    if (
+      failedPhase === "validating" &&
+      /^(?:repoos\s+)?(?:check|build) failed:/i.test(reason ?? "") &&
+      checkFailureSignature(undefined, previous) === checkFailureSignature(undefined, reason ?? "") &&
+      /^(?:repoos\s+)?(?:check|build) failed:/i.test(previous)
+    ) {
+      const task = this.getTask?.(job.taskId) ?? null;
+      if (task) {
+        try {
+          patchTaskFile(this.config, task.absPath, {
+            needsInput: true,
+            needsInputReason: "closeout-repeated-gate-failure",
+            needsInputDetail: `The close-out gate failed the same way twice: ${reason}. Fix this failure before retrying Move to done.`,
+            note: "close-out stopped after the same gate failure occurred twice",
+          });
+        } catch (err) {
+          this.logger?.integration(job.taskId, "error", "could not flag repeated close-out gate failure", {
+            error: (err as Error).message,
+          });
+        }
+      }
+    }
     onRecorded?.();
     return { ok: false, reason };
   }

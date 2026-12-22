@@ -197,6 +197,17 @@ export function isStuckReviewTask(body: string, stalenessMs: number, now: number
   return now - lastActivityTime(body, transitionAt) >= stalenessMs;
 }
 
+/** Detect two consecutive clean engineer exits that report the same blocker. */
+export function repeatedEngineerBlocker(body: string): string | null {
+  const reports = [...body.matchAll(/engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g)]
+    .map((match) => (match[1] ?? "").replace(/\s+/g, " ").trim())
+    .filter((text) => /\b(?:blocked|stuck|cannot proceed|can't proceed|unable to continue)\b/i.test(text));
+  if (reports.length < 2) return null;
+  const latest = reports.at(-1)!;
+  const previous = reports.at(-2)!;
+  return latest.toLowerCase() === previous.toLowerCase() ? latest : null;
+}
+
 /** Directories never worth scanning for agent activity: irrelevant or huge. */
 const ACTIVITY_SCAN_SKIP = new Set([".git", "node_modules"]);
 /** Bound on files inspected per scan — a stuck-check must never become slow. */
@@ -740,6 +751,16 @@ export class TaskWatchdog {
     }
     if (current.status !== "active") return;
     if (alreadySurfaced(current.body)) return;
+
+    const repeatedBlocker = repeatedEngineerBlocker(current.body);
+    if (repeatedBlocker) {
+      this.escalateToNeedsInput(
+        current,
+        `engineer reported the same blocker in two consecutive turns: ${repeatedBlocker}`,
+        "repeated-engineer-blocker",
+      );
+      return;
+    }
 
     const { kind, reason } = classifyDeadAgentReason(current, this.runner);
 
