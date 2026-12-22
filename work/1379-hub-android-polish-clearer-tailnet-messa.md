@@ -13,7 +13,7 @@ model_override: sonnet
 review_cli_override: codex
 review_model_override: gpt-6.1-terra
 created_at: "2026-12-21T12:43:58Z"
-updated_at: "2026-12-22T12:11:20Z"
+updated_at: "2026-12-22T12:14:25Z"
 close_out_repair_count: 1
 review_passes: 5
 review_rounds: 2
@@ -132,3 +132,4 @@ Mobile app lives in `mobile/` (Vite + Vue, Capacitor). Build with `just build-an
 - 2026-12-22T11:38:39Z · message_delivered: 1 message(s)
 - 2026-12-22T12:11:20Z · message_queued at 2026-12-22T12:11:20.597Z
 - 2026-12-22T12:11:20Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-22T12:14:25Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
