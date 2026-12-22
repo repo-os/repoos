@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-22T18:19:48Z"
+updated_at: "2026-12-22T22:30:35Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-22T18:09:39.996Z: repoos check failed: tests (613.9s)"
 ---
@@ -53,3 +53,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-22T18:09:33Z · message_queued at 2026-12-22T18:09:33.262Z
 - 2026-12-22T18:09:38Z · message_delivered: 1 message(s)
 - 2026-12-22T18:19:48Z · orphaned run process stopped · pid 44704 · bun run smoke · cpu 0s · age 13s
+- 2026-12-22T22:30:35Z · CTO nudge: held — machine under pressure (system load is high (4.7× per CPU, limit 3×) — waiting for headroom before starting more work)
