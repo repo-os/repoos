@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 3505184
-last_close_out_gate_at: "2026-12-22T06:20:56.539Z"
 id: "1380"
 title: "Handoff passes then bounces task review→active in the same second; reviewer never starts (Tiao #0214)"
 type: bug
-status: review
+status: done
 priority: p1
 area: core
+merged_commit: 2ee0b757bdacc1e3a4e04ea0aceb71c56ba7e207
 assigned_to: ai
 created_by: t@t
 branch: feat/handoff-passes-then-bounces-task-review-
 created_at: "2026-12-21T16:19:48Z"
 updated_at: "2026-12-22T06:20:56Z"
+last_close_out_gate_ms: 3505184
+last_close_out_gate_at: "2026-12-22T06:20:56.539Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T04:48:08.456Z: repoos check failed: reused check inputs changed during handoff — run the check again"
 review_passes: 4
