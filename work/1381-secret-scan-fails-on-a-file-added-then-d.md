@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: ""
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-22T15:27:40Z"
+updated_at: "2026-12-22T15:27:55Z"
 ---
 ## Why
 #1379 failed close-out ten times on 2026-12-22. The branch added a test file in one commit and deleted it in the next. The branch-artifacts step then reported: Secret scan did not finish (fail-closed): src/ui-app/tests/mobile-hub-add-server-stale.test.ts: could not read blob at adding commit (.repoos/logs/integration/1379-1.log). See gitAddingCommitForPath / readBranchIntroducedBlob in src/core/branch-artifact-guard.ts. The pre-squash branch is kept at refs/backup/1379-before-squash.
@@ -28,7 +28,11 @@ The handoff and review also passed, so the failure only appeared at close-out.
 ## Notes for AI
 Stay fail-closed for blobs that are really unreadable. Find the actual reason the blob read fails before changing it.
 
+## Problem
+#1379 failed close-out repeatedly on 2026-12-22. The branch added a test file in one commit and deleted it in the next, and the branch-artifacts secret scan failed closed: could not read blob at adding commit. Review had already passed.
+
 ## Activity
 
 - 2026-12-22T15:27:39Z · created · t@t
 - 2026-12-22T15:27:40Z · needs_input
+- 2026-12-22T15:27:55Z · body: Problem (added)
