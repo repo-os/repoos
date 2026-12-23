@@ -36,6 +36,9 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 ## Screenshots
 
 ![About section today](/api/tasks/1383/attachments/att_bba8979a-8b69-4896-8387-14f8557f2243.png)
+![Manual emulator check, commit 95118598a: About collapsed, light](/api/tasks/1383/attachments/att_58c6074a-38a8-49bc-8acf-0c6efc6cdbc8.png)
+![About expanded, light](/api/tasks/1383/attachments/att_d9e2dc24-1165-4434-bddc-67873add665f.png)
+![About expanded, dark](/api/tasks/1383/attachments/att_cb2c2f80-0a24-4f0b-afc8-bd16dd16086a.png)
 
 ## Activity
 
@@ -59,4 +62,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T05:25:53Z · message_queued at 2026-12-23T05:25:53.139Z
 - 2026-12-23T05:25:53Z · note: shots: skipped — visible change, no screenshots — the diff (12 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-23T05:28:41Z · note: review pass 2: needs some work
-
+- 2026-12-23T06:25:41Z · screenshots
