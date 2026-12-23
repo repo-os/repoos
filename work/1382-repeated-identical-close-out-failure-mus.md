@@ -2,7 +2,7 @@
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
-status: review
+status: active
 priority: p1
 area: [core, server]
 assigned_to: ai
