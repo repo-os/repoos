@@ -1,6 +1,4 @@
 ---
-check_retry_count: 2
-last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 id: "1381"
 title: Secret scan fails on a file added then deleted on the same branch
 type: bug
@@ -11,7 +9,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-22T18:37:20Z"
+updated_at: "2026-12-23T02:15:40Z"
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Why
 #1379 failed close-out ten times on 2026-12-22. The branch added a test file in one commit and deleted it in the next. The branch-artifacts step then reported: Secret scan did not finish (fail-closed): src/ui-app/tests/mobile-hub-add-server-stale.test.ts: could not read blob at adding commit (.repoos/logs/integration/1379-1.log). See gitAddingCommitForPath / readBranchIntroducedBlob in src/core/branch-artifact-guard.ts. The pre-squash branch is kept at refs/backup/1379-before-squash.
@@ -68,4 +68,7 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-22T17:34:48Z · message_delivered: 1 message(s)
 - 2026-12-22T18:01:27Z · CTO nudge: held — handoff gate is running
 - 2026-12-22T18:37:20Z · message_queued at 2026-12-22T18:37:20.310Z
-
+- 2026-12-22T19:09:47Z · watchdog: check wait escalated · waiting: system load is high (5.5× per CPU, limit 3×) — waiting for headroom before starting more work; wait exceeds the handoff deadline for 32m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-23T01:16:22Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-23T01:16:22Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-23T02:15:40Z · message_overdue: still queued after 60m without being delivered
