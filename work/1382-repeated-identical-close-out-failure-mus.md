@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T02:38:45Z"
+updated_at: "2026-12-23T02:48:08Z"
 last_check_failure: "repoos check at 2026-12-22T18:09:39.996Z: repoos check failed: tests (613.9s)"
 ---
 ## Why
@@ -61,3 +61,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T02:38:44Z · status active→review
 - 2026-12-23T02:38:44Z · message_queued at 2026-12-23T02:38:44.798Z
 - 2026-12-23T02:38:45Z · note: shots: skipped — the diff (6 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-23T02:48:08Z · note: review pass 1: needs some work
