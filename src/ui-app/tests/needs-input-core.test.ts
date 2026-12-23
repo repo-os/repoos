@@ -46,6 +46,11 @@ describe("needs-input core helpers", () => {
     expect(needsInputClearsOnNewEngineerRun(undefined)).toBe(true);
   });
 
+  it("clears repeated blocker and close-out gate flags when a human restarts engineering", () => {
+    expect(needsInputClearsOnNewEngineerRun("repeated-engineer-blocker")).toBe(true);
+    expect(needsInputClearsOnNewEngineerRun("closeout-repeated-gate-failure")).toBe(true);
+  });
+
   it("clears a stale provider-failure once a later review run passes (#1288)", () => {
     expect(
       needsInputClearsOnSuccessfulReview({

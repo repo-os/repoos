@@ -265,20 +265,9 @@ export class CTOMonitor {
       // A needs-input task is waiting for the human; don't queue a reminder
       // that could be mistaken for an automatic restart invitation.
       if (task.needsInput) continue;
-      const repeatedBlocker = repeatedEngineerBlocker(task.body);
-      if (repeatedBlocker) {
-        patchTaskFile(this.config, task.absPath, {
-          needsInput: true,
-          needsInputReason: "repeated-engineer-blocker",
-          needsInputDetail: `The engineer ended two consecutive turns reporting the same blocker: ${repeatedBlocker}. A human should review it before work resumes.`,
-          note: "needs human input after repeated engineer blocker",
-        });
-        await this.index.applyFileChange(task.absPath);
-        continue;
-      }
       // #0960: a held task is inert for all automation, including idle nudges.
       if (isHoldActive(task)) continue;
-      if (task.assignee === "human") continue;
+      if (task.assignee === "human" || task.assignedTo.trim().toLowerCase() === "human") continue;
       activeIds.add(task.id);
       if (this.runner?.isPaused(task.id)) {
         this.idleSkipReported.delete(task.id);
@@ -286,6 +275,28 @@ export class CTOMonitor {
       }
 
       const runnerRunning = this.runner?.isRunning(task.id) ?? false;
+      // Only a completed engineer turn can establish a repeated blocker. Do
+      // this after all inert/paused/running guards so an active turn cannot be
+      // interrupted and a stale task file cannot abort the monitor tick.
+      if (!runnerRunning) {
+        const repeatedBlocker = repeatedEngineerBlocker(task.body);
+        if (repeatedBlocker) {
+          try {
+            patchTaskFile(this.config, task.absPath, {
+              needsInput: true,
+              needsInputReason: "repeated-engineer-blocker",
+              needsInputDetail: `The engineer ended two consecutive turns reporting the same blocker: ${repeatedBlocker}. A human should review it before work resumes.`,
+              note: "needs human input after repeated engineer blocker",
+            });
+            await this.index.applyFileChange(task.absPath);
+          } catch (err) {
+            console.error(
+              `[repoos] CTO could not flag repeated blocker for #${task.id}: ${(err as Error).message}`,
+            );
+          }
+          continue;
+        }
+      }
       // Only a tracked turn needs a process sample. For an idle task the
       // RepoOS-owned data below (run state, agent-log mtime, turn-end event)
       // decides — no process inspection, which a sandbox may deny (#0715).

@@ -40,6 +40,13 @@ describe("close-out gate retry (0216)", () => {
       ),
     ).toBe(repeatedGateFailureSignature(second));
   });
+  it("uses failed check names when the failure detail changes between attempts", () => {
+    const first =
+      "repoos check failed: Results:\n  ✗ check-secrets — secret scan rejected value A\nFull check output: .repoos/logs/checks/one.log";
+    const second =
+      "repoos check failed: Results:\n  ✗ check-secrets — secret scan rejected value B\nFull check output: .repoos/logs/checks/two.log";
+    expect(repeatedGateFailureSignature(first)).toBe(repeatedGateFailureSignature(second));
+  });
   let repo: string;
 
   beforeEach(() => {

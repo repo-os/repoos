@@ -291,7 +291,11 @@ export function repeatedGateFailureSignature(reason: string): string {
     "",
   );
   const results = failure.match(/Results:[\s\S]*?(?=\nFull check output:|$)/)?.[0];
-  return checkFailureSignature(undefined, results ?? failure);
+  const failedChecks = results?.split("\n").flatMap((line) => {
+    const failed = line.match(/^\s*✗\s+(.+)$/);
+    return failed ? [failed[1]!.split(" — ", 1)[0]!.trim()] : [];
+  });
+  return checkFailureSignature(failedChecks, results ?? failure);
 }
 
 /**

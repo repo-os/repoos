@@ -293,6 +293,23 @@ describe("stuck detection", () => {
       repeatedEngineerBlocker(`${old}\n${fresh.split("\n").slice(0, 2).join("\n")}`),
     ).toBeNull();
   });
+  it("requires blocker language and starts a new pair after needs_input was surfaced", () => {
+    const ordinary =
+      "engineer turn ended without a handoff: last assistant: checks still running on host one · stderr: (empty)";
+    expect(repeatedEngineerBlocker(`${ordinary}\n${ordinary}`)).toBeNull();
+    const surfaced =
+      "- 2026-12-22T10:00:00Z · status ready→active\n" +
+      "engineer turn ended without a handoff: last assistant: blocked by secret scan in RepoOS · stderr: (empty)\n" +
+      "engineer turn ended without a handoff: last assistant: blocked by secret scan in RepoOS · stderr: (empty)\n" +
+      "- 2026-12-22T10:01:00Z · needs_input\n";
+    expect(repeatedEngineerBlocker(surfaced)).toBeNull();
+    expect(
+      repeatedEngineerBlocker(
+        `${surfaced}engineer turn ended without a handoff: last assistant: blocked by secret scan in RepoOS · stderr: (empty)\n` +
+          "engineer turn ended without a handoff: last assistant: blocked by secret scan in RepoOS · stderr: (empty)",
+      ),
+    ).toBe("blocked by secret scan in RepoOS");
+  });
   it("flags an active task with no activity past its transition for the threshold", () => {
     const now = Date.now();
     expect(isStuckActiveTask(taskMd(600_000), 5 * 60_000, now)).toBe(true);

@@ -203,8 +203,12 @@ export function repeatedEngineerBlocker(body: string): string | null {
     ...body.matchAll(/^- \d{4}-\d{2}-\d{2}T[^\s]+ · status [a-z_]+→active.*$/gm),
   ].at(-1);
   const episode = activeMarker?.index === undefined ? body : body.slice(activeMarker.index);
+  const needsInputMarker = [...episode.matchAll(/^- .*· needs_input\s*$/gm)].at(-1)?.index;
+  const currentEpisode = needsInputMarker === undefined ? episode : episode.slice(needsInputMarker);
   const reports = [
-    ...episode.matchAll(/engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g),
+    ...currentEpisode.matchAll(
+      /engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g,
+    ),
   ].map((match) => (match[1] ?? "").replace(/\s+/g, " ").trim());
   if (reports.length < 2) return null;
   const latest = reports.at(-1)!;
@@ -213,9 +217,17 @@ export function repeatedEngineerBlocker(body: string): string | null {
   const a = words(previous);
   const b = words(latest);
   const shared = [...a].filter((word) => b.has(word));
+  const blockerLanguage =
+    /\b(block(?:ed|er)?|cannot|can't|unable|failure|failed|error|waiting on|waiting for|needs? (?:a )?human|won't|doesn't work)\b/i;
   // Ignore generic turn boilerplate and require a substantial shared blocker
   // phrase; this tolerates small wording differences and 240-char truncation.
-  if (shared.length < 3 || shared.length / Math.min(a.size, b.size) < 0.6) return null;
+  if (
+    !blockerLanguage.test(previous) ||
+    !blockerLanguage.test(latest) ||
+    shared.length < 3 ||
+    shared.length / Math.min(a.size, b.size) < 0.6
+  )
+    return null;
   return latest;
 }
 

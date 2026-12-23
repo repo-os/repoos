@@ -290,6 +290,8 @@ export function needsInputPrimaryAction(
     case "provider-failure":
     case "degenerate-output":
     case "check-failed-after-retries":
+    case "closeout-repeated-gate-failure":
+    case "repeated-engineer-blocker":
       return canRestartWork(ctx) ? RESTART_ACTION : null;
     case "cto-escalation":
       return PM_REPLY_ACTION;
