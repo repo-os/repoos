@@ -2,14 +2,14 @@
 id: "1383"
 title: "Hub Android About: show how old the build is, with details on tap"
 type: feature
-status: active
+status: review
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T05:08:01Z"
+updated_at: "2026-12-23T05:11:31Z"
 last_check_failure: "repoos check at 2026-12-23T04:59:52.162Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 355afab4fd"
 ---
 ## Problem
@@ -44,4 +44,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T04:59:44Z · message_queued at 2026-12-23T04:59:44.301Z
 - 2026-12-23T04:59:50Z · message_delivered: 1 message(s)
 - 2026-12-23T05:08:01Z · body
-
+- 2026-12-23T05:11:31Z · status active→review
