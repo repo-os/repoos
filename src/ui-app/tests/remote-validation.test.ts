@@ -46,6 +46,8 @@ import {
   PREREQ_OK_TOKEN,
   VALIDATE_SCRIPT,
   defaultRemoteExec,
+  bundleTimeoutMs,
+  bundleFailureDetail,
   remoteMirrorPath,
   type RemoteExecDeps,
   type RemoteExecResult,
@@ -1462,6 +1464,20 @@ describe("prepareCandidateUpload (#0717)", () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe("git bundle failure diagnostics and sizing", () => {
+  it("reports a timeout in plain words even when git produced no output", () => {
+    expect(bundleFailureDetail({ code: null, output: "", timedOut: true }, 300_000)).toBe(
+      "git bundle timed out after 300 seconds",
+    );
+  });
+
+  it("scales the bundle deadline with the object database and caps it", () => {
+    expect(bundleTimeoutMs(0)).toBe(120_000);
+    expect(bundleTimeoutMs(2 * 1024 * 1024)).toBe(121_000);
+    expect(bundleTimeoutMs(Number.MAX_SAFE_INTEGER)).toBe(30 * 60_000);
   });
 });
 

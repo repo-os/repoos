@@ -215,6 +215,21 @@ export const MIRROR_BASE_REF = "refs/repoos/base";
 /** Tag validate.sh materializes inside the runner checkout for `--changed`. */
 export const RUNNER_CHANGED_BASE_REF = "refs/tags/repoos-changed-base";
 
+/** Bundle work can scale with the local object database, especially on a busy host. */
+export const MIN_BUNDLE_TIMEOUT_MS = 120_000;
+export const MAX_BUNDLE_TIMEOUT_MS = 30 * 60_000;
+const BUNDLE_BYTES_PER_SECOND_BUDGET = 2 * 1024 * 1024;
+
+export function bundleTimeoutMs(objectBytes: number): number {
+  const estimate = MIN_BUNDLE_TIMEOUT_MS + Math.ceil(Math.max(0, objectBytes) / BUNDLE_BYTES_PER_SECOND_BUDGET) * 1000;
+  return Math.min(MAX_BUNDLE_TIMEOUT_MS, estimate);
+}
+
+export function bundleFailureDetail(result: RemoteExecResult, timeoutMs = MIN_BUNDLE_TIMEOUT_MS): string {
+  if (result.timedOut) return `git bundle timed out after ${Math.ceil(timeoutMs / 1000)} seconds`;
+  return tail(result.output) || `git bundle failed with exit code ${result.code ?? "unknown"} and no output`;
+}
+
 /** What a host's persistent mirror currently holds (#0717). */
 export interface RemoteMirrorState {
   exists: boolean;
@@ -3147,11 +3162,22 @@ export function defaultRemoteExec(): RemoteExecDeps {
       // `^<base>` prerequisites: the host already holds these commits, so only
       // the commits after them travel (#0717).
       const excludes = (opts?.excludeRefs ?? []).map((r) => `^${r}`);
+      // `git bundle` does not trigger Git's automatic gc. Run its normal
+      // threshold check first so repositories with accumulated loose objects
+      // pack them before compression. `--auto` leaves Git's safety thresholds
+      // and unreachable-object policy in control.
+      const count = await runLocal("git", ["count-objects", "-v"], { cwd, timeoutMs: 10_000 });
+      const sizeKb = Number(count.output.match(/^size:\s+(\d+)/m)?.[1] ?? 0);
+      const timeoutMs = bundleTimeoutMs(sizeKb * 1024);
+      const maintenance = await runLocal("git", ["gc", "--auto"], { cwd, timeoutMs });
+      if (maintenance.code !== 0 || maintenance.timedOut) {
+        return { ok: false, detail: maintenance.timedOut ? "git automatic packing timed out" : tail(maintenance.output) };
+      }
       const res = await runLocal("git", ["bundle", "create", outPath, ...refs, ...excludes], {
         cwd,
-        timeoutMs: 120_000,
+        timeoutMs,
       });
-      return res.code === 0 ? { ok: true } : { ok: false, detail: tail(res.output) };
+      return res.code === 0 ? { ok: true } : { ok: false, detail: bundleFailureDetail(res, timeoutMs) };
     },
     async uploadFile(host, localPath, remotePath, uploadOpts) {
       const limits = uploadOpts?.limits ?? bundleUploadLimitsFromConfig(undefined);
