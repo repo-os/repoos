@@ -9,7 +9,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T04:59:50Z"
+updated_at: "2026-12-23T05:08:01Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-23T04:59:52.162Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 355afab4fd"
 ---
 ## Problem
 The About section in the Hub Android app (Settings) shows only Version 0.1.0, so there is no way to tell how old the installed build is.
@@ -42,3 +44,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T04:38:09Z · CTO nudge: held — handoff gate is running
 - 2026-12-23T04:59:44Z · message_queued at 2026-12-23T04:59:44.301Z
 - 2026-12-23T04:59:50Z · message_delivered: 1 message(s)
+- 2026-12-23T05:08:01Z · body
