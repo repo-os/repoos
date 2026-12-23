@@ -564,7 +564,10 @@ function readGitBlobBounded(
     const toRead = Math.min(size, maxRead);
     // spawnSync keeps the bytes read before an ENOBUFS overflow, so a blob past
     // the cap is truncated (and reported as such) instead of failing to read.
-    const res = spawnSync("git", ["show", spec], {
+    // `show` interprets revision:path as a display request. Read the resolved
+    // blob directly so deleted paths and close-out merge candidates use the
+    // same object bytes that `cat-file -s` measured above.
+    const res = spawnSync("git", ["cat-file", "blob", spec], {
       cwd: repoRoot,
       maxBuffer: toRead + 64,
       stdio: ["pipe", "pipe", "pipe"],
@@ -588,6 +591,7 @@ export function gitAddingCommitForPath(repoRoot: string, rel: string): string | 
       "git",
       [
         "log",
+        "--full-history",
         "--no-renames",
         "--diff-filter=A",
         "-n",
@@ -681,7 +685,15 @@ export function gitAddedPathsOnBranch(repoRoot: string, ref: string): string[] |
   try {
     const raw = execFileSync(
       "git",
-      ["log", "--no-renames", "--pretty=format:", "--name-only", "--diff-filter=A", `${ref}..HEAD`],
+      [
+        "log",
+        "--full-history",
+        "--no-renames",
+        "--pretty=format:",
+        "--name-only",
+        "--diff-filter=A",
+        `${ref}..HEAD`,
+      ],
       {
         cwd: repoRoot,
         encoding: "utf8",
