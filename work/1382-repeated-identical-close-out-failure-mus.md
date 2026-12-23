@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T09:21:14Z"
+updated_at: "2026-12-23T09:21:15Z"
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-23T06:56:27.966Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Repeated blocker needs-input alert (target \"default\"): loading state detected: loading indicator [aria-busy=\"true\"] on /work (http://127.0.0.1:40503/work?shotState=toast%3AtaskNeedsInput)"
 review_rounds: 2
@@ -150,3 +150,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T09:09:42Z · body
 - 2026-12-23T09:13:46Z · status active→review
 - 2026-12-23T09:21:09Z · note: ui verification passed: 1 of 1 shot captured with clean console
+- 2026-12-23T09:21:15Z · message_queued at 2026-12-23T09:21:15.695Z
