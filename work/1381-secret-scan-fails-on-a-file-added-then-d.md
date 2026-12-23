@@ -3,16 +3,13 @@ id: "1381"
 title: Secret scan fails on a file added then deleted on the same branch
 type: bug
 status: active
-needs_input: true
-needs_input_reason: check-wait
-needs_input_detail: "waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 2h 46m"
 priority: p1
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-23T06:43:11Z"
+updated_at: "2026-12-23T06:48:13Z"
 handoff_signal_retry_count: 1
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -95,3 +92,5 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T06:24:09Z · needs_input
 - 2026-12-23T06:24:24Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 2h 46m · next step: investigate the abnormal wait; the flag clears when the check starts
 - 2026-12-23T06:43:11Z · body
+- 2026-12-23T06:43:26Z · watchdog: check wait ended or recovered — cleared needs_input
+- 2026-12-23T06:48:13Z · message_queued at 2026-12-23T06:48:13.528Z
