@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1381"
 title: Secret scan fails on a file added then deleted on the same branch
 type: bug
@@ -73,3 +74,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T01:16:22Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-23T02:15:40Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-23T02:15:44Z · message_queued at 2026-12-23T02:15:44.932Z
+
