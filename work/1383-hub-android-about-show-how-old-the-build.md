@@ -2,14 +2,14 @@
 id: "1383"
 title: "Hub Android About: show how old the build is, with details on tap"
 type: feature
-status: active
+status: review
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T03:38:14Z"
+updated_at: "2026-12-23T05:11:31Z"
 ---
 ## Problem
 The About section in the Hub Android app (Settings) shows only Version 0.1.0, so there is no way to tell how old the installed build is.
@@ -39,3 +39,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T03:37:45Z · screenshots
 - 2026-12-23T03:38:05Z · status inbox→ready
 - 2026-12-23T03:38:14Z · status ready→active, branch
+- 2026-12-23T05:11:31Z · status active→review
