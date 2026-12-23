@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-23T08:03:10Z"
-review_passes: 3
+last_close_out_gate_ms: 746074
+last_close_out_gate_at: "2026-12-23T08:16:22.263Z"
 id: "1384"
 title: Remote checks fail because the git bundle times out after 120s
 type: bug
@@ -11,6 +11,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
+updated_at: "2026-12-23T08:16:22Z"
+review_passes: 3
 review_rounds: 1
 routing_switches: 1
 handoff_signal_retry_count: 2
@@ -75,4 +77,5 @@ Driver, 2026-12-23: called the message functions on the reviewed commit and read
 - 2026-12-23T07:56:27Z · note: review pass 2: needs some work
 - 2026-12-23T08:00:41Z · body: Manual check (added)
 - 2026-12-23T08:03:09Z · note: review pass 3: good to go
+- 2026-12-23T08:16:22Z · close-out gate completed in 746s
 
