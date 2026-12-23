@@ -1,4 +1,6 @@
 ---
+check_retry_count: 2
+last_check_failure: "repoos check at 2026-12-23T06:56:27.966Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Repeated blocker needs-input alert (target \"default\"): loading state detected: loading indicator [aria-busy=\"true\"] on /work (http://127.0.0.1:40503/work?shotState=toast%3AtaskNeedsInput)"
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
@@ -10,7 +12,6 @@ created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
 updated_at: "2026-12-23T06:56:27Z"
-last_check_failure: "repoos check at 2026-12-23T05:51:29.672Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work)"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -112,3 +113,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T06:56:24Z · note: ui verification failed: ui verification failed (1 issue(s)): [missing-target] Repeated blocker needs-input alert (target "default"): loading state detected: loading indicator [aria-busy="true"] on /work (http://127.0.0.1:40503/work?shotState=toast%3AtaskNeedsInput)
 - 2026-12-23T06:56:24Z · message_queued at 2026-12-23T06:56:24.598Z
 - 2026-12-23T06:56:27Z · message_delivered: 1 message(s)
+
