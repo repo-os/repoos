@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
-updated_at: "2026-12-23T03:39:54Z"
+updated_at: "2026-12-23T03:45:06Z"
 ---
 ## Problem
 Most remote validation runs since 2026-12-21 ended as infra with: git bundle failed: no output (48 on thinkpad, 36 on bee). Each one falls back to a local check on the laptop, which runs one at a time and takes 3 to 30 minutes, so tasks wait for hours. On 2026-12-23 a full git bundle of HEAD took 95s and 247MB on a loaded machine; the limit in bundleRepo (src/server/remote-validation.ts) is 120s. The repo had 131,126 loose objects (2.19 GiB).
@@ -29,3 +29,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T03:39:06Z · created · t@t
 - 2026-12-23T03:39:48Z · status inbox→ready
 - 2026-12-23T03:39:54Z · status ready→active, branch
+- 2026-12-23T03:45:06Z · message_queued at 2026-12-23T03:45:06.846Z
