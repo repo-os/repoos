@@ -47,3 +47,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T06:24:08Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-23T06:24:08Z · message_delivered: 1 message(s)
 - 2026-12-23T06:38:13Z · message_queued at 2026-12-23T06:38:13.675Z
+- 2026-12-23T06:38:13Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
