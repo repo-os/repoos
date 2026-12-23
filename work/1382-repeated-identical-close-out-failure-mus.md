@@ -2,7 +2,7 @@
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
-status: active
+status: review
 priority: p1
 area: [core, server]
 assigned_to: ai
@@ -76,3 +76,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:25:55Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-23T05:26:24Z · queued message undelivered for 3m and the engineer produced no output — ending the turn so it is delivered
 - 2026-12-23T05:26:25Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: ended to deliver a queued message (exit code unknown) · last assistant: The failed browser cases passed when isolated; the settings file’s second wrapper pass also passed, and the one remaining isolated case passed by itself. That points to suite-level contention. I’m rerunning the scoped check once more so Re… · stderr: 2026-12-23T03:26:04.871079Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 21095 2026-12-23T03:30:27.654503Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out 2026-12-23T03:32:25.117334Z ERROR codex_core::tools::router: error=Exit code: 1 Wall tim…
+- 2026-12-23T05:26:25Z · status active→review
