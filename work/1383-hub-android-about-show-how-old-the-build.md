@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T07:02:52Z"
+updated_at: "2026-12-23T07:03:29Z"
 last_close_out_gate_ms: 2001289
 last_close_out_gate_at: "2026-12-23T07:02:29.622Z"
 review_passes: 3
@@ -70,3 +70,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T06:38:13Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-23T07:02:29Z · close-out gate completed in 2001s
 - 2026-12-23T07:02:52Z · status done→done, release:success
+- 2026-12-23T07:03:29Z · message_dropped: 1 queued message(s) discarded — task is done
