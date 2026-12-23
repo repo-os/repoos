@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
-updated_at: "2026-12-23T06:58:11Z"
+updated_at: "2026-12-23T07:03:28Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -55,3 +55,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T06:58:09Z · status active→review
 - 2026-12-23T06:58:10Z · message_queued at 2026-12-23T06:58:10.600Z
 - 2026-12-23T06:58:11Z · note: shots: skipped — the diff (4 changed paths) touches no capture target's globs — no UI change to capture
+- 2026-12-23T07:03:28Z · note: review pass 1: needs some work
