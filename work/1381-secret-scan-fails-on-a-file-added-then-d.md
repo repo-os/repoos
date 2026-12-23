@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-23T07:23:07Z"
+updated_at: "2026-12-23T07:52:16Z"
 last_close_out_gate_ms: 1049447
 last_close_out_gate_at: "2026-12-23T07:21:13.273Z"
 review_passes: 1
@@ -104,3 +104,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T06:59:23Z · note: review pass 1: good to go
 - 2026-12-23T07:21:13Z · close-out gate completed in 1049s
 - 2026-12-23T07:23:07Z · status done→done, release:success
+- 2026-12-23T07:52:16Z · message_dropped: 1 queued message(s) discarded — task is done
