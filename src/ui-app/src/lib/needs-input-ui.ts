@@ -31,6 +31,8 @@ export const NEEDS_INPUT_COMPACT_CHIP_LABELS: Record<string, string> = {
   "check-failed-after-retries": "Checks failed",
   "cto-escalation": "Agent asked",
   "watchdog-stuck": "No agent running",
+  "closeout-repeated-gate-failure": "Close-out gate repeated",
+  "repeated-engineer-blocker": "Same blocker repeated",
   underspecified: "Not fleshed out",
   "needs-human-step": "Needs human",
   questions: "Agent asked",
@@ -47,6 +49,8 @@ export const NEEDS_INPUT_STATUS_LABELS: Record<string, string> = {
   "check-failed-after-retries": "Checks failed after retries",
   "cto-escalation": "Agent asked a question",
   "watchdog-stuck": "No agent running",
+  "closeout-repeated-gate-failure": "Same close-out gate failed twice",
+  "repeated-engineer-blocker": "Engineer reported the same blocker twice",
   underspecified: "Not fully fleshed out",
   "needs-human-step": "Needs human step",
   questions: "Agent asked a question",
@@ -65,6 +69,10 @@ export const NEEDS_INPUT_BANNER_LABELS: Record<string, string> = {
   "check-failed-after-retries": "Checks failed after automatic retries.",
   "cto-escalation": "The CTO agent flagged this for a human decision.",
   "watchdog-stuck": "The task went quiet with no agent running.",
+  "closeout-repeated-gate-failure":
+    "The same close-out check failed twice. Review the gate output and fix the failure before trying Move to done again.",
+  "repeated-engineer-blocker":
+    "The engineer ended two turns in a row reporting the same blocker. Review the blocker and decide how work should continue.",
   underspecified:
     "This task doesn't look fully fleshed out yet — probably the PM agent didn't finish writing it.",
   "needs-human-step":
@@ -91,6 +99,10 @@ export const NEEDS_INPUT_SUGGESTION_LABELS: Record<string, string> = {
     "Open the Debug tab for the failing check output, fix the issue or adjust the check plan, then Restart work. Move to done only after checks pass.",
   "watchdog-stuck":
     "On a review task, use Review again. On an active task, restart work when no agent is running.",
+  "closeout-repeated-gate-failure":
+    "Open the close-out check output, fix the repeated failure, and retry Move to done after the gate passes.",
+  "repeated-engineer-blocker":
+    "Read the latest turn reports and reply with a decision or unblock the engineer before restarting work.",
   "cto-escalation": "Open the PM tab and send a reply — the flag clears when your message is sent.",
   underspecified:
     "Send it to the PM agent to flesh it out, or write the missing sections yourself.",

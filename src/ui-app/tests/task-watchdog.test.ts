@@ -283,6 +283,16 @@ describe("stuck detection", () => {
       ),
     ).toBeNull();
   });
+  it("scopes blocker reports to the current active episode and tolerates wording changes", () => {
+    const old =
+      "- 2026-12-22T10:00:00Z · status ready→active\nengineer turn ended without a handoff: last assistant: blocked by old blocker details here · stderr: (empty)\nengineer turn ended without a handoff: last assistant: blocked by old blocker details here · stderr: (empty)";
+    const fresh =
+      "- 2026-12-22T11:00:00Z · status review→active\nengineer turn ended without a handoff: last assistant: the secret scan rejects the same deterministic credential pattern · stderr: (empty)\nengineer turn ended without a handoff: last assistant: secret scanning rejects that deterministic credential pattern again · stderr: (empty)";
+    expect(repeatedEngineerBlocker(`${old}\n${fresh}`)).toContain("secret scanning");
+    expect(
+      repeatedEngineerBlocker(`${old}\n${fresh.split("\n").slice(0, 2).join("\n")}`),
+    ).toBeNull();
+  });
   it("flags an active task with no activity past its transition for the threshold", () => {
     const now = Date.now();
     expect(isStuckActiveTask(taskMd(600_000), 5 * 60_000, now)).toBe(true);

@@ -28,6 +28,18 @@ describe("close-out gate retry (0216)", () => {
       repeatedGateFailureSignature(raw),
     );
   });
+  it("normalizes real check output and leaves environment retry advice out of gate identity", () => {
+    const first =
+      "repoos check failed: Results:\n  ✗ check-secrets — secret scan rejected\nFull check output: .repoos/logs/checks/one.log";
+    const second =
+      "repoos check failed: Results:\n  ✗ check-secrets — secret scan rejected\nFull check output: .repoos/logs/checks/two.log";
+    expect(repeatedGateFailureSignature(first)).toBe(repeatedGateFailureSignature(second));
+    expect(
+      repeatedGateFailureSignature(
+        `${second} — this looks like a stale or incomplete dependency install in the primary checkout, not a regression in the branch. Refresh the install in main and retry Move to done.`,
+      ),
+    ).toBe(repeatedGateFailureSignature(second));
+  });
   let repo: string;
 
   beforeEach(() => {

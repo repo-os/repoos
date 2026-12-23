@@ -199,15 +199,24 @@ export function isStuckReviewTask(body: string, stalenessMs: number, now: number
 
 /** Detect two consecutive clean engineer exits that report the same blocker. */
 export function repeatedEngineerBlocker(body: string): string | null {
+  const activeMarker = [
+    ...body.matchAll(/^- \d{4}-\d{2}-\d{2}T[^\s]+ · status [a-z_]+→active.*$/gm),
+  ].at(-1);
+  const episode = activeMarker?.index === undefined ? body : body.slice(activeMarker.index);
   const reports = [
-    ...body.matchAll(/engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g),
+    ...episode.matchAll(/engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g),
   ].map((match) => (match[1] ?? "").replace(/\s+/g, " ").trim());
   if (reports.length < 2) return null;
   const latest = reports.at(-1)!;
   const previous = reports.at(-2)!;
-  if (!/\b(?:blocked|stuck|cannot proceed|can't proceed|unable to continue)\b/i.test(latest))
-    return null;
-  return latest.toLowerCase() === previous.toLowerCase() ? latest : null;
+  const words = (value: string) => new Set(value.toLowerCase().match(/[a-z][a-z0-9_-]{3,}/g) ?? []);
+  const a = words(previous);
+  const b = words(latest);
+  const shared = [...a].filter((word) => b.has(word));
+  // Ignore generic turn boilerplate and require a substantial shared blocker
+  // phrase; this tolerates small wording differences and 240-char truncation.
+  if (shared.length < 3 || shared.length / Math.min(a.size, b.size) < 0.6) return null;
+  return latest;
 }
 
 /** Directories never worth scanning for agent activity: irrelevant or huge. */

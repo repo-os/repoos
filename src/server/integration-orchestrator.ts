@@ -287,10 +287,11 @@ const MAX_PUBLISH_DRIFT_RETRIES = 5;
 /** Stable gate signature across retries, excluding explanatory retry prose. */
 export function repeatedGateFailureSignature(reason: string): string {
   const failure = reason.replace(
-    / — (?:reproduced identically on retry, so this is a real failure in the branch, not machine load|NOTE: the first attempt failed differently \([\s\S]*?Two unrelated failures point at machine load or infrastructure rather than a regression in this branch; check for stray serve processes and retry\.)$/,
+    / — (?:this looks like a stale or incomplete dependency install[\s\S]*?retry Move to done\.|reproduced identically on retry[\s\S]*|NOTE: the first attempt failed differently[\s\S]*)$/,
     "",
   );
-  return checkFailureSignature(undefined, failure);
+  const results = failure.match(/Results:[\s\S]*?(?=\nFull check output:|$)/)?.[0];
+  return checkFailureSignature(undefined, results ?? failure);
 }
 
 /**
@@ -1700,22 +1701,31 @@ export class CloseOutOrchestrator {
     // level and surface the plain failure through the existing needs-input
     // notification/driver brief path. Timeouts and failures without a named
     // gate remain retryable.
-    const previous = job.previousFailure?.reason ?? "";
+    // Retry bookkeeping is committed to the coordinator; the job object passed
+    // into this phase is the original snapshot and has no first failure.
+    const previous = this.coordinator.getJob(job.taskId)?.previousFailure?.reason ?? "";
+    let repeatedGateSurfaced = false;
     if (
       failedPhase === "validating" &&
+      !isCloseOutEnvironmentFailure(reason ?? "") &&
+      !isCloseOutEnvironmentFailure(previous) &&
       /^(?:repoos\s+)?(?:check|build) failed:/i.test(reason ?? "") &&
       repeatedGateFailureSignature(previous) === repeatedGateFailureSignature(reason ?? "") &&
       /^(?:repoos\s+)?(?:check|build) failed:/i.test(previous)
     ) {
       const task = this.getTask?.(job.taskId) ?? null;
-      if (task) {
+      const taskPath =
+        task?.absPath ?? findTaskFileById(this.config.root, this.config.workDir, job.taskId);
+      if (taskPath) {
         try {
-          patchTaskFile(this.config, task.absPath, {
-            needsInput: true,
-            needsInputReason: "closeout-repeated-gate-failure",
-            needsInputDetail: `The close-out gate failed the same way twice: ${reason}. Fix this failure before retrying Move to done.`,
-            note: "close-out stopped after the same gate failure occurred twice",
-          });
+          repeatedGateSurfaced = await this.withMainCheckout(job.taskId, () =>
+            patchTaskFile(this.config, taskPath, {
+              needsInput: true,
+              needsInputReason: "closeout-repeated-gate-failure",
+              needsInputDetail: `The close-out gate failed the same way twice: ${reason}. Fix this failure before retrying Move to done.`,
+              note: "close-out stopped after the same gate failure occurred twice",
+            }),
+          );
         } catch (err) {
           this.logger?.integration(
             job.taskId,
@@ -1728,7 +1738,9 @@ export class CloseOutOrchestrator {
         }
       }
     }
-    onRecorded?.();
+    // A deterministic repeated gate failure belongs to the human. Never queue
+    // the repair handback that would clear needs_input and restart the loop.
+    if (!repeatedGateSurfaced) onRecorded?.();
     return { ok: false, reason };
   }
 

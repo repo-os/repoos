@@ -30,7 +30,8 @@ import type { CTOManager } from "./cto.js";
 import { resolveAgentForTask, type AgentRunner } from "./agents.js";
 import { isHoldActive } from "../core/task-selection.js";
 import { clearExpiredHoldPauses } from "./hold-guard.js";
-import { hasRecentWorktreeActivity } from "./task-watchdog.js";
+import { hasRecentWorktreeActivity, repeatedEngineerBlocker } from "./task-watchdog.js";
+import { patchTaskFile } from "./write.js";
 import { pressureReason, type OrphanedRunPressureInfo } from "../core/pressure-guard.js";
 import {
   lastEngineerCleanExitAt,
@@ -264,6 +265,17 @@ export class CTOMonitor {
       // A needs-input task is waiting for the human; don't queue a reminder
       // that could be mistaken for an automatic restart invitation.
       if (task.needsInput) continue;
+      const repeatedBlocker = repeatedEngineerBlocker(task.body);
+      if (repeatedBlocker) {
+        patchTaskFile(this.config, task.absPath, {
+          needsInput: true,
+          needsInputReason: "repeated-engineer-blocker",
+          needsInputDetail: `The engineer ended two consecutive turns reporting the same blocker: ${repeatedBlocker}. A human should review it before work resumes.`,
+          note: "needs human input after repeated engineer blocker",
+        });
+        await this.index.applyFileChange(task.absPath);
+        continue;
+      }
       // #0960: a held task is inert for all automation, including idle nudges.
       if (isHoldActive(task)) continue;
       if (task.assignee === "human") continue;

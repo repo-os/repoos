@@ -67,6 +67,13 @@ export function scheduleCloseOutRepairHandback(
         Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
       }
       try {
+        // A repeated deterministic gate is already waiting for the human. A
+        // delayed repair timer may have been queued before that flag landed;
+        // re-read under the lock so it cannot clear the escalation or resume
+        // the same engineer loop.
+        const current = parseTask(readFileSync(task.absPath, "utf8"), task.absPath);
+        if (current.needsInput && current.needsInputReason === "closeout-repeated-gate-failure")
+          return;
         const updated = patchTaskFile(
           config,
           task.absPath,
