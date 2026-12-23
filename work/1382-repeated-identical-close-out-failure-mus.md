@@ -1,6 +1,4 @@
 ---
-updated_at: "2026-12-23T05:51:27Z"
-review_passes: 2
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
@@ -11,6 +9,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
+updated_at: "2026-12-23T05:51:28Z"
+review_passes: 2
 review_rounds: 1
 routing_switches: 1
 last_check_failure: "repoos check at 2026-12-22T18:09:39.996Z: repoos check failed: tests (613.9s)"
@@ -87,4 +87,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:51:25Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work)
 - 2026-12-23T05:51:26Z · message_queued at 2026-12-23T05:51:26.258Z
 - 2026-12-23T05:51:27Z · note: review pass 2: needs some work
-
+- 2026-12-23T05:51:28Z · message_delivered: 1 message(s)
