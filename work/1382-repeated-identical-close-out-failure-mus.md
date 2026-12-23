@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T05:51:28Z"
+updated_at: "2026-12-23T05:51:29Z"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -90,3 +90,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:51:27Z · note: review pass 2: needs some work
 - 2026-12-23T05:51:28Z · message_delivered: 1 message(s)
 - 2026-12-23T05:51:28Z · status review→active
+- 2026-12-23T05:51:29Z · message_queued at 2026-12-23T05:51:29.288Z
