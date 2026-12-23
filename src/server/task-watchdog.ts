@@ -218,7 +218,7 @@ export function repeatedEngineerBlocker(body: string): string | null {
   const b = words(latest);
   const shared = [...a].filter((word) => b.has(word));
   const blockerLanguage =
-    /\b(block(?:ed|er)?|cannot|can't|unable|failure|failed|error|waiting on|waiting for|needs? (?:a )?human|won't|doesn't work)\b/i;
+    /\b(block(?:ed|er)?|cannot|can't|unable|failure|failed|error|reject(?:s|ed)?|refus(?:es|ed)|denied|waiting on|waiting for|needs? (?:a )?human|won't|doesn't work)\b/i;
   // Ignore generic turn boilerplate and require a substantial shared blocker
   // phrase; this tolerates small wording differences and 240-char truncation.
   if (
