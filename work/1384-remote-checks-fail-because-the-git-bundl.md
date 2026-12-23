@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
-updated_at: "2026-12-23T05:17:48Z"
+updated_at: "2026-12-23T05:17:49Z"
 handoff_signal_retry_count: 2
 deferred_handoff_resume_count: 1
 ---
@@ -40,3 +40,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T05:13:41Z · body
 - 2026-12-23T05:17:48Z · handoff_deferred: 2 queued message(s) must be read before review
 - 2026-12-23T05:17:48Z · message_queued at 2026-12-23T05:17:48.657Z
+- 2026-12-23T05:17:49Z · ↻ resuming engineer to read queued message
