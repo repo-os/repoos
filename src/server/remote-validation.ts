@@ -227,15 +227,29 @@ export function bundleTimeoutMs(objectBytes: number): number {
   return Math.min(MAX_BUNDLE_TIMEOUT_MS, estimate);
 }
 
+export function bundleTimeoutFromCountObjects(result: RemoteExecResult): number {
+  if (result.code !== 0 || result.timedOut) return MAX_BUNDLE_TIMEOUT_MS;
+  const looseKb = result.output.match(/^size:\s+(\d+)/m)?.[1];
+  const packedKb = result.output.match(/^size-pack:\s+(\d+)/m)?.[1];
+  if (looseKb === undefined || packedKb === undefined) return MAX_BUNDLE_TIMEOUT_MS;
+  return bundleTimeoutMs((Number(looseKb) + Number(packedKb)) * 1024);
+}
+
 export function bundleFailureDetail(
   result: RemoteExecResult,
   timeoutMs = MIN_BUNDLE_TIMEOUT_MS,
 ): string {
   if (result.timedOut) return `git bundle timed out after ${Math.ceil(timeoutMs / 1000)} seconds`;
-  return (
-    tail(result.output) ||
-    `git bundle failed with exit code ${result.code ?? "unknown"} and no output`
-  );
+  if (result.output.trim()) return tail(result.output);
+  return `git bundle failed with exit code ${result.code ?? "unknown"} and no output`;
+}
+
+export function maintenanceFailureDetail(result: RemoteExecResult, timeoutMs: number): string {
+  if (result.timedOut) {
+    return `git automatic packing timed out after ${Math.ceil(timeoutMs / 1000)} seconds`;
+  }
+  if (result.output.trim()) return tail(result.output);
+  return `git automatic packing failed with exit code ${result.code ?? "unknown"} and no output`;
 }
 
 /** What a host's persistent mirror currently holds (#0717). */
@@ -3172,19 +3186,17 @@ export function defaultRemoteExec(): RemoteExecDeps {
       const excludes = (opts?.excludeRefs ?? []).map((r) => `^${r}`);
       // `git bundle` does not trigger Git's automatic gc. Run its normal
       // threshold check first so repositories with accumulated loose objects
-      // pack them before compression. `--auto` leaves Git's safety thresholds
-      // and unreachable-object policy in control.
-      const count = await runLocal("git", ["count-objects", "-v"], { cwd, timeoutMs: 10_000 });
-      const sizeKb = Number(count.output.match(/^size:\s+(\d+)/m)?.[1] ?? 0);
-      const timeoutMs = bundleTimeoutMs(sizeKb * 1024);
-      const maintenance = await runLocal("git", ["gc", "--auto"], { cwd, timeoutMs });
+      // pack them before compression. Pass --no-prune because validation must never remove unreachable
+      // objects, and --no-detach so maintenance completes before bundling.
+      const count = await runLocal("git", ["count-objects", "-v"], { cwd, timeoutMs: 30_000 });
+      const timeoutMs = bundleTimeoutFromCountObjects(count);
+      const maintenance = await runLocal(
+        "git",
+        ["gc", "--auto", "--no-detach", "--quiet", "--no-prune"],
+        { cwd, timeoutMs },
+      );
       if (maintenance.code !== 0 || maintenance.timedOut) {
-        return {
-          ok: false,
-          detail: maintenance.timedOut
-            ? "git automatic packing timed out"
-            : tail(maintenance.output),
-        };
+        return { ok: false, detail: maintenanceFailureDetail(maintenance, timeoutMs) };
       }
       const res = await runLocal("git", ["bundle", "create", outPath, ...refs, ...excludes], {
         cwd,

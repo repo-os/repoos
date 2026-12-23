@@ -47,7 +47,9 @@ import {
   VALIDATE_SCRIPT,
   defaultRemoteExec,
   bundleTimeoutMs,
+  bundleTimeoutFromCountObjects,
   bundleFailureDetail,
+  maintenanceFailureDetail,
   remoteMirrorPath,
   type RemoteExecDeps,
   type RemoteExecResult,
@@ -1478,6 +1480,56 @@ describe("git bundle failure diagnostics and sizing", () => {
     expect(bundleTimeoutMs(0)).toBe(120_000);
     expect(bundleTimeoutMs(2 * 1024 * 1024)).toBe(121_000);
     expect(bundleTimeoutMs(Number.MAX_SAFE_INTEGER)).toBe(30 * 60_000);
+  });
+
+  it("sizes packed repositories and uses the maximum when object sizing fails", () => {
+    expect(
+      bundleTimeoutFromCountObjects({
+        code: 0,
+        output: "count: 0\nsize: 2048\nin-pack: 42\nsize-pack: 2048\n",
+        timedOut: false,
+      }),
+    ).toBe(122_000);
+    expect(bundleTimeoutFromCountObjects({ code: null, output: "", timedOut: true })).toBe(
+      30 * 60_000,
+    );
+    expect(bundleTimeoutFromCountObjects({ code: 1, output: "", timedOut: false })).toBe(
+      30 * 60_000,
+    );
+  });
+
+  it("explains maintenance timeouts and empty-output failures", () => {
+    expect(maintenanceFailureDetail({ code: null, output: "", timedOut: true }, 300_000)).toBe(
+      "git automatic packing timed out after 300 seconds",
+    );
+    expect(maintenanceFailureDetail({ code: 2, output: "", timedOut: false }, 300_000)).toBe(
+      "git automatic packing failed with exit code 2 and no output",
+    );
+  });
+
+  it("creates a bundle after synchronous non-pruning maintenance on a packed repo", async () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-bundle-maintenance-"));
+    try {
+      const git = (...args: string[]): string =>
+        execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+      git("init", "-q", "-b", "main");
+      git("config", "user.email", "t@example.com");
+      git("config", "user.name", "T");
+      writeFileSync(join(root, "content.txt"), "packed object database\n");
+      git("add", ".");
+      git("commit", "-qm", "candidate");
+      git("gc", "--aggressive", "--prune=never");
+
+      const bundlePath = join(root, "candidate.bundle");
+      const result = await defaultRemoteExec().bundleRepo(root, bundlePath);
+
+      expect(result).toEqual({ ok: true });
+      expect(
+        execFileSync("git", ["bundle", "list-heads", bundlePath], { encoding: "utf8" }),
+      ).toContain(git("rev-parse", "HEAD"));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 
