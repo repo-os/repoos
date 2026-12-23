@@ -3,13 +3,16 @@ id: "1381"
 title: Secret scan fails on a file added then deleted on the same branch
 type: bug
 status: active
+needs_input: true
+needs_input_reason: check-wait
+needs_input_detail: "waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m"
 priority: p1
 area: core
 assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-23T03:30:20Z"
+updated_at: "2026-12-23T04:09:40Z"
 handoff_signal_retry_count: 1
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -87,3 +90,5 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T03:28:00Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-23T03:30:14Z · watchdog: restarting engineer because a queued message waited 3m with no live process
 - 2026-12-23T03:30:20Z · message_delivered: 1 message(s)
+- 2026-12-23T04:07:56Z · watchdog: check wait escalated · waiting: waiting for serialized local fallback (1 ahead, position 2); wait exceeds the handoff deadline for 30m · next step: investigate the abnormal wait; the flag clears when the check starts
+- 2026-12-23T04:09:40Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: The code change and regression tests are in place, and the focused `branch-artifact-guard` test file passed. The required scoped `repoos check` has been waiting 30 minutes for the serialized local fallback, still at position 2 behind one c… · stderr: Reading additional input from stdin... 2026-12-23T03:30:26.376571Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out 2026-12-23T03:30:41.422258Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request fa…
