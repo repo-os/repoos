@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-23T06:28:17Z"
+review_passes: 3
 id: "1383"
 title: "Hub Android About: show how old the build is, with details on tap"
 type: feature
@@ -9,8 +11,6 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T06:28:17Z"
-review_passes: 2
 review_rounds: 1
 routing_switches: 1
 last_check_failure: "repoos check at 2026-12-23T04:59:52.162Z: repoos check failed: · 20 step(s) · declared in repoos.toml (v1) · profile \"default\" · changed-path mode vs 355afab4fd"
@@ -64,3 +64,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T05:28:41Z · note: review pass 2: needs some work
 - 2026-12-23T06:25:41Z · screenshots
 - 2026-12-23T06:28:17Z · note: review pass 3: good to go
+
