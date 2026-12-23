@@ -1,4 +1,6 @@
 ---
+last_close_out_gate_ms: 2001289
+last_close_out_gate_at: "2026-12-23T07:02:29.622Z"
 id: "1383"
 title: "Hub Android About: show how old the build is, with details on tap"
 type: feature
@@ -9,7 +11,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T06:38:13Z"
+updated_at: "2026-12-23T07:02:29Z"
 review_passes: 3
 review_rounds: 1
 routing_switches: 1
@@ -65,3 +67,5 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T06:25:41Z · screenshots
 - 2026-12-23T06:28:17Z · note: review pass 3: good to go
 - 2026-12-23T06:38:13Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-23T07:02:29Z · close-out gate completed in 2001s
+
