@@ -2,14 +2,14 @@
 id: "1383"
 title: "Hub Android About: show how old the build is, with details on tap"
 type: feature
-status: active
+status: review
 priority: p2
 area: mobile
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T05:23:36Z"
+updated_at: "2026-12-23T05:25:52Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -55,3 +55,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T05:13:28Z · CTO nudge: held — an undelivered message is already queued
 - 2026-12-23T05:14:52Z · message_delivered: 1 message(s)
 - 2026-12-23T05:23:36Z · body
+- 2026-12-23T05:25:52Z · status active→review
