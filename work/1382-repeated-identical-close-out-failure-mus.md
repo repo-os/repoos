@@ -2,14 +2,14 @@
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
-status: active
+status: review
 priority: p1
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T02:37:58Z"
+updated_at: "2026-12-23T02:38:44Z"
 last_check_failure: "repoos check at 2026-12-22T18:09:39.996Z: repoos check failed: tests (613.9s)"
 ---
 ## Why
@@ -58,4 +58,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T01:31:46Z · CTO nudge: held — machine under pressure (system load is high (5.4× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-12-23T02:30:15Z · body
 - 2026-12-23T02:37:58Z · CTO nudge: held — handoff gate is running
-
+- 2026-12-23T02:38:44Z · status active→review
