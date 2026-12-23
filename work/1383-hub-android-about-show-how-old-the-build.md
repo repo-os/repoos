@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T05:25:52Z"
+updated_at: "2026-12-23T05:25:53Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -56,3 +56,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T05:14:52Z · message_delivered: 1 message(s)
 - 2026-12-23T05:23:36Z · body
 - 2026-12-23T05:25:52Z · status active→review
+- 2026-12-23T05:25:53Z · message_queued at 2026-12-23T05:25:53.139Z
