@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-23T09:24:07Z"
+review_passes: 4
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
@@ -12,8 +14,6 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T09:24:06Z"
-review_passes: 3
 last_check_failure: "repoos check at 2026-12-23T06:56:27.966Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Repeated blocker needs-input alert (target \"default\"): loading state detected: loading indicator [aria-busy=\"true\"] on /work (http://127.0.0.1:40503/work?shotState=toast%3AtaskNeedsInput)"
 review_rounds: 2
 routing_switches: 1
@@ -154,3 +154,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T09:24:06Z · note: review pass 4: needs some work
 - 2026-12-23T09:24:06Z · needs_input
 - 2026-12-23T09:24:06Z · needs_input
+
