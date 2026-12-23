@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
-updated_at: "2026-12-23T06:24:03Z"
+updated_at: "2026-12-23T06:24:08Z"
 handoff_signal_retry_count: 2
 ---
 ## Problem
@@ -44,3 +44,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T05:18:20Z · message_queued at 2026-12-23T05:18:20.846Z
 - 2026-12-23T06:24:00Z · status ready→active
 - 2026-12-23T06:24:03Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-23T06:24:08Z · message_overdue: still queued after 60m without being delivered
