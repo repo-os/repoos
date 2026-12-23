@@ -11,7 +11,6 @@ branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
 updated_at: "2026-12-23T06:48:13Z"
 handoff_signal_retry_count: 1
-check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
 ---
 ## Why
@@ -95,3 +94,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T06:43:26Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-23T06:48:13Z · message_queued at 2026-12-23T06:48:13.528Z
 - 2026-12-23T06:48:13Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+
