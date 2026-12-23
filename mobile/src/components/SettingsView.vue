@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 import { ChevronLeft, Info, Lock, Palette } from "lucide-vue-next";
 import type { LockSettings } from "../types";
 import { DESIGN_THEMES, type AppearanceMode, type DesignThemeId } from "../theme";
@@ -13,6 +13,7 @@ const props = defineProps<{
   platform: "ios" | "android" | "web";
   appVersion: string;
   buildTime: string;
+  buildCommit: string;
   devUpdateEnabled: boolean;
   installedCommit: string;
 }>();
@@ -46,6 +47,18 @@ const appearanceOptions: { id: AppearanceMode; label: string }[] = [
 const aboutExpanded = ref(false);
 const buildAgeLabel = computed(() => buildAge(props.buildTime));
 const exactBuildTime = computed(() => localBuildTime(props.buildTime));
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === "Escape") aboutExpanded.value = false;
+}
+watch(
+  aboutExpanded,
+  (expanded) => {
+    if (expanded) window.addEventListener("keydown", onKeydown);
+    else window.removeEventListener("keydown", onKeydown);
+  },
+  { flush: "sync" },
+);
+onUnmounted(() => window.removeEventListener("keydown", onKeydown));
 </script>
 
 <template>
@@ -191,7 +204,7 @@ const exactBuildTime = computed(() => localBuildTime(props.buildTime));
         <div v-if="aboutExpanded" id="hub-about-build-details" class="about-build-details">
           <div class="about-build-detail">
             <span class="kv-label">Commit</span>
-            <span class="kv-value" data-testid="hub-about-commit">{{ installedCommit }}</span>
+            <span class="kv-value" data-testid="hub-about-commit">{{ buildCommit }}</span>
           </div>
           <div class="about-build-detail">
             <span class="kv-label">Built</span>

@@ -81,7 +81,8 @@ async function refreshServerList() {
   }
 }
 const appVersion = "0.1.0";
-const installedCommit = ref(__HUB_BUILD_COMMIT__ || "Unknown");
+const buildCommit = __HUB_BUILD_COMMIT__ || "Unknown";
+const installedCommit = ref(buildCommit);
 const buildTime = __HUB_BUILD_TIME__ || "Unknown";
 const devUpdate = ref<DevUpdateManifest | null>(null);
 const devUpdateEnabled = ref(false);
@@ -381,6 +382,7 @@ async function onLockScope(scope: "reopen" | "server") {
         :platform="platform"
         :app-version="appVersion"
         :build-time="buildTime"
+        :build-commit="buildCommit"
         :dev-update-enabled="devUpdateEnabled"
         :installed-commit="installedCommit"
         @check-dev-updates="checkDevUpdatesNow"
