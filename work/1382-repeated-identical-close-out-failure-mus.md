@@ -1,4 +1,6 @@
 ---
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-23T05:51:29.672Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work)"
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
@@ -14,7 +16,6 @@ review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
 review_passes: 2
-last_check_failure: "repoos check at 2026-12-22T18:09:39.996Z: repoos check failed: tests (613.9s)"
 ---
 ## Why
 #1379 (2026-12-22, about 16:53 to 23:01 SGT) failed close-out ten times, mostly on the same deterministic secret-scan error. The engineer ended seven turns in a row saying it was blocked by a RepoOS bug it should not fix. The CTO nudged it every 5 minutes. The task was never flagged needs_input and nothing alerted the human or the driver. Logs: .repoos/logs/integration/1379-*.log and the task Activity section.
@@ -91,3 +92,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:51:28Z · message_delivered: 1 message(s)
 - 2026-12-23T05:51:28Z · status review→active
 - 2026-12-23T05:51:29Z · message_queued at 2026-12-23T05:51:29.288Z
+
