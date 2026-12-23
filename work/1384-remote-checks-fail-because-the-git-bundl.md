@@ -1,4 +1,5 @@
 ---
+handoff_signal_retry_count: 1
 id: "1384"
 title: Remote checks fail because the git bundle times out after 120s
 type: bug
@@ -30,3 +31,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T03:39:48Z · status inbox→ready
 - 2026-12-23T03:39:54Z · status ready→active, branch
 - 2026-12-23T03:45:06Z · message_queued at 2026-12-23T03:45:06.846Z
+
