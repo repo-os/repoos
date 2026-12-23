@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-22T23:50:59Z"
+updated_at: "2026-12-23T02:30:15Z"
 check_retry_count: 1
 last_check_failure: "repoos check at 2026-12-22T18:09:39.996Z: repoos check failed: tests (613.9s)"
 ---
@@ -56,3 +56,5 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-22T22:30:35Z · CTO nudge: held — machine under pressure (system load is high (4.7× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-12-22T23:42:51Z · CTO nudge: held — machine under pressure (system load is high (4.0× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-12-22T23:50:59Z · CTO nudge: held — machine under pressure (system load is high (3.8× per CPU, limit 3×) — waiting for headroom before starting more work)
+- 2026-12-23T01:31:46Z · CTO nudge: held — machine under pressure (system load is high (5.4× per CPU, limit 3×) — waiting for headroom before starting more work)
+- 2026-12-23T02:30:15Z · body
