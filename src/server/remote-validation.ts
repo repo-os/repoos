@@ -221,13 +221,21 @@ export const MAX_BUNDLE_TIMEOUT_MS = 30 * 60_000;
 const BUNDLE_BYTES_PER_SECOND_BUDGET = 2 * 1024 * 1024;
 
 export function bundleTimeoutMs(objectBytes: number): number {
-  const estimate = MIN_BUNDLE_TIMEOUT_MS + Math.ceil(Math.max(0, objectBytes) / BUNDLE_BYTES_PER_SECOND_BUDGET) * 1000;
+  const estimate =
+    MIN_BUNDLE_TIMEOUT_MS +
+    Math.ceil(Math.max(0, objectBytes) / BUNDLE_BYTES_PER_SECOND_BUDGET) * 1000;
   return Math.min(MAX_BUNDLE_TIMEOUT_MS, estimate);
 }
 
-export function bundleFailureDetail(result: RemoteExecResult, timeoutMs = MIN_BUNDLE_TIMEOUT_MS): string {
+export function bundleFailureDetail(
+  result: RemoteExecResult,
+  timeoutMs = MIN_BUNDLE_TIMEOUT_MS,
+): string {
   if (result.timedOut) return `git bundle timed out after ${Math.ceil(timeoutMs / 1000)} seconds`;
-  return tail(result.output) || `git bundle failed with exit code ${result.code ?? "unknown"} and no output`;
+  return (
+    tail(result.output) ||
+    `git bundle failed with exit code ${result.code ?? "unknown"} and no output`
+  );
 }
 
 /** What a host's persistent mirror currently holds (#0717). */
@@ -3171,13 +3179,20 @@ export function defaultRemoteExec(): RemoteExecDeps {
       const timeoutMs = bundleTimeoutMs(sizeKb * 1024);
       const maintenance = await runLocal("git", ["gc", "--auto"], { cwd, timeoutMs });
       if (maintenance.code !== 0 || maintenance.timedOut) {
-        return { ok: false, detail: maintenance.timedOut ? "git automatic packing timed out" : tail(maintenance.output) };
+        return {
+          ok: false,
+          detail: maintenance.timedOut
+            ? "git automatic packing timed out"
+            : tail(maintenance.output),
+        };
       }
       const res = await runLocal("git", ["bundle", "create", outPath, ...refs, ...excludes], {
         cwd,
         timeoutMs,
       });
-      return res.code === 0 ? { ok: true } : { ok: false, detail: bundleFailureDetail(res, timeoutMs) };
+      return res.code === 0
+        ? { ok: true }
+        : { ok: false, detail: bundleFailureDetail(res, timeoutMs) };
     },
     async uploadFile(host, localPath, remotePath, uploadOpts) {
       const limits = uploadOpts?.limits ?? bundleUploadLimitsFromConfig(undefined);
