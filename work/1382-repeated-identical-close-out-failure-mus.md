@@ -72,3 +72,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T03:25:50Z · message_delivered: 1 message(s)
 - 2026-12-23T05:03:10Z · CTO nudge: held — machine under pressure (system load is high (3.1× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-12-23T05:23:10Z · message_queued at 2026-12-23T05:23:10.688Z
+- 2026-12-23T05:23:10Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
