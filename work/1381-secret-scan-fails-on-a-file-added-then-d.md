@@ -96,3 +96,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T06:48:13Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
 - 2026-12-23T06:53:02Z · status active→review
 - 2026-12-23T06:53:03Z · message_queued at 2026-12-23T06:53:03.594Z
+- 2026-12-23T06:53:03Z · note: shots: skipped — visible change, no screenshots — the diff (4 changed paths) matches no capture target; configure a target or record a manual visual check
