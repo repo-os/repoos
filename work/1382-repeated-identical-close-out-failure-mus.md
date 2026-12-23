@@ -1,4 +1,6 @@
 ---
+updated_at: "2026-12-23T08:25:53Z"
+review_passes: 3
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
@@ -12,13 +14,11 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T08:25:53Z"
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-23T06:56:27.966Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Repeated blocker needs-input alert (target \"default\"): loading state detected: loading indicator [aria-busy=\"true\"] on /work (http://127.0.0.1:40503/work?shotState=toast%3AtaskNeedsInput)"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
-review_passes: 2
 ---
 ## Why
 #1379 (2026-12-22, about 16:53 to 23:01 SGT) failed close-out ten times, mostly on the same deterministic secret-scan error. The engineer ended seven turns in a row saying it was blocked by a RepoOS bug it should not fix. The CTO nudged it every 5 minutes. The task was never flagged needs_input and nothing alerted the human or the driver. Logs: .repoos/logs/integration/1379-*.log and the task Activity section.
@@ -126,3 +126,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T08:20:24Z · message_queued at 2026-12-23T08:20:24.316Z
 - 2026-12-23T08:25:52Z · note: review pass 3: needs some work
 - 2026-12-23T08:25:53Z · needs_input
+
