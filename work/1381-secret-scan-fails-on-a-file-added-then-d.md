@@ -94,3 +94,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T06:43:11Z · body
 - 2026-12-23T06:43:26Z · watchdog: check wait ended or recovered — cleared needs_input
 - 2026-12-23T06:48:13Z · message_queued at 2026-12-23T06:48:13.528Z
+- 2026-12-23T06:48:13Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
