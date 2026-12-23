@@ -1718,14 +1718,14 @@ export class CloseOutOrchestrator {
         task?.absPath ?? findTaskFileById(this.config.root, this.config.workDir, job.taskId);
       if (taskPath) {
         try {
-          repeatedGateSurfaced = await this.withMainCheckout(job.taskId, () =>
+          repeatedGateSurfaced = await this.withMainCheckout(job.taskId, () => {
             patchTaskFile(this.config, taskPath, {
               needsInput: true,
               needsInputReason: "closeout-repeated-gate-failure",
               needsInputDetail: `The close-out gate failed the same way twice: ${reason}. Fix this failure before retrying Move to done.`,
               note: "close-out stopped after the same gate failure occurred twice",
-            }),
-          );
+            });
+          });
         } catch (err) {
           this.logger?.integration(
             job.taskId,
