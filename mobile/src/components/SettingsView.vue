@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { computed, ref } from "vue";
 import { ChevronLeft, Info, Lock, Palette } from "lucide-vue-next";
 import type { LockSettings } from "../types";
 import { DESIGN_THEMES, type AppearanceMode, type DesignThemeId } from "../theme";
+import { buildAge, localBuildTime } from "../about-build";
 
 const props = defineProps<{
   designTheme: DesignThemeId;
@@ -10,6 +12,7 @@ const props = defineProps<{
   lockSupported: boolean;
   platform: "ios" | "android" | "web";
   appVersion: string;
+  buildTime: string;
   devUpdateEnabled: boolean;
   installedCommit: string;
 }>();
@@ -39,6 +42,10 @@ const appearanceOptions: { id: AppearanceMode; label: string }[] = [
   { id: "light", label: "Light" },
   { id: "dark", label: "Dark" },
 ];
+
+const aboutExpanded = ref(false);
+const buildAgeLabel = computed(() => buildAge(props.buildTime));
+const exactBuildTime = computed(() => localBuildTime(props.buildTime));
 </script>
 
 <template>
@@ -169,6 +176,27 @@ const appearanceOptions: { id: AppearanceMode; label: string }[] = [
         <div class="kv">
           <span class="kv-label">Version</span>
           <span class="kv-value" data-testid="hub-about-version">{{ appVersion }}</span>
+        </div>
+        <button
+          type="button"
+          class="about-build-row"
+          data-testid="hub-about-build"
+          :aria-expanded="aboutExpanded"
+          aria-controls="hub-about-build-details"
+          @click="aboutExpanded = !aboutExpanded"
+        >
+          <span class="kv-label">Build</span>
+          <span class="kv-value">{{ buildAgeLabel }}</span>
+        </button>
+        <div v-if="aboutExpanded" id="hub-about-build-details" class="about-build-details">
+          <div class="about-build-detail">
+            <span class="kv-label">Commit</span>
+            <span class="kv-value" data-testid="hub-about-commit">{{ installedCommit }}</span>
+          </div>
+          <div class="about-build-detail">
+            <span class="kv-label">Built</span>
+            <span class="kv-value" data-testid="hub-about-build-time">{{ exactBuildTime }}</span>
+          </div>
         </div>
       </section>
     </div>

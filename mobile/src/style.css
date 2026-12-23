@@ -1009,6 +1009,42 @@ select {
   color: var(--txt-dim);
 }
 
+.about-build-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--shell-touch);
+  padding: 0;
+  text-align: left;
+}
+
+.about-build-row:focus-visible {
+  outline: 2px solid var(--primary, var(--cyan));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.about-build-details {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-2, var(--bg));
+}
+
+.about-build-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.about-build-detail .kv-value {
+  overflow-wrap: anywhere;
+}
+
 .about-note strong {
   color: var(--txt);
   font-weight: 600;
