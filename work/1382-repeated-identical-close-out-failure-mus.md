@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T08:53:20Z"
+updated_at: "2026-12-23T08:54:11Z"
 review_passes: 3
 last_check_failure: "repoos check at 2026-12-23T06:56:27.966Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Repeated blocker needs-input alert (target \"default\"): loading state detected: loading indicator [aria-busy=\"true\"] on /work (http://127.0.0.1:40503/work?shotState=toast%3AtaskNeedsInput)"
 review_rounds: 2
@@ -36,7 +36,14 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 
 ## Shots
 ```json
-[]
+[
+{
+  "label": "Needs-input task card",
+  "target": "default",
+  "route": "/work",
+  "state": "card:humanStep"
+}
+]
 ```
 
 ## Screenshots
@@ -139,3 +146,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T08:53:19Z · message_queued at 2026-12-23T08:53:19.521Z
 - 2026-12-23T08:53:19Z · handoff failed · ui-review handoff failed at verify · ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:36603/work) (http://127.0.0.1:36603/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:36603/work) (http://127.0.0.1:36603/work)
 - 2026-12-23T08:53:20Z · message_delivered: 2 message(s)
+- 2026-12-23T08:54:11Z · body
