@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T06:25:41Z"
+updated_at: "2026-12-23T06:28:17Z"
 review_passes: 2
 review_rounds: 1
 routing_switches: 1
@@ -63,3 +63,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T05:25:53Z · note: shots: skipped — visible change, no screenshots — the diff (12 changed paths) matches no capture target; configure a target or record a manual visual check
 - 2026-12-23T05:28:41Z · note: review pass 2: needs some work
 - 2026-12-23T06:25:41Z · screenshots
+- 2026-12-23T06:28:17Z · note: review pass 3: good to go
