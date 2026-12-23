@@ -13,6 +13,7 @@ updated_at: "2026-12-23T03:02:01Z"
 handoff_signal_retry_count: 1
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
+deferred_handoff_resume_count: 1
 ---
 ## Why
 #1379 failed close-out ten times on 2026-12-22. The branch added a test file in one commit and deleted it in the next. The branch-artifacts step then reported: Secret scan did not finish (fail-closed): src/ui-app/tests/mobile-hub-add-server-stale.test.ts: could not read blob at adding commit (.repoos/logs/integration/1379-1.log). See gitAddingCommitForPath / readBranchIntroducedBlob in src/core/branch-artifact-guard.ts. The pre-squash branch is kept at refs/backup/1379-before-squash.
