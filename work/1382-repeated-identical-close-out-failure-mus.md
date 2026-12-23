@@ -6,16 +6,13 @@ status: active
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — Close-out identity and handback fallback still miss repeated gates; blocker detection re-fires or misses real cases.
-hold: true
-hold_reason: driver is hand-fixing after 3 review rounds
-hold_at: "2026-12-23T08:26:26.338Z"
 priority: p1
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T08:47:45Z"
+updated_at: "2026-12-23T08:47:46Z"
 review_passes: 3
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-23T06:56:27.966Z: repoos check failed: ui verification failed (1 issue(s)): [missing-target] Repeated blocker needs-input alert (target \"default\"): loading state detected: loading indicator [aria-busy=\"true\"] on /work (http://127.0.0.1:40503/work?shotState=toast%3AtaskNeedsInput)"
@@ -137,3 +134,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T08:26:24Z · status review→active
 - 2026-12-23T08:26:26Z · held, held-reason, held-at
 - 2026-12-23T08:47:45Z · screenshots
+- 2026-12-23T08:47:46Z · released
