@@ -2,7 +2,7 @@
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
-status: review
+status: active
 priority: p1
 area: [core, server]
 assigned_to: ai
@@ -10,9 +10,10 @@ created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
 updated_at: "2026-12-23T05:51:28Z"
-review_passes: 2
-review_rounds: 1
+review_rounds: 2
 routing_switches: 1
+routing_escalations: 1
+review_passes: 2
 last_check_failure: "repoos check at 2026-12-22T18:09:39.996Z: repoos check failed: tests (613.9s)"
 ---
 ## Why
@@ -88,3 +89,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:51:26Z · message_queued at 2026-12-23T05:51:26.258Z
 - 2026-12-23T05:51:27Z · note: review pass 2: needs some work
 - 2026-12-23T05:51:28Z · message_delivered: 1 message(s)
+- 2026-12-23T05:51:28Z · status review→active
