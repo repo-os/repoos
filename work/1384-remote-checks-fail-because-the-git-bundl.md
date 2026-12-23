@@ -10,7 +10,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
-updated_at: "2026-12-23T08:16:22Z"
+updated_at: "2026-12-23T08:18:58Z"
 last_close_out_gate_ms: 746074
 last_close_out_gate_at: "2026-12-23T08:16:22.263Z"
 review_passes: 3
@@ -79,4 +79,4 @@ Driver, 2026-12-23: called the message functions on the reviewed commit and read
 - 2026-12-23T08:00:41Z · body: Manual check (added)
 - 2026-12-23T08:03:09Z · note: review pass 3: good to go
 - 2026-12-23T08:16:22Z · close-out gate completed in 746s
-
+- 2026-12-23T08:18:58Z · status done→done, release:success
