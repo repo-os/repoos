@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
-updated_at: "2026-12-23T07:52:17Z"
+updated_at: "2026-12-23T07:56:27Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -66,3 +66,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T07:52:15Z · status active→review
 - 2026-12-23T07:52:17Z · message_queued at 2026-12-23T07:52:17.217Z
 - 2026-12-23T07:52:17Z · note: shots: skipped — visible change, no screenshots — the diff (6 changed paths) matches no capture target; configure a target or record a manual visual check
+- 2026-12-23T07:56:27Z · note: review pass 2: needs some work
