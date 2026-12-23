@@ -1,0 +1,39 @@
+---
+id: "1383"
+title: "Hub Android About: show how old the build is, with details on tap"
+type: feature
+status: inbox
+priority: p2
+area: mobile
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-23T03:37:42Z"
+updated_at: "2026-12-23T03:37:45Z"
+---
+## Problem
+The About section in the Hub Android app (Settings) shows only Version 0.1.0, so there is no way to tell how old the installed build is.
+
+## Desired UX
+- About shows the age of the build in relative words, such as 3 seconds ago, 5 days ago or 1 month ago.
+- Tapping it shows more: the commit id and the exact build timestamp.
+
+## Acceptance criteria
+- The build time and commit id are stamped into the app at build time.
+- The age is correct when Settings is opened and uses singular and plural correctly.
+- Tapping the row shows the commit id and exact local date and time, and tapping again or dismissing hides it. The row has at least a 48dp touch target and works with a screen reader.
+- A build without git information says Unknown instead of failing.
+- Looks right in every colour scheme, light and dark.
+- Tests cover the age wording.
+
+## Notes for AI
+Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the mobile Vite config.
+
+## Screenshots
+
+![About section today](/api/tasks/1383/attachments/att_bba8979a-8b69-4896-8387-14f8557f2243.png)
+
+## Activity
+
+- 2026-12-23T03:37:42Z · created · t@t
+- 2026-12-23T03:37:45Z · screenshots
