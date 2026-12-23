@@ -1,6 +1,4 @@
 ---
-check_retry_count: 1
-last_check_failure: "repoos check at 2026-12-23T05:51:29.672Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work)"
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
@@ -11,7 +9,9 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T05:51:29Z"
+updated_at: "2026-12-23T05:51:32Z"
+check_retry_count: 1
+last_check_failure: "repoos check at 2026-12-23T05:51:29.672Z: repoos check failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work)"
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -92,4 +92,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:51:28Z · message_delivered: 1 message(s)
 - 2026-12-23T05:51:28Z · status review→active
 - 2026-12-23T05:51:29Z · message_queued at 2026-12-23T05:51:29.288Z
-
+- 2026-12-23T05:51:32Z · CTO nudge: held — an undelivered message is already queued
