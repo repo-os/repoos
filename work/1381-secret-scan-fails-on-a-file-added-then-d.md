@@ -78,3 +78,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T02:16:54Z · message_delivered: 1 message(s)
 - 2026-12-23T03:02:00Z · handoff_deferred: 1 queued message(s) must be read before review
 - 2026-12-23T03:02:01Z · message_queued at 2026-12-23T03:02:01.198Z
+- 2026-12-23T03:02:01Z · ↻ resuming engineer to read queued message
