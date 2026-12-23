@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 2001289
-last_close_out_gate_at: "2026-12-23T07:02:29.622Z"
 id: "1383"
 title: "Hub Android About: show how old the build is, with details on tap"
 type: feature
-status: review
+status: done
 priority: p2
 area: mobile
+merged_commit: 8488fc3ec54771050aedb1f6bde8bf2c43932657
 assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
 updated_at: "2026-12-23T07:02:29Z"
+last_close_out_gate_ms: 2001289
+last_close_out_gate_at: "2026-12-23T07:02:29.622Z"
 review_passes: 3
 review_rounds: 1
 routing_switches: 1
