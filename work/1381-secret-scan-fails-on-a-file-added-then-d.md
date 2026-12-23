@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 1049447
-last_close_out_gate_at: "2026-12-23T07:21:13.273Z"
 id: "1381"
 title: Secret scan fails on a file added then deleted on the same branch
 type: bug
-status: review
+status: done
 priority: p1
 area: core
+merged_commit: ce47e60a7a053e7fbf830f4754cac155dc3b3cfe
 assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
 updated_at: "2026-12-23T07:21:13Z"
+last_close_out_gate_ms: 1049447
+last_close_out_gate_at: "2026-12-23T07:21:13.273Z"
 review_passes: 1
 handoff_signal_retry_count: 1
 last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
