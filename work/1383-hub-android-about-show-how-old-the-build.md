@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/hub-android-about-show-how-old-the-build
 created_at: "2026-12-23T03:37:42Z"
-updated_at: "2026-12-23T04:38:09Z"
+updated_at: "2026-12-23T04:59:44Z"
 ---
 ## Problem
 The About section in the Hub Android app (Settings) shows only Version 0.1.0, so there is no way to tell how old the installed build is.
@@ -40,3 +40,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T03:38:05Z · status inbox→ready
 - 2026-12-23T03:38:14Z · status ready→active, branch
 - 2026-12-23T04:38:09Z · CTO nudge: held — handoff gate is running
+- 2026-12-23T04:59:44Z · message_queued at 2026-12-23T04:59:44.301Z
