@@ -46,3 +46,4 @@ Settings UI is mobile/src/components/SettingsView.vue. Stamp values through the 
 - 2026-12-23T05:08:01Z · body
 - 2026-12-23T05:11:31Z · status active→review
 - 2026-12-23T05:11:32Z · message_queued at 2026-12-23T05:11:32.370Z
+- 2026-12-23T05:11:32Z · note: shots: skipped — visible change, no screenshots — the diff (9 changed paths) matches no capture target; configure a target or record a manual visual check
