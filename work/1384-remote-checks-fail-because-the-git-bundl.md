@@ -2,14 +2,14 @@
 id: "1384"
 title: Remote checks fail because the git bundle times out after 120s
 type: bug
-status: active
+status: review
 priority: p0
 area: [server, core]
 assigned_to: ai
 created_by: t@t
 branch: feat/remote-checks-fail-because-the-git-bundl
 created_at: "2026-12-23T03:39:06Z"
-updated_at: "2026-12-23T07:28:13Z"
+updated_at: "2026-12-23T07:52:15Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -63,3 +63,4 @@ Data is in the check_runs table of .repoos/checks.db. Do not delete history or p
 - 2026-12-23T07:03:30Z · status review→active
 - 2026-12-23T07:22:48Z · body
 - 2026-12-23T07:28:13Z · CTO nudge: held — handoff gate is running
+- 2026-12-23T07:52:15Z · status active→review
