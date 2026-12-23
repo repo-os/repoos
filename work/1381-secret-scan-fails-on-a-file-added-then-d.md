@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-23T02:16:54Z"
+updated_at: "2026-12-23T03:02:00Z"
 handoff_signal_retry_count: 1
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -75,3 +75,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T02:15:40Z · message_overdue: still queued after 60m without being delivered
 - 2026-12-23T02:15:44Z · message_queued at 2026-12-23T02:15:44.932Z
 - 2026-12-23T02:16:54Z · message_delivered: 1 message(s)
+- 2026-12-23T03:02:00Z · handoff_deferred: 1 queued message(s) must be read before review
