@@ -59,3 +59,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T02:30:15Z · body
 - 2026-12-23T02:37:58Z · CTO nudge: held — handoff gate is running
 - 2026-12-23T02:38:44Z · status active→review
+- 2026-12-23T02:38:44Z · message_queued at 2026-12-23T02:38:44.798Z
