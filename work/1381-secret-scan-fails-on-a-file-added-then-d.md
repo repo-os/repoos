@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/secret-scan-fails-on-a-file-added-then-d
 created_at: "2026-12-22T15:27:39Z"
-updated_at: "2026-12-23T03:02:02Z"
+updated_at: "2026-12-23T03:02:59Z"
 handoff_signal_retry_count: 1
 check_retry_count: 2
 last_check_failure: "repoos check at 2026-12-22T18:37:25.763Z: repoos check failed: server-side finalization timed out (deadline exceeded)"
@@ -80,3 +80,4 @@ Stay fail-closed for blobs that are really unreadable. Find the actual reason th
 - 2026-12-23T03:02:01Z · ↻ resuming engineer to read queued message
 - 2026-12-23T03:02:02Z · engineer turn ended without a handoff: the turn exited cleanly and did not request review · reason: exited with code 0 · last assistant: no assistant message · stderr: 2026-12-23T02:17:00.173367Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out 2026-12-23T02:17:06.978318Z ERROR codex_core::util: Custom tool call output is missing for call id: call_0b2d39d5c5014ebbb46f0dffd0ea0035 2026-12-23T02:18:17.140394Z ERROR codex_core::util: Custom too…
 - 2026-12-23T03:02:02Z · message_delivered: 2 message(s)
+- 2026-12-23T03:02:59Z · CTO nudge: held — handoff gate is running
