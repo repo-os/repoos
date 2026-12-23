@@ -1,0 +1,29 @@
+---
+id: "1384"
+title: Remote checks fail because the git bundle times out after 120s
+type: bug
+status: inbox
+priority: p0
+area: [server, core]
+assigned_to: ai
+created_by: t@t
+branch: ""
+created_at: "2026-12-23T03:39:06Z"
+updated_at: "2026-12-23T03:39:06Z"
+---
+## Problem
+Most remote validation runs since 2026-12-21 ended as infra with: git bundle failed: no output (48 on thinkpad, 36 on bee). Each one falls back to a local check on the laptop, which runs one at a time and takes 3 to 30 minutes, so tasks wait for hours. On 2026-12-23 a full git bundle of HEAD took 95s and 247MB on a loaded machine; the limit in bundleRepo (src/server/remote-validation.ts) is 120s. The repo had 131,126 loose objects (2.19 GiB).
+
+## Acceptance criteria
+- Bundling does not fail just because the machine is busy: the time limit fits the repo size or grows with progress.
+- Find why a full-history bundle is built for hosts that keep a mirror, and send only new commits when the mirror has the base.
+- A timeout says so in plain words instead of: no output.
+- Loose objects are packed automatically, or the reason git auto maintenance is not running is fixed.
+- Tests cover the timeout message and the incremental path.
+
+## Notes for AI
+Data is in the check_runs table of .repoos/checks.db. Do not delete history or prune unreachable objects.
+
+## Activity
+
+- 2026-12-23T03:39:06Z · created · t@t
