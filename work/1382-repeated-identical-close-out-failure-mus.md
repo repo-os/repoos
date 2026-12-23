@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T05:23:10Z"
+updated_at: "2026-12-23T05:25:55Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -73,3 +73,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:03:10Z · CTO nudge: held — machine under pressure (system load is high (3.1× per CPU, limit 3×) — waiting for headroom before starting more work)
 - 2026-12-23T05:23:10Z · message_queued at 2026-12-23T05:23:10.688Z
 - 2026-12-23T05:23:10Z · CTO nudge: sent engineer a completion reminder after 5m without worktree activity
+- 2026-12-23T05:25:55Z · CTO nudge: held — an undelivered message is already queued
