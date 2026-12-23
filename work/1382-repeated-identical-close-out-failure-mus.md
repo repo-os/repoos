@@ -2,14 +2,14 @@
 id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
-status: active
+status: review
 priority: p1
 area: [core, server]
 assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T05:39:01Z"
+updated_at: "2026-12-23T05:43:09Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -81,3 +81,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:26:28Z · note: handoff requested (cli)
 - 2026-12-23T05:28:10Z · CTO nudge: held — handoff gate is running
 - 2026-12-23T05:39:01Z · body
+- 2026-12-23T05:43:09Z · status active→review
