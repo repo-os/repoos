@@ -11,11 +11,12 @@ const appRoot = fileURLToPath(new URL(".", import.meta.url));
 const buildTime = new Date().toISOString();
 let buildCommit = "Unknown";
 try {
-  buildCommit = execFileSync("git", ["rev-parse", "--short=12", "HEAD"], {
-    cwd: appRoot,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "ignore"],
-  }).trim() || "Unknown";
+  buildCommit =
+    execFileSync("git", ["rev-parse", "--short=12", "HEAD"], {
+      cwd: appRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim() || "Unknown";
 } catch {
   // Source archives and builds without Git metadata still produce a usable app.
 }
