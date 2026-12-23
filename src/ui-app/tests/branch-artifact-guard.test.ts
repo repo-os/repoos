@@ -240,6 +240,16 @@ describe("branch diff guard", () => {
     expect(violations.some((v) => v.kind === "secret" && v.path === "leak.txt")).toBe(true);
   });
 
+  it("fails closed when an introduced blob is genuinely unreadable", () => {
+    const root = mkdtempSync(join(tmpdir(), "repoos-unreadable-blob-"));
+    dirs.push(root);
+    initRepo(root);
+    const { violations } = evaluateAddedPaths(root, ["missing.txt"], {});
+    expect(violations).toContainEqual(
+      expect.objectContaining({ kind: "scan-incomplete", path: "missing.txt" }),
+    );
+  });
+
   it.each([
     ["clean content passes", "clean content\n", "passed"],
     ["secret content fails", fakeStripeTestSecret(), "failed"],
