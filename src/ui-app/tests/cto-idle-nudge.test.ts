@@ -398,45 +398,50 @@ afterEach(() => {
 });
 
 describe("CTO monitor idle nudge (#0873)", () => {
-  it("flags two consecutive blocker exits without sending another nudge", async () => {
-    const root = tempRoot();
-    const work = join(root, "work");
-    mkdirSync(work, { recursive: true });
-    const body = [
-      "## Activity",
-      "",
-      `- ${new Date(Date.now() - 20 * 60_000).toISOString()} · status ready→active`,
-      "- 2026-12-23T00:00:00Z · engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS secret scan bug · stderr: (empty)",
-      "- 2026-12-23T00:01:00Z · engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS secret scan bug · stderr: (empty)",
-      "",
-    ].join("\n");
-    const absPath = join(work, "0001-t.md");
-    const theTask = task({ id: "0001", body, absPath, path: "work/0001-t.md", extra: {} });
-    writeFileSync(absPath, serializeTask(theTask), "utf8");
-    const cto = fakeCto();
-    const monitor = new CTOMonitor(
-      configFor(root),
-      indexWith([theTask]),
-      cto as unknown as CTOManager,
-      fakeRunner({ running: false }) as never,
-      { pressureReason: () => null },
-    );
-    (monitor as unknown as Record<string, unknown>).buildHealth = () => ({
-      healthy: true,
-      label: "fresh",
-    });
-    (monitor as unknown as Record<string, unknown>).processHealth = () => ({
-      healthy: true,
-      label: "normal",
-    });
+  it.each([false, true])(
+    "flags two consecutive blocker exits, but not mid-handoff (handoff: %s)",
+    async (handoff) => {
+      const root = tempRoot();
+      const work = join(root, "work");
+      mkdirSync(work, { recursive: true });
+      const body = [
+        "## Activity",
+        "",
+        `- ${new Date(Date.now() - 20 * 60_000).toISOString()} · status ready→active`,
+        "- 2026-12-23T00:00:00Z · engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS secret scan bug · stderr: (empty)",
+        "- 2026-12-23T00:01:00Z · engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS secret scan bug · stderr: (empty)",
+        "",
+      ].join("\n");
+      const absPath = join(work, "0001-t.md");
+      const theTask = task({ id: "0001", body, absPath, path: "work/0001-t.md", extra: {} });
+      writeFileSync(absPath, serializeTask(theTask), "utf8");
+      const cto = fakeCto();
+      const monitor = new CTOMonitor(
+        configFor(root),
+        indexWith([theTask]),
+        cto as unknown as CTOManager,
+        {
+          ...fakeRunner({ running: false }),
+          isHandoffInFlight: () => handoff,
+        } as never,
+        { pressureReason: () => null },
+      );
+      (monitor as unknown as Record<string, unknown>).buildHealth = () => ({
+        healthy: true,
+        label: "fresh",
+      });
+      (monitor as unknown as Record<string, unknown>).processHealth = () => ({
+        healthy: true,
+        label: "normal",
+      });
 
-    await monitor.checkNow("timer");
+      await monitor.checkNow("timer");
 
-    const saved = readFileSync(absPath, "utf8");
-    expect(saved).toContain("needs_input: true");
-    expect(saved).toContain("needs_input_reason: repeated-engineer-blocker");
-    expect(cto.sendTaskMessage).not.toHaveBeenCalled();
-  });
+      const saved = readFileSync(absPath, "utf8");
+      expect(saved.includes("needs_input_reason: repeated-engineer-blocker")).toBe(!handoff);
+      expect(cto.sendTaskMessage).not.toHaveBeenCalled();
+    },
+  );
 
   it("nudges a genuinely idle engineer with the configured text", async () => {
     const { monitor, cto, task: theTask } = monitorFor();

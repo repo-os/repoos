@@ -278,7 +278,16 @@ export class CTOMonitor {
       // Only a completed engineer turn can establish a repeated blocker. Do
       // this after all inert/paused/running guards so an active turn cannot be
       // interrupted and a stale task file cannot abort the monitor tick.
-      if (!runnerRunning) {
+      // A handoff, review, remote check or queued message means the last
+      // reports are not the final word yet.
+      const inFlight = {
+        handoffInFlight: this.runner?.isHandoffInFlight(task.id) ?? false,
+        pendingHandoff: this.runner?.hasPendingHandoff(task.id) ?? false,
+        reviewRunning: this.probes.reviewRunning?.(task.id) ?? false,
+        remoteValidationRunning: this.probes.remoteValidationRunning?.(task.id) ?? false,
+        messageQueued: this.runner?.hasQueuedMessages?.(task.id) ?? false,
+      };
+      if (!runnerRunning && !Object.values(inFlight).some(Boolean)) {
         const repeatedBlocker = repeatedEngineerBlocker(task.body);
         if (repeatedBlocker) {
           try {
@@ -320,11 +329,7 @@ export class CTOMonitor {
         processGroupAlive: process.groupAlive,
         busyChild: process.busyChild,
         paused: false,
-        handoffInFlight: this.runner?.isHandoffInFlight(task.id) ?? false,
-        pendingHandoff: this.runner?.hasPendingHandoff(task.id) ?? false,
-        reviewRunning: this.probes.reviewRunning?.(task.id) ?? false,
-        remoteValidationRunning: this.probes.remoteValidationRunning?.(task.id) ?? false,
-        messageQueued: this.runner?.hasQueuedMessages?.(task.id) ?? false,
+        ...inFlight,
         recentWorktreeActivity,
         agentLogRecent,
         cleanExitSinceNudge,

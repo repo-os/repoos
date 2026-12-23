@@ -203,7 +203,13 @@ export function repeatedEngineerBlocker(body: string): string | null {
     ...body.matchAll(/^- \d{4}-\d{2}-\d{2}T[^\s]+ · status [a-z_]+→active.*$/gm),
   ].at(-1);
   const episode = activeMarker?.index === undefined ? body : body.slice(activeMarker.index);
-  const needsInputMarker = [...episode.matchAll(/^- .*· needs_input\s*$/gm)].at(-1)?.index;
+  // A raised or dismissed flag closes the episode: reports before it were
+  // already put in front of the human.
+  const needsInputMarker = [
+    ...episode.matchAll(
+      /^- \S+ · (?:needs_input\b|watchdog: escalated to needs_input|needs human input).*$/gm,
+    ),
+  ].at(-1)?.index;
   const currentEpisode = needsInputMarker === undefined ? episode : episode.slice(needsInputMarker);
   const reports = [
     ...currentEpisode.matchAll(
@@ -213,19 +219,24 @@ export function repeatedEngineerBlocker(body: string): string | null {
   if (reports.length < 2) return null;
   const latest = reports.at(-1)!;
   const previous = reports.at(-2)!;
+  // When both reports name their blocker, compare only that part: the status
+  // boilerplate around it is reworded every turn.
+  const marker = /\bblocker:\**/i;
+  const marked = marker.test(previous) && marker.test(latest);
+  const focus = (value: string) => (marked ? value.slice(value.search(marker)) : value);
   const words = (value: string) => new Set(value.toLowerCase().match(/[a-z][a-z0-9_-]{3,}/g) ?? []);
-  const a = words(previous);
-  const b = words(latest);
+  const a = words(focus(previous));
+  const b = words(focus(latest));
   const shared = [...a].filter((word) => b.has(word));
   const blockerLanguage =
-    /\b(block(?:ed|er)?|cannot|can't|unable|failure|failed|error|reject(?:s|ed)?|refus(?:es|ed)|denied|waiting on|waiting for|needs? (?:a )?human|won't|doesn't work)\b/i;
-  // Ignore generic turn boilerplate and require a substantial shared blocker
-  // phrase; this tolerates small wording differences and 240-char truncation.
+    /\b(block(?:ed|er|s)?|broken|cannot|can't|unable|fail(?:s|ed|ing|ure)?|error|reject(?:s|ed)?|refus(?:es|ed)|denied|waiting on|waiting for|needs? (?:a )?human|won't|doesn't work)\b/i;
+  // Require a substantial shared blocker phrase; this tolerates small wording
+  // differences and the 240-character truncation.
   if (
     !blockerLanguage.test(previous) ||
     !blockerLanguage.test(latest) ||
     shared.length < 3 ||
-    shared.length / Math.min(a.size, b.size) < 0.6
+    shared.length / Math.min(a.size, b.size) < (marked ? 0.45 : 0.6)
   )
     return null;
   return latest;

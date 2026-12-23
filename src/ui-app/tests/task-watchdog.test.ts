@@ -310,6 +310,28 @@ describe("stuck detection", () => {
       ),
     ).toBe("blocked by secret scan in RepoOS");
   });
+  it("starts over once the flag was dismissed, however it was raised", () => {
+    const report =
+      "- 2026-12-22T10:00:00Z · engineer turn ended without a handoff: last assistant: blocked by secret scan in RepoOS · stderr: (empty)";
+    for (const marker of [
+      "watchdog: escalated to needs_input · reason",
+      "needs_input (repeated-engineer-blocker) dismissed by human",
+    ]) {
+      const body = `${report}\n${report}\n- 2026-12-22T10:01:00Z · ${marker}\n`;
+      expect(repeatedEngineerBlocker(body)).toBeNull();
+    }
+  });
+  it("matches reworded reports that name the same blocker", () => {
+    const report = (text: string) =>
+      `engineer turn ended without a handoff: last assistant: ${text} · stderr: (empty)`;
+    const first = report(
+      "I'm blocked, and I'm not handing off. The merge-gate secret scan fails closed. **Blocker:** the secret scan fails closed on `src/ui-app/tests/stale.test.ts`. That file was added",
+    );
+    const second = report(
+      "Still blocked, with nothing changed since my last five reports, so the gate would fail again. **Blocker:** the secret scan fails closed on `src/ui-app/tests/stale.test.ts`, a file added",
+    );
+    expect(repeatedEngineerBlocker(`${first}\n${second}`)).toContain("secret scan");
+  });
   it("flags an active task with no activity past its transition for the threshold", () => {
     const now = Date.now();
     expect(isStuckActiveTask(taskMd(600_000), 5 * 60_000, now)).toBe(true);

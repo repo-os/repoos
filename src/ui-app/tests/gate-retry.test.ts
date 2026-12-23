@@ -8,10 +8,11 @@
  * reproduces with the same reason, contention lands somewhere else.
  */
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execSync } from "node:child_process";
+import { loadConfig } from "../../core/config.js";
 import { createJobCoordinator } from "../../server/integration-job.js";
 import {
   CloseOutOrchestrator,
@@ -114,6 +115,34 @@ describe("close-out gate retry (0216)", () => {
     await orch.processNext();
     expect(calls).toHaveLength(2);
     expect(coordinator.getJob("0001")?.phase).not.toBe("failed");
+  });
+
+  it("flags the task once the same gate fails in two close-outs, despite retry markers", async () => {
+    const taskFile = join(repo, "work", "0001-t.md");
+    mkdirSync(join(repo, "work"), { recursive: true });
+    writeFileSync(taskFile, '---\nid: "0001"\ntitle: T\nstatus: review\n---\n\n## Activity\n');
+    const coordinator = createJobCoordinator(repo);
+    const failure = "repoos check failed: Results:\n  ✗ check-secrets — rejected";
+    const closeOut = async () => {
+      coordinator.enqueue({ id: "0001", branch: "feat/x", status: "review" } as never);
+      coordinator.updateJob("0001", { phase: "validating" });
+      const orch = new CloseOutOrchestrator(loadConfig(repo), coordinator);
+      (orch as never as Record<string, unknown>).validateCandidate = async () => ({
+        ok: false,
+        reason: failure,
+      });
+      (orch as never as Record<string, unknown>).cleanupCandidate = async () => undefined;
+      await orch.processNext();
+    };
+
+    await closeOut();
+    expect(coordinator.getJob("0001")?.phase).toBe("failed");
+    expect(readFileSync(taskFile, "utf8")).not.toContain("needs_input");
+
+    await closeOut();
+    expect(readFileSync(taskFile, "utf8")).toContain(
+      "needs_input_reason: closeout-repeated-gate-failure",
+    );
   });
 
   it("does not retry when the gate passes first time", async () => {
