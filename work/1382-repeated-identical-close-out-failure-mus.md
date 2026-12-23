@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-23T05:51:25Z"
+updated_at: "2026-12-23T05:51:26Z"
 review_rounds: 1
 routing_switches: 1
 review_passes: 1
@@ -85,3 +85,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T05:45:18Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:36997/work) (http://127.0.0.1:36997/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:36997/work) (http://127.0.0.1:36997/work)
 - 2026-12-23T05:45:18Z · handoff failed · task-file handoff failed at verify · ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:36997/work) (http://127.0.0.1:36997/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:36997/work) (http://127.0.0.1:36997/work)
 - 2026-12-23T05:51:25Z · note: ui verification failed: ui verification failed (2 issue(s)): [route] auto: matched src/ui-app/** · phone 390x844: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work); [route] auto: matched src/ui-app/** · desktop 1280x800: declared route / but the browser landed on /work (login or redirect?) (captured http://127.0.0.1:34869/work) (http://127.0.0.1:34869/work)
+- 2026-12-23T05:51:26Z · message_queued at 2026-12-23T05:51:26.258Z
