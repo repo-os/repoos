@@ -43,6 +43,11 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 []
 ```
 
+## Screenshots
+
+![Manual check (scratch project): repeated engineer blocker alert](/api/tasks/1382/attachments/att_7ddce7a2-8702-4765-9275-a561ec38792c.png)
+![Manual check (scratch project): repeated close-out gate alert](/api/tasks/1382/attachments/att_21fa0aa2-5a8d-44f3-9945-929c210a7b35.png)
+
 ## Activity
 
 - 2026-12-22T15:27:41Z · created · t@t
@@ -131,3 +136,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-23T08:25:53Z · needs_input
 - 2026-12-23T08:26:24Z · status review→active
 - 2026-12-23T08:26:26Z · held, held-reason, held-at
+- 2026-12-23T08:47:45Z · screenshots
