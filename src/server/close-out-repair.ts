@@ -72,7 +72,10 @@ export function scheduleCloseOutRepairHandback(
         // re-read under the lock so it cannot clear the escalation or resume
         // the same engineer loop.
         const current = parseDocument(readFileSync(task.absPath, "utf8")).data;
-        if (current.needs_input === true && current.needs_input_reason === "closeout-repeated-gate-failure")
+        if (
+          current.needs_input === true &&
+          current.needs_input_reason === "closeout-repeated-gate-failure"
+        )
           return;
         const updated = patchTaskFile(
           config,
