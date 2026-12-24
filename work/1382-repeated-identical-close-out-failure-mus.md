@@ -3,9 +3,6 @@ id: "1382"
 title: Repeated identical close-out failure must stop and alert the human
 type: bug
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: "`needs some work` — Gate identity survives a green gate, and combined-reason env detection can drop real failures."
 priority: p1
 area: [core, server]
 assigned_to: ai
@@ -166,3 +163,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-24T14:52:11Z · status active→review
 - 2026-12-24T14:52:11Z · message_queued at 2026-12-24T14:52:11.644Z
 - 2026-12-24T14:56:11Z · note: review pass 5: good to go
+- 2026-12-24T14:56:11Z · needs_input
