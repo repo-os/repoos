@@ -2362,6 +2362,14 @@ export function applyShotPreviewFixture(repo: RepoStore, fixture: ShotPreviewFix
         },
       });
       break;
+    case "card:repeatedGate":
+      ensureFixtureTask(repo, "review", {
+        needsInput: true,
+        needsInputReason: "closeout-repeated-gate-failure",
+        needsInputDetail:
+          "The close-out gate failed the same way twice: check-secrets rejected the change.",
+      });
+      break;
     case "card:humanStep":
       // #0804 / #0909 — needs-human-step: card and drawer show the quoted
       // criterion plus the model's bounded explanation.

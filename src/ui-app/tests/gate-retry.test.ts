@@ -145,6 +145,60 @@ describe("close-out gate retry (0216)", () => {
     );
   });
 
+  it("clears an earlier failure when validation passes before publish fails", async () => {
+    const failure = "check failed: check-secrets rejected";
+    const { orch, coordinator } = orchestrator([{ ok: true, candidateSha: "abc" }]);
+    coordinator.updateJob("0001", { gateFailure: repeatedGateFailureSignature(failure) });
+    (orch as never as Record<string, unknown>).publishCandidate = async () => ({
+      ok: false,
+      reason: "publish failed",
+    });
+    await orch.processNext();
+    expect(coordinator.getJob("0001")?.gateFailure).toBeUndefined();
+    expect(coordinator.getJob("0001")?.phase).toBe("failed");
+  });
+
+  it.each([
+    ["dependency install failed", "check failed: check-secrets rejected", true],
+    ["check failed: check-secrets rejected", "dependency install failed", false],
+  ])(
+    "classifies the final attempt independently of the first: %s / %s",
+    async (first, second, storesGate) => {
+      const { orch, coordinator } = orchestrator([
+        { ok: false, reason: first },
+        { ok: false, reason: second },
+      ]);
+      await orch.processNext();
+      expect(Boolean(coordinator.getJob("0001")?.gateFailure)).toBe(storesGate);
+    },
+  );
+
+  it("does not flag a task after its failed job has been superseded or its status changed", async () => {
+    const taskFile = join(repo, "work", "0001-t.md");
+    mkdirSync(join(repo, "work"), { recursive: true });
+    const task = (status: string) =>
+      `---\nid: "0001"\ntitle: T\nstatus: ${status}\n---\n\n## Activity\n`;
+    writeFileSync(taskFile, task("review"));
+    const { orch, coordinator } = orchestrator([]);
+    const signature = "check failed: broken";
+    const failed = coordinator.updateJob("0001", { phase: "failed", gateFailure: signature })!;
+    const flag = (
+      orch as never as {
+        flagRepeatedGate: (
+          id: string,
+          reason: string,
+          attempt: number | undefined,
+          sig: string,
+        ) => Promise<void>;
+      }
+    ).flagRepeatedGate.bind(orch);
+    await flag("0001", signature, (failed.attempt ?? 0) + 1, signature);
+    expect(readFileSync(taskFile, "utf8")).not.toContain("needs_input");
+    writeFileSync(taskFile, task("done"));
+    await flag("0001", signature, failed.attempt, signature);
+    expect(readFileSync(taskFile, "utf8")).not.toContain("needs_input");
+  });
+
   it("does not retry when the gate passes first time", async () => {
     const { orch, calls } = orchestrator([{ ok: true, candidateSha: "abc123" }]);
     await orch.processNext();
