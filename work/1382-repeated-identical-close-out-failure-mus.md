@@ -164,3 +164,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-24T14:40:40Z · body
 - 2026-12-24T14:52:07Z · note: ui verification passed: 1 of 1 shot captured with clean console
 - 2026-12-24T14:52:11Z · status active→review
+- 2026-12-24T14:52:11Z · message_queued at 2026-12-24T14:52:11.644Z
