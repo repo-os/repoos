@@ -5,6 +5,16 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.104] - 2026-12-24
+
+- **Remote checks:** Git bundles sent to remote validation hosts no longer fail as often on large or busy repos. Time limits are more realistic, hosts that keep a mirror receive only new commits when possible, loose objects can be packed automatically, and failures say plainly whether bundling or packing timed out instead of “no output.” That should cut long waits when remote checks fall back to serialized local runs on your laptop.
+- **Stuck close-outs and engineers:** If the same close-out gate step fails twice with the same error, RepoOS stops retrying automatically and marks the task **needs input** with that error in plain language. If an engineer ends two turns in a row reporting the same blocker, CTO nudges stop and the task is flagged the same way. `repoos watch --needs-driver` surfaces both situations so a driver can step in.
+- **Secret scan on short-lived branch files:** Branches that add a file and delete it again before merge no longer fail the branch secret scan with “could not read blob at adding commit” when the content is clean. Introduced-then-removed content is still scanned, and that check also runs at handoff and `repoos landable`, so a surprise at **Move to done** is less likely.
+- **Hub Android — About:** Settings **About** shows how old the installed build is (for example “5 days ago”). Tap the row for the commit id and exact build time; builds without git metadata show **Unknown**.
+- **Hub Android — tailnet and first run:** Tailnet and discovery copy explains what happened, names the server, and suggests a next step (such as adding by URL) instead of reading like a generic app error. **Find servers** stays disabled until you have saved a trusted server; **Add server** uses clearer placeholders, optional display name, specific failure reasons, and **Save anyway** for temporarily unreachable hosts; first-run layout and Settings polish (theme swatches, less internal history) round out the pass.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.104)
+
 ## [v0.5.103] - 2026-12-12
 
 Changes in this release:
