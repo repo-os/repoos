@@ -140,6 +140,7 @@ export const SHOT_PREVIEW_FIXTURE_IDS = [
   // #0804 — a ready task flagged by the decision-model human-step check, so a
   // capture can show the flag's explanation on the card.
   "card:humanStep",
+  "card:repeatedGate",
   "card:held",
   "drawer:held",
   // #1074 — human task drawer with missing/unfilled step-by-step guide warning.

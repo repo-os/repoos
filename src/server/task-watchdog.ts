@@ -197,6 +197,51 @@ export function isStuckReviewTask(body: string, stalenessMs: number, now: number
   return now - lastActivityTime(body, transitionAt) >= stalenessMs;
 }
 
+/** Detect two consecutive clean engineer exits that report the same blocker. */
+export function repeatedEngineerBlocker(body: string): string | null {
+  const activeMarker = [
+    ...body.matchAll(/^- \d{4}-\d{2}-\d{2}T[^\s]+ · status [a-z_]+→active.*$/gm),
+  ].at(-1);
+  const episode = activeMarker?.index === undefined ? body : body.slice(activeMarker.index);
+  // A raised or dismissed flag closes the episode: reports before it were
+  // already put in front of the human.
+  const needsInputMarker = [
+    ...episode.matchAll(
+      /^- \S+ · (?:needs_input\b|watchdog: escalated to needs_input|needs human input).*$/gm,
+    ),
+  ].at(-1)?.index;
+  const currentEpisode = needsInputMarker === undefined ? episode : episode.slice(needsInputMarker);
+  const reports = [
+    ...currentEpisode.matchAll(
+      /engineer turn ended without a handoff:[^\n]*?last assistant: ([^·\n]+)/g,
+    ),
+  ].map((match) => (match[1] ?? "").replace(/\s+/g, " ").trim());
+  if (reports.length < 2) return null;
+  const latest = reports.at(-1)!;
+  const previous = reports.at(-2)!;
+  // When both reports name their blocker, compare only that part: the status
+  // boilerplate around it is reworded every turn.
+  const marker = /\bblocker:\**/i;
+  const marked = marker.test(previous) && marker.test(latest);
+  const focus = (value: string) => (marked ? value.slice(value.search(marker)) : value);
+  const words = (value: string) => new Set(value.toLowerCase().match(/[a-z][a-z0-9_-]{3,}/g) ?? []);
+  const a = words(focus(previous));
+  const b = words(focus(latest));
+  const shared = [...a].filter((word) => b.has(word));
+  const blockerLanguage =
+    /\b(block(?:ed|er|s)?|broken|cannot|can't|unable|fail(?:s|ed|ing|ure)?|error|reject(?:s|ed)?|refus(?:es|ed)|denied|waiting on|waiting for|needs? (?:a )?human|won't|doesn't work)\b/i;
+  // Require a substantial shared blocker phrase; this tolerates small wording
+  // differences and the 240-character truncation.
+  if (
+    !blockerLanguage.test(previous) ||
+    !blockerLanguage.test(latest) ||
+    shared.length < 3 ||
+    shared.length / Math.min(a.size, b.size) < (marked ? 0.45 : 0.6)
+  )
+    return null;
+  return latest;
+}
+
 /** Directories never worth scanning for agent activity: irrelevant or huge. */
 const ACTIVITY_SCAN_SKIP = new Set([".git", "node_modules"]);
 /** Bound on files inspected per scan — a stuck-check must never become slow. */
@@ -740,6 +785,16 @@ export class TaskWatchdog {
     }
     if (current.status !== "active") return;
     if (alreadySurfaced(current.body)) return;
+
+    const repeatedBlocker = repeatedEngineerBlocker(current.body);
+    if (repeatedBlocker) {
+      this.escalateToNeedsInput(
+        current,
+        `engineer reported the same blocker in two consecutive turns: ${repeatedBlocker}`,
+        "repeated-engineer-blocker",
+      );
+      return;
+    }
 
     const { kind, reason } = classifyDeadAgentReason(current, this.runner);
 

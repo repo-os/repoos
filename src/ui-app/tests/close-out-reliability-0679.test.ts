@@ -25,6 +25,7 @@ import {
 import type { IntegrationJob } from "../../server/integration-job.js";
 import type { AgentRunner } from "../../server/agents.js";
 import { parseTask } from "../../core/task";
+import { patchTaskFile } from "../../server/write.js";
 
 describe("adaptive close-out timeout (#0679)", () => {
   it("uses 10 min minimum when there is no gate history", () => {
@@ -309,13 +310,15 @@ describe("scheduleCloseOutRepairHandback (#0679)", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it("moves a review task to active and messages the engineer", async () => {
-    const root = mkdtempSync(join(tmpdir(), "repoos-0679-repair-"));
-    mkdirSync(join(root, "work"), { recursive: true });
-    const path = join(root, "work/0001-fixture.md");
-    writeFileSync(
-      path,
-      `---
+  it.each([false, true])(
+    "moves a review task to active unless a repeated gate already needs human input (%s)",
+    async (repeatedGate) => {
+      const root = mkdtempSync(join(tmpdir(), "repoos-0679-repair-"));
+      mkdirSync(join(root, "work"), { recursive: true });
+      const path = join(root, "work/0001-fixture.md");
+      writeFileSync(
+        path,
+        `---
 id: "0001"
 title: Fixture
 type: feature
@@ -326,56 +329,71 @@ assigned_to: ai
 branch: feat/fixture
 ---
 `,
-    );
-    const task = parseTask({
-      content: readFileSync(path, "utf8"),
-      absPath: path,
-      root,
-      defaultStatus: "inbox",
-      defaultAssignee: "unassigned",
-    });
-    const sent: string[] = [];
-    const runner = {
-      send: (_id: string, message: string) => {
-        sent.push(message);
-        return { ok: true };
-      },
-      system: () => {},
-      persistHandoffFailure: () => {},
-    } as unknown as AgentRunner;
-    const config: RepoOSConfig = {
-      root,
-      workDir: "work",
-      docsDir: "docs",
-      skillsDir: "skills",
-      taskExtensions: [".md"],
-      defaultStatus: "inbox",
-      defaultAssignee: "unassigned",
-      cacheDir: ".repoos",
-      agents: [{ name: "engineer", enabled: true, cli: "cursor", model: "test" }],
-    };
-    try {
-      const scheduled = scheduleCloseOutRepairHandback(
-        config,
-        task,
-        "gate-failure",
-        "check failed: tests — foo is not a function",
-        runner,
       );
-      expect(scheduled).toBe(true);
-      await vi.runAllTimersAsync();
-      expect(sent[0]).toContain("foo is not a function");
-      expect(sent[0]).toContain("Merge main into your branch");
-      const updated = parseTask({
+      const task = parseTask({
         content: readFileSync(path, "utf8"),
         absPath: path,
         root,
         defaultStatus: "inbox",
         defaultAssignee: "unassigned",
       });
-      expect(updated.status).toBe("active");
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
+      const sent: string[] = [];
+      const runner = {
+        send: (_id: string, message: string) => {
+          sent.push(message);
+          return { ok: true };
+        },
+        system: () => {},
+        persistHandoffFailure: () => {},
+      } as unknown as AgentRunner;
+      const config: RepoOSConfig = {
+        root,
+        workDir: "work",
+        docsDir: "docs",
+        skillsDir: "skills",
+        taskExtensions: [".md"],
+        defaultStatus: "inbox",
+        defaultAssignee: "unassigned",
+        cacheDir: ".repoos",
+        agents: [{ name: "engineer", enabled: true, cli: "cursor", model: "test" }],
+      };
+      try {
+        const scheduled = scheduleCloseOutRepairHandback(
+          config,
+          task,
+          "gate-failure",
+          "check failed: tests — foo is not a function",
+          runner,
+        );
+        expect(scheduled).toBe(true);
+        if (repeatedGate) {
+          patchTaskFile(config, path, {
+            needsInput: true,
+            needsInputReason: "closeout-repeated-gate-failure",
+            needsInputDetail: "The close-out gate failed twice.",
+          });
+        }
+        await vi.runAllTimersAsync();
+        expect(sent.length).toBe(repeatedGate ? 0 : 1);
+        if (!repeatedGate) {
+          expect(sent[0]).toContain("foo is not a function");
+          expect(sent[0]).toContain("Merge main into your branch");
+        }
+        const updated = parseTask({
+          content: readFileSync(path, "utf8"),
+          absPath: path,
+          root,
+          defaultStatus: "inbox",
+          defaultAssignee: "unassigned",
+        });
+        expect(updated.status).toBe(repeatedGate ? "review" : "active");
+        if (repeatedGate) {
+          expect(updated.needsInput).toBe(true);
+          expect(updated.needsInputReason).toBe("closeout-repeated-gate-failure");
+        }
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    },
+  );
 });

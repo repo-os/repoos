@@ -1,0 +1,12 @@
+{
+  "taskId": "1382",
+  "round": 2,
+  "at": "2026-12-23T09:21:13.598Z",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "branch": "feat/repeated-identical-close-out-failure-mus",
+  "baseSha": "b56ba4b9e9b8c758085d4ff9d7724219cd43316d",
+  "sourceSha": "79270e22c47ab6763c21f46e10600d034675709e",
+  "wordCount": 163,
+  "markdown": "## TL;DR\nDriver hand-fix of the review pass 3 findings.\n\n## Work and rationale\nThe job now stores the last failing gate's signature in its own field, so retry markers no longer overwrite it, and a repeat never queues a repair handback even if flagging has to be retried. Blocker detection starts over after any raised or dismissed flag, compares the named blocker text when both reports have it, and the CTO waits while a handoff, review, remote check or queued message is in flight. Tests cover two close-outs with the same gate, dismissal, reworded reports and the mid-handoff case.\n\n## Approaches tried\nThe earlier approach compared against the previous attempt's reason, which retries overwrite.\n\n## Challenges and blockers\nThe declared screenshot state never finished loading, so the two alerts were checked by hand on a scratch project and attached to the task.\n\n## Key learnings\nBlocker matching is a word-overlap heuristic and can still miss very differently worded reports. The new reasons have no Debugger one-liner.\n\n## Generated change summary\n\nBase tree: `b56ba4b9e9b8c758085d4ff9d7724219cd43316d`\nSource tree: `631756d0305209a9eb9219a14d7ed857ac296f09`\n\n- M src/core/needs-input.ts: +2 / −0\n- M src/core/types.ts: +2 / −0\n- M src/server/close-out-repair.ts: +10 / −0\n- M src/server/cto-monitor.ts: +35 / −7\n- M src/server/integration-job.ts: +8 / −0\n- M src/server/integration-orchestrator.ts: +50 / −36\n- M src/server/notifications/reasons.ts: +2 / −0\n- M src/server/task-watchdog.ts: +35 / −3\n- M src/ui-app/src/lib/needs-input-ui.ts: +14 / −0\n- M src/ui-app/tests/close-out-reliability-0679.test.ts: +70 / −52\n- M src/ui-app/tests/cto-idle-nudge.test.ts: +47 / −1\n- M src/ui-app/tests/gate-retry.test.ts: +49 / −1\n- M src/ui-app/tests/needs-input-core.test.ts: +5 / −0\n- M src/ui-app/tests/needs-input-ui.test.ts: +11 / −0\n- M src/ui-app/tests/task-watchdog.test.ts: +49 / −0\n- M src/ui-app/tests/watch-cli.test.ts: +38 / −1"
+}

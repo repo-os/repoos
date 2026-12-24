@@ -30,7 +30,8 @@ import type { CTOManager } from "./cto.js";
 import { resolveAgentForTask, type AgentRunner } from "./agents.js";
 import { isHoldActive } from "../core/task-selection.js";
 import { clearExpiredHoldPauses } from "./hold-guard.js";
-import { hasRecentWorktreeActivity } from "./task-watchdog.js";
+import { hasRecentWorktreeActivity, repeatedEngineerBlocker } from "./task-watchdog.js";
+import { patchTaskFile } from "./write.js";
 import { pressureReason, type OrphanedRunPressureInfo } from "../core/pressure-guard.js";
 import {
   lastEngineerCleanExitAt,
@@ -266,7 +267,7 @@ export class CTOMonitor {
       if (task.needsInput) continue;
       // #0960: a held task is inert for all automation, including idle nudges.
       if (isHoldActive(task)) continue;
-      if (task.assignee === "human") continue;
+      if (task.assignee === "human" || task.assignedTo.trim().toLowerCase() === "human") continue;
       activeIds.add(task.id);
       if (this.runner?.isPaused(task.id)) {
         this.idleSkipReported.delete(task.id);
@@ -274,6 +275,37 @@ export class CTOMonitor {
       }
 
       const runnerRunning = this.runner?.isRunning(task.id) ?? false;
+      // Only a completed engineer turn can establish a repeated blocker. Do
+      // this after all inert/paused/running guards so an active turn cannot be
+      // interrupted and a stale task file cannot abort the monitor tick.
+      // A handoff, review, remote check or queued message means the last
+      // reports are not the final word yet.
+      const inFlight = {
+        handoffInFlight: this.runner?.isHandoffInFlight(task.id) ?? false,
+        pendingHandoff: this.runner?.hasPendingHandoff(task.id) ?? false,
+        reviewRunning: this.probes.reviewRunning?.(task.id) ?? false,
+        remoteValidationRunning: this.probes.remoteValidationRunning?.(task.id) ?? false,
+        messageQueued: this.runner?.hasQueuedMessages?.(task.id) ?? false,
+      };
+      if (!runnerRunning && !Object.values(inFlight).some(Boolean)) {
+        const repeatedBlocker = repeatedEngineerBlocker(task.body);
+        if (repeatedBlocker) {
+          try {
+            patchTaskFile(this.config, task.absPath, {
+              needsInput: true,
+              needsInputReason: "repeated-engineer-blocker",
+              needsInputDetail: `The engineer ended two consecutive turns reporting the same blocker: ${repeatedBlocker}. A human should review it before work resumes.`,
+              note: "needs human input after repeated engineer blocker",
+            });
+            await this.index.applyFileChange(task.absPath);
+          } catch (err) {
+            console.error(
+              `[repoos] CTO could not flag repeated blocker for #${task.id}: ${(err as Error).message}`,
+            );
+          }
+          continue;
+        }
+      }
       // Only a tracked turn needs a process sample. For an idle task the
       // RepoOS-owned data below (run state, agent-log mtime, turn-end event)
       // decides — no process inspection, which a sandbox may deny (#0715).
@@ -297,11 +329,7 @@ export class CTOMonitor {
         processGroupAlive: process.groupAlive,
         busyChild: process.busyChild,
         paused: false,
-        handoffInFlight: this.runner?.isHandoffInFlight(task.id) ?? false,
-        pendingHandoff: this.runner?.hasPendingHandoff(task.id) ?? false,
-        reviewRunning: this.probes.reviewRunning?.(task.id) ?? false,
-        remoteValidationRunning: this.probes.remoteValidationRunning?.(task.id) ?? false,
-        messageQueued: this.runner?.hasQueuedMessages?.(task.id) ?? false,
+        ...inFlight,
         recentWorktreeActivity,
         agentLogRecent,
         cleanExitSinceNudge,

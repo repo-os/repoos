@@ -5,13 +5,14 @@
  * prove the snapshot is wired to the decision and the reason is recorded once.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CTOMonitor, type CTOMonitorProbes } from "../../server/cto-monitor.js";
 import { CTOManager } from "../../server/cto.js";
 import { getConfigSchema, loadConfig, SUPPORTED_TOML_KEYS } from "../../core/config.js";
 import { resetDbInstance } from "../../core/db.js";
+import { serializeTask } from "../../core/task.js";
 import {
   DEFAULT_CTO_NUDGE_COOLDOWN_MS,
   DEFAULT_CTO_NUDGE_IDLE_MS,
@@ -397,6 +398,51 @@ afterEach(() => {
 });
 
 describe("CTO monitor idle nudge (#0873)", () => {
+  it.each([false, true])(
+    "flags two consecutive blocker exits, but not mid-handoff (handoff: %s)",
+    async (handoff) => {
+      const root = tempRoot();
+      const work = join(root, "work");
+      mkdirSync(work, { recursive: true });
+      const body = [
+        "## Activity",
+        "",
+        `- ${new Date(Date.now() - 20 * 60_000).toISOString()} · status ready→active`,
+        "- 2026-12-23T00:00:00Z · engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS secret scan bug · stderr: (empty)",
+        "- 2026-12-23T00:01:00Z · engineer turn ended without a handoff: reason: exited with code 0 · last assistant: blocked on the RepoOS secret scan bug · stderr: (empty)",
+        "",
+      ].join("\n");
+      const absPath = join(work, "0001-t.md");
+      const theTask = task({ id: "0001", body, absPath, path: "work/0001-t.md", extra: {} });
+      writeFileSync(absPath, serializeTask(theTask), "utf8");
+      const cto = fakeCto();
+      const monitor = new CTOMonitor(
+        configFor(root),
+        indexWith([theTask]),
+        cto as unknown as CTOManager,
+        {
+          ...fakeRunner({ running: false }),
+          isHandoffInFlight: () => handoff,
+        } as never,
+        { pressureReason: () => null },
+      );
+      (monitor as unknown as Record<string, unknown>).buildHealth = () => ({
+        healthy: true,
+        label: "fresh",
+      });
+      (monitor as unknown as Record<string, unknown>).processHealth = () => ({
+        healthy: true,
+        label: "normal",
+      });
+
+      await monitor.checkNow("timer");
+
+      const saved = readFileSync(absPath, "utf8");
+      expect(saved.includes("needs_input_reason: repeated-engineer-blocker")).toBe(!handoff);
+      expect(cto.sendTaskMessage).not.toHaveBeenCalled();
+    },
+  );
+
   it("nudges a genuinely idle engineer with the configured text", async () => {
     const { monitor, cto, task: theTask } = monitorFor();
     await monitor.checkNow("timer");
