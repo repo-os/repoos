@@ -115,6 +115,12 @@ export interface IntegrationJob {
    * attempt (#1276). Lets the UI show "attempt 2 · after attempt 1 timed out".
    */
   previousFailure?: { attempt: number; reason?: string; failedAt?: string };
+  /**
+   * Signature of the last validating gate that failed (#1382). Unlike
+   * `previousFailure`, retry markers never overwrite it, and it follows the
+   * job into the next close-out so a repeat can be recognised.
+   */
+  gateFailure?: string;
   /** Debugger one-line tl;dr for this failure (#0595), cleared on retry. */
   debugTldr?: string;
   /** When {@link debugTldr} was generated (ISO-8601 UTC). */
@@ -422,6 +428,7 @@ function readJob(root: string, taskId: string): IntegrationJob | null {
       lastProgressAt: stored.lastProgressAt,
       progressLogPath: stored.progressLogPath,
       previousFailure: stored.previousFailure,
+      gateFailure: stored.gateFailure,
       debugTldr: stored.debugTldr,
       debugTldrAt: stored.debugTldrAt,
       debugTldrKey: stored.debugTldrKey,
@@ -517,6 +524,7 @@ export function createJobCoordinator(root: string): JobCoordinator {
         // attempt's durable gate log keeps a distinct filename (#0428) instead
         // of the new run clobbering the failed one's `<id>-1.log`.
         checkAttempt: existing?.checkAttempt,
+        gateFailure: existing?.phase === "failed" ? existing.gateFailure : undefined,
         // The failed attempt this one replaces, so the new attempt can show why
         // it is running again (#1276). Only a failure is a retry; a cancelled or
         // finished record is not.

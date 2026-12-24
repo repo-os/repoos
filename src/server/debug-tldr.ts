@@ -68,6 +68,8 @@ export const DIAGNOSABLE_REASONS = [
   "check-failed-after-retries",
   "watchdog-stuck",
   "identical-handoff-failures",
+  "repeated-engineer-blocker",
+  "closeout-repeated-gate-failure",
 ] as const;
 export type DiagnosableReason = (typeof DIAGNOSABLE_REASONS)[number];
 
@@ -95,7 +97,10 @@ function transcriptSessionIdFor(reason: DiagnosableReason, taskId: string): stri
     case "dev-error":
     case "check-failed-after-retries":
     case "identical-handoff-failures":
+    case "repeated-engineer-blocker":
       return taskId;
+    case "closeout-repeated-gate-failure":
+      return null;
     // Nothing ran — logs are all there is.
     case "watchdog-stuck":
       return null;

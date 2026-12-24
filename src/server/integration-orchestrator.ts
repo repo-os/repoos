@@ -284,6 +284,20 @@ export function closeOutMonotonicElapsedMs(job: IntegrationJob): number | null {
  */
 const MAX_PUBLISH_DRIFT_RETRIES = 5;
 
+/** Stable gate signature across retries, excluding explanatory retry prose. */
+export function repeatedGateFailureSignature(reason: string): string {
+  const failure = reason.replace(
+    / — (?:this looks like a stale or incomplete dependency install[\s\S]*?retry Move to done\.|reproduced identically on retry[\s\S]*|NOTE: the first attempt failed differently[\s\S]*)$/,
+    "",
+  );
+  const results = failure.match(/Results:[\s\S]*?(?=\nFull check output:|$)/)?.[0];
+  const failedChecks = results?.split("\n").flatMap((line) => {
+    const failed = line.match(/^\s*✗\s+(.+)$/);
+    return failed ? [failed[1]!.split(" — ", 1)[0]!.trim()] : [];
+  });
+  return checkFailureSignature(failedChecks, results ?? failure);
+}
+
 /**
  * Cap on consecutive validate-time "main advanced" resyncs (#0399). The
  * validate-phase resync has the same exposure as its publish-time twin above:
@@ -1609,6 +1623,7 @@ export class CloseOutOrchestrator {
     failedPhase: JobPhase,
     reason: string | undefined,
     onRecorded?: () => void,
+    gateReason = reason,
   ): Promise<{ ok: boolean; reason?: string }> {
     // Ownership guard (#0736): a superseded run's failure belongs to the old
     // attempt, whose record is gone. Never tear down the replacement's
@@ -1647,9 +1662,20 @@ export class CloseOutOrchestrator {
       ["rev-parse", `${failureBranch}^{commit}`],
       4000,
     );
+    // Timeouts and environment failures stay retryable and leave the stored
+    // signature alone, so one in between two gate failures does not hide them.
+    const gateSignature =
+      failedPhase === "validating" &&
+      !isCloseOutEnvironmentFailure(gateReason ?? "") &&
+      /^(?:repoos\s+)?(?:check|build) failed:/i.test(gateReason ?? "")
+        ? repeatedGateFailureSignature(gateReason ?? "")
+        : null;
+    const repeatedGate =
+      gateSignature !== null && this.coordinator.getJob(job.taskId)?.gateFailure === gateSignature;
     const recorded = this.coordinator.updateJob(
       job.taskId,
       {
+        ...(gateSignature !== null ? { gateFailure: gateSignature } : {}),
         failureMainSha: failureHead.status === 0 ? failureHead.stdout.trim() : undefined,
         phase: PHASE_FAILED,
         failedPhase,
@@ -1686,8 +1712,65 @@ export class CloseOutOrchestrator {
       reason ?? "",
       recorded?.failedAt ?? new Date().toISOString(),
     );
-    onRecorded?.();
+    // The same gate failing the same way twice is deterministic: it belongs to
+    // the human. Never queue the repair handback, even if flagging has to be
+    // retried, because the handback would restart the loop.
+    if (repeatedGate)
+      await this.flagRepeatedGate(job.taskId, reason ?? "", recorded.attempt, gateSignature);
+    else onRecorded?.();
     return { ok: false, reason };
+  }
+
+  /** Retry transient bookkeeping failures, but never flag a superseded job. */
+  private async flagRepeatedGate(
+    taskId: string,
+    reason: string,
+    attempt: number | undefined,
+    signature: string | null,
+    retries = 0,
+  ): Promise<void> {
+    let written = false;
+    let obsolete = false;
+    try {
+      written = await this.withMainCheckout(taskId, () => {
+        const job = this.coordinator.getJob(taskId);
+        const task = readTaskFromDisk(this.config, taskId);
+        if (
+          !job ||
+          job.phase !== PHASE_FAILED ||
+          job.attempt !== attempt ||
+          job.gateFailure !== signature ||
+          !task ||
+          task.status !== "review"
+        ) {
+          obsolete = true;
+          return;
+        }
+        patchTaskFile(this.config, task.absPath, {
+          needsInput: true,
+          needsInputReason: "closeout-repeated-gate-failure",
+          needsInputDetail: `The close-out gate failed the same way twice: ${reason}. Fix this failure before retrying Move to done.`,
+          note: "close-out stopped after the same gate failure occurred twice",
+        });
+      });
+    } catch (err) {
+      this.logger?.integration(taskId, "error", "could not flag repeated close-out gate failure", {
+        error: (err as Error).message,
+      });
+    }
+    if (!written && !obsolete && retries < 5) {
+      const timer = setTimeout(
+        () => void this.flagRepeatedGate(taskId, reason, attempt, signature, retries + 1),
+        5_000,
+      );
+      timer.unref?.();
+    } else if (!written && !obsolete) {
+      this.logger?.integration(
+        taskId,
+        "error",
+        "repeated close-out gate alert could not be saved after retries",
+      );
+    }
   }
 
   /**
@@ -1994,8 +2077,15 @@ export class CloseOutOrchestrator {
               "validating",
               reason,
               gateHandback ? () => this.onCloseOutGateFailure?.(job.taskId, reason) : undefined,
+              secondReason,
             );
           }
+        }
+        // A green gate breaks the sequence even if a later step fails.
+        if (
+          !this.coordinator.updateJob(job.taskId, { gateFailure: undefined }, this.ownedAttempt)
+        ) {
+          return { ok: false, reason: "close-out attempt superseded after validation" };
         }
         // Gate green — but never promote past an exhausted budget (#0573):
         // fail here while main is still untouched.

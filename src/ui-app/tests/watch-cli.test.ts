@@ -2,7 +2,7 @@
  * #0728 — `repoos watch` reconnect and auth behavior.
  */
 import { describe, expect, it, vi } from "vitest";
-import { cmdWatch, runBoardWatchLoop } from "../../commands/watch.js";
+import { cmdWatch, driverItems, runBoardWatchLoop } from "../../commands/watch.js";
 import { RepoOsApi, RepoOsApiError } from "../../cli/repoos-api.js";
 
 function sseBody(frames: string[]): ReadableStream<Uint8Array> {
@@ -95,6 +95,43 @@ describe("runBoardWatchLoop", () => {
       runBoardWatchLoop(api, { json: false, shouldContinue: () => true }, () => {}),
     ).rejects.toMatchObject({ status: 0 });
   });
+});
+
+it.each([
+  ["closeout-repeated-gate-failure", "close-out gate failed the same way twice"],
+  ["repeated-engineer-blocker", "same blocker in two consecutive turns"],
+])("driver watch reports %s with its actionable detail", async (reason, detail) => {
+  const api = {
+    requestOk: vi.fn(async () => ({
+      root: "/tmp/repoos-watch-needs-input",
+      generatedAt: "2026-12-23T00:00:00.000Z",
+      tasksByStatus: [
+        {
+          status: "active",
+          tasks: [
+            {
+              id: "1382",
+              needsInputReason: reason,
+              needsInputDetail: detail,
+            },
+          ],
+        },
+      ],
+      crashedEngineers: [],
+      failedCloseOuts: [],
+      runningAgents: [],
+      queuedCloseOuts: [],
+      eligibleReadyTaskIds: [],
+    })),
+  } as unknown as RepoOsApi;
+  const items = await driverItems(api);
+  expect(items).toContainEqual(
+    expect.objectContaining({
+      type: "needs-input",
+      taskId: "1382",
+      cause: `${reason}: ${detail}`,
+    }),
+  );
 });
 
 it.each([401, 403, 500])(

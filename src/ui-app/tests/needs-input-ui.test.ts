@@ -51,6 +51,17 @@ describe("needsInputPrimaryAction (#0511)", () => {
     }
   });
 
+  it("offers Restart work for repeated blocker and close-out gate escalations", () => {
+    for (const reason of ["repeated-engineer-blocker", "closeout-repeated-gate-failure"]) {
+      expect(
+        needsInputPrimaryAction(reason, false, {
+          status: "active",
+          agentRunning: false,
+        })?.kind,
+      ).toBe("restart");
+    }
+  });
+
   it("offers Restart work only on ready or idle active tasks", () => {
     expect(
       needsInputPrimaryAction("dev-error", false, {

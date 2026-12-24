@@ -59,6 +59,8 @@ export const NEEDS_INPUT_REASONS = [
   "check-failed-after-retries",
   "watchdog-stuck",
   "cto-escalation",
+  "closeout-repeated-gate-failure",
+  "repeated-engineer-blocker",
   "underspecified",
   "needs-human-step",
 ] as const;
