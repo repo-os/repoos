@@ -158,3 +158,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-24T14:21:32Z · model_override
 - 2026-12-24T14:21:34Z · status review→active
 - 2026-12-24T14:21:42Z · message_overdue: still queued after 60m without being delivered
+- 2026-12-24T14:21:42Z · message_delivered: 1 message(s)
