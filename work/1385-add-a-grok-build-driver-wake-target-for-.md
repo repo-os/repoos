@@ -153,3 +153,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T15:22:26Z · orphaned run process stopped · pid 32733 · sleep 60 · cpu 0s · age 16s
 - 2026-12-28T15:22:27Z · orphaned run process stopped · pid 32814 · sleep 60 · cpu 0s · age 11s
 - 2026-12-28T15:22:28Z · orphaned run process stopped · pid 32868 · sleep 60 · cpu 0s · age 11s
+- 2026-12-28T15:22:28Z · orphaned run process stopped · pid 32895 · sleep 60 · cpu 0s · age 10s
