@@ -1,16 +1,18 @@
 ---
-updated_at: "2026-12-28T12:57:20Z"
-review_passes: 1
 id: "1385"
 title: Add a grok-build driver wake target for Grok Build Projects
 type: feature
-status: review
+status: active
 priority: p2
 area: [server, cli, core]
 assigned_to: ai
 created_by: t@t
 branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
+updated_at: "2026-12-28T12:57:21Z"
+review_rounds: 1
+routing_switches: 1
+review_passes: 1
 ---
 ## Problem
 
@@ -121,4 +123,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T12:52:34Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
 - 2026-12-28T12:52:39Z · status active→review
 - 2026-12-28T12:57:19Z · note: review pass 1: needs some work
-
+- 2026-12-28T12:57:21Z · status review→active
