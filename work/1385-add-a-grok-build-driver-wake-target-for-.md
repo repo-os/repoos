@@ -146,3 +146,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T14:24:35Z · note: Review rounds exhausted; driver hand-fix of pass 3 findings (ACTIVE busy-preflight, Grok key Clear scoped to grok-build wakes)
 - 2026-12-28T15:12:26Z · orphaned run process stopped · pid 78417 · sleep 60 · cpu 0s · age 8s
 - 2026-12-28T15:12:41Z · orphaned run process stopped · pid 78477 · sleep 60 · cpu 0s · age 18s
+- 2026-12-28T15:12:41Z · orphaned run process stopped · pid 78552 · sleep 60 · cpu 0s · age 17s
