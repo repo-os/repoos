@@ -3,9 +3,6 @@ id: "1374"
 title: "Android Hub: inspect launcher icon and Trace splash on device"
 type: chore
 status: done
-hold: true
-hold_reason: "Waiting for a human with an Android device to verify the launcher mask, Android 13+ themed icon, and cold-start Trace splash."
-hold_at: "2026-12-17T06:02:56.916Z"
 priority: p2
 area: mobile
 depends_on: ["1373"]
