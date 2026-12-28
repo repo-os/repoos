@@ -325,3 +325,15 @@ registry and waits while the Claude session is busy; it keeps the batch queued
 until the inbox reports delivery. After Claude Code `/clear` or a session
 restart changes the inbox, register again from inside that session. Delivery
 failures keep the batch queued for retry.
+
+## 2026-12-28 — Grok Build Project driver
+
+Save a dedicated API key with `repoos driver wake-key grok-build`, then
+register the Project coordinator with
+`repoos driver register --as grok-build-project --wake grok-build:bc-<uuid>`.
+The key must have Run agents permission. RepoOS verifies the Project and
+coordinator before storing the wake target. After a busy response it treats
+agent status `ACTIVE` or `IDLE` as steerable. Clearing the Grok key disables
+only a registered `grok-build:` wake; replacing that wake with `command:`,
+`codex-thread:` or `claude-rc:` still delivers. See [API keys](api-keys.md) for
+key scope, expiry and retry behavior.

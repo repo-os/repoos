@@ -1703,6 +1703,8 @@ export interface ModelProviderRow {
    * login hint rather than the key form. Absent on older payloads.
    */
   usesCliLogin?: boolean;
+  /** False for credential rows that have no spend endpoint. */
+  hasUsageApi?: boolean;
 }
 
 export interface ModelProvidersResponse {

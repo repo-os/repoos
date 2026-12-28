@@ -523,6 +523,9 @@ export function resolveServePort(
  * once; safe when `.env` doesn't exist.
  */
 export function loadDotEnv(root: string = findRepoRoot()): void {
+  // This credential is read from .env by its dedicated consumer and must
+  // never be inherited by RepoOS child processes.
+  delete process.env.REPOOS_GROK_BUILD_API_KEY;
   const envPath = join(root, ".env");
   if (!existsSync(envPath)) return;
   const text = readFileSync(envPath, "utf8");
@@ -532,6 +535,7 @@ export function loadDotEnv(root: string = findRepoRoot()): void {
     const eq = line.indexOf("=");
     if (eq === -1) continue;
     const key = line.slice(0, eq).trim();
+    if (key === "REPOOS_GROK_BUILD_API_KEY") continue;
     if (!key || key in process.env) continue;
     let value = line.slice(eq + 1).trim();
     if (
@@ -583,8 +587,29 @@ export function setDotEnvSecret(root: string, key: string, value: string): void 
   if (value) kept.push(`${key}=${value}`);
   if (!found && lines.length && kept[kept.length - 1] === "") kept.pop();
   writeFileSync(envPath, kept.join("\n") + "\n", "utf8");
-  if (value) process.env[key] = value;
+  if (key === "REPOOS_GROK_BUILD_API_KEY") delete process.env[key];
+  else if (value) process.env[key] = value;
   else delete process.env[key];
+}
+
+/** Read a secret directly from the ignored dotenv file without exporting it. */
+export function readDotEnvSecret(root: string, key: string): string {
+  const envPath = join(root, ".env");
+  if (!existsSync(envPath)) return "";
+  for (const rawLine of readFileSync(envPath, "utf8").split("\n")) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const eq = line.indexOf("=");
+    if (eq < 0 || line.slice(0, eq).trim() !== key) continue;
+    let value = line.slice(eq + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    )
+      value = value.slice(1, -1);
+    return value;
+  }
+  return "";
 }
 
 /** Walk upward from `start` to find the repo root (nearest .git or repoos.toml). */

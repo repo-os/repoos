@@ -9,6 +9,8 @@ import { c } from "../cli/colors.js";
 import { RepoOsApi, RepoOsApiError } from "../cli/repoos-api.js";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { readFileSync } from "node:fs";
+import { emitKeypressEvents } from "node:readline";
 
 interface CommonOpts {
   json: boolean;
@@ -34,6 +36,25 @@ function parseFlags(args: string[]): { rest: string[]; opts: CommonOpts; error?:
 
 function printErr(message: string): void {
   console.error(c.red("  ✗ ") + message);
+}
+
+export function parseWakeKeyArgs(args: string[]): { port?: number; error?: string } {
+  if (args[0] !== "wake-key" || args[1] !== "grok-build")
+    return { error: "Usage: repoos driver wake-key grok-build [--port N]" };
+  let port: number | undefined;
+  for (let i = 2; i < args.length; i++) {
+    if (args[i] !== "--port") return { error: "The API key cannot be passed as an argument." };
+    const value = args[++i];
+    const parsed = Number(value);
+    if (!value || !Number.isInteger(parsed) || parsed <= 0)
+      return { error: "--port requires a positive integer" };
+    port = parsed;
+  }
+  return { port };
+}
+
+export function readWakeKeyFromStdin(read = () => readFileSync(0, "utf8")): string {
+  return read().trim();
 }
 
 /** Compact elapsed time for queue/blocker copy (mm:ss / h:mm). */
@@ -67,6 +88,7 @@ interface BriefView {
   generatedAt: string;
   driver?: { name: string | null; lastSeen: string } | null;
   noDriverListeningWarning?: boolean;
+  driverWakeActive?: boolean;
   sinceTag: string | null;
   automationPaused: boolean;
   approvalEnabled: boolean;
@@ -150,11 +172,12 @@ function renderBrief(brief: BriefView): void {
   if (brief.noDriverListeningWarning) {
     line(c.yellow("  ⚠ No driver is listening — driver-needed work has been waiting too long."));
   }
-  line(
-    c.dim(
-      "  Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.",
-    ),
-  );
+  if (!brief.driverWakeActive && !brief.driver)
+    line(
+      c.dim(
+        "  Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.",
+      ),
+    );
   line();
 
   line(
@@ -323,6 +346,56 @@ function renderBrief(brief: BriefView): void {
 
 export async function cmdDriver(args: string[]): Promise<number> {
   const sub = args[0];
+  if (sub === "wake-key") {
+    const parsed = parseWakeKeyArgs(args);
+    if (parsed.error) {
+      printErr(parsed.error);
+      return 1;
+    }
+    let key: string;
+    if (!process.stdin.isTTY) key = readWakeKeyFromStdin();
+    else {
+      process.stdout.write("Grok Build API key (hidden; press Enter): ");
+      emitKeypressEvents(process.stdin);
+      process.stdin.setRawMode(true);
+      key = await new Promise<string>((resolve) => {
+        let value = "";
+        const onKey = (chunk: string, info: { name?: string; ctrl?: boolean }) => {
+          if (info.ctrl && info.name === "c") {
+            process.stdin.off("keypress", onKey);
+            resolve("");
+            return;
+          }
+          if (info.name === "return") {
+            process.stdin.off("keypress", onKey);
+            resolve(value);
+            return;
+          }
+          if (info.name === "backspace") value = value.slice(0, -1);
+          else if (chunk && !info.ctrl && /^[\x20-\x7e]+$/.test(chunk)) value += chunk;
+        };
+        process.stdin.on("keypress", onKey);
+      }).finally(() => {
+        process.stdin.setRawMode(false);
+        process.stdin.pause();
+        process.stdout.write("\n");
+      });
+    }
+    if (!key) {
+      printErr("No key supplied. Pipe a key on stdin or run this in a terminal.");
+      return 1;
+    }
+    try {
+      const api = new RepoOsApi({ port: parsed.port });
+      await ensureServer(api);
+      await api.requestOk("POST", "/api/model-providers/grok-build/key", { key });
+      console.log("Grok Build API key saved.");
+      return 0;
+    } catch (error) {
+      printErr((error as RepoOsApiError).message);
+      return 1;
+    }
+  }
   if (sub === "register" || sub === "unregister") {
     let name: string | undefined;
     let wakeMethod: string | undefined;
@@ -387,7 +460,7 @@ export async function cmdDriver(args: string[]): Promise<number> {
   }
   if (sub !== "brief") {
     printErr(
-      "Usage: repoos driver brief [--json] [--port N] | register [--as <name>] [--wake <method>] [--port N] | unregister [--port N]",
+      "Usage: repoos driver brief [--json] [--port N] | register [--as <name>] [--wake <method>] [--port N] | unregister [--port N] | wake-key grok-build",
     );
     return 1;
   }
