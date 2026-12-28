@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
-updated_at: "2026-12-28T15:38:34Z"
+updated_at: "2026-12-28T15:38:35Z"
 review_passes: 3
 review_rounds: 2
 routing_switches: 1
@@ -156,3 +156,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T15:22:28Z · orphaned run process stopped · pid 32895 · sleep 60 · cpu 0s · age 10s
 - 2026-12-28T15:22:56Z · orphaned run process stopped · pid 33109 · sleep 60 · cpu 0s · age 35s
 - 2026-12-28T15:22:56Z · orphaned run process stopped · pid 33962 · sleep 60 · cpu 0s · age 10s
+- 2026-12-28T15:38:35Z · note: handoff requested (cli)
