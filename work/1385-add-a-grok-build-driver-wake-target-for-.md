@@ -2,14 +2,14 @@
 id: "1385"
 title: Add a grok-build driver wake target for Grok Build Projects
 type: feature
-status: ready
+status: active
 priority: p2
 area: [server, cli, core]
 assigned_to: ai
 created_by: t@t
-branch: ""
+branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
-updated_at: "2026-12-28T11:01:22Z"
+updated_at: "2026-12-28T11:01:28Z"
 ---
 ## Problem
 
@@ -90,3 +90,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 
 - 2026-12-28T10:50:47Z · created · t@t
 - 2026-12-28T11:01:22Z · status inbox→ready
+- 2026-12-28T11:01:28Z · status ready→active, branch
