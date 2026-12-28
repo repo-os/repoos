@@ -9,7 +9,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
-updated_at: "2026-12-28T11:45:16Z"
+updated_at: "2026-12-28T11:48:27Z"
 ---
 ## Problem
 
@@ -111,3 +111,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T11:43:45Z · body
 - 2026-12-28T11:43:55Z · message_queued at 2026-12-28T11:43:55.756Z
 - 2026-12-28T11:45:16Z · CTO nudge: held — an undelivered message is already queued
+- 2026-12-28T11:48:27Z · queued message undelivered for 5m and the engineer produced no output — ending the turn so it is delivered
