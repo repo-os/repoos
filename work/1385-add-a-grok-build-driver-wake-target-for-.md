@@ -92,3 +92,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T11:01:22Z · status inbox→ready
 - 2026-12-28T11:01:28Z · status ready→active, branch
 - 2026-12-28T11:25:15Z · message_queued at 2026-12-28T11:25:15.217Z
+- 2026-12-28T11:25:15Z · CTO nudge: held — an undelivered message is already queued
