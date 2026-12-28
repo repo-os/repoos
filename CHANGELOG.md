@@ -5,6 +5,28 @@ pipeline from `release-history.json`; the newest entry is also the GitHub
 release body. The full discussion of each change lives in the release notes
 and on GitHub.
 
+## [v0.5.105] - 2026-12-28
+
+### Grok Build as a driver wake target
+
+You can register a **Grok Build Project** (Cursor cloud agent) as the RepoOS driver wake target so board alerts reach it without a local `repoos watch --needs-driver` loop or a custom shell bridge.
+
+- Save the Grok Build API key once: `repoos driver wake-key grok-build`, or use **Agents → Model providers → Grok Build (driver wake)** (masked field, Saved / Not set).
+- Register the project coordinator:  
+  `repoos driver register --as grok-build-project --wake grok-build:bc-<uuid>`  
+  RepoOS validates the key and agent at registration.
+- Queued board changes use the same batching and pacing as other wake methods and are delivered via the Cloud Agents API (steering when available, with a normal follow-up if steering is unavailable).
+
+A working `grok-build:` wake counts as a listening driver: the dashboard and `repoos driver brief` treat it like the other wake methods and do not ask you to start a watch. Delivery failures (bad key, busy coordinator, archived agent, and similar) surface as attention items with actionable fixes.
+
+### Reliability fixes for Grok Build wakes
+
+- Coordinators reported as **ACTIVE** (including while waiting on background work) are treated as steerable, so wakes are not stuck polling forever waiting for IDLE.
+- **Clear** on the Grok Build key disables only a registered `grok-build:` wake; `command:`, `codex-thread:`, and `claude-rc:` wakes keep delivering.
+- After you clear the Grok key and register a different wake method, that replacement wake delivers queued events again instead of staying silently blocked.
+
+[Release on GitHub](https://github.com/repo-os/repoos/releases/tag/v0.5.105)
+
 ## [v0.5.104] - 2026-12-24
 
 - **Remote checks:** Git bundles sent to remote validation hosts no longer fail as often on large or busy repos. Time limits are more realistic, hosts that keep a mirror receive only new commits when possible, loose objects can be packed automatically, and failures say plainly whether bundling or packing timed out instead of “no output.” That should cut long waits when remote checks fall back to serialized local runs on your laptop.
