@@ -1,6 +1,6 @@
 ---
-updated_at: "2026-12-28T16:39:47Z"
-review_passes: 5
+last_close_out_gate_ms: 198242
+last_close_out_gate_at: "2026-12-28T16:57:40.890Z"
 id: "1385"
 title: Add a grok-build driver wake target for Grok Build Projects
 type: feature
@@ -11,6 +11,8 @@ assigned_to: ai
 created_by: t@t
 branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
+updated_at: "2026-12-28T16:57:40Z"
+review_passes: 5
 review_rounds: 2
 routing_switches: 1
 routing_escalations: 1
@@ -171,4 +173,5 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T16:38:07Z · status active→review
 - 2026-12-28T16:39:46Z · note: review pass 5: good to go
 - 2026-12-28T16:39:47Z · needs_input
+- 2026-12-28T16:57:40Z · close-out gate completed in 198s
 
