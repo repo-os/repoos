@@ -2,7 +2,7 @@
 id: "1385"
 title: Add a grok-build driver wake target for Grok Build Projects
 type: feature
-status: active
+status: review
 needs_input: true
 needs_input_reason: review-rounds-exhausted
 needs_input_detail: `needs some work` — `reconcile(true)` leaves the delivery gate stuck on when a disabled Grok wake is replaced by a non-Grok wake.
@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
-updated_at: "2026-12-28T16:38:03Z"
+updated_at: "2026-12-28T16:38:07Z"
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
@@ -171,3 +171,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T16:06:06Z · orphaned run process stopped · pid 68741 · sleep 60 · cpu 0s · age 8s
 - 2026-12-28T16:19:58Z · note: handoff requested (cli)
 - 2026-12-28T16:38:03Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
+- 2026-12-28T16:38:07Z · status active→review
