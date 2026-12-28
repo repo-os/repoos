@@ -3,9 +3,6 @@ id: "1385"
 title: Add a grok-build driver wake target for Grok Build Projects
 type: feature
 status: review
-needs_input: true
-needs_input_reason: review-rounds-exhausted
-needs_input_detail: `needs some work` — busy preflight waits for IDLE on ACTIVE coordinators; Grok key Clear disables other wake methods.
 priority: p2
 area: [server, cli, core]
 assigned_to: ai
@@ -160,3 +157,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T15:58:47Z · note: ui verification passed: 1 of 1 shot captured with clean console (1 shot warning)
 - 2026-12-28T15:58:53Z · status active→review
 - 2026-12-28T16:01:59Z · note: review pass 4: needs some work
+- 2026-12-28T16:01:59Z · needs_input
