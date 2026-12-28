@@ -1,5 +1,17 @@
 # CLI reference
 
+## Grok Build driver wake
+
+Use `repoos driver wake-key grok-build [--port N]` to save a dedicated Grok Build API key
+with Run agents permission. The command reads hidden terminal input or stdin;
+never pass the key as an argument. Then register a Project with
+`repoos driver register --as grok-build-project --wake grok-build:bc-<uuid>`.
+
+After `409 agent_busy`, RepoOS polls the coordinator. Agent status `ACTIVE` or
+`IDLE` is steerable; `ARCHIVED` stops delivery. Clearing the Grok Build key
+disables only a registered `grok-build:` wake. A later non-Grok wake still
+delivers.
+
 Run `repoos` with no arguments to see this list in your terminal.
 
 ## Setup

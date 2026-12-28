@@ -16,7 +16,7 @@
  */
 import type { RouteHandler } from "./types.js";
 import { json, readBody } from "./utils.js";
-import { setDotEnvSecret } from "../../core/config.js";
+import { setDotEnvSecret, readDotEnvSecret } from "../../core/config.js";
 import type { RepoOSConfig } from "../../core/types.js";
 import {
   MODEL_PROVIDERS,
@@ -27,6 +27,7 @@ import {
   fetchMuseUsage,
 } from "../../core/providers/spend.js";
 import { readProviderKey } from "../../core/providers/provider-keys.js";
+import { DriverRegistrationStore } from "../driver-registration.js";
 
 export { readProviderKey };
 
@@ -41,7 +42,12 @@ export const getModelProviders: RouteHandler = async (ctx, _req, res) => {
     dashboardUrl: p.dashboardUrl,
     dashboardLabel: p.dashboardLabel,
     note: p.note,
-    hasKey: readProviderKey(ctx.config, p).length > 0,
+    hasUsageApi: p.hasUsageApi !== false,
+    hasKey:
+      (p.id === "grok-build"
+        ? readDotEnvSecret(ctx.config.root, p.envVar!)
+        : readProviderKey(ctx.config, p)
+      ).length > 0,
     // A live row with no key variable reads the coding agent's own login on
     // this machine (currently only Muse) instead of a pasted API key.
     usesCliLogin: p.kind === "live" && p.envVar == null,
@@ -52,6 +58,11 @@ export const getModelProviders: RouteHandler = async (ctx, _req, res) => {
 export const getModelProviderUsage: RouteHandler = async (ctx, _req, res, params) => {
   const row = modelProviderById(params.param1 ?? "");
   if (!row) return json(res, 404, { error: "Unknown model provider." });
+  if (row.hasUsageApi === false) {
+    return json(res, 400, {
+      error: `${row.label} has no spend API; the saved key is used for Grok Build driver wakes.`,
+    });
+  }
   if (row.kind !== "live") {
     return json(res, 400, {
       error: `${row.label} has no live RepoOS usage integration — it renders as a dashboard link-out.`,
@@ -158,6 +169,17 @@ export const setModelProviderKey: RouteHandler = async (ctx, req, res, params) =
       error:
         "Could not write the key to .env. Check that the repo folder is writable, then try again.",
     });
+  }
+  if (row.id === "grok-build") {
+    if (key.length > 0) ctx.reconcileDriverWake?.(true);
+    else if (
+      new DriverRegistrationStore(ctx.config.root)
+        .currentWake()
+        ?.wakeMethod?.startsWith("grok-build:")
+    )
+      ctx.disableDriverWake?.(
+        "Grok Build API key is missing; save one in Model providers or run repoos driver wake-key grok-build.",
+      );
   }
   // Deliberately no logging anywhere in this handler, and no echo of the
   // value — the response carries only the resulting hasKey boolean.

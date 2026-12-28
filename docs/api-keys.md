@@ -41,3 +41,24 @@ That value was written to `model_routing.credentialEnv` in `repoos.toml` and
 committed locally. The key was deactivated; the commit was not pushed. **Never**
 paste a live key into a task, chat, or config field — only into the masked
 `.env` save flow.
+
+## Grok Build driver wake
+
+The Grok Build (driver wake) provider row stores `REPOOS_GROK_BUILD_API_KEY`
+through the masked Model providers API. You can also save it with
+`repoos driver wake-key grok-build` (hidden terminal input, or pipe it on
+stdin). Create a dedicated personal key at
+<https://grok.com/dashboard/api-keys> with the **Run agents** permission and a
+short expiry: it can act on all cloud agents owned by that account. The RepoOS
+server needs outbound HTTPS access to `api.cursor.com`.
+
+Clearing the Grok Build key disables only a registered `grok-build:` wake.
+`command:`, `codex-thread:` and `claude-rc:` wakes keep delivering. Registering
+one of those after a Grok wake was disabled also delivers, and the recorded
+Grok failure stays until a Grok wake is registered again.
+
+After `409 agent_busy`, RepoOS polls `GET /v1/agents/<id>`. Agent status
+`ACTIVE` or `IDLE` is steerable; `ARCHIVED` is a permanent failure.
+
+Grok Build has no idempotency key for follow-up runs. A timeout can happen
+after the service accepted a wake, so retrying may deliver the same batch twice.

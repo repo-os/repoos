@@ -68,7 +68,9 @@ export interface RouteContext {
   logger: Logger;
   emitEvent: (e: RepoEvent) => void;
   /** Reconcile advisory driver wake state after a registration change. */
-  reconcileDriverWake?: () => void;
+  reconcileDriverWake?: (resume?: boolean) => void;
+  /** Disable a registered wake target after its saved credential is cleared. */
+  disableDriverWake?: (message: string) => void;
   closeOutLock: CloseOutLock;
   rootLock: RootLock;
   jobCoordinator: JobCoordinator;

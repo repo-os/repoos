@@ -1,17 +1,18 @@
 ---
-last_close_out_gate_ms: 198242
-last_close_out_gate_at: "2026-12-28T16:57:40.890Z"
 id: "1385"
 title: Add a grok-build driver wake target for Grok Build Projects
 type: feature
-status: review
+status: done
 priority: p2
 area: [server, cli, core]
+merged_commit: d890d750309f4027ac0ca08b04839dd43396cad9
 assigned_to: ai
 created_by: t@t
 branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
 updated_at: "2026-12-28T16:57:40Z"
+last_close_out_gate_ms: 198242
+last_close_out_gate_at: "2026-12-28T16:57:40.890Z"
 review_passes: 5
 review_rounds: 2
 routing_switches: 1

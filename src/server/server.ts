@@ -1726,8 +1726,26 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
   };
   const unsubscribe = index.on(emitEvent);
   driverWakeQueue = isControlPlane
-    ? new DriverWakeQueue(config.root, undefined, undefined, undefined, undefined, () =>
-        driverItems(new RepoOsApi({ root: config.root, port: requestedPort })),
+    ? new DriverWakeQueue(
+        config.root,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        () => driverItems(new RepoOsApi({ root: config.root, port: requestedPort })),
+        (message) => {
+          if (message)
+            attentionEvents.record({
+              id: "grokBuildDriverWake",
+              kind: "providerFailure",
+              taskId: null,
+              message: "Grok Build driver wake needs attention",
+              detail: message,
+              at: new Date().toISOString(),
+            });
+          else attentionEvents.remove("grokBuildDriverWake");
+          bumpAttention();
+        },
       )
     : null;
   driverWakeQueue?.start();
@@ -4914,7 +4932,8 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
             }
           }
         },
-        reconcileDriverWake: () => driverWakeQueue?.reconcile(),
+        reconcileDriverWake: (resume) => driverWakeQueue?.reconcile(resume),
+        disableDriverWake: (message) => driverWakeQueue?.disable(message),
         closeOutLock,
         rootLock,
         jobCoordinator,

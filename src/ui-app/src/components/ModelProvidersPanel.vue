@@ -66,7 +66,12 @@ async function loadProviders(): Promise<void> {
     rows.value = res.providers;
     for (const row of res.providers) {
       // CLI-login rows (Muse) have no key to wait for — fetch on open.
-      if (row.kind === "live" && (row.hasKey || row.usesCliLogin) && !states[row.id]?.usage) {
+      if (
+        row.kind === "live" &&
+        row.hasUsageApi !== false &&
+        (row.hasKey || row.usesCliLogin) &&
+        !states[row.id]?.usage
+      ) {
         void loadUsage(row.id);
       }
     }
@@ -78,6 +83,7 @@ async function loadProviders(): Promise<void> {
 }
 
 async function loadUsage(id: string, opts?: { manual?: boolean }): Promise<void> {
+  if (rows.value.find((row) => row.id === id)?.hasUsageApi === false) return;
   const state = rowState(id);
   if (state.loading) return;
   const manual = opts?.manual === true;
@@ -300,8 +306,11 @@ onMounted(() => {
       <div class="mp-row-head">
         <div class="mp-row-title">
           <span class="agent-name">{{ row.label }}</span>
-          <span class="mp-pill" :class="row.kind === 'live' ? 'pill-live' : 'pill-link'">
-            {{ row.kind === "live" ? "live" : "no live data" }}
+          <span
+            class="mp-pill"
+            :class="row.kind === 'live' && row.hasUsageApi !== false ? 'pill-live' : 'pill-link'"
+          >
+            {{ row.kind === "live" && row.hasUsageApi !== false ? "live" : "no live data" }}
           </span>
           <span
             v-if="isLive(row) && !row.usesCliLogin"
@@ -352,6 +361,9 @@ onMounted(() => {
         </div>
 
         <template v-else>
+          <div v-if="row.hasUsageApi === false" class="mp-cli-hint">
+            Saved for Grok Build Project driver wakes. This key has no spend report.
+          </div>
           <div v-if="rowState(row.id).loading" class="mp-loading">Checking…</div>
           <div v-else-if="rowState(row.id).error && !rowState(row.id).usage" class="mp-error">
             {{ rowState(row.id).error }}
@@ -596,6 +608,7 @@ onMounted(() => {
               <Check class="size-3.5" aria-hidden="true" />
             </span>
             <Button
+              v-if="row.hasUsageApi !== false"
               variant="outline"
               size="sm"
               :disabled="rowState(row.id).loading"

@@ -275,6 +275,33 @@ describe("ModelProvidersPanel — row rendering", () => {
 });
 
 describe("ModelProvidersPanel — key flow", () => {
+  it("shows Grok Build without live usage and never requests usage after saving its key", async () => {
+    const providers = providersFixture();
+    providers.push({
+      id: "grok-build",
+      label: "Grok Build (driver wake)",
+      kind: "live",
+      dashboardUrl: "https://grok.com/dashboard/api-keys",
+      note: "Driver wake key.",
+      hasKey: false,
+      hasUsageApi: false,
+    });
+    const key = keyRoute(200, { ok: true, hasKey: true });
+    stubFetch([providersRoute(providers), key]);
+    const wrapper = mount(ModelProvidersPanel);
+    await flushPromises();
+    const row = wrapper.find('[data-provider-id="grok-build"]');
+    expect(row.find(".pill-link").text()).toBe("no live data");
+    await row.find("input[type=password]").setValue("sk-fake-grok");
+    await row.find(".mp-key-form button").trigger("click");
+    await flushPromises();
+    expect(key.calls).toHaveLength(1);
+    expect(row.text()).toContain("Saved");
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toEqual(
+      expect.not.arrayContaining([expect.stringContaining("/grok-build/usage")]),
+    );
+  });
+
   it("saving a key posts it, updates the row state, and fetches usage", async () => {
     const key = keyRoute(200, { ok: true, hasKey: true });
     const usage = openrouterUsageRoute({

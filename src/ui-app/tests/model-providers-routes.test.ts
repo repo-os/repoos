@@ -23,6 +23,8 @@ import {
 } from "../../server/routes/model-providers.js";
 import { loadConfig } from "../../core/config";
 import type { RepoOSConfig } from "../../core/types.js";
+import { DriverRegistrationStore } from "../../server/driver-registration.js";
+import { grokBuildWakeDisabled, readGrokBuildWakeFailure } from "../../server/driver-wake.js";
 
 // The route falls back to the coding agents' real auth stores (#0676). Stub
 // that out so these route tests are deterministic on any machine; the real
@@ -47,6 +49,7 @@ const ENV_KEYS = [
   "REPOOS_DEEPINFRA_API_KEY",
   "TYPESAFE_API_KEY",
   "REPOOS_CLEF_FLASH_API_KEY",
+  "REPOOS_GROK_BUILD_API_KEY",
 ] as const;
 const tmpRoots: string[] = [];
 
@@ -162,6 +165,7 @@ describe("GET /api/model-providers", () => {
       "github-copilot",
       "antigravity",
       "kiro",
+      "grok-build",
     ]);
     const openrouter = capture.body.providers.find((p: { id: string }) => p.id === "openrouter");
     expect(openrouter.hasKey).toBe(true);
@@ -221,6 +225,72 @@ describe("POST /api/model-providers/:id/key", () => {
     );
     // The response must never echo the key back.
     expect(JSON.stringify(capture.body)).not.toContain("sk-or-v1-abc");
+  });
+
+  it("stores the Grok Build key without exporting it to child-process environment", async () => {
+    const root = tmpRoot();
+    const ctx = makeCtx(root);
+    const { capture, res } = makeRes();
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "sk-test-fake-1385" }) as IncomingMessage,
+      res as never,
+      { param1: "grok-build" },
+    );
+    expect(capture.body).toEqual({ ok: true, hasKey: true });
+    expect(readFileSync(join(root, ".env"), "utf8")).toContain(
+      "REPOOS_GROK_BUILD_API_KEY=sk-test-fake-1385",
+    );
+    expect(process.env.REPOOS_GROK_BUILD_API_KEY).toBeUndefined();
+    expect(JSON.stringify(capture.body)).not.toContain("sk-test-fake-1385");
+  });
+
+  it("disables a registered Grok wake when its key is cleared, and resumes only on replacement", async () => {
+    const root = tmpRoot();
+    new DriverRegistrationStore(root).register(
+      "Grok Project",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    const reconcileDriverWake = vi.fn();
+    const disableDriverWake = (message: string) => {
+      const marker = join(root, ".repoos", "grok-build-wake-disabled.json");
+      writeFileSync(marker, JSON.stringify({ disabled: true, message }));
+    };
+    const ctx = { ...makeCtx(root), reconcileDriverWake, disableDriverWake };
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "" }) as IncomingMessage,
+      makeRes().res as never,
+      { param1: "grok-build" },
+    );
+    expect(reconcileDriverWake).not.toHaveBeenCalled();
+    expect(grokBuildWakeDisabled(root)).toBe(true);
+    expect(readGrokBuildWakeFailure(root)).toContain("key is missing");
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "replacement-fake-key" }) as IncomingMessage,
+      makeRes().res as never,
+      { param1: "grok-build" },
+    );
+    expect(reconcileDriverWake).toHaveBeenCalledWith(true);
+  });
+
+  it("does not disable a command wake when the unused Grok key is cleared", async () => {
+    const root = tmpRoot();
+    new DriverRegistrationStore(root).register("cli driver", Date.now(), "command:test");
+    const reconcileDriverWake = vi.fn();
+    const disableDriverWake = vi.fn();
+    const ctx = { ...makeCtx(root), reconcileDriverWake, disableDriverWake };
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "" }) as IncomingMessage,
+      makeRes().res as never,
+      { param1: "grok-build" },
+    );
+    expect(reconcileDriverWake).not.toHaveBeenCalled();
+    expect(disableDriverWake).not.toHaveBeenCalled();
+    expect(grokBuildWakeDisabled(root)).toBe(false);
   });
 
   it("replaces an existing key with exactly one line", async () => {
@@ -582,5 +652,17 @@ describe("DeepInfra usage routes (#0625) and the reverted Copilot row (#0629)", 
     });
     expect(capture.statusCode).toBe(400);
     expect(capture.body.error).toContain("dashboard link-out");
+  });
+
+  it("returns a clear no-spend-API response for Grok Build driver wake", async () => {
+    const root = tmpRoot();
+    const ctx = makeCtx(root);
+    const { capture, res } = makeRes();
+    await getModelProviderUsage(ctx as never, makeReq(), res as never, {
+      param1: "grok-build",
+    });
+    expect(capture.statusCode).toBe(400);
+    expect(capture.body.error).toContain("has no spend API");
+    expect(capture.body.error).toContain("driver wakes");
   });
 });

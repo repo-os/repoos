@@ -46,10 +46,16 @@ describe("MODEL_PROVIDERS registry", () => {
       "github-copilot",
       "antigravity",
       "kiro",
+      "grok-build",
     ]);
   });
 
   it("marks keyed providers live with env vars; the rest as link-outs", () => {
+    expect(modelProviderById("grok-build")).toMatchObject({
+      kind: "live",
+      envVar: "REPOOS_GROK_BUILD_API_KEY",
+      hasUsageApi: false,
+    });
     const openrouter = modelProviderById("openrouter")!;
     expect(openrouter.kind).toBe("live");
     expect(openrouter.envVar).toBe("REPOOS_OPENROUTER_API_KEY");
