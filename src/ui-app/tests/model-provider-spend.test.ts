@@ -32,6 +32,7 @@ afterEach(() => {
 describe("MODEL_PROVIDERS registry", () => {
   it("lists live providers followed by dashboard-only providers", () => {
     expect(MODEL_PROVIDERS.map((p) => p.id)).toEqual([
+      "grok-build",
       "openrouter",
       "jev",
       "clef-flash",
@@ -50,6 +51,11 @@ describe("MODEL_PROVIDERS registry", () => {
   });
 
   it("marks keyed providers live with env vars; the rest as link-outs", () => {
+    expect(modelProviderById("grok-build")).toMatchObject({
+      kind: "live",
+      envVar: "REPOOS_GROK_BUILD_API_KEY",
+      hasUsageApi: false,
+    });
     const openrouter = modelProviderById("openrouter")!;
     expect(openrouter.kind).toBe("live");
     expect(openrouter.envVar).toBe("REPOOS_OPENROUTER_API_KEY");

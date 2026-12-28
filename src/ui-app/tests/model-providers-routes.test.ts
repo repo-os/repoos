@@ -47,6 +47,7 @@ const ENV_KEYS = [
   "REPOOS_DEEPINFRA_API_KEY",
   "TYPESAFE_API_KEY",
   "REPOOS_CLEF_FLASH_API_KEY",
+  "REPOOS_GROK_BUILD_API_KEY",
 ] as const;
 const tmpRoots: string[] = [];
 
@@ -148,6 +149,7 @@ describe("GET /api/model-providers", () => {
     await getModelProviders(ctx as never, makeReq(), res as never, {});
     expect(capture.statusCode).toBe(200);
     expect(capture.body.providers.map((p: { id: string }) => p.id)).toEqual([
+      "grok-build",
       "openrouter",
       "jev",
       "clef-flash",
@@ -221,6 +223,24 @@ describe("POST /api/model-providers/:id/key", () => {
     );
     // The response must never echo the key back.
     expect(JSON.stringify(capture.body)).not.toContain("sk-or-v1-abc");
+  });
+
+  it("stores the Grok Build key without exporting it to child-process environment", async () => {
+    const root = tmpRoot();
+    const ctx = makeCtx(root);
+    const { capture, res } = makeRes();
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "sk-test-fake-1385" }) as IncomingMessage,
+      res as never,
+      { param1: "grok-build" },
+    );
+    expect(capture.body).toEqual({ ok: true, hasKey: true });
+    expect(readFileSync(join(root, ".env"), "utf8")).toContain(
+      "REPOOS_GROK_BUILD_API_KEY=sk-test-fake-1385",
+    );
+    expect(process.env.REPOOS_GROK_BUILD_API_KEY).toBeUndefined();
+    expect(JSON.stringify(capture.body)).not.toContain("sk-test-fake-1385");
   });
 
   it("replaces an existing key with exactly one line", async () => {

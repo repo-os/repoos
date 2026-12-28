@@ -16,7 +16,7 @@
  */
 import type { RouteHandler } from "./types.js";
 import { json, readBody } from "./utils.js";
-import { setDotEnvSecret } from "../../core/config.js";
+import { setDotEnvSecret, readDotEnvSecret } from "../../core/config.js";
 import type { RepoOSConfig } from "../../core/types.js";
 import {
   MODEL_PROVIDERS,
@@ -41,7 +41,12 @@ export const getModelProviders: RouteHandler = async (ctx, _req, res) => {
     dashboardUrl: p.dashboardUrl,
     dashboardLabel: p.dashboardLabel,
     note: p.note,
-    hasKey: readProviderKey(ctx.config, p).length > 0,
+    hasUsageApi: p.hasUsageApi !== false,
+    hasKey:
+      (p.id === "grok-build"
+        ? readDotEnvSecret(ctx.config.root, p.envVar!)
+        : readProviderKey(ctx.config, p)
+      ).length > 0,
     // A live row with no key variable reads the coding agent's own login on
     // this machine (currently only Muse) instead of a pasted API key.
     usesCliLogin: p.kind === "live" && p.envVar == null,
@@ -159,6 +164,7 @@ export const setModelProviderKey: RouteHandler = async (ctx, req, res, params) =
         "Could not write the key to .env. Check that the repo folder is writable, then try again.",
     });
   }
+  if (row.id === "grok-build") ctx.reconcileDriverWake?.();
   // Deliberately no logging anywhere in this handler, and no echo of the
   // value — the response carries only the resulting hasKey boolean.
   return json(res, 200, {

@@ -35,6 +35,7 @@ export type ModelProviderId =
   | "cursor"
   | "opencode-zen"
   | "deepinfra"
+  | "grok-build"
   | "claude-code"
   | "qwen-code"
   | "codex"
@@ -67,9 +68,20 @@ export interface ModelProviderRow {
     | "opencodeGoApiKey"
     | "deepinfraApiKey"
     | null;
+  hasUsageApi?: boolean;
 }
 
 export const MODEL_PROVIDERS: ModelProviderRow[] = [
+  {
+    id: "grok-build",
+    label: "Grok Build (driver wake)",
+    kind: "live",
+    dashboardUrl: "https://grok.com/dashboard/api-keys",
+    note: "API key used to verify and wake a Grok Build Project coordinator. No spend API.",
+    envVar: "REPOOS_GROK_BUILD_API_KEY",
+    configKey: null,
+    hasUsageApi: false,
+  },
   {
     id: "openrouter",
     label: "OpenRouter",

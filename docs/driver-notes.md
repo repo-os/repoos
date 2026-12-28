@@ -1,5 +1,14 @@
 # Driver notes — lessons from running the board
 
+## Grok Build Project driver
+
+Save a dedicated API key with `repoos driver wake-key grok-build`, then
+register the Project coordinator with
+`repoos driver register --as grok-build-project --wake grok-build:bc-<uuid>`.
+The key must have Run agents permission. RepoOS verifies the Project and
+coordinator before storing the wake target. See [API keys](api-keys.md) for key
+scope, expiry and retry behavior.
+
 An append-only log for whoever is driving this board — the CTO, a human, or an
 external agent session rotating in. Append a dated entry when you hit something
 that would cost the next driver time; do not keep it in private memory

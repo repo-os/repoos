@@ -11,6 +11,8 @@ import { projectBoardWatchEvent } from "./board-events.js";
 import { driverItemIdentity } from "../commands/watch.js";
 import type { BoardWatchEvent } from "./board-events.js";
 import type { RepoEvent } from "./live-index.js";
+import { sendGrokBuildWake, GrokBuildDeliveryError } from "./driver-wake-grok-build.js";
+import { readDotEnvSecret } from "../core/config.js";
 
 const execAsync = promisify(exec);
 export const DRIVER_WAKE_BATCH_MS = 60_000;
@@ -24,7 +26,10 @@ export type ClaudeWakeEndpoint = {
 };
 
 export class WakeBusyError extends Error {
-  constructor(message: string) {
+  constructor(
+    message: string,
+    readonly retryDelayMs?: number,
+  ) {
     super(message);
     this.name = "WakeBusyError";
   }
@@ -83,6 +88,7 @@ export type WakeSender = (
   method: string,
   message: string,
   endpoint?: ClaudeWakeEndpoint | null,
+  root?: string,
 ) => Promise<void>;
 
 type RpcMessage = {
@@ -262,6 +268,7 @@ export async function sendDriverWake(
   method: string,
   message: string,
   endpoint?: ClaudeWakeEndpoint | null,
+  root = process.cwd(),
 ): Promise<void> {
   if (method.startsWith("codex-thread:")) {
     await sendCodexThreadWake(method.slice("codex-thread:".length), message);
@@ -271,12 +278,24 @@ export async function sendDriverWake(
     const command = method.slice("command:".length);
     await execAsync(command, {
       timeout: 15_000,
-      env: { ...process.env, REPOOS_DRIVER_WAKE: message },
+      env: (() => {
+        const env: NodeJS.ProcessEnv = { ...process.env, REPOOS_DRIVER_WAKE: message };
+        delete env.REPOOS_GROK_BUILD_API_KEY;
+        return env;
+      })(),
     });
     return;
   }
   if (method.startsWith("claude-rc:")) {
     await sendClaudeRemoteControlWake(message, endpoint);
+    return;
+  }
+  if (method.startsWith("grok-build:")) {
+    await sendGrokBuildWake(
+      method.slice("grok-build:".length),
+      message,
+      readDotEnvSecret(root, "REPOOS_GROK_BUILD_API_KEY"),
+    );
     return;
   }
   throw new Error(`${method.split(":", 1)[0]} wake transport is unavailable`);
@@ -294,6 +313,7 @@ export class DriverWakeQueue {
   private refreshAgain = false;
   private seenActions = new Map<string, string>();
   private stopped = false;
+  private deliveryDisabled = false;
 
   private scheduleRetry(delay: number): void {
     if (this.stopped) return;
@@ -312,6 +332,7 @@ export class DriverWakeQueue {
     private readonly batchMs = DRIVER_WAKE_BATCH_MS,
     private readonly minIntervalMs = DRIVER_WAKE_MIN_INTERVAL_MS,
     private readonly getDriverItems?: () => Promise<BoardWatchEvent[]>,
+    private readonly onDeliveryError?: (message: string | null) => void,
   ) {}
 
   /** Initial reconcile mirrors `watch --needs-driver` after its SSE subscription. */
@@ -324,6 +345,8 @@ export class DriverWakeQueue {
     if (this.stopped) return;
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.retryTimer = undefined;
+    this.deliveryDisabled = false;
+    this.onDeliveryError?.(null);
     if (this.actionTimer) clearTimeout(this.actionTimer);
     this.actionTimer = undefined;
     if (this.hasWakeMethod()) this.scheduleActionRefresh(0);
@@ -419,6 +442,7 @@ export class DriverWakeQueue {
       this.lines.clear();
       return;
     }
+    if (this.deliveryDisabled) return;
     const delay = this.minIntervalMs - (this.now() - this.lastSent);
     if (delay > 0) {
       this.scheduleRetry(delay);
@@ -432,18 +456,28 @@ export class DriverWakeQueue {
         registration.wakeMethod,
         `RepoOS board events (do not start a watch; the server delivers these):\n${batch.join("\n")}`,
         registration.wakeEndpoint,
+        this.root,
       );
       this.lastSent = this.now();
       this.retryDelayMs = 5_000;
+      this.deliveryDisabled = false;
+      this.onDeliveryError?.(null);
       if (this.lines.size) this.scheduleRetry(this.minIntervalMs);
     } catch (error) {
       // Keep events queued through socket/command outages and retry with backoff.
       for (const line of batch) this.lines.add(line);
       if (this.stopped) return;
       if (error instanceof WakeBusyError) {
-        this.scheduleRetry(5_000);
+        this.scheduleRetry(error.retryDelayMs ?? 5_000);
+      } else if (error instanceof GrokBuildDeliveryError && !error.retryable) {
+        this.deliveryDisabled = true;
+        this.onDeliveryError?.(error.message);
       } else {
-        this.scheduleRetry(this.retryDelayMs);
+        this.scheduleRetry(
+          error instanceof GrokBuildDeliveryError
+            ? (error.retryAfterMs ?? this.retryDelayMs)
+            : this.retryDelayMs,
+        );
         this.retryDelayMs = Math.min(this.retryDelayMs * 2, 180_000);
       }
     } finally {

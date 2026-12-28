@@ -8057,6 +8057,7 @@ export class AgentRunner {
       // #0096 agent-serve-guard test, where REPOOS_RELOAD=1 would exempt the
       // child from the direct-serve guard and hang the test).
       const agentEnv: NodeJS.ProcessEnv = { ...process.env };
+      delete agentEnv.REPOOS_GROK_BUILD_API_KEY;
       delete agentEnv.REPOOS_RELOAD;
       delete agentEnv.REPOOS_RELOAD_SECRET;
       delete agentEnv.REPOOS_PREVIEW_CHILD;

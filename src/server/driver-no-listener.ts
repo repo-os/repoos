@@ -82,7 +82,7 @@ function clearNoDriverListening(deps: DriverNoListenerDeps): void {
 
 export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Promise<void> {
   const store = new DriverRegistrationStore(deps.config.root);
-  const hasLiveDriver = () => store.current() !== null;
+  const hasLiveDriver = () => store.current() !== null || store.currentWake() !== null;
   if (!driverExpected(deps.config) || hasLiveDriver()) {
     clearNoDriverListening(deps);
     return;
@@ -131,11 +131,14 @@ export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Pr
 
 /** Driver row for health/status/dashboard — no landability work. */
 export function driverRegistrationView(config: RepoOSConfig, nowMs = Date.now()) {
-  const registration = new DriverRegistrationStore(config.root).current(nowMs);
+  const store = new DriverRegistrationStore(config.root);
+  const registration = store.current(nowMs) ?? store.currentWake();
+  const wakeActive = !!store.currentWake()?.wakeMethod;
   return {
     expected: driverExpected(config),
     noListenerThresholdMinutes: config.driver?.noListenerThresholdMinutes ?? 30,
     registered: registration !== null,
+    wakeActive,
     name: registration?.name ?? null,
     listeningSince: registration?.listeningSince ?? null,
     lastSeen: registration?.lastSeen ?? null,

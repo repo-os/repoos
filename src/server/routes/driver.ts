@@ -8,6 +8,7 @@ import {
   driverRegistrationView,
   reconcileNoDriverListening,
 } from "../driver-no-listener.js";
+import { GROK_BUILD_AGENT_ID, validateGrokBuildRegistration } from "../driver-wake-grok-build.js";
 
 export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
   await ctx.indexReady;
@@ -22,15 +23,26 @@ export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
     taskChecks: ctx.taskChecks,
   });
   const registration = new DriverRegistrationStore(ctx.config.root).current();
+  const wakeRegistration = new DriverRegistrationStore(ctx.config.root).currentWake();
   const driver = registration && {
     name: registration.name,
     listeningSince: registration.listeningSince,
     lastSeen: registration.lastSeen,
   };
+  const effectiveDriver =
+    driver ??
+    (wakeRegistration
+      ? {
+          name: wakeRegistration.name,
+          listeningSince: wakeRegistration.listeningSince,
+          lastSeen: wakeRegistration.lastSeen,
+        }
+      : null);
   return json(res, 200, {
     ok: true,
     ...brief,
-    driver,
+    driver: effectiveDriver,
+    driverWakeActive: !!wakeRegistration,
     driverRegistration: driverRegistrationView(ctx.config),
     noDriverListeningWarning: driverNoListenerWarningActive(),
   });
@@ -48,12 +60,31 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
     body?.wakeMethod !== undefined &&
     body.wakeMethod !== null &&
     (typeof body.wakeMethod !== "string" ||
-      !/^(codex-thread|claude-rc|command):.+$/s.test(body.wakeMethod.trim()))
+      (!/^(codex-thread|claude-rc|command):.+$/s.test(body.wakeMethod.trim()) &&
+        !/^grok-build:.+$/.test(body.wakeMethod.trim())))
   )
     return json(res, 400, {
       ok: false,
-      error: "wakeMethod must be codex-thread:<id>, claude-rc:<session>, or command:<shell>",
+      error:
+        "wakeMethod must be codex-thread:<id>, claude-rc:<session>, command:<shell>, or grok-build:bc-<uuid>",
     });
+  let wakeMethod = typeof body?.wakeMethod === "string" ? body.wakeMethod.trim() : body?.wakeMethod;
+  if (typeof wakeMethod === "string" && wakeMethod.startsWith("grok-build:")) {
+    const id = wakeMethod.slice("grok-build:".length);
+    if (!GROK_BUILD_AGENT_ID.test(id))
+      return json(res, 400, {
+        ok: false,
+        error: "Grok Build wake id must be grok-build:bc-<uuid>.",
+      });
+    try {
+      wakeMethod = `grok-build:${await validateGrokBuildRegistration(ctx.config, id)}`;
+    } catch (error) {
+      return json(res, 400, {
+        ok: false,
+        error: error instanceof Error ? error.message : "Could not verify Grok Build Project.",
+      });
+    }
+  }
   if (body?.wakeEndpoint !== undefined) {
     const endpoint = body.wakeEndpoint as {
       socketPath?: unknown;
@@ -87,11 +118,7 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
   const driver = new DriverRegistrationStore(ctx.config.root).register(
     typeof body?.name === "string" ? body.name.trim() : null,
     Date.now(),
-    body && "wakeMethod" in body
-      ? typeof body.wakeMethod === "string"
-        ? body.wakeMethod.trim()
-        : null
-      : undefined,
+    body && "wakeMethod" in body ? (typeof wakeMethod === "string" ? wakeMethod : null) : undefined,
     body?.wakeEndpoint as { socketPath: string; token: string } | undefined,
   );
   ctx.reconcileDriverWake?.();

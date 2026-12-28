@@ -283,8 +283,8 @@ export const GROUPS: readonly CommandGroup[] = [
       {
         name: "driver",
         usage:
-          "driver brief [--json] [--port N] | driver register [--as <name>] [--wake <method>] [--port N] | driver unregister [--port N]",
-        desc: "Show the board brief or register and unregister a driver",
+          "driver brief [--json] [--port N] | driver register [--as <name>] [--wake <method>] [--port N] | driver unregister [--port N] | driver wake-key grok-build",
+        desc: "Show the board brief, register a driver, or save the Grok Build wake key",
         flags: "--as · --wake · --json · --port",
       },
       {
