@@ -5,7 +5,7 @@ import { connect } from "node:net";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { DriverRegistrationStore } from "./driver-registration.js";
 import { projectBoardWatchEvent } from "./board-events.js";
 import { driverItemIdentity } from "../commands/watch.js";
@@ -18,6 +18,15 @@ const execAsync = promisify(exec);
 export const DRIVER_WAKE_BATCH_MS = 60_000;
 export const DRIVER_WAKE_MIN_INTERVAL_MS = 180_000;
 const MAX_LINES = 12;
+const GROK_DISABLED_FILE = ".repoos/grok-build-wake-disabled.json";
+
+export function grokBuildWakeDisabled(root: string): boolean {
+  try {
+    return JSON.parse(readFileSync(join(root, GROK_DISABLED_FILE), "utf8")).disabled === true;
+  } catch {
+    return false;
+  }
+}
 
 export type ClaudeWakeEndpoint = {
   socketPath: string;
@@ -314,6 +323,7 @@ export class DriverWakeQueue {
   private seenActions = new Map<string, string>();
   private stopped = false;
   private deliveryDisabled = false;
+  private generation = 0;
 
   private scheduleRetry(delay: number): void {
     if (this.stopped) return;
@@ -333,7 +343,25 @@ export class DriverWakeQueue {
     private readonly minIntervalMs = DRIVER_WAKE_MIN_INTERVAL_MS,
     private readonly getDriverItems?: () => Promise<BoardWatchEvent[]>,
     private readonly onDeliveryError?: (message: string | null) => void,
-  ) {}
+  ) {
+    this.deliveryDisabled = grokBuildWakeDisabled(root);
+  }
+
+  private setDisabled(message: string | null): void {
+    this.deliveryDisabled = message !== null;
+    const path = join(this.root, GROK_DISABLED_FILE);
+    try {
+      if (message) {
+        mkdirSync(join(this.root, ".repoos"), { recursive: true });
+        writeFileSync(path, JSON.stringify({ disabled: true, message }), { mode: 0o600 });
+      } else {
+        writeFileSync(path, JSON.stringify({ disabled: false }), { mode: 0o600 });
+      }
+    } catch {
+      // Attention remains authoritative if the local marker cannot be written.
+    }
+    this.onDeliveryError?.(message);
+  }
 
   /** Initial reconcile mirrors `watch --needs-driver` after its SSE subscription. */
   start(): void {
@@ -341,15 +369,19 @@ export class DriverWakeQueue {
   }
 
   /** A registration may appear or change while the server is running. */
-  reconcile(): void {
+  reconcile(resume = true): void {
     if (this.stopped) return;
+    this.generation++;
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.retryTimer = undefined;
-    this.deliveryDisabled = false;
-    this.onDeliveryError?.(null);
+    if (resume) this.setDisabled(null);
+    else this.deliveryDisabled = grokBuildWakeDisabled(this.root);
     if (this.actionTimer) clearTimeout(this.actionTimer);
     this.actionTimer = undefined;
-    if (this.hasWakeMethod()) this.scheduleActionRefresh(0);
+    if (this.hasWakeMethod()) {
+      this.scheduleActionRefresh(0);
+      if (resume && this.lines.size) this.scheduleRetry(0);
+    }
   }
 
   stop(): void {
@@ -411,6 +443,13 @@ export class DriverWakeQueue {
         this.addLine(`${item.type}${item.taskId ? ` #${item.taskId}` : ""}: ${cause}`);
       }
       this.seenActions = next;
+      if (this.lines.size && !this.batchTimer && !this.deliveryDisabled) {
+        this.batchTimer = setTimeout(() => {
+          this.batchTimer = undefined;
+          void this.deliver();
+        }, this.batchMs);
+        this.batchTimer.unref?.();
+      }
     } catch {
       this.scheduleActionRefresh(5_000);
     } finally {
@@ -451,6 +490,7 @@ export class DriverWakeQueue {
     const batch = [...this.lines].slice(0, MAX_LINES);
     for (const line of batch) this.lines.delete(line);
     this.sending = true;
+    const generation = this.generation;
     try {
       await this.sender(
         registration.wakeMethod,
@@ -460,18 +500,18 @@ export class DriverWakeQueue {
       );
       this.lastSent = this.now();
       this.retryDelayMs = 5_000;
-      this.deliveryDisabled = false;
-      this.onDeliveryError?.(null);
+      if (generation === this.generation) this.setDisabled(null);
       if (this.lines.size) this.scheduleRetry(this.minIntervalMs);
     } catch (error) {
       // Keep events queued through socket/command outages and retry with backoff.
       for (const line of batch) this.lines.add(line);
       if (this.stopped) return;
-      if (error instanceof WakeBusyError) {
+      if (generation !== this.generation) {
+        if (this.lines.size) this.scheduleRetry(0);
+      } else if (error instanceof WakeBusyError) {
         this.scheduleRetry(error.retryDelayMs ?? 5_000);
       } else if (error instanceof GrokBuildDeliveryError && !error.retryable) {
-        this.deliveryDisabled = true;
-        this.onDeliveryError?.(error.message);
+        this.setDisabled(error.message);
       } else {
         this.scheduleRetry(
           error instanceof GrokBuildDeliveryError

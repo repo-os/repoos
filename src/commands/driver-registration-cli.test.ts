@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RepoOsApi } from "../cli/repoos-api.js";
-import { cmdDriver } from "./driver.js";
+import { cmdDriver, parseWakeKeyArgs, readWakeKeyFromStdin } from "./driver.js";
 
 const brief = {
   generatedAt: "2026-12-12T00:00:00Z",
@@ -23,6 +23,20 @@ const brief = {
 afterEach(() => vi.restoreAllMocks());
 
 describe("driver CLI", () => {
+  it("reads wake keys from stdin and rejects argv secrets while accepting --port", () => {
+    expect(readWakeKeyFromStdin(() => "  sk-fake-from-stdin\n")).toBe("sk-fake-from-stdin");
+    expect(parseWakeKeyArgs(["wake-key", "grok-build", "sk-argv-secret"]).error).toContain(
+      "cannot be passed",
+    );
+    expect(parseWakeKeyArgs(["wake-key", "grok-build", "--port", "7331"])).toEqual({ port: 7331 });
+  });
+
+  it("refuses a wake key passed as an argument before contacting RepoOS", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await cmdDriver(["wake-key", "grok-build", "sk-argv-secret"])).toBe(1);
+    expect(err.mock.calls.flat().join(" ")).toContain("cannot be passed");
+  });
+
   it.each([
     [null, "Driver: no driver"],
     [
@@ -39,6 +53,18 @@ describe("driver CLI", () => {
     expect(text).toContain(
       "Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.",
     );
+  });
+
+  it("omits watch instructions when a durable wake is active", async () => {
+    vi.spyOn(RepoOsApi.prototype, "health").mockResolvedValue(true);
+    vi.spyOn(RepoOsApi.prototype, "requestOk").mockResolvedValue({
+      ...brief,
+      driver: { name: "Grok", lastSeen: "2026-12-12T00:00:00Z" },
+      driverWakeActive: true,
+    } as never);
+    const out = vi.spyOn(console, "log").mockImplementation(() => {});
+    expect(await cmdDriver(["brief"])).toBe(0);
+    expect(out.mock.calls.flat().join("\n")).not.toContain("repoos watch --needs-driver");
   });
 
   it("sends register and unregister commands", async () => {

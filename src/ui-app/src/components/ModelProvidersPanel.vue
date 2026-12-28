@@ -83,6 +83,7 @@ async function loadProviders(): Promise<void> {
 }
 
 async function loadUsage(id: string, opts?: { manual?: boolean }): Promise<void> {
+  if (rows.value.find((row) => row.id === id)?.hasUsageApi === false) return;
   const state = rowState(id);
   if (state.loading) return;
   const manual = opts?.manual === true;
@@ -305,8 +306,11 @@ onMounted(() => {
       <div class="mp-row-head">
         <div class="mp-row-title">
           <span class="agent-name">{{ row.label }}</span>
-          <span class="mp-pill" :class="row.kind === 'live' ? 'pill-live' : 'pill-link'">
-            {{ row.kind === "live" ? "live" : "no live data" }}
+          <span
+            class="mp-pill"
+            :class="row.kind === 'live' && row.hasUsageApi !== false ? 'pill-live' : 'pill-link'"
+          >
+            {{ row.kind === "live" && row.hasUsageApi !== false ? "live" : "no live data" }}
           </span>
           <span
             v-if="isLive(row) && !row.usesCliLogin"

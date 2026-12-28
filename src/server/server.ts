@@ -4932,7 +4932,7 @@ export function startServer(opts: ServeOptions = {}): Promise<ServerHandle> {
             }
           }
         },
-        reconcileDriverWake: () => driverWakeQueue?.reconcile(),
+        reconcileDriverWake: (resume) => driverWakeQueue?.reconcile(resume),
         closeOutLock,
         rootLock,
         jobCoordinator,

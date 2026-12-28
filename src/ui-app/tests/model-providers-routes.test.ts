@@ -149,7 +149,6 @@ describe("GET /api/model-providers", () => {
     await getModelProviders(ctx as never, makeReq(), res as never, {});
     expect(capture.statusCode).toBe(200);
     expect(capture.body.providers.map((p: { id: string }) => p.id)).toEqual([
-      "grok-build",
       "openrouter",
       "jev",
       "clef-flash",
@@ -164,6 +163,7 @@ describe("GET /api/model-providers", () => {
       "github-copilot",
       "antigravity",
       "kiro",
+      "grok-build",
     ]);
     const openrouter = capture.body.providers.find((p: { id: string }) => p.id === "openrouter");
     expect(openrouter.hasKey).toBe(true);

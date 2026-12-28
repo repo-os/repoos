@@ -1,11 +1,11 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createAttentionEventStore } from "./attention-events.js";
 import { DriverRegistrationStore } from "./driver-registration.js";
 import { NO_DRIVER_LISTENING_ATTENTION_ID } from "../core/driver-no-listener.js";
-import { reconcileNoDriverListening } from "./driver-no-listener.js";
+import { driverRegistrationView, reconcileNoDriverListening } from "./driver-no-listener.js";
 import type { DriverBrief } from "../core/driver-brief.js";
 
 vi.mock("./driver-brief.js", () => ({
@@ -208,5 +208,92 @@ describe("reconcileNoDriverListening", () => {
       bumpAttention: vi.fn(),
     });
     expect(attentionEvents.list()).toEqual([]);
+  });
+
+  it("treats a healthy durable wake as a driver after its listening lease expires", async () => {
+    root = mkdtempSync(join(tmpdir(), "driver-no-listener-"));
+    const attentionEvents = createAttentionEventStore(root);
+    new DriverRegistrationStore(root).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    const config = {
+      root,
+      workDir: "work",
+      driver: { expected: true, noListenerThresholdMinutes: 0 },
+    } as never;
+    assembleMock.mockResolvedValue(
+      briefFixture({
+        failedCloseOuts: [
+          {
+            taskId: "9",
+            title: "t",
+            phase: "failed",
+            reason: "x",
+            failedAt: "2025-12-01T00:00:00Z",
+            enqueuedAt: "2025-12-01T00:00:00Z",
+            queuePosition: 1,
+          },
+        ],
+      }),
+    );
+    await reconcileNoDriverListening({
+      config,
+      index: { getTask: () => undefined } as never,
+      runner: { running: () => [] } as never,
+      jobCoordinator: {} as never,
+      reviews: { read: () => null } as never,
+      attentionEvents,
+    });
+    expect(attentionEvents.list()).toEqual([]);
+    expect(driverRegistrationView(config).wakeActive).toBe(true);
+  });
+
+  it("does not count a permanently failed Grok wake as a listening driver", async () => {
+    root = mkdtempSync(join(tmpdir(), "driver-no-listener-"));
+    const attentionEvents = createAttentionEventStore(root);
+    new DriverRegistrationStore(root).register(
+      "Grok",
+      Date.now() - 120_000,
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    mkdirSync(join(root, ".repoos"), { recursive: true });
+    writeFileSync(
+      join(root, ".repoos/grok-build-wake-disabled.json"),
+      JSON.stringify({ disabled: true }),
+    );
+    const config = {
+      root,
+      workDir: "work",
+      driver: { expected: true, noListenerThresholdMinutes: 0 },
+    } as never;
+    assembleMock.mockResolvedValue(
+      briefFixture({
+        failedCloseOuts: [
+          {
+            taskId: "9",
+            title: "t",
+            phase: "failed",
+            reason: "x",
+            failedAt: "2025-12-01T00:00:00Z",
+            enqueuedAt: "2025-12-01T00:00:00Z",
+            queuePosition: 1,
+          },
+        ],
+      }),
+    );
+    await reconcileNoDriverListening({
+      config,
+      index: { getTask: () => undefined } as never,
+      runner: { running: () => [] } as never,
+      jobCoordinator: {} as never,
+      reviews: { read: () => null } as never,
+      attentionEvents,
+    });
+    expect(
+      attentionEvents.list().some((event) => event.id === NO_DRIVER_LISTENING_ATTENTION_ID),
+    ).toBe(true);
+    expect(driverRegistrationView(config).wakeActive).toBe(false);
   });
 });

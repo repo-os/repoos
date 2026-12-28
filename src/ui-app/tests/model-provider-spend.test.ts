@@ -32,7 +32,6 @@ afterEach(() => {
 describe("MODEL_PROVIDERS registry", () => {
   it("lists live providers followed by dashboard-only providers", () => {
     expect(MODEL_PROVIDERS.map((p) => p.id)).toEqual([
-      "grok-build",
       "openrouter",
       "jev",
       "clef-flash",
@@ -47,6 +46,7 @@ describe("MODEL_PROVIDERS registry", () => {
       "github-copilot",
       "antigravity",
       "kiro",
+      "grok-build",
     ]);
   });
 

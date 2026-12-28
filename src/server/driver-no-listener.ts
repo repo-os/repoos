@@ -13,6 +13,7 @@ import type { DriverBrief } from "../core/driver-brief.js";
 import type { RepoOSConfig } from "../core/types.js";
 import { gatherLandable } from "./landable.js";
 import { DriverRegistrationStore } from "./driver-registration.js";
+import { grokBuildWakeDisabled } from "./driver-wake.js";
 import type { AttentionEventStore } from "./attention-events.js";
 import type { LiveIndex } from "./live-index.js";
 import type { ReviewManager } from "./review.js";
@@ -82,7 +83,18 @@ function clearNoDriverListening(deps: DriverNoListenerDeps): void {
 
 export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Promise<void> {
   const store = new DriverRegistrationStore(deps.config.root);
-  const hasLiveDriver = () => store.current() !== null || store.currentWake() !== null;
+  const failedGrokWake = (registration: { wakeMethod?: string | null } | null) =>
+    !!registration?.wakeMethod?.startsWith("grok-build:") &&
+    grokBuildWakeDisabled(deps.config.root);
+  const activeWake = () => {
+    const wake = store.currentWake();
+    return wake &&
+      !(wake.wakeMethod?.startsWith("grok-build:") && grokBuildWakeDisabled(deps.config.root))
+      ? wake
+      : null;
+  };
+  const hasLiveDriver = () =>
+    !failedGrokWake(store.current()) && (store.current() !== null || activeWake() !== null);
   if (!driverExpected(deps.config) || hasLiveDriver()) {
     clearNoDriverListening(deps);
     return;
@@ -132,8 +144,14 @@ export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Pr
 /** Driver row for health/status/dashboard — no landability work. */
 export function driverRegistrationView(config: RepoOSConfig, nowMs = Date.now()) {
   const store = new DriverRegistrationStore(config.root);
-  const registration = store.current(nowMs) ?? store.currentWake();
-  const wakeActive = !!store.currentWake()?.wakeMethod;
+  const wake = store.currentWake();
+  const wakeActive =
+    !!wake?.wakeMethod &&
+    !(wake.wakeMethod.startsWith("grok-build:") && grokBuildWakeDisabled(config.root));
+  const current = store.current(nowMs);
+  const currentFailed =
+    !!current?.wakeMethod?.startsWith("grok-build:") && grokBuildWakeDisabled(config.root);
+  const registration = (currentFailed ? null : current) ?? (wakeActive ? wake : null);
   return {
     expected: driverExpected(config),
     noListenerThresholdMinutes: config.driver?.noListenerThresholdMinutes ?? 30,

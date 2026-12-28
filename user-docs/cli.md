@@ -2,7 +2,7 @@
 
 ## Grok Build driver wake
 
-Use `repoos driver wake-key grok-build` to save a dedicated Grok Build API key
+Use `repoos driver wake-key grok-build [--port N]` to save a dedicated Grok Build API key
 with Run agents permission. The command reads hidden terminal input or stdin;
 never pass the key as an argument. Then register a Project with
 `repoos driver register --as grok-build-project --wake grok-build:bc-<uuid>`.

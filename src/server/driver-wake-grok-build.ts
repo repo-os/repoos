@@ -30,11 +30,19 @@ async function request(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    return await fetcher(url, {
+    const response = await fetcher(url, {
       ...init,
       redirect: "error",
       signal: controller.signal,
       headers: { Authorization: `Bearer ${key}`, ...(init.headers ?? {}) },
+    });
+    // Fetch resolves at headers. Buffer the body before clearing the timer so
+    // slow or stalled response bodies are covered by the same 15s deadline.
+    const body = await response.arrayBuffer();
+    return new Response(body.byteLength ? body : null, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
     });
   } catch {
     throw new GrokBuildDeliveryError(
@@ -166,23 +174,60 @@ export async function sendGrokBuildWake(
     },
     fetcher,
   );
-  if (response.status === 202 || response.ok) return;
-  const code = await responseCode(response);
-  if (response.status === 403 && code === "feature_unavailable") {
-    const fallback = await request(
-      url,
-      key,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: { text: message } }),
-      },
-      fetcher,
-    );
-    if (fallback.ok) return;
-    return classify(fallback, await responseCode(fallback));
+  let current = response;
+  while (true) {
+    if (current.status === 202 || current.ok) return;
+    const code = await responseCode(current);
+    if (current.status === 403 && code === "feature_unavailable") {
+      current = await request(
+        url,
+        key,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: { text: message } }),
+        },
+        fetcher,
+      );
+      if (current.ok) return;
+      continue;
+    }
+    if (current.status === 409 && code === "agent_busy") {
+      await new Promise((resolve) => setTimeout(resolve, 30_000));
+      const statusResponse = await request(
+        `${API}/agents/${agentId}`,
+        key,
+        { method: "GET" },
+        fetcher,
+      );
+      if (!statusResponse.ok) return classify(statusResponse, await responseCode(statusResponse));
+      const agent = (await statusResponse.json()) as { status?: unknown };
+      if (agent.status === "ARCHIVED")
+        throw new GrokBuildDeliveryError(
+          "Grok Build Project is archived; unarchive it and register again.",
+          false,
+        );
+      if (agent.status !== "IDLE") {
+        current = new Response(JSON.stringify({ error: { code: "agent_busy" } }), {
+          status: 409,
+          headers: { "Content-Type": "application/json" },
+        });
+        continue;
+      }
+      current = await request(
+        url,
+        key,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: { text: message }, delivery: "steer" }),
+        },
+        fetcher,
+      );
+      continue;
+    }
+    return classify(current, code);
   }
-  return classify(response, code);
 }
 
 function classify(response: Response, code: string): never {

@@ -3,7 +3,13 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DriverRegistrationStore } from "../../server/driver-registration.js";
-import { DriverWakeQueue, WakeBusyError, type WakeSender } from "../../server/driver-wake.js";
+import {
+  DriverWakeQueue,
+  WakeBusyError,
+  grokBuildWakeDisabled,
+  type WakeSender,
+} from "../../server/driver-wake.js";
+import { GrokBuildDeliveryError } from "../../server/driver-wake-grok-build.js";
 import type { RepoEvent } from "../../server/live-index.js";
 import type { BoardWatchEvent } from "../../server/board-events.js";
 
@@ -66,6 +72,62 @@ describe("DriverWakeQueue", () => {
     await vi.advanceTimersByTimeAsync(100);
     expect(sender).toHaveBeenCalledTimes(2);
     expect(sender.mock.calls[1]?.[1]).toContain("#2");
+  });
+
+  it("disables permanent Grok failures, preserves the queued batch, and resumes on reconcile", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    new DriverRegistrationStore(path).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    const attention = vi.fn();
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("key expired", false))
+      .mockResolvedValue(undefined);
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100, undefined, attention);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    expect(grokBuildWakeDisabled(path)).toBe(true);
+    expect(attention).toHaveBeenLastCalledWith("key expired");
+    queue.reconcile(false); // watch lease ended; do not clear the provider failure
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(sender).toHaveBeenCalledTimes(1);
+    queue.reconcile(true); // explicit key or registration change
+    await vi.advanceTimersByTimeAsync(0);
+    expect(grokBuildWakeDisabled(path)).toBe(false);
+    expect(sender).toHaveBeenCalledTimes(2);
+    expect(sender.mock.calls[1]?.[1]).toContain("#1");
+    expect(attention).toHaveBeenLastCalledWith(null);
+    queue.stop();
+  });
+
+  it("does not let an in-flight permanent failure undo a successful reconcile", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    new DriverRegistrationStore(path).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    let reject!: (error: Error) => void;
+    const sender = vi.fn<WakeSender>(
+      () =>
+        new Promise((_resolve, fail) => {
+          reject = fail;
+        }),
+    );
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    queue.reconcile(true);
+    reject(new GrokBuildDeliveryError("old key expired", false));
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(grokBuildWakeDisabled(path)).toBe(false);
+    queue.stop();
   });
 
   it("retains a failed batch and retries with backoff", async () => {

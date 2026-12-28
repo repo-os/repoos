@@ -38,6 +38,25 @@ function printErr(message: string): void {
   console.error(c.red("  ✗ ") + message);
 }
 
+export function parseWakeKeyArgs(args: string[]): { port?: number; error?: string } {
+  if (args[0] !== "wake-key" || args[1] !== "grok-build")
+    return { error: "Usage: repoos driver wake-key grok-build [--port N]" };
+  let port: number | undefined;
+  for (let i = 2; i < args.length; i++) {
+    if (args[i] !== "--port") return { error: "The API key cannot be passed as an argument." };
+    const value = args[++i];
+    const parsed = Number(value);
+    if (!value || !Number.isInteger(parsed) || parsed <= 0)
+      return { error: "--port requires a positive integer" };
+    port = parsed;
+  }
+  return { port };
+}
+
+export function readWakeKeyFromStdin(read = () => readFileSync(0, "utf8")): string {
+  return read().trim();
+}
+
 /** Compact elapsed time for queue/blocker copy (mm:ss / h:mm). */
 export function fmtDuration(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
@@ -328,12 +347,13 @@ function renderBrief(brief: BriefView): void {
 export async function cmdDriver(args: string[]): Promise<number> {
   const sub = args[0];
   if (sub === "wake-key") {
-    if (args[1] !== "grok-build" || args.length > 2) {
-      printErr("Usage: repoos driver wake-key grok-build");
+    const parsed = parseWakeKeyArgs(args);
+    if (parsed.error) {
+      printErr(parsed.error);
       return 1;
     }
     let key: string;
-    if (!process.stdin.isTTY) key = readFileSync(0, "utf8").trim();
+    if (!process.stdin.isTTY) key = readWakeKeyFromStdin();
     else {
       process.stdout.write("Grok Build API key (hidden; press Enter): ");
       emitKeypressEvents(process.stdin);
@@ -352,11 +372,12 @@ export async function cmdDriver(args: string[]): Promise<number> {
             return;
           }
           if (info.name === "backspace") value = value.slice(0, -1);
-          else if (chunk && !info.ctrl) value += chunk;
+          else if (chunk && !info.ctrl && /^[\x20-\x7e]+$/.test(chunk)) value += chunk;
         };
         process.stdin.on("keypress", onKey);
       }).finally(() => {
         process.stdin.setRawMode(false);
+        process.stdin.pause();
         process.stdout.write("\n");
       });
     }
@@ -365,7 +386,7 @@ export async function cmdDriver(args: string[]): Promise<number> {
       return 1;
     }
     try {
-      const api = new RepoOsApi();
+      const api = new RepoOsApi({ port: parsed.port });
       await ensureServer(api);
       await api.requestOk("POST", "/api/model-providers/grok-build/key", { key });
       console.log("Grok Build API key saved.");

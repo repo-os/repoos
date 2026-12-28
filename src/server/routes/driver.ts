@@ -9,6 +9,7 @@ import {
   reconcileNoDriverListening,
 } from "../driver-no-listener.js";
 import { GROK_BUILD_AGENT_ID, validateGrokBuildRegistration } from "../driver-wake-grok-build.js";
+import { grokBuildWakeDisabled } from "../driver-wake.js";
 
 export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
   await ctx.indexReady;
@@ -22,8 +23,18 @@ export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
     awakeClock: ctx.awakeClock,
     taskChecks: ctx.taskChecks,
   });
-  const registration = new DriverRegistrationStore(ctx.config.root).current();
-  const wakeRegistration = new DriverRegistrationStore(ctx.config.root).currentWake();
+  const candidateRegistration = new DriverRegistrationStore(ctx.config.root).current();
+  const registration =
+    candidateRegistration?.wakeMethod?.startsWith("grok-build:") &&
+    grokBuildWakeDisabled(ctx.config.root)
+      ? null
+      : candidateRegistration;
+  const candidateWakeRegistration = new DriverRegistrationStore(ctx.config.root).currentWake();
+  const wakeRegistration =
+    candidateWakeRegistration?.wakeMethod?.startsWith("grok-build:") &&
+    grokBuildWakeDisabled(ctx.config.root)
+      ? null
+      : candidateWakeRegistration;
   const driver = registration && {
     name: registration.name,
     listeningSince: registration.listeningSince,
@@ -121,7 +132,7 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
     body && "wakeMethod" in body ? (typeof wakeMethod === "string" ? wakeMethod : null) : undefined,
     body?.wakeEndpoint as { socketPath: string; token: string } | undefined,
   );
-  ctx.reconcileDriverWake?.();
+  ctx.reconcileDriverWake?.(true);
   await reconcileNoDriverListening({
     config: ctx.config,
     index: ctx.index,
@@ -169,7 +180,7 @@ export const unregisterDriver: RouteHandler = async (ctx, req, res) => {
     body?.id as string | undefined,
     body?.preserveWake === true,
   );
-  ctx.reconcileDriverWake?.();
+  ctx.reconcileDriverWake?.(body?.preserveWake !== true);
   await reconcileNoDriverListening({
     config: ctx.config,
     index: ctx.index,

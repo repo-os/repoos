@@ -73,16 +73,6 @@ export interface ModelProviderRow {
 
 export const MODEL_PROVIDERS: ModelProviderRow[] = [
   {
-    id: "grok-build",
-    label: "Grok Build (driver wake)",
-    kind: "live",
-    dashboardUrl: "https://grok.com/dashboard/api-keys",
-    note: "API key used to verify and wake a Grok Build Project coordinator. No spend API.",
-    envVar: "REPOOS_GROK_BUILD_API_KEY",
-    configKey: null,
-    hasUsageApi: false,
-  },
-  {
     id: "openrouter",
     label: "OpenRouter",
     kind: "live",
@@ -208,6 +198,16 @@ export const MODEL_PROVIDERS: ModelProviderRow[] = [
     note: "Kiro credits and subscription details live in the Kiro account console.",
     envVar: null,
     configKey: null,
+  },
+  {
+    id: "grok-build",
+    label: "Grok Build (driver wake)",
+    kind: "live",
+    dashboardUrl: "https://grok.com/dashboard/api-keys",
+    note: "API key used to verify and wake a Grok Build Project coordinator. No spend API.",
+    envVar: "REPOOS_GROK_BUILD_API_KEY",
+    configKey: null,
+    hasUsageApi: false,
   },
 ];
 

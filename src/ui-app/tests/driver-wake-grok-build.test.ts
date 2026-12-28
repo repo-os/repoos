@@ -1,7 +1,19 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveGrokBuildAgentId, sendGrokBuildWake } from "../../server/driver-wake-grok-build.js";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setDotEnvSecret } from "../../core/config.js";
+import { registerDriver } from "../../server/routes/driver.js";
 
 const id = "bc-00000000-0000-0000-0000-000000000001";
+const coordinator = "bc-00000000-0000-0000-0000-000000000002";
+const roots: string[] = [];
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
+});
 
 describe("Grok Build driver wake API", () => {
   it("resolves a Project to its coordinator after checking project and agent", async () => {
@@ -63,13 +75,17 @@ describe("Grok Build driver wake API", () => {
   });
 
   it("maps busy and rate-limit responses to queue delays and permanent errors to actionable stops", async () => {
+    vi.useFakeTimers();
     const busy = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ code: "agent_busy" }), { status: 409 }));
-    await expect(sendGrokBuildWake(id, "batch", "fake", busy)).rejects.toMatchObject({
-      retryable: true,
-      retryAfterMs: 30_000,
-    });
+      .mockResolvedValueOnce(Response.json({ error: { code: "agent_busy" } }, { status: 409 }))
+      .mockResolvedValueOnce(Response.json({ status: "IDLE" }))
+      .mockResolvedValueOnce(new Response(null, { status: 202 }));
+    const sending = sendGrokBuildWake(id, "batch", "fake", busy);
+    await vi.advanceTimersByTimeAsync(30_000);
+    await sending;
+    expect(busy).toHaveBeenCalledTimes(3);
+    expect(busy.mock.calls[1]?.[0]).toBe(`https://api.cursor.com/v1/agents/${id}`);
     const limited = vi
       .fn()
       .mockResolvedValue(new Response("", { status: 429, headers: { "Retry-After": "12" } }));
@@ -81,5 +97,120 @@ describe("Grok Build driver wake API", () => {
       retryable: false,
       message: expect.stringContaining("expired"),
     });
+  });
+
+  it.each([
+    [400, undefined, false],
+    [401, undefined, false],
+    [403, undefined, false],
+    [404, undefined, false],
+    [409, "agent_archived", false],
+    [503, undefined, true],
+  ])("classifies HTTP %s (%s)", async (status, code, retryable) => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValue(Response.json(code ? { error: { code } } : {}, { status }));
+    await expect(sendGrokBuildWake(id, "batch", "fake", fetcher)).rejects.toMatchObject({
+      retryable,
+    });
+  });
+
+  it("classifies a network failure as retryable", async () => {
+    await expect(
+      sendGrokBuildWake(id, "batch", "fake", vi.fn().mockRejectedValue(Error("offline"))),
+    ).rejects.toMatchObject({ retryable: true });
+  });
+
+  it("keeps the timeout active while reading a response body", async () => {
+    vi.useFakeTimers();
+    let aborted = false;
+    const fetcher = vi.fn((...args: Parameters<typeof fetch>) => {
+      const init = args[1] ?? {};
+      init.signal?.addEventListener("abort", () => {
+        aborted = true;
+      });
+      return Promise.resolve({
+        status: 202,
+        ok: true,
+        statusText: "Accepted",
+        headers: new Headers(),
+        arrayBuffer: () =>
+          new Promise<ArrayBuffer>((_resolve, reject) => {
+            init.signal?.addEventListener("abort", () => reject(Error("aborted")));
+          }),
+      } as Response);
+    });
+    const sending = sendGrokBuildWake(id, "batch", "fake", fetcher);
+    const rejection = expect(sending).rejects.toMatchObject({ retryable: true });
+    await vi.advanceTimersByTimeAsync(15_000);
+    await rejection;
+    expect(aborted).toBe(true);
+  });
+
+  it("registers the resolved coordinator and never returns the saved key", async () => {
+    const root = mkdtempSync(join(tmpdir(), "grok-route-"));
+    roots.push(root);
+    setDotEnvSecret(root, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ coordinatorAgentId: coordinator }))
+      .mockResolvedValueOnce(Response.json({ status: "IDLE" }));
+    vi.stubGlobal("fetch", fetcher);
+    const call = async (wakeMethod: string) => {
+      const req = {
+        async *[Symbol.asyncIterator]() {
+          yield Buffer.from(JSON.stringify({ wakeMethod }));
+        },
+      };
+      let payload = "";
+      let status = 0;
+      const res = {
+        writeHead: (code: number) => {
+          status = code;
+        },
+        end: (body: string) => {
+          payload = body;
+        },
+      };
+      await registerDriver(
+        { config: { root, driver: { expected: false } }, reconcileDriverWake: vi.fn() } as never,
+        req as never,
+        res as never,
+        {},
+      );
+      return { status, body: JSON.parse(payload) as Record<string, unknown> };
+    };
+    const missingRoot = mkdtempSync(join(tmpdir(), "grok-route-missing-"));
+    roots.push(missingRoot);
+    let missingPayload = "";
+    let missingStatus = 0;
+    const missingReq = {
+      async *[Symbol.asyncIterator]() {
+        yield Buffer.from(JSON.stringify({ wakeMethod: `grok-build:${id}` }));
+      },
+    };
+    await registerDriver(
+      { config: { root: missingRoot, driver: { expected: false } } } as never,
+      missingReq as never,
+      {
+        writeHead: (code: number) => {
+          missingStatus = code;
+        },
+        end: (body: string) => {
+          missingPayload = body;
+        },
+      } as never,
+      {},
+    );
+    expect(missingStatus).toBe(400);
+    expect(missingPayload).toContain("No Grok Build API key");
+    const invalid = await call("grok-build:bc-nope");
+    expect(invalid.status).toBe(400);
+    const result = await call(`grok-build:${id}`);
+    expect(result.status).toBe(200);
+    expect(JSON.stringify(result.body)).not.toContain("sk-test-fake-1385");
+    expect((result.body.driver as { wakeMethod: string }).wakeMethod).toBe(
+      `grok-build:${coordinator}`,
+    );
   });
 });
