@@ -57,6 +57,11 @@ export const getModelProviders: RouteHandler = async (ctx, _req, res) => {
 export const getModelProviderUsage: RouteHandler = async (ctx, _req, res, params) => {
   const row = modelProviderById(params.param1 ?? "");
   if (!row) return json(res, 404, { error: "Unknown model provider." });
+  if (row.hasUsageApi === false) {
+    return json(res, 400, {
+      error: `${row.label} has no spend API; the saved key is used for Grok Build driver wakes.`,
+    });
+  }
   if (row.kind !== "live") {
     return json(res, 400, {
       error: `${row.label} has no live RepoOS usage integration — it renders as a dashboard link-out.`,

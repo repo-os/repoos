@@ -603,4 +603,16 @@ describe("DeepInfra usage routes (#0625) and the reverted Copilot row (#0629)", 
     expect(capture.statusCode).toBe(400);
     expect(capture.body.error).toContain("dashboard link-out");
   });
+
+  it("returns a clear no-spend-API response for Grok Build driver wake", async () => {
+    const root = tmpRoot();
+    const ctx = makeCtx(root);
+    const { capture, res } = makeRes();
+    await getModelProviderUsage(ctx as never, makeReq(), res as never, {
+      param1: "grok-build",
+    });
+    expect(capture.statusCode).toBe(400);
+    expect(capture.body.error).toContain("has no spend API");
+    expect(capture.body.error).toContain("driver wakes");
+  });
 });
