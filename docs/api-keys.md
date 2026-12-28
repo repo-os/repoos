@@ -52,5 +52,11 @@ stdin). Create a dedicated personal key at
 short expiry: it can act on all cloud agents owned by that account. The RepoOS
 server needs outbound HTTPS access to `api.cursor.com`.
 
+Clearing the Grok Build key disables only a registered `grok-build:` wake.
+`command:`, `codex-thread:` and `claude-rc:` wakes keep delivering.
+
+After `409 agent_busy`, RepoOS polls `GET /v1/agents/<id>`. Agent status
+`ACTIVE` or `IDLE` is steerable; `ARCHIVED` is a permanent failure.
+
 Grok Build has no idempotency key for follow-up runs. A timeout can happen
 after the service accepted a wake, so retrying may deliver the same batch twice.

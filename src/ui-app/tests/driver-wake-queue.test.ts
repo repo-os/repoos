@@ -161,7 +161,7 @@ describe("DriverWakeQueue", () => {
     queue.stop();
   });
 
-  it("checks Grok status on the queued busy retry and posts only after IDLE", async () => {
+  it("checks Grok status on the queued busy retry and steers an ACTIVE coordinator", async () => {
     vi.useFakeTimers();
     const path = root(false);
     new DriverRegistrationStore(path).register(
@@ -170,10 +170,7 @@ describe("DriverWakeQueue", () => {
       "grok-build:bc-00000000-0000-0000-0000-000000000001",
     );
     setDotEnvSecret(path, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
-    const fetcher = vi
-      .fn()
-      .mockResolvedValueOnce(Response.json({ status: "ACTIVE" }))
-      .mockResolvedValueOnce(Response.json({ status: "IDLE" }));
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ status: "ACTIVE" }));
     vi.stubGlobal("fetch", fetcher);
     const sender = vi
       .fn<WakeSender>()
@@ -185,10 +182,23 @@ describe("DriverWakeQueue", () => {
     expect(sender).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(30_000);
     expect(fetcher).toHaveBeenCalledTimes(1);
-    expect(sender).toHaveBeenCalledTimes(1);
-    await vi.advanceTimersByTimeAsync(30_000);
-    expect(fetcher).toHaveBeenCalledTimes(2);
     expect(sender).toHaveBeenCalledTimes(2);
+    expect(sender.mock.calls[1]?.[1]).toContain("#1");
+    queue.stop();
+  });
+
+  it("keeps a command wake delivering after the Grok key is cleared", async () => {
+    vi.useFakeTimers();
+    const path = root();
+    const attention = vi.fn();
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100, undefined, attention);
+    queue.disable("Grok Build API key is missing; save one in Model providers.");
+    expect(grokBuildWakeDisabled(path)).toBe(false);
+    expect(attention).not.toHaveBeenCalled();
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    expect(sender).toHaveBeenCalledTimes(1);
     queue.stop();
   });
 

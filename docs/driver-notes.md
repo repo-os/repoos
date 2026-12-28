@@ -332,5 +332,7 @@ Save a dedicated API key with `repoos driver wake-key grok-build`, then
 register the Project coordinator with
 `repoos driver register --as grok-build-project --wake grok-build:bc-<uuid>`.
 The key must have Run agents permission. RepoOS verifies the Project and
-coordinator before storing the wake target. See [API keys](api-keys.md) for key
+coordinator before storing the wake target. After a busy response it treats
+agent status `ACTIVE` or `IDLE` as steerable. Clearing the Grok key disables
+only a registered `grok-build:` wake. See [API keys](api-keys.md) for key
 scope, expiry and retry behavior.

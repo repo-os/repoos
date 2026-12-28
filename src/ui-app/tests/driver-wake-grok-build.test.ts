@@ -127,24 +127,31 @@ describe("Grok Build driver wake API", () => {
     });
   });
 
-  it("polls after agent_busy, retries running states, and posts when steerable", async () => {
+  it.each([
+    ["ACTIVE", true],
+    ["IDLE", true],
+    ["ARCHIVED", false],
+  ] as const)("treats agent status %s as steerable=%s", async (status, steerable) => {
     const root = mkdtempSync(join(tmpdir(), "grok-idle-"));
     roots.push(root);
     setDotEnvSecret(root, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
-    const fetcher = vi
-      .fn()
-      .mockResolvedValueOnce(Response.json({ status: "ACTIVE" }))
-      .mockResolvedValueOnce(Response.json({ status: "WAITING_FOR_BACKGROUND_WORK" }))
-      .mockResolvedValueOnce(Response.json({ status: "ARCHIVED" }));
-    await expect(checkGrokBuildAgentIdle(id, root, fetcher)).rejects.toMatchObject({
-      retryable: true,
-      retryAfterMs: 30_000,
-    });
-    await expect(checkGrokBuildAgentIdle(id, root, fetcher)).resolves.toBeUndefined();
-    await expect(checkGrokBuildAgentIdle(id, root, fetcher)).rejects.toMatchObject({
-      retryable: false,
-      message: expect.stringContaining("archived"),
-    });
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ status }));
+    const check = checkGrokBuildAgentIdle(id, root, fetcher);
+    if (steerable) await expect(check).resolves.toBeUndefined();
+    else
+      await expect(check).rejects.toMatchObject({
+        retryable: false,
+        message: expect.stringContaining("archived"),
+      });
+  });
+
+  it("keeps polling when the agent status is missing or unknown", async () => {
+    const root = mkdtempSync(join(tmpdir(), "grok-idle-"));
+    roots.push(root);
+    setDotEnvSecret(root, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
+    await expect(
+      checkGrokBuildAgentIdle(id, root, vi.fn().mockResolvedValue(Response.json({}))),
+    ).rejects.toMatchObject({ retryable: true, retryAfterMs: 30_000, kind: "agent_busy" });
   });
 
   it.each([

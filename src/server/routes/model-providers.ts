@@ -27,6 +27,7 @@ import {
   fetchMuseUsage,
 } from "../../core/providers/spend.js";
 import { readProviderKey } from "../../core/providers/provider-keys.js";
+import { DriverRegistrationStore } from "../driver-registration.js";
 
 export { readProviderKey };
 
@@ -171,7 +172,11 @@ export const setModelProviderKey: RouteHandler = async (ctx, req, res, params) =
   }
   if (row.id === "grok-build") {
     if (key.length > 0) ctx.reconcileDriverWake?.(true);
-    else
+    else if (
+      new DriverRegistrationStore(ctx.config.root)
+        .currentWake()
+        ?.wakeMethod?.startsWith("grok-build:")
+    )
       ctx.disableDriverWake?.(
         "Grok Build API key is missing; save one in Model providers or run repoos driver wake-key grok-build.",
       );

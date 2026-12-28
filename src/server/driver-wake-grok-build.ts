@@ -217,9 +217,12 @@ export async function checkGrokBuildAgentIdle(
       "Grok Build Project is archived; unarchive it and register again.",
       false,
     );
-  if (agent.status !== "IDLE" && agent.status !== "WAITING_FOR_BACKGROUND_WORK")
+  // GET /v1/agents reports only ACTIVE, IDLE or ARCHIVED. ACTIVE covers a
+  // running turn and waiting on background work, and a steer is accepted in
+  // both, so only an unexpected status keeps waiting.
+  if (agent.status !== "IDLE" && agent.status !== "ACTIVE")
     throw new GrokBuildDeliveryError(
-      "Grok Build coordinator is busy; the wake is queued for retry.",
+      "Grok Build coordinator status is unavailable; the wake is queued for retry.",
       true,
       30_000,
       "agent_busy",

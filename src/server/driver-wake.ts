@@ -362,11 +362,21 @@ export class DriverWakeQueue {
     private readonly getDriverItems?: () => Promise<BoardWatchEvent[]>,
     private readonly onDeliveryError?: (message: string | null) => void,
   ) {
-    this.deliveryDisabled = grokBuildWakeDisabled(root);
+    this.deliveryDisabled = grokBuildWakeDisabled(root) && this.grokWakeRegistered();
+  }
+
+  /** True when the registered wake target is a Grok Build Project. */
+  private grokWakeRegistered(): boolean {
+    return (
+      new DriverRegistrationStore(this.root).currentWake()?.wakeMethod?.startsWith("grok-build:") ??
+      false
+    );
   }
 
   private setDisabled(message: string | null): void {
-    this.deliveryDisabled = message !== null;
+    // The Grok failure marker only gates Grok Build wakes; other wake methods
+    // keep delivering while it is set.
+    this.deliveryDisabled = message !== null && this.grokWakeRegistered();
     const path = join(this.root, GROK_DISABLED_FILE);
     try {
       const previous = readGrokBuildWakeFailure(this.root);
@@ -384,7 +394,7 @@ export class DriverWakeQueue {
 
   /** Initial reconcile mirrors `watch --needs-driver` after its SSE subscription. */
   start(): void {
-    const failure = readGrokBuildWakeFailure(this.root);
+    const failure = this.grokWakeRegistered() ? readGrokBuildWakeFailure(this.root) : null;
     if (failure) this.onDeliveryError?.(failure);
     if (this.hasWakeMethod() && this.getDriverItems) this.scheduleActionRefresh(1_000);
   }
@@ -395,6 +405,11 @@ export class DriverWakeQueue {
     if (!resume) {
       // A watch lease registration or preserveWake unregister does not alter
       // the durable wake target; leave its backoff and busy poll intact.
+      // A leftover Grok failure must not keep blocking a non-Grok wake.
+      if (this.deliveryDisabled && !this.grokWakeRegistered()) {
+        this.deliveryDisabled = false;
+        if (this.lines.size) this.scheduleRetry(0);
+      }
       if (this.hasWakeMethod()) this.scheduleActionRefresh(0);
       return;
     }
@@ -402,7 +417,10 @@ export class DriverWakeQueue {
     this.busyGrokAgentId = null;
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.retryTimer = undefined;
-    this.setDisabled(null);
+    // Re-registering a non-Grok wake leaves a recorded Grok failure in place;
+    // registering or replacing a Grok wake is the explicit retry.
+    if (this.grokWakeRegistered() || !readGrokBuildWakeFailure(this.root)) this.setDisabled(null);
+    else this.onDeliveryError?.(null);
     if (this.actionTimer) clearTimeout(this.actionTimer);
     this.actionTimer = undefined;
     if (this.hasWakeMethod()) {
@@ -413,7 +431,7 @@ export class DriverWakeQueue {
 
   /** Persist a credential-removal failure until a replacement key is saved. */
   disable(message: string): void {
-    if (this.stopped || !this.hasWakeMethod()) return;
+    if (this.stopped || !this.grokWakeRegistered()) return;
     this.generation++;
     this.busyGrokAgentId = null;
     if (this.retryTimer) clearTimeout(this.retryTimer);
@@ -562,7 +580,8 @@ export class DriverWakeQueue {
       );
       this.lastSent = this.now();
       this.retryDelayMs = 5_000;
-      if (generation === this.generation) this.setDisabled(null);
+      if (generation === this.generation && registration.wakeMethod.startsWith("grok-build:"))
+        this.setDisabled(null);
       if (this.lines.size) this.scheduleRetry(this.minIntervalMs);
     } catch (error) {
       // Keep events queued through socket/command outages and retry with backoff.

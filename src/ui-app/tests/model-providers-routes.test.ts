@@ -276,6 +276,23 @@ describe("POST /api/model-providers/:id/key", () => {
     expect(reconcileDriverWake).toHaveBeenCalledWith(true);
   });
 
+  it("does not disable a command wake when the unused Grok key is cleared", async () => {
+    const root = tmpRoot();
+    new DriverRegistrationStore(root).register("cli driver", Date.now(), "command:test");
+    const reconcileDriverWake = vi.fn();
+    const disableDriverWake = vi.fn();
+    const ctx = { ...makeCtx(root), reconcileDriverWake, disableDriverWake };
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "" }) as IncomingMessage,
+      makeRes().res as never,
+      { param1: "grok-build" },
+    );
+    expect(reconcileDriverWake).not.toHaveBeenCalled();
+    expect(disableDriverWake).not.toHaveBeenCalled();
+    expect(grokBuildWakeDisabled(root)).toBe(false);
+  });
+
   it("replaces an existing key with exactly one line", async () => {
     const root = tmpRoot();
     const ctx = makeCtx(root);
