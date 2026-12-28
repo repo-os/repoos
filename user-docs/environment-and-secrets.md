@@ -128,6 +128,7 @@ Project environment writes reject these credential and process keys
 `REPOOS_CLEF_FLASH_API_KEY`
 `REPOOS_OPENCODE_GO_API_KEY`
 `REPOOS_DEEPINFRA_API_KEY`
+`REPOOS_GROK_BUILD_API_KEY`
 <!-- reserved-project-keys:end -->
 
 `repoos check` applies `check:default` to local check-step children. Remote
@@ -286,6 +287,7 @@ endpoint/limit/pricing details: [`docs/neon-object-storage.md`](https://github.c
 | `REPOOS_OPENROUTER_API_KEY` | OpenRouter key used for the Agents page's live spend view. |
 | `REPOOS_OPENCODE_GO_API_KEY` | OpenCode Go key used for the Agents page's live spend view. |
 | `REPOOS_DEEPINFRA_API_KEY` | DeepInfra key used for the Agents page's live credit/usage view. |
+| `REPOOS_GROK_BUILD_API_KEY` | Grok Build key used to wake a Project coordinator as a driver. |
 | `REPOOS_WHISPER_KEY` | API key for the configured voice-to-text provider. |
 | `GROQ_API_KEY` | Fallback key used when `[whisper] provider = "groq"`. |
 | `OPENAI_API_KEY` | Fallback key used when `[whisper] provider = "openai"`. |
