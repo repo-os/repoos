@@ -172,7 +172,7 @@ function renderBrief(brief: BriefView): void {
   if (brief.noDriverListeningWarning) {
     line(c.yellow("  ⚠ No driver is listening — driver-needed work has been waiting too long."));
   }
-  if (!brief.driverWakeActive)
+  if (!brief.driverWakeActive && !brief.driver)
     line(
       c.dim(
         "  Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.",

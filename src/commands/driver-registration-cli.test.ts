@@ -50,9 +50,10 @@ describe("driver CLI", () => {
     expect(await cmdDriver(["brief"])).toBe(0);
     const text = out.mock.calls.flat().join("\n");
     expect(text).toContain(expected);
-    expect(text).toContain(
-      "Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.",
-    );
+    const watchTip =
+      "Run `repoos watch --needs-driver` in the background instead of polling; use `--as <name>` so the board knows you are driving.";
+    if (driver) expect(text).not.toContain(watchTip);
+    else expect(text).toContain(watchTip);
   });
 
   it("omits watch instructions when a durable wake is active", async () => {

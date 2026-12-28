@@ -10,6 +10,7 @@ import {
   type WakeSender,
 } from "../../server/driver-wake.js";
 import { GrokBuildDeliveryError } from "../../server/driver-wake-grok-build.js";
+import { setDotEnvSecret } from "../../core/config.js";
 import type { RepoEvent } from "../../server/live-index.js";
 import type { BoardWatchEvent } from "../../server/board-events.js";
 
@@ -128,6 +129,174 @@ describe("DriverWakeQueue", () => {
     await Promise.resolve();
     expect(grokBuildWakeDisabled(path)).toBe(false);
     queue.stop();
+  });
+
+  it("checks Grok status on the queued busy retry and posts only after IDLE", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    new DriverRegistrationStore(path).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    setDotEnvSecret(path, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ status: "ACTIVE" }))
+      .mockResolvedValueOnce(Response.json({ status: "IDLE" }));
+    vi.stubGlobal("fetch", fetcher);
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000))
+      .mockResolvedValue(undefined);
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    expect(sender).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(sender).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(sender).toHaveBeenCalledTimes(2);
+    queue.stop();
+  });
+
+  it("does not post a busy batch after unregister while the status poll is in flight", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    const store = new DriverRegistrationStore(path);
+    const registration = store.register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    setDotEnvSecret(path, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
+    let finishPoll!: (response: Response) => void;
+    const fetcher = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          finishPoll = resolve;
+        }),
+    );
+    vi.stubGlobal("fetch", fetcher);
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000));
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    store.unregister(registration.id);
+    queue.reconcile(false);
+    finishPoll(Response.json({ status: "IDLE" }));
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sender).toHaveBeenCalledTimes(1);
+    queue.stop();
+  });
+
+  it("does not post after queue shutdown while a Grok status poll is in flight", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    new DriverRegistrationStore(path).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    setDotEnvSecret(path, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
+    let finishPoll!: (response: Response) => void;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            finishPoll = resolve;
+          }),
+      ),
+    );
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000));
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    await vi.advanceTimersByTimeAsync(30_000);
+    queue.stop();
+    finishPoll(Response.json({ status: "IDLE" }));
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sender).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not let a new action batch bypass a pending retry-after", async () => {
+    vi.useFakeTimers();
+    const path = root();
+    const items: BoardWatchEvent[] = [];
+    const getItems = vi.fn(async () => items);
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("limited", true, 120_000))
+      .mockResolvedValue(undefined);
+    const queue = new DriverWakeQueue(path, sender, Date.now, 60_000, 180_000, getItems);
+    items.push({
+      type: "landable",
+      taskId: "1",
+      cause: "first",
+      at: new Date().toISOString(),
+      evidence: {},
+    });
+    queue.onEvent(event("one"));
+    await vi.advanceTimersByTimeAsync(60_100);
+    expect(sender).toHaveBeenCalledTimes(1);
+    items.push({
+      type: "landable",
+      taskId: "2",
+      cause: "second",
+      at: new Date().toISOString(),
+      evidence: {},
+    });
+    queue.onEvent(event("two"));
+    await vi.advanceTimersByTimeAsync(60_100);
+    expect(sender).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(60_100);
+    expect(sender).toHaveBeenCalledTimes(2);
+    expect(sender.mock.calls[1]?.[1]).toContain("#2");
+    queue.stop();
+  });
+
+  it("restores attention from a disabled marker when the queue starts", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    new DriverRegistrationStore(path).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    const writer = new DriverWakeQueue(
+      path,
+      vi.fn<WakeSender>().mockRejectedValue(new GrokBuildDeliveryError("key expired", false)),
+      Date.now,
+      10,
+      100,
+    );
+    writer.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    writer.stop();
+    const attention = vi.fn();
+    const restarted = new DriverWakeQueue(
+      path,
+      vi.fn<WakeSender>(),
+      Date.now,
+      10,
+      100,
+      undefined,
+      attention,
+    );
+    restarted.start();
+    expect(attention).toHaveBeenCalledWith("key expired");
+    restarted.stop();
   });
 
   it("retains a failed batch and retries with backoff", async () => {

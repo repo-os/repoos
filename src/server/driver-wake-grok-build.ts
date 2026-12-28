@@ -174,60 +174,51 @@ export async function sendGrokBuildWake(
     },
     fetcher,
   );
-  let current = response;
-  while (true) {
-    if (current.status === 202 || current.ok) return;
-    const code = await responseCode(current);
-    if (current.status === 403 && code === "feature_unavailable") {
-      current = await request(
-        url,
-        key,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: { text: message } }),
-        },
-        fetcher,
-      );
-      if (current.ok) return;
-      continue;
-    }
-    if (current.status === 409 && code === "agent_busy") {
-      await new Promise((resolve) => setTimeout(resolve, 30_000));
-      const statusResponse = await request(
-        `${API}/agents/${agentId}`,
-        key,
-        { method: "GET" },
-        fetcher,
-      );
-      if (!statusResponse.ok) return classify(statusResponse, await responseCode(statusResponse));
-      const agent = (await statusResponse.json()) as { status?: unknown };
-      if (agent.status === "ARCHIVED")
-        throw new GrokBuildDeliveryError(
-          "Grok Build Project is archived; unarchive it and register again.",
-          false,
-        );
-      if (agent.status !== "IDLE") {
-        current = new Response(JSON.stringify({ error: { code: "agent_busy" } }), {
-          status: 409,
-          headers: { "Content-Type": "application/json" },
-        });
-        continue;
-      }
-      current = await request(
-        url,
-        key,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: { text: message }, delivery: "steer" }),
-        },
-        fetcher,
-      );
-      continue;
-    }
-    return classify(current, code);
+  if (response.status === 202 || response.ok) return;
+  const code = await responseCode(response);
+  if (response.status === 403 && code === "feature_unavailable") {
+    const fallback = await request(
+      url,
+      key,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: { text: message } }),
+      },
+      fetcher,
+    );
+    if (fallback.ok) return;
+    return classify(fallback, await responseCode(fallback));
   }
+  return classify(response, code);
+}
+
+/** Queue preflight after an agent_busy result. Posting remains one request per attempt. */
+export async function checkGrokBuildAgentIdle(
+  agentId: string,
+  root: string,
+  fetcher = fetch,
+): Promise<void> {
+  const key = readDotEnvSecret(root, "REPOOS_GROK_BUILD_API_KEY");
+  if (!key)
+    throw new GrokBuildDeliveryError(
+      "Grok Build API key is missing; save one with repoos driver wake-key grok-build.",
+      false,
+    );
+  const response = await request(`${API}/agents/${agentId}`, key, { method: "GET" }, fetcher);
+  if (!response.ok) return classify(response, await responseCode(response));
+  const agent = (await response.json()) as { status?: unknown };
+  if (agent.status === "ARCHIVED")
+    throw new GrokBuildDeliveryError(
+      "Grok Build Project is archived; unarchive it and register again.",
+      false,
+    );
+  if (agent.status !== "IDLE")
+    throw new GrokBuildDeliveryError(
+      "Grok Build coordinator is busy; the wake is queued for retry.",
+      true,
+      30_000,
+    );
 }
 
 function classify(response: Response, code: string): never {

@@ -215,7 +215,7 @@ describe("reconcileNoDriverListening", () => {
     const attentionEvents = createAttentionEventStore(root);
     new DriverRegistrationStore(root).register(
       "Grok",
-      Date.now(),
+      Date.now() - 120_000,
       "grok-build:bc-00000000-0000-0000-0000-000000000001",
     );
     const config = {
@@ -294,6 +294,37 @@ describe("reconcileNoDriverListening", () => {
     expect(
       attentionEvents.list().some((event) => event.id === NO_DRIVER_LISTENING_ATTENTION_ID),
     ).toBe(true);
+    expect(driverRegistrationView(config).wakeActive).toBe(false);
+  });
+
+  it("keeps an active watch lease listening when its Grok wake is disabled", async () => {
+    root = mkdtempSync(join(tmpdir(), "driver-no-listener-"));
+    const attentionEvents = createAttentionEventStore(root);
+    new DriverRegistrationStore(root).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    mkdirSync(join(root, ".repoos"), { recursive: true });
+    writeFileSync(
+      join(root, ".repoos/grok-build-wake-disabled.json"),
+      JSON.stringify({ disabled: true, message: "key expired" }),
+    );
+    const config = {
+      root,
+      workDir: "work",
+      driver: { expected: true, noListenerThresholdMinutes: 0 },
+    } as never;
+    await reconcileNoDriverListening({
+      config,
+      index: { getTask: () => undefined } as never,
+      runner: { running: () => [] } as never,
+      jobCoordinator: {} as never,
+      reviews: { read: () => null } as never,
+      attentionEvents,
+    });
+    expect(attentionEvents.list()).toEqual([]);
+    expect(driverRegistrationView(config).registered).toBe(true);
     expect(driverRegistrationView(config).wakeActive).toBe(false);
   });
 });

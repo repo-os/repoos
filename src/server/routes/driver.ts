@@ -23,12 +23,7 @@ export const getDriverBrief: RouteHandler = async (ctx, _req, res) => {
     awakeClock: ctx.awakeClock,
     taskChecks: ctx.taskChecks,
   });
-  const candidateRegistration = new DriverRegistrationStore(ctx.config.root).current();
-  const registration =
-    candidateRegistration?.wakeMethod?.startsWith("grok-build:") &&
-    grokBuildWakeDisabled(ctx.config.root)
-      ? null
-      : candidateRegistration;
+  const registration = new DriverRegistrationStore(ctx.config.root).current();
   const candidateWakeRegistration = new DriverRegistrationStore(ctx.config.root).currentWake();
   const wakeRegistration =
     candidateWakeRegistration?.wakeMethod?.startsWith("grok-build:") &&
@@ -132,7 +127,7 @@ export const registerDriver: RouteHandler = async (ctx, req, res) => {
     body && "wakeMethod" in body ? (typeof wakeMethod === "string" ? wakeMethod : null) : undefined,
     body?.wakeEndpoint as { socketPath: string; token: string } | undefined,
   );
-  ctx.reconcileDriverWake?.(true);
+  ctx.reconcileDriverWake?.(body !== null && "wakeMethod" in body);
   await reconcileNoDriverListening({
     config: ctx.config,
     index: ctx.index,

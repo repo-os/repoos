@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { resolveGrokBuildAgentId, sendGrokBuildWake } from "../../server/driver-wake-grok-build.js";
+import {
+  checkGrokBuildAgentIdle,
+  resolveGrokBuildAgentId,
+  sendGrokBuildWake,
+} from "../../server/driver-wake-grok-build.js";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -74,18 +78,16 @@ describe("Grok Build driver wake API", () => {
     });
   });
 
-  it("maps busy and rate-limit responses to queue delays and permanent errors to actionable stops", async () => {
-    vi.useFakeTimers();
+  it("returns immediately on agent_busy so queue timers own the retry", async () => {
     const busy = vi
       .fn()
-      .mockResolvedValueOnce(Response.json({ error: { code: "agent_busy" } }, { status: 409 }))
-      .mockResolvedValueOnce(Response.json({ status: "IDLE" }))
-      .mockResolvedValueOnce(new Response(null, { status: 202 }));
-    const sending = sendGrokBuildWake(id, "batch", "fake", busy);
-    await vi.advanceTimersByTimeAsync(30_000);
-    await sending;
-    expect(busy).toHaveBeenCalledTimes(3);
-    expect(busy.mock.calls[1]?.[0]).toBe(`https://api.cursor.com/v1/agents/${id}`);
+      .mockResolvedValueOnce(Response.json({ error: { code: "agent_busy" } }, { status: 409 }));
+    await expect(sendGrokBuildWake(id, "batch", "fake", busy)).rejects.toMatchObject({
+      retryable: true,
+      retryAfterMs: 30_000,
+    });
+    expect(busy).toHaveBeenCalledTimes(1);
+    expect(busy.mock.calls[0]?.[0]).toBe(`https://api.cursor.com/v1/agents/${id}/runs`);
     const limited = vi
       .fn()
       .mockResolvedValue(new Response("", { status: 429, headers: { "Retry-After": "12" } }));
@@ -96,6 +98,41 @@ describe("Grok Build driver wake API", () => {
     await expect(sendGrokBuildWake(id, "batch", "fake", expired)).rejects.toMatchObject({
       retryable: false,
       message: expect.stringContaining("expired"),
+    });
+  });
+
+  it("classifies a second feature_unavailable from ordinary follow-up without looping", async () => {
+    const unavailable = () =>
+      Response.json({ error: { code: "feature_unavailable" } }, { status: 403 });
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(unavailable())
+      .mockResolvedValueOnce(unavailable());
+    await expect(sendGrokBuildWake(id, "batch", "fake", fetcher)).rejects.toMatchObject({
+      retryable: false,
+      message: expect.stringContaining("denied"),
+    });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(fetcher.mock.calls[1]?.[1]).toMatchObject({
+      body: JSON.stringify({ prompt: { text: "batch" } }),
+    });
+  });
+
+  it("polls status after agent_busy and only permits an IDLE coordinator", async () => {
+    const root = mkdtempSync(join(tmpdir(), "grok-idle-"));
+    roots.push(root);
+    setDotEnvSecret(root, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ status: "ACTIVE" }))
+      .mockResolvedValueOnce(Response.json({ status: "ARCHIVED" }));
+    await expect(checkGrokBuildAgentIdle(id, root, fetcher)).rejects.toMatchObject({
+      retryable: true,
+      retryAfterMs: 30_000,
+    });
+    await expect(checkGrokBuildAgentIdle(id, root, fetcher)).rejects.toMatchObject({
+      retryable: false,
+      message: expect.stringContaining("archived"),
     });
   });
 
@@ -212,5 +249,24 @@ describe("Grok Build driver wake API", () => {
     expect((result.body.driver as { wakeMethod: string }).wakeMethod).toBe(
       `grok-build:${coordinator}`,
     );
+  });
+
+  it("does not resume a failed Grok wake when a watcher only registers its lease", async () => {
+    const root = mkdtempSync(join(tmpdir(), "grok-watch-register-"));
+    roots.push(root);
+    const reconcile = vi.fn();
+    const req = {
+      async *[Symbol.asyncIterator]() {
+        yield Buffer.from(JSON.stringify({ name: "watch" }));
+      },
+    };
+    const res = { writeHead: vi.fn(), end: vi.fn() };
+    await registerDriver(
+      { config: { root, driver: { expected: false } }, reconcileDriverWake: reconcile } as never,
+      req as never,
+      res as never,
+      {},
+    );
+    expect(reconcile).toHaveBeenCalledWith(false);
   });
 });

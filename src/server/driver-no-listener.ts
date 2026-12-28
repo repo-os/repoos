@@ -83,9 +83,6 @@ function clearNoDriverListening(deps: DriverNoListenerDeps): void {
 
 export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Promise<void> {
   const store = new DriverRegistrationStore(deps.config.root);
-  const failedGrokWake = (registration: { wakeMethod?: string | null } | null) =>
-    !!registration?.wakeMethod?.startsWith("grok-build:") &&
-    grokBuildWakeDisabled(deps.config.root);
   const activeWake = () => {
     const wake = store.currentWake();
     return wake &&
@@ -93,8 +90,7 @@ export async function reconcileNoDriverListening(deps: DriverNoListenerDeps): Pr
       ? wake
       : null;
   };
-  const hasLiveDriver = () =>
-    !failedGrokWake(store.current()) && (store.current() !== null || activeWake() !== null);
+  const hasLiveDriver = () => store.current() !== null || activeWake() !== null;
   if (!driverExpected(deps.config) || hasLiveDriver()) {
     clearNoDriverListening(deps);
     return;
@@ -148,10 +144,7 @@ export function driverRegistrationView(config: RepoOSConfig, nowMs = Date.now())
   const wakeActive =
     !!wake?.wakeMethod &&
     !(wake.wakeMethod.startsWith("grok-build:") && grokBuildWakeDisabled(config.root));
-  const current = store.current(nowMs);
-  const currentFailed =
-    !!current?.wakeMethod?.startsWith("grok-build:") && grokBuildWakeDisabled(config.root);
-  const registration = (currentFailed ? null : current) ?? (wakeActive ? wake : null);
+  const registration = store.current(nowMs) ?? (wakeActive ? wake : null);
   return {
     expected: driverExpected(config),
     noListenerThresholdMinutes: config.driver?.noListenerThresholdMinutes ?? 30,
