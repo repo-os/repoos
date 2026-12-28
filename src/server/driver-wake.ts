@@ -411,6 +411,18 @@ export class DriverWakeQueue {
     }
   }
 
+  /** Persist a credential-removal failure until a replacement key is saved. */
+  disable(message: string): void {
+    if (this.stopped || !this.hasWakeMethod()) return;
+    this.generation++;
+    this.busyGrokAgentId = null;
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    if (this.batchTimer) clearTimeout(this.batchTimer);
+    this.retryTimer = undefined;
+    this.batchTimer = undefined;
+    this.setDisabled(message);
+  }
+
   stop(): void {
     this.stopped = true;
     if (this.batchTimer) clearTimeout(this.batchTimer);

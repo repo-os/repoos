@@ -23,6 +23,8 @@ import {
 } from "../../server/routes/model-providers.js";
 import { loadConfig } from "../../core/config";
 import type { RepoOSConfig } from "../../core/types.js";
+import { DriverRegistrationStore } from "../../server/driver-registration.js";
+import { grokBuildWakeDisabled, readGrokBuildWakeFailure } from "../../server/driver-wake.js";
 
 // The route falls back to the coding agents' real auth stores (#0676). Stub
 // that out so these route tests are deterministic on any machine; the real
@@ -241,6 +243,37 @@ describe("POST /api/model-providers/:id/key", () => {
     );
     expect(process.env.REPOOS_GROK_BUILD_API_KEY).toBeUndefined();
     expect(JSON.stringify(capture.body)).not.toContain("sk-test-fake-1385");
+  });
+
+  it("disables a registered Grok wake when its key is cleared, and resumes only on replacement", async () => {
+    const root = tmpRoot();
+    new DriverRegistrationStore(root).register(
+      "Grok Project",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    const reconcileDriverWake = vi.fn();
+    const disableDriverWake = (message: string) => {
+      const marker = join(root, ".repoos", "grok-build-wake-disabled.json");
+      writeFileSync(marker, JSON.stringify({ disabled: true, message }));
+    };
+    const ctx = { ...makeCtx(root), reconcileDriverWake, disableDriverWake };
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "" }) as IncomingMessage,
+      makeRes().res as never,
+      { param1: "grok-build" },
+    );
+    expect(reconcileDriverWake).not.toHaveBeenCalled();
+    expect(grokBuildWakeDisabled(root)).toBe(true);
+    expect(readGrokBuildWakeFailure(root)).toContain("key is missing");
+    await setModelProviderKey(
+      ctx as never,
+      reqWithBody({ key: "replacement-fake-key" }) as IncomingMessage,
+      makeRes().res as never,
+      { param1: "grok-build" },
+    );
+    expect(reconcileDriverWake).toHaveBeenCalledWith(true);
   });
 
   it("replaces an existing key with exactly one line", async () => {

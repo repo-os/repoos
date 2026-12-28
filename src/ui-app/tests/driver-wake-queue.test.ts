@@ -105,6 +105,36 @@ describe("DriverWakeQueue", () => {
     queue.stop();
   });
 
+  it("keeps a cleared Grok key disabled across watch lease reconciles", () => {
+    const path = root(false);
+    new DriverRegistrationStore(path).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    const attention = vi.fn();
+    const queue = new DriverWakeQueue(
+      path,
+      vi.fn<WakeSender>(),
+      Date.now,
+      10,
+      100,
+      undefined,
+      attention,
+    );
+    queue.disable("Grok Build API key is missing; save one in Model providers.");
+    expect(grokBuildWakeDisabled(path)).toBe(true);
+    expect(attention).toHaveBeenLastCalledWith(
+      "Grok Build API key is missing; save one in Model providers.",
+    );
+    queue.reconcile(false);
+    expect(grokBuildWakeDisabled(path)).toBe(true);
+    queue.reconcile(true);
+    expect(grokBuildWakeDisabled(path)).toBe(false);
+    expect(attention).toHaveBeenLastCalledWith(null);
+    queue.stop();
+  });
+
   it("does not let an in-flight permanent failure undo a successful reconcile", async () => {
     vi.useFakeTimers();
     const path = root(false);

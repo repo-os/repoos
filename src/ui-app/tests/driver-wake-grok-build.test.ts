@@ -127,18 +127,20 @@ describe("Grok Build driver wake API", () => {
     });
   });
 
-  it("polls status after agent_busy and only permits an IDLE coordinator", async () => {
+  it("polls after agent_busy, retries running states, and posts when steerable", async () => {
     const root = mkdtempSync(join(tmpdir(), "grok-idle-"));
     roots.push(root);
     setDotEnvSecret(root, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
     const fetcher = vi
       .fn()
       .mockResolvedValueOnce(Response.json({ status: "ACTIVE" }))
+      .mockResolvedValueOnce(Response.json({ status: "WAITING_FOR_BACKGROUND_WORK" }))
       .mockResolvedValueOnce(Response.json({ status: "ARCHIVED" }));
     await expect(checkGrokBuildAgentIdle(id, root, fetcher)).rejects.toMatchObject({
       retryable: true,
       retryAfterMs: 30_000,
     });
+    await expect(checkGrokBuildAgentIdle(id, root, fetcher)).resolves.toBeUndefined();
     await expect(checkGrokBuildAgentIdle(id, root, fetcher)).rejects.toMatchObject({
       retryable: false,
       message: expect.stringContaining("archived"),

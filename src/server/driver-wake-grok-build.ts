@@ -217,7 +217,7 @@ export async function checkGrokBuildAgentIdle(
       "Grok Build Project is archived; unarchive it and register again.",
       false,
     );
-  if (agent.status !== "IDLE")
+  if (agent.status !== "IDLE" && agent.status !== "WAITING_FOR_BACKGROUND_WORK")
     throw new GrokBuildDeliveryError(
       "Grok Build coordinator is busy; the wake is queued for retry.",
       true,
