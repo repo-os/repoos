@@ -12,7 +12,7 @@ assigned_to: ai
 created_by: t@t
 branch: feat/add-a-grok-build-driver-wake-target-for-
 created_at: "2026-12-28T10:50:47Z"
-updated_at: "2026-12-28T16:02:28Z"
+updated_at: "2026-12-28T16:02:35Z"
 review_passes: 4
 review_rounds: 2
 routing_switches: 1
@@ -163,3 +163,4 @@ Never send a test wake to a real Project; each wake starts a model turn.
 - 2026-12-28T16:01:59Z · needs_input
 - 2026-12-28T16:02:00Z · needs_input
 - 2026-12-28T16:02:28Z · status review→active
+- 2026-12-28T16:02:35Z · note: Review rounds exhausted; driver hand-fix of pass 4: reconcile(true) must clear the in-memory delivery gate when a disabled Grok wake is replaced by a non-Grok wake, keeping the failure marker.
