@@ -11,7 +11,7 @@ created_by: t@t
 branch: feat/repeated-identical-close-out-failure-mus
 model_override: gpt-6.1-terra
 created_at: "2026-12-22T15:27:41Z"
-updated_at: "2026-12-24T17:56:30Z"
+updated_at: "2026-12-28T11:01:41Z"
 last_close_out_gate_ms: 806212
 last_close_out_gate_at: "2026-12-24T17:53:54.311Z"
 review_passes: 5
@@ -169,3 +169,4 @@ Timeouts and other non-deterministic failures may still be retried, with a limit
 - 2026-12-24T14:56:11Z · needs_input
 - 2026-12-24T17:53:54Z · close-out gate completed in 806s
 - 2026-12-24T17:56:30Z · status done→done, release:success
+- 2026-12-28T11:01:41Z · message_dropped: 1 queued message(s) discarded — task is done
