@@ -9,7 +9,8 @@ never pass the key as an argument. Then register a Project with
 
 After `409 agent_busy`, RepoOS polls the coordinator. Agent status `ACTIVE` or
 `IDLE` is steerable; `ARCHIVED` stops delivery. Clearing the Grok Build key
-disables only a registered `grok-build:` wake.
+disables only a registered `grok-build:` wake. A later non-Grok wake still
+delivers.
 
 Run `repoos` with no arguments to see this list in your terminal.
 

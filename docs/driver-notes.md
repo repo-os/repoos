@@ -334,5 +334,6 @@ register the Project coordinator with
 The key must have Run agents permission. RepoOS verifies the Project and
 coordinator before storing the wake target. After a busy response it treats
 agent status `ACTIVE` or `IDLE` as steerable. Clearing the Grok key disables
-only a registered `grok-build:` wake. See [API keys](api-keys.md) for key
-scope, expiry and retry behavior.
+only a registered `grok-build:` wake; replacing that wake with `command:`,
+`codex-thread:` or `claude-rc:` still delivers. See [API keys](api-keys.md) for
+key scope, expiry and retry behavior.

@@ -187,6 +187,31 @@ describe("DriverWakeQueue", () => {
     queue.stop();
   });
 
+  it("delivers a replacement command wake after a disabled Grok wake is cleared", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    const store = new DriverRegistrationStore(path);
+    store.register("Grok", Date.now(), "grok-build:bc-00000000-0000-0000-0000-000000000001");
+    const attention = vi.fn();
+    const sender = vi.fn<WakeSender>(async () => {});
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100, undefined, attention);
+    queue.disable("Grok Build API key is missing; save one in Model providers.");
+    expect(grokBuildWakeDisabled(path)).toBe(true);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    expect(sender).not.toHaveBeenCalled();
+
+    store.register("driver", Date.now(), "command:test");
+    queue.reconcile(true);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(grokBuildWakeDisabled(path)).toBe(true);
+    expect(sender).toHaveBeenCalledTimes(1);
+    expect(sender.mock.calls[0]?.[0]).toBe("command:test");
+    expect(sender.mock.calls[0]?.[1]).toContain("#1");
+    expect(attention).toHaveBeenLastCalledWith(null);
+    queue.stop();
+  });
+
   it("keeps a command wake delivering after the Grok key is cleared", async () => {
     vi.useFakeTimers();
     const path = root();

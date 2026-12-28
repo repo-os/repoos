@@ -418,9 +418,13 @@ export class DriverWakeQueue {
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.retryTimer = undefined;
     // Re-registering a non-Grok wake leaves a recorded Grok failure in place;
-    // registering or replacing a Grok wake is the explicit retry.
+    // registering or replacing a Grok wake is the explicit retry. The in-memory
+    // gate still has to drop so the new non-Grok wake can deliver.
     if (this.grokWakeRegistered() || !readGrokBuildWakeFailure(this.root)) this.setDisabled(null);
-    else this.onDeliveryError?.(null);
+    else {
+      this.deliveryDisabled = false;
+      this.onDeliveryError?.(null);
+    }
     if (this.actionTimer) clearTimeout(this.actionTimer);
     this.actionTimer = undefined;
     if (this.hasWakeMethod()) {
