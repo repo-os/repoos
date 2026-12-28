@@ -11,6 +11,7 @@ export class GrokBuildDeliveryError extends Error {
     message: string,
     readonly retryable: boolean,
     readonly retryAfterMs?: number,
+    readonly kind?: "agent_busy",
   ) {
     super(message);
     this.name = "GrokBuildDeliveryError";
@@ -121,8 +122,11 @@ export async function resolveGrokBuildAgentId(
   };
   if (project.status === "ARCHIVED")
     throw new Error("Grok Build Project is archived; unarchive it, then register again.");
-  const id =
-    typeof project.coordinatorAgentId === "string" ? project.coordinatorAgentId : suppliedId;
+  if (typeof project.coordinatorAgentId !== "string" || !project.coordinatorAgentId.trim())
+    throw new Error(
+      "Grok Build Project has no available coordinator agent; start or unarchive its coordinator, then register again.",
+    );
+  const id = project.coordinatorAgentId;
   if (!GROK_BUILD_AGENT_ID.test(id))
     throw new Error("Grok Build Project did not return a valid coordinator agent id.");
   const agentResponse = await request(`${API}/agents/${id}`, key, { method: "GET" }, fetcher);
@@ -218,6 +222,7 @@ export async function checkGrokBuildAgentIdle(
       "Grok Build coordinator is busy; the wake is queued for retry.",
       true,
       30_000,
+      "agent_busy",
     );
 }
 
@@ -227,6 +232,7 @@ function classify(response: Response, code: string): never {
       "Grok Build coordinator is busy; the wake is queued for retry.",
       true,
       30_000,
+      "agent_busy",
     );
   if (response.status === 429)
     throw new GrokBuildDeliveryError(
@@ -257,6 +263,11 @@ function classify(response: Response, code: string): never {
   if (response.status === 403)
     throw new GrokBuildDeliveryError(
       "Grok Build denied this wake; check key permissions and Project access.",
+      false,
+    );
+  if (response.status >= 400 && response.status < 500)
+    throw new GrokBuildDeliveryError(
+      `Grok Build rejected the wake with HTTP ${response.status}${code ? ` (${code})` : ""}; check that the coordinator is active and the key has Project access, then register again.`,
       false,
     );
   throw new GrokBuildDeliveryError(

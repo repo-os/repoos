@@ -147,7 +147,7 @@ describe("DriverWakeQueue", () => {
     vi.stubGlobal("fetch", fetcher);
     const sender = vi
       .fn<WakeSender>()
-      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000))
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000, "agent_busy"))
       .mockResolvedValue(undefined);
     const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
     queue.onEvent(event("1"));
@@ -182,7 +182,7 @@ describe("DriverWakeQueue", () => {
     vi.stubGlobal("fetch", fetcher);
     const sender = vi
       .fn<WakeSender>()
-      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000));
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000, "agent_busy"));
     const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
     queue.onEvent(event("1"));
     await vi.advanceTimersByTimeAsync(10);
@@ -218,7 +218,7 @@ describe("DriverWakeQueue", () => {
     );
     const sender = vi
       .fn<WakeSender>()
-      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000));
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000, "agent_busy"));
     const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
     queue.onEvent(event("1"));
     await vi.advanceTimersByTimeAsync(10);
@@ -228,6 +228,65 @@ describe("DriverWakeQueue", () => {
     await Promise.resolve();
     await Promise.resolve();
     expect(sender).toHaveBeenCalledTimes(1);
+  });
+
+  it("retries a 30-second rate limit without switching to the agent-busy status poll", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    new DriverRegistrationStore(path).register(
+      "Grok",
+      Date.now(),
+      "grok-build:bc-00000000-0000-0000-0000-000000000001",
+    );
+    const fetcher = vi.fn();
+    vi.stubGlobal("fetch", fetcher);
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("limited", true, 30_000))
+      .mockResolvedValue(undefined);
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(sender).toHaveBeenCalledTimes(2);
+    queue.stop();
+  });
+
+  it("reschedules a retained batch when reconcile replaces the wake during its busy poll", async () => {
+    vi.useFakeTimers();
+    const path = root(false);
+    const store = new DriverRegistrationStore(path);
+    store.register("Grok", Date.now(), "grok-build:bc-00000000-0000-0000-0000-000000000001");
+    setDotEnvSecret(path, "REPOOS_GROK_BUILD_API_KEY", "sk-test-fake-1385");
+    let finishPoll!: (response: Response) => void;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            finishPoll = resolve;
+          }),
+      ),
+    );
+    const sender = vi
+      .fn<WakeSender>()
+      .mockRejectedValueOnce(new GrokBuildDeliveryError("busy", true, 30_000, "agent_busy"))
+      .mockResolvedValue(undefined);
+    const queue = new DriverWakeQueue(path, sender, Date.now, 10, 100);
+    queue.onEvent(event("1"));
+    await vi.advanceTimersByTimeAsync(10);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(sender).toHaveBeenCalledTimes(1);
+
+    store.register("Grok replacement", Date.now(), "command:replacement");
+    queue.reconcile(true);
+    finishPoll(Response.json({ status: "IDLE" }));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sender).toHaveBeenCalledTimes(2);
+    expect(sender.mock.calls[1]?.[0]).toBe("command:replacement");
+    expect(sender.mock.calls[1]?.[1]).toContain("#1");
+    queue.stop();
   });
 
   it("does not let a new action batch bypass a pending retry-after", async () => {

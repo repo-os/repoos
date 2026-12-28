@@ -56,6 +56,15 @@ describe("Grok Build driver wake API", () => {
     ).rejects.toThrow("archived");
   });
 
+  it("refuses a Project without an available coordinator instead of treating the Project id as an agent", async () => {
+    const fetcher = vi.fn().mockResolvedValue(Response.json({ status: "ACTIVE" }));
+    await expect(resolveGrokBuildAgentId(id, "fake", fetcher)).rejects.toThrow(
+      "no available coordinator agent",
+    );
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(fetcher.mock.calls[0]?.[0]).toBe(`https://api.cursor.com/v1/projects/${id}`);
+  });
+
   it("steers the coordinator with the saved bearer key and falls back when steering is unavailable", async () => {
     const fetcher = vi
       .fn()
@@ -142,14 +151,16 @@ describe("Grok Build driver wake API", () => {
     [403, undefined, false],
     [404, undefined, false],
     [409, "agent_archived", false],
+    [409, "other_conflict", false],
+    [422, "invalid_request", false],
     [503, undefined, true],
   ])("classifies HTTP %s (%s)", async (status, code, retryable) => {
     const fetcher = vi
       .fn()
       .mockResolvedValue(Response.json(code ? { error: { code } } : {}, { status }));
-    await expect(sendGrokBuildWake(id, "batch", "fake", fetcher)).rejects.toMatchObject({
-      retryable,
-    });
+    const failure = sendGrokBuildWake(id, "batch", "fake", fetcher);
+    await expect(failure).rejects.toMatchObject({ retryable });
+    if (status === 409 || status === 422) await expect(failure).rejects.toThrow("register again");
   });
 
   it("classifies a network failure as retryable", async () => {

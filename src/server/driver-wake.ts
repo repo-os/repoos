@@ -537,6 +537,7 @@ export class DriverWakeQueue {
             registration.wakeMethod
         ) {
           for (const line of batch) this.lines.add(line);
+          if (!this.stopped && this.hasWakeMethod()) this.scheduleRetry(0);
           return;
         }
         this.busyGrokAgentId = null;
@@ -563,7 +564,7 @@ export class DriverWakeQueue {
           if (GROK_BUILD_AGENT_ID.test(id)) this.busyGrokAgentId = id;
         }
         this.scheduleRetry(error.retryDelayMs ?? 5_000);
-      } else if (error instanceof GrokBuildDeliveryError && error.retryAfterMs === 30_000) {
+      } else if (error instanceof GrokBuildDeliveryError && error.kind === "agent_busy") {
         if (registration.wakeMethod.startsWith("grok-build:")) {
           const id = registration.wakeMethod.slice("grok-build:".length);
           if (GROK_BUILD_AGENT_ID.test(id)) this.busyGrokAgentId = id;
